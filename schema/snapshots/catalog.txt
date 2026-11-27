@@ -1,0 +1,122 @@
+=== server-and-database ===
+PostgreSQL 17.10 (Ubuntu 17.10-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+5433|odoo_schema_temp|xiro
+UTF8|en_US.UTF-8|en_US.UTF-8|22 MB
+read committed|read committed
+=== object-counts ===
+relkind_i|291
+relkind_r|136
+relkind_S|108
+relkind_v|2
+table_type_BASE TABLE|136
+table_type_VIEW|2
+constraint_c|18
+constraint_f|361
+constraint_p|136
+constraint_u|34
+indexes_total|291
+indexes_partial|14
+indexes_expression|1
+triggers_user|0
+triggers_internal|1444
+functions_public|0
+matviews|0
+foreign_tables|0
+policies|0
+rls_enabled_tables|0
+extensions|plpgsql
+publications|0
+rules_noninternal|0
+=== columns ===
+columns_total|1318
+columns_nullable|945
+columns_has_default|134
+columns_generated|0
+columns_collation_nondefault|0
+datatype_boolean|105
+datatype_bytea|9
+datatype_character varying|313
+datatype_date|4
+datatype_double precision|10
+datatype_integer|547
+datatype_jsonb|51
+datatype_numeric|8
+datatype_text|46
+datatype_timestamp without time zone|225
+=== inheritance-views-sequences ===
+inherits_child|ir_act_window|ir_actions
+inherits_child|ir_act_report_xml|ir_actions
+inherits_child|ir_act_url|ir_actions
+inherits_child|ir_act_server|ir_actions
+inherits_child|ir_act_client|ir_actions
+view|res_device
+view|res_session
+sequence_total|108
+sequence_owned|108
+parent_rows_only|0
+parent_rows_with_children|91
+=== integrity-objects ===
+partial_index|ir_act_report_xml__paperformat_id_index|CREATE INDEX ir_act_report_xml__paperformat_id_index ON public.ir_act_report_xml USING btree (paperformat_id) WHERE (paperformat_id IS NOT NULL)
+partial_index|ir_act_window_view__act_window_id_index|CREATE INDEX ir_act_window_view__act_window_id_index ON public.ir_act_window_view USING btree (act_window_id) WHERE (act_window_id IS NOT NULL)
+partial_index|ir_attachment__original_id_index|CREATE INDEX ir_attachment__original_id_index ON public.ir_attachment USING btree (original_id) WHERE (original_id IS NOT NULL)
+partial_index|ir_attachment__url_index|CREATE INDEX ir_attachment__url_index ON public.ir_attachment USING btree (url) WHERE (url IS NOT NULL)
+partial_index|ir_filters__embedded_action_id_index|CREATE INDEX ir_filters__embedded_action_id_index ON public.ir_filters USING btree (embedded_action_id) WHERE (embedded_action_id IS NOT NULL)
+partial_index|ir_ui_view__key_index|CREATE INDEX ir_ui_view__key_index ON public.ir_ui_view USING btree (key) WHERE (key IS NOT NULL)
+partial_index|res_device_log_composite_idx|CREATE INDEX res_device_log_composite_idx ON public.res_device_log USING btree (session_identifier, ip_address, user_agent, id) WHERE (revoked IS NOT TRUE)
+partial_index|res_device_log_revoked_idx|CREATE INDEX res_device_log_revoked_idx ON public.res_device_log USING btree (revoked) WHERE (revoked IS NOT TRUE)
+partial_index|res_partner__barcode_index|CREATE INDEX res_partner__barcode_index ON public.res_partner USING btree (((barcode IS NOT NULL))) WHERE (barcode IS NOT NULL)
+partial_index|res_partner__country_id_index|CREATE INDEX res_partner__country_id_index ON public.res_partner USING btree (country_id) WHERE (country_id IS NOT NULL)
+partial_index|res_partner__state_id_index|CREATE INDEX res_partner__state_id_index ON public.res_partner USING btree (state_id) WHERE (state_id IS NOT NULL)
+partial_index|res_partner__vat_index|CREATE INDEX res_partner__vat_index ON public.res_partner USING btree (vat) WHERE (vat IS NOT NULL)
+partial_index|res_partner_bank__country_id_index|CREATE INDEX res_partner_bank__country_id_index ON public.res_partner_bank USING btree (country_id) WHERE (country_id IS NOT NULL)
+partial_index|res_users_settings_embedded_action__user_setting_id_index|CREATE INDEX res_users_settings_embedded_action__user_setting_id_index ON public.res_users_settings_embedded_action USING btree (user_setting_id) WHERE (user_setting_id IS NOT NULL)
+expression_index|res_partner__barcode_index|CREATE INDEX res_partner__barcode_index ON public.res_partner USING btree (((barcode IS NOT NULL))) WHERE (barcode IS NOT NULL)
+check_constraint|auth_totp_device_index_check|CHECK ((char_length((index)::text) = 8))
+check_constraint|ir_cron_check_strictly_positive_interval|CHECK ((interval_number > 0))
+check_constraint|ir_embedded_actions_check_only_one_action_defined|CHECK ((((action_id IS NOT NULL) AND (python_method IS NULL)) OR ((action_id IS NULL) AND (python_method IS NOT NULL))))
+check_constraint|ir_embedded_actions_check_python_method_requires_name|CHECK ((NOT ((python_method IS NOT NULL) AND (name IS NULL))))
+check_constraint|ir_filters_check_res_id_only_when_embedded_action|CHECK ((NOT ((embedded_parent_res_id IS NOT NULL) AND (embedded_action_id IS NULL))))
+check_constraint|ir_filters_check_sort_json|CHECK (((sort IS NULL) OR (jsonb_typeof((sort)::jsonb) = 'array'::text)))
+check_constraint|ir_mail_server_certificate_requires_tls|CHECK ((((smtp_encryption)::text <> 'none'::text) OR ((smtp_authentication)::text <> 'certificate'::text)))
+check_constraint|ir_model_data_name_nospaces|CHECK (((name)::text !~~ '% %'::text))
+check_constraint|ir_model_fields_name_manual_field|CHECK ((((state)::text <> 'manual'::text) OR ((name)::text ~~ 'x\_%'::text)))
+check_constraint|ir_model_fields_size_gt_zero|CHECK ((size >= 0))
+check_constraint|ir_ui_view_inheritance_mode|CHECK ((((mode)::text <> 'extension'::text) OR (inherit_id IS NOT NULL)))
+check_constraint|ir_ui_view_qweb_required_key|CHECK ((((type)::text <> 'qweb'::text) OR (key IS NOT NULL)))
+check_constraint|res_country_code_check|CHECK (((length((code)::text) = 2) AND (upper((code)::text) = (code)::text)))
+check_constraint|res_currency_rate_currency_rate_check|CHECK ((rate > (0)::numeric))
+check_constraint|res_currency_rounding_gt_zero|CHECK ((rounding > (0)::numeric))
+check_constraint|res_groups_check_api_key_duration|CHECK ((api_key_duration >= (0)::double precision))
+check_constraint|res_partner_check_name|CHECK (((((type)::text = 'contact'::text) AND (name IS NOT NULL)) OR ((type)::text <> 'contact'::text)))
+check_constraint|res_users_apikeys_index_check|CHECK ((char_length((index)::text) = 8))
+=== odoo-registry ===
+modules_total|690
+modules_installed|16
+api_doc|20.0.1.0|installed
+auth_passkey|20.0.1.1|installed
+auth_totp|20.0.1.0|installed
+base|20.0.1.3|installed
+base_import|20.0.2.0|installed
+base_import_module|20.0.1.0|installed
+base_report_wkhtmltox|20.0.1.0|installed
+base_setup|20.0.1.0|installed
+bus|20.0.1.0|installed
+html_editor|20.0.1.0|installed
+iap|20.0.1.1|installed
+mysubscription|20.0.1.0|installed
+rpc|20.0.1.0|installed
+web|20.0.1.0|installed
+web_tour|20.0.1.0|installed
+web_unsplash|20.0.1.1|installed
+models|150
+models_nontransient|82
+models_transient|28
+models_abstract|40
+fields|1901
+manual_fields|0
+x_fields|0
+ir_model_data|7281
+custom_module_data|0
+physical_tables_matching_models|71
+physical_tables_matching_transient|28
+physical_tables_unmatched|37

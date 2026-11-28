@@ -122,7 +122,8 @@ bun packages/pkg-db/comparison/cli.ts --format=text
 ```
 
 `--allow-remote` fails closed with a sanitized error. The CLI writes JSON to
-stdout and short redacted errors to stderr; it never writes into the repository.
+stdout by default, or a human-readable summary with `--format=text`. Errors are
+short and redacted; the CLI never writes into the repository.
 
 ## Scoped local verification
 

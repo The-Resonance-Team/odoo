@@ -1,0 +1,148 @@
+model ProductSupplierInfo {
+  id          BigInt          @id @default(autoincrement())
+  partnerId   BigInt          @map("partner_id")
+  partner     Partner         @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  templateId  BigInt          @map("template_id")
+  template    ProductTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  variantId   BigInt?         @map("variant_id")
+  variant     ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  unitId      BigInt          @map("unit_id")
+  unit        UnitOfMeasure   @relation(fields: [unitId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId   BigInt?         @map("company_id")
+  company     Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId  BigInt          @map("currency_id")
+  currency    Currency        @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productName String?         @map("product_name")
+  productCode String?         @map("product_code")
+  sequence    Int?
+  minQuantity Decimal         @map("min_quantity") @db.Decimal
+  price       Decimal?        @db.Decimal
+  discount    Decimal?        @db.Decimal
+  delay       Int
+  startDate   DateTime?       @map("start_date") @db.Date
+  endDate     DateTime?       @map("end_date") @db.Date
+  createdAt   DateTime?       @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime?       @map("updated_at") @db.Timestamp(6)
+
+  @@index([partnerId])
+  @@index([templateId])
+  @@index([variantId])
+  @@index([unitId])
+  @@index([companyId])
+  @@index([currencyId])
+}
+
+model ProductPricelist {
+  id                 BigInt                         @id @default(autoincrement())
+  name               Json
+  active             Boolean?
+  sequence           Int?
+  currencyId         BigInt                         @map("currency_id")
+  currency           Currency                       @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId          BigInt?                        @map("company_id")
+  company            Company?                       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt          DateTime?                      @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime?                      @map("updated_at") @db.Timestamp(6)
+  items              ProductPricelistItem[]
+  countryGroups      ProductPricelistCountryGroup[]
+  baseItems          ProductPricelistItem[]         @relation("BasePricelist")
+  partnerAssignments PartnerProductPricelist[]
+
+  @@index([currencyId])
+  @@index([companyId])
+}
+
+model ProductPricelistItem {
+  id              BigInt            @id @default(autoincrement())
+  pricelistId     BigInt?           @map("pricelist_id")
+  pricelist       ProductPricelist? @relation(fields: [pricelistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId       BigInt?           @map("company_id")
+  company         Company?          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId      BigInt?           @map("currency_id")
+  currency        Currency?         @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  basePricelistId BigInt?           @map("base_pricelist_id")
+  basePricelist   ProductPricelist? @relation("BasePricelist", fields: [basePricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  startDate       DateTime?         @map("start_date") @db.Timestamp(6)
+  endDate         DateTime?         @map("end_date") @db.Timestamp(6)
+  minQuantity     Decimal?          @map("min_quantity") @db.Decimal
+  appliedOn       String            @map("applied_on")
+  categoryId      BigInt?           @map("category_id")
+  category        ProductCategory?  @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  templateId      BigInt?           @map("template_id")
+  template        ProductTemplate?  @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  variantId       BigInt?           @map("variant_id")
+  variant         ProductVariant?   @relation(fields: [variantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  unitId          BigInt?           @map("unit_id")
+  unit            UnitOfMeasure?    @relation(fields: [unitId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  base            String
+  computePrice    String            @map("compute_price")
+  fixedPrice      Decimal?          @map("fixed_price") @db.Decimal
+  priceDiscount   Decimal?          @map("price_discount") @db.Decimal
+  priceRound      Decimal?          @map("price_round") @db.Decimal
+  priceSurcharge  Decimal?          @map("price_surcharge") @db.Decimal
+  priceMinMargin  Decimal?          @map("price_min_margin") @db.Decimal
+  priceMaxMargin  Decimal?          @map("price_max_margin") @db.Decimal
+  createdAt       DateTime?         @map("created_at") @db.Timestamp(6)
+  updatedAt       DateTime?         @map("updated_at") @db.Timestamp(6)
+
+  @@index([pricelistId])
+  @@index([computePrice])
+  @@index([basePricelistId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([categoryId])
+  @@index([templateId])
+  @@index([variantId])
+  @@index([unitId])
+}
+
+model ProductPricelistCountryGroup {
+  pricelistId BigInt           @map("pricelist_id")
+  groupId     BigInt           @map("group_id")
+  pricelist   ProductPricelist @relation(fields: [pricelistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  group       CountryGroup     @relation(fields: [groupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([pricelistId, groupId])
+  @@index([groupId, pricelistId])
+}
+
+model ProductCombo {
+  id        BigInt                 @id @default(autoincrement())
+  name      Json
+  sequence  Int?
+  companyId BigInt?                @map("company_id")
+  company   Company?               @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt DateTime?              @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime?              @map("updated_at") @db.Timestamp(6)
+  items     ProductComboItem[]
+  templates ProductComboTemplate[]
+
+  @@index([companyId])
+}
+
+model ProductComboItem {
+  id         BigInt         @id @default(autoincrement())
+  comboId    BigInt         @map("combo_id")
+  combo      ProductCombo   @relation(fields: [comboId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  variantId  BigInt         @map("variant_id")
+  variant    ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId  BigInt?        @map("company_id")
+  company    Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  extraPrice Decimal?       @map("extra_price") @db.Decimal
+  createdAt  DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  @@index([comboId])
+  @@index([variantId])
+  @@index([companyId])
+}
+
+model ProductComboTemplate {
+  comboId    BigInt          @map("combo_id")
+  templateId BigInt          @map("template_id")
+  combo      ProductCombo    @relation(fields: [comboId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  template   ProductTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([comboId, templateId])
+  @@index([templateId, comboId])
+}

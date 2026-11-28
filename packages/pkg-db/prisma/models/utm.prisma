@@ -1,0 +1,72 @@
+// Physical evidence: /tmp/opencode/odoo-community-inventory.7J7Y1m/
+// utm-ref-pg17.txt from a fresh isolated Odoo 20 `utm,sales_team` profile on
+// PostgreSQL 17.12. utm.mixin is abstract: no stand-alone table is created and
+// no campaign identity is duplicated on models that will inherit its fields.
+// Source utm_tag_rel declares column1='tag_id', column2='campaign_id', so the
+// physical FK mapping is deliberately swapped relative to the column names.
+
+model UtmCampaign {
+  id             BigInt    @id @default(autoincrement())
+  name           String    @unique(map: "utm_campaign_unique_name") // non-translated varchar, computed/stored
+  title          Json // translated jsonb
+  userId         BigInt    @map("user_id")
+  user           User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  stageId        BigInt    @map("stage_id")
+  stage          UtmStage  @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  active         Boolean? // ORM default true, no source SQL default
+  isAutoCampaign Boolean?  @map("is_auto_campaign")
+  color          Int?
+  createdAt      DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamp(6)
+
+  campaignTagLinks UtmTagRel[] @relation("CampaignTagLink")
+}
+
+model UtmStage {
+  id        BigInt    @id @default(autoincrement())
+  name      Json // translated jsonb
+  sequence  Int? // ORM default 1, no source SQL default
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+
+  campaigns UtmCampaign[]
+}
+
+model UtmMedium {
+  id        BigInt    @id @default(autoincrement())
+  name      String    @unique(map: "utm_medium_unique_name") // non-translated varchar
+  active    Boolean? // ORM default true, no source SQL default
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+}
+
+model UtmSource {
+  id        BigInt    @id @default(autoincrement())
+  name      String    @unique(map: "utm_source_unique_name") // non-translated varchar
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+}
+
+model UtmTag {
+  id        BigInt    @id @default(autoincrement())
+  name      Json      @unique(map: "utm_tag_name_uniq") // translated jsonb
+  color     Int? // ORM random default, no source SQL default
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+
+  tagCampaignLinks UtmTagRel[] @relation("TagCampaignLink")
+}
+
+// Target API and storage are semantic: campaignId always points to a campaign
+// and tagId always points to a tag. Source Odoo reverses these physical names;
+// successor migration 20261128340000 renames the columns losslessly so legacy
+// links keep their original values and FK targets. No reinterpretation occurs.
+model UtmTagRel {
+  campaignId BigInt      @map("campaign_id")
+  campaign   UtmCampaign @relation("CampaignTagLink", fields: [campaignId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId      BigInt      @map("tag_id")
+  tag        UtmTag      @relation("TagCampaignLink", fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([campaignId, tagId])
+  @@index([tagId, campaignId], map: "UtmTagRel_tag_id_campaign_id_idx")
+}

@@ -1,0 +1,149 @@
+# Community schema scope
+
+This is an inventory and dependency plan, not a claim of installed-addon or
+business-behavior parity. The source scan used Odoo 20 commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b` and direct manifests in
+`odoo-old/addons/` and `odoo-old/odoo/addons/`.
+
+## Addons
+
+The scan found 670 manifests: 632 production candidates, 36 test-only addons,
+one development tool, and one manifest-non-installable addon. It found all
+explicit manifest dependencies and no cycles in that graph. This does not
+prove that addons can all be installed together: auto-install conditions,
+external dependencies, country profiles, and runtime registry construction
+need separate verification. The base snapshot's registry had 690 records and
+21 uninstallable addons; the difference from the source manifest scan is not
+yet reconciled.
+
+The scan found 240 localization-named addons, including 237 production
+candidates and three test-only addons. Localizations remain in scope; none is
+implemented by the slices documented here.
+
+| Planning family                          | Addons | Current status                                                                              |
+| ---------------------------------------- | -----: | ------------------------------------------------------------------------------------------- |
+| Foundation                               |     30 | `base` has partial storage and technical metadata; behavior and other addons remain.        |
+| Communication platform                   |     31 | `mail` has partial message/subtype/follower/mail storage; behavior and other addons remain. |
+| Product catalog                          |      8 | `uom` and `product` have partial storage; behavior and other addons remain.                 |
+| Accounting and analytic                  |     16 | Not implemented; editable tax configuration is blocked.                                     |
+| Sales, CRM and point of sale             |     91 | `sales_team` has partial storage; behavior and other addons remain.                         |
+| Inventory, procurement and manufacturing |     34 | `stock` has partial storage; behavior and other addons remain.                              |
+| People, projects and operations          |     45 | Not implemented.                                                                            |
+| Website, marketing and events            |     79 | `utm` has partial storage; behavior and other addons remain.                                |
+| Payment and delivery integrations        |     27 | Not implemented.                                                                            |
+| Other platform and integrations          |     34 | Not implemented.                                                                            |
+| Localization                             |    237 | Not implemented.                                                                            |
+| Test purpose                             |     36 | Preserve the test purpose rather than shipping each as a production addon.                  |
+| Development tool                         |      1 | Not ported.                                                                                 |
+| Non-installable                          |      1 | Disposition remains open.                                                                   |
+
+These families are a triage aid. Always follow each addon's manifest and
+model dependencies rather than treating the table order as an install order.
+Examples: `product` depends on `mail` and `uom`; `account` depends on `product`
+and `analytic`; `stock` depends on `product`; and `sale_stock` depends on
+`sale` and `stock_account`.
+
+`iot_drivers` explicitly declares `installable: False`. The
+`test_translation_mode` manifest describes a translation-development tool and
+warns against production use, so it is not classified as test-only.
+`account_test` is an accounting-consistency application, not a test-only addon.
+The 36 test-only addons are:
+
+```text
+l10n_account_edi_ubl_cii_tests l10n_test_pos_qr_payment test_assetsbundle
+test_base test_base_automation test_crm_full test_data_module
+test_data_module_install test_discuss_full test_event_full
+test_html_field_history test_http test_import_export test_inherit
+test_inherit_depends test_inherits_depends test_l10n test_lint test_mail
+test_mail_full test_mail_sms test_main_flows test_mass_mailing test_populate
+test_resource test_sale_product_configurators test_sale_purchase_edi_ubl
+test_spreadsheet test_tests test_translation test_uninstall test_utm test_web
+test_website test_website_modules test_website_slides_full
+```
+
+## Models and remaining base tables
+
+The source AST scan found 1,643 named class declarations and 2,601 extension
+declarations. Named declarations include abstract, transient, and test
+classes; extensions can add fields to an existing model. These numbers are
+not physical table counts. The original base snapshot has 136 physical
+tables; 63 have partial target mappings and the following 73 do not. Unmapped
+tables include joins, wizards, and internal objects; they do not necessarily
+require a separate production model in the rewrite.
+
+```text
+auth_passkey_key auth_passkey_key_create auth_totp_device auth_totp_rate_limit_log auth_totp_wizard
+base_document_layout base_enable_profiling_wizard base_import_import base_import_mapping base_import_module
+base_language_export base_language_import base_language_install base_module_uninstall
+base_module_uninstall_ir_module_module_rel base_module_update base_module_upgrade
+base_partner_merge_automatic_wizard base_partner_merge_automatic_wizard_res_partner_rel
+base_partner_merge_line bus_bus change_password_own change_password_user change_password_wizard
+html_editor_converter_test html_editor_converter_test_sub iap_account iap_account_res_company_rel
+iap_account_res_users_rel iap_service iap_service_pack ir_asset ir_demo ir_demo_failure
+ir_demo_failure_wizard ir_logging ir_mail_server
+ir_model_constraint ir_model_relation ir_module_module ir_module_module_dependency ir_module_module_exclusion
+ir_profile ir_profile_query module_country orm_signaling_assets orm_signaling_default
+orm_signaling_groups orm_signaling_registry orm_signaling_routing orm_signaling_stable orm_signaling_templates
+properties_base_definition rel_modules_langexport report_layout res_config
+res_config_settings res_device_log res_lang_install_rel res_users_apikeys
+res_users_apikeys_description res_users_deletion res_users_identitycheck res_users_log res_users_settings
+res_users_settings_embedded_action res_users_web_tour_tour_rel reset_view_arch_wizard
+server_action_history_wizard web_tour_tour web_tour_tour_step website wizard_ir_model_menu_create
+```
+
+The separate 67-addon profile observed 521 physical tables, but it is neither
+a complete Community installation nor a field-by-field inventory of every
+addon. See `packages/pkg-db/docs/odoo-reference-core.md`. For the partial mappings and their
+deferred fields, see `packages/pkg-db/docs/schema-foundation-map.md`,
+`packages/pkg-db/docs/schema-uom-map.md`, `packages/pkg-db/docs/schema-product-map.md`, and
+`packages/pkg-db/docs/schema-technical-metadata-map.md`, `packages/pkg-db/docs/schema-attachment-map.md`,
+`packages/pkg-db/docs/schema-sequences-product-extensions-map.md`, `packages/pkg-db/docs/schema-actions-map.md`,
+and `packages/pkg-db/docs/schema-cron-map.md`, `packages/pkg-db/docs/schema-ui-report-filter-export-map.md`,
+`packages/pkg-db/docs/schema-embedded-actions-defaults-map.md`,
+`packages/pkg-db/docs/schema-mail-foundation-map.md`, `packages/pkg-db/docs/schema-sales-team-map.md`,
+`packages/pkg-db/docs/schema-utm-map.md`, and `packages/pkg-db/docs/schema-stock-map.md`.
+
+## Addon storage coverage
+
+The 63/136 base-table count above describes only the original base snapshot.
+Addon tables are **not** included in it. Storage coverage is not addon
+implementation: **none** of the seven addons listed below has verified complete
+behavior, parity, import, or extension support.
+
+Seven of 632 production addon candidates have partial storage, named here:
+`base`, `mail`, `product`, `uom`, `sales_team`, `utm`, and `stock`. For `mail`, that storage is
+`MailMessage`, `MailMessageSubtype`, `MailFollower`, `MailMail`, six canonical
+join tables, `MailNotification`, `MailActivity`, `MailActivityType`, the
+separate `MailRole` (`res.role`, not `res.groups`), and three further joins;
+its deferred models are listed in `packages/pkg-db/docs/schema-mail-foundation-map.md`. For
+`sales_team`, storage is `SalesTeam`, `CrmTeamMember`, `CrmTag`,
+`TeamFavoriteUser`, and a nullable `User.saleTeamId` column, with deferred
+behavior in `packages/pkg-db/docs/schema-sales-team-map.md`. For `utm`, storage is
+`UtmCampaign`, `UtmStage`, `UtmMedium`, `UtmSource`, `UtmTag`, and `UtmTagRel`
+with no abstract mixin table; see `packages/pkg-db/docs/schema-utm-map.md`. For `stock`,
+storage is `StockLocation`, `StockLot`, `StockLotPartner`, `StockWarehouse`,
+`StockStorageCategory`, `StockPackage`, `StockPackageType`, `StockQuant`,
+`StockPickingType`, `StockPicking`, `StockMove`, `StockMoveLine`, and the two
+directed move relation tables, reusing canonical product/partner/company/
+location/package identities; see `packages/pkg-db/docs/schema-stock-map.md`. The other
+625 addon candidates have **no rewrite storage mapped in the inventory** — a
+coverage statement, not a claim about runtime support. The other 30
+communication-platform addons, 90 sales/CRM/PoS addons, 78 website/marketing/
+events addons, and 33 inventory/procurement/manufacturing addons are in that
+group.
+
+## Next slices and stop lines
+
+Continue with base metadata and access storage, then communication and product
+prerequisites, analytic, accounting, sales, purchase, stock, manufacturing,
+people, websites, integrations, and localizations in verified dependency
+order. Preserve one Partner, Company, User, accounting move, and accounting
+line identity. Schema storage does not grant permissions.
+
+Odoo creates standard analytic-plan fields dynamically for both analytic lines
+and projects. A static representation, migration of generated values,
+hierarchy changes, and equivalence tests remain open; these fields are not
+customer customizations. Editable statutory tax configuration remains blocked
+by `rule:prisma:no-runtime-statutory-config` until an exception is approved.
+Neither runtime addon installation nor customer-defined `x_` models or fields
+are part of the selected static-first design.

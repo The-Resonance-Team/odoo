@@ -1,0 +1,58 @@
+// Physical evidence: /tmp/opencode/odoo-community-inventory.7J7Y1m/
+// salesteam-ref-pg17.txt from a fresh isolated Odoo 20 `sales_team` profile on
+// PostgreSQL 17.12 (29 installed addons, not sales-team-only). Source:
+// odoo-old/addons/sales_team/models/{crm_team,crm_team_member,crm_tag,res_users}.py.
+// `member_ids` and `res.users.crm_team_ids` are non-stored computed relations
+// backed by crm.team.member; they get no second membership identity here.
+
+model SalesTeam {
+  id        BigInt    @id @default(autoincrement())
+  name      Json // required translated jsonb
+  sequence  Int? // ORM default 10, no source SQL default
+  active    Boolean? // ORM default true, no source SQL default
+  companyId BigInt?   @map("company_id")
+  company   Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId    BigInt?   @map("user_id")
+  user      User?     @relation("TeamLeader", fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color     Int? // ORM random default, no source SQL default
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+
+  memberships   CrmTeamMember[]
+  favorites     TeamFavoriteUser[]
+  saleTeamUsers User[]             @relation("UserSaleTeam")
+
+  @@index([companyId], map: "crm_team__company_id_index")
+}
+
+model CrmTeamMember {
+  id        BigInt    @id @default(autoincrement())
+  crmTeamId BigInt    @map("crm_team_id")
+  crmTeam   SalesTeam @relation(fields: [crmTeamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId    BigInt    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  active    Boolean? // ORM default true, no source SQL default
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+
+  @@index([crmTeamId], map: "crm_team_member__crm_team_id_index")
+  @@index([userId], map: "crm_team_member__user_id_index")
+}
+
+model CrmTag {
+  id        BigInt    @id @default(autoincrement())
+  name      Json      @unique(map: "crm_tag_name_uniq") // required translated jsonb
+  color     Int? // ORM random default, no source SQL default
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+}
+
+model TeamFavoriteUser {
+  teamId BigInt    @map("team_id")
+  team   SalesTeam @relation(fields: [teamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId BigInt    @map("user_id")
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([teamId, userId])
+  @@index([userId, teamId], map: "team_favorite_user_rel_user_id_team_id_idx")
+}

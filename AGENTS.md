@@ -10,7 +10,16 @@ The five canonical triage labels are used as-is (`needs-triage`, `needs-info`, `
 
 ### Domain docs
 
-Single-context layout: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+`GLOSSARY-MAP.md` links the project and database glossaries. System-wide
+decisions remain in `docs/adr/`. See `docs/agents/domain.md`.
+
+### Database docs
+
+Start with `packages/pkg-db/docs/README.md` for schema maps and reference profiles.
+
+### Odoo compatibility
+
+Before changing behavior, schema, APIs, or integrations, read `docs/DIFF.md`. Record each verified or intentional difference from Odoo 20 in the same change, with its status and evidence. Mark unknown behavior instead of asserting parity.
 
 ## Toolchain
 

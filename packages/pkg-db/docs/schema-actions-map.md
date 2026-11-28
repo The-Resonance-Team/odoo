@@ -1,11 +1,17 @@
 # Base action schema coverage
 
-Odoo's action models use PostgreSQL inheritance: `ir.actions.actions` is the
-parent of `ir.act_window`, `ir.act_url`, `ir.act_client`, `ir.act_server`, and
-`ir_act_report_xml`. Prisma cannot express that inheritance. The rewrite uses a
+Odoo's action models use PostgreSQL inheritance: `ir.actions.actions` uses the
+physical table `ir_actions` and is the parent of `ir.act_window`, `ir.act_url`,
+`ir.act_client`, `ir.act_server`, and `ir_act_report_xml`. Prisma cannot
+express that inheritance. The rewrite uses a
 canonical `Action` row plus zero-or-one subtype facet whose primary key is the
 canonical action ID. This preserves one action identity without duplicating
 common parent fields or requiring raw-SQL-only reads.
+
+The parent table name is declared in
+`odoo-old/odoo/addons/base/models/ir_actions.py:54-58` at source commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b` and was observed in the isolated
+PostgreSQL 17 `stock` reference profile.
 
 | Odoo model or relation            | Rewrite model              | Mapped fields                                                                                                                                                                                      | Deferred                                                                                                                        |
 | --------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

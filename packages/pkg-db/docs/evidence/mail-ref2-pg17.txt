@@ -1,0 +1,334 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+         name          | latest_version 
+-----------------------+----------------
+ api_doc               | 20.0.1.0
+ auth_passkey          | 20.0.1.1
+ auth_signup           | 20.0.1.0
+ auth_totp             | 20.0.1.0
+ auth_totp_mail        | 20.0.1.0
+ base                  | 20.0.1.3
+ base_import           | 20.0.2.0
+ base_import_module    | 20.0.1.0
+ base_install_request  | 20.0.1.0
+ base_report_wkhtmltox | 20.0.1.0
+ base_setup            | 20.0.1.0
+ bus                   | 20.0.1.0
+ google_gmail          | 20.0.1.2
+ html_editor           | 20.0.1.0
+ iap                   | 20.0.1.1
+ iap_mail              | 20.0.1.0
+ mail                  | 20.0.1.19
+ mail_bot              | 20.0.1.2
+ microsoft_outlook     | 20.0.1.1
+ mysubscription        | 20.0.1.0
+ partner_autocomplete  | 20.0.1.1
+ phone_validation      | 20.0.2.1
+ privacy_lookup        | 20.0.1.0
+ rpc                   | 20.0.1.0
+ sms                   | 20.0.3.0
+ web                   | 20.0.1.0
+ web_tour              | 20.0.1.0
+ web_unsplash          | 20.0.1.1
+(28 rows)
+
+=== REGISTRY FIELDS ===
+       model        |          name           |       ttype        |          relation           | store | required | readonly 
+--------------------+-------------------------+--------------------+-----------------------------+-------+----------+----------
+ mail.activity      | active                  | boolean            |                             | t     | f        | f
+ mail.activity      | activity_category       | selection          |                             | f     | f        | t
+ mail.activity      | activity_decoration     | selection          |                             | f     | f        | t
+ mail.activity      | activity_plan_id        | many2one           | mail.activity.plan          | t     | f        | f
+ mail.activity      | activity_template_id    | many2one           | mail.activity.plan.template | t     | f        | f
+ mail.activity      | activity_type_id        | many2one           | mail.activity.type          | t     | f        | f
+ mail.activity      | attachment_ids          | many2many          | ir.attachment               | t     | f        | f
+ mail.activity      | automated               | boolean            |                             | t     | f        | t
+ mail.activity      | can_write               | boolean            |                             | f     | f        | t
+ mail.activity      | create_date             | datetime           |                             | t     | f        | t
+ mail.activity      | create_uid              | many2one           | res.users                   | t     | f        | t
+ mail.activity      | date_deadline           | date               |                             | t     | t        | f
+ mail.activity      | date_done               | date               |                             | t     | f        | t
+ mail.activity      | display_name            | char               |                             | f     | f        | t
+ mail.activity      | feedback                | text               |                             | t     | f        | f
+ mail.activity      | icon                    | char               |                             | f     | f        | t
+ mail.activity      | id                      | integer            |                             | t     | f        | t
+ mail.activity      | mail_template_ids       | many2many          | mail.template               | f     | f        | t
+ mail.activity      | note                    | html               |                             | t     | f        | f
+ mail.activity      | phone                   | char               |                             | t     | f        | f
+ mail.activity      | res_access_create       | boolean            |                             | f     | f        | t
+ mail.activity      | res_access_read         | boolean            |                             | f     | f        | t
+ mail.activity      | res_access_unlink       | boolean            |                             | f     | f        | t
+ mail.activity      | res_access_write        | boolean            |                             | f     | f        | t
+ mail.activity      | res_id                  | many2one_reference |                             | t     | f        | f
+ mail.activity      | res_model               | char               |                             | t     | f        | t
+ mail.activity      | res_model_id            | many2one           | ir.model                    | t     | f        | f
+ mail.activity      | res_model_name          | char               |                             | f     | f        | t
+ mail.activity      | res_name                | char               |                             | t     | f        | t
+ mail.activity      | role_id                 | many2one           | res.role                    | t     | f        | f
+ mail.activity      | state                   | selection          |                             | f     | f        | t
+ mail.activity      | summary                 | char               |                             | t     | f        | f
+ mail.activity      | technical_usage         | selection          |                             | t     | f        | t
+ mail.activity      | user_id                 | many2one           | res.users                   | t     | f        | f
+ mail.activity      | user_tz                 | selection          |                             | t     | f        | t
+ mail.activity      | write_date              | datetime           |                             | t     | f        | t
+ mail.activity      | write_uid               | many2one           | res.users                   | t     | f        | t
+ mail.activity.type | active                  | boolean            |                             | t     | f        | f
+ mail.activity.type | category                | selection          |                             | t     | f        | f
+ mail.activity.type | create_date             | datetime           |                             | t     | f        | t
+ mail.activity.type | create_uid              | many2one           | res.users                   | t     | f        | f
+ mail.activity.type | decoration_type         | selection          |                             | t     | f        | f
+ mail.activity.type | default_note            | html               |                             | t     | f        | f
+ mail.activity.type | default_role_id         | many2one           | res.role                    | t     | f        | f
+ mail.activity.type | default_user_id         | many2one           | res.users                   | t     | f        | f
+ mail.activity.type | delay_count             | integer            |                             | t     | f        | f
+ mail.activity.type | delay_from              | selection          |                             | t     | t        | f
+ mail.activity.type | delay_label             | char               |                             | f     | f        | t
+ mail.activity.type | delay_unit              | selection          |                             | t     | t        | f
+ mail.activity.type | display_name            | char               |                             | f     | f        | t
+ mail.activity.type | icon                    | char               |                             | t     | f        | f
+ mail.activity.type | id                      | integer            |                             | t     | f        | t
+ mail.activity.type | initial_res_model       | selection          |                             | f     | f        | t
+ mail.activity.type | kpi_provider_visibility | selection          |                             | t     | f        | f
+ mail.activity.type | mail_template_ids       | many2many          | mail.template               | t     | f        | f
+ mail.activity.type | name                    | char               |                             | t     | t        | f
+ mail.activity.type | previous_type_ids       | many2many          | mail.activity.type          | t     | f        | f
+ mail.activity.type | res_model               | selection          |                             | t     | f        | f
+ mail.activity.type | res_model_change        | boolean            |                             | f     | f        | f
+ mail.activity.type | sequence                | integer            |                             | t     | f        | f
+ mail.activity.type | suggested_next_type_id  | many2one           | mail.activity.type          | t     | f        | f
+ mail.activity.type | summary                 | char               |                             | t     | f        | f
+ mail.activity.type | write_date              | datetime           |                             | t     | f        | t
+ mail.activity.type | write_uid               | many2one           | res.users                   | t     | f        | t
+ mail.notification  | author_id               | many2one           | res.partner                 | t     | f        | f
+ mail.notification  | display_name            | char               |                             | f     | f        | t
+ mail.notification  | failure_reason          | text               |                             | t     | f        | f
+ mail.notification  | failure_type            | selection          |                             | t     | f        | f
+ mail.notification  | id                      | integer            |                             | t     | f        | t
+ mail.notification  | is_read                 | boolean            |                             | t     | f        | f
+ mail.notification  | mail_email_address      | char               |                             | t     | f        | f
+ mail.notification  | mail_mail_id            | many2one           | mail.mail                   | t     | f        | f
+ mail.notification  | mail_message_id         | many2one           | mail.message                | t     | t        | f
+ mail.notification  | notification_status     | selection          |                             | t     | f        | f
+ mail.notification  | notification_type       | selection          |                             | t     | t        | f
+ mail.notification  | read_date               | datetime           |                             | t     | f        | f
+ mail.notification  | res_partner_id          | many2one           | res.partner                 | t     | f        | f
+ mail.notification  | sms_id                  | many2one           | sms.sms                     | f     | f        | t
+ mail.notification  | sms_id_int              | integer            |                             | t     | f        | f
+ mail.notification  | sms_number              | char               |                             | t     | f        | f
+ mail.notification  | sms_tracker_ids         | one2many           | sms.tracker                 | t     | f        | f
+ res.role           | active                  | boolean            |                             | t     | f        | f
+ res.role           | create_date             | datetime           |                             | t     | f        | t
+ res.role           | create_uid              | many2one           | res.users                   | t     | f        | t
+ res.role           | display_name            | char               |                             | f     | f        | t
+ res.role           | id                      | integer            |                             | t     | f        | t
+ res.role           | name                    | char               |                             | t     | t        | f
+ res.role           | user_ids                | many2many          | res.users                   | t     | f        | f
+ res.role           | user_ids_count          | integer            |                             | f     | f        | t
+ res.role           | write_date              | datetime           |                             | t     | f        | t
+ res.role           | write_uid               | many2one           | res.users                   | t     | f        | t
+(91 rows)
+
+=== COLUMNS ===
+              table_name              |       column_name       |          data_type          | is_nullable |                 column_default                 
+--------------------------------------+-------------------------+-----------------------------+-------------+------------------------------------------------
+ activity_attachment_rel              | activity_id             | integer                     | NO          | 
+ activity_attachment_rel              | attachment_id           | integer                     | NO          | 
+ mail_activity                        | id                      | integer                     | NO          | nextval('mail_activity_id_seq'::regclass)
+ mail_activity                        | res_model_id            | integer                     | YES         | 
+ mail_activity                        | res_id                  | integer                     | YES         | 
+ mail_activity                        | activity_type_id        | integer                     | YES         | 
+ mail_activity                        | activity_plan_id        | integer                     | YES         | 
+ mail_activity                        | activity_template_id    | integer                     | YES         | 
+ mail_activity                        | user_id                 | integer                     | YES         | 
+ mail_activity                        | role_id                 | integer                     | YES         | 
+ mail_activity                        | create_uid              | integer                     | YES         | 
+ mail_activity                        | write_uid               | integer                     | YES         | 
+ mail_activity                        | res_model               | character varying           | YES         | 
+ mail_activity                        | res_name                | character varying           | YES         | 
+ mail_activity                        | phone                   | character varying           | YES         | 
+ mail_activity                        | summary                 | character varying           | YES         | 
+ mail_activity                        | technical_usage         | character varying           | YES         | 
+ mail_activity                        | user_tz                 | character varying           | YES         | 
+ mail_activity                        | date_deadline           | date                        | NO          | 
+ mail_activity                        | date_done               | date                        | YES         | 
+ mail_activity                        | note                    | text                        | YES         | 
+ mail_activity                        | feedback                | text                        | YES         | 
+ mail_activity                        | automated               | boolean                     | YES         | 
+ mail_activity                        | active                  | boolean                     | YES         | 
+ mail_activity                        | create_date             | timestamp without time zone | YES         | 
+ mail_activity                        | write_date              | timestamp without time zone | YES         | 
+ mail_activity_rel                    | recommended_id          | integer                     | NO          | 
+ mail_activity_rel                    | activity_id             | integer                     | NO          | 
+ mail_activity_type                   | id                      | integer                     | NO          | nextval('mail_activity_type_id_seq'::regclass)
+ mail_activity_type                   | sequence                | integer                     | YES         | 
+ mail_activity_type                   | create_uid              | integer                     | YES         | 
+ mail_activity_type                   | delay_count             | integer                     | YES         | 
+ mail_activity_type                   | suggested_next_type_id  | integer                     | YES         | 
+ mail_activity_type                   | default_user_id         | integer                     | YES         | 
+ mail_activity_type                   | default_role_id         | integer                     | YES         | 
+ mail_activity_type                   | write_uid               | integer                     | YES         | 
+ mail_activity_type                   | delay_unit              | character varying           | NO          | 
+ mail_activity_type                   | delay_from              | character varying           | NO          | 
+ mail_activity_type                   | icon                    | character varying           | YES         | 
+ mail_activity_type                   | decoration_type         | character varying           | YES         | 
+ mail_activity_type                   | res_model               | character varying           | YES         | 
+ mail_activity_type                   | category                | character varying           | YES         | 
+ mail_activity_type                   | kpi_provider_visibility | character varying           | YES         | 
+ mail_activity_type                   | name                    | jsonb                       | NO          | 
+ mail_activity_type                   | summary                 | jsonb                       | YES         | 
+ mail_activity_type                   | default_note            | jsonb                       | YES         | 
+ mail_activity_type                   | active                  | boolean                     | YES         | 
+ mail_activity_type                   | create_date             | timestamp without time zone | YES         | 
+ mail_activity_type                   | write_date              | timestamp without time zone | YES         | 
+ mail_activity_type_mail_template_rel | mail_activity_type_id   | integer                     | NO          | 
+ mail_activity_type_mail_template_rel | mail_template_id        | integer                     | NO          | 
+ mail_notification                    | id                      | integer                     | NO          | nextval('mail_notification_id_seq'::regclass)
+ mail_notification                    | author_id               | integer                     | YES         | 
+ mail_notification                    | mail_message_id         | integer                     | NO          | 
+ mail_notification                    | mail_mail_id            | integer                     | YES         | 
+ mail_notification                    | res_partner_id          | integer                     | YES         | 
+ mail_notification                    | mail_email_address      | character varying           | YES         | 
+ mail_notification                    | notification_type       | character varying           | NO          | 
+ mail_notification                    | notification_status     | character varying           | YES         | 
+ mail_notification                    | failure_type            | character varying           | YES         | 
+ mail_notification                    | failure_reason          | text                        | YES         | 
+ mail_notification                    | is_read                 | boolean                     | YES         | 
+ mail_notification                    | read_date               | timestamp without time zone | YES         | 
+ mail_notification                    | sms_id_int              | integer                     | YES         | 
+ mail_notification                    | sms_number              | character varying           | YES         | 
+ res_role                             | id                      | integer                     | NO          | nextval('res_role_id_seq'::regclass)
+ res_role                             | create_uid              | integer                     | YES         | 
+ res_role                             | write_uid               | integer                     | YES         | 
+ res_role                             | name                    | character varying           | NO          | 
+ res_role                             | active                  | boolean                     | YES         | 
+ res_role                             | create_date             | timestamp without time zone | YES         | 
+ res_role                             | write_date              | timestamp without time zone | YES         | 
+ res_role_res_users_rel               | res_role_id             | integer                     | NO          | 
+ res_role_res_users_rel               | res_users_id            | integer                     | NO          | 
+(74 rows)
+
+=== CONSTRAINTS ===
+              table_name              |                             conname                             |                                                                                                              definition                                                                                                               
+--------------------------------------+-----------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ mail_notification                    | mail_notification_author_id_fkey                                | FOREIGN KEY (author_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ mail_notification                    | mail_notification_mail_mail_id_fkey                             | FOREIGN KEY (mail_mail_id) REFERENCES mail_mail(id) ON DELETE SET NULL
+ mail_notification                    | mail_notification_mail_message_id_fkey                          | FOREIGN KEY (mail_message_id) REFERENCES mail_message(id) ON DELETE CASCADE
+ mail_notification                    | mail_notification_notification_partner_or_email_required        | CHECK ((((notification_type)::text <> 'email'::text) OR (failure_type IS NOT NULL) OR (res_partner_id IS NOT NULL) OR ((COALESCE(mail_email_address, ''::character varying))::text <> ''::text)))
+ mail_notification                    | mail_notification_notification_partner_required                 | CHECK ((((notification_type)::text <> 'inbox'::text) OR (res_partner_id IS NOT NULL)))
+ mail_notification                    | mail_notification_pkey                                          | PRIMARY KEY (id)
+ mail_notification                    | mail_notification_res_partner_id_fkey                           | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ mail_activity_type                   | mail_activity_type_create_uid_fkey                              | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_activity_type                   | mail_activity_type_default_role_id_fkey                         | FOREIGN KEY (default_role_id) REFERENCES res_role(id) ON DELETE SET NULL
+ mail_activity_type                   | mail_activity_type_default_user_id_fkey                         | FOREIGN KEY (default_user_id) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_activity_type                   | mail_activity_type_pkey                                         | PRIMARY KEY (id)
+ mail_activity_type                   | mail_activity_type_suggested_next_type_id_fkey                  | FOREIGN KEY (suggested_next_type_id) REFERENCES mail_activity_type(id) ON DELETE SET NULL
+ mail_activity_type                   | mail_activity_type_write_uid_fkey                               | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_activity_rel                    | mail_activity_rel_activity_id_fkey                              | FOREIGN KEY (activity_id) REFERENCES mail_activity_type(id) ON DELETE CASCADE
+ mail_activity_rel                    | mail_activity_rel_pkey                                          | PRIMARY KEY (recommended_id, activity_id)
+ mail_activity_rel                    | mail_activity_rel_recommended_id_fkey                           | FOREIGN KEY (recommended_id) REFERENCES mail_activity_type(id) ON DELETE CASCADE
+ mail_activity_type_mail_template_rel | mail_activity_type_mail_template_rel_mail_activity_type_id_fkey | FOREIGN KEY (mail_activity_type_id) REFERENCES mail_activity_type(id) ON DELETE CASCADE
+ mail_activity_type_mail_template_rel | mail_activity_type_mail_template_rel_mail_template_id_fkey      | FOREIGN KEY (mail_template_id) REFERENCES mail_template(id) ON DELETE CASCADE
+ mail_activity_type_mail_template_rel | mail_activity_type_mail_template_rel_pkey                       | PRIMARY KEY (mail_activity_type_id, mail_template_id)
+ mail_activity                        | mail_activity_activity_plan_id_fkey                             | FOREIGN KEY (activity_plan_id) REFERENCES mail_activity_plan(id) ON DELETE SET NULL
+ mail_activity                        | mail_activity_activity_template_id_fkey                         | FOREIGN KEY (activity_template_id) REFERENCES mail_activity_plan_template(id) ON DELETE SET NULL
+ mail_activity                        | mail_activity_activity_type_id_fkey                             | FOREIGN KEY (activity_type_id) REFERENCES mail_activity_type(id) ON DELETE RESTRICT
+ mail_activity                        | mail_activity_check_res_id_is_set_if_model                      | CHECK (((((COALESCE(res_model, ''::character varying))::text <> ''::text) AND ((res_id IS NOT NULL) AND (res_id <> 0))) OR (((COALESCE(res_model, ''::character varying))::text = ''::text) AND ((res_id IS NULL) OR (res_id = 0)))))
+ mail_activity                        | mail_activity_check_user_id_is_set_if_model                     | CHECK ((((COALESCE(res_model, ''::character varying))::text <> ''::text) OR (user_id IS NOT NULL)))
+ mail_activity                        | mail_activity_create_uid_fkey                                   | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_activity                        | mail_activity_pkey                                              | PRIMARY KEY (id)
+ mail_activity                        | mail_activity_res_model_id_fkey                                 | FOREIGN KEY (res_model_id) REFERENCES ir_model(id) ON DELETE CASCADE
+ mail_activity                        | mail_activity_role_id_fkey                                      | FOREIGN KEY (role_id) REFERENCES res_role(id) ON DELETE SET NULL
+ mail_activity                        | mail_activity_user_id_fkey                                      | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE CASCADE
+ mail_activity                        | mail_activity_write_uid_fkey                                    | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ activity_attachment_rel              | activity_attachment_rel_activity_id_fkey                        | FOREIGN KEY (activity_id) REFERENCES mail_activity(id) ON DELETE CASCADE
+ activity_attachment_rel              | activity_attachment_rel_attachment_id_fkey                      | FOREIGN KEY (attachment_id) REFERENCES ir_attachment(id) ON DELETE CASCADE
+ activity_attachment_rel              | activity_attachment_rel_pkey                                    | PRIMARY KEY (activity_id, attachment_id)
+ res_role                             | res_role_create_uid_fkey                                        | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ res_role                             | res_role_pkey                                                   | PRIMARY KEY (id)
+ res_role                             | res_role_write_uid_fkey                                         | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ res_role_res_users_rel               | res_role_res_users_rel_pkey                                     | PRIMARY KEY (res_role_id, res_users_id)
+ res_role_res_users_rel               | res_role_res_users_rel_res_role_id_fkey                         | FOREIGN KEY (res_role_id) REFERENCES res_role(id) ON DELETE CASCADE
+ res_role_res_users_rel               | res_role_res_users_rel_res_users_id_fkey                        | FOREIGN KEY (res_users_id) REFERENCES res_users(id) ON DELETE CASCADE
+(39 rows)
+
+=== INDEXES ===
+              tablename               |                            indexname                            |                                                                                                                                indexdef                                                                                                                                
+--------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ activity_attachment_rel              | activity_attachment_rel_attachment_id_activity_id_idx           | CREATE INDEX activity_attachment_rel_attachment_id_activity_id_idx ON public.activity_attachment_rel USING btree (attachment_id, activity_id)
+ activity_attachment_rel              | activity_attachment_rel_pkey                                    | CREATE UNIQUE INDEX activity_attachment_rel_pkey ON public.activity_attachment_rel USING btree (activity_id, attachment_id)
+ mail_activity                        | mail_activity__activity_template_id_index                       | CREATE INDEX mail_activity__activity_template_id_index ON public.mail_activity USING btree (activity_template_id) WHERE (activity_template_id IS NOT NULL)
+ mail_activity                        | mail_activity__activity_type_id_index                           | CREATE INDEX mail_activity__activity_type_id_index ON public.mail_activity USING btree (activity_type_id) WHERE (activity_type_id IS NOT NULL)
+ mail_activity                        | mail_activity__date_deadline_index                              | CREATE INDEX mail_activity__date_deadline_index ON public.mail_activity USING btree (date_deadline)
+ mail_activity                        | mail_activity__res_id_index                                     | CREATE INDEX mail_activity__res_id_index ON public.mail_activity USING btree (res_id)
+ mail_activity                        | mail_activity__res_model_id_index                               | CREATE INDEX mail_activity__res_model_id_index ON public.mail_activity USING btree (res_model_id)
+ mail_activity                        | mail_activity__res_model_index                                  | CREATE INDEX mail_activity__res_model_index ON public.mail_activity USING btree (res_model)
+ mail_activity                        | mail_activity__role_id_index                                    | CREATE INDEX mail_activity__role_id_index ON public.mail_activity USING btree (role_id) WHERE (role_id IS NOT NULL)
+ mail_activity                        | mail_activity__user_id_index                                    | CREATE INDEX mail_activity__user_id_index ON public.mail_activity USING btree (user_id)
+ mail_activity                        | mail_activity_pkey                                              | CREATE UNIQUE INDEX mail_activity_pkey ON public.mail_activity USING btree (id)
+ mail_activity                        | mail_activity_unassigned_role_idx                               | CREATE INDEX mail_activity_unassigned_role_idx ON public.mail_activity USING btree (role_id) WHERE (user_id IS NULL)
+ mail_activity_rel                    | mail_activity_rel_activity_id_recommended_id_idx                | CREATE INDEX mail_activity_rel_activity_id_recommended_id_idx ON public.mail_activity_rel USING btree (activity_id, recommended_id)
+ mail_activity_rel                    | mail_activity_rel_pkey                                          | CREATE UNIQUE INDEX mail_activity_rel_pkey ON public.mail_activity_rel USING btree (recommended_id, activity_id)
+ mail_activity_type                   | mail_activity_type__create_uid_index                            | CREATE INDEX mail_activity_type__create_uid_index ON public.mail_activity_type USING btree (create_uid)
+ mail_activity_type                   | mail_activity_type_pkey                                         | CREATE UNIQUE INDEX mail_activity_type_pkey ON public.mail_activity_type USING btree (id)
+ mail_activity_type_mail_template_rel | mail_activity_type_mail_templ_mail_template_id_mail_activit_idx | CREATE INDEX mail_activity_type_mail_templ_mail_template_id_mail_activit_idx ON public.mail_activity_type_mail_template_rel USING btree (mail_template_id, mail_activity_type_id)
+ mail_activity_type_mail_template_rel | mail_activity_type_mail_template_rel_pkey                       | CREATE UNIQUE INDEX mail_activity_type_mail_template_rel_pkey ON public.mail_activity_type_mail_template_rel USING btree (mail_activity_type_id, mail_template_id)
+ mail_notification                    | mail_notification__is_read_index                                | CREATE INDEX mail_notification__is_read_index ON public.mail_notification USING btree (is_read)
+ mail_notification                    | mail_notification__mail_mail_id_index                           | CREATE INDEX mail_notification__mail_mail_id_index ON public.mail_notification USING btree (mail_mail_id)
+ mail_notification                    | mail_notification__mail_message_id_index                        | CREATE INDEX mail_notification__mail_message_id_index ON public.mail_notification USING btree (mail_message_id)
+ mail_notification                    | mail_notification__notification_status_index                    | CREATE INDEX mail_notification__notification_status_index ON public.mail_notification USING btree (notification_status)
+ mail_notification                    | mail_notification__notification_type_index                      | CREATE INDEX mail_notification__notification_type_index ON public.mail_notification USING btree (notification_type)
+ mail_notification                    | mail_notification__res_partner_id_index                         | CREATE INDEX mail_notification__res_partner_id_index ON public.mail_notification USING btree (res_partner_id)
+ mail_notification                    | mail_notification__sms_id_int_index                             | CREATE INDEX mail_notification__sms_id_int_index ON public.mail_notification USING btree (sms_id_int) WHERE (sms_id_int IS NOT NULL)
+ mail_notification                    | mail_notification_author_id_notification_status_failure         | CREATE INDEX mail_notification_author_id_notification_status_failure ON public.mail_notification USING btree (author_id, notification_status) WHERE ((notification_status)::text = ANY ((ARRAY['bounce'::character varying, 'exception'::character varying])::text[]))
+ mail_notification                    | mail_notification_pkey                                          | CREATE UNIQUE INDEX mail_notification_pkey ON public.mail_notification USING btree (id)
+ mail_notification                    | mail_notification_res_partner_id_is_read_notification__e5e0b7fb | CREATE INDEX mail_notification_res_partner_id_is_read_notification__e5e0b7fb ON public.mail_notification USING btree (res_partner_id, is_read, notification_status, mail_message_id)
+ mail_notification                    | mail_notification_unique_mail_message_id_res_partner_id_        | CREATE UNIQUE INDEX mail_notification_unique_mail_message_id_res_partner_id_ ON public.mail_notification USING btree (mail_message_id, res_partner_id) WHERE (res_partner_id IS NOT NULL)
+ res_role                             | res_role_pkey                                                   | CREATE UNIQUE INDEX res_role_pkey ON public.res_role USING btree (id)
+ res_role                             | res_role_unique_name                                            | CREATE UNIQUE INDEX res_role_unique_name ON public.res_role USING btree (name)
+ res_role_res_users_rel               | res_role_res_users_rel_pkey                                     | CREATE UNIQUE INDEX res_role_res_users_rel_pkey ON public.res_role_res_users_rel USING btree (res_role_id, res_users_id)
+ res_role_res_users_rel               | res_role_res_users_rel_res_users_id_res_role_id_idx             | CREATE INDEX res_role_res_users_rel_res_users_id_res_role_id_idx ON public.res_role_res_users_rel USING btree (res_users_id, res_role_id)
+(33 rows)
+
+=== FOREIGN KEYS ===
+              table_name              |      column_name       |     foreign_table_name      | foreign_column_name | delete_rule 
+--------------------------------------+------------------------+-----------------------------+---------------------+-------------
+ activity_attachment_rel              | activity_id            | mail_activity               | id                  | CASCADE
+ activity_attachment_rel              | attachment_id          | ir_attachment               | id                  | CASCADE
+ mail_activity                        | activity_plan_id       | mail_activity_plan          | id                  | SET NULL
+ mail_activity                        | activity_template_id   | mail_activity_plan_template | id                  | SET NULL
+ mail_activity                        | activity_type_id       | mail_activity_type          | id                  | RESTRICT
+ mail_activity                        | create_uid             | res_users                   | id                  | SET NULL
+ mail_activity                        | res_model_id           | ir_model                    | id                  | CASCADE
+ mail_activity                        | role_id                | res_role                    | id                  | SET NULL
+ mail_activity                        | user_id                | res_users                   | id                  | CASCADE
+ mail_activity                        | write_uid              | res_users                   | id                  | SET NULL
+ mail_activity_rel                    | activity_id            | mail_activity_type          | id                  | CASCADE
+ mail_activity_rel                    | recommended_id         | mail_activity_type          | id                  | CASCADE
+ mail_activity_type                   | create_uid             | res_users                   | id                  | SET NULL
+ mail_activity_type                   | default_role_id        | res_role                    | id                  | SET NULL
+ mail_activity_type                   | default_user_id        | res_users                   | id                  | SET NULL
+ mail_activity_type                   | suggested_next_type_id | mail_activity_type          | id                  | SET NULL
+ mail_activity_type                   | write_uid              | res_users                   | id                  | SET NULL
+ mail_activity_type_mail_template_rel | mail_activity_type_id  | mail_activity_type          | id                  | CASCADE
+ mail_activity_type_mail_template_rel | mail_template_id       | mail_template               | id                  | CASCADE
+ mail_notification                    | author_id              | res_partner                 | id                  | SET NULL
+ mail_notification                    | mail_mail_id           | mail_mail                   | id                  | SET NULL
+ mail_notification                    | mail_message_id        | mail_message                | id                  | CASCADE
+ mail_notification                    | res_partner_id         | res_partner                 | id                  | CASCADE
+ res_role                             | create_uid             | res_users                   | id                  | SET NULL
+ res_role                             | write_uid              | res_users                   | id                  | SET NULL
+ res_role_res_users_rel               | res_role_id            | res_role                    | id                  | CASCADE
+ res_role_res_users_rel               | res_users_id           | res_users                   | id                  | CASCADE
+(27 rows)
+
+=== COUNTS ===
+ count 
+-------
+   227
+(1 row)
+
+ count 
+-------
+  2180
+(1 row)
+

@@ -746,7 +746,9 @@ reparenting retain the unconverted source value as evidence against the child
 and block its scope. An omitted root reference on an attempted promotion is
 recorded as `{"parentRef":null}`; a supplied blank string stays exact.
 Conflicting duplicate source identities retain every distinct proposed parent
-value, with an explicit kind for an omitted root assertion.
+value, with an explicit kind for an omitted root assertion. Distinct blank root
+assertions for the same source identity also retain both raw values and block
+the scope, even though each individual blank asserts a root.
 Later quarantine of the parent invalidates its dependent child checkpoints;
 it does not quarantine the child identity or an unrelated checkpoint. The
 installation lock serializes the operations; deterministic tests cover both
@@ -801,28 +803,56 @@ unchanged. Exact value-and-kind deduplication is performed under the existing
 installation-wide transaction lock. Unlike the old table's indexed constraint,
 the new table has no database-level uniqueness constraint on that unbounded
 text; the guarantee applies to the concrete public operations that take the
-lock, not arbitrary direct SQL. Exact scoped lookups are unmeasured for large
-batches.
+lock, not arbitrary direct SQL. Empty and whitespace-only unresolved values
+are preserved as evidence rather than treated as absent.
 
 Independent reviews found that the initial child candidate could lose evidence
 for a 16 KiB parent value, conflate a literal sentinel with an omitted root, or
 drop an earlier blank variant. The three public-seam regressions were red at
 0 / 3 and green after this change. The follow-up suite also checks concurrent
 identical replay and equal account plan/company values with distinct kinds.
-The legacy probe verifies old evidence still blocks and invalidates its
-checkpoint in a rollback-only owned-fixture transaction. Evidence is in
+Evidence is in
 `packages/addon-analytic/tests/migration-parent-evidence.integration.ts` and
-`packages/pkg-db/tests/migration-catalog.integration.ts`. The upgrade test
-`packages/pkg-db/tests/typed-evidence-upgrade.integration.ts` replays the
-previous history in a separate schema, inserts synthetic old evidence and a
-checkpoint, applies the new migration, and verifies the old rows remain intact.
+`packages/addon-analytic/tests/migration-evidence-review.integration.ts`. The
+owned upgrade fixture replays the 32 earlier migration SQL files, inserts
+synthetic legacy evidence and a checkpoint, then applies the next two migration
+files. `packages/pkg-db/tests/legacy-public-upgrade.integration.ts` verifies the
+upgraded untyped row blocks the public migration operation and invalidates its
+old checkpoint. It does not test the Prisma migration ledger; a separate owned
+fresh deployment and drift check covers the current migration sequence.
+
+### Wide migration keys and evidence batches (M1/M2 partial)
+
+Additive migration `20261129040000_wide_migration_keys` replaces the tracer's
+full text-key B-tree indexes with partial indexes. The partial indexes retain
+database uniqueness when the indexed text totals at most 2,000 bytes. Longer
+source identities, installations, scopes, and batch keys stay exact in their
+columns; named fixture operations compare them under the installation-wide
+transaction lock. For keys outside the partial indexes, uniqueness is an
+application guarantee of these operations, not a database constraint. Direct
+SQL or a writer that bypasses the lock can create duplicate long keys; this
+design is not approved for a production importer.
+
+The old untyped evidence table and all 33 prior migration files stay unchanged.
+Distinct parent proposals are collected once per source identity; evidence is
+deduplicated by complete value and kind and inserted in bounded groups inside
+the same transaction. No hash or truncation substitutes for source text.
+Public-seam regressions first reproduced PostgreSQL index-size errors for a
+16 KiB scope and source ID, the rejection of empty evidence, completion for
+distinct blank root assertions, and transaction timeout for large conflicting
+batches. Tests now cover 10,000 distinct parent proposals and replay, 20,000
+repeated proposals, concurrent wide-key replays, both plan and account identity,
+and checkpoint invalidation. Larger loads and production throughput remain
+unmeasured. An execution error is a failed run; a prior checkpoint alone does
+not prove that a later failed attempt or cutover is complete.
 
 Under Bun `1.4.6-canary.1+618c2546e`, the analytic integration suite passed
-141 / 141 with 637 assertions in 20 files; the database integration suite
-passed 161 / 161 with 812 assertions in 52 files. All 33 migrations deployed to
-an owned PG19 fixture and schema drift exited 0; the previous 32 migration files
-remain unchanged. Format, lint, and uncached typecheck passed. No real data was
-migrated and CI for this follow-up has not been observed.
+152 / 152 with 683 assertions in 22 files, and the database integration suite
+passed 160 / 160 with 778 assertions in 52 files. All 34 migrations deployed on
+an owned disposable PG19 fixture and schema drift exited 0. Format, lint,
+boundaries, uncached typecheck, unit tests, and build passed. CI for this
+follow-up has not been observed. No real data was migrated. M1 and M2 remain
+partial; production import, executor-crash recovery, and cutover remain blocked.
 
 ## Approved target differences
 

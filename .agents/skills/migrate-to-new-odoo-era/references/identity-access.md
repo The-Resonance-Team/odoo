@@ -128,6 +128,9 @@ New typed evidence distinguishes omitted roots, literal parents, account plan
 and company references, and general source values. The original untyped rows
 remain unchanged and blocking; their missing kind is not inferred. Exact values
 are deduplicated under the installation lock without indexing the raw text.
+Empty and whitespace-only unresolved values remain evidence. Long identity
+keys use the fixture's locked exact comparisons; database uniqueness is partial,
+so this is not a production identity-mapping design. See `docs/DIFF.md`.
 
 Migration metadata and source strings containing zero bytes or unpaired
 surrogates are refused before a database write with static diagnostics. They

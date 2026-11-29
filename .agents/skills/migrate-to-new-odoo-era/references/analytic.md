@@ -134,7 +134,8 @@ Missing or foreign parents, a parent first seen in the same batch, deeper
 hierarchy, reparenting, and conflicting duplicate parent values retain typed
 source evidence and block the affected child scope. An omitted root assertion
 and an identical literal parent string remain distinct. Late parent quarantine
-invalidates dependent child checkpoints, not independent ones. The account tracer still
+invalidates dependent child checkpoints, not independent ones. Distinct blank
+root assertions for one identity are also retained and block the scope. The account tracer still
 quarantines child-plan references until ancestor dependencies are implemented.
 The parent FK is `RESTRICT`, unlike Odoo's cascade; no delete or reparent parity
 is claimed. See the child tracer entry and named tests in `docs/DIFF.md`.

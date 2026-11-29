@@ -70,8 +70,8 @@ export async function enforceMigrationVersions(
   }
 
   const scopeKey = { sourceInstallation: installation, scope };
-  const scriptDescriptor = await raw.migrationRunDescriptor.findUnique({
-    where: { migration_run_descriptor_key: scopeKey },
+  const scriptDescriptor = await raw.migrationRunDescriptor.findFirst({
+    where: scopeKey,
   });
   if (scriptDescriptor && scriptDescriptor.scriptVersion !== source.scriptVersion) {
     throw new MigrationVerificationRequiredError('script version changed for this scope');
@@ -113,14 +113,12 @@ export async function discoverMigrationEvidence(
     select: { id: true },
   });
   const unresolvedIdentities = [
-    ...evidence.map((row) => ({
-      sourceModel: row.sourceModel,
-      sourceRecordId: row.sourceRecordId,
-    })),
-    ...newEvidence.map((row) => ({
-      sourceModel: row.sourceModel,
-      sourceRecordId: row.sourceRecordId,
-    })),
+    ...new Map(
+      [...evidence, ...newEvidence].map((row) => [
+        identityKey(row),
+        { sourceModel: row.sourceModel, sourceRecordId: row.sourceRecordId },
+      ]),
+    ).values(),
   ];
   const identityScopes = new Map<string, { identity: Identity; scopes: Set<string> }>();
   const addAffected = (identity: Identity, affected: string) => {
@@ -145,28 +143,6 @@ export async function discoverMigrationEvidence(
     unresolvedIdentities,
     blocked: evidence.length > 0 || newEvidence.length > 0 || recordedBlock !== null,
   };
-}
-
-export async function persistMigrationEvidence(
-  raw: MigrationTx,
-  installation: string,
-  newEvidence: readonly EvidenceRow[],
-): Promise<void> {
-  // Both callers hold the installation transaction lock before discovery.
-  // Exact comparisons avoid indexing or truncating unbounded source text.
-  await newEvidence.reduce(async (previous, row) => {
-    await previous;
-    const data = {
-      ...row,
-      sourceInstallation: installation,
-      sourceKind: row.sourceKind ?? 'source-value',
-    };
-    const existing = await raw.migrationTypedEvidence.findFirst({
-      where: data,
-      select: { id: true },
-    });
-    if (!existing) await raw.migrationTypedEvidence.create({ data });
-  }, Promise.resolve());
 }
 
 /**
@@ -215,8 +191,15 @@ export async function invalidateMigrationCheckpoints(
     })),
   );
   if (blockedRows.length > 0) {
+    const existing = await raw.migrationBlockedScope.findMany({
+      where: { sourceInstallation: installation },
+      select: { scope: true, sourceModel: true, sourceRecordId: true },
+    });
+    const key = (row: { scope: string; sourceModel: string; sourceRecordId: string }) =>
+      JSON.stringify([row.scope, row.sourceModel, row.sourceRecordId]);
+    const existingKeys = new Set(existing.map(key));
     await raw.migrationBlockedScope.createMany({
-      data: blockedRows,
+      data: blockedRows.filter((row) => !existingKeys.has(key(row))),
       skipDuplicates: true,
     });
   }

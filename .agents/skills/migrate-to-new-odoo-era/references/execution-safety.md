@@ -140,6 +140,12 @@ never makes the blocked scope or the cutover complete. A finer-grained lock need
 measured need and must preserve the safety invariant; issue #30 tracks it and
 none exists.
 
+The tracer's migration-key B-tree indexes cover only keys within the byte
+threshold in `docs/DIFF.md`. Outside that threshold, the concrete fixture
+operations check exact keys under the installation lock. Other writers can
+create duplicates and are not approved. A transaction error is a failed run:
+do not infer current completion from a surviving earlier checkpoint.
+
 There is no public or general fixture handoff and no recovery from a parent or
 database-executor crash. A test-owned IPC harness demonstrates one narrow case:
 a static child sends source/batch data (bigint ids as decimal strings), the

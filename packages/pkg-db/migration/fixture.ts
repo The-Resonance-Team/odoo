@@ -121,8 +121,7 @@ async function ensureReady(containerId: string): Promise<void> {
   throw new MigrationPreflightError('owned fixture did not become ready');
 }
 
-/** Create a uniquely named and labeled PG19 fixture. Never reuses a container. */
-export async function createMigrationFixture(): Promise<FixtureGrant> {
+async function createFixture(migrate: boolean): Promise<FixtureGrant> {
   assertLocalDockerDaemon();
   if (!dockerOk(['info'])) throw new MigrationPreflightError('Docker is required for fixtures');
   const name = `odoo-migration-${process.pid}-${randomUUID().slice(0, 8)}`;
@@ -174,7 +173,7 @@ export async function createMigrationFixture(): Promise<FixtureGrant> {
     const port = parsePort(docker(['port', containerId, '5432/tcp']));
     const database = DATABASE_NAME;
     await createDatabase(database, '127.0.0.1', port, FIXTURE_PASSWORD);
-    applyMigrations(database, '127.0.0.1', port, FIXTURE_PASSWORD);
+    if (migrate) applyMigrations(database, '127.0.0.1', port, FIXTURE_PASSWORD);
     const client = makeClient({
       database,
       host: '127.0.0.1',
@@ -194,6 +193,16 @@ export async function createMigrationFixture(): Promise<FixtureGrant> {
     removeOnFailure();
     throw error;
   }
+}
+
+/** Create a uniquely named and labeled PG19 fixture. Never reuses a container. */
+export async function createMigrationFixture(): Promise<FixtureGrant> {
+  return createFixture(true);
+}
+
+/** Internal bootstrap for the fixed legacy-upgrade fixture. */
+export async function createEmptyMigrationFixture(): Promise<FixtureGrant> {
+  return createFixture(false);
 }
 
 /**

@@ -3,7 +3,6 @@ import {
   enforceMigrationVersions,
   invalidateMigrationCheckpoints,
   identityKey,
-  persistMigrationEvidence,
 } from './checkpoint';
 import type { EvidenceRow, Identity } from './checkpoint';
 import type {
@@ -16,6 +15,7 @@ import {
   MigrationConflictError,
   MigrationVerificationRequiredError,
 } from './errors';
+import { distinctEvidence, persistMigrationEvidence } from './evidence-write';
 import { getOwnedClient } from './fixture';
 import type { FixtureGrant } from './fixture';
 import { preflight } from './preflight';
@@ -57,8 +57,8 @@ export async function commitAnalyticAccountBatch(
 
     const scopeKey = { sourceInstallation: installation, scope };
     const checkpointKey = { ...scopeKey, batchKey: request.batch.batchKey };
-    const checkpoint = await raw.migrationCheckpoint.findUnique({
-      where: { migration_checkpoint_key: checkpointKey },
+    const checkpoint = await raw.migrationCheckpoint.findFirst({
+      where: checkpointKey,
     });
 
     // Resolve plan references by source identity only. An equal number never
@@ -142,18 +142,13 @@ export async function commitAnalyticAccountBatch(
       }
     });
 
-    const state = await discoverMigrationEvidence(
-      raw,
-      installation,
-      scope,
-      identities,
-      newEvidence,
-    );
+    const evidence = distinctEvidence(newEvidence);
+    const state = await discoverMigrationEvidence(raw, installation, scope, identities, evidence);
     if (!state.blocked && checkpoint && checkpoint.contentHash !== contentHash) {
       throw new MigrationBatchChangedError('completed batch key replayed with different content');
     }
 
-    await persistMigrationEvidence(raw, installation, newEvidence);
+    await persistMigrationEvidence(raw, installation, evidence);
     if (state.blocked) {
       await invalidateMigrationCheckpoints(raw, installation, scope, state);
       return { mappings: [], checkpoint: null, blockedScopes: [scope] };
@@ -168,13 +163,11 @@ export async function commitAnalyticAccountBatch(
       if (!planMapping) {
         throw new MigrationVerificationRequiredError('source plan is not mapped');
       }
-      const existing = await raw.migrationAccountMapping.findUnique({
+      const existing = await raw.migrationAccountMapping.findFirst({
         where: {
-          migration_account_identity_key: {
-            sourceInstallation: installation,
-            sourceModel: item.model,
-            sourceRecordId: item.recordId,
-          },
+          sourceInstallation: installation,
+          sourceModel: item.model,
+          sourceRecordId: item.recordId,
         },
       });
       if (existing) {

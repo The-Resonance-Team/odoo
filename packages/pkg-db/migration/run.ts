@@ -3,7 +3,6 @@ import {
   enforceMigrationVersions,
   invalidateMigrationCheckpoints,
   identityKey,
-  persistMigrationEvidence,
 } from './checkpoint';
 import type { EvidenceRow } from './checkpoint';
 import type { MigrationMapping, MigrationRequest, MigrationResult } from './contract';
@@ -12,6 +11,7 @@ import {
   MigrationConflictError,
   MigrationVerificationRequiredError,
 } from './errors';
+import { distinctEvidence, persistMigrationEvidence } from './evidence-write';
 import { getOwnedClient } from './fixture';
 import type { FixtureGrant } from './fixture';
 import { preflight } from './preflight';
@@ -46,8 +46,8 @@ export async function commitAnalyticPlanBatch(
 
     const scopeKey = { sourceInstallation: installation, scope };
     const checkpointKey = { ...scopeKey, batchKey: request.batch.batchKey };
-    const checkpoint = await raw.migrationCheckpoint.findUnique({
-      where: { migration_checkpoint_key: checkpointKey },
+    const checkpoint = await raw.migrationCheckpoint.findFirst({
+      where: checkpointKey,
     });
 
     const parentRefs = request.batch.items.flatMap((item) =>
@@ -88,63 +88,42 @@ export async function commitAnalyticPlanBatch(
         sourceValue: item.unresolvedSourceValue ?? '',
         scope,
       }));
-    const parentsInBatch = new Map<
-      string,
-      Array<{
-        parentRef: string | null;
-        sourceValue: string;
-        sourceKind: 'plan-root' | 'plan-parent';
-      }>
-    >();
+    const parentsInBatch = new Map<string, Map<string, EvidenceRow>>();
     request.batch.items.forEach((item) => {
       const parentRef = item.parentRef?.trim() ? item.parentRef : null;
       const parent = parentRef === null ? undefined : mappingsBySource.get(parentRef);
       const existing = mappingsBySource.get(item.recordId);
       const sourceValue = item.parentRef ?? JSON.stringify({ parentRef: null });
       const sourceKind = item.parentRef === undefined ? 'plan-root' : 'plan-parent';
-      const previous = parentsInBatch.get(item.recordId) ?? [];
-      const conflictingBatchParent = previous.some((proposal) => proposal.parentRef !== parentRef);
-      if (conflictingBatchParent) {
-        previous.forEach((proposal) => {
-          newEvidence.push({
-            sourceModel: item.model,
-            sourceRecordId: item.recordId,
-            sourceValue: proposal.sourceValue,
-            sourceKind: proposal.sourceKind,
-            scope,
-          });
-        });
-      }
-      previous.push({ parentRef, sourceValue, sourceKind });
-      parentsInBatch.set(item.recordId, previous);
+      const proposal: EvidenceRow = {
+        sourceModel: item.model,
+        sourceRecordId: item.recordId,
+        sourceValue,
+        sourceKind,
+        scope,
+      };
+      const proposals = parentsInBatch.get(item.recordId) ?? new Map<string, EvidenceRow>();
+      proposals.set(JSON.stringify([sourceKind, sourceValue]), proposal);
+      parentsInBatch.set(item.recordId, proposals);
       if (
-        conflictingBatchParent ||
         (parentRef !== null &&
           (!parent || parent.plan.parentId !== null || parentRef === item.recordId)) ||
         (existing && existing.plan.parentId !== (parent?.planId ?? null))
       ) {
-        newEvidence.push({
-          sourceModel: item.model,
-          sourceRecordId: item.recordId,
-          sourceValue,
-          sourceKind,
-          scope,
-        });
+        newEvidence.push(proposal);
       }
     });
-    const state = await discoverMigrationEvidence(
-      raw,
-      installation,
-      scope,
-      identities,
-      newEvidence,
-    );
+    parentsInBatch.forEach((proposals) => {
+      if (proposals.size > 1) proposals.forEach((proposal) => newEvidence.push(proposal));
+    });
+    const evidence = distinctEvidence(newEvidence);
+    const state = await discoverMigrationEvidence(raw, installation, scope, identities, evidence);
 
     if (!state.blocked && checkpoint && checkpoint.contentHash !== contentHash) {
       throw new MigrationBatchChangedError('completed batch key replayed with different content');
     }
 
-    await persistMigrationEvidence(raw, installation, newEvidence);
+    await persistMigrationEvidence(raw, installation, evidence);
     if (state.blocked) {
       await invalidateMigrationCheckpoints(raw, installation, scope, state);
       return { mappings: [], checkpoint: null, blockedScopes: [scope] };
@@ -153,13 +132,11 @@ export async function commitAnalyticPlanBatch(
     const mappings: MigrationMapping[] = [];
     await request.batch.items.reduce(async (previous, item, index) => {
       await previous;
-      const existing = await raw.migrationSourceMapping.findUnique({
+      const existing = await raw.migrationSourceMapping.findFirst({
         where: {
-          migration_legacy_identity_key: {
-            sourceInstallation: installation,
-            sourceModel: item.model,
-            sourceRecordId: item.recordId,
-          },
+          sourceInstallation: installation,
+          sourceModel: item.model,
+          sourceRecordId: item.recordId,
         },
       });
       if (existing) {

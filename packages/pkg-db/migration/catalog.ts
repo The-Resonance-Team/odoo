@@ -1,7 +1,7 @@
 /** Named catalog reads on an owned fixture; no raw SQL exposed. */
 
 import { randomUUID } from 'node:crypto';
-import { countEvidence, probeLegacyEvidence, readEvidenceDetails } from './evidence-catalog';
+import { countEvidence, readEvidenceDetails } from './evidence-catalog';
 import type { EvidenceDetail } from './evidence-catalog';
 import { getOwnedClient, getOwnedDetails } from './fixture';
 import type { FixtureGrant } from './fixture';
@@ -18,11 +18,6 @@ export interface MigrationCatalog {
   checkpointFor(batchKey: string): Promise<{ scriptVersion: string } | null>;
   evidenceFor(scope: string): Promise<Array<{ sourceValue: string }>>;
   evidenceDetailsFor(scope: string): Promise<EvidenceDetail[]>;
-  probeLegacyEvidence(): Promise<{
-    blocked: boolean;
-    checkpointInvalidated: boolean;
-    legacyValue: string | null;
-  }>;
   appliedMigrations(): Promise<string[]>;
   databaseName(): Promise<string>;
   probeForeignKey(): Promise<string>;
@@ -135,10 +130,6 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
     async evidenceDetailsFor(scope) {
       await guard();
       return readEvidenceDetails(db, scope);
-    },
-    async probeLegacyEvidence() {
-      await guard();
-      return probeLegacyEvidence(db);
     },
     async appliedMigrations() {
       await guard();
@@ -254,14 +245,8 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
     },
     async checkpointDependenciesFor(installation, scope, batchKey) {
       await guard();
-      const checkpoint = await db.migrationCheckpoint.findUnique({
-        where: {
-          migration_checkpoint_key: {
-            sourceInstallation: installation,
-            scope,
-            batchKey,
-          },
-        },
+      const checkpoint = await db.migrationCheckpoint.findFirst({
+        where: { sourceInstallation: installation, scope, batchKey },
         select: { id: true },
       });
       if (!checkpoint) return [];

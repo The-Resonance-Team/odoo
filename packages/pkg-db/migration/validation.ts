@@ -86,8 +86,8 @@ export function validateBatch(batch: MigrationBatch): void {
     if (item.parentRef !== undefined && invalidText(item.parentRef)) {
       throw new MigrationValidationError('invalid plan parent reference');
     }
-    if (item.unresolvedSourceValue !== undefined) {
-      requireText(item.unresolvedSourceValue, 'unresolved source value');
+    if (item.unresolvedSourceValue !== undefined && invalidText(item.unresolvedSourceValue)) {
+      throw new MigrationValidationError('unresolved source value is invalid');
     }
   });
 }
@@ -160,8 +160,8 @@ export function validateAccountBatch(batch: MigrationAccountBatch): void {
     ) {
       throw new MigrationValidationError('company reference is absent or ambiguous');
     }
-    if (item.unresolvedSourceValue !== undefined) {
-      requireText(item.unresolvedSourceValue, 'unresolved source value');
+    if (item.unresolvedSourceValue !== undefined && invalidText(item.unresolvedSourceValue)) {
+      throw new MigrationValidationError('unresolved source value is invalid');
     }
   });
 }

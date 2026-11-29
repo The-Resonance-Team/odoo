@@ -30,8 +30,8 @@ model MigrationSourceMapping {
   plan               AnalyticPlan @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   createdAt          DateTime     @default(now()) @db.Timestamp(6) @map("created_at")
 
-  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_legacy_identity_key")
-  @@index([sourceInstallation, sourceModel], name: "migration_source_scope_idx")
+  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_legacy_identity_key", where: raw("octet_length(source_installation) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
+  @@index([sourceInstallation, sourceModel], name: "migration_source_scope_idx", where: raw("octet_length(source_installation) + octet_length(source_model) <= 2000"))
 }
 
 /// A real analytic account row created by the analytic domain owner. The plan
@@ -61,8 +61,8 @@ model MigrationAccountMapping {
   account            AnalyticAccount @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   createdAt          DateTime        @default(now()) @db.Timestamp(6) @map("created_at")
 
-  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_account_identity_key")
-  @@index([sourceInstallation, sourceModel], name: "migration_account_source_scope_idx")
+  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_account_identity_key", where: raw("octet_length(source_installation) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
+  @@index([sourceInstallation, sourceModel], name: "migration_account_source_scope_idx", where: raw("octet_length(source_installation) + octet_length(source_model) <= 2000"))
 }
 
 /// Append-only evidence. Each source value and each affected scope is kept;
@@ -94,7 +94,7 @@ model MigrationTypedEvidence {
   scope              String
   createdAt          DateTime @default(now()) @db.Timestamp(6) @map("created_at")
 
-  @@index([sourceInstallation, scope], name: "migration_typed_scope_idx")
+  @@index([sourceInstallation, scope], name: "migration_typed_scope_idx", where: raw("octet_length(source_installation) + octet_length(scope) <= 2000"))
 }
 
 /// Source version and addon profile fixed for one installation. Script version
@@ -106,7 +106,7 @@ model MigrationSourceVersion {
   sourceVersion     String @map("source_version")
   addonProfile      String @map("addon_profile")
 
-  @@unique([sourceInstallation], name: "migration_source_version_key")
+  @@unique([sourceInstallation], name: "migration_source_version_key", where: raw("octet_length(source_installation) <= 2000"))
 }
 
 /// The script version fixed for one migration source and scope. Every batch
@@ -117,7 +117,7 @@ model MigrationRunDescriptor {
   scope             String
   scriptVersion     String   @map("script_version")
 
-  @@unique([sourceInstallation, scope], name: "migration_run_descriptor_key")
+  @@unique([sourceInstallation, scope], name: "migration_run_descriptor_key", where: raw("octet_length(source_installation) + octet_length(scope) <= 2000"))
 }
 
 /// Durable record that a scope was affected by unresolved evidence. There is
@@ -129,8 +129,8 @@ model MigrationBlockedScope {
   sourceModel       String @map("source_model")
   sourceRecordId    String @map("source_record_id")
 
-  @@unique([sourceInstallation, scope, sourceModel, sourceRecordId], name: "migration_blocked_scope_key")
-  @@index([sourceInstallation, scope], name: "migration_blocked_scope_idx")
+  @@unique([sourceInstallation, scope, sourceModel, sourceRecordId], name: "migration_blocked_scope_key", where: raw("octet_length(source_installation) + octet_length(scope) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
+  @@index([sourceInstallation, scope], name: "migration_blocked_scope_idx", where: raw("octet_length(source_installation) + octet_length(scope) <= 2000"))
 }
 
 /// Durable link from a checkpoint to every legacy identity it claims complete.
@@ -143,8 +143,8 @@ model MigrationCheckpointIdentity {
   sourceModel       String             @map("source_model")
   sourceRecordId    String             @map("source_record_id")
 
-  @@unique([checkpointId, sourceInstallation, sourceModel, sourceRecordId], name: "migration_checkpoint_identity_key")
-  @@index([sourceInstallation, sourceModel, sourceRecordId], name: "migration_checkpoint_identity_idx")
+  @@unique([checkpointId, sourceInstallation, sourceModel, sourceRecordId], name: "migration_checkpoint_identity_key", where: raw("octet_length(source_installation) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
+  @@index([sourceInstallation, sourceModel, sourceRecordId], name: "migration_checkpoint_identity_idx", where: raw("octet_length(source_installation) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
 }
 
 /// A completed batch commits its mappings and this checkpoint atomically.
@@ -161,8 +161,8 @@ model MigrationCheckpoint {
   mappedCount       Int      @map("mapped_count")
   completedAt       DateTime @default(now()) @db.Timestamp(6) @map("completed_at")
 
-  @@unique([sourceInstallation, scope, batchKey], name: "migration_checkpoint_key")
-  @@index([sourceInstallation, scope], name: "migration_checkpoint_scope_idx")
+  @@unique([sourceInstallation, scope, batchKey], name: "migration_checkpoint_key", where: raw("octet_length(source_installation) + octet_length(scope) + octet_length(batch_key) <= 2000"))
+  @@index([sourceInstallation, scope], name: "migration_checkpoint_scope_idx", where: raw("octet_length(source_installation) + octet_length(scope) <= 2000"))
 
   identities MigrationCheckpointIdentity[]
 }

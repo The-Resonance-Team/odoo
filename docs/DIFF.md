@@ -975,10 +975,17 @@ currently contains the exact build. The installer pins that asset id plus the
 archive digest, extracted binary digest
 `b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`, and full
 revision `1.4.6-canary.1+618c2546e`. It refuses any mismatch before adding the
-binary to `GITHUB_PATH`. The mutable canary release remains the upstream source;
-the pin is the immutable asset id and content digests, and CI fails closed if
-upstream replaces or retires that asset. This is CI-only infrastructure; no
-production contract or `packageManager` value changed.
+binary to `GITHUB_PATH`. Those four literals are readonly in the script; no
+`PINNED_BUN_*` environment value can replace the asset id, digests, or revision
+in the CI installation contract. A negative regression supplies hostile override
+values and proves the real asset and revision still govern. Digest and revision
+enforcement is tested with a temporary script copy whose literals are substituted,
+so fake-curl and fake-unzip tests need no mutable production pin values. The
+mutable canary release remains the upstream source; the pin is the immutable asset
+id and content digests, and CI fails closed if upstream replaces or retires that
+asset. The `ci.yml` change filter now includes `.github/scripts/**`; a regression
+checks that an installer-only change still selects the gates job. This is CI-only
+infrastructure; no production contract or `packageManager` value changed.
 
 Status: implemented and locally verified; CI workflow was updated but CI itself
 was not observed. Migration disposition: test-only infrastructure, no real data
@@ -1004,11 +1011,15 @@ owned setup failure, and changed mount state. A fresh runner-like installation
 with `env -i PATH=/usr/local/bin:/usr/bin:/bin` downloaded first-party asset
 `806649343`, verified both digests, wrote a fresh `GITHUB_PATH`, and executed
 both `bun --revision` and `bunx --revision` as
-`1.4.6-canary.1+618c2546e`. The installer creates `bunx` and `bunpm` symlinks;
+`1.4.6-canary.1+618c2546e`. A second fresh install supplied hostile
+`PINNED_BUN_*` values and still installed asset `806649343` at that revision.
+The installer creates `bunx` and `bunpm` symlinks;
 without `bunx`, the clean-PATH `bun run lint` generated-client check was red with
-`prisma generate failed: undefined`, and it became green after the symlinks. Five
-pinned-installer regressions passed 5 / 0, including archive-digest,
-binary-digest, and full-revision refusal.
+`prisma generate failed: undefined`, and it became green after the symlinks. Seven
+pinned-installer and workflow regressions passed 7 / 0 with 35 assertions,
+including hostile environment override refusal, archive-digest and
+binary-digest refusal, full-revision refusal, substituted-literal enforcement,
+and installer-only path-filter selection.
 Limits: other operating systems, real cutover, production import,
 executor-crash recovery, Odoo parity, and CI execution remain unknown or blocked;
 if upstream retires the pinned asset, CI fails closed and needs re-approval.

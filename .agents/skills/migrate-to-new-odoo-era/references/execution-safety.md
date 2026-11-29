@@ -252,9 +252,12 @@ regressions reported 15 pass / 0 fail and 9 pass / 0 fail. The combined
 schema guard, runner, and fixture regressions reported 47 pass / 0 fail. The
 runner removes its owned scratch directory on success and failure. A fresh
 runner-like install verified first-party asset `806649343`, both SHA-256 digests,
-and the full `bun` and `bunx --revision`; five pinned-installer regressions
-passed 5 / 0. The installer creates the `bunx` and `bunpm` symlinks required by
-the CI scripts. CI was updated but not observed.
+and the full `bun` and `bunx --revision`; seven pinned-installer and workflow
+regressions passed 7 / 0. The pin literals are readonly and cannot be replaced by
+ambient `PINNED_BUN_*` values. The installer creates the `bunx` and `bunpm`
+symlinks required by the CI scripts, and the `ci.yml` path filter includes
+`.github/scripts/**` so installer-only changes select the gates job. CI was
+updated but not observed.
 These are synthetic fixtures only. A real write still needs the separately
 approved cutover preflight and a fresh approved target; no cutover is approved.
 

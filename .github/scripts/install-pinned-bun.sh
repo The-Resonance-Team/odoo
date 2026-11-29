@@ -2,10 +2,11 @@
 # Install one exact, first-party Bun build for CI. No mutable version tag.
 set -euo pipefail
 
-asset_id=${PINNED_BUN_ASSET_ID:-806649343}
-zip_sha=${PINNED_BUN_ZIP_SHA256:-72009759babe8da9005b05a477e68434eb8c3efc1b53c7d5bc7c07b0bc806523}
-binary_sha=${PINNED_BUN_BINARY_SHA256:-b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77}
-expected_revision=${PINNED_BUN_REVISION:-1.4.6-canary.1+618c2546e}
+# These literals are the CI contract. Environment values cannot replace them.
+readonly asset_id=806649343
+readonly zip_sha=72009759babe8da9005b05a477e68434eb8c3efc1b53c7d5bc7c07b0bc806523
+readonly binary_sha=b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77
+readonly expected_revision=1.4.6-canary.1+618c2546e
 
 die() {
   printf '%s\n' "$1" >&2

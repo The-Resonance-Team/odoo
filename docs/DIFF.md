@@ -952,8 +952,14 @@ inventory from `package.json`, requires that it equal the on-disk integration
 suite set, excludes exactly the two self-owning fixture suites, and requires the
 remaining 50 suites. It runs deploy, diff, and those 50 suites inside the
 verified container. The two omitted suites run separately in CI through their
-owned fixture seam. No production API changed, no host-published port is used,
+owned fixture seam. The runner removes its owned scratch directory on success
+and failure. No production API changed, no host-published port is used,
 and no fixture grant, database URL, or host endpoint is exposed to a caller.
+
+The migration and comparison fixture inspectors require both `RW=false` and
+`Propagation=rprivate`, matching their requested mounts; fake inspect data with
+shared propagation is refused before database creation. The CI workflow pins
+Bun `1.4.6-canary.1+618c2546e` instead of following the floating canary channel.
 
 Status: implemented and locally verified; CI workflow was updated but CI itself
 was not observed. Migration disposition: test-only infrastructure, no real data
@@ -973,8 +979,11 @@ for rejected recursive mounts, wrong migration counts, incomplete ledgers, and
 untrusted temporary parents in the fake-Docker loops. All 34 `migration.sql`
 files remain byte-for-byte identical to `ce7e95e`; the concatenated sha256 is
 `41a704e5998fab4bf37eeaf37f9ca80e6774eb53eb9d5edc44610daaf9b00dfc` in both
-trees. Limits: other operating systems, real cutover, production import,
-executor-crash recovery, Odoo parity, and CI execution remain unknown or blocked.
+trees. The final follow-up's combined guard, runner and fixture regressions passed
+47 / 47 with 166 assertions; it also verified scratch removal on success,
+owned setup failure, and changed mount state. Limits: other operating systems, real
+cutover, production import, executor-crash recovery, Odoo parity, and CI
+execution remain unknown or blocked.
 
 ## Approved target differences
 

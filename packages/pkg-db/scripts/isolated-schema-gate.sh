@@ -44,6 +44,16 @@ console.log(p);
 ' "${TMPDIR:-/tmp}"
 )
 scratch=$(mktemp -d "$temp_root/odoo-schema-gate.XXXXXXXX")
+cleanup_early() {
+  local previous=$?
+  trap - EXIT
+  if ! rm -rf -- "$scratch"; then
+    printf 'Fixture scratch cleanup failed; directory %s, previous status %s.\n' "$scratch" "$previous" >&2
+    exit 1
+  fi
+  exit "$previous"
+}
+trap cleanup_early EXIT
 
 if [[ "$(dc context show)" != default ]] ||
   [[ "$(dc context inspect default --format '{{.Endpoints.docker.Host}}')" != 'unix:///var/run/docker.sock' ]]; then
@@ -99,15 +109,21 @@ for (const [source, destination] of expected) {
 cleanup() {
   local previous=$?
   trap - EXIT
+  local failure=0
   if verify_owner; then
     if ! dc rm -f "$cid" >/dev/null; then
       printf 'Fixture cleanup failed; container %s, label %s, previous status %s.\n' "$cid" "$label" "$previous" >&2
-      exit 1
+      failure=1
     fi
   else
     printf 'Fixture left untouched; container %s, label %s, previous status %s.\n' "$cid" "$label" "$previous" >&2
-    exit 1
+    failure=1
   fi
+  if ! rm -rf -- "$scratch"; then
+    printf 'Fixture scratch cleanup failed; directory %s, previous status %s.\n' "$scratch" "$previous" >&2
+    failure=1
+  fi
+  if [[ "$failure" -ne 0 ]]; then exit 1; fi
   exit "$previous"
 }
 trap cleanup EXIT

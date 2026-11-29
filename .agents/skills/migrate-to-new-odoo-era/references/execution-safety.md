@@ -244,10 +244,13 @@ in CI. `packages/pkg-db/tests/schema-gate.test.ts` holds fake-Docker regressions
 for temp ownership, default context, migration count, ledger completeness,
 recursive mounts, mount state, test inventory, and CI wiring.
 
-Under pinned Bun `1.4.6-canary.1+618c2546e`, the runner reported 34 migrations,
-`APPLIED_MIGRATIONS 34`, drift 0, and 154 pass / 0 fail in 50 files; the
-separate suites reported 7 pass / 0 fail; the guard and runner regressions
-reported 15 pass / 0 fail and 9 pass / 0 fail. CI was updated but not observed.
+Under pinned Bun `1.4.6-canary.1+618c2546e`, also pinned by the CI workflow, the
+runner reported 34 migrations, `APPLIED_MIGRATIONS 34`, drift 0, and 154 pass /
+0 fail in 50 files; the separate suites reported 7 pass / 0 fail; the guard and
+runner regressions reported 15 pass / 0 fail and 9 pass / 0 fail. The combined
+schema guard, runner, and fixture regressions reported 47 pass / 0 fail. The
+runner removes its owned scratch directory on success and failure. CI was
+updated but not observed.
 These are synthetic fixtures only. A real write still needs the separately
 approved cutover preflight and a fresh approved target; no cutover is approved.
 

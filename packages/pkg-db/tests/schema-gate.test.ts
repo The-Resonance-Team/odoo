@@ -6,6 +6,7 @@ import {
   chmodSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   realpathSync,
   rmSync,
@@ -57,7 +58,7 @@ case "$a" in
         [ "$mode" = propagation ] && propagation=shared
         printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s,"Propagation":"%s"},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":%s,"Propagation":"%s"}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$propagation" "$(cat "$d/fake-bun")" "$rw" "$propagation"
         ;;
-      *) printf '%s|%s|none|{}\\n' ${ID} "$(cat "$d/label")" ;;
+      *) printf '%s|%s|%s|{}\\n' ${ID} "$(cat "$d/label")" "$(cat "$d/network-mode" 2>/dev/null || printf none)" ;;
     esac
     ;;
   exec*)
@@ -126,10 +127,11 @@ test('the schema runner uses the default Docker context and preserves existing t
   try {
     const shared = join(dir, 'shared-temp');
     mkdirSync(shared, { mode: 0o700 });
-    const names = ['deploy.log', 'drift.log', 'files', 'schema-tests.log'];
+    const names = ['deploy.log', 'drift.log', 'files', 'schema-tests.log'].sort();
     for (const name of names) writeFileSync(join(shared, name), 'owned sentinel');
     writeFileSync(join(dir, 'docker'), FAKE_DOCKER, { mode: 0o755 });
     writeFileSync(join(dir, 'mode'), 'matching');
+    writeFileSync(join(dir, 'network-mode'), 'none');
     const child = spawnSync('bash', [GATE], {
       cwd: PACKAGE_ROOT,
       encoding: 'utf8',
@@ -144,11 +146,45 @@ test('the schema runner uses the default Docker context and preserves existing t
     });
     expect(child.status).toBe(0);
     expect(child.stderr).toBe('');
+    expect(readdirSync(shared).sort()).toEqual(names);
     for (const name of names)
       expect(readFileSync(join(shared, name), 'utf8')).toBe('owned sentinel');
     const calls = readFileSync(join(dir, 'calls'), 'utf8').trim().split('\n');
     expect(calls.every((line) => line.startsWith('--context default '))).toBe(true);
     expect(calls.some((line) => line.includes('image inspect'))).toBe(true);
+
+    writeFileSync(join(dir, 'mode'), 'rw');
+    const failed = spawnSync('bash', [GATE], {
+      cwd: PACKAGE_ROOT,
+      encoding: 'utf8',
+      env: {
+        PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
+        HOME: process.env.HOME ?? '',
+        CI: 'true',
+        TMPDIR: shared,
+        FAKE_MIGRATIONS: '34',
+        FAKE_APPLIED: '34|34',
+      },
+    });
+    expect(failed.status).not.toBe(0);
+    expect(readdirSync(shared).sort()).toEqual(names);
+
+    writeFileSync(join(dir, 'network-mode'), 'bridge');
+    const unowned = spawnSync('bash', [GATE], {
+      cwd: PACKAGE_ROOT,
+      encoding: 'utf8',
+      env: {
+        PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
+        HOME: process.env.HOME ?? '',
+        CI: 'true',
+        TMPDIR: shared,
+        FAKE_MIGRATIONS: '34',
+        FAKE_APPLIED: '34|34',
+      },
+    });
+    expect(unowned.status).not.toBe(0);
+    expect(unowned.stderr).toContain('left untouched');
+    expect(readdirSync(shared).sort()).toEqual(names);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -242,4 +278,5 @@ test('CI uses the isolated runner and no host-published PostgreSQL service', () 
     './tests/migration-catalog.integration.ts ./tests/legacy-public-upgrade.integration.ts',
   );
   expect(ci).not.toContain('bun --filter @odoo/pkg-db test:integration');
+  expect(ci).toContain('bun-version: 1.4.6-canary.1+618c2546e');
 });

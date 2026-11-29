@@ -137,8 +137,14 @@ export async function startFixture(): Promise<FixtureServer> {
     ) {
       throw new Error('comparison fixture network is not isolated');
     }
-    const mounts: Array<{ Type: string; Source: string; Destination: string; RW: boolean }> =
-      JSON.parse(dockerOutput(['inspect', containerId, '--format', '{{json .Mounts}}']));
+    const mounts: Array<{
+      Type: string;
+      Source: string;
+      Destination: string;
+      RW: boolean;
+      Propagation: string;
+    }> = JSON.parse(dockerOutput(['inspect', containerId, '--format', '{{json .Mounts}}']));
+    if (!Array.isArray(mounts)) throw new Error('comparison fixture runtime mounts are invalid');
     for (const [source, destination] of [
       [PROJECT_ROOT, PROJECT_ROOT],
       [bun, FIXTURE_BUN],
@@ -148,7 +154,8 @@ export async function startFixture(): Promise<FixtureServer> {
         found.length !== 1 ||
         found[0]?.Type !== 'bind' ||
         found[0]?.Source !== source ||
-        found[0]?.RW !== false
+        found[0]?.RW !== false ||
+        found[0]?.Propagation !== 'rprivate'
       ) {
         throw new Error('comparison fixture runtime mount changed');
       }

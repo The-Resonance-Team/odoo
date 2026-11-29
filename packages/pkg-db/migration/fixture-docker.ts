@@ -24,8 +24,13 @@ export function prismaMounts(): string[] {
 }
 
 export function verifyRuntimeMounts(containerId: string): void {
-  const mounts: Array<{ Type: string; Source: string; Destination: string; RW: boolean }> =
-    JSON.parse(docker(['inspect', containerId, '--format', '{{json .Mounts}}']));
+  const mounts: Array<{
+    Type: string;
+    Source: string;
+    Destination: string;
+    RW: boolean;
+    Propagation: string;
+  }> = JSON.parse(docker(['inspect', containerId, '--format', '{{json .Mounts}}']));
   if (!Array.isArray(mounts))
     throw new MigrationOwnershipError('fixture runtime mounts are invalid');
   for (const [source, destination] of [
@@ -37,7 +42,8 @@ export function verifyRuntimeMounts(containerId: string): void {
       found.length !== 1 ||
       found[0]?.Type !== 'bind' ||
       found[0]?.Source !== source ||
-      found[0]?.RW !== false
+      found[0]?.RW !== false ||
+      found[0]?.Propagation !== 'rprivate'
     ) {
       throw new MigrationOwnershipError('fixture runtime mount changed');
     }

@@ -48,7 +48,8 @@ case "$1" in
     case "$4" in
       *json*Mounts*)
         rw=false; if [ "$mode" = "runtime-writable" ]; then rw=true; fi
-        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$(cat "$d/bun")"
+        propagation=rprivate; if [ "$mode" = "propagation-shared" ]; then propagation=shared; fi
+        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s,"Propagation":"%s"},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false,"Propagation":"%s"}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$propagation" "$(cat "$d/bun")" "$propagation"
         exit 0 ;;
       *Mounts*)
         if [ "$mode" = "mount-mismatch" ]; then echo wrong; else printf '%s|bind|true\\n' "$(cat "$d/socketdir")"; fi
@@ -123,7 +124,8 @@ function scenario(
     | 'socket-replaced'
     | 'temporary-server'
     | 'unsupported-recursive'
-    | 'runtime-writable',
+    | 'runtime-writable'
+    | 'propagation-shared',
   replication?: string,
   dotenv = false,
 ): Outcome {
@@ -278,6 +280,7 @@ test.each([
   'permissions-changed',
   'socket-replaced',
   'runtime-writable',
+  'propagation-shared',
 ] as const)('a %s refuses before database creation', (mode) => {
   const outcome = scenario(mode);
   expect(outcome.result.ok).toBe(false);

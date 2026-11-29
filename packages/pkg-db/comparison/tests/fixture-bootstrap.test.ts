@@ -32,7 +32,8 @@ case "$1" in
       *NetworkMode*) cat "$d/network" ;;
       *Mounts*)
         rw=$(cat "$d/mount-rw")
-        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$(cat "$d/bun")" ;;
+        propagation=$(cat "$d/propagation")
+        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s,"Propagation":"%s"},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false,"Propagation":"%s"}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$propagation" "$(cat "$d/bun")" "$propagation" ;;
       *) printf '%s|%s\\n' ${ID} "$(cat "$d/label")" ;;
     esac ;;
   port) exit 1 ;;
@@ -43,13 +44,19 @@ case "$1" in
   *) exit 1 ;;
 esac`;
 
-function scenario(network: string, mountRw = false, unsupported = false): string[] {
+function scenario(
+  network: string,
+  mountRw = false,
+  unsupported = false,
+  propagation = 'rprivate',
+): string[] {
   const dir = mkdtempSync(join(tmpdir(), 'odoo-comparison-bootstrap-'));
   try {
     writeFileSync(join(dir, 'docker'), DOCKER, { mode: 0o755 });
     writeFileSync(join(dir, 'network'), network);
     writeFileSync(join(dir, 'mount-rw'), String(mountRw));
     writeFileSync(join(dir, 'unsupported'), String(unsupported));
+    writeFileSync(join(dir, 'propagation'), propagation);
     const child = spawnSync(
       process.execPath,
       [
@@ -111,6 +118,12 @@ test('comparison fixture requires recursively read-only runtime mounts', () => {
 test('comparison fixture refuses unsupported recursive read-only mounts before database creation', () => {
   const lines = scenario('none', false, true);
   expect(lines.some((line) => line.startsWith('run '))).toBe(true);
+  expect(lines.some((line) => line.startsWith('exec '))).toBe(false);
+  expect(lines.some((line) => line.startsWith('rm '))).toBe(false);
+});
+
+test('comparison fixture refuses shared mount propagation before database creation', () => {
+  const lines = scenario('none', false, false, 'shared');
   expect(lines.some((line) => line.startsWith('exec '))).toBe(false);
   expect(lines.some((line) => line.startsWith('rm '))).toBe(false);
 });

@@ -38,7 +38,7 @@ case "$1" in
   inspect)
     case "$4" in
       *json*Mounts*)
-        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":false},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$(cat "$d/bun")" ;;
+        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false,"Propagation":"rprivate"}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$(cat "$d/bun")" ;;
       *Mounts*) printf '%s|bind|true\\n' "$(cat "$d/socketdir")" ;;
       *NetworkMode*) echo none ;;
       *) printf '%s|%s\\n' ${ID} "$(cat "$d/label")" ;;

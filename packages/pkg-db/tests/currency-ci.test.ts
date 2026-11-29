@@ -77,6 +77,8 @@ test('the currency integration script includes every currency suite', async () =
       'migration-currency-safety.integration.ts',
       'migration-currency-regression.integration.ts',
       'migration-currency-collision.integration.ts',
+      'migration-currency-wide.integration.ts',
+      'migration-currency-lookups.integration.ts',
     ]),
   );
   const command = pkg.scripts['test:integration'].split(/\s+/);

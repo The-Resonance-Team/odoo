@@ -22,6 +22,26 @@ import { snapshotCurrencyRequest } from './snapshot';
 import { canonicalCurrencyHash, validateCurrencyBatch } from './validation';
 
 const CURRENCY_MODEL = 'res.currency';
+// Leave room for PostgreSQL index overhead; this is not an Odoo limit.
+const MAX_FIXTURE_CODE_BYTES = 2_000;
+
+function lookupChunks(values: readonly string[]): string[][] {
+  const result: string[][] = [];
+  let group: string[] = [];
+  let bytes = 0;
+  values.forEach((value) => {
+    const size = Buffer.byteLength(JSON.stringify(value), 'utf8');
+    if (group.length && (group.length === 500 || bytes + size > 64_000)) {
+      result.push(group);
+      group = [];
+      bytes = 0;
+    }
+    group.push(value);
+    bytes += size;
+  });
+  if (group.length) result.push(group);
+  return result;
+}
 
 function addConflictEvidence(
   rows: EvidenceRow[],
@@ -67,28 +87,42 @@ export async function commitResCurrencyBatch(
     const checkpointKey = { ...scopeKey, batchKey: request.batch.batchKey };
     const checkpoint = await raw.migrationCheckpoint.findFirst({ where: checkpointKey });
 
-    const mappings = await raw.migrationCurrencyMapping.findMany({
-      where: { sourceInstallation: installation, sourceModel: CURRENCY_MODEL },
-      select: {
-        sourceInstallation: true,
-        sourceModel: true,
-        sourceRecordId: true,
-        currencyId: true,
-        currency: { select: { code: true, symbol: true } },
-      },
-    });
-    const bySource = new Map(
-      mappings
-        .filter(
-          (row) => row.sourceInstallation === installation && row.sourceModel === CURRENCY_MODEL,
-        )
-        .map((row) => [row.sourceRecordId, row]),
-    );
+    const recordIds = new Set(request.batch.items.map((item) => item.recordId));
+    const bySource = new Map<
+      string,
+      { currencyId: bigint; currency: { code: string; symbol: string } }
+    >();
+    await lookupChunks([...recordIds]).reduce(async (previous, values) => {
+      await previous;
+      const mappings = await raw.migrationCurrencyMapping.findMany({
+        where: {
+          sourceInstallation: installation,
+          sourceModel: CURRENCY_MODEL,
+          sourceRecordId: { in: values },
+        },
+        select: {
+          sourceInstallation: true,
+          sourceModel: true,
+          sourceRecordId: true,
+          currencyId: true,
+          currency: { select: { code: true, symbol: true } },
+        },
+      });
+      mappings.forEach((row) => {
+        if (
+          row.sourceInstallation === installation &&
+          row.sourceModel === CURRENCY_MODEL &&
+          recordIds.has(row.sourceRecordId)
+        ) {
+          bySource.set(row.sourceRecordId, row);
+        }
+      });
+    }, Promise.resolve());
     const mappedBefore = new Set(bySource.keys());
 
     const codes = [...new Set(request.batch.items.map((item) => item.sourceCode))];
     const currencyByCode = new Map<string, bigint>();
-    await chunks(codes).reduce(async (previous, values) => {
+    await lookupChunks(codes).reduce(async (previous, values) => {
       await previous;
       const currencies = await raw.currency.findMany({
         where: { code: { in: values } },
@@ -133,7 +167,9 @@ export async function commitResCurrencyBatch(
         (existing.currency.code !== item.sourceCode ||
           existing.currency.symbol !== item.sourceSymbol);
       const blank = !existing && (item.sourceCode.trim() === '' || item.sourceSymbol.trim() === '');
-      if (collision || changed || blank) addConflictEvidence(newEvidence, scope, item);
+      const tooWide =
+        !existing && Buffer.byteLength(item.sourceCode, 'utf8') > MAX_FIXTURE_CODE_BYTES;
+      if (collision || changed || blank || tooWide) addConflictEvidence(newEvidence, scope, item);
     });
     proposals.forEach((variants) => {
       if (variants.size > 1) {
@@ -157,6 +193,15 @@ export async function commitResCurrencyBatch(
       uniqueIdentities,
       evidence,
     );
+    request.batch.items.forEach((item) => {
+      if (
+        state.recordedIdentityKeys.has(
+          identityKey({ sourceModel: item.model, sourceRecordId: item.recordId }),
+        )
+      ) {
+        addConflictEvidence(evidence, scope, item);
+      }
+    });
     if (!state.blocked && checkpoint && checkpoint.contentHash !== contentHash) {
       throw new MigrationBatchChangedError('completed batch key replayed with different content');
     }

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type {
   MigrationCurrencyBatch,
   MigrationCurrencyItem,
@@ -5,6 +6,16 @@ import type {
   MigrationSource,
 } from '@odoo/pkg-db/migration';
 import type { FixtureGrant } from '@odoo/pkg-db/migration-fixture';
+
+export function wideCode(label: string): string {
+  return Array.from({ length: 188 }, (_, index) =>
+    createHash('sha256')
+      .update(label + '-' + index)
+      .digest('hex'),
+  )
+    .join('')
+    .slice(0, 12_000);
+}
 
 export function src(
   installation: string,

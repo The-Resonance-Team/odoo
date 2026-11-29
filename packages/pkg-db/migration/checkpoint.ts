@@ -45,6 +45,7 @@ export function identityKey(identity: Identity): string {
 export interface EvidenceState {
   readonly identityScopes: ReadonlyMap<string, { identity: Identity; scopes: Set<string> }>;
   readonly unresolvedIdentities: readonly Identity[];
+  readonly recordedIdentityKeys: ReadonlySet<string>;
   readonly blocked: boolean;
 }
 
@@ -153,6 +154,7 @@ export async function discoverMigrationEvidence(
   return {
     identityScopes,
     unresolvedIdentities,
+    recordedIdentityKeys: evidenceKeys,
     blocked: evidence.length > 0 || newEvidence.length > 0 || recordedBlock !== null,
   };
 }

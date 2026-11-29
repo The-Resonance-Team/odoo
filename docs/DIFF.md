@@ -546,15 +546,19 @@ with the safety invariant preserved (tracking: #30). Source version and addon
 profile are fixed per installation, script version per scope; completed batches
 hash every written field with code-unit ordering.
 
-**Ownership is not a database marker, a caller description, or a readable
-label.** A grant is an opaque object in a module-private registry. Fixture
-creation first proves Docker uses the local `default` unix socket, then starts
-the locally available `postgres:19` image pinned by digest. Every operation
-re-inspects the live container and endpoint before use. Bootstrap is checked
-before the first write: the full Docker id and per-run label from `docker run`
-must match a live `inspectOwnership` result before `CREATE DATABASE` or
-`prisma migrate deploy`, and the loopback port comes from that same inspected
-container and is non-reserved. A failed bootstrap inspection leaves the
+**Historical fixture proof, now retired:** an earlier fixture took a loopback
+port from an inspected container and used it for a host connection. That method
+allowed a later process to rebind the port and is unsafe. The current fixture
+has no published port: it exposes a Unix socket through a fresh owner-only
+directory, and database creation and Prisma deploy/diff run inside the verified
+container. Ownership is not a database marker, a caller description, or a
+readable label. A grant is an opaque object in a module-private registry.
+Fixture creation first proves Docker uses the local `default` unix socket, then
+starts the locally available `postgres:19` image pinned by digest. Every
+operation re-inspects the live container and endpoint before use. Bootstrap is
+checked before the first write: the full Docker id and per-run label from
+`docker run` must match a live `inspectOwnership` result before database creation or
+`prisma migrate deploy`. A failed bootstrap inspection leaves the
 container untouched; cleanup and stop require a fresh proof.
 `checkMigrationDrift` proves the owned endpoint before creating its shadow
 database. The bootstrap regression drives the public fixture entrypoint in an
@@ -821,28 +825,39 @@ migrations. `packages/pkg-db/tests/legacy-public-upgrade.integration.ts` checks
 the Prisma migration ledger and verifies the upgraded row blocks the public
 migration operation and invalidates its old checkpoint.
 
-**Fixture safety rework; independent review pending:** the earlier loopback-port
-design allowed a later connection to reach a rebound port. The regression in
-`packages/pkg-db/tests/migration-unowned-socket.test.ts` reproduced a
-`CREATE DATABASE` attempt against a fake socket before the fix. The migration
-fixture now runs a local Linux container with no network and no published port.
-PostgreSQL exposes a Unix socket through a fresh, owner-only parent directory.
-Database creation and Prisma deploy/diff run inside the verified container;
-Prisma uses the caller's Bun executable, mounted read-only with the project.
-The host Prisma client and legacy seeder use the private Unix socket. The fake
-socket receives no connection; fake-Docker tests refuse changed socket or
-runtime mounts, network, directory permissions, or socket directory before
-database creation.
+**Fixture safety rework; independent review findings resolved:** the earlier
+loopback-port design allowed a later connection to reach a rebound port. The
+regression in `packages/pkg-db/tests/migration-unowned-socket.test.ts`
+reproduced a `CREATE DATABASE` attempt against a fake socket before the fix. The
+migration fixture now runs a local Linux container with no network and no
+published port. PostgreSQL exposes a Unix socket through a fresh, owner-only
+parent directory. Database creation and Prisma deploy/diff run inside the
+verified container; Prisma uses the caller's Bun executable, mounted read-only
+with the project. The host Prisma client and legacy seeder use the private Unix
+socket. The fake socket receives no connection; fake-Docker tests refuse
+changed socket or runtime mounts, network, directory permissions, or socket
+directory before database creation. Both runtime bind mounts now use
+`bind-recursive=readonly,bind-propagation=rprivate`, which Docker applies on
+kernels that support it and refuses otherwise. Fake-Docker regressions in
+`packages/pkg-db/tests/migration-fixture-bootstrap.test.ts` refuse a rejected
+recursive mount or a changed read-only/propagation state before database
+creation.
 
 This boundary assumes the current OS user and local Docker daemon are trusted:
 it does not defend against another process with the same user or Docker access.
 The comparison fixture now creates its two synthetic databases and runs its
 seven cases through `@odoo/pkg-db/comparison` inside a verified container with
-no network or published port. Fake-Docker regressions refuse a non-isolated
-network or writable project mount before database creation. A separate local
-schema gate deployed and tested within another newly owned isolated container;
-the former host-TCP gate remains unsafe and must not be used. These fixture
-changes are not yet independently reviewed or proven on other operating systems.
+no network or published port. Its fake-Docker regressions refuse a non-isolated
+network, a writable project mount, an unsupported recursive mount, and a changed
+read-only/propagation state before database creation. The former host-TCP schema
+gate is retired. The committed
+`packages/pkg-db/scripts/isolated-schema-gate.sh` owns a fresh PG19 container,
+checks the local default Docker context, container identity, network isolation,
+absence of published ports, and recursive read-only mounts before any write. It
+requires exactly 34 applied migrations and drift 0, then runs the 50 ordinary
+schema suites inside that container. The two self-owning suites run separately
+in CI. These fixture changes are still limited to the documented trust boundary
+and are not proven on other operating systems.
 
 The endpoint check requires the named database, `public` schema, Unix socket,
 and writable session. A child test supplies hostile PostgreSQL session, TLS,
@@ -912,6 +927,54 @@ migrations, found no schema drift, and passed 154 / 154 tests with 702
 assertions in 50 files. The separate migration catalog and staged legacy upgrade
 suites passed 7 / 7 with 16 assertions in two files. The isolated comparison
 fixture passed all seven cases. CI and independent review remain open.
+
+### Isolated schema-test runner and recursive read-only fixture mounts
+
+Odoo 20 has no equivalent test harness; this entry records a test-only safety
+difference, not a product-behavior claim. The old `SCHEMA_TEST_DATABASE_URL`
+guard accepted a plain loopback TCP URL without proof, and CI deployed schema
+history over an unowned, host-published service port that a later process could
+rebind. That path is closed. `packages/pkg-db/tests/test-database.ts` now
+requires a runner-issued proof bound to the fixture password and port, refuses
+`localhost`, remote hosts, URL options, and non-`odoo_test` databases, and is
+used only by tests. The retired local gate at
+`/tmp/opencode/odoo-isolated-schema-gate.sh` and its local candidate now refuse
+to run; the committed runner is
+`packages/pkg-db/scripts/isolated-schema-gate.sh`.
+
+The runner creates a fresh disposable PG19 container, checks the local default
+Docker context and unix socket, checks the full container id, run label,
+`none` network, empty port bindings, and recursive read-only runtime mounts, and
+then creates the shadow database. Prisma deploy must report exactly 34
+migrations and a complete, non-rolled-back ledger of 34 before `migrate diff`
+runs; drift must report `No difference detected`. The runner derives its test
+inventory from `package.json`, requires that it equal the on-disk integration
+suite set, excludes exactly the two self-owning fixture suites, and requires the
+remaining 50 suites. It runs deploy, diff, and those 50 suites inside the
+verified container. The two omitted suites run separately in CI through their
+owned fixture seam. No production API changed, no host-published port is used,
+and no fixture grant, database URL, or host endpoint is exposed to a caller.
+
+Status: implemented and locally verified; CI workflow was updated but CI itself
+was not observed. Migration disposition: test-only infrastructure, no real data
+migrated, no cutover approved. Evidence under pinned Bun
+`1.4.6-canary.1+618c2546e` in a clean environment: the committed runner reported
+`34 migrations found`, `APPLIED_MIGRATIONS 34`, `No difference detected`, and
+154 pass / 0 fail with 702 assertions in 50 files; the two separate suites
+reported 7 pass / 0 fail with 16 assertions; the comparison live suite and
+bootstrap regressions reported 6 pass / 0 fail; the migration bootstrap and
+socket regressions reported 16 pass / 0 fail; the schema URL guard reported
+15 pass / 0 fail; the nine fake-Docker runner regressions reported 9 pass / 0
+fail. The local Python gate harness reported 6 pass / 0 fail against the
+committed runner. Red was observed for the comparison recursive-mount regression
+before its implementation, for the migration recursive-mount regression before
+its implementation, for the URL proof guard against the old implementation, and
+for rejected recursive mounts, wrong migration counts, incomplete ledgers, and
+untrusted temporary parents in the fake-Docker loops. All 34 `migration.sql`
+files remain byte-for-byte identical to `ce7e95e`; the concatenated sha256 is
+`41a704e5998fab4bf37eeaf37f9ca80e6774eb53eb9d5edc44610daaf9b00dfc` in both
+trees. Limits: other operating systems, real cutover, production import,
+executor-crash recovery, Odoo parity, and CI execution remain unknown or blocked.
 
 ## Approved target differences
 

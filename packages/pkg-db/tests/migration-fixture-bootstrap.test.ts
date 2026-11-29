@@ -22,14 +22,17 @@ case "$1" in
   info) ;;
   run)
     mode=$(cat "$d/mode")
+    if [ "$mode" = "unsupported-recursive" ]; then
+      case "$*" in *bind-recursive=readonly*) exit 1 ;; esac
+    fi
     for a in "$@"; do
       case "$a" in
         odoo.migration.run=*) printf '%s' "\${a#odoo.migration.run=}" > "$d/label" ;;
         type=bind,source=*,target=/fixture)
           p="\${a#type=bind,source=}"; p="\${p%,target=/fixture}"; printf '%s' "$p" > "$d/socketdir" ;;
-        type=bind,source=*,target=/fixture-bun,readonly)
-          q="\${a#type=bind,source=}"; printf '%s' "\${q%,target=/fixture-bun,readonly}" > "$d/bun" ;;
-        type=bind,source=*,target=*,readonly)
+        type=bind,source=*,target=/fixture-bun,readonly*)
+          q="\${a#type=bind,source=}"; printf '%s' "\${q%,target=/fixture-bun,readonly*}" > "$d/bun" ;;
+        type=bind,source=*,target=*,readonly*)
           q="\${a#type=bind,source=}"; printf '%s' "\${q%%,target=*}" > "$d/project" ;;
       esac
     done
@@ -119,6 +122,7 @@ function scenario(
     | 'permissions-changed'
     | 'socket-replaced'
     | 'temporary-server'
+    | 'unsupported-recursive'
     | 'runtime-writable',
   replication?: string,
   dotenv = false,
@@ -211,6 +215,22 @@ test('a matching bootstrap inspection reaches owned creation and cleanup re-prov
   const removedId = lines[removal]?.split(' ')[2];
   expect(lines[removal - 1]).toMatch(/^inspect [0-9a-f]{64} --format /);
   expect(lines[removal - 1]).toContain(removedId);
+});
+
+test('migration fixture requires recursively read-only runtime mounts', () => {
+  const outcome = scenario('matching');
+  const run = outcome.log.split('\n').find((line) => line.startsWith('run ')) ?? '';
+  expect(run.match(/,readonly,bind-recursive=readonly/g)).toHaveLength(2);
+  expect(outcome.log).toMatch(/^exec .* createdb /m);
+});
+
+test('migration fixture refuses unsupported recursive read-only mounts before database creation', () => {
+  const outcome = scenario('unsupported-recursive');
+  expect(outcome.result.name).toBe('MigrationOwnershipError');
+  expect(outcome.result.ok).toBe(false);
+  expect(outcome.log).toMatch(/^run /m);
+  expect(outcome.log).not.toMatch(/^exec /m);
+  expect(outcome.log).not.toMatch(/^rm /m);
 });
 
 test('failed cleanup reports the original setup failure and the owned container', () => {

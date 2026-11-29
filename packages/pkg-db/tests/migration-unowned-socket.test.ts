@@ -28,9 +28,9 @@ case "$1" in
         p="\${a#type=bind,source=}"; p="\${p%,target=/fixture}"
         printf '%s' "$p" > "$d/socketdir"
         stat -c '%a' "$(dirname "$p")" > "$d/parent-mode" ;;
-        type=bind,source=*,target=/fixture-bun,readonly)
-          p="\${a#type=bind,source=}"; printf '%s' "\${p%,target=/fixture-bun,readonly}" > "$d/bun" ;;
-        type=bind,source=*,target=*,readonly)
+        type=bind,source=*,target=/fixture-bun,readonly*)
+          p="\${a#type=bind,source=}"; printf '%s' "\${p%,target=/fixture-bun,readonly*}" > "$d/bun" ;;
+        type=bind,source=*,target=*,readonly*)
           p="\${a#type=bind,source=}"; printf '%s' "\${p%%,target=*}" > "$d/project" ;;
       esac
     done

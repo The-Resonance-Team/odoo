@@ -70,4 +70,11 @@ runtime addon/custom-field behavior.
 
 ## Test the constraints
 
-Use a disposable PostgreSQL 19 database named `odoo_test` or `odoo_test_*` on localhost. The connection URL must use `postgres` or `postgresql` and have no query options. Apply the migrations to it, then run `SCHEMA_TEST_DATABASE_URL=<test-url> bun --filter @odoo/pkg-db test:integration` from the repository root. The schema tests roll back their rows, but PostgreSQL sequences still advance. The upgrade tests create and drop randomly named schemas and run historical SQL, synthetic seed data, and corrective SQL there. They check column positions and types, object identities, seeded rows, surviving constraints, invalid legacy country-code handling, the real action/cron migration history, the populated UI/report/filter/export migration, lossless unresolved paper-format preservation and locking, the embedded-action/default migration and rollback, and the two-client access-note migration race. Do not point these tests at a database with valuable data.
+Run `bash scripts/isolated-schema-gate.sh` from `packages/pkg-db` with a pinned
+Bun canary and a verified local Docker daemon. The runner creates a fresh,
+network-isolated PG19 container, deploys every migration, checks drift, and runs
+the 50 ordinary schema suites inside that container. Do not supply
+`SCHEMA_TEST_DATABASE_URL` manually; the test URL guard requires the runner's
+fixture proof. The schema tests roll back their rows, but PostgreSQL sequences
+still advance. The upgrade tests create and drop randomly named schemas and run
+historical SQL, synthetic seed data, and corrective SQL there. They check column positions and types, object identities, seeded rows, surviving constraints, invalid legacy country-code handling, the real action/cron migration history, the populated UI/report/filter/export migration, lossless unresolved paper-format preservation and locking, the embedded-action/default migration and rollback, and the two-client access-note migration race. Never point these tests at a database with valuable data.

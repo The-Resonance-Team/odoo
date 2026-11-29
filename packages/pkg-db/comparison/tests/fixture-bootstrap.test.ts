@@ -14,12 +14,15 @@ case "$1" in
   context) if [ "$2" = "show" ]; then echo default; else echo unix:///var/run/docker.sock; fi ;;
   info) ;;
   run)
+    if [ "$(cat "$d/unsupported")" = true ]; then
+      case "$*" in *bind-recursive=readonly*) exit 1 ;; esac
+    fi
     for a in "$@"; do
       case "$a" in
         odoo.comparison.run=*) printf '%s' "\${a#odoo.comparison.run=}" > "$d/label" ;;
-        type=bind,source=*,target=/fixture-bun,readonly)
-          p="\${a#type=bind,source=}"; printf '%s' "\${p%,target=/fixture-bun,readonly}" > "$d/bun" ;;
-        type=bind,source=*,target=*,readonly)
+        type=bind,source=*,target=/fixture-bun,readonly*)
+          p="\${a#type=bind,source=}"; printf '%s' "\${p%,target=/fixture-bun,readonly*}" > "$d/bun" ;;
+        type=bind,source=*,target=*,readonly*)
           p="\${a#type=bind,source=}"; printf '%s' "\${p%%,target=*}" > "$d/project" ;;
       esac
     done
@@ -40,12 +43,13 @@ case "$1" in
   *) exit 1 ;;
 esac`;
 
-function scenario(network: string, mountRw = false): string[] {
+function scenario(network: string, mountRw = false, unsupported = false): string[] {
   const dir = mkdtempSync(join(tmpdir(), 'odoo-comparison-bootstrap-'));
   try {
     writeFileSync(join(dir, 'docker'), DOCKER, { mode: 0o755 });
     writeFileSync(join(dir, 'network'), network);
     writeFileSync(join(dir, 'mount-rw'), String(mountRw));
+    writeFileSync(join(dir, 'unsupported'), String(unsupported));
     const child = spawnSync(
       process.execPath,
       [
@@ -95,6 +99,18 @@ test('comparison fixture refuses a non-isolated network before database creation
 
 test('comparison fixture refuses writable project mounts before database creation', () => {
   const lines = scenario('none', true);
+  expect(lines.some((line) => line.startsWith('exec '))).toBe(false);
+  expect(lines.some((line) => line.startsWith('rm '))).toBe(false);
+});
+
+test('comparison fixture requires recursively read-only runtime mounts', () => {
+  const run = scenario('none').find((line) => line.startsWith('run ')) ?? '';
+  expect(run.match(/,readonly,bind-recursive=readonly/g)).toHaveLength(2);
+});
+
+test('comparison fixture refuses unsupported recursive read-only mounts before database creation', () => {
+  const lines = scenario('none', false, true);
+  expect(lines.some((line) => line.startsWith('run '))).toBe(true);
   expect(lines.some((line) => line.startsWith('exec '))).toBe(false);
   expect(lines.some((line) => line.startsWith('rm '))).toBe(false);
 });

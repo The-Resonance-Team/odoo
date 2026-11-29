@@ -17,9 +17,9 @@ export function prismaMounts(): string[] {
   }
   return [
     '--mount',
-    `type=bind,source=${PROJECT_ROOT},target=${PROJECT_ROOT},readonly`,
+    `type=bind,source=${PROJECT_ROOT},target=${PROJECT_ROOT},readonly,bind-recursive=readonly,bind-propagation=rprivate`,
     '--mount',
-    `type=bind,source=${bun},target=${FIXTURE_BUN},readonly`,
+    `type=bind,source=${bun},target=${FIXTURE_BUN},readonly,bind-recursive=readonly,bind-propagation=rprivate`,
   ];
 }
 

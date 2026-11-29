@@ -154,6 +154,33 @@ red/green regression. This is dated slice evidence, not a claim about future
 environments. Other-domain atomicity, a production importer, and real cutover
 remain blocked; M1 is incomplete.
 
+## Analytic-account execution evidence (M2 partial)
+
+The account tracer reuses the owned-fixture preflight, opaque grant,
+installation-wide lock, version and replay-hash checks, transaction-scoped
+rollback, and quarantine blocking. Additive migration
+`20261129010000_analytic_account_identity` deploys on a newly created PG19
+fixture; all 30 prior migrations stay byte-identical to base `8269582`. A fresh
+deploy reported 31 applied migrations and drift status 0 (`No difference
+detected`). No real target, baseline reset, production importer, or cutover was
+used. Accepted PLAN and ACCOUNT requests are plain-data objects with own data
+descriptors, explicit own required fields, and supported primitive values;
+proxies are rejected with `types.isProxy` before any reflective operation, and
+accessor-backed fields, inherited required values, and unsupported own keys
+(including symbols and non-enumerable keys) are rejected before a mapping or
+completion checkpoint. The concrete pkg-db operations take one frozen snapshot
+before the first `await` and use it for validation, versions, hashing,
+dependencies, quarantine and writes, so later caller mutation cannot mix values;
+no snapshot utility is exported publicly. Runtime mode remains a preflight
+policy check: unsupported modes are refused at the snapshot boundary with a
+static `MigrationPreflightError` before any grant lookup, and explicit
+`real-cutover` reaches the same refusal; no mode value is echoed. Diagnostics are static: no
+caller-controlled field name, model value, or source value is echoed. A real
+concurrent PLAN/ACCOUNT race under the installation lock was observed once, with
+order-agnostic assertions, while deterministic tests cover both lock orders;
+exhaustive interleaving and CI execution are not claimed. Evidence and exact
+test counts are in `docs/DIFF.md`; M2 is partial.
+
 ## Stop lines
 
 Stop the slice when a needed script cannot be opened, a synthetic preflight

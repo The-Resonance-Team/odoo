@@ -1,14 +1,54 @@
 /** Plan-specific validation and deterministic replay hashing. */
 
 import { createHash } from 'node:crypto';
-import type { MigrationBatch, MigrationItem } from './contract';
+import type {
+  MigrationAccountBatch,
+  MigrationAccountItem,
+  MigrationBatch,
+  MigrationItem,
+} from './contract';
 import { MigrationValidationError } from './errors';
 
 const SUPPORTED_MODEL = 'account.analytic.plan';
 
-function requireText(value: string, label: string): void {
+// Type-checked key records keep the runtime guards exhaustive without a new
+// abstraction. Unknown input never reaches a completed checkpoint, and its
+// name or value is never reflected into a diagnostic.
+export const PLAN_ITEM_KEYS = {
+  model: true,
+  recordId: true,
+  sourcePlanName: true,
+  parentRef: true,
+  expectedPlanId: true,
+  unresolvedSourceValue: true,
+} satisfies Record<keyof MigrationItem, true>;
+
+const REQUIRED_PLAN_KEYS = [
+  'model',
+  'recordId',
+  'sourcePlanName',
+] as const satisfies readonly (keyof MigrationItem)[];
+const REQUIRED_ACCOUNT_KEYS = [
+  'model',
+  'recordId',
+  'sourceAccountName',
+  'planRef',
+  'companyRef',
+] as const satisfies readonly (keyof MigrationAccountItem)[];
+
+function isPlainItem(item: object): boolean {
+  const prototype = Object.getPrototypeOf(item);
+  return prototype === Object.prototype || prototype === null;
+}
+
+/** Shared internal text guard; the caller selects the fail-closed error type. */
+export function requireText(
+  value: string,
+  label: string,
+  ErrorType: new (message: string) => Error = MigrationValidationError,
+): void {
   if (typeof value !== 'string' || value.trim() === '') {
-    throw new MigrationValidationError(`${label} is required`);
+    throw new ErrorType(`${label} is required`);
   }
 }
 
@@ -18,10 +58,22 @@ export function validateBatch(batch: MigrationBatch): void {
     throw new MigrationValidationError('batch items are required');
   }
   batch.items.forEach((item: MigrationItem) => {
+    // Plain-data records only: inherited required fields or evidence cannot
+    // stand in for supplied source data. Own-property reflection rejects
+    // non-enumerable and symbol keys; diagnostics stay static.
+    if (!isPlainItem(item)) {
+      throw new MigrationValidationError('unsupported plan input shape');
+    }
+    if (Reflect.ownKeys(item).some((key) => !Object.hasOwn(PLAN_ITEM_KEYS, key))) {
+      throw new MigrationValidationError('unsupported plan input field');
+    }
+    if (REQUIRED_PLAN_KEYS.some((key) => !Object.hasOwn(item, key))) {
+      throw new MigrationValidationError('missing required plan input field');
+    }
     requireText(item.sourcePlanName, 'source plan name');
     requireText(item.recordId, 'source record id');
     if (item.model !== SUPPORTED_MODEL) {
-      throw new MigrationValidationError(`unsupported source model: ${item.model}`);
+      throw new MigrationValidationError('unsupported source model');
     }
     if (item.parentRef !== undefined && item.parentRef.trim() !== '') {
       throw new MigrationValidationError('plan hierarchy is not supported');
@@ -42,6 +94,82 @@ export function canonicalHash(batch: MigrationBatch): string {
         sourcePlanName: item.sourcePlanName,
         parentRef: item.parentRef ?? null,
         expectedPlanId: item.expectedPlanId === undefined ? null : item.expectedPlanId.toString(),
+        unresolvedSourceValue: item.unresolvedSourceValue ?? null,
+      }),
+    )
+    .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
+  return createHash('sha256')
+    .update(JSON.stringify({ scope: batch.scope, batchKey: batch.batchKey, items }))
+    .digest('hex');
+}
+
+export const ACCOUNT_ITEM_KEYS = {
+  model: true,
+  recordId: true,
+  sourceAccountName: true,
+  planRef: true,
+  companyRef: true,
+  expectedAccountId: true,
+  unresolvedSourceValue: true,
+  parentRef: true,
+} satisfies Record<keyof MigrationAccountItem, true>;
+
+/** Account-specific validation. No company identity importer exists here. */
+export function validateAccountBatch(batch: MigrationAccountBatch): void {
+  if (batch.items.length === 0) {
+    throw new MigrationValidationError('batch items are required');
+  }
+  batch.items.forEach((item) => {
+    // Plain-data records only; required source fields must be explicit own
+    // data, especially companyRef, whose null is not an inherited default.
+    // Unsupported own keys, symbols and non-enumerable keys still fail closed,
+    // and no caller-controlled name or value is echoed.
+    if (!isPlainItem(item)) {
+      throw new MigrationValidationError('unsupported account input shape');
+    }
+    if (Reflect.ownKeys(item).some((key) => !Object.hasOwn(ACCOUNT_ITEM_KEYS, key))) {
+      throw new MigrationValidationError('unsupported account input field');
+    }
+    if (REQUIRED_ACCOUNT_KEYS.some((key) => !Object.hasOwn(item, key))) {
+      throw new MigrationValidationError('missing required account input field');
+    }
+    requireText(item.sourceAccountName, 'source account name');
+    requireText(item.recordId, 'source record id');
+    requireText(item.planRef, 'source plan reference');
+    if (item.model !== 'account.analytic.account') {
+      throw new MigrationValidationError('unsupported source model');
+    }
+    if (item.parentRef !== undefined && item.parentRef.trim() !== '') {
+      throw new MigrationValidationError('account hierarchy is not supported');
+    }
+    // An absent company field is not converted to null. A non-null legacy value
+    // is preserved as unresolved evidence by the persistence operation.
+    if (
+      item.companyRef === undefined ||
+      (typeof item.companyRef === 'string' && item.companyRef.trim() === '') ||
+      (typeof item.companyRef !== 'string' && item.companyRef !== null)
+    ) {
+      throw new MigrationValidationError('company reference is absent or ambiguous');
+    }
+    if (item.unresolvedSourceValue !== undefined) {
+      requireText(item.unresolvedSourceValue, 'unresolved source value');
+    }
+  });
+}
+
+/** Deterministic account replay fingerprint with code-unit ordering. */
+export function canonicalAccountHash(batch: MigrationAccountBatch): string {
+  const items = batch.items
+    .map((item) =>
+      JSON.stringify({
+        model: item.model,
+        recordId: item.recordId,
+        sourceAccountName: item.sourceAccountName,
+        planRef: item.planRef,
+        companyRef: item.companyRef ?? null,
+        parentRef: item.parentRef ?? null,
+        expectedAccountId:
+          item.expectedAccountId === undefined ? null : item.expectedAccountId.toString(),
         unresolvedSourceValue: item.unresolvedSourceValue ?? null,
       }),
     )

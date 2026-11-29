@@ -1,12 +1,15 @@
 /// A real analytic plan row created by the analytic domain owner. Only root
-/// plans are in scope for this tracer; hierarchy, applicability, accounts,
-/// distributions, and runtime `x_` fields are not implemented.
+/// plans are in scope for this plan tracer; hierarchy, applicability,
+/// distributions, and runtime `x_` fields are not implemented here. The
+/// fixture-only account tracer below stores accounts on a fixed FK, not full
+/// analytic-account behavior.
 model AnalyticPlan {
   id        BigInt   @id @default(autoincrement())
   name      Json
   createdAt DateTime @default(now()) @db.Timestamp(6) @map("created_at")
 
   mappings MigrationSourceMapping[]
+  accounts AnalyticAccount[]
 }
 
 /// A legacy identity is source installation + Odoo model + source record ID.
@@ -25,6 +28,37 @@ model MigrationSourceMapping {
 
   @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_legacy_identity_key")
   @@index([sourceInstallation, sourceModel], name: "migration_source_scope_idx")
+}
+
+/// A real analytic account row created by the analytic domain owner. The plan
+/// FK points to a real mapped AnalyticPlan row; company stays SQL NULL because
+/// no company identity importer exists in this slice. No hierarchy or other
+/// source field is claimed preserved.
+model AnalyticAccount {
+  id        BigInt       @id @default(autoincrement())
+  name      Json
+  planId    BigInt       @map("plan_id")
+  plan      AnalyticPlan @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId BigInt?      @map("company_id")
+  company   Company?     @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt DateTime     @default(now()) @db.Timestamp(6) @map("created_at")
+
+  mappings MigrationAccountMapping[]
+}
+
+/// A distinct legacy identity for an analytic account. `accountId` is a real FK
+/// to the generated identity of the account row created in the same transaction.
+model MigrationAccountMapping {
+  id                BigInt          @id @default(autoincrement())
+  sourceInstallation String          @map("source_installation")
+  sourceModel        String          @map("source_model")
+  sourceRecordId     String          @map("source_record_id")
+  accountId          BigInt          @unique @map("account_id")
+  account            AnalyticAccount @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt          DateTime        @default(now()) @db.Timestamp(6) @map("created_at")
+
+  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_account_identity_key")
+  @@index([sourceInstallation, sourceModel], name: "migration_account_source_scope_idx")
 }
 
 /// Append-only evidence. Each source value and each affected scope is kept;

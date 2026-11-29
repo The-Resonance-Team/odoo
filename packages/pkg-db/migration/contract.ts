@@ -63,3 +63,52 @@ export interface MigrationResult {
   } | null;
   readonly blockedScopes: readonly string[];
 }
+
+/**
+ * One synthetic `account.analytic.account` source row. `planRef` is a source
+ * identity resolved through the existing plan mapping for the same
+ * installation and model, never a canonical id. `companyRef` must be present:
+ * only an explicit null is supported here; a non-null legacy value stays
+ * unresolved evidence and blocks its scope. There is no field for inventing
+ * evidence about a different plan: genuine plan evidence comes only from the
+ * plan entrypoint.
+ */
+export interface MigrationAccountItem {
+  readonly model: string;
+  readonly recordId: string;
+  readonly sourceAccountName: string;
+  readonly planRef: string;
+  readonly companyRef: string | null;
+  readonly expectedAccountId?: bigint;
+  readonly unresolvedSourceValue?: string;
+  readonly parentRef?: string;
+}
+
+export interface MigrationAccountBatch {
+  readonly scope: string;
+  readonly batchKey: string;
+  readonly items: readonly MigrationAccountItem[];
+}
+
+export interface MigrationAccountRequest {
+  readonly source: MigrationSource;
+  readonly target: MigrationTarget;
+  readonly batch: MigrationAccountBatch;
+}
+
+export interface MigrationAccountMapping {
+  readonly model: string;
+  readonly recordId: string;
+  readonly accountId: bigint;
+  readonly planId: bigint;
+  readonly created: boolean;
+}
+
+export interface MigrationAccountResult {
+  readonly mappings: readonly MigrationAccountMapping[];
+  readonly checkpoint: {
+    readonly scope: string;
+    readonly batchKey: string;
+  } | null;
+  readonly blockedScopes: readonly string[];
+}

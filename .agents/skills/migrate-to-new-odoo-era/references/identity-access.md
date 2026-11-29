@@ -71,8 +71,10 @@ plan and mapping; conflicts, including a numeric-coincidence expected id, fail
 closed. Quarantine is append-only by identity, value, and scope, checked across
 the source/scope under a serialized installation-wide lock; newly discovered
 evidence is preserved even on a changed replay. Empty source record ids fail
-closed. Multi-installation support and all hierarchy, account, distribution, and
-applicability behavior stay `unknown`. Evidence: the named public-seam test paths
+closed. Multi-installation support and all hierarchy, distribution, and
+applicability behavior stay `unknown`; full analytic-account behavior is not
+implemented by this plan slice, though a separate fixture-only account identity
+tracer is recorded in `docs/DIFF.md`. Evidence: the named public-seam test paths
 in `docs/DIFF.md`.
 
 The request item is the only source of a plan name: it is both hashed and
@@ -99,6 +101,18 @@ child never receives an ownership fact. The named replay test compares mapped
 plan ids and asserts no duplicate mappings or checkpoints, not row ids. A child
 without the parent authority and the parent after grant loss both fail closed.
 Parent/DB-executor interruption remains unproven and blocked.
+
+## Analytic-account identity evidence (M2 partial)
+
+The account tracer applies the same identity rule: a legacy account identity is
+source installation + Odoo model + source record ID, and the real generated
+`BigInt` account identity is mapped by FK. A source plan reference is resolved
+only through its existing mapping for the same installation and model; no equal
+number or expected canonical id can create a mapping. A non-null legacy company
+reference stays unresolved evidence and blocks its scope, never a canonical
+company FK value. Late plan evidence reaches the account checkpoint through
+durable checkpoint dependency identities. Evidence: the named account
+integration tests in `docs/DIFF.md`. Company mapping and parity stay unknown.
 
 ## Stop lines
 

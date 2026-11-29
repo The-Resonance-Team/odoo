@@ -84,13 +84,44 @@ exposed. Only root `account.analytic.plan` inputs are accepted: unsupported
 models, empty names or ids, and hierarchy references fail closed. Plan rows,
 legacy mappings, and checkpoints commit in one transaction. No generated `x_`
 field is created and no addon is installed at runtime. Hierarchy, applicability,
-analytic accounts, distributions, exact percentages, Odoo behavioral equivalence,
-and authorization stay unknown. Evidence: the named public-seam test paths in
-`docs/DIFF.md`.
+distributions, exact percentages, Odoo behavioral equivalence, and authorization
+stay unknown. This plan slice does not implement full analytic-account behavior;
+the separate fixture-only account tracer is recorded in the next section.
+Evidence: the named public-seam test paths in `docs/DIFF.md`.
 
 The plan name comes only from the validated request item; no second names array
 is accepted. A changed name for an already mapped source is refused rather
 than silently reusing the old plan.
+
+## Implementation status: analytic-account identity tracer slice (partial)
+
+A second vertical operation creates real `AnalyticAccount` rows for synthetic
+`account.analytic.account` items whose source plan is an already mapped root
+plan and whose source company is explicitly null. The source plan reference is a
+source identity resolved only through the existing installation/model mapping;
+a generated account id cannot be claimed by numeric coincidence. An absent or
+ambiguous company field fails closed. A non-null legacy company value is kept as
+unresolved evidence and blocks its scope; no canonical company FK value is
+invented. Account rows, their distinct mappings, and one completed checkpoint
+commit atomically; reruns converge. The plan identity is kept in checkpoint
+dependency evidence, so late plan quarantine invalidates dependent account
+checkpoints and blocks their scopes while unrelated checkpoints survive. Account
+quarantine does not quarantine an independent plan. Additive migration
+`20261129010000_analytic_account_identity` holds the fixed storage; the 30 prior
+migrations stay byte-identical to base `8269582`. Names are only the supplied
+synthetic source string under `en_US`; translations, remaining fields,
+hierarchy, distributions, and Odoo equivalence stay unknown. The supported
+request shape is plain data objects with `Object.prototype` or a null prototype,
+own data descriptors only, supported primitive values, and explicit own required
+fields; proxies are rejected with `types.isProxy` before any reflective operation,
+and accessor-backed and unsupported own keys (including symbols and
+non-enumerable inherited-name keys) fail closed with static diagnostics, without
+echoing caller input. Both seams snapshot accepted data once inside the concrete
+operations before the first `await` and use it for validation, versions, hashing,
+dependencies, quarantine and writes; no snapshot utility is public. Genuine plan evidence comes only from the plan entrypoint, including
+under a real concurrent race. Evidence: the named public-seam plan and account integration
+test files and exact counts in `docs/DIFF.md`. M2 remains partial and real
+cutover stays blocked.
 
 ## Stop lines
 

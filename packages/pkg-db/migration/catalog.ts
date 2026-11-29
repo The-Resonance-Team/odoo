@@ -8,7 +8,6 @@ import { getOwnedClient, getOwnedDetails, getOwnedEndpoint, type FixtureGrant } 
 import { verifyOwnedEndpoint } from './ownership';
 
 const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
-
 export interface MigrationCatalog {
   planCount(): Promise<number>;
   mappingCount(recordId?: string): Promise<number>;
@@ -31,6 +30,28 @@ export interface MigrationCatalog {
     model: string,
     recordId: string,
   ): Promise<readonly string[]>;
+  accountCount(): Promise<number>;
+  accountMappingCount(recordId?: string): Promise<number>;
+  accountMappingFor(
+    installation: string,
+    recordId: string,
+  ): Promise<{ accountId: bigint; planId: bigint } | null>;
+  accountFor(id: bigint): Promise<{
+    name: unknown;
+    planId: bigint;
+    companyId: bigint | null;
+  } | null>;
+  checkpointDependenciesFor(
+    installation: string,
+    scope: string,
+    batchKey: string,
+  ): Promise<readonly { sourceModel: string; sourceRecordId: string }[]>;
+  accountRelationContract(): Promise<{
+    mappingTarget: string;
+    mappingOnDelete: string;
+    planTarget: string;
+    planOnDelete: string;
+  } | null>;
 }
 
 export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
@@ -40,6 +61,15 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
   const guard = async (): Promise<void> => {
     await verifyOwnedEndpoint(getOwnedDetails(grant));
   };
+  const fkRules = async (sourceTable: string) =>
+    db.$queryRaw<Array<{ source_table: string; target_table: string; on_delete: string }>>`
+      SELECT c.relname AS source_table, ccu.table_name AS target_table, rc.delete_rule AS on_delete
+      FROM pg_constraint pc
+      JOIN pg_class c ON c.oid = pc.conrelid
+      JOIN information_schema.referential_constraints rc ON rc.constraint_name = pc.conname
+      JOIN information_schema.constraint_column_usage ccu ON ccu.constraint_name = pc.conname
+      WHERE c.relname = ${sourceTable} AND pc.contype = 'f'
+    `;
   return {
     async planCount() {
       await guard();
@@ -136,16 +166,7 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
     },
     async foreignKeyContract() {
       await guard();
-      const rows = await db.$queryRaw<Array<{ target_table: string; on_delete: string }>>`
-        SELECT ccu.table_name AS target_table, rc.delete_rule AS on_delete
-        FROM pg_constraint pc
-        JOIN pg_class c ON c.oid = pc.conrelid
-        JOIN information_schema.referential_constraints rc
-          ON rc.constraint_name = pc.conname
-        JOIN information_schema.constraint_column_usage ccu
-          ON ccu.constraint_name = pc.conname
-        WHERE c.relname = 'MigrationSourceMapping' AND pc.contype = 'f'
-      `;
+      const rows = await fkRules('MigrationSourceMapping');
       const row = rows[0];
       if (!row) return null;
       return { targetTable: row.target_table, onDelete: row.on_delete };
@@ -161,6 +182,79 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
         select: { scope: true },
       });
       return rows.map((row) => row.scope).sort();
+    },
+    async accountCount() {
+      await guard();
+      return db.analyticAccount.count();
+    },
+    async accountMappingCount(recordId) {
+      await guard();
+      return db.migrationAccountMapping.count({
+        where: recordId ? { sourceRecordId: recordId } : {},
+      });
+    },
+    async accountMappingFor(installation, recordId) {
+      await guard();
+      const row = await db.migrationAccountMapping.findFirst({
+        where: { sourceInstallation: installation, sourceRecordId: recordId },
+        select: { accountId: true },
+      });
+      if (!row) return null;
+      const account = await db.analyticAccount.findUnique({
+        where: { id: row.accountId },
+        select: { planId: true },
+      });
+      return account ? { accountId: row.accountId, planId: account.planId } : null;
+    },
+    async accountFor(id) {
+      await guard();
+      return db.analyticAccount.findUnique({
+        where: { id },
+        select: { name: true, planId: true, companyId: true },
+      });
+    },
+    async checkpointDependenciesFor(installation, scope, batchKey) {
+      await guard();
+      const checkpoint = await db.migrationCheckpoint.findUnique({
+        where: {
+          migration_checkpoint_key: {
+            sourceInstallation: installation,
+            scope,
+            batchKey,
+          },
+        },
+        select: { id: true },
+      });
+      if (!checkpoint) return [];
+      const rows = await db.migrationCheckpointIdentity.findMany({
+        where: { checkpointId: checkpoint.id },
+        select: { sourceModel: true, sourceRecordId: true },
+      });
+      return rows.map((row) => ({
+        sourceModel: row.sourceModel,
+        sourceRecordId: row.sourceRecordId,
+      }));
+    },
+    async accountRelationContract() {
+      await guard();
+      const rows = [
+        ...(await fkRules('MigrationAccountMapping')),
+        ...(await fkRules('AnalyticAccount')),
+      ];
+      const mapping = rows.find(
+        (row) =>
+          row.source_table === 'MigrationAccountMapping' && row.target_table === 'AnalyticAccount',
+      );
+      const plan = rows.find(
+        (row) => row.source_table === 'AnalyticAccount' && row.target_table === 'AnalyticPlan',
+      );
+      if (!mapping || !plan) return null;
+      return {
+        mappingTarget: mapping.target_table,
+        mappingOnDelete: mapping.on_delete,
+        planTarget: plan.target_table,
+        planOnDelete: plan.on_delete,
+      };
     },
   };
 }

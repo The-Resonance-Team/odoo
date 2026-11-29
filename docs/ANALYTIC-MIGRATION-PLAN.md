@@ -114,8 +114,10 @@ public Odoo behavior on a synthetic fixture.
   installation prevents cross-scope races at the cost of one batch at a time;
   the measured-need follow-up is tracked in issue #30. The request item is the
   only source of a plan name. Evidence and exact totals are in `docs/DIFF.md`.
-  Root plans only; no hierarchy, accounts, distributions, applicability,
-  authorization, importer, or cutover. M1 cannot close and M2 remains open.
+  Root plans only in this plan slice; no hierarchy, distributions, applicability,
+  authorization, importer, or cutover. The separate fixture-only account tracer
+  in the M2 status below is not full analytic-account behavior. M1 cannot close
+  and M2 remains open.
   There is no public or general fixture handoff and no recovery from a parent or
   database-executor crash. A test-only IPC harness demonstrates a child
   controller restart through a still-live parent-owned grant while the parent
@@ -149,6 +151,33 @@ public Odoo behavior on a synthetic fixture.
   member order, or combination parity is missing. That blocks equivalence and M2
   completion; writing the initial failing oracle test and other safe synthetic
   work continues. Storage and catalog checks alone never close the stop line.
+
+#### M2 implementation status (analytic-account identity tracer, partial)
+
+A fixture-only vertical slice now creates real `AnalyticAccount` rows for
+synthetic `account.analytic.account` items whose source plan is an already
+mapped root plan and whose source company is explicitly null. The validated
+source account name is the only name written; a real FK links the account to the
+mapped plan, a distinct source-installation/model/record-ID mapping holds the
+generated `BigInt` identity, and the account, mapping, and one completed
+checkpoint commit together. Reruns converge. A source plan reference is resolved
+only through its existing mapping for the same installation and model; equal
+numbers and expected canonical account ids never create a mapping. An absent or
+ambiguous company field fails closed, and a non-null legacy company value is
+preserved as unresolved evidence that blocks its scope without writing a
+canonical company FK. The plan identity is durable checkpoint dependency
+evidence: late plan quarantine invalidates affected account checkpoints and
+blocks their scopes while unrelated batches survive, and account quarantine does
+not quarantine an independent plan. Additive migration
+`20261129010000_analytic_account_identity` holds the fixed storage; the 30 prior
+migrations are byte-identical to `8269582`, with 31 migrations deployed and drift
+status 0 on a fresh owned fixture. Concrete test evidence is in `docs/DIFF.md`.
+
+This does not close M2. Hierarchy, reparenting, company mapping, analytic lines,
+distributions, applicability, authorization, translations, remaining account
+fields, actual source inventory, a production importer, and Odoo parity remain
+unimplemented or unknown. General business-write callbacks, arbitrary database
+clients, and real cutover are blocked. M1 also stays partial.
 
 ### M3 — Access and credentials
 

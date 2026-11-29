@@ -1,14 +1,12 @@
 import type { FixtureGrant } from './fixture';
 import { getOwnedDetails } from './fixture';
 import { verifyFixtureGrant } from './ownership';
-import type { MigrationRequest } from './contract';
+import type { MigrationAccountRequest, MigrationRequest } from './contract';
 import { MigrationPreflightError } from './errors';
+import { requireText } from './validation';
 
-function requireText(value: string, label: string): void {
-  if (typeof value !== 'string' || value.trim() === '') {
-    throw new MigrationPreflightError(`${label} is required`);
-  }
-}
+const requirePreflightText = (value: string, label: string): void =>
+  requireText(value, label, MigrationPreflightError);
 
 /**
  * Every execution names its source and target and proves that the connected
@@ -16,13 +14,16 @@ function requireText(value: string, label: string): void {
  * container inspection plus endpoint identity from the database, not a copied
  * row in the database.
  */
-export async function preflight(grant: FixtureGrant, request: MigrationRequest): Promise<void> {
-  requireText(request.source.installation, 'source installation');
-  requireText(request.source.version, 'source version');
-  requireText(request.source.addonProfile, 'addon profile');
-  requireText(request.source.scriptVersion, 'script version');
-  requireText(request.batch.scope, 'batch scope');
-  requireText(request.batch.batchKey, 'batch key');
+export async function preflight(
+  grant: FixtureGrant,
+  request: MigrationRequest | MigrationAccountRequest,
+): Promise<void> {
+  requirePreflightText(request.source.installation, 'source installation');
+  requirePreflightText(request.source.version, 'source version');
+  requirePreflightText(request.source.addonProfile, 'addon profile');
+  requirePreflightText(request.source.scriptVersion, 'script version');
+  requirePreflightText(request.batch.scope, 'batch scope');
+  requirePreflightText(request.batch.batchKey, 'batch key');
   if (!Array.isArray(request.batch.items)) {
     throw new MigrationPreflightError('batch items are required');
   }
@@ -31,8 +32,8 @@ export async function preflight(grant: FixtureGrant, request: MigrationRequest):
   if (String(request.target.mode) !== 'disposable-fixture') {
     throw new MigrationPreflightError('only disposable-fixture execution is allowed');
   }
-  requireText(request.target.database, 'target database');
-  requireText(request.target.runLabel, 'target run label');
+  requirePreflightText(request.target.database, 'target database');
+  requirePreflightText(request.target.runLabel, 'target run label');
   await verifyFixtureGrant(
     getOwnedDetails(grant),
     request.target.database,

@@ -35,8 +35,10 @@ approved scope. Do not describe a proposed script as an existing one.
    approved cutover, verified backup/restore, explicit source and target
    validation, and a freeze of writes to the old system.
 5. Record the preflight for every execution, not only cutover: source and target
-   identity, a newly owned disposable fixture before any write, and refusal of
-   missing, ambiguous, or reserved targets. Never reset an existing baseline.
+   identity and refusal of missing, ambiguous, or reserved targets. A
+   synthetic/test write needs a newly owned disposable fixture. A real write
+   needs the separately approved cutover preflight and an approved fresh target.
+   Neither branch resets or reuses the stable baseline.
 
 ## Coverage map
 

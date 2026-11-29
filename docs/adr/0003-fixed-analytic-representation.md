@@ -16,7 +16,7 @@ project root plan gets `account_id`; other root plans get `x_plan<id>_id`
 or removes `ir.model.fields` records on related models with `state = 'manual'`
 and `ttype = 'many2one'`, plus stored columns, restrictive FKs, a partial btree
 index on each stored column, and non-stored related fields for subplan depths
-(`addons/analytic/models/analytic_plan.py:317-399`; index at `:388-392`). The
+(`addons/analytic/models/analytic_plan.py:317-399`; index creation at `:389-398`). The
 related field path is derived from `parent_path` (`:278-284`).
 
 A fresh 67-addon profile observed `account.analytic.line.x_plan1_id` as a
@@ -38,10 +38,11 @@ cleanup, precision rounding, and partial merging
 (`:188-215,230-253,255-292,292-323`). Applicability is resolved per company and
 business domain by root plans (`addons/analytic/models/analytic_plan.py:212-242,244-266,445-493`).
 A reparent that would drop analytic lines is stopped
-(`addons/analytic/models/analytic_account.py:197-228`). The company guard
-rejects a change when an existing line has a company outside the proposed
-company's child companies; it does not reject every company change with lines
-(`:96-103`). Member-order significance is not established by this source.
+(`addons/analytic/models/analytic_account.py:197-228`). The company guard applies
+only when the proposed company is non-null. It rejects a change when an existing
+line has a company outside the proposed company's child companies; it does not
+reject every company change with lines (`:96-103`). Member-order significance is
+not established by this source.
 
 ## Decision
 

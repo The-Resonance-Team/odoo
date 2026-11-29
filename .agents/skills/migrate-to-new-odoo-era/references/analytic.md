@@ -14,7 +14,7 @@ No analytic behavior is implemented by this documentation.
 - `addons/analytic/models/analytic_plan.py:317-399` — `_sync_plan_column`
   creates or removes `ir.model.fields` rows on related models, with
   `state = 'manual'`, `ttype = 'many2one'`, a `restrict` FK, a btree partial index
-  on each stored column (`:388-392`), and non-stored related fields for subplans;
+  on each stored column (`:389-398`), and non-stored related fields for subplans;
   the related path is built from the root column (`:384`).
 - `addons/analytic/models/analytic_plan.py:278-284` — `_hierarchy_name` derives
   depth and field name from `parent_path`.
@@ -28,10 +28,11 @@ No analytic behavior is implemented by this documentation.
   stale account cleanup, mandatory-plan validation, precision rounding, and
   partial distribution merging. These show Odoo's own normalization; reproduce
   any of it only through an explicit script with oracle evidence.
-- `addons/analytic/models/analytic_account.py:96-103` — the company guard
-  rejects a change when an existing analytic line for those accounts has a
-  company that is not a child of the proposed company. It does not reject every
-  company change that has lines.
+- `addons/analytic/models/analytic_account.py:96-103` — the guard applies only
+  when the proposed company is non-null. It rejects a change when an existing
+  analytic line for those accounts has a company that is not a child of the
+  proposed company. It does not reject every company change that has lines, and
+  a null proposed company is not blocked by this guard.
 - `addons/analytic/models/analytic_account.py:197-228` — a reparent that would
   drop analytic lines is stopped with `RedirectWarning`.
 - `addons/analytic/__manifest__.py:7` — `analytic` depends on `base`, `mail`,
@@ -64,9 +65,10 @@ No analytic behavior is implemented by this documentation.
    optional, and unavailable outcomes are reproduced for company and business
    domain rules, including the forced plans for accounts already present.
 6. **Stop data-loss conflicts.** Completion: a reparent that would drop lines
-   stops. A company change stops when existing lines fall outside the proposed
-   company's child companies. Changes that would lose data stop and block the
-   affected cutover. Exact target semantics await synthetic oracle tests.
+   stops. A company change with a non-null proposed company stops when existing
+   lines fall outside that company's child companies. Changes that would lose
+   data stop and block the affected cutover. Compatible company changes remain
+   possible; exact target semantics await synthetic oracle tests.
 7. **Prove parity with an oracle.** Completion: synthetic Odoo oracle cases
    exist for reparenting history, partial updates, rounding, and combination
    parity before any equivalence claim. Until then those behaviors stay unknown.
@@ -74,6 +76,7 @@ No analytic behavior is implemented by this documentation.
 ## Stop lines
 
 Stop the slice and escalate when a plan cannot be represented as a row in the
-fixed schema, a combination or percentage cannot round-trip exactly, a change
-would lose data, or an oracle case is missing. Storage alone never closes the
-DR-ANALYTIC-001 stop line.
+fixed schema, a combination or percentage cannot round-trip exactly, or a change
+would lose data. A missing oracle case blocks the equivalence claim and slice
+completion; writing the initial failing oracle test and other safe synthetic work
+continues. Storage alone never closes the DR-ANALYTIC-001 stop line.

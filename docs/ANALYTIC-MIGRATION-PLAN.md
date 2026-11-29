@@ -112,11 +112,13 @@ public Odoo behavior on a synthetic fixture.
   round-trip without silent normalization; source keys and member values are
   retained. Member-order significance stays unknown pending oracle evidence.
   Applicability follows company and business domain. A reparent that would drop
-  lines stops; a company change stops when existing lines fall outside the
-  proposed company's child companies. Exact target semantics await oracle tests.
+  lines stops; a company change with a non-null proposed company stops when
+  existing lines fall outside that company's child companies. Compatible changes
+  remain possible; exact target semantics await oracle tests.
 - Stop line: an oracle case for reparenting history, partial updates, rounding,
-  member order, or combination parity is missing. Storage and catalog checks
-  alone never close the stop line.
+  member order, or combination parity is missing. That blocks equivalence and M2
+  completion; writing the initial failing oracle test and other safe synthetic
+  work continues. Storage and catalog checks alone never close the stop line.
 
 ### M3 — Access and credentials
 

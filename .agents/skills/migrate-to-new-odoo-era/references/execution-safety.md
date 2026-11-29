@@ -22,13 +22,14 @@ Completion is a recorded preflight, not an assumption.
 1. **Identify source and target.** Completion: the exact source installation,
    source version, addon profile, target database and target schema are named.
    Missing, ambiguous, or reserved targets are refused.
-2. **Prove the fixture is safe.** Completion: a synthetic fixture is shown to be
-   newly owned and disposable before any write. An existing baseline is never
-   reset, replaced, or reused as a fixture.
-3. **Gate real execution.** Completion: for the first real run the target is new
-   and bootstrapped, with no business data to preserve. Explicit user approval,
-   verified backup and restore, and a freeze of writes to the old system are
-   recorded. Remote operation needs a separate reviewed design.
+2. **Choose the write branch.** Completion: synthetic/test writes name a newly
+   owned disposable fixture and prove it is disposable before the write. Real
+   writes name a separately approved cutover preflight and an approved fresh
+   target, new and bootstrapped with no business data to preserve. Neither branch
+   resets, replaces, or reuses the stable baseline.
+3. **Gate real execution.** Completion: explicit user approval, verified backup
+   and restore, and a freeze of writes to the old system are recorded. Remote
+   operation needs a separate reviewed design.
 4. **Fail closed.** Completion: no execution starts with an unidentified or
    reserved target, an existing baseline, or an unapproved real write.
 
@@ -61,9 +62,11 @@ Completion is a recorded preflight, not an assumption.
    commits its rows, identity mapping, and checkpoint atomically. A changed
    source, profile, or script version requires verification before resume.
 3. **Treat files and integrations as separate stages.** Completion: each stage
-   has its own verification, checkpoint, and resume path. A failed file or
-   integration stage does not silently pass or roll back a committed database
-   batch.
+   has its own verification, checkpoint, and resume path. A file checkpoint marks
+   a copy complete only after copied content is verified, for example by checksum
+   or another appropriate comparison. Do not print customer content or assume a
+   specific storage adapter. A failed file or integration stage does not silently
+   pass or roll back a committed database batch.
 4. **Fail closed with scoped blocking.** Completion: ambiguous identities and
    unresolved references are quarantined with their source values; unconverted
    access rules deny the affected scope. The affected scope or cutover is blocked
@@ -92,8 +95,10 @@ Completion is a recorded preflight, not an assumption.
 
 ## Stop lines
 
-Stop the slice when a needed script cannot be opened, preflight cannot identify
-or own the target, equivalence is assumed instead of tested, a checkpoint is not
-atomic with its mapping or claims a blocked item complete, a changed input would
-resume without verification, an integration has no adapter or tested client, or a
-cutover gate is unmet.
+Stop the slice when a needed script cannot be opened, a synthetic preflight
+cannot identify or own its target, equivalence is assumed instead of tested, a
+checkpoint is not atomic with its mapping or claims a blocked item complete, or a
+changed input would resume without verification. An unmet cutover gate or a live
+integration without an adapter blocks the affected real cutover, not synthetic
+development; record it as blocked for that cutover and continue safe synthetic
+work.

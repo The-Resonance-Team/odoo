@@ -8,6 +8,14 @@ Issues are tracked in this repo's GitHub Issues (`The-Resonance-Team/odoo`) via 
 
 The five canonical triage labels are used as-is (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
 
+### Migration to the new Odoo era
+
+For any rewrite/migration slice, data migration, or cutover, read
+`.agents/skills/migrate-to-new-odoo-era/SKILL.md` before changing behavior,
+schema, APIs, or integrations. It routes script validation and authoring,
+analytic representation, identity and access, and execution safety. Update that
+skill and `docs/DIFF.md` in the same PR as each migration-relevant change.
+
 ### Domain docs
 
 `GLOSSARY-MAP.md` links the project and database glossaries. System-wide

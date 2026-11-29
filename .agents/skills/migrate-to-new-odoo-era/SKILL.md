@@ -1,0 +1,43 @@
+---
+name: migrate-to-new-odoo-era
+description: "Route an Odoo rewrite migration slice. Use when validating an existing migration script, writing a script for manual conversion, handling analytic plans and distributions, source identity and access conversion, checkpoints and resume, or cutover. Every slice ends with a DIFF ledger entry and a skill coverage update in the same PR."
+---
+
+# Migrate to the new Odoo era
+
+This is a router for one rewrite/migration slice. Read the branch you need, then
+return here for "Close the slice" before you call the work done.
+
+## Branches
+
+| When                                                                     | Read                                                                                      |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| An existing script must be validated for this slice                      | [Validate an existing script](references/execution-safety.md#validate-an-existing-script) |
+| Conversion needs a new or edited script                                  | [Write a script](references/execution-safety.md#write-a-script)                           |
+| Analytic plan, account, distribution, applicability, or conflict         | [Analytic](references/analytic.md)                                                        |
+| Source identity, references, access rules, credentials, Enterprise scope | [Identity and access](references/identity-access.md)                                      |
+| Checkpoints, resume, fixtures, cutover gates, integrations               | [Execution safety](references/execution-safety.md)                                        |
+
+Open a script before you name it. If no script exists, write one; do not describe
+a proposed script as an existing one.
+
+## Close the slice (every branch)
+
+1. Add or update a [`docs/DIFF.md`](../../../docs/DIFF.md) entry with the
+   identifiable difference, status, migration disposition, and evidence/link.
+   Keep prior evidence in place.
+2. Update the Coverage map below in the same PR.
+3. Mark unverified behavior as unknown. A stored row, passing catalog check, or
+   successful script is not business parity.
+4. State the cutover gate status. Real data waits for rewrite readiness, an
+   approved cutover, verified backup/restore, explicit source and target
+   validation, and a freeze of writes to the old system.
+
+## Coverage map
+
+One row per migration-relevant feature change. Add the row in the same PR as the
+change and its `docs/DIFF.md` entry.
+
+| Feature change                          | DIFF entry                                        | Migration disposition                | Section updated                                      |
+| --------------------------------------- | ------------------------------------------------- | ------------------------------------ | ---------------------------------------------------- |
+| Baseline migration contract (docs only) | [Differences from Odoo 20](../../../docs/DIFF.md) | documentation only; no data migrated | router + analytic, identity-access, execution-safety |

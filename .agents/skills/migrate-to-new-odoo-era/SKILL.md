@@ -18,8 +18,10 @@ return here for "Close the slice" before you call the work done.
 | Source identity, references, access rules, credentials, Enterprise scope | [Identity and access](references/identity-access.md)                                      |
 | Checkpoints, resume, fixtures, cutover gates, integrations               | [Execution safety](references/execution-safety.md)                                        |
 
-Open a script before you name it. If no script exists, write one; do not describe
-a proposed script as an existing one.
+Open a script before you name it. Record an explicit disposition for the slice:
+documentation-only or no-op, manual, blocked, or script needed. Design, write and
+test a script only when that disposition calls for one and the slice is inside the
+approved scope. Do not describe a proposed script as an existing one.
 
 ## Close the slice (every branch)
 
@@ -32,6 +34,9 @@ a proposed script as an existing one.
 4. State the cutover gate status. Real data waits for rewrite readiness, an
    approved cutover, verified backup/restore, explicit source and target
    validation, and a freeze of writes to the old system.
+5. Record the preflight for every execution, not only cutover: source and target
+   identity, a newly owned disposable fixture before any write, and refusal of
+   missing, ambiguous, or reserved targets. Never reset an existing baseline.
 
 ## Coverage map
 

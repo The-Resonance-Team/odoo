@@ -14,10 +14,10 @@ Odoo's own `analytic` addon creates plan-dependent fields at runtime. The
 project root plan gets `account_id`; other root plans get `x_plan<id>_id`
 (`addons/analytic/models/analytic_plan.py:113-116`). `_sync_plan_column` creates
 or removes `ir.model.fields` records on related models with `state = 'manual'`
-and `ttype = 'many2one'`, plus stored columns, indexes, restrictive FKs, and
-non-stored related fields for subplan depths
-(`addons/analytic/models/analytic_plan.py:317-360,384`). The related field path
-is derived from `parent_path` (`:278-284`).
+and `ttype = 'many2one'`, plus stored columns, restrictive FKs, a partial btree
+index on each stored column, and non-stored related fields for subplan depths
+(`addons/analytic/models/analytic_plan.py:317-399`; index at `:388-392`). The
+related field path is derived from `parent_path` (`:278-284`).
 
 A fresh 67-addon profile observed `account.analytic.line.x_plan1_id` as a
 `manual`, nullable, indexed integer column with a restrictive FK. No customer
@@ -37,8 +37,11 @@ Each key denotes one combination of accounts and holds one percentage
 cleanup, precision rounding, and partial merging
 (`:188-215,230-253,255-292,292-323`). Applicability is resolved per company and
 business domain by root plans (`addons/analytic/models/analytic_plan.py:212-242,244-266,445-493`).
-Odoo stops a reparent or company change that would silently drop analytic lines
-(`addons/analytic/models/analytic_account.py:97-104,197-228`).
+A reparent that would drop analytic lines is stopped
+(`addons/analytic/models/analytic_account.py:197-228`). The company guard
+rejects a change when an existing line has a company outside the proposed
+company's child companies; it does not reject every company change with lines
+(`:96-103`). Member-order significance is not established by this source.
 
 ## Decision
 
@@ -50,16 +53,18 @@ created as rows at runtime; the schema is never altered at runtime.
   not a generated column.
 - An account row carries its plan and company. Each account keeps its own
   canonical identity.
-- A distribution group row represents one comma-joined account combination. An
-  ordered member row holds each analytic account in the combination. The
-  percentage stays on the group, exactly as sourced. Joint distribution
-  combinations are preserved as combinations, not split into one row per
-  account.
+- A distribution group row represents one comma-joined account combination. A
+  member row holds each analytic account in the combination. The source key and
+  all member values are retained so the combination round-trips without data
+  loss. The percentage stays on the group, exactly as sourced. Joint
+  distribution combinations are preserved as combinations, not split into one
+  row per account. Member ordering is neither required nor ruled out here;
+  oracle evidence will resolve it.
 - Applicability is stored as plan/company/business-domain rows and resolved for
   the active company and context, including the plans forced by accounts
   already present.
-- A hierarchy or data conflict stops the operation and blocks the affected
-  cutover. No reparent or company change silently reassigns or discards lines.
+- A change that would lose data stops and blocks the affected cutover. Exact
+  target guard semantics await oracle tests.
 
 ## Considered options and trade-offs
 
@@ -68,10 +73,11 @@ created as rows at runtime; the schema is never altered at runtime.
   additive migrations possible. Cost: arbitrary per-plan `x_` fields are not
   reproduced; a source that depends on those physical fields needs an explicit,
   tested adapter. Storage alone does not prove Odoo behavior.
-- **Fixed named columns for a reviewed plan set.** Closest to Odoo's physical
-  shape for known plans. Cost: an explicit registry, a migration for each new
-  plan, and a stop line for unlisted plans. It does not reproduce arbitrary
-  runtime plan creation.
+- **Fixed named columns for a reviewed plan set (not selected).** Closest to
+  Odoo's physical shape for known plans. Cost: an explicit registry, a migration
+  for each new plan, and a stop line for unlisted plans. It conflicts with the
+  user's choice that administrators create new plans at runtime without a new
+  deployment.
 - **One normalized plan-assignment table with no generated columns.** Simpler
   storage. Cost: an equivalence case against Odoo's stored and related fields is
   still required before parity, and combination identity must be reconstructed.
@@ -82,7 +88,8 @@ created as rows at runtime; the schema is never altered at runtime.
 
 - Plans and accounts can be created at runtime without runtime DDL.
 - Joint distribution combinations and partial percentages are preserved; values
-  are not silently normalized.
+  are not silently normalized. All source information needed to investigate and
+  round-trip the combination is retained; member-order semantics stay unknown.
 - Applicability follows Odoo semantics per company and context.
 - Hierarchy and data conflicts stop the operation.
 - Historical reparenting semantics, partial updates, rounding, and parity stay
@@ -112,9 +119,9 @@ application tests.
 
 - Odoo source, read only at commit
   `67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
-  `addons/analytic/models/analytic_plan.py:113-116,212-242,244-266,278-284,317-360,384,409-443,445-493`;
+  `addons/analytic/models/analytic_plan.py:113-116,212-242,244-266,278-284,317-399,409-443,445-493`;
   `addons/analytic/models/analytic_mixin.py:17-19,50-57,188-215,230-253,255-292,292-323`;
-  `addons/analytic/models/analytic_account.py:97-104,197-228`;
+  `addons/analytic/models/analytic_account.py:96-103,197-228`;
   `addons/analytic/__manifest__.py:7`; `addons/account/__manifest__.py:16`.
 - Sanitized profile capture: `packages/pkg-db/docs/odoo-reference-core.md:62-67,84-95`.
 - Ledger: [DIFF.md](../DIFF.md), entries for analytic plans and approved target

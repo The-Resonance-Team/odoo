@@ -25,9 +25,12 @@ Follow manifests, not family order. Source is the read-only checkout at commit
 | 5     | `sale` and `stock_account` precede `sale_stock`     | `addons/sale_stock/__manifest__.py:20`                               |
 
 Migration core comes before these addon slices: identity, checkpoints, and
-fail-closed behavior are used by every importer. Authorization and integration
-inventories run before cutover, because an unconverted rule or live dependency
-blocks the affected cutover.
+fail-closed behavior are used by every importer. Synthetic implementation starts
+from the pinned read-only source and repository evidence; no real Odoo deployment
+access is required. Authorization and integration work gates cutover, because an
+unconverted rule or live dependency blocks the affected cutover. Live integration
+and Enterprise dependencies stay `unknown` until an explicitly authorized source
+inventory; that full inventory gates the affected real cutover.
 
 ## Approved test seams
 
@@ -48,58 +51,72 @@ public Odoo behavior on a synthetic fixture.
 
 ## Slices
 
-| Slice                                  | Phase in handoff | Entry condition                         | Exit condition                                                                                |
-| -------------------------------------- | ---------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- |
-| M0 Evidence and inventory              | 0                | Source commit pinned                    | No dangling citation; each integration and Enterprise dependency classified or `unknown`      |
-| M1 Migration core                      | 1                | M0                                      | Idempotent, resumable, atomic, fail-closed entrypoint verified on synthetic fixtures          |
-| M2 Analytic fixed structures           | 3                | M1 identity contract; ADR 0003 accepted | Plans, accounts, combinations, applicability, and conflicts verified; oracle cases recorded   |
-| M3 Access and credentials              | 1                | M1                                      | Unconverted rules deny; broader denial where scope is unknown; reset proposals recorded       |
-| M4 Files, configuration, custom addons | 2, 7             | M1 and M2                               | Each stage verified and resumable; no capability silently discarded                           |
-| M5 Integrations and Enterprise         | 8, 9             | M0 inventory                            | Adapter or tested client migration per live dependency; unsupported Enterprise blocks cutover |
-| M6 Accounting and tax                  | 4                | D2 approved by rule owner; M2 done      | No unapproved exception; tax boundary defined before code                                     |
-| M7 Cutover rehearsal                   | 12               | All gates below met                     | Replay on disposable fixtures; gate status recorded; no real write before approval            |
+| Slice                                  | Phase in handoff | Entry condition                         | Exit condition                                                                                          |
+| -------------------------------------- | ---------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| M0 Evidence and inventory              | 0                | Source commit pinned                    | No dangling citation; live integration and Enterprise dependencies `unknown` until authorized inventory |
+| M1 Migration core                      | 1                | M0                                      | Idempotent, resumable, atomic entrypoint with preflight and scoped fail-closed handling                 |
+| M2 Analytic fixed structures           | 3                | M1 identity contract; ADR 0003 accepted | Plans, accounts, combinations, applicability, and conflicts verified; oracle cases recorded             |
+| M3 Access and credentials              | 1                | M1                                      | Unconverted rules deny; broader denial where scope is unknown; reset proposals recorded                 |
+| M4 Files, configuration, custom addons | 2, 7             | M1 and M2                               | Each stage verified and resumable; no capability silently discarded                                     |
+| M5 Integrations and Enterprise         | 8, 9             | M0 repository inventory                 | Adapter or tested client migration per live dependency; unsupported Enterprise blocks real cutover      |
+| M6 Accounting and tax                  | 4                | D2 approved by rule owner; M2 done      | No unapproved exception; tax boundary defined before code                                               |
+| M7 Cutover rehearsal                   | 12               | All gates below met                     | Replay on disposable fixtures; gate status recorded; no real write before approval                      |
 
 ### M0 — Evidence and inventory
 
-- Scope: pin source citations, classify each boundary in `CONTRACT-MAP.md`,
-  inventory live integration dependencies and Enterprise dependencies.
-- Acceptance: each cited path and line resolves at the pinned commit. Each
-  dependency has a disposition. Unknown stays unknown.
+- Scope: pin source citations from the read-only checkout and classify each
+  repository boundary in `CONTRACT-MAP.md`. Synthetic implementation does not
+  access a real Odoo deployment.
+- Acceptance: each cited path and line resolves at the pinned commit. Live
+  integration and Enterprise dependencies stay `unknown` until an explicitly
+  authorized source inventory. The full inventory gates the affected real
+  cutover.
 - Stop line: evidence cannot be reproduced from the repository; keep the claim
   reported and unverified.
 
 ### M1 — Migration core
 
 - Scope: source identity with the reserved source-installation discriminator,
-  legacy-to-canonical mapping, checkpoints, and fail-closed handling. Batches,
-  mapping rows, and checkpoint commit atomically.
+  legacy-to-canonical mapping, checkpoints, preflight, and scoped fail-closed
+  handling. Batches, mapping rows, and checkpoint commit atomically.
 - Seams: migration public entrypoint; Prisma/catalog schema contract on a newly
   created disposable PostgreSQL.
+- Preflight for every execution: identify source and target, prove the fixture
+  is newly owned and disposable before a write, and refuse missing, ambiguous, or
+  reserved targets. Never reset an existing baseline. The first real target is
+  new and bootstrapped, with no business data to preserve.
 - Acceptance: two runs on a fresh fixture converge. An interrupted run resumes
   without duplicates or loss. A changed source, profile, or script version
-  requires verification before resume. An equal-number match or unresolved
-  reference stops the run and blocks cutover.
+  requires verification before resume. An equal-number match is rejected.
+  Unresolved references are quarantined with their source values and block the
+  affected scope or cutover while safe isolated progress continues; no checkpoint
+  marks them complete.
 - Stop line: a canonical identity inferred from equal IDs, a dropped unresolved
-  reference, or a checkpoint that commits apart from its batch and mapping.
+  reference, preflight failure, or a checkpoint that commits apart from its batch
+  and mapping or marks a blocked item complete.
 
 ### M2 — Analytic fixed structures
 
-- Scope: plan and account rows, parent and root relations, distribution group
-  with ordered members, exact percentages, applicability by company and context,
-  and conflict handling. No runtime DDL.
-- Source: `addons/analytic/models/analytic_plan.py:113-116,212-242,244-266,278-284,317-360,409-443,445-493`;
+- Scope: plan and account rows, parent and root relations, a distribution group
+  with member rows that retain all source information, exact percentages,
+  applicability by company and context, and conflict handling. No runtime DDL.
+  Administrators may create new plans as rows; no new deployment is needed.
+- Source: `addons/analytic/models/analytic_plan.py:113-116,212-242,244-266,278-284,317-399,409-443,445-493`;
   `addons/analytic/models/analytic_mixin.py:17-19,50-57,188-215,230-253,255-292,292-323`;
-  `addons/analytic/models/analytic_account.py:97-104,197-228`;
+  `addons/analytic/models/analytic_account.py:96-103,197-228`;
   `packages/pkg-db/docs/odoo-reference-core.md:62-67,84-95`.
 - Seams: analytic public module entrypoint; synthetic Odoo oracle; catalog
   contract for the additive migration.
-- Acceptance: runtime plan and account creation inserts rows only. Joint
-  combinations and partial percentages round-trip without silent normalization.
+- Acceptance: runtime plan and account creation inserts rows only, with no new
+  deployment or schema change. Joint combinations and partial percentages
+  round-trip without silent normalization; source keys and member values are
+  retained. Member-order significance stays unknown pending oracle evidence.
   Applicability follows company and business domain. A reparent that would drop
-  lines and a company change on an account with lines both stop.
+  lines stops; a company change stops when existing lines fall outside the
+  proposed company's child companies. Exact target semantics await oracle tests.
 - Stop line: an oracle case for reparenting history, partial updates, rounding,
-  or combination parity is missing. Storage and catalog checks alone never close
-  the stop line.
+  member order, or combination parity is missing. Storage and catalog checks
+  alone never close the stop line.
 
 ### M3 — Access and credentials
 
@@ -110,17 +127,24 @@ public Odoo behavior on a synthetic fixture.
 - Source: `odoo/addons/base/models/ir_access.py:64-86,308-326` as recorded in
   `CONTRACT-MAP.md` surface 17; approved target differences in `docs/DIFF.md`.
 - Seam: authorization public entrypoint, when implemented.
-- Acceptance: no converted rule grants by default; every denial is recorded.
-- Stop line: an unconverted rule would grant, or a credential is copied without
-  verified secure compatibility.
+- Acceptance: no converted rule grants by default; every denial is recorded and
+  blocks the affected scope. An unclear scope denies more broadly; safe isolated
+  progress may continue. Credentials are preserved only with verified secure
+  compatibility; otherwise a reset or re-login proposal awaits user approval
+  before cutover. Implementation stays `unknown`.
+- Stop line: an unconverted rule would grant, a denied scope is marked complete
+  in a checkpoint, or a credential is copied without verified secure
+  compatibility.
 
 ### M4 — Files, configuration, custom addons
 
 - Scope: historical records, attachment files, configuration, and custom addons.
   File stages verify and resume independently of database batches.
-- Acceptance: every source capability has a disposition. Where automation cannot
-  prove equivalence, an explicit script or manual rewrite is implemented and
-  tested. No silent discard.
+- Acceptance: every source capability has an explicit disposition:
+  documentation-only or no-op, manual, blocked, or script needed. Where automation
+  cannot prove equivalence, a script is designed, written and tested only when
+  the disposition calls for one and the slice is inside approved scope; otherwise
+  a manual rewrite is recorded. No silent discard.
 - Stop line: a capability would be dropped, or a file stage would report success
   without its own verification.
 
@@ -149,7 +173,8 @@ public Odoo behavior on a synthetic fixture.
 
 - Gates: rewrite readiness, approved cutover, verified backup and restore,
   explicit source and target validation, and a freeze of writes to the old
-  system.
+  system. The first real target is new and bootstrapped, with no business data to
+  preserve. Remote operation needs a separate reviewed design.
 - Acceptance: replay succeeds on disposable fixtures; each gate is recorded with
   evidence; no real data is touched before every gate passes.
 - Stop line: any gate unmet. Zero-downtime migration is deferred, not planned

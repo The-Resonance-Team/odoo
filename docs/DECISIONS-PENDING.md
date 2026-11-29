@@ -23,9 +23,10 @@ changes migrated?
 - `addons/analytic/models/analytic_plan.py:113-116` — `_strict_column_name`
   returns `account_id` for the project plan and `x_plan<id>_id` for other root
   plans.
-- `addons/analytic/models/analytic_plan.py:317-360` — `_sync_plan_column`
+- `addons/analytic/models/analytic_plan.py:317-399` — `_sync_plan_column`
   creates or removes `ir.model.fields` records on related models; the created
-  field uses `state = 'manual'` and `ttype = 'many2one'`.
+  field uses `state = 'manual'` and `ttype = 'many2one'`, with a stored-column
+  index at `:388-392` and a restrictive FK.
 - `addons/analytic/models/analytic_plan.py:384` — hierarchy fields use a
   `related` path built from the root column name.
 - `addons/analytic/tests/test_plan_operations.py` and

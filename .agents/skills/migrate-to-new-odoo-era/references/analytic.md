@@ -11,10 +11,11 @@ No analytic behavior is implemented by this documentation.
 - `addons/analytic/models/analytic_plan.py:113-116` — `_strict_column_name`
   returns `account_id` for the project plan and `x_plan<id>_id` for other root
   plans. The `x_` prefix comes from Odoo's own addon, not a customer addon.
-- `addons/analytic/models/analytic_plan.py:317-360,384` — `_sync_plan_column`
+- `addons/analytic/models/analytic_plan.py:317-399` — `_sync_plan_column`
   creates or removes `ir.model.fields` rows on related models, with
-  `state = 'manual'`, `ttype = 'many2one'`, an index, and a restrictive FK; the
-  subplan related field follows a `related` path built from the root column.
+  `state = 'manual'`, `ttype = 'many2one'`, a `restrict` FK, a btree partial index
+  on each stored column (`:388-392`), and non-stored related fields for subplans;
+  the related path is built from the root column (`:384`).
 - `addons/analytic/models/analytic_plan.py:278-284` — `_hierarchy_name` derives
   depth and field name from `parent_path`.
 - `addons/analytic/models/analytic_plan.py:212-242,244-266` and `:445-493` —
@@ -27,9 +28,12 @@ No analytic behavior is implemented by this documentation.
   stale account cleanup, mandatory-plan validation, precision rounding, and
   partial distribution merging. These show Odoo's own normalization; reproduce
   any of it only through an explicit script with oracle evidence.
-- `addons/analytic/models/analytic_account.py:97-104,197-228` — an account's
-  company cannot change while lines exist; a reparent that would drop analytic
-  lines is stopped with `RedirectWarning`.
+- `addons/analytic/models/analytic_account.py:96-103` — the company guard
+  rejects a change when an existing analytic line for those accounts has a
+  company that is not a child of the proposed company. It does not reject every
+  company change that has lines.
+- `addons/analytic/models/analytic_account.py:197-228` — a reparent that would
+  drop analytic lines is stopped with `RedirectWarning`.
 - `addons/analytic/__manifest__.py:7` — `analytic` depends on `base`, `mail`,
   `uom`; `addons/account/__manifest__.py:16` makes `account` depend on
   `analytic`. Analytic blocks accounting.
@@ -42,29 +46,34 @@ No analytic behavior is implemented by this documentation.
 1. **Inventory.** Record each plan, account, root/subplan relation,
    applicability rule, and distribution combination with its source path.
    Completion: every class has a source citation and a mapped target structure.
-2. **Create plans and accounts as rows.** Runtime plan or account creation uses
-   inserts into fixed structures. Completion: no `CREATE`/`ALTER` runs at
-   runtime; the schema is unchanged by slice execution.
+2. **Create plans and accounts as rows.** Administrators may create new plans at
+   runtime. Each new plan is a row insert in the fixed schema; it needs no new
+   deployment and no schema change. Completion: runtime plan or account creation
+   uses inserts only; no `CREATE`/`ALTER` runs at runtime.
 3. **Preserve the distribution combination.** Store each comma-joined account
-   combination as one group with ordered members, and keep the percentage on
-   that group. Completion: round-trip fixtures cover multi-account combinations
-   and partial percentages with no collapse into one account per row.
+   combination as one group with a member row for each analytic account. Retain
+   the source key and all member values so the combination round-trips without
+   data loss. Completion: fixtures cover multi-account combinations and partial
+   percentages with no collapse into one account per row. Whether member order
+   carries meaning stays unknown until source and oracle evidence resolve it.
 4. **Preserve exact values.** Store the source percentage as given. Completion:
    partial, zero, and precision-sensitive values round-trip without silent
-   rounding or reordering; Odoo rounding is applied only by a verified script.
+   rounding or loss of member information; Odoo rounding is applied only by a
+   verified script.
 5. **Resolve applicability per company and context.** Completion: mandatory,
    optional, and unavailable outcomes are reproduced for company and business
    domain rules, including the forced plans for accounts already present.
-6. **Stop hierarchy and data conflicts.** Completion: a reparent that would
-   drop lines and a company change on an account with lines both fail closed and
-   block the affected cutover.
+6. **Stop data-loss conflicts.** Completion: a reparent that would drop lines
+   stops. A company change stops when existing lines fall outside the proposed
+   company's child companies. Changes that would lose data stop and block the
+   affected cutover. Exact target semantics await synthetic oracle tests.
 7. **Prove parity with an oracle.** Completion: synthetic Odoo oracle cases
    exist for reparenting history, partial updates, rounding, and combination
    parity before any equivalence claim. Until then those behaviors stay unknown.
 
 ## Stop lines
 
-Stop the slice and escalate when a plan appears outside the reviewed registry,
-a combination or percentage cannot be represented exactly, a conflict would
-silently reassign data, or an oracle case is missing. Storage alone never closes
-the DR-ANALYTIC-001 stop line.
+Stop the slice and escalate when a plan cannot be represented as a row in the
+fixed schema, a combination or percentage cannot round-trip exactly, a change
+would lose data, or an oracle case is missing. Storage alone never closes the
+DR-ANALYTIC-001 stop line.

@@ -958,8 +958,27 @@ and no fixture grant, database URL, or host endpoint is exposed to a caller.
 
 The migration and comparison fixture inspectors require both `RW=false` and
 `Propagation=rprivate`, matching their requested mounts; fake inspect data with
-shared propagation is refused before database creation. The CI workflow pins
-Bun `1.4.6-canary.1+618c2546e` instead of following the floating canary channel.
+shared propagation is refused before database creation. Both CI workflows install
+Bun with `.github/scripts/install-pinned-bun.sh` instead of following the
+floating canary channel or passing a strict semver to `setup-bun`.
+
+At the pinned `oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6`,
+`src/download-url.ts` maps a strict semver to release tag `bun-v${version}`. The
+GitHub release API and direct download URL both returned 404 for
+`bun-v1.4.6-canary.1+618c2546e` and `bun-v1.4.6-canary.1`; npm registry queries
+for that version of `bun` and `@oven/bun-linux-x64` also returned 404. The
+upstream `canary` tag currently points at a different git commit, so restoring
+it would not be an exact pin. The first-party GitHub release asset
+`806649343` (`bun-linux-x64.zip`) has API digest
+`sha256:72009759babe8da9005b05a477e68434eb8c3efc1b53c7d5bc7c07b0bc806523` and
+currently contains the exact build. The installer pins that asset id plus the
+archive digest, extracted binary digest
+`b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`, and full
+revision `1.4.6-canary.1+618c2546e`. It refuses any mismatch before adding the
+binary to `GITHUB_PATH`. The mutable canary release remains the upstream source;
+the pin is the immutable asset id and content digests, and CI fails closed if
+upstream replaces or retires that asset. This is CI-only infrastructure; no
+production contract or `packageManager` value changed.
 
 Status: implemented and locally verified; CI workflow was updated but CI itself
 was not observed. Migration disposition: test-only infrastructure, no real data
@@ -981,9 +1000,18 @@ files remain byte-for-byte identical to `ce7e95e`; the concatenated sha256 is
 `41a704e5998fab4bf37eeaf37f9ca80e6774eb53eb9d5edc44610daaf9b00dfc` in both
 trees. The final follow-up's combined guard, runner and fixture regressions passed
 47 / 47 with 166 assertions; it also verified scratch removal on success,
-owned setup failure, and changed mount state. Limits: other operating systems, real
-cutover, production import, executor-crash recovery, Odoo parity, and CI
-execution remain unknown or blocked.
+owned setup failure, and changed mount state. A fresh runner-like installation
+with `env -i PATH=/usr/local/bin:/usr/bin:/bin` downloaded first-party asset
+`806649343`, verified both digests, wrote a fresh `GITHUB_PATH`, and executed
+both `bun --revision` and `bunx --revision` as
+`1.4.6-canary.1+618c2546e`. The installer creates `bunx` and `bunpm` symlinks;
+without `bunx`, the clean-PATH `bun run lint` generated-client check was red with
+`prisma generate failed: undefined`, and it became green after the symlinks. Five
+pinned-installer regressions passed 5 / 0, including archive-digest,
+binary-digest, and full-revision refusal.
+Limits: other operating systems, real cutover, production import,
+executor-crash recovery, Odoo parity, and CI execution remain unknown or blocked;
+if upstream retires the pinned asset, CI fails closed and needs re-approval.
 
 ## Approved target differences
 

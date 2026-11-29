@@ -31,7 +31,7 @@ Before changing behavior, schema, APIs, or integrations, read `docs/DIFF.md`. Re
 
 ## Toolchain
 
-This is a Bun-native repo (`packageManager: bun@1.4.6-canary.1`): use `bun install`, `bun fmt`, `bun lint`, and `bun check`. Turborepo runs the workspace tasks. CI installs the canary channel via `setup-bun`'s `bun-version: canary`.
+This is a Bun-native repo (`packageManager: bun@1.4.6-canary.1`): use `bun install`, `bun fmt`, `bun lint`, and `bun check`. Turborepo runs the workspace tasks. CI installs the exact first-party build `1.4.6-canary.1+618c2546e` with `bash .github/scripts/install-pinned-bun.sh`; it verifies the pinned asset id, archive digest, binary digest, and full `bun --revision` before use.
 
 Pre-commit runs `lint-staged` (lint-fix only) → `bun fmt --staged` → `bun run lint` → `bun run lint:boundaries` → `bun check`. The full test suite stays in CI.
 

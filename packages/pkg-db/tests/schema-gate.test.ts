@@ -278,5 +278,6 @@ test('CI uses the isolated runner and no host-published PostgreSQL service', () 
     './tests/migration-catalog.integration.ts ./tests/legacy-public-upgrade.integration.ts',
   );
   expect(ci).not.toContain('bun --filter @odoo/pkg-db test:integration');
-  expect(ci).toContain('bun-version: 1.4.6-canary.1+618c2546e');
+  expect(ci).toContain('bash .github/scripts/install-pinned-bun.sh');
+  expect(ci).not.toContain('uses: oven-sh/setup-bun');
 });

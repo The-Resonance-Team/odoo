@@ -244,13 +244,17 @@ in CI. `packages/pkg-db/tests/schema-gate.test.ts` holds fake-Docker regressions
 for temp ownership, default context, migration count, ledger completeness,
 recursive mounts, mount state, test inventory, and CI wiring.
 
-Under pinned Bun `1.4.6-canary.1+618c2546e`, also pinned by the CI workflow, the
-runner reported 34 migrations, `APPLIED_MIGRATIONS 34`, drift 0, and 154 pass /
-0 fail in 50 files; the separate suites reported 7 pass / 0 fail; the guard and
-runner regressions reported 15 pass / 0 fail and 9 pass / 0 fail. The combined
+Under pinned Bun `1.4.6-canary.1+618c2546e`, installed by
+`.github/scripts/install-pinned-bun.sh` in both CI workflows, the runner reported
+34 migrations, `APPLIED_MIGRATIONS 34`, drift 0, and 154 pass / 0 fail in 50
+files; the separate suites reported 7 pass / 0 fail; the guard and runner
+regressions reported 15 pass / 0 fail and 9 pass / 0 fail. The combined
 schema guard, runner, and fixture regressions reported 47 pass / 0 fail. The
-runner removes its owned scratch directory on success and failure. CI was
-updated but not observed.
+runner removes its owned scratch directory on success and failure. A fresh
+runner-like install verified first-party asset `806649343`, both SHA-256 digests,
+and the full `bun` and `bunx --revision`; five pinned-installer regressions
+passed 5 / 0. The installer creates the `bunx` and `bunpm` symlinks required by
+the CI scripts. CI was updated but not observed.
 These are synthetic fixtures only. A real write still needs the separately
 approved cutover preflight and a fresh approved target; no cutover is approved.
 

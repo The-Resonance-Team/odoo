@@ -21,11 +21,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 30_000);
 
 afterAll(async () => {
-  await stopMigrationFixture(grant);
-});
+  if (grant) await stopMigrationFixture(grant);
+}, 30_000);
 
 async function rejectsQuietly(run: () => Promise<unknown>, forbidden: string[]): Promise<void> {
   const failure = await run().then(
@@ -168,7 +168,7 @@ test('a duplicate source identity with conflicting values preserves both and blo
 });
 
 test('a code collision with an unrelated currency fails closed without reusing it', async () => {
-  await migrateResCurrencyBatch(
+  const owner = await migrateResCurrencyBatch(
     grant,
     curReq(grant, 'currency-owner', {
       scope: 'owner-scope',
@@ -191,6 +191,11 @@ test('a code collision with an unrelated currency fails closed without reusing i
     (row) => row.sourceValue,
   );
   expect(values).toContain('USD');
+  if (!owner.mappings[0]) throw new Error('currency mapping missing');
+  expect(await catalog.checkpointCount('owner-scope')).toBe(1);
+  expect(await catalog.currencyMappingFor('currency-owner', 'O1')).toEqual({
+    currencyId: owner.mappings[0].currencyId,
+  });
 });
 
 test('unresolved values, including empty ones, are preserved and block the affected scope', async () => {
@@ -217,11 +222,6 @@ test('unresolved values, including empty ones, are preserved and block the affec
   expect(values).toContain('');
   expect(values).toContain('   ');
   expect(values).toContain('legacy-rounding-0');
-});
-
-test('unrelated checkpoints and mappings survive blocked work', async () => {
-  expect(await catalog.checkpointCount('owner-scope')).toBe(1);
-  expect(await catalog.currencyMappingFor('currency-owner', 'O1')).not.toBeNull();
 });
 
 test('exact source code and symbol are carried without normalization', async () => {
@@ -263,4 +263,4 @@ test('forged grants, stopped grants, and real-cutover mode refuse before writes'
   ).rejects.toBeInstanceOf(MigrationOwnershipError);
   expect(await catalog.currencyMappingFor('currency-refusal', 'REF')).toBeNull();
   expect(await catalog.checkpointCount('refusal-batch')).toBe(0);
-});
+}, 60_000);

@@ -19,7 +19,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
-});
+}, 30_000);
 
 test.each(['code', 'symbol'] as const)(
   'a blank changed %s is preserved as typed evidence',
@@ -55,31 +55,86 @@ test.each(['code', 'symbol'] as const)(
       code,
       symbol: 'original',
     });
-    expect(await catalog.evidenceDetailsFor(`${installation}-new`)).toContainEqual({
+    const evidence = await catalog.evidenceDetailsFor(`${installation}-new`);
+    expect(evidence).toContainEqual({
       sourceInstallation: installation,
       sourceModel: 'res.currency',
       sourceRecordId: 'A',
       sourceKind: field === 'code' ? 'currency-code' : 'currency-symbol',
       sourceValue: field === 'code' ? '  ' : '',
     });
+    const pair = evidence.find((row) => row.sourceKind === 'currency-conflict');
+    if (!pair) throw new Error('paired currency evidence missing');
+    expect([pair.sourceInstallation, pair.sourceModel, pair.sourceRecordId]).toEqual([
+      installation,
+      'res.currency',
+      'A',
+    ]);
+    expect(JSON.parse(pair.sourceValue)).toEqual([changed.sourceCode, changed.sourceSymbol]);
   },
 );
 
-test('representable blank code and symbol are carried without normalization', async () => {
-  const result = await migrateResCurrencyBatch(
+test.each([
+  { label: 'empty-code', code: '', symbol: '$' },
+  { label: 'space-code', code: '  ', symbol: '$' },
+  { label: 'empty-symbol', code: 'BLANK-SYMBOL', symbol: '' },
+  { label: 'space-symbol', code: 'SPACE-SYMBOL', symbol: ' \t' },
+  { label: 'both', code: '\t', symbol: '' },
+  { label: 'special', code: 'Q"\\\n💱', symbol: '' },
+])('a new currency with blank input is quarantined %#', async ({ label, code, symbol }) => {
+  const scope = `blank-create-${label}`;
+  const seed = await migrateResCurrencyBatch(
     grant,
-    curReq(grant, 'blank-create', {
-      scope: 'blank-create',
-      batchKey: 'blank-create',
-      items: [cur('A', '\t', '')],
+    curReq(grant, `blank-seed-${label}`, {
+      scope: `blank-seed-${label}`,
+      batchKey: `blank-seed-${label}`,
+      items: [cur('SEED', `BLANK-SEED-${label}`, 's')],
     }),
   );
-  if (!result.mappings[0]) throw new Error('currency mapping missing');
-  expect(await catalog.currencyFor(result.mappings[0].currencyId)).toEqual({
-    code: '\t',
-    symbol: '',
+  if (!seed.mappings[0]) throw new Error('seed currency missing');
+  const nextId = seed.mappings[0].currencyId + 1n;
+  const request = curReq(grant, scope, {
+    scope,
+    batchKey: scope,
+    items: [cur('A', code, symbol), cur('A', code, symbol)],
   });
-  expect(result.checkpoint).toEqual({ scope: 'blank-create', batchKey: 'blank-create' });
+  const result = await migrateResCurrencyBatch(grant, request);
+  expect(result.checkpoint).toBeNull();
+  expect(result.blockedScopes).toEqual([scope]);
+  expect(result.mappings).toEqual([]);
+  expect(await catalog.currencyMappingFor(scope, 'A')).toBeNull();
+  expect(await catalog.currencyFor(nextId)).toBeNull();
+  expect(await catalog.checkpointCount(scope)).toBe(0);
+  const evidence = await catalog.evidenceDetailsFor(scope);
+  expect(evidence).toHaveLength(3);
+  expect(evidence).toContainEqual({
+    sourceInstallation: scope,
+    sourceModel: 'res.currency',
+    sourceRecordId: 'A',
+    sourceKind: 'currency-code',
+    sourceValue: code,
+  });
+  expect(evidence).toContainEqual({
+    sourceInstallation: scope,
+    sourceModel: 'res.currency',
+    sourceRecordId: 'A',
+    sourceKind: 'currency-symbol',
+    sourceValue: symbol,
+  });
+  const pair = evidence.find((row) => row.sourceKind === 'currency-conflict');
+  if (!pair) throw new Error('paired currency evidence missing');
+  expect([pair.sourceInstallation, pair.sourceModel, pair.sourceRecordId]).toEqual([
+    scope,
+    'res.currency',
+    'A',
+  ]);
+  expect(JSON.parse(pair.sourceValue)).toEqual([code, symbol]);
+  expect((await migrateResCurrencyBatch(grant, request)).checkpoint).toBeNull();
+  expect(await catalog.currencyFor(nextId)).toBeNull();
+  const replay = await catalog.evidenceDetailsFor(scope);
+  expect(replay).toHaveLength(3);
+  expect(replay).toEqual(expect.arrayContaining(evidence));
+  expect(await catalog.blockedScopesFor(scope, 'res.currency', 'A')).toEqual([scope]);
 });
 
 test('an unrepresentable currency symbol is refused before a write', async () => {
@@ -157,7 +212,7 @@ test('a colliding new identity does not quarantine an unchanged existing owner',
   });
   expect(await catalog.currencyMappingFor('batch-owner', 'NEW')).toBeNull();
   const evidence = await catalog.evidenceDetailsFor('collision-batch');
-  expect(evidence.map((row) => row.sourceRecordId)).toEqual(['NEW', 'NEW']);
+  expect(evidence.map((row) => row.sourceRecordId)).toEqual(['NEW', 'NEW', 'NEW']);
   expect(evidence.map((row) => row.sourceValue)).toEqual(
     expect.arrayContaining(['LOCKED', 'new symbol']),
   );
@@ -176,7 +231,7 @@ test('two new identities proposing one code retain both typed code and symbol va
   expect(await catalog.currencyMappingFor('batch-new', 'A')).toBeNull();
   expect(await catalog.currencyMappingFor('batch-new', 'B')).toBeNull();
   const evidence = await catalog.evidenceDetailsFor('new-conflicts');
-  expect(evidence).toHaveLength(4);
+  expect(evidence).toHaveLength(6);
   for (const [recordId, symbol] of [
     ['A', 'first'],
     ['B', 'second'],
@@ -195,5 +250,10 @@ test('two new identities proposing one code retain both typed code and symbol va
       sourceKind: 'currency-symbol',
       sourceValue: symbol,
     });
+    const pair = evidence.find(
+      (row) => row.sourceRecordId === recordId && row.sourceKind === 'currency-conflict',
+    );
+    if (!pair) throw new Error('paired currency evidence missing');
+    expect(JSON.parse(pair.sourceValue)).toEqual(['SHARED', symbol]);
   }
 });

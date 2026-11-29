@@ -27,7 +27,7 @@ export async function persistMigrationEvidence(
   newEvidence: readonly EvidenceRow[],
 ): Promise<void> {
   if (newEvidence.length === 0) return;
-  // Both callers hold the installation transaction lock. Compare complete
+  // Callers hold the installation transaction lock. Compare complete
   // values, not hashes; bounded inserts avoid the PostgreSQL parameter limit.
   const existing = await raw.migrationTypedEvidence.findMany({
     where: {

@@ -1,4 +1,4 @@
-/** Internal checkpoint mechanics shared by the plan and account tracers. */
+/** Internal checkpoint mechanics shared by the migration tracers. */
 
 import type { PrismaClient } from '@prisma/client';
 import { chunks } from './chunks';

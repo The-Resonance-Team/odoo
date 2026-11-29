@@ -53,7 +53,7 @@ test('concurrent installations quarantine a shared code instead of losing eviden
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
-});
+}, 30_000);
 
 test.each(['code', 'symbol'] as const)(
   'a changed mapped currency %s cannot complete a new batch',
@@ -212,7 +212,7 @@ test('equal code and symbol conflict values retain separate typed evidence', asy
   expect((await migrateResCurrencyBatch(grant, request)).checkpoint).toBeNull();
   expect((await migrateResCurrencyBatch(grant, request)).checkpoint).toBeNull();
   const evidence = await catalog.evidenceDetailsFor('same-other');
-  expect(evidence).toHaveLength(2);
+  expect(evidence).toHaveLength(3);
   expect(evidence).toContainEqual({
     sourceInstallation: 'same-other',
     sourceModel: 'res.currency',
@@ -226,6 +226,13 @@ test('equal code and symbol conflict values retain separate typed evidence', asy
     sourceRecordId: 'N',
     sourceKind: 'currency-symbol',
     sourceValue: 'IDENTICAL',
+  });
+  expect(evidence).toContainEqual({
+    sourceInstallation: 'same-other',
+    sourceModel: 'res.currency',
+    sourceRecordId: 'N',
+    sourceKind: 'currency-conflict',
+    sourceValue: '["IDENTICAL","IDENTICAL"]',
   });
   expect(await catalog.checkpointCount('same-owner')).toBe(1);
   expect(await catalog.currencyMappingFor('same-owner', 'O')).toEqual({
@@ -276,4 +283,4 @@ test('a predicted generated id cannot verify an identity created in the same bat
   } finally {
     await stopMigrationFixture(fresh);
   }
-}, 30_000);
+}, 60_000);

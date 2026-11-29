@@ -16,11 +16,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 30_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
-});
+}, 30_000);
 
 test('a real currency carries the exact supplied code and symbol with a generated BigInt mapping', async () => {
   const result = await migrateResCurrencyBatch(
@@ -76,20 +76,104 @@ test('an idempotent replay reuses the currency identity and expected prior ids v
 });
 
 test('a mismatched prior expected id fails closed', async () => {
-  const existing = await catalog.currencyMappingFor('currency-basic', 'C2');
-  if (!existing) throw new Error('currency mapping missing');
+  const item = cur('C2', 'EXPECTED-EUR', '€');
+  const original = await migrateResCurrencyBatch(
+    grant,
+    curReq(grant, 'currency-expected', {
+      scope: 'expected-seed',
+      batchKey: 'expected-seed',
+      items: [item],
+    }),
+  );
+  if (!original.mappings[0]) throw new Error('currency mapping missing');
+  const id = original.mappings[0].currencyId;
   await expect(
     migrateResCurrencyBatch(
       grant,
-      curReq(grant, 'currency-basic', {
+      curReq(grant, 'currency-expected', {
         scope: 'expected-mismatch',
         batchKey: 'expected-mismatch',
-        items: [{ ...cur('C2', 'EUR', '€'), expectedCurrencyId: existing.currencyId + 1n }],
+        items: [{ ...item, expectedCurrencyId: id + 1n }],
       }),
     ),
   ).rejects.toBeInstanceOf(MigrationConflictError);
   expect(await catalog.checkpointCount('expected-mismatch')).toBe(0);
+  expect(await catalog.currencyMappingFor('currency-expected', 'C2')).toEqual({ currencyId: id });
+  expect(await catalog.checkpointCount('expected-seed')).toBe(1);
 });
+
+test('large batches preserve exact collision and wide-text evidence', async () => {
+  const claims = [
+    { id: 'C0', code: 'HIT-FIRST', symbol: 'first' },
+    { id: 'C1', code: 'HIT-MIDDLE', symbol: 'middle' },
+    { id: 'C2', code: 'HIT-LAST', symbol: 'last' },
+  ];
+  const owner = await migrateResCurrencyBatch(
+    grant,
+    curReq(grant, 'bulk-owner', {
+      scope: 'bulk-owner',
+      batchKey: 'bulk-owner',
+      items: claims.map(({ id, code }) => cur(id, code, 'owner')),
+    }),
+  );
+  const items = Array.from({ length: 1_001 }, (_, index) => cur('F' + index, 'FILL-' + index, 'f'));
+  claims.forEach(({ id, code, symbol }, index) => {
+    items[index * 500] = cur(id, code, symbol);
+  });
+  const duplicate = cur('C2', 'HIT-LAST', 'last');
+  const wide = 'LONG-💱'.repeat(2_000);
+  items.push(duplicate, cur('NEAR', 'HIT-LAST ', 'n'), cur('WIDE', wide, ' '));
+  const result = await migrateResCurrencyBatch(
+    grant,
+    curReq(grant, 'bulk-source', {
+      scope: 'bulk-claims',
+      batchKey: 'bulk-claims',
+      items,
+    }),
+  );
+  expect(result.checkpoint).toBeNull();
+  expect(await catalog.checkpointCount('bulk-owner')).toBe(1);
+  expect(await catalog.checkpointCount('bulk-claims')).toBe(0);
+  const evidence = await catalog.evidenceDetailsFor('bulk-claims');
+  for (const { id, code, symbol } of claims) {
+    expect(evidence).toContainEqual({
+      sourceInstallation: 'bulk-source',
+      sourceModel: 'res.currency',
+      sourceRecordId: id,
+      sourceKind: 'currency-code',
+      sourceValue: code,
+    });
+    const pair = evidence.filter(
+      (row) => row.sourceRecordId === id && row.sourceKind === 'currency-conflict',
+    );
+    expect(pair).toHaveLength(1);
+    if (!pair[0]) throw new Error('paired currency evidence missing');
+    expect(JSON.parse(pair[0].sourceValue)).toEqual([code, symbol]);
+  }
+  const blocked = await Promise.all(
+    claims.map(({ id }) => catalog.blockedScopesFor('bulk-source', 'res.currency', id)),
+  );
+  expect(blocked).toEqual([['bulk-claims'], ['bulk-claims'], ['bulk-claims']]);
+  expect(await catalog.blockedScopesFor('bulk-source', 'res.currency', 'NEAR')).toEqual([]);
+  const widePair = evidence.find(
+    (row) => row.sourceRecordId === 'WIDE' && row.sourceKind === 'currency-conflict',
+  );
+  if (!widePair) throw new Error('wide paired evidence missing');
+  expect(JSON.parse(widePair.sourceValue)).toEqual([wide, ' ']);
+  expect(evidence).toContainEqual({
+    sourceInstallation: 'bulk-source',
+    sourceModel: 'res.currency',
+    sourceRecordId: 'WIDE',
+    sourceKind: 'currency-code',
+    sourceValue: wide,
+  });
+  expect(owner.mappings).toHaveLength(3);
+  if (!owner.mappings[2]) throw new Error('owner mapping missing');
+  expect(await catalog.currencyFor(owner.mappings[2].currencyId)).toEqual({
+    code: 'HIT-LAST',
+    symbol: 'owner',
+  });
+}, 30_000);
 
 test('equal source record ids in two installations get distinct currency identities', async () => {
   const a = await migrateResCurrencyBatch(

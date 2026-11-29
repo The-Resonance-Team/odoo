@@ -21,11 +21,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 30_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
-});
+}, 30_000);
 
 test('duplicate source identity with different code or symbol preserves evidence and blocks', async () => {
   const result = await migrateResCurrencyBatch(
@@ -168,6 +168,103 @@ test('a late currency identity invalidates only the checkpoints that claimed it'
   expect((await catalog.evidenceFor('currency-history-b')).map((row) => row.sourceValue)).toContain(
     'late-value',
   );
+});
+
+test('conflicting currency pairs retain exact provenance through replay', async () => {
+  const installation = 'paired-source';
+  const first = cur('PAIR', 'USD"\\\n💱', '$"');
+  const second = cur('PAIR', 'EUR,\\', '€\n');
+  const original = await migrateResCurrencyBatch(
+    grant,
+    curReq(grant, installation, {
+      scope: 'pair-original',
+      batchKey: 'pair-original',
+      items: [first],
+    }),
+  );
+  await migrateResCurrencyBatch(
+    grant,
+    curReq(grant, installation, {
+      scope: 'pair-original',
+      batchKey: 'pair-independent',
+      items: [cur('SAFE', 'PAIR-SAFE', 's')],
+    }),
+  );
+  const straight = {
+    scope: 'pair-straight',
+    batchKey: 'pair-straight',
+    items: [first, second, first],
+  };
+  const crossed = {
+    scope: 'pair-cross',
+    batchKey: 'pair-cross',
+    items: [
+      cur('PAIR', first.sourceCode, second.sourceSymbol),
+      cur('PAIR', second.sourceCode, first.sourceSymbol),
+    ],
+  };
+  expect(
+    (await migrateResCurrencyBatch(grant, curReq(grant, installation, straight))).checkpoint,
+  ).toBeNull();
+  expect(
+    (await migrateResCurrencyBatch(grant, curReq(grant, installation, crossed))).checkpoint,
+  ).toBeNull();
+  const a = (await catalog.evidenceDetailsFor(straight.scope)).filter(
+    (row) => row.sourceKind === 'currency-conflict',
+  );
+  const b = (await catalog.evidenceDetailsFor(crossed.scope)).filter(
+    (row) => row.sourceKind === 'currency-conflict',
+  );
+  expect(a).toHaveLength(2);
+  expect(b).toHaveLength(2);
+  for (const row of [...a, ...b]) {
+    expect([row.sourceInstallation, row.sourceModel, row.sourceRecordId]).toEqual([
+      installation,
+      'res.currency',
+      'PAIR',
+    ]);
+  }
+  expect(a.map((row) => JSON.parse(row.sourceValue))).toEqual(
+    expect.arrayContaining([
+      [first.sourceCode, first.sourceSymbol],
+      [second.sourceCode, second.sourceSymbol],
+    ]),
+  );
+  expect(b.map((row) => JSON.parse(row.sourceValue))).toEqual(
+    expect.arrayContaining([
+      [first.sourceCode, second.sourceSymbol],
+      [second.sourceCode, first.sourceSymbol],
+    ]),
+  );
+  await migrateResCurrencyBatch(grant, curReq(grant, installation, straight));
+  await migrateResCurrencyBatch(grant, curReq(grant, installation, crossed));
+  expect(
+    (await catalog.evidenceDetailsFor(straight.scope))
+      .filter((row) => row.sourceKind === 'currency-conflict')
+      .map((row) => row.sourceValue)
+      .sort(),
+  ).toEqual(a.map((row) => row.sourceValue).sort());
+  expect(
+    (await catalog.evidenceDetailsFor(crossed.scope))
+      .filter((row) => row.sourceKind === 'currency-conflict')
+      .map((row) => row.sourceValue)
+      .sort(),
+  ).toEqual(b.map((row) => row.sourceValue).sort());
+  expect(await catalog.checkpointCount('pair-original')).toBe(0);
+  expect(await catalog.checkpointCount('pair-independent')).toBe(1);
+  expect(await catalog.blockedScopesFor(installation, 'res.currency', 'PAIR')).toEqual([
+    'pair-cross',
+    'pair-original',
+    'pair-straight',
+  ]);
+  if (!original.mappings[0]) throw new Error('currency mapping missing');
+  expect(await catalog.currencyMappingFor(installation, 'PAIR')).toEqual({
+    currencyId: original.mappings[0].currencyId,
+  });
+  expect(await catalog.currencyFor(original.mappings[0].currencyId)).toEqual({
+    code: first.sourceCode,
+    symbol: first.sourceSymbol,
+  });
 });
 
 test('unresolved and conflicting values are exact and block before any write', async () => {

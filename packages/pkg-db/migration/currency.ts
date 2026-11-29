@@ -32,6 +32,11 @@ function addConflictEvidence(
   rows.push(
     { ...identity, sourceKind: 'currency-code', sourceValue: item.sourceCode },
     { ...identity, sourceKind: 'currency-symbol', sourceValue: item.sourceSymbol },
+    {
+      ...identity,
+      sourceKind: 'currency-conflict',
+      sourceValue: JSON.stringify([item.sourceCode, item.sourceSymbol]),
+    },
   );
 }
 
@@ -55,8 +60,6 @@ export async function commitResCurrencyBatch(
 
   return client.$transaction(async (raw) => {
     await raw.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${installation}))`;
-    // ponytail: one currency batch at a time across installations; use ordered
-    // code locks if measured contention warrants a finer-grained design.
     await raw.$executeRaw`SELECT pg_advisory_xact_lock(20261129, 50000)`;
     await enforceMigrationVersions(raw, installation, request.source, scope);
 
@@ -83,8 +86,16 @@ export async function commitResCurrencyBatch(
     );
     const mappedBefore = new Set(bySource.keys());
 
-    const currencies = await raw.currency.findMany({ select: { id: true, code: true } });
-    const currencyByCode = new Map(currencies.map((row) => [row.code, row.id]));
+    const codes = [...new Set(request.batch.items.map((item) => item.sourceCode))];
+    const currencyByCode = new Map<string, bigint>();
+    await chunks(codes).reduce(async (previous, values) => {
+      await previous;
+      const currencies = await raw.currency.findMany({
+        where: { code: { in: values } },
+        select: { id: true, code: true },
+      });
+      currencies.forEach((row) => currencyByCode.set(row.code, row.id));
+    }, Promise.resolve());
 
     const identities: Identity[] = request.batch.items.map((item) => ({
       sourceModel: item.model,
@@ -121,7 +132,8 @@ export async function commitResCurrencyBatch(
         existing &&
         (existing.currency.code !== item.sourceCode ||
           existing.currency.symbol !== item.sourceSymbol);
-      if (collision || changed) addConflictEvidence(newEvidence, scope, item);
+      const blank = !existing && (item.sourceCode.trim() === '' || item.sourceSymbol.trim() === '');
+      if (collision || changed || blank) addConflictEvidence(newEvidence, scope, item);
     });
     proposals.forEach((variants) => {
       if (variants.size > 1) {

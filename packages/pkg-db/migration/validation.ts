@@ -222,8 +222,9 @@ export function validateCurrencyBatch(batch: MigrationCurrencyBatch): void {
     }
     // Exact source text is carried as supplied; only unrepresentable text is
     // refused. Whitespace is evidence, not a reason to trim or normalize.
-    requireText(item.sourceCode, 'source currency code');
-    requireText(item.sourceSymbol, 'source currency symbol');
+    if (invalidText(item.sourceCode) || invalidText(item.sourceSymbol)) {
+      throw new MigrationValidationError('source currency text is invalid');
+    }
     requireText(item.recordId, 'source record id');
     if (item.model !== 'res.currency') {
       throw new MigrationValidationError('unsupported source model');

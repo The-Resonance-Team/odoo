@@ -8,6 +8,7 @@ import {
 import type { EvidenceRow, Identity } from './checkpoint';
 import { chunks } from './chunks';
 import type {
+  MigrationCurrencyItem,
   MigrationCurrencyMapping,
   MigrationCurrencyRequest,
   MigrationCurrencyResult,
@@ -21,6 +22,18 @@ import { snapshotCurrencyRequest } from './snapshot';
 import { canonicalCurrencyHash, validateCurrencyBatch } from './validation';
 
 const CURRENCY_MODEL = 'res.currency';
+
+function addConflictEvidence(
+  rows: EvidenceRow[],
+  scope: string,
+  item: MigrationCurrencyItem,
+): void {
+  const identity = { sourceModel: CURRENCY_MODEL, sourceRecordId: item.recordId, scope };
+  rows.push(
+    { ...identity, sourceKind: 'currency-code', sourceValue: item.sourceCode },
+    { ...identity, sourceKind: 'currency-symbol', sourceValue: item.sourceSymbol },
+  );
+}
 
 /**
  * Concrete, data-driven `res.currency` identity tracer. The target receives
@@ -42,6 +55,9 @@ export async function commitResCurrencyBatch(
 
   return client.$transaction(async (raw) => {
     await raw.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${installation}))`;
+    // ponytail: one currency batch at a time across installations; use ordered
+    // code locks if measured contention warrants a finer-grained design.
+    await raw.$executeRaw`SELECT pg_advisory_xact_lock(20261129, 50000)`;
     await enforceMigrationVersions(raw, installation, request.source, scope);
 
     const scopeKey = { sourceInstallation: installation, scope };
@@ -69,7 +85,6 @@ export async function commitResCurrencyBatch(
 
     const currencies = await raw.currency.findMany({ select: { id: true, code: true } });
     const currencyByCode = new Map(currencies.map((row) => [row.code, row.id]));
-    const ownerByCurrency = new Map(mappings.map((row) => [row.currencyId, row.sourceRecordId]));
 
     const identities: Identity[] = request.batch.items.map((item) => ({
       sourceModel: item.model,
@@ -79,7 +94,7 @@ export async function commitResCurrencyBatch(
       ...new Map(identities.map((identity) => [identityKey(identity), identity])).values(),
     ];
 
-    const proposals = new Map<string, Map<string, { code: string; symbol: string }>>();
+    const proposals = new Map<string, Map<string, MigrationCurrencyItem>>();
     const codesInBatch = new Map<string, Set<string>>();
     const newEvidence: EvidenceRow[] = [];
     request.batch.items.forEach((item) => {
@@ -93,55 +108,32 @@ export async function commitResCurrencyBatch(
       }
       const proposal = JSON.stringify([item.sourceCode, item.sourceSymbol]);
       const variants = proposals.get(item.recordId) ?? new Map();
-      variants.set(proposal, { code: item.sourceCode, symbol: item.sourceSymbol });
+      variants.set(proposal, item);
       proposals.set(item.recordId, variants);
       const owners = codesInBatch.get(item.sourceCode) ?? new Set<string>();
       owners.add(item.recordId);
       codesInBatch.set(item.sourceCode, owners);
 
       const codeOwner = currencyByCode.get(item.sourceCode);
-      const collision = codeOwner !== undefined && ownerByCurrency.get(codeOwner) !== item.recordId;
-      if (collision) {
-        newEvidence.push({
-          sourceModel: item.model,
-          sourceRecordId: item.recordId,
-          sourceValue: item.sourceCode,
-          sourceKind: 'currency-code',
-          scope,
-        });
-      }
+      const existing = bySource.get(item.recordId);
+      const collision = codeOwner !== undefined && codeOwner !== existing?.currencyId;
+      const changed =
+        existing &&
+        (existing.currency.code !== item.sourceCode ||
+          existing.currency.symbol !== item.sourceSymbol);
+      if (collision || changed) addConflictEvidence(newEvidence, scope, item);
     });
-    proposals.forEach((variants, recordId) => {
+    proposals.forEach((variants) => {
       if (variants.size > 1) {
-        variants.forEach(({ code, symbol }) => {
-          newEvidence.push({
-            sourceModel: CURRENCY_MODEL,
-            sourceRecordId: recordId,
-            sourceValue: code,
-            sourceKind: 'currency-code',
-            scope,
-          });
-          newEvidence.push({
-            sourceModel: CURRENCY_MODEL,
-            sourceRecordId: recordId,
-            sourceValue: symbol,
-            sourceKind: 'currency-symbol',
-            scope,
-          });
-        });
+        variants.forEach((item) => addConflictEvidence(newEvidence, scope, item));
       }
     });
-    codesInBatch.forEach((owners, code) => {
-      if (owners.size > 1) {
-        owners.forEach((recordId) =>
-          newEvidence.push({
-            sourceModel: CURRENCY_MODEL,
-            sourceRecordId: recordId,
-            sourceValue: code,
-            sourceKind: 'currency-code',
-            scope,
-          }),
-        );
+    request.batch.items.forEach((item) => {
+      if (
+        !currencyByCode.has(item.sourceCode) &&
+        (codesInBatch.get(item.sourceCode)?.size ?? 0) > 1
+      ) {
+        addConflictEvidence(newEvidence, scope, item);
       }
     });
 

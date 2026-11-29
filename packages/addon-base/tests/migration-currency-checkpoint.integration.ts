@@ -63,9 +63,14 @@ test('changed content and versions require verification', async () => {
   await expect(
     migrateResCurrencyBatch(
       grant,
-      curReq(grant, 'currency-basic', { ...batch, items: [cur('V1', 'VER2', 'v')] }),
+      curReq(grant, 'currency-basic', {
+        ...batch,
+        items: [cur('V1', 'VER', 'v'), cur('V3', 'VER2', 'v')],
+      }),
     ),
   ).rejects.toBeInstanceOf(MigrationBatchChangedError);
+  expect(await catalog.currencyMappingFor('currency-basic', 'V3')).toBeNull();
+  expect(await catalog.checkpointCount('currency-version')).toBe(1);
   await expect(
     migrateResCurrencyBatch(
       grant,

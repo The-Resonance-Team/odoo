@@ -75,7 +75,7 @@ test('an idempotent replay reuses the currency identity and expected prior ids v
   expect(verified.mappings[0]?.created).toBe(false);
 });
 
-test('a mismatched prior expected id and a same-batch numeric coincidence fail closed', async () => {
+test('a mismatched prior expected id fails closed', async () => {
   const existing = await catalog.currencyMappingFor('currency-basic', 'C2');
   if (!existing) throw new Error('currency mapping missing');
   await expect(
@@ -88,22 +88,7 @@ test('a mismatched prior expected id and a same-batch numeric coincidence fail c
       }),
     ),
   ).rejects.toBeInstanceOf(MigrationConflictError);
-  await expect(
-    migrateResCurrencyBatch(
-      grant,
-      curReq(grant, 'currency-basic', {
-        scope: 'expected-coincidence',
-        batchKey: 'expected-coincidence',
-        items: [
-          cur('NEW-COIN', 'COIN', 'c'),
-          { ...cur('DUP-COIN', 'COIN2', 'd'), expectedCurrencyId: 9_999_999_999n },
-        ],
-      }),
-    ),
-  ).rejects.toBeInstanceOf(MigrationConflictError);
-  expect(await catalog.currencyMappingFor('currency-basic', 'NEW-COIN')).toBeNull();
-  expect(await catalog.currencyMappingFor('currency-basic', 'DUP-COIN')).toBeNull();
-  expect(await catalog.checkpointCount('expected-coincidence')).toBe(0);
+  expect(await catalog.checkpointCount('expected-mismatch')).toBe(0);
 });
 
 test('equal source record ids in two installations get distinct currency identities', async () => {

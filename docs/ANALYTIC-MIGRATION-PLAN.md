@@ -186,8 +186,11 @@ level in the same installation. Its generated `BigInt` identity is stored as a
 restrictive self-FK; child row, source mapping, checkpoint, and child/parent
 identity links commit together. Missing or unsupported parents, deeper levels,
 reparenting, and conflicting duplicate parent references preserve evidence and
-block the affected scope. Late parent quarantine invalidates dependent child
-checkpoints while unrelated checkpoints survive. The account tracer still
+block the affected scope. Typed evidence keeps an omitted root distinct from an
+identical literal parent string and stores long source values without a raw-text
+B-tree index; prior untyped evidence stays intact and blocking. Late parent
+quarantine invalidates dependent child checkpoints while unrelated checkpoints
+survive. The account tracer still
 blocks references to child plans until full ancestor dependencies exist.
 
 This does not implement a root-id field, line movement, plan deletion parity,

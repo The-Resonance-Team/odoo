@@ -745,7 +745,8 @@ parents, a parent first appearing in the same batch, deeper hierarchy, and
 reparenting retain the unconverted source value as evidence against the child
 and block its scope. An omitted root reference on an attempted promotion is
 recorded as `{"parentRef":null}`; a supplied blank string stays exact.
-Conflicting duplicate source identities retain both proposed parent values.
+Conflicting duplicate source identities retain every distinct proposed parent
+value, with an explicit kind for an omitted root assertion.
 Later quarantine of the parent invalidates its dependent child checkpoints;
 it does not quarantine the child identity or an unrelated checkpoint. The
 installation lock serializes the operations; deterministic tests cover both
@@ -757,19 +758,6 @@ tracking. No root-id field, plan reparent or line movement, multi-level
 hierarchy, production importer, authorization, or real cutover is implemented.
 M1 and M2 remain incomplete and Odoo parity remains unknown.
 
-PostgreSQL text and JSONB cannot safely represent a zero byte, and UTF-8
-encoding can silently replace an unpaired JavaScript surrogate. Migration
-metadata, plan inputs, and account inputs containing those invalid strings now
-fail before a database write, using static `MigrationPreflightError` or
-`MigrationValidationError` diagnostics without echoing the input. No
-unrepresentable value is replaced or marked complete; its source remains
-untouched. Well-formed Unicode names still round-trip. The new public-seam
-`migration-text-input.integration.ts` sweep first reported 1 pass / 16 fail for
-zero-byte cases, then 17 pass / 0 fail after the guard; a source identity with
-an unpaired surrogate also reproduced a false successful checkpoint before its
-guard. The final sweep passed 25 / 25 with 85 assertions. The source identity
-was synthetic and the fixture disposable.
-
 Evidence: the first public-seam child test was red with
 `MigrationValidationError: plan hierarchy is not supported`, then green at
 1 pass / 0 fail. A duplicate-parent evidence regression was red at 0 / 1 when
@@ -777,15 +765,64 @@ the first proposed value was lost, then green at 1 / 0. The parent-FK catalog
 test was red before its named observation and probe existed, then green with
 `RESTRICT` and Prisma `P2003`. Tests are in
 `packages/addon-analytic/tests/migration-plan-child*.integration.ts` and
-`packages/pkg-db/tests/migration-catalog.integration.ts`. All 31 previously
-published migration files remain unchanged. Under Bun
-`1.4.6-canary.1+618c2546e`, the analytic integration suite passed 133 / 133
-with 604 assertions in 19 files; the database integration suite passed 159 / 159
-with 772 assertions in 51 files. All 32 migrations deployed to an owned PG19
-fixture and schema drift exited 0. The uncached workspace unit, format, lint,
-boundaries, typecheck, and build gates passed. Checks use newly owned disposable
-PostgreSQL fixtures; no real data was migrated. CI for this later child slice
-has not yet been observed.
+`packages/pkg-db/tests/migration-catalog.integration.ts`. All 31 migrations
+published before this child slice remain unchanged.
+
+### Migration text input validation (M1/M2 partial)
+
+PostgreSQL text and JSONB cannot safely represent a zero byte, and UTF-8
+encoding can silently replace an unpaired JavaScript surrogate. Migration
+metadata, plan inputs, and account inputs containing those invalid strings now
+fail before a database write, using static `MigrationPreflightError` or
+`MigrationValidationError` diagnostics without echoing the input. No
+unrepresentable value is replaced or marked complete; its source remains
+untouched. Well-formed Unicode names still round-trip. The public-seam
+`migration-text-input.integration.ts` sweep first reported 1 pass / 16 fail for
+zero-byte cases, then 17 pass / 0 fail after the guard; a source identity with
+an unpaired surrogate also reproduced a false successful checkpoint before its
+guard. The final sweep passed 25 / 25 with 85 assertions. The source identity
+was synthetic and the fixture disposable.
+
+### Typed unresolved source evidence (M1/M2 partial)
+
+Additive migration `20261129030000_typed_migration_evidence` adds a separate
+typed-evidence table without changing or copying the existing untyped evidence
+rows. Discovery reads both tables, so earlier untyped evidence remains blocking;
+its missing kind is reported as `legacy-untyped`, not invented. New rows retain
+the exact source value and a kind that distinguishes an omitted root assertion,
+a literal parent reference, an account plan reference, an account company
+reference, and general source evidence. In particular, the literal string
+`{"parentRef":null}` is not conflated with an omitted parent.
+
+The new typed table does not put raw evidence text in a B-tree index, so a long
+PostgreSQL-representable value is retained rather than causing an index-size
+failure before checkpoint invalidation. The old table and its index stay
+unchanged. Exact value-and-kind deduplication is performed under the existing
+installation-wide transaction lock. Unlike the old table's indexed constraint,
+the new table has no database-level uniqueness constraint on that unbounded
+text; the guarantee applies to the concrete public operations that take the
+lock, not arbitrary direct SQL. Exact scoped lookups are unmeasured for large
+batches.
+
+Independent reviews found that the initial child candidate could lose evidence
+for a 16 KiB parent value, conflate a literal sentinel with an omitted root, or
+drop an earlier blank variant. The three public-seam regressions were red at
+0 / 3 and green after this change. The follow-up suite also checks concurrent
+identical replay and equal account plan/company values with distinct kinds.
+The legacy probe verifies old evidence still blocks and invalidates its
+checkpoint in a rollback-only owned-fixture transaction. Evidence is in
+`packages/addon-analytic/tests/migration-parent-evidence.integration.ts` and
+`packages/pkg-db/tests/migration-catalog.integration.ts`. The upgrade test
+`packages/pkg-db/tests/typed-evidence-upgrade.integration.ts` replays the
+previous history in a separate schema, inserts synthetic old evidence and a
+checkpoint, applies the new migration, and verifies the old rows remain intact.
+
+Under Bun `1.4.6-canary.1+618c2546e`, the analytic integration suite passed
+141 / 141 with 637 assertions in 20 files; the database integration suite
+passed 161 / 161 with 812 assertions in 52 files. All 33 migrations deployed to
+an owned PG19 fixture and schema drift exited 0; the previous 32 migration files
+remain unchanged. Format, lint, and uncached typecheck passed. No real data was
+migrated and CI for this follow-up has not been observed.
 
 ## Approved target differences
 

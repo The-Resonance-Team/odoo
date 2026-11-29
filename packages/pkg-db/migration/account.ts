@@ -118,6 +118,7 @@ export async function commitAnalyticAccountBatch(
           sourceModel: ACCOUNT_MODEL,
           sourceRecordId: item.recordId,
           sourceValue: item.companyRef,
+          sourceKind: 'account-company',
           scope,
         });
       }
@@ -135,6 +136,7 @@ export async function commitAnalyticAccountBatch(
           sourceModel: ACCOUNT_MODEL,
           sourceRecordId: item.recordId,
           sourceValue: item.planRef,
+          sourceKind: 'account-plan',
           scope,
         });
       }

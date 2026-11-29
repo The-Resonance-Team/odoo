@@ -82,6 +82,21 @@ model MigrationUnresolvedReference {
   @@index([sourceInstallation, scope], name: "migration_unresolved_scope_idx")
 }
 
+/// Typed evidence stores the exact source value without indexing it. Existing
+/// untyped evidence stays intact and continues to block affected scopes.
+model MigrationTypedEvidence {
+  id                 BigInt   @id @default(autoincrement())
+  sourceInstallation String   @map("source_installation")
+  sourceModel        String   @map("source_model")
+  sourceRecordId     String   @map("source_record_id")
+  sourceKind         String   @map("source_kind")
+  sourceValue        String   @map("source_value")
+  scope              String
+  createdAt          DateTime @default(now()) @db.Timestamp(6) @map("created_at")
+
+  @@index([sourceInstallation, scope], name: "migration_typed_scope_idx")
+}
+
 /// Source version and addon profile fixed for one installation. Script version
 /// may vary by scope; source identity may not. This is a durable migration
 /// descriptor, not the disposable fixture's ownership label.

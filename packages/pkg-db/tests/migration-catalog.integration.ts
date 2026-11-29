@@ -46,6 +46,14 @@ test('plan parents use a restrictive FK to another analytic plan', async () => {
   expect(await catalog.probePlanParentForeignKey()).toBe('P2003');
 });
 
+test('legacy untyped evidence remains blocking and invalidates its checkpoint', async () => {
+  expect(await catalog.probeLegacyEvidence()).toEqual({
+    blocked: true,
+    checkpointInvalidated: true,
+    legacyValue: 'legacy-preserved',
+  });
+});
+
 test('a stopped grant can no longer perform catalog reads', async () => {
   const other = await createMigrationFixture();
   const otherCatalog = readMigrationCatalog(other);

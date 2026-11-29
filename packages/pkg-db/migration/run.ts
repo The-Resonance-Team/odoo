@@ -88,23 +88,35 @@ export async function commitAnalyticPlanBatch(
         sourceValue: item.unresolvedSourceValue ?? '',
         scope,
       }));
-    const parentsInBatch = new Map<string, { parentRef: string | null; sourceValue: string }>();
+    const parentsInBatch = new Map<
+      string,
+      Array<{
+        parentRef: string | null;
+        sourceValue: string;
+        sourceKind: 'plan-root' | 'plan-parent';
+      }>
+    >();
     request.batch.items.forEach((item) => {
       const parentRef = item.parentRef?.trim() ? item.parentRef : null;
       const parent = parentRef === null ? undefined : mappingsBySource.get(parentRef);
       const existing = mappingsBySource.get(item.recordId);
       const sourceValue = item.parentRef ?? JSON.stringify({ parentRef: null });
-      const previous = parentsInBatch.get(item.recordId);
-      const conflictingBatchParent = previous !== undefined && previous.parentRef !== parentRef;
+      const sourceKind = item.parentRef === undefined ? 'plan-root' : 'plan-parent';
+      const previous = parentsInBatch.get(item.recordId) ?? [];
+      const conflictingBatchParent = previous.some((proposal) => proposal.parentRef !== parentRef);
       if (conflictingBatchParent) {
-        newEvidence.push({
-          sourceModel: item.model,
-          sourceRecordId: item.recordId,
-          sourceValue: previous.sourceValue,
-          scope,
+        previous.forEach((proposal) => {
+          newEvidence.push({
+            sourceModel: item.model,
+            sourceRecordId: item.recordId,
+            sourceValue: proposal.sourceValue,
+            sourceKind: proposal.sourceKind,
+            scope,
+          });
         });
       }
-      parentsInBatch.set(item.recordId, { parentRef, sourceValue });
+      previous.push({ parentRef, sourceValue, sourceKind });
+      parentsInBatch.set(item.recordId, previous);
       if (
         conflictingBatchParent ||
         (parentRef !== null &&
@@ -115,6 +127,7 @@ export async function commitAnalyticPlanBatch(
           sourceModel: item.model,
           sourceRecordId: item.recordId,
           sourceValue,
+          sourceKind,
           scope,
         });
       }

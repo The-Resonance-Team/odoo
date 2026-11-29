@@ -15,9 +15,17 @@ export interface Identity {
   readonly sourceRecordId: string;
 }
 
+export type EvidenceKind =
+  | 'source-value'
+  | 'plan-parent'
+  | 'plan-root'
+  | 'account-plan'
+  | 'account-company';
+
 export interface EvidenceRow extends Identity {
   readonly sourceValue: string;
   readonly scope: string;
+  readonly sourceKind?: EvidenceKind;
 }
 
 /** One internal identity key for all checkpoint evidence and dependencies. */
@@ -86,10 +94,20 @@ export async function discoverMigrationEvidence(
   identities: readonly Identity[],
   newEvidence: readonly EvidenceRow[],
 ): Promise<EvidenceState> {
-  const evidence = await raw.migrationUnresolvedReference.findMany({
-    where: { sourceInstallation: installation, OR: [...identities, { scope }] },
-    select: { sourceModel: true, sourceRecordId: true, scope: true },
-  });
+  const where = {
+    sourceInstallation: installation,
+    OR: [...identities, { scope }],
+  };
+  const select = {
+    sourceModel: true,
+    sourceRecordId: true,
+    scope: true,
+  } as const;
+  const [legacy, typed] = await Promise.all([
+    raw.migrationUnresolvedReference.findMany({ where, select }),
+    raw.migrationTypedEvidence.findMany({ where, select }),
+  ]);
+  const evidence = [...legacy, ...typed];
   const recordedBlock = await raw.migrationBlockedScope.findFirst({
     where: { sourceInstallation: installation, scope },
     select: { id: true },
@@ -134,15 +152,21 @@ export async function persistMigrationEvidence(
   installation: string,
   newEvidence: readonly EvidenceRow[],
 ): Promise<void> {
-  if (newEvidence.length > 0) {
-    await raw.migrationUnresolvedReference.createMany({
-      data: newEvidence.map((row) => ({
-        ...row,
-        sourceInstallation: installation,
-      })),
-      skipDuplicates: true,
+  // Both callers hold the installation transaction lock before discovery.
+  // Exact comparisons avoid indexing or truncating unbounded source text.
+  await newEvidence.reduce(async (previous, row) => {
+    await previous;
+    const data = {
+      ...row,
+      sourceInstallation: installation,
+      sourceKind: row.sourceKind ?? 'source-value',
+    };
+    const existing = await raw.migrationTypedEvidence.findFirst({
+      where: data,
+      select: { id: true },
     });
-  }
+    if (!existing) await raw.migrationTypedEvidence.create({ data });
+  }, Promise.resolve());
 }
 
 /**

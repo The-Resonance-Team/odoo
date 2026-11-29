@@ -1,6 +1,8 @@
 /** Named catalog reads on an owned fixture; no raw SQL exposed. */
 
 import { randomUUID } from 'node:crypto';
+import { countEvidence, probeLegacyEvidence, readEvidenceDetails } from './evidence-catalog';
+import type { EvidenceDetail } from './evidence-catalog';
 import { getOwnedClient, getOwnedDetails } from './fixture';
 import type { FixtureGrant } from './fixture';
 import { verifyOwnedEndpoint } from './ownership';
@@ -15,6 +17,12 @@ export interface MigrationCatalog {
   planFor(id: bigint): Promise<{ name: unknown; parentId: bigint | null } | null>;
   checkpointFor(batchKey: string): Promise<{ scriptVersion: string } | null>;
   evidenceFor(scope: string): Promise<Array<{ sourceValue: string }>>;
+  evidenceDetailsFor(scope: string): Promise<EvidenceDetail[]>;
+  probeLegacyEvidence(): Promise<{
+    blocked: boolean;
+    checkpointInvalidated: boolean;
+    legacyValue: string | null;
+  }>;
   appliedMigrations(): Promise<string[]>;
   databaseName(): Promise<string>;
   probeForeignKey(): Promise<string>;
@@ -91,9 +99,7 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
     },
     async unresolvedCount(scope) {
       await guard();
-      return db.migrationUnresolvedReference.count({
-        where: scope ? { scope } : {},
-      });
+      return countEvidence(db, scope);
     },
     async descriptorCount() {
       await guard();
@@ -122,10 +128,17 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
     },
     async evidenceFor(scope) {
       await guard();
-      return db.migrationUnresolvedReference.findMany({
-        where: { scope },
-        select: { sourceValue: true },
-      });
+      return (await readEvidenceDetails(db, scope)).map(({ sourceValue }) => ({
+        sourceValue,
+      }));
+    },
+    async evidenceDetailsFor(scope) {
+      await guard();
+      return readEvidenceDetails(db, scope);
+    },
+    async probeLegacyEvidence() {
+      await guard();
+      return probeLegacyEvidence(db);
     },
     async appliedMigrations() {
       await guard();
@@ -168,10 +181,8 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
     },
     async foreignKeyContract() {
       await guard();
-      const rows = await fkRules('MigrationSourceMapping');
-      const row = rows[0];
-      if (!row) return null;
-      return { targetTable: row.target_table, onDelete: row.on_delete };
+      const row = (await fkRules('MigrationSourceMapping'))[0];
+      return row ? { targetTable: row.target_table, onDelete: row.on_delete } : null;
     },
     async planHierarchyContract() {
       await guard();

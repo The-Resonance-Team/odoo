@@ -35,6 +35,7 @@ export const EXPECTED_MIGRATIONS = [
   '20261129000000_source_identity_checkpoint',
   '20261129010000_analytic_account_identity',
   '20261129020000_analytic_plan_parent',
+  '20261129030000_typed_migration_evidence',
 ] as const;
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);

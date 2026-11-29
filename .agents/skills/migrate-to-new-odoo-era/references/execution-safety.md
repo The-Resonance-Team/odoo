@@ -130,11 +130,15 @@ An installation-wide advisory lock intentionally limits throughput to one batch
 per installation; this is the smallest safe race-free strategy. Late evidence
 invalidates only the completed checkpoints whose identity rows claim the
 unresolved identity, not every completed batch in a blocked scope.
-`MigrationUnresolvedReference` preserves the source value and its evidence
-location; `MigrationBlockedScope` keeps the affected scope blocked for future
-work. A surviving independent batch checkpoint never makes the blocked scope or
-the cutover complete. A finer-grained lock needs measured need
-and must preserve the safety invariant; issue #30 tracks it and none exists.
+The original `MigrationUnresolvedReference` retains untyped evidence;
+`MigrationTypedEvidence` preserves new exact values and their kinds without
+indexing the raw value. Discovery reads both. Typed evidence deduplication is
+performed by the concrete operations under the installation lock, not by a
+database uniqueness constraint on raw text. `MigrationBlockedScope` keeps the
+affected scope blocked for future work. A surviving independent batch checkpoint
+never makes the blocked scope or the cutover complete. A finer-grained lock needs
+measured need and must preserve the safety invariant; issue #30 tracks it and
+none exists.
 
 There is no public or general fixture handoff and no recovery from a parent or
 database-executor crash. A test-owned IPC harness demonstrates one narrow case:

@@ -120,9 +120,14 @@ An already mapped root parent is resolved by the same installation, model, and
 source record ID. A child checkpoint links both source identities; late
 quarantine of the parent invalidates it. Missing or unsupported parents are
 preserved as child-side evidence, without inventing parent quarantine. A
-conflicting duplicate preserves both submitted parent values. Accounts on child
-plans remain blocked until their full ancestor dependencies are recorded. See
-the child tracer entry and named tests in `docs/DIFF.md`.
+conflicting duplicate preserves all distinct submitted parent values. Accounts
+on child plans remain blocked until their full ancestor dependencies are
+recorded. See the child tracer entry and named tests in `docs/DIFF.md`.
+
+New typed evidence distinguishes omitted roots, literal parents, account plan
+and company references, and general source values. The original untyped rows
+remain unchanged and blocking; their missing kind is not inferred. Exact values
+are deduplicated under the installation lock without indexing the raw text.
 
 Migration metadata and source strings containing zero bytes or unpaired
 surrogates are refused before a database write with static diagnostics. They

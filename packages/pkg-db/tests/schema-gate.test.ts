@@ -107,8 +107,8 @@ function scenario(options: Scenario = {}) {
         HOME: process.env.HOME ?? '',
         CI: 'true',
         TMPDIR: shared,
-        FAKE_MIGRATIONS: options.migrations ?? '34',
-        FAKE_APPLIED: options.applied ?? '34|34',
+        FAKE_MIGRATIONS: options.migrations ?? '35',
+        FAKE_APPLIED: options.applied ?? '35|35',
         DOCKER_HOST: 'tcp://127.0.0.1:1',
         DOCKER_CONTEXT: 'remote',
         ...options.extra,
@@ -140,8 +140,8 @@ test('the schema runner uses the default Docker context and preserves existing t
         HOME: process.env.HOME ?? '',
         CI: 'true',
         TMPDIR: shared,
-        FAKE_MIGRATIONS: '34',
-        FAKE_APPLIED: '34|34',
+        FAKE_MIGRATIONS: '35',
+        FAKE_APPLIED: '35|35',
       },
     });
     expect(child.status).toBe(0);
@@ -162,8 +162,8 @@ test('the schema runner uses the default Docker context and preserves existing t
         HOME: process.env.HOME ?? '',
         CI: 'true',
         TMPDIR: shared,
-        FAKE_MIGRATIONS: '34',
-        FAKE_APPLIED: '34|34',
+        FAKE_MIGRATIONS: '35',
+        FAKE_APPLIED: '35|35',
       },
     });
     expect(failed.status).not.toBe(0);
@@ -178,8 +178,8 @@ test('the schema runner uses the default Docker context and preserves existing t
         HOME: process.env.HOME ?? '',
         CI: 'true',
         TMPDIR: shared,
-        FAKE_MIGRATIONS: '34',
-        FAKE_APPLIED: '34|34',
+        FAKE_MIGRATIONS: '35',
+        FAKE_APPLIED: '35|35',
       },
     });
     expect(unowned.status).not.toBe(0);
@@ -216,7 +216,7 @@ test('the schema runner refuses an untrusted temp parent before Docker runs', ()
 });
 
 test('the schema runner refuses a wrong migration count before drift', () => {
-  const { child, calls } = scenario({ migrations: '35' });
+  const { child, calls } = scenario({ migrations: '34' });
   expect(child.status).not.toBe(0);
   expect(calls.some((line) => line.includes('migrate diff'))).toBe(false);
 });

@@ -114,3 +114,47 @@ export interface MigrationAccountResult {
   } | null;
   readonly blockedScopes: readonly string[];
 }
+
+/**
+ * One synthetic `res.currency` source row. `sourceCode` and `sourceSymbol` are
+ * carried to the target exactly as supplied: no normalization, default, or
+ * inferred source field. The only dependency-free canonical owner created here
+ * is the generated `BigInt` currency identity. No company, partner, rate,
+ * resolver, or Odoo business behavior is included.
+ */
+export interface MigrationCurrencyItem {
+  readonly model: string;
+  readonly recordId: string;
+  readonly sourceCode: string;
+  readonly sourceSymbol: string;
+  readonly expectedCurrencyId?: bigint;
+  readonly unresolvedSourceValue?: string;
+}
+
+export interface MigrationCurrencyBatch {
+  readonly scope: string;
+  readonly batchKey: string;
+  readonly items: readonly MigrationCurrencyItem[];
+}
+
+export interface MigrationCurrencyRequest {
+  readonly source: MigrationSource;
+  readonly target: MigrationTarget;
+  readonly batch: MigrationCurrencyBatch;
+}
+
+export interface MigrationCurrencyMapping {
+  readonly model: string;
+  readonly recordId: string;
+  readonly currencyId: bigint;
+  readonly created: boolean;
+}
+
+export interface MigrationCurrencyResult {
+  readonly mappings: readonly MigrationCurrencyMapping[];
+  readonly checkpoint: {
+    readonly scope: string;
+    readonly batchKey: string;
+  } | null;
+  readonly blockedScopes: readonly string[];
+}

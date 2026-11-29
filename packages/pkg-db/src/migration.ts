@@ -2,6 +2,7 @@
 
 export { commitAnalyticPlanBatch } from '../migration/run';
 export { commitAnalyticAccountBatch } from '../migration/account';
+export { commitResCurrencyBatch } from '../migration/currency';
 export type {
   MigrationAccountBatch,
   MigrationAccountItem,
@@ -9,6 +10,11 @@ export type {
   MigrationAccountRequest,
   MigrationAccountResult,
   MigrationBatch,
+  MigrationCurrencyBatch,
+  MigrationCurrencyItem,
+  MigrationCurrencyMapping,
+  MigrationCurrencyRequest,
+  MigrationCurrencyResult,
   MigrationItem,
   MigrationMapping,
   MigrationRequest,

@@ -26,7 +26,10 @@ export type EvidenceKind =
   | 'plan-parent'
   | 'plan-root'
   | 'account-plan'
-  | 'account-company';
+  | 'account-company'
+  | 'currency-code'
+  | 'currency-symbol'
+  | 'currency-conflict';
 
 export interface EvidenceRow extends Identity {
   readonly sourceValue: string;

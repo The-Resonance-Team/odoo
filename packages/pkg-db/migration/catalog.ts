@@ -6,6 +6,7 @@ import type { EvidenceDetail } from './evidence-catalog';
 import { getOwnedClient, getOwnedDetails } from './fixture';
 import type { FixtureGrant } from './fixture';
 import { verifyOwnedEndpoint } from './ownership';
+import { currencyCatalog } from './currency-catalog';
 
 export interface MigrationCatalog {
   planCount(): Promise<number>;
@@ -56,6 +57,15 @@ export interface MigrationCatalog {
     mappingOnDelete: string;
     planTarget: string;
     planOnDelete: string;
+  } | null>;
+  currencyMappingFor(
+    installation: string,
+    recordId: string,
+  ): Promise<{ currencyId: bigint } | null>;
+  currencyFor(id: bigint): Promise<{ code: string; symbol: string } | null>;
+  currencyRelationContract(): Promise<{
+    mappingTarget: string;
+    mappingOnDelete: string;
   } | null>;
 }
 
@@ -280,5 +290,6 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
         planOnDelete: plan.on_delete,
       };
     },
+    ...currencyCatalog(db, guard, fkRules),
   };
 }

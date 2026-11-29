@@ -6,6 +6,9 @@ import type {
   MigrationAccountItem,
   MigrationAccountRequest,
   MigrationBatch,
+  MigrationCurrencyBatch,
+  MigrationCurrencyItem,
+  MigrationCurrencyRequest,
   MigrationItem,
   MigrationRequest,
   MigrationSource,
@@ -13,7 +16,7 @@ import type {
   MigrationTargetMode,
 } from './contract';
 import { MigrationPreflightError, MigrationValidationError } from './errors';
-import { ACCOUNT_ITEM_KEYS, PLAN_ITEM_KEYS } from './validation';
+import { ACCOUNT_ITEM_KEYS, CURRENCY_ITEM_KEYS, PLAN_ITEM_KEYS } from './validation';
 
 const REQUEST_KEYS = {
   source: true,
@@ -208,5 +211,47 @@ export function snapshotAccountRequest(
     source: sourceOf(top.source),
     target: targetOf(top.target),
     batch: accountBatch,
+  });
+}
+
+function currencyItemOf(value: unknown): MigrationCurrencyItem {
+  const item = plainData(asObject(value), CURRENCY_ITEM_KEYS, 'unsupported currency input field');
+  const model = stringField(item.model);
+  const recordId = stringField(item.recordId);
+  const sourceCode = stringField(item.sourceCode);
+  const sourceSymbol = stringField(item.sourceSymbol);
+  const unresolvedSourceValue = optionalString(item.unresolvedSourceValue);
+  let expectedCurrencyId: bigint | undefined;
+  if (item.expectedCurrencyId !== undefined) {
+    if (typeof item.expectedCurrencyId !== 'bigint') fail();
+    expectedCurrencyId = item.expectedCurrencyId;
+  }
+  return Object.freeze({
+    model,
+    recordId,
+    sourceCode,
+    sourceSymbol,
+    ...(expectedCurrencyId === undefined ? {} : { expectedCurrencyId }),
+    ...(unresolvedSourceValue === undefined ? {} : { unresolvedSourceValue }),
+  });
+}
+
+export function snapshotCurrencyRequest(
+  submitted: MigrationCurrencyRequest,
+): MigrationCurrencyRequest {
+  const top = plainData(asObject(submitted), REQUEST_KEYS);
+  const batch = plainData(asObject(top.batch), BATCH_KEYS);
+  const items: readonly MigrationCurrencyItem[] = Object.freeze(
+    itemsOf(batch.items).map(currencyItemOf),
+  );
+  const currencyBatch: MigrationCurrencyBatch = Object.freeze({
+    scope: stringField(batch.scope),
+    batchKey: stringField(batch.batchKey),
+    items,
+  });
+  return Object.freeze({
+    source: sourceOf(top.source),
+    target: targetOf(top.target),
+    batch: currencyBatch,
   });
 }

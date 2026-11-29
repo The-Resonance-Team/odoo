@@ -65,6 +65,23 @@ model MigrationAccountMapping {
   @@index([sourceInstallation, sourceModel], name: "migration_account_source_scope_idx", where: raw("octet_length(source_installation) + octet_length(source_model) <= 2000"))
 }
 
+/// A distinct legacy identity for a synthetic `res.currency` row. The target
+/// `Currency` row carries only the exact supplied code and symbol; this table
+/// maps the source installation, model, and record ID to its generated BigInt.
+/// No company, rate, partner, or other canonical owner is implied.
+model MigrationCurrencyMapping {
+  id                BigInt   @id @default(autoincrement())
+  sourceInstallation String   @map("source_installation")
+  sourceModel        String   @map("source_model")
+  sourceRecordId     String   @map("source_record_id")
+  currencyId         BigInt   @unique @map("currency_id")
+  currency           Currency @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt          DateTime @default(now()) @db.Timestamp(6) @map("created_at")
+
+  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_currency_identity_key", where: raw("octet_length(source_installation) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
+  @@index([sourceInstallation, sourceModel], name: "migration_currency_source_scope_idx", where: raw("octet_length(source_installation) + octet_length(source_model) <= 2000"))
+}
+
 /// Append-only evidence. Each source value and each affected scope is kept;
 /// a duplicate is never silently discarded. There is no resolver in this
 /// slice, so a recorded reference blocks its scope until separately approved

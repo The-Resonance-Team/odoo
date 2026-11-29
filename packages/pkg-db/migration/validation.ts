@@ -6,6 +6,8 @@ import type {
   MigrationAccountBatch,
   MigrationAccountItem,
   MigrationBatch,
+  MigrationCurrencyBatch,
+  MigrationCurrencyItem,
   MigrationItem,
 } from './contract';
 import { MigrationValidationError } from './errors';
@@ -179,6 +181,69 @@ export function canonicalAccountHash(batch: MigrationAccountBatch): string {
         parentRef: item.parentRef ?? null,
         expectedAccountId:
           item.expectedAccountId === undefined ? null : item.expectedAccountId.toString(),
+        unresolvedSourceValue: item.unresolvedSourceValue ?? null,
+      }),
+    )
+    .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
+  return createHash('sha256')
+    .update(JSON.stringify({ scope: batch.scope, batchKey: batch.batchKey, items }))
+    .digest('hex');
+}
+
+export const CURRENCY_ITEM_KEYS = {
+  model: true,
+  recordId: true,
+  sourceCode: true,
+  sourceSymbol: true,
+  expectedCurrencyId: true,
+  unresolvedSourceValue: true,
+} satisfies Record<keyof MigrationCurrencyItem, true>;
+
+const REQUIRED_CURRENCY_KEYS = [
+  'model',
+  'recordId',
+  'sourceCode',
+  'sourceSymbol',
+] as const satisfies readonly (keyof MigrationCurrencyItem)[];
+
+export function validateCurrencyBatch(batch: MigrationCurrencyBatch): void {
+  if (batch.items.length === 0) {
+    throw new MigrationValidationError('batch items are required');
+  }
+  batch.items.forEach((item: MigrationCurrencyItem) => {
+    if (!isPlainItem(item)) {
+      throw new MigrationValidationError('unsupported currency input shape');
+    }
+    if (Reflect.ownKeys(item).some((key) => !Object.hasOwn(CURRENCY_ITEM_KEYS, key))) {
+      throw new MigrationValidationError('unsupported currency input field');
+    }
+    if (REQUIRED_CURRENCY_KEYS.some((key) => !Object.hasOwn(item, key))) {
+      throw new MigrationValidationError('missing required currency input field');
+    }
+    // Exact source text is carried as supplied; only unrepresentable text is
+    // refused. Whitespace is evidence, not a reason to trim or normalize.
+    requireText(item.sourceCode, 'source currency code');
+    requireText(item.sourceSymbol, 'source currency symbol');
+    requireText(item.recordId, 'source record id');
+    if (item.model !== 'res.currency') {
+      throw new MigrationValidationError('unsupported source model');
+    }
+    if (item.unresolvedSourceValue !== undefined && invalidText(item.unresolvedSourceValue)) {
+      throw new MigrationValidationError('unresolved source value is invalid');
+    }
+  });
+}
+
+export function canonicalCurrencyHash(batch: MigrationCurrencyBatch): string {
+  const items = batch.items
+    .map((item) =>
+      JSON.stringify({
+        model: item.model,
+        recordId: item.recordId,
+        sourceCode: item.sourceCode,
+        sourceSymbol: item.sourceSymbol,
+        expectedCurrencyId:
+          item.expectedCurrencyId === undefined ? null : item.expectedCurrencyId.toString(),
         unresolvedSourceValue: item.unresolvedSourceValue ?? null,
       }),
     )

@@ -177,7 +177,7 @@ if ! fixture_bun "$cli" migrate deploy >"$scratch/deploy.log" 2>&1; then
   printf 'Prisma deployment failed on the owned fixture.\n' >&2
   exit 1
 fi
-grep -Fx '34 migrations found in prisma/migrations' "$scratch/deploy.log"
+grep -Fx '35 migrations found in prisma/migrations' "$scratch/deploy.log"
 grep -Fx 'All migrations have been successfully applied.' "$scratch/deploy.log"
 verify_owner || {
   printf 'Fixture ownership changed after deployment.\n' >&2
@@ -186,11 +186,11 @@ verify_owner || {
 ledger=$(dc exec "$cid" psql -X -A -t -v ON_ERROR_STOP=1 \
   -h /var/run/postgresql -p "$port" -U odoo_test -d odoo_test \
   -c 'SELECT count(*) FILTER (WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL)::text || '"'"'|'"'"' || count(*)::text FROM "_prisma_migrations"')
-[[ "$ledger" == '34|34' ]] || {
+[[ "$ledger" == '35|35' ]] || {
   printf 'Unexpected migration ledger.\n' >&2
   exit 1
 }
-printf 'APPLIED_MIGRATIONS 34\n'
+printf 'APPLIED_MIGRATIONS 35\n'
 
 if ! fixture_bun "$cli" migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code >"$scratch/drift.log" 2>&1; then
   printf 'Schema drift check failed on the owned fixture.\n' >&2

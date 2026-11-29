@@ -1,7 +1,11 @@
 import type { FixtureGrant } from './fixture';
 import { getOwnedDetails } from './fixture';
 import { verifyFixtureGrant } from './ownership';
-import type { MigrationAccountRequest, MigrationRequest } from './contract';
+import type {
+  MigrationAccountRequest,
+  MigrationCurrencyRequest,
+  MigrationRequest,
+} from './contract';
 import { MigrationPreflightError } from './errors';
 import { requireText } from './validation';
 
@@ -16,7 +20,7 @@ const requirePreflightText = (value: string, label: string): void =>
  */
 export async function preflight(
   grant: FixtureGrant,
-  request: MigrationRequest | MigrationAccountRequest,
+  request: MigrationRequest | MigrationAccountRequest | MigrationCurrencyRequest,
 ): Promise<void> {
   requirePreflightText(request.source.installation, 'source installation');
   requirePreflightText(request.source.version, 'source version');

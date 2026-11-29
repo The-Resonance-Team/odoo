@@ -31,8 +31,14 @@ case "$1" in
   inspect)
     id=$2
     mode=$(cat "$d/mode")
+    count=$(cat "$d/inspect-count" 2>/dev/null || printf 0)
+    count=$((count + 1))
+    printf '%s' "$count" > "$d/inspect-count"
     label=$(cat "$d/label" 2>/dev/null || printf unknown)
     if [ "$mode" = "missing" ]; then printf 'inspection refused\n' >&2; exit 1; fi
+    if [ "$mode" = "cleanup-missing" ] && [ "$count" -ge 2 ]; then
+      printf 'cleanup inspection refused\n' >&2; exit 1
+    fi
     if [ "$mode" = "mismatch" ]; then label=wrong-label; fi
     printf '%s|%s\n' "$id" "$label" ;;
   port) printf '127.0.0.1:5432\n' ;;
@@ -52,17 +58,26 @@ const CHILD = `(async () => {
       ok: false,
       name: error && error.name ? error.name : 'Error',
       message: error && error.message ? error.message : String(error),
+      errors: error && Array.isArray(error.errors) ? error.errors.map((item) => item.message) : [],
     }));
   }
 })();`;
 
 type Outcome = {
   readonly status: number | null;
-  readonly result: { ok: boolean; name?: string; message?: string };
+  readonly result: {
+    ok: boolean;
+    name?: string;
+    message?: string;
+    errors?: string[];
+  };
   readonly log: string;
 };
 
-function scenario(mode: 'mismatch' | 'missing' | 'matching'): Outcome {
+function scenario(
+  mode: 'mismatch' | 'missing' | 'matching' | 'cleanup-missing',
+  replication = '',
+): Outcome {
   const dir = mkdtempSync(join(tmpdir(), 'odoo-fixture-bootstrap-'));
   try {
     writeFileSync(join(dir, 'docker'), FAKE_DOCKER, { mode: 0o755 });
@@ -74,6 +89,7 @@ function scenario(mode: 'mismatch' | 'missing' | 'matching'): Outcome {
         PATH: `${dir}:${process.env.PATH ?? ''}`,
         HOME: process.env.HOME ?? '',
         TMPDIR: process.env.TMPDIR ?? tmpdir(),
+        PGREPLICATION: replication,
       },
     });
     const logPath = join(dir, 'docker.log');
@@ -101,6 +117,8 @@ test('a mismatched bootstrap inspection refuses before any endpoint write or rem
   expect(outcome.result.ok).toBe(false);
   expect(outcome.result.name).toBe('MigrationOwnershipError');
   expect(outcome.result.message).toContain('ownership mismatch');
+  expect(outcome.result.message).toContain(CONTAINER_ID);
+  expect(outcome.result.message).toContain('run label');
   expect(outcome.log).toContain('inspect');
   expect(outcome.log).not.toMatch(/^exec /m);
   expect(outcome.log).not.toMatch(/^port /m);
@@ -113,6 +131,8 @@ test('a missing bootstrap inspection refuses before any endpoint write or remova
   expect(outcome.result.ok).toBe(false);
   expect(outcome.result.name).toBe('MigrationOwnershipError');
   expect(outcome.result.message).toContain('docker failed');
+  expect(outcome.result.message).toContain(CONTAINER_ID);
+  expect(outcome.result.message).toContain('run label');
   expect(outcome.log).toContain('inspect');
   expect(outcome.log).not.toMatch(/^exec /m);
   expect(outcome.log).not.toMatch(/^port /m);
@@ -132,4 +152,25 @@ test('a matching bootstrap inspection reaches the port check and cleanup re-prov
   const removedId = lines[removal]?.split(' ')[2];
   expect(lines[removal - 1]).toMatch(/^inspect [0-9a-f]{64} --format /);
   expect(lines[removal - 1]).toContain(removedId);
+});
+
+test('failed cleanup reports the original setup failure and the owned container', () => {
+  const outcome = scenario('cleanup-missing');
+  expect(outcome.result.ok).toBe(false);
+  expect(outcome.result.message).toContain(CONTAINER_ID);
+  expect(outcome.result.message).toContain('run label');
+  expect(
+    outcome.result.errors?.some((message) => message.includes('fixture port is reserved')),
+  ).toBe(true);
+  expect(
+    outcome.result.errors?.some((message) => message.includes('cleanup inspection refused')),
+  ).toBe(true);
+  expect(outcome.log).not.toMatch(/^rm /m);
+});
+
+test('replication-mode environment is refused before Docker is invoked', () => {
+  const outcome = scenario('matching', 'database');
+  expect(outcome.result.ok).toBe(false);
+  expect(outcome.result.name).toBe('MigrationPreflightError');
+  expect(outcome.log).toBe('');
 });

@@ -103,6 +103,12 @@ including catalog reads and shadow database creation, revalidates the live
 creator-owned container, endpoint, and grant before use. Each call checks runtime
 mode, installation-level source version and addon profile, and scope script
 version before writes; a deterministic content hash covers every written field.
+Endpoint proof also requires the `public` schema and a writable session. The
+upgrade fixture deploys a fully pinned prior history before seeding synthetic
+legacy rows and deploying the remaining migrations; its Prisma ledger is
+checked. Failed setup and cleanup report both errors and the fixture identity.
+Prisma subprocesses use an environment allowlist and disable automatic `.env`
+loading.
 Evidence discovered on a changed replay is committed as blocking quarantine
 rather than lost. Invalid modes, forged grants, arbitrary clients, and remote
 targets are refused. Evidence: the named public-seam tests in `docs/DIFF.md`,
@@ -145,6 +151,10 @@ threshold in `docs/DIFF.md`. Outside that threshold, the concrete fixture
 operations check exact keys under the installation lock. Other writers can
 create duplicates and are not approved. A transaction error is a failed run:
 do not infer current completion from a surviving earlier checkpoint.
+The `ReadCommitted` transaction has a 30-second limit. Identity and evidence
+lookups scan the installation for exact comparisons, so memory and throughput
+on large installations remain unmeasured. See the tested batch sizes in
+`docs/DIFF.md`; this is not a production importer.
 
 There is no public or general fixture handoff and no recovery from a parent or
 database-executor crash. A test-owned IPC harness demonstrates one narrow case:

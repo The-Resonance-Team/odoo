@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -7,7 +7,7 @@ import {
   assertMigrationInventoryAt,
   historyThrough,
   migrationSql,
-} from './migration-history';
+} from '@odoo/pkg-db/migration-fixture';
 
 let fixture: string | undefined;
 
@@ -34,11 +34,21 @@ test('migration inventory fails closed on a missing migration directory', async 
   await expect(migrationSql(EXPECTED_MIGRATIONS[0], dir)).rejects.toThrow();
 });
 
+test('the public pinned inventory cannot be changed by a caller', () => {
+  expect(Object.isFrozen(EXPECTED_MIGRATIONS)).toBe(true);
+});
+
 test('migration inventory fails closed on an unexpected migration directory', () => {
   const dir = buildFixture();
   mkdirSync(join(dir, '20990101000000_unexpected'));
   expect(() => assertMigrationInventoryAt(dir)).toThrow();
   expect(() => historyThrough(EXPECTED_MIGRATIONS[0], dir)).toThrow();
+});
+
+test('migration inventory rejects a replaced directory even when the count is unchanged', () => {
+  const dir = buildFixture();
+  renameSync(join(dir, EXPECTED_MIGRATIONS[0]), join(dir, `${EXPECTED_MIGRATIONS[0]}_replacement`));
+  expect(() => assertMigrationInventoryAt(dir)).toThrow();
 });
 
 test('migration inventory fails closed on a missing migration.sql file', async () => {

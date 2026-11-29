@@ -1,4 +1,5 @@
 import type { EvidenceRow, MigrationTx } from './checkpoint';
+import { chunks } from './chunks';
 
 function evidenceKey(row: {
   readonly sourceModel: string;
@@ -52,10 +53,7 @@ export async function persistMigrationEvidence(
       sourceInstallation: installation,
       sourceKind: row.sourceKind ?? 'source-value',
     }));
-  const chunks = Array.from({ length: Math.ceil(fresh.length / 500) }, (_, index) =>
-    fresh.slice(index * 500, (index + 1) * 500),
-  );
-  await chunks.reduce(async (previous, data) => {
+  await chunks(fresh).reduce(async (previous, data) => {
     await previous;
     await raw.migrationTypedEvidence.createMany({ data });
   }, Promise.resolve());

@@ -1,6 +1,8 @@
+import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { commitAnalyticPlanBatch } from '@odoo/pkg-db/migration';
 import {
+  EXPECTED_MIGRATIONS,
   createLegacyEvidenceFixture,
   readMigrationCatalog,
   stopMigrationFixture,
@@ -13,13 +15,14 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createLegacyEvidenceFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 30_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
 });
 
 test('an upgraded untyped row blocks public migration and invalidates the old checkpoint', async () => {
+  expect((await catalog.appliedMigrations()).sort()).toEqual([...EXPECTED_MIGRATIONS].sort());
   expect(await catalog.evidenceDetailsFor('legacy-upgrade-scope')).toEqual([
     {
       sourceInstallation: 'legacy-upgrade',
@@ -63,3 +66,47 @@ test('an upgraded untyped row blocks public migration and invalidates the old ch
     { sourceValue: 'legacy-value' },
   ]);
 });
+
+test('ambient PostgreSQL session options cannot change the owned upgrade schema', async () => {
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      '-e',
+      `const seam = await import('@odoo/pkg-db/migration-fixture');
+       const grant = await seam.createLegacyEvidenceFixture();
+       try {
+         const rows = await seam.readMigrationCatalog(grant).evidenceFor('legacy-upgrade-scope');
+         if (rows.length !== 1 || rows[0]?.sourceValue !== 'legacy-value') process.exitCode = 1;
+         const drift = await seam.checkMigrationDrift(grant);
+         if (drift.status !== 0) process.exitCode = 1;
+       } finally {
+         await seam.stopMigrationFixture(grant);
+       }`,
+    ],
+    {
+      cwd: fileURLToPath(new URL('..', import.meta.url)),
+      env: {
+        HOME: process.env.HOME ?? '',
+        PATH: process.env.PATH ?? '',
+        TMPDIR: process.env.TMPDIR ?? '/tmp/opencode',
+        PGOPTIONS: '-c default_transaction_read_only=on -c search_path=nonexistent',
+        PGSSLMODE: 'verify-full',
+        PGSSLNEGOTIATION: 'direct',
+        PGCLIENT_ENCODING: 'LATIN1',
+        PGCHANNELBINDING: 'require',
+        DATABASE_URL: 'postgresql://ambient:ambient@127.0.0.1:1/ambient',
+      },
+      stdout: 'pipe',
+      stderr: 'pipe',
+    },
+  );
+  const output = await Promise.all([
+    child.exited,
+    new Response(child.stderr).text(),
+    new Response(child.stdout).text(),
+  ]);
+  expect({ status: output[0], stderr: output[1] }).toEqual({
+    status: 0,
+    stderr: '',
+  });
+}, 30_000);

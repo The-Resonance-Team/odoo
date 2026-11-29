@@ -36,8 +36,17 @@ export async function verifyOwnedEndpoint(details: EndpointDetails): Promise<voi
   if (mappedPort !== details.port) {
     throw new MigrationOwnershipError('fixture endpoint changed');
   }
-  const rows = await details.client.$queryRaw<Array<{ db: string; addr: string; port: number }>>`
-    SELECT current_database() AS db, inet_server_addr()::text AS addr, inet_server_port() AS port
+  const rows = await details.client.$queryRaw<
+    Array<{
+      db: string;
+      addr: string;
+      port: number;
+      schema: string;
+      read_only: string;
+    }>
+  >`
+    SELECT current_database() AS db, inet_server_addr()::text AS addr, inet_server_port() AS port,
+           current_schema() AS schema, current_setting('transaction_read_only') AS read_only
   `;
   const endpoint = rows[0];
   // The client reaches the container through a loopback port mapping, so the
@@ -53,7 +62,9 @@ export async function verifyOwnedEndpoint(details: EndpointDetails): Promise<voi
     rows.length !== 1 ||
     endpoint?.db !== details.database ||
     endpoint?.addr?.split('/')[0] !== containerIp ||
-    Number(endpoint?.port) !== 5432
+    Number(endpoint?.port) !== 5432 ||
+    endpoint?.schema !== 'public' ||
+    endpoint?.read_only !== 'off'
   ) {
     throw new MigrationOwnershipError('connected endpoint is not the granted fixture');
   }

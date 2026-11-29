@@ -1,8 +1,7 @@
-import { expect } from 'bun:test';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const EXPECTED_MIGRATIONS = [
+export const EXPECTED_MIGRATIONS = Object.freeze([
   '20261128063000_init',
   '20261128070000_foundation',
   '20261128120000_partner_classification',
@@ -37,7 +36,7 @@ export const EXPECTED_MIGRATIONS = [
   '20261129020000_analytic_plan_parent',
   '20261129030000_typed_migration_evidence',
   '20261129040000_wide_migration_keys',
-] as const;
+] as const);
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 
@@ -50,7 +49,10 @@ export function assertMigrationInventoryAt(dir: string | URL = DEFAULT_MIGRATION
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  expect(actual).toEqual([...EXPECTED_MIGRATIONS].sort());
+  const expected = [...EXPECTED_MIGRATIONS].sort();
+  if (actual.length !== expected.length || actual.some((name, index) => name !== expected[index])) {
+    throw new Error('Migration inventory differs from pinned history');
+  }
   for (const name of EXPECTED_MIGRATIONS) {
     if (!existsSync(`${root}/${name}/migration.sql`)) {
       throw new Error(`Missing migration.sql for pinned migration: ${name}`);

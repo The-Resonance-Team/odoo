@@ -1,6 +1,7 @@
 /** Minimal-environment Docker helpers for owned disposable fixtures. */
 
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { MigrationOwnershipError } from './errors';
 
 export const RUN_LABEL_KEY = 'odoo.migration.run';
@@ -33,6 +34,15 @@ export function run(
     stdout: result.stdout ?? '',
     stderr: result.stderr ?? '',
   };
+}
+
+export function runPrisma(
+  args: ReadonlyArray<string>,
+  env: Record<string, string>,
+  cwd: string,
+): CommandResult {
+  const cli = fileURLToPath(import.meta.resolve('prisma/build/index.js'));
+  return run('bun', ['--no-env-file', cli, ...args], env, cwd);
 }
 
 /** Keep failures actionable without echoing URLs, credentials, or row data. */

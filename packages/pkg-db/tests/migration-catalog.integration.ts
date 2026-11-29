@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import {
+  EXPECTED_MIGRATIONS,
   checkMigrationDrift,
   createMigrationFixture,
   readMigrationCatalog,
   stopMigrationFixture,
 } from '@odoo/pkg-db/migration-fixture';
 import type { FixtureGrant, MigrationCatalog } from '@odoo/pkg-db/migration-fixture';
-import { EXPECTED_MIGRATIONS } from './migration-history';
 
 let grant: FixtureGrant;
 let catalog: MigrationCatalog;

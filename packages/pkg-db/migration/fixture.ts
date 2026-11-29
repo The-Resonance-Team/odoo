@@ -17,12 +17,13 @@ import {
   dockerWithEnv,
   inspectOwnership,
   parsePort,
-  run,
+  runPrisma,
 } from './fixture-docker';
 
 const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const FIXTURE_PASSWORD = 'fixture-secret-DO-NOT-PRINT';
 const DATABASE_NAME = 'odoo_migration_fixture';
+export const FIXTURE_SESSION_OPTIONS = '-c search_path=public -c default_transaction_read_only=off';
 const DATABASE_LABEL_KEY = 'odoo.migration.database';
 const NONCE_LABEL_KEY = 'odoo.migration.nonce';
 // Digest of the locally available postgres:19 image, pinned for reproducibility.
@@ -48,6 +49,18 @@ export interface FixtureGrant {
   readonly runLabel: string;
 }
 
+export function fixtureCleanupFailure(
+  setupError: unknown,
+  cleanupError: unknown,
+  containerId: string,
+  runLabel: string,
+): AggregateError {
+  return new AggregateError(
+    [setupError, cleanupError],
+    `fixture setup and cleanup failed; container ${containerId}, run label ${runLabel}; verify ownership before cleanup`,
+  );
+}
+
 function makeClient(details: {
   database: string;
   host: string;
@@ -58,6 +71,10 @@ function makeClient(details: {
   return new PrismaClient({
     adapter: new PrismaPg({
       connectionString,
+      options: FIXTURE_SESSION_OPTIONS,
+      ssl: false,
+      sslnegotiation: 'postgres',
+      client_encoding: 'UTF8',
       max: 10,
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 5_000,
@@ -81,9 +98,8 @@ function detailsFor(grant: FixtureGrant): FixtureDetails {
 }
 
 function applyMigrations(database: string, host: string, port: number, password: string): void {
-  const result = run(
-    'bunx',
-    ['--bun', 'prisma', 'migrate', 'deploy'],
+  const result = runPrisma(
+    ['migrate', 'deploy'],
     {
       ...dockerEnv(),
       DATABASE_URL: `postgresql://postgres:${password}@${host}:${port}/${database}`,
@@ -97,19 +113,27 @@ function applyMigrations(database: string, host: string, port: number, password:
   }
 }
 
+export function fixtureAdmin(host: string, port: number, password: string): SQL {
+  return new SQL({
+    url: `postgresql://postgres:${password}@${host}:${port}/postgres`,
+    hostname: host,
+    port,
+    username: 'postgres',
+    password,
+    database: 'postgres',
+    tls: false,
+    channelBinding: 'disable',
+    connection: { options: FIXTURE_SESSION_OPTIONS, client_encoding: 'UTF8' },
+  });
+}
+
 function createDatabase(
   database: string,
   host: string,
   port: number,
   password: string,
 ): Promise<void> {
-  const admin = new SQL({
-    hostname: host,
-    port,
-    username: 'postgres',
-    password,
-    database: 'postgres',
-  });
+  const admin = fixtureAdmin(host, port, password);
   return admin.unsafe(`CREATE DATABASE ${database}`).finally(() => admin.close());
 }
 
@@ -122,6 +146,9 @@ async function ensureReady(containerId: string): Promise<void> {
 }
 
 async function createFixture(migrate: boolean): Promise<FixtureGrant> {
+  if (process.env.PGREPLICATION) {
+    throw new MigrationPreflightError('unsupported PostgreSQL fixture environment');
+  }
   assertLocalDockerDaemon();
   if (!dockerOk(['info'])) throw new MigrationPreflightError('Docker is required for fixtures');
   const name = `odoo-migration-${process.pid}-${randomUUID().slice(0, 8)}`;
@@ -154,18 +181,18 @@ async function createFixture(migrate: boolean): Promise<FixtureGrant> {
   // match a live inspection of the new container before any database write or
   // migration deploy. On mismatch we leave the container untouched; cleanup
   // is only allowed when ownership is proved again below.
-  inspectOwnership(containerId, runLabel);
-  const removeOnFailure = (): void => {
-    try {
-      inspectOwnership(containerId, runLabel);
-      docker(['rm', '-f', containerId]);
-    } catch (cleanupError) {
-      throw new Error(
-        `fixture setup failed and cleanup ownership could not be proven; container ${name} was left untouched`,
-        { cause: cleanupError },
-      );
-    }
-  };
+  try {
+    inspectOwnership(containerId, runLabel);
+  } catch (error) {
+    const reason =
+      error instanceof MigrationOwnershipError && error.message === 'fixture ownership mismatch'
+        ? 'fixture ownership mismatch'
+        : 'docker failed during fixture ownership verification';
+    throw new MigrationOwnershipError(
+      `${reason}; container ${containerId}, run label ${runLabel} left untouched`,
+      { cause: error },
+    );
+  }
   try {
     await ensureReady(containerId);
     // The local target association comes from the inspected container itself:
@@ -190,7 +217,12 @@ async function createFixture(migrate: boolean): Promise<FixtureGrant> {
       client,
     });
   } catch (error) {
-    removeOnFailure();
+    try {
+      inspectOwnership(containerId, runLabel);
+      docker(['rm', '-f', containerId]);
+    } catch (cleanupError) {
+      throw fixtureCleanupFailure(error, cleanupError, containerId, runLabel);
+    }
     throw error;
   }
 }

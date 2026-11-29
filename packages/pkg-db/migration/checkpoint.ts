@@ -1,6 +1,7 @@
 /** Internal checkpoint mechanics shared by the plan and account tracers. */
 
 import type { PrismaClient } from '@prisma/client';
+import { chunks } from './chunks';
 import type { MigrationSource } from './contract';
 import { MigrationVerificationRequiredError } from './errors';
 
@@ -9,6 +10,11 @@ export type MigrationTx = Omit<
   PrismaClient,
   '$connect' | '$disconnect' | '$extends' | '$on' | '$use'
 >;
+
+export const MIGRATION_TX_OPTIONS = {
+  isolationLevel: 'ReadCommitted',
+  timeout: 30_000,
+} as const;
 
 export interface Identity {
   readonly sourceModel: string;
@@ -94,11 +100,9 @@ export async function discoverMigrationEvidence(
   identities: readonly Identity[],
   newEvidence: readonly EvidenceRow[],
 ): Promise<EvidenceState> {
-  const where = {
-    sourceInstallation: installation,
-    OR: [...identities, { scope }],
-  };
+  const where = { sourceInstallation: installation };
   const select = {
+    sourceInstallation: true,
     sourceModel: true,
     sourceRecordId: true,
     scope: true,
@@ -107,7 +111,12 @@ export async function discoverMigrationEvidence(
     raw.migrationUnresolvedReference.findMany({ where, select }),
     raw.migrationTypedEvidence.findMany({ where, select }),
   ]);
-  const evidence = [...legacy, ...typed];
+  const identityKeys = new Set(identities.map(identityKey));
+  const evidence = [...legacy, ...typed].filter(
+    (row) =>
+      row.sourceInstallation === installation &&
+      (row.scope === scope || identityKeys.has(identityKey(row))),
+  );
   const recordedBlock = await raw.migrationBlockedScope.findFirst({
     where: { sourceInstallation: installation, scope },
     select: { id: true },
@@ -156,32 +165,44 @@ export async function invalidateMigrationCheckpoints(
   state: EvidenceState,
 ): Promise<void> {
   const { identityScopes, unresolvedIdentities } = state;
-  const claimed = unresolvedIdentities.length
+  const unresolvedKeys = new Set(unresolvedIdentities.map(identityKey));
+  const candidates = unresolvedKeys.size
     ? await raw.migrationCheckpointIdentity.findMany({
-        where: {
-          sourceInstallation: installation,
-          OR: [...unresolvedIdentities],
+        where: { sourceInstallation: installation },
+        select: {
+          checkpointId: true,
+          sourceInstallation: true,
+          sourceModel: true,
+          sourceRecordId: true,
         },
-        select: { checkpointId: true, sourceModel: true, sourceRecordId: true },
       })
     : [];
+  const claimed = candidates.filter(
+    (row) => row.sourceInstallation === installation && unresolvedKeys.has(identityKey(row)),
+  );
   const claimedIds = [...new Set(claimed.map((row) => row.checkpointId))];
-  const claimedCheckpoints = claimedIds.length
-    ? await raw.migrationCheckpoint.findMany({
-        where: { id: { in: claimedIds } },
-        select: { id: true, scope: true },
-      })
-    : [];
+  const claimedCheckpoints = (
+    await Promise.all(
+      chunks(claimedIds).map((ids) =>
+        raw.migrationCheckpoint.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, scope: true },
+        }),
+      ),
+    )
+  ).flat();
   const scopeById = new Map(claimedCheckpoints.map((row) => [row.id, row.scope]));
   claimed.forEach((row) => {
     const checkpointScope = scopeById.get(row.checkpointId);
     if (checkpointScope) addAffectedScope(identityScopes, row, checkpointScope);
   });
-  if (claimedIds.length > 0) {
-    await raw.migrationCheckpoint.deleteMany({
-      where: { sourceInstallation: installation, id: { in: claimedIds } },
-    });
-  }
+  await Promise.all(
+    chunks(claimedIds).map((ids) =>
+      raw.migrationCheckpoint.deleteMany({
+        where: { sourceInstallation: installation, id: { in: ids } },
+      }),
+    ),
+  );
   const blockedRows = [...identityScopes.values()].flatMap(({ identity, scopes }) =>
     [...scopes].map((blockedScope) => ({
       sourceInstallation: installation,
@@ -198,10 +219,11 @@ export async function invalidateMigrationCheckpoints(
     const key = (row: { scope: string; sourceModel: string; sourceRecordId: string }) =>
       JSON.stringify([row.scope, row.sourceModel, row.sourceRecordId]);
     const existingKeys = new Set(existing.map(key));
-    await raw.migrationBlockedScope.createMany({
-      data: blockedRows.filter((row) => !existingKeys.has(key(row))),
-      skipDuplicates: true,
-    });
+    await Promise.all(
+      chunks(blockedRows.filter((row) => !existingKeys.has(key(row)))).map((data) =>
+        raw.migrationBlockedScope.createMany({ data, skipDuplicates: true }),
+      ),
+    );
   }
 }
 

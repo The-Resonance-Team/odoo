@@ -814,12 +814,21 @@ identical replay and equal account plan/company values with distinct kinds.
 Evidence is in
 `packages/addon-analytic/tests/migration-parent-evidence.integration.ts` and
 `packages/addon-analytic/tests/migration-evidence-review.integration.ts`. The
-owned upgrade fixture replays the 32 earlier migration SQL files, inserts
-synthetic legacy evidence and a checkpoint, then applies the next two migration
-files. `packages/pkg-db/tests/legacy-public-upgrade.integration.ts` verifies the
-upgraded untyped row blocks the public migration operation and invalidates its
-old checkpoint. It does not test the Prisma migration ledger; a separate owned
-fresh deployment and drift check covers the current migration sequence.
+owned upgrade fixture checks the complete pinned migration inventory, deploys
+the first 32 migrations with Prisma from an owned temporary staging directory,
+inserts synthetic old evidence and a checkpoint, then deploys the remaining
+migrations. `packages/pkg-db/tests/legacy-public-upgrade.integration.ts` checks
+the Prisma migration ledger and verifies the upgraded row blocks the public
+migration operation and invalidates its old checkpoint.
+
+The fixture fixes connection options and checks the database, `public` schema,
+server address, port, and writable session before migration writes. A child
+test supplies hostile PostgreSQL session, TLS, encoding, and URL environment
+values; the owned fixture still works. Replication mode is refused before
+Docker runs. Bootstrap and upgrade cleanup failures preserve both errors and
+report the container identity and run label for ownership-checked recovery.
+Prisma child processes use an environment allowlist and disable automatic
+`.env` loading.
 
 ### Wide migration keys and evidence batches (M1/M2 partial)
 
@@ -840,19 +849,32 @@ the same transaction. No hash or truncation substitutes for source text.
 Public-seam regressions first reproduced PostgreSQL index-size errors for a
 16 KiB scope and source ID, the rejection of empty evidence, completion for
 distinct blank root assertions, and transaction timeout for large conflicting
-batches. Tests now cover 10,000 distinct parent proposals and replay, 20,000
-repeated proposals, concurrent wide-key replays, both plan and account identity,
-and checkpoint invalidation. Larger loads and production throughput remain
-unmeasured. An execution error is a failed run; a prior checkpoint alone does
-not prove that a later failed attempt or cutover is complete.
+batches. Tests now cover 40,000 distinct plan and account references, 30,000
+repeated valid replays, 5,000 new valid mappings, concurrent wide-key replays,
+and checkpoint invalidation. The operations read an installation's mappings,
+evidence identities, and checkpoint identities for exact in-memory comparison,
+instead of issuing an unbounded parameter list or one indexed lookup per item.
+This costs memory and scans that are unmeasured on large installations. Bulk
+writes are chunked inside a `ReadCommitted` transaction with a 30-second
+timeout; the installation lock remains in force. An execution error is a failed
+run; a prior checkpoint alone does not prove that a later failed attempt or
+cutover is complete. The tested quarantine cases include 40,000 distinct source
+identities in one batch.
 
-Under Bun `1.4.6-canary.1+618c2546e`, the analytic integration suite passed
-152 / 152 with 683 assertions in 22 files, and the database integration suite
-passed 160 / 160 with 778 assertions in 52 files. All 34 migrations deployed on
+At earlier commit `ce7e95e`, under Bun `1.4.6-canary.1+618c2546e`, the analytic
+integration suite passed 152 / 152 with 683 assertions in 22 files, and the
+database integration suite passed 160 / 160 with 778 assertions in 52 files.
+All 34 migrations deployed on
 an owned disposable PG19 fixture and schema drift exited 0. Format, lint,
 boundaries, uncached typecheck, unit tests, and build passed. CI for this
 follow-up has not been observed. No real data was migrated. M1 and M2 remain
 partial; production import, executor-crash recovery, and cutover remain blocked.
+
+After the session, ledger, and large-batch fixes, the same local gates passed:
+159 / 159 analytic integration tests with 713 assertions in 23 files;
+161 / 161 database integration tests with 718 assertions in 52 files; and
+100 / 100 `pkg-db` unit tests. The fixture again deployed all 34 migrations
+with drift 0. CI for these later fixes has not been observed.
 
 ## Approved target differences
 

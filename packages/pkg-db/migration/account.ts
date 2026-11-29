@@ -1,10 +1,12 @@
 import {
+  MIGRATION_TX_OPTIONS,
   discoverMigrationEvidence,
   enforceMigrationVersions,
   invalidateMigrationCheckpoints,
   identityKey,
 } from './checkpoint';
 import type { EvidenceRow, Identity } from './checkpoint';
+import { chunks } from './chunks';
 import type {
   MigrationAccountMapping,
   MigrationAccountRequest,
@@ -63,23 +65,26 @@ export async function commitAnalyticAccountBatch(
 
     // Resolve plan references by source identity only. An equal number never
     // equates an unmapped source plan with a canonical plan row.
-    const planRefs = request.batch.items.map((item) => item.planRef);
     const planMappings = await raw.migrationSourceMapping.findMany({
       where: {
         sourceInstallation: installation,
         sourceModel: PLAN_MODEL,
-        sourceRecordId: { in: planRefs },
       },
       include: { plan: { select: { parentId: true } } },
     });
     const plansByKey = new Map(
-      planMappings.map((mapping) => [
-        identityKey({
-          sourceModel: mapping.sourceModel,
-          sourceRecordId: mapping.sourceRecordId,
-        }),
-        mapping,
-      ]),
+      planMappings
+        .filter(
+          (mapping) =>
+            mapping.sourceInstallation === installation && mapping.sourceModel === PLAN_MODEL,
+        )
+        .map((mapping) => [
+          identityKey({
+            sourceModel: mapping.sourceModel,
+            sourceRecordId: mapping.sourceRecordId,
+          }),
+          mapping,
+        ]),
     );
 
     const accountIdentities: Identity[] = request.batch.items.map((item) => ({
@@ -154,6 +159,18 @@ export async function commitAnalyticAccountBatch(
       return { mappings: [], checkpoint: null, blockedScopes: [scope] };
     }
 
+    const accountMappings = await raw.migrationAccountMapping.findMany({
+      where: { sourceInstallation: installation, sourceModel: ACCOUNT_MODEL },
+      include: { account: { select: { name: true, planId: true } } },
+    });
+    const accountsBySource = new Map(
+      accountMappings
+        .filter(
+          (mapping) =>
+            mapping.sourceInstallation === installation && mapping.sourceModel === ACCOUNT_MODEL,
+        )
+        .map((mapping) => [mapping.sourceRecordId, mapping]),
+    );
     const mappings: MigrationAccountMapping[] = [];
     await request.batch.items.reduce(async (previous, item) => {
       await previous;
@@ -163,26 +180,17 @@ export async function commitAnalyticAccountBatch(
       if (!planMapping) {
         throw new MigrationVerificationRequiredError('source plan is not mapped');
       }
-      const existing = await raw.migrationAccountMapping.findFirst({
-        where: {
-          sourceInstallation: installation,
-          sourceModel: item.model,
-          sourceRecordId: item.recordId,
-        },
-      });
+      const existing = accountsBySource.get(item.recordId);
       if (existing) {
         if (item.expectedAccountId !== undefined && item.expectedAccountId !== existing.accountId) {
           throw new MigrationConflictError('legacy identity maps to a different account row');
         }
-        const account = await raw.analyticAccount.findUnique({
-          where: { id: existing.accountId },
-        });
-        if (account?.planId !== planMapping.planId) {
+        if (existing.account.planId !== planMapping.planId) {
           throw new MigrationVerificationRequiredError(
             'source plan changed for an existing account',
           );
         }
-        if (storedName(account?.name) !== item.sourceAccountName) {
+        if (storedName(existing.account.name) !== item.sourceAccountName) {
           throw new MigrationVerificationRequiredError(
             'source account name changed for an existing mapping',
           );
@@ -205,13 +213,17 @@ export async function commitAnalyticAccountBatch(
           planId: planMapping.planId,
         },
       });
-      await raw.migrationAccountMapping.create({
+      const mapping = await raw.migrationAccountMapping.create({
         data: {
           sourceInstallation: installation,
           sourceModel: item.model,
           sourceRecordId: item.recordId,
           accountId: account.id,
         },
+      });
+      accountsBySource.set(item.recordId, {
+        ...mapping,
+        account: { name: account.name, planId: account.planId },
       });
       mappings.push({
         model: item.model,
@@ -234,19 +246,23 @@ export async function commitAnalyticAccountBatch(
           mappedCount: mappings.length,
         },
       });
-      await raw.migrationCheckpointIdentity.createMany({
-        data: identities.map((identity) => ({
-          checkpointId: created.id,
-          sourceInstallation: installation,
-          sourceModel: identity.sourceModel,
-          sourceRecordId: identity.sourceRecordId,
-        })),
-      });
+      await Promise.all(
+        chunks(identities).map((entries) =>
+          raw.migrationCheckpointIdentity.createMany({
+            data: entries.map((identity) => ({
+              checkpointId: created.id,
+              sourceInstallation: installation,
+              sourceModel: identity.sourceModel,
+              sourceRecordId: identity.sourceRecordId,
+            })),
+          }),
+        ),
+      );
     }
     return {
       mappings,
       checkpoint: { scope, batchKey: request.batch.batchKey },
       blockedScopes: [],
     };
-  });
+  }, MIGRATION_TX_OPTIONS);
 }

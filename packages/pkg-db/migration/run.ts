@@ -1,10 +1,12 @@
 import {
+  MIGRATION_TX_OPTIONS,
   discoverMigrationEvidence,
   enforceMigrationVersions,
   invalidateMigrationCheckpoints,
   identityKey,
 } from './checkpoint';
 import type { EvidenceRow } from './checkpoint';
+import { chunks } from './chunks';
 import type { MigrationMapping, MigrationRequest, MigrationResult } from './contract';
 import {
   MigrationBatchChangedError,
@@ -57,14 +59,17 @@ export async function commitAnalyticPlanBatch(
       where: {
         sourceInstallation: installation,
         sourceModel: 'account.analytic.plan',
-        sourceRecordId: {
-          in: [...request.batch.items.map((item) => item.recordId), ...parentRefs],
-        },
       },
-      include: { plan: { select: { parentId: true } } },
+      include: { plan: { select: { name: true, parentId: true } } },
     });
     const mappingsBySource = new Map(
-      existingMappings.map((mapping) => [mapping.sourceRecordId, mapping]),
+      existingMappings
+        .filter(
+          (mapping) =>
+            mapping.sourceInstallation === installation &&
+            mapping.sourceModel === 'account.analytic.plan',
+        )
+        .map((mapping) => [mapping.sourceRecordId, mapping]),
     );
     const identities = [
       ...new Map(
@@ -132,21 +137,12 @@ export async function commitAnalyticPlanBatch(
     const mappings: MigrationMapping[] = [];
     await request.batch.items.reduce(async (previous, item, index) => {
       await previous;
-      const existing = await raw.migrationSourceMapping.findFirst({
-        where: {
-          sourceInstallation: installation,
-          sourceModel: item.model,
-          sourceRecordId: item.recordId,
-        },
-      });
+      const existing = mappingsBySource.get(item.recordId);
       if (existing) {
         if (item.expectedPlanId !== undefined && item.expectedPlanId !== existing.planId) {
           throw new MigrationConflictError('legacy identity maps to a different plan row');
         }
-        const plan = await raw.analyticPlan.findUnique({
-          where: { id: existing.planId },
-        });
-        const stored = plan?.name;
+        const stored = existing.plan.name;
         const storedName =
           typeof stored === 'object' && stored !== null && 'en_US' in stored
             ? (stored as { en_US?: unknown }).en_US
@@ -158,7 +154,7 @@ export async function commitAnalyticPlanBatch(
         }
         const parentRef = item.parentRef?.trim() ? item.parentRef : null;
         const parentId = parentRef === null ? null : mappingsBySource.get(parentRef)?.planId;
-        if (parentId === undefined || plan?.parentId !== parentId) {
+        if (parentId === undefined || existing.plan.parentId !== parentId) {
           throw new MigrationVerificationRequiredError(
             'source parent changed for an existing plan',
           );
@@ -187,13 +183,17 @@ export async function commitAnalyticPlanBatch(
           parentId: parent?.planId ?? null,
         },
       });
-      await raw.migrationSourceMapping.create({
+      const mapping = await raw.migrationSourceMapping.create({
         data: {
           sourceInstallation: installation,
           sourceModel: item.model,
           sourceRecordId: item.recordId,
           planId: plan.id,
         },
+      });
+      mappingsBySource.set(item.recordId, {
+        ...mapping,
+        plan: { name: plan.name, parentId: plan.parentId },
       });
       mappings.push({
         model: item.model,
@@ -214,19 +214,23 @@ export async function commitAnalyticPlanBatch(
           mappedCount: mappings.length,
         },
       });
-      await raw.migrationCheckpointIdentity.createMany({
-        data: identities.map((identity) => ({
-          checkpointId: created.id,
-          sourceInstallation: installation,
-          sourceModel: identity.sourceModel,
-          sourceRecordId: identity.sourceRecordId,
-        })),
-      });
+      await Promise.all(
+        chunks(identities).map((entries) =>
+          raw.migrationCheckpointIdentity.createMany({
+            data: entries.map((identity) => ({
+              checkpointId: created.id,
+              sourceInstallation: installation,
+              sourceModel: identity.sourceModel,
+              sourceRecordId: identity.sourceRecordId,
+            })),
+          }),
+        ),
+      );
     }
     return {
       mappings,
       checkpoint: { scope, batchKey: request.batch.batchKey },
       blockedScopes: [],
     };
-  });
+  }, MIGRATION_TX_OPTIONS);
 }

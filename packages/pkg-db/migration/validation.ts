@@ -1,5 +1,6 @@
 /** Plan-specific validation and deterministic replay hashing. */
 
+import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import type {
   MigrationAccountBatch,
@@ -41,6 +42,10 @@ function isPlainItem(item: object): boolean {
   return prototype === Object.prototype || prototype === null;
 }
 
+function invalidText(value: string): boolean {
+  return value.includes('\0') || Buffer.from(value, 'utf8').toString('utf8') !== value;
+}
+
 /** Shared internal text guard; the caller selects the fail-closed error type. */
 export function requireText(
   value: string,
@@ -49,6 +54,9 @@ export function requireText(
 ): void {
   if (typeof value !== 'string' || value.trim() === '') {
     throw new ErrorType(`${label} is required`);
+  }
+  if (invalidText(value)) {
+    throw new ErrorType(`${label} is invalid`);
   }
 }
 
@@ -75,8 +83,8 @@ export function validateBatch(batch: MigrationBatch): void {
     if (item.model !== SUPPORTED_MODEL) {
       throw new MigrationValidationError('unsupported source model');
     }
-    if (item.parentRef !== undefined && item.parentRef.trim() !== '') {
-      throw new MigrationValidationError('plan hierarchy is not supported');
+    if (item.parentRef !== undefined && invalidText(item.parentRef)) {
+      throw new MigrationValidationError('invalid plan parent reference');
     }
     if (item.unresolvedSourceValue !== undefined) {
       requireText(item.unresolvedSourceValue, 'unresolved source value');
@@ -146,7 +154,8 @@ export function validateAccountBatch(batch: MigrationAccountBatch): void {
     // is preserved as unresolved evidence by the persistence operation.
     if (
       item.companyRef === undefined ||
-      (typeof item.companyRef === 'string' && item.companyRef.trim() === '') ||
+      (typeof item.companyRef === 'string' &&
+        (item.companyRef.trim() === '' || invalidText(item.companyRef))) ||
       (typeof item.companyRef !== 'string' && item.companyRef !== null)
     ) {
       throw new MigrationValidationError('company reference is absent or ambiguous');

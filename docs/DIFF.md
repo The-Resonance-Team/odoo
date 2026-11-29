@@ -521,9 +521,10 @@ identities. A legacy identity is source installation + Odoo model + source
 record ID (text); an empty record ID is refused before any write. The validated
 request item is the only source of a plan name: it is hashed and persisted,
 with no second names array. `MigrationSourceMapping.planId` is a real FK to
-`AnalyticPlan.id` with `ON DELETE RESTRICT`. Only root `account.analytic.plan`
-inputs are accepted; unsupported models, empty names or ids, hierarchy
-references, and a changed name on an existing mapping fail closed. Additive
+`AnalyticPlan.id` with `ON DELETE RESTRICT`. At the initial M1 milestone only
+root `account.analytic.plan` inputs were accepted; the later child tracer below
+extends that case. Unsupported models, empty names or ids, and a changed name
+on an existing mapping fail closed. Additive
 migration `20261129000000_source_identity_checkpoint` holds the new storage;
 all 29 historical migration files are byte-identical to base `82247fd`.
 
@@ -570,7 +571,7 @@ A child without the authority is refused while the fixture is still live, and
 loss of the parent grant refuses work. Interruption of the parent/database
 executor itself remains unproven and blocked.
 
-No importer, HTTP endpoint, business access checks, authorization, hierarchy,
+No production importer, HTTP endpoint, business access checks, authorization, full hierarchy,
 distributions, applicability, other-domain atomicity, or real cutover is
 implemented in this plan tracer slice. The synthetic account tracer recorded in
 the next entry is fixture-only and does not implement full analytic-account
@@ -628,7 +629,8 @@ now accepts either lock order: it checks that the result, mapping, and
 checkpoint agree for S2, that the scope is blocked for later work, and that the
 source value stays in evidence. No `.github/tests` workflow guard exists in
 this repository, so the rule's guard command has no matching files here. GitHub
-Actions itself has not run this change yet, so CI success is not claimed. The
+Actions had not run at the time of that local record; PR #31 later passed CI at
+`2e76ca2`. The
 step assumes the existing self-hosted Linux runner has a local Docker daemon
 with the default context, which the fixture seam verifies and otherwise
 refuses. Successful fixture tests used newly created owned containers; no
@@ -709,27 +711,94 @@ instead of an `int4` id, a fixed `AnalyticAccount` table with a nullable canonic
 company FK instead of plan-generated `x_` fields, and a JSONB name carrying only
 the supplied synthetic string under `en_US`. No test contacts a
 real or ambient database; each uses a newly owned, inspection-verified PG19
-fixture created only through the approved fixture seam. GitHub Actions has not
-run this branch, so CI success is not claimed.
+fixture created only through the approved fixture seam. At that local evidence
+milestone GitHub Actions had not run; PR #31 later passed CI at `2e76ca2`.
 
-No hierarchy migration, reparent, company change, analytic line, distribution,
+No account hierarchy migration, reparent, company change, analytic line, distribution,
 authorization, general business-write callback, arbitrary database client, real
 importer, or real cutover is implemented; unsupported changes fail closed. M1
 and M2 remain partial. Company mapping, translations, full analytic-account
 behavior, and Odoo parity stay unknown; real cutover remains blocked.
 
+### Analytic-plan child identity and checkpoint tracer (M2 slice, partial)
+
+Odoo 20 `account.analytic.plan.parent_id` references another plan and uses
+`ondelete='cascade'`; its `root_id` is computed from the ancestor path
+(`addons/analytic/models/analytic_plan.py:27-40,124-130`, source commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`). This fixture-only extension
+creates one child level under an already mapped root. The supplied source
+parent record ID is resolved only through an existing plan mapping for the same
+installation and model. The generated `BigInt` parent identity is stored in a
+fixed self-referencing FK; equal source and target numbers do not establish a
+mapping. Additive migration `20261129020000_analytic_plan_parent` uses
+`ON DELETE RESTRICT`, an intentional physical difference from Odoo's cascade;
+no plan-delete behavior or equivalence is claimed.
+
+The existing fixture request contract treats an omitted or blank `parentRef` as
+an assertion that the source plan is a root, not as an unknown reference.
+There is no production extractor that proves source-field completeness; a future
+extractor must not turn an unread parent into this root assertion.
+
+Child rows, mappings, their batch checkpoint, and links to both source
+identities commit atomically. Reruns reuse the row. Missing or foreign-source
+parents, a parent first appearing in the same batch, deeper hierarchy, and
+reparenting retain the unconverted source value as evidence against the child
+and block its scope. An omitted root reference on an attempted promotion is
+recorded as `{"parentRef":null}`; a supplied blank string stays exact.
+Conflicting duplicate source identities retain both proposed parent values.
+Later quarantine of the parent invalidates its dependent child checkpoints;
+it does not quarantine the child identity or an unrelated checkpoint. The
+installation lock serializes the operations; deterministic tests cover both
+orders and one simultaneous run does not prove all interleavings.
+
+The account tracer still accepts only mapped root plans: a child reference is
+preserved against the account and blocked, pending full ancestor dependency
+tracking. No root-id field, plan reparent or line movement, multi-level
+hierarchy, production importer, authorization, or real cutover is implemented.
+M1 and M2 remain incomplete and Odoo parity remains unknown.
+
+PostgreSQL text and JSONB cannot safely represent a zero byte, and UTF-8
+encoding can silently replace an unpaired JavaScript surrogate. Migration
+metadata, plan inputs, and account inputs containing those invalid strings now
+fail before a database write, using static `MigrationPreflightError` or
+`MigrationValidationError` diagnostics without echoing the input. No
+unrepresentable value is replaced or marked complete; its source remains
+untouched. Well-formed Unicode names still round-trip. The new public-seam
+`migration-text-input.integration.ts` sweep first reported 1 pass / 16 fail for
+zero-byte cases, then 17 pass / 0 fail after the guard; a source identity with
+an unpaired surrogate also reproduced a false successful checkpoint before its
+guard. The final sweep passed 25 / 25 with 85 assertions. The source identity
+was synthetic and the fixture disposable.
+
+Evidence: the first public-seam child test was red with
+`MigrationValidationError: plan hierarchy is not supported`, then green at
+1 pass / 0 fail. A duplicate-parent evidence regression was red at 0 / 1 when
+the first proposed value was lost, then green at 1 / 0. The parent-FK catalog
+test was red before its named observation and probe existed, then green with
+`RESTRICT` and Prisma `P2003`. Tests are in
+`packages/addon-analytic/tests/migration-plan-child*.integration.ts` and
+`packages/pkg-db/tests/migration-catalog.integration.ts`. All 31 previously
+published migration files remain unchanged. Under Bun
+`1.4.6-canary.1+618c2546e`, the analytic integration suite passed 133 / 133
+with 604 assertions in 19 files; the database integration suite passed 159 / 159
+with 772 assertions in 51 files. All 32 migrations deployed to an owned PG19
+fixture and schema drift exited 0. The uncached workspace unit, format, lint,
+boundaries, typecheck, and build gates passed. Checks use newly owned disposable
+PostgreSQL fixtures; no real data was migrated. CI for this later child slice
+has not yet been observed.
+
 ## Approved target differences
 
-| Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Database and IDs   | Odoo's standard record ID column is `int4`.                                                                   | Use a separate PostgreSQL 19 database and generated 64-bit IDs. Keep legacy model/ID mappings for the future import; do not promise the same public IDs without a separate contract decision. | Foundation models use `BigInt`; the tracer maps synthetic source identities, but no production importer or general legacy-ID mapping exists. Source: `odoo-old/odoo/orm/fields_misc.py:88`.                                                                                                                                                                                                                                                                                                                              |
-| Imported passwords | Existing accounts have Odoo password credentials.                                                             | Preserve user identity. Preserve credentials only when secure compatibility is verified; otherwise propose a reset or re-login and obtain user approval before cutover.                       | Decision selected; implementation and status are `unknown`. No reset flow or credential conversion is implemented.                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Fixed relational representation selected in [ADR 0003](adr/0003-fixed-analytic-representation.md); the tracer stores synthetic root-plan rows and source-scoped mappings, but a production importer, full analytic storage/behavior, and equivalence remain unimplemented and untested. Synthetic account rows are stored only for already mapped plans and explicitly-null companies; company mapping, translations, full account behavior, and parity stay unknown. See `packages/pkg-db/docs/odoo-reference-core.md`. |
-| Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.                                                                                                                                                                                                                                                                                                                                                                                  |
-| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are selected. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors are deferred pending inventory and contract tests.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete.                                                                                                                                                                                                                                                                                                                                                                            |
+| Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Database and IDs   | Odoo's standard record ID column is `int4`.                                                                   | Use a separate PostgreSQL 19 database and generated 64-bit IDs. Keep legacy model/ID mappings for the future import; do not promise the same public IDs without a separate contract decision. | Foundation models use `BigInt`; the tracer maps synthetic source identities, but no production importer or general legacy-ID mapping exists. Source: `odoo-old/odoo/orm/fields_misc.py:88`.                                                                                                                                                                                                                                                                                                                      |
+| Imported passwords | Existing accounts have Odoo password credentials.                                                             | Preserve user identity. Preserve credentials only when secure compatibility is verified; otherwise propose a reset or re-login and obtain user approval before cutover.                       | Decision selected; implementation and status are `unknown`. No reset flow or credential conversion is implemented.                                                                                                                                                                                                                                                                                                                                                                                               |
+| Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Fixed relational representation selected in [ADR 0003](adr/0003-fixed-analytic-representation.md); synthetic tracers store roots and one child level with source-scoped mappings. A production importer, full hierarchy and analytic behavior, and equivalence remain unimplemented or unverified. Synthetic accounts require mapped root plans and explicitly-null companies; company mapping, translations, full account behavior, and parity stay unknown. See `packages/pkg-db/docs/odoo-reference-core.md`. |
+| Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.                                                                                                                                                                                                                                                                                                                                                                          |
+| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are selected. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors are deferred pending inventory and contract tests.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete.                                                                                                                                                                                                                                                                                                                                                                    |
 
 ## Scope and open decisions
 

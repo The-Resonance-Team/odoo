@@ -4,9 +4,8 @@ import {
   invalidateMigrationCheckpoints,
   identityKey,
   persistMigrationEvidence,
-  type EvidenceRow,
-  type Identity,
 } from './checkpoint';
+import type { EvidenceRow, Identity } from './checkpoint';
 import type {
   MigrationAccountMapping,
   MigrationAccountRequest,
@@ -17,7 +16,8 @@ import {
   MigrationConflictError,
   MigrationVerificationRequiredError,
 } from './errors';
-import { getOwnedClient, type FixtureGrant } from './fixture';
+import { getOwnedClient } from './fixture';
+import type { FixtureGrant } from './fixture';
 import { preflight } from './preflight';
 import { snapshotAccountRequest } from './snapshot';
 import { canonicalAccountHash, validateAccountBatch } from './validation';
@@ -70,6 +70,7 @@ export async function commitAnalyticAccountBatch(
         sourceModel: PLAN_MODEL,
         sourceRecordId: { in: planRefs },
       },
+      include: { plan: { select: { parentId: true } } },
     });
     const plansByKey = new Map(
       planMappings.map((mapping) => [
@@ -120,17 +121,16 @@ export async function commitAnalyticAccountBatch(
           scope,
         });
       }
-      // A missing plan reference is evidence about THIS account's reference,
-      // never about the plan record. The source value is kept on the account
-      // identity so an independently valid plan can still be imported later.
-      if (
-        !plansByKey.has(
-          identityKey({
-            sourceModel: PLAN_MODEL,
-            sourceRecordId: item.planRef,
-          }),
-        )
-      ) {
+      // Missing plans and child plans are evidence about THIS account's
+      // reference, not about the independently imported plan record. Accounts
+      // cannot claim child support until ancestor dependencies are implemented.
+      const plan = plansByKey.get(
+        identityKey({
+          sourceModel: PLAN_MODEL,
+          sourceRecordId: item.planRef,
+        }),
+      );
+      if (!plan || plan.plan.parentId !== null) {
         newEvidence.push({
           sourceModel: ACCOUNT_MODEL,
           sourceRecordId: item.recordId,

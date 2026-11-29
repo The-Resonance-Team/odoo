@@ -108,8 +108,8 @@ rather than lost. Invalid modes, forged grants, arbitrary clients, and remote
 targets are refused. Evidence: the named public-seam tests in `docs/DIFF.md`,
 with 30 migrations applied and drift check exit 0. The addon integration command
 is a CI step with an env-allowlisted shell and a two-test concurrency cap; it has
-passed locally under the pinned canary (current counts in `docs/DIFF.md`), but
-CI execution of this branch is not yet observed.
+passed locally under the pinned canary (current counts in `docs/DIFF.md`).
+PR #31 later passed CI at `2e76ca2`; CI for the child tracer remains unobserved.
 
 Bootstrap is identity-checked before the first write: `createMigrationFixture`
 starts the pinned PG19 container with a per-run label and nonce, requires a full
@@ -178,8 +178,24 @@ static `MigrationPreflightError` before any grant lookup, and explicit
 caller-controlled field name, model value, or source value is echoed. A real
 concurrent PLAN/ACCOUNT race under the installation lock was observed once, with
 order-agnostic assertions, while deterministic tests cover both lock orders;
-exhaustive interleaving and CI execution are not claimed. Evidence and exact
+exhaustive interleaving is not claimed. Evidence and exact
 test counts are in `docs/DIFF.md`; M2 is partial.
+
+## Analytic-plan child execution evidence (M2 partial)
+
+The child tracer reuses owned-fixture preflight, the installation lock,
+snapshot, version and replay checks, and atomic batch rollback. It links parent
+and child source identities to the child checkpoint. Missing or unsupported
+parents preserve child-side evidence; later parent quarantine invalidates
+dependent child checkpoints. The tests cover both orders and one simultaneous
+race; they do not prove all interleavings. No production importer, executor-crash
+recovery, real target, or cutover is added. See `docs/DIFF.md` for the migration,
+named tests, and exact evidence.
+
+Inputs containing a zero byte or unpaired surrogate fail before database
+writes. This refusal preserves the untouched source and prevents an invalid
+string from becoming a replaced canonical identity or checkpoint; diagnostics
+do not echo the value. See the text-input sweep in `docs/DIFF.md`.
 
 ## Stop lines
 

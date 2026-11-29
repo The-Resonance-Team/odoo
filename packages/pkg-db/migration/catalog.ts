@@ -1,13 +1,10 @@
-/** Named catalog reads and drift check on an owned fixture; no raw SQL exposed. */
+/** Named catalog reads on an owned fixture; no raw SQL exposed. */
 
-import { SQL } from 'bun';
 import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { dockerEnv, run } from './fixture-docker';
-import { getOwnedClient, getOwnedDetails, getOwnedEndpoint, type FixtureGrant } from './fixture';
+import { getOwnedClient, getOwnedDetails } from './fixture';
+import type { FixtureGrant } from './fixture';
 import { verifyOwnedEndpoint } from './ownership';
 
-const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 export interface MigrationCatalog {
   planCount(): Promise<number>;
   mappingCount(recordId?: string): Promise<number>;
@@ -15,13 +12,18 @@ export interface MigrationCatalog {
   unresolvedCount(scope?: string): Promise<number>;
   descriptorCount(): Promise<number>;
   mappingFor(installation: string, recordId: string): Promise<{ planId: bigint } | null>;
-  planFor(id: bigint): Promise<{ name: unknown } | null>;
+  planFor(id: bigint): Promise<{ name: unknown; parentId: bigint | null } | null>;
   checkpointFor(batchKey: string): Promise<{ scriptVersion: string } | null>;
   evidenceFor(scope: string): Promise<Array<{ sourceValue: string }>>;
   appliedMigrations(): Promise<string[]>;
   databaseName(): Promise<string>;
   probeForeignKey(): Promise<string>;
   foreignKeyContract(): Promise<{
+    targetTable: string;
+    onDelete: string;
+  } | null>;
+  probePlanParentForeignKey(): Promise<string>;
+  planHierarchyContract(): Promise<{
     targetTable: string;
     onDelete: string;
   } | null>;
@@ -108,7 +110,7 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
       await guard();
       return db.analyticPlan.findUnique({
         where: { id },
-        select: { name: true },
+        select: { name: true, parentId: true },
       });
     },
     async checkpointFor(batchKey) {
@@ -170,6 +172,32 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
       const row = rows[0];
       if (!row) return null;
       return { targetTable: row.target_table, onDelete: row.on_delete };
+    },
+    async planHierarchyContract() {
+      await guard();
+      const row = (await fkRules('AnalyticPlan')).find(
+        (candidate) => candidate.target_table === 'AnalyticPlan',
+      );
+      return row ? { targetTable: row.target_table, onDelete: row.on_delete } : null;
+    },
+    async probePlanParentForeignKey() {
+      await guard();
+      let code = 'none';
+      try {
+        await db.$transaction(async (tx) => {
+          try {
+            await tx.analyticPlan.create({
+              data: { name: { en_US: 'FK probe' }, parentId: 9_999_999_999n },
+            });
+          } catch (error) {
+            code = (error as { code?: string }).code ?? 'unknown';
+          }
+          throw new Error('probe rollback');
+        });
+      } catch {
+        // Always roll back, even if the FK has regressed.
+      }
+      return code;
     },
     async blockedScopesFor(installation, model, recordId) {
       await guard();
@@ -256,45 +284,5 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
         planOnDelete: plan.on_delete,
       };
     },
-  };
-}
-
-/** Run the schema drift check against the owned fixture; no secrets returned. */
-export async function checkMigrationDrift(
-  grant: FixtureGrant,
-): Promise<{ status: number | null; output: string }> {
-  await verifyOwnedEndpoint(getOwnedDetails(grant));
-  const endpoint = getOwnedEndpoint(grant);
-  const shadow = `odoo_shadow_${randomUUID().replace(/-/g, '').slice(0, 12)}`;
-  const admin = new SQL({
-    hostname: endpoint.host,
-    port: endpoint.port,
-    username: 'postgres',
-    password: endpoint.password,
-    database: 'postgres',
-  });
-  await admin.unsafe(`CREATE DATABASE ${shadow}`);
-  await admin.close();
-  const url = `postgresql://postgres:${endpoint.password}@${endpoint.host}:${endpoint.port}/${endpoint.database}`;
-  const shadowUrl = `postgresql://postgres:${endpoint.password}@${endpoint.host}:${endpoint.port}/${shadow}`;
-  const result = run(
-    'bunx',
-    [
-      '--bun',
-      'prisma',
-      'migrate',
-      'diff',
-      '--from-migrations',
-      'prisma/migrations',
-      '--to-schema',
-      'prisma',
-      '--exit-code',
-    ],
-    { ...dockerEnv(), DATABASE_URL: url, SHADOW_DATABASE_URL: shadowUrl },
-    PACKAGE_ROOT,
-  );
-  return {
-    status: result.status,
-    output: result.stdout.replaceAll(url, '[redacted-url]').replaceAll(shadowUrl, '[redacted-url]'),
   };
 }

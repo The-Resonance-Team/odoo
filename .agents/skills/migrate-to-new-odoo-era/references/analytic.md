@@ -73,15 +73,17 @@ No analytic behavior is implemented by this documentation.
    exist for reparenting history, partial updates, rounding, and combination
    parity before any equivalence claim. Until then those behaviors stay unknown.
 
-## Implementation status: root-plan tracer only
+## Implementation status: initial root-plan tracer
 
 A concrete, data-driven persistence operation creates root `AnalyticPlan` rows
 with generated `BigInt` identities. The validated request item carries one source
 plan-name string, which is stored under `en_US`; no translation is read,
 preserved, or verified, and Odoo multilingual equivalence stays unknown. The
-analytic addon validates inputs and calls it; no callback or raw transaction is
-exposed. Only root `account.analytic.plan` inputs are accepted: unsupported
-models, empty names or ids, and hierarchy references fail closed. Plan rows,
+analytic addon delegates to it; the concrete pkg-db operation snapshots and
+validates inputs. No callback or raw transaction is exposed. At this milestone
+only root `account.analytic.plan` inputs were
+accepted; the child tracer below extends that case. Unsupported models, empty
+names or ids, and unsupported hierarchy fail closed. Plan rows,
 legacy mappings, and checkpoints commit in one transaction. No generated `x_`
 field is created and no addon is installed at runtime. Hierarchy, applicability,
 distributions, exact percentages, Odoo behavioral equivalence, and authorization
@@ -122,6 +124,19 @@ dependencies, quarantine and writes; no snapshot utility is public. Genuine plan
 under a real concurrent race. Evidence: the named public-seam plan and account integration
 test files and exact counts in `docs/DIFF.md`. M2 remains partial and real
 cutover stays blocked.
+
+## Implementation status: analytic-plan child tracer (M2 partial)
+
+On a newly owned disposable fixture, a child plan may reference an already
+mapped root plan from the same installation. The child row, its mapping, its
+checkpoint, and source-identity links to child and parent commit together.
+Missing or foreign parents, a parent first seen in the same batch, deeper
+hierarchy, reparenting, and conflicting duplicate parent values retain source
+evidence and block the affected child scope. Late parent quarantine invalidates
+dependent child checkpoints, not independent ones. The account tracer still
+quarantines child-plan references until ancestor dependencies are implemented.
+The parent FK is `RESTRICT`, unlike Odoo's cascade; no delete or reparent parity
+is claimed. See the child tracer entry and named tests in `docs/DIFF.md`.
 
 ## Stop lines
 

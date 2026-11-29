@@ -64,14 +64,14 @@ The public operation `commitAnalyticPlanBatch` is concrete and data-driven; no
 caller callback or raw transaction is accepted. A real `AnalyticPlan` row's
 generated `BigInt` identity is mapped by FK from a legacy identity of source
 installation + Odoo model + source record ID (text). The source plan name is
-carried and persisted; unsupported models, hierarchy, and empty values fail
-closed. Source version and addon profile are fixed per installation, script
+carried and persisted; unsupported models, hierarchy at that milestone, and
+empty values fail closed. Source version and addon profile are fixed per installation, script
 version per scope, so a new scope cannot hide a changed source. Reruns reuse the
 plan and mapping; conflicts, including a numeric-coincidence expected id, fail
 closed. Quarantine is append-only by identity, value, and scope, checked across
 the source/scope under a serialized installation-wide lock; newly discovered
 evidence is preserved even on a changed replay. Empty source record ids fail
-closed. Multi-installation support and all hierarchy, distribution, and
+closed. Multi-installation support and full hierarchy, distribution, and
 applicability behavior stay `unknown`; full analytic-account behavior is not
 implemented by this plan slice, though a separate fixture-only account identity
 tracer is recorded in `docs/DIFF.md`. Evidence: the named public-seam test paths
@@ -113,6 +113,21 @@ reference stays unresolved evidence and blocks its scope, never a canonical
 company FK value. Late plan evidence reaches the account checkpoint through
 durable checkpoint dependency identities. Evidence: the named account
 integration tests in `docs/DIFF.md`. Company mapping and parity stay unknown.
+
+## Analytic-plan child identity evidence (M2 partial)
+
+An already mapped root parent is resolved by the same installation, model, and
+source record ID. A child checkpoint links both source identities; late
+quarantine of the parent invalidates it. Missing or unsupported parents are
+preserved as child-side evidence, without inventing parent quarantine. A
+conflicting duplicate preserves both submitted parent values. Accounts on child
+plans remain blocked until their full ancestor dependencies are recorded. See
+the child tracer entry and named tests in `docs/DIFF.md`.
+
+Migration metadata and source strings containing zero bytes or unpaired
+surrogates are refused before a database write with static diagnostics. They
+cannot be preserved faithfully in PostgreSQL text; never replace or normalize
+them into a completed identity. Well-formed Unicode remains accepted.
 
 ## Stop lines
 

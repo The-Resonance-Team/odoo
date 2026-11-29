@@ -9,9 +9,8 @@ import {
   createMigrationFixture,
   readMigrationCatalog,
   stopMigrationFixture,
-  type FixtureGrant,
-  type MigrationCatalog,
 } from '@odoo/pkg-db/migration-fixture';
+import type { FixtureGrant, MigrationCatalog } from '@odoo/pkg-db/migration-fixture';
 import { migrateAnalyticPlanBatch } from '@odoo/addon-analytic';
 import { fixtureRequest, planItem } from './helpers';
 
@@ -166,7 +165,7 @@ test('a completed key replayed with different content is refused', async () => {
   expect(await catalog.mappingCount('903')).toBe(0);
 });
 
-test('unsupported models, hierarchy, and empty names fail closed', async () => {
+test('unsupported models and empty names fail closed; an unresolved parent is preserved', async () => {
   await expect(
     migrateAnalyticPlanBatch(
       grant,
@@ -179,18 +178,21 @@ test('unsupported models, hierarchy, and empty names fail closed', async () => {
       }),
     ),
   ).rejects.toBeInstanceOf(MigrationValidationError);
-  await expect(
-    migrateAnalyticPlanBatch(
-      grant,
-      fixtureRequest(grant, {
-        batch: {
-          scope: 'account.analytic.plan',
-          batchKey: 'bad-hierarchy',
-          items: [{ ...planItem('1', 'Child'), parentRef: 'root' }],
-        },
-      }),
-    ),
-  ).rejects.toBeInstanceOf(MigrationValidationError);
+  const missingParent = await migrateAnalyticPlanBatch(
+    grant,
+    fixtureRequest(grant, {
+      batch: {
+        scope: 'bad-hierarchy-scope',
+        batchKey: 'bad-hierarchy',
+        items: [{ ...planItem('1', 'Child'), parentRef: 'root' }],
+      },
+    }),
+  );
+  expect(missingParent.checkpoint).toBeNull();
+  expect(missingParent.blockedScopes).toEqual(['bad-hierarchy-scope']);
+  expect(await catalog.evidenceFor('bad-hierarchy-scope')).toContainEqual({
+    sourceValue: 'root',
+  });
   await expect(
     migrateAnalyticPlanBatch(
       grant,

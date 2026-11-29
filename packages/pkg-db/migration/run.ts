@@ -2,16 +2,18 @@ import {
   discoverMigrationEvidence,
   enforceMigrationVersions,
   invalidateMigrationCheckpoints,
+  identityKey,
   persistMigrationEvidence,
-  type EvidenceRow,
 } from './checkpoint';
+import type { EvidenceRow } from './checkpoint';
 import type { MigrationMapping, MigrationRequest, MigrationResult } from './contract';
 import {
   MigrationBatchChangedError,
   MigrationConflictError,
   MigrationVerificationRequiredError,
 } from './errors';
-import { getOwnedClient, type FixtureGrant } from './fixture';
+import { getOwnedClient } from './fixture';
+import type { FixtureGrant } from './fixture';
 import { preflight } from './preflight';
 import { snapshotPlanRequest } from './snapshot';
 import { canonicalHash, validateBatch } from './validation';
@@ -48,10 +50,36 @@ export async function commitAnalyticPlanBatch(
       where: { migration_checkpoint_key: checkpointKey },
     });
 
-    const identities = request.batch.items.map((item) => ({
-      sourceModel: item.model,
-      sourceRecordId: item.recordId,
-    }));
+    const parentRefs = request.batch.items.flatMap((item) =>
+      item.parentRef?.trim() ? [item.parentRef] : [],
+    );
+    const existingMappings = await raw.migrationSourceMapping.findMany({
+      where: {
+        sourceInstallation: installation,
+        sourceModel: 'account.analytic.plan',
+        sourceRecordId: {
+          in: [...request.batch.items.map((item) => item.recordId), ...parentRefs],
+        },
+      },
+      include: { plan: { select: { parentId: true } } },
+    });
+    const mappingsBySource = new Map(
+      existingMappings.map((mapping) => [mapping.sourceRecordId, mapping]),
+    );
+    const identities = [
+      ...new Map(
+        [
+          ...request.batch.items.map((item) => ({
+            sourceModel: item.model,
+            sourceRecordId: item.recordId,
+          })),
+          ...parentRefs.map((sourceRecordId) => ({
+            sourceModel: 'account.analytic.plan',
+            sourceRecordId,
+          })),
+        ].map((identity) => [identityKey(identity), identity]),
+      ).values(),
+    ];
     const newEvidence: EvidenceRow[] = request.batch.items
       .filter((item) => item.unresolvedSourceValue !== undefined)
       .map((item) => ({
@@ -60,6 +88,37 @@ export async function commitAnalyticPlanBatch(
         sourceValue: item.unresolvedSourceValue ?? '',
         scope,
       }));
+    const parentsInBatch = new Map<string, { parentRef: string | null; sourceValue: string }>();
+    request.batch.items.forEach((item) => {
+      const parentRef = item.parentRef?.trim() ? item.parentRef : null;
+      const parent = parentRef === null ? undefined : mappingsBySource.get(parentRef);
+      const existing = mappingsBySource.get(item.recordId);
+      const sourceValue = item.parentRef ?? JSON.stringify({ parentRef: null });
+      const previous = parentsInBatch.get(item.recordId);
+      const conflictingBatchParent = previous !== undefined && previous.parentRef !== parentRef;
+      if (conflictingBatchParent) {
+        newEvidence.push({
+          sourceModel: item.model,
+          sourceRecordId: item.recordId,
+          sourceValue: previous.sourceValue,
+          scope,
+        });
+      }
+      parentsInBatch.set(item.recordId, { parentRef, sourceValue });
+      if (
+        conflictingBatchParent ||
+        (parentRef !== null &&
+          (!parent || parent.plan.parentId !== null || parentRef === item.recordId)) ||
+        (existing && existing.plan.parentId !== (parent?.planId ?? null))
+      ) {
+        newEvidence.push({
+          sourceModel: item.model,
+          sourceRecordId: item.recordId,
+          sourceValue,
+          scope,
+        });
+      }
+    });
     const state = await discoverMigrationEvidence(
       raw,
       installation,
@@ -107,6 +166,13 @@ export async function commitAnalyticPlanBatch(
             'source plan name changed for an existing mapping',
           );
         }
+        const parentRef = item.parentRef?.trim() ? item.parentRef : null;
+        const parentId = parentRef === null ? null : mappingsBySource.get(parentRef)?.planId;
+        if (parentId === undefined || plan?.parentId !== parentId) {
+          throw new MigrationVerificationRequiredError(
+            'source parent changed for an existing plan',
+          );
+        }
         mappings.push({
           model: item.model,
           recordId: item.recordId,
@@ -120,9 +186,15 @@ export async function commitAnalyticPlanBatch(
       if (item.expectedPlanId !== undefined) {
         throw new MigrationConflictError('expected plan id has no existing mapping');
       }
+      const parentRef = item.parentRef?.trim() ? item.parentRef : null;
+      const parent = parentRef === null ? undefined : mappingsBySource.get(parentRef);
+      if (parentRef !== null && !parent) {
+        throw new MigrationVerificationRequiredError('source parent is not mapped');
+      }
       const plan = await raw.analyticPlan.create({
         data: {
           name: { en_US: request.batch.items[index]?.sourcePlanName ?? '' },
+          parentId: parent?.planId ?? null,
         },
       });
       await raw.migrationSourceMapping.create({

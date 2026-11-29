@@ -4,9 +4,8 @@ import {
   createMigrationFixture,
   readMigrationCatalog,
   stopMigrationFixture,
-  type FixtureGrant,
-  type MigrationCatalog,
 } from '@odoo/pkg-db/migration-fixture';
+import type { FixtureGrant, MigrationCatalog } from '@odoo/pkg-db/migration-fixture';
 import { EXPECTED_MIGRATIONS } from './migration-history';
 
 let grant: FixtureGrant;
@@ -37,6 +36,14 @@ test('the catalog FK rejects a mapping to a missing plan row', async () => {
     targetTable: 'AnalyticPlan',
     onDelete: 'RESTRICT',
   });
+});
+
+test('plan parents use a restrictive FK to another analytic plan', async () => {
+  expect(await catalog.planHierarchyContract()).toEqual({
+    targetTable: 'AnalyticPlan',
+    onDelete: 'RESTRICT',
+  });
+  expect(await catalog.probePlanParentForeignKey()).toBe('P2003');
 });
 
 test('a stopped grant can no longer perform catalog reads', async () => {

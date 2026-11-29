@@ -21,10 +21,12 @@ export interface MigrationTarget {
 }
 
 /**
- * One source record. Only `account.analytic.plan` root rows are supported.
- * `sourcePlanName` is carried from the source and persisted; it is never
- * invented from the model or record id. `parentRef` is retained so that a
- * hierarchy claim fails closed instead of being silently dropped.
+ * One synthetic `account.analytic.plan` source row. `sourcePlanName` is
+ * persisted as supplied. `parentRef`, when nonempty, is resolved only through
+ * an existing root-plan source mapping in the same installation. Reparenting
+ * and deeper hierarchy remain unresolved rather than being silently dropped.
+ * An omitted or blank `parentRef` asserts a root; callers must not omit an
+ * unknown source parent. No production extractor is implemented here.
  */
 export interface MigrationItem {
   readonly model: string;

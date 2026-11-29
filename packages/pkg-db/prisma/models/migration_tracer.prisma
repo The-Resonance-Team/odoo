@@ -1,15 +1,19 @@
-/// A real analytic plan row created by the analytic domain owner. Only root
-/// plans are in scope for this plan tracer; hierarchy, applicability,
-/// distributions, and runtime `x_` fields are not implemented here. The
-/// fixture-only account tracer below stores accounts on a fixed FK, not full
-/// analytic-account behavior.
+/// A real analytic plan row created by the analytic domain owner. The
+/// fixture-only tracer supports roots and one child level under an already
+/// mapped root. Reparenting, deeper hierarchy, applicability, distributions,
+/// and runtime `x_` fields are not implemented here.
 model AnalyticPlan {
-  id        BigInt   @id @default(autoincrement())
+  id        BigInt        @id @default(autoincrement())
   name      Json
-  createdAt DateTime @default(now()) @db.Timestamp(6) @map("created_at")
+  parentId  BigInt?       @map("parent_id")
+  parent    AnalyticPlan? @relation("AnalyticPlanHierarchy", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  children  AnalyticPlan[] @relation("AnalyticPlanHierarchy")
+  createdAt DateTime      @default(now()) @db.Timestamp(6) @map("created_at")
 
   mappings MigrationSourceMapping[]
   accounts AnalyticAccount[]
+
+  @@index([parentId])
 }
 
 /// A legacy identity is source installation + Odoo model + source record ID.
@@ -32,8 +36,8 @@ model MigrationSourceMapping {
 
 /// A real analytic account row created by the analytic domain owner. The plan
 /// FK points to a real mapped AnalyticPlan row; company stays SQL NULL because
-/// no company identity importer exists in this slice. No hierarchy or other
-/// source field is claimed preserved.
+/// no company identity importer exists in this slice. No account hierarchy or
+/// other source field is claimed preserved.
 model AnalyticAccount {
   id        BigInt       @id @default(autoincrement())
   name      Json

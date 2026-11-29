@@ -114,10 +114,9 @@ public Odoo behavior on a synthetic fixture.
   installation prevents cross-scope races at the cost of one batch at a time;
   the measured-need follow-up is tracked in issue #30. The request item is the
   only source of a plan name. Evidence and exact totals are in `docs/DIFF.md`.
-  Root plans only in this plan slice; no hierarchy, distributions, applicability,
-  authorization, importer, or cutover. The separate fixture-only account tracer
-  in the M2 status below is not full analytic-account behavior. M1 cannot close
-  and M2 remains open.
+  Root plans only in this initial plan slice; no full hierarchy, distributions,
+  applicability, authorization, importer, or cutover. The separate fixture-only
+  account and child-plan tracers in the M2 status below do not close M1 or M2.
   There is no public or general fixture handoff and no recovery from a parent or
   database-executor crash. A test-only IPC harness demonstrates a child
   controller restart through a still-live parent-owned grant while the parent
@@ -125,7 +124,8 @@ public Odoo behavior on a synthetic fixture.
   unproven. As recorded for this slice on 29 Nov 2026, the local default Bun
   was stable 1.4.4 and an isolated canary 1.4.6-canary.1+e3bbc3fc3 was used
   successfully for all exact gates; this is dated slice evidence, not a future
-  environment claim. GitHub Actions has not run this branch yet.
+  environment claim. GitHub Actions had not run at that local milestone; PR #31
+  later passed CI at `2e76ca2`. CI for the subsequent child tracer is unobserved.
 
 ### M2 — Analytic fixed structures
 
@@ -173,11 +173,36 @@ not quarantine an independent plan. Additive migration
 migrations are byte-identical to `8269582`, with 31 migrations deployed and drift
 status 0 on a fresh owned fixture. Concrete test evidence is in `docs/DIFF.md`.
 
-This does not close M2. Hierarchy, reparenting, company mapping, analytic lines,
+This does not close M2. Full hierarchy, reparenting, company mapping, analytic lines,
 distributions, applicability, authorization, translations, remaining account
 fields, actual source inventory, a production importer, and Odoo parity remain
 unimplemented or unknown. General business-write callbacks, arbitrary database
 clients, and real cutover are blocked. M1 also stays partial.
+
+#### M2 implementation status (analytic-plan child tracer, partial)
+
+An already mapped root plan can be the source parent of one synthetic child
+level in the same installation. Its generated `BigInt` identity is stored as a
+restrictive self-FK; child row, source mapping, checkpoint, and child/parent
+identity links commit together. Missing or unsupported parents, deeper levels,
+reparenting, and conflicting duplicate parent references preserve evidence and
+block the affected scope. Late parent quarantine invalidates dependent child
+checkpoints while unrelated checkpoints survive. The account tracer still
+blocks references to child plans until full ancestor dependencies exist.
+
+This does not implement a root-id field, line movement, plan deletion parity,
+arbitrary hierarchy, or Odoo behavioral equivalence. Odoo's parent relation uses
+cascade; the tracer's FK uses `RESTRICT`. The exact scope and tests are in
+`docs/DIFF.md`.
+
+Company mapping remains separately blocked on owner-backed identities for its
+required partner and currency: Odoo `res.company.partner_id` and
+`currency_id` are required (`odoo/addons/base/models/res_company.py:86,95,111`),
+as are the rewrite's canonical partner and currency FKs
+(`packages/pkg-db/prisma/models/partners.prisma:3-8`). No matching ID or
+invented placeholder establishes either identity. The owner write seam and
+evidence-preserving resolution of previously quarantined references need a
+tested slice before company-backed analytic accounts can be marked complete.
 
 ### M3 — Access and credentials
 

@@ -1,4 +1,4 @@
-/** Public migration tracer seam: owned fixtures, concrete plan writes, checkpoints. */
+/** Public migration tracer seam: owned fixtures, concrete plan/account writes, checkpoints. */
 
 export { commitAnalyticPlanBatch } from '../migration/run';
 export { commitAnalyticAccountBatch } from '../migration/account';

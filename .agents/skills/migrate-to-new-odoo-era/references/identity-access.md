@@ -58,6 +58,48 @@ importer, resolver, or evaluator is implemented by this documentation.
 5. **Inventory Enterprise.** Completion: each Enterprise dependency has a
    support disposition, and unsupported dependencies block the affected cutover.
 
+## Implementation status: analytic-plan identity tracer slice
+
+The public operation `commitAnalyticPlanBatch` is concrete and data-driven; no
+caller callback or raw transaction is accepted. A real `AnalyticPlan` row's
+generated `BigInt` identity is mapped by FK from a legacy identity of source
+installation + Odoo model + source record ID (text). The source plan name is
+carried and persisted; unsupported models, hierarchy, and empty values fail
+closed. Source version and addon profile are fixed per installation, script
+version per scope, so a new scope cannot hide a changed source. Reruns reuse the
+plan and mapping; conflicts, including a numeric-coincidence expected id, fail
+closed. Quarantine is append-only by identity, value, and scope, checked across
+the source/scope under a serialized installation-wide lock; newly discovered
+evidence is preserved even on a changed replay. Empty source record ids fail
+closed. Multi-installation support and all hierarchy, account, distribution, and
+applicability behavior stay `unknown`. Evidence: the named public-seam test paths
+in `docs/DIFF.md`.
+
+The request item is the only source of a plan name: it is both hashed and
+persisted. A changed name on an existing mapping is refused for verification.
+Quarantine follows a source identity across scopes as well as the whole scope,
+so an unresolved record cannot be mapped elsewhere under a fresh batch key.
+
+A durable checkpoint-to-identity link invalidates only the completed checkpoints
+that actually claimed an unresolved identity. A checkpoint records one batch: an
+independent completed batch in the same blocked scope keeps its checkpoint,
+mapping, and business row. `MigrationBlockedScope` retains actual per-identity
+scope provenance — evidence locations, the current scope of a plain replay
+carrying evidence elsewhere, and the scopes of checkpoints that claimed the
+identity, never a Cartesian product — and keeps those scopes blocked for future
+work. A surviving batch checkpoint does not mean the blocked scope or the
+cutover is complete. All work for one installation is serialized by an advisory
+lock, so a shared identity cannot race across scopes.
+
+There is no production migration resume or recovery of a parent/database
+executor. A test-owned IPC harness covers one narrow case: the parent holds the
+grant and is the sole database executor, a child controller can be interrupted
+after commit and restarted through the still-live parent-owned grant, and the
+child never receives an ownership fact. The named replay test compares mapped
+plan ids and asserts no duplicate mappings or checkpoints, not row ids. A child
+without the parent authority and the parent after grant loss both fail closed.
+Parent/DB-executor interruption remains unproven and blocked.
+
 ## Stop lines
 
 Stop the slice and escalate when a canonical match rests on equal IDs, an

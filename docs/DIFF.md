@@ -513,18 +513,138 @@ Import and behavioral parity are not implemented. Sources:
   Access domains and notes remain inert metadata and do not grant permission.
 - **Unknown or deferred:** The base snapshot has an unbounded `res_currency.name` column, while Odoo's source declares `size=3` for the ORM field. A three-character SQL limit is not added: legacy stored values and ORM input conversion need further evidence. ORM defaults, selections that addons may extend, cross-table rules, and hierarchy rules are not inferred as new SQL constraints. Existing optional columns stay nullable. See `packages/pkg-db/docs/schema-foundation-map.md`.
 
+### Analytic-plan source identity and checkpoint tracer (M1 slice, partial)
+
+A narrow vertical tracer creates real `AnalyticPlan` rows through one concrete,
+data-driven operation and maps legacy identities to their generated `BigInt`
+identities. A legacy identity is source installation + Odoo model + source
+record ID (text); an empty record ID is refused before any write. The validated
+request item is the only source of a plan name: it is hashed and persisted,
+with no second names array. `MigrationSourceMapping.planId` is a real FK to
+`AnalyticPlan.id` with `ON DELETE RESTRICT`. Only root `account.analytic.plan`
+inputs are accepted; unsupported models, empty names or ids, hierarchy
+references, and a changed name on an existing mapping fail closed. Additive
+migration `20261129000000_source_identity_checkpoint` holds the new storage;
+all 29 historical migration files are byte-identical to base `82247fd`.
+
+`MigrationCheckpointIdentity` records every identity a checkpoint claims
+complete; a checkpoint records one individual batch. `MigrationBlockedScope`
+separately records the actual per-identity scope provenance: evidence locations,
+the current scope of a plain replay carrying an identity with evidence
+elsewhere, and the scopes of checkpoints that claimed the identity, never a
+Cartesian product. Late evidence invalidates only the completed checkpoints
+whose identity rows claim the unresolved identity; an independent completed
+batch in the same scope keeps its checkpoint, mapping, and business row, while
+the affected scopes stay blocked for future work. A surviving batch checkpoint
+does not mean the blocked scope or the cutover is complete.
+`readMigrationCatalog.blockedScopesFor` is the named catalog observation of
+that provenance. All work for one installation is serialized by an advisory
+lock, capping throughput to one batch per installation; the lock prevents
+cross-scope races, and any finer-grained design is deferred to measured need
+with the safety invariant preserved (tracking: #30). Source version and addon
+profile are fixed per installation, script version per scope; completed batches
+hash every written field with code-unit ordering.
+
+**Ownership is not a database marker, a caller description, or a readable
+label.** A grant is an opaque object in a module-private registry. Fixture
+creation first proves Docker uses the local `default` unix socket, then starts
+the locally available `postgres:19` image pinned by digest. Every operation
+re-inspects the live container and endpoint before use. Bootstrap is checked
+before the first write: the full Docker id and per-run label from `docker run`
+must match a live `inspectOwnership` result before `CREATE DATABASE` or
+`prisma migrate deploy`, and the loopback port comes from that same inspected
+container and is non-reserved. A failed bootstrap inspection leaves the
+container untouched; cleanup and stop require a fresh proof.
+`checkMigrationDrift` proves the owned endpoint before creating its shadow
+database. The bootstrap regression drives the public fixture entrypoint in an
+isolated child with a fake Docker that opens no socket; no real database is
+contacted and no existing baseline is touched. Cross-process resume is
+implemented only through a test-owned IPC harness: a committed static child
+sends source/batch data (bigint ids as decimal strings), never a target, URL,
+client, transaction, container description, or callback; the grant-owning
+parent constructs the target and is the sole database executor. A deterministic
+test kills the child after the parent commits and before its reply, then a new
+child replays and continues; the test compares mapped plan IDs and asserts no
+duplicate mappings or checkpoints, not mapping/checkpoint row IDs.
+A child without the authority is refused while the fixture is still live, and
+loss of the parent grant refuses work. Interruption of the parent/database
+executor itself remains unproven and blocked.
+
+No importer, HTTP endpoint, business access checks, authorization, hierarchy,
+accounts, distributions, applicability, other-domain atomicity, or real cutover
+is implemented. M1 and M2 remain incomplete and parity stays unknown.
+
+Evidence: public-seam tests in `packages/pkg-db/tests/migration-ownership.test.ts`,
+`packages/pkg-db/tests/migration-preflight.test.ts`,
+`packages/pkg-db/tests/migration-catalog.integration.ts`,
+`packages/pkg-db/tests/migration-fixture-bootstrap.test.ts`, and
+`packages/pkg-db/tests/migration-history-guard.test.ts` (4 pre-existing); plus
+`packages/addon-analytic/tests/migration.integration.ts`,
+`packages/addon-analytic/tests/migration-quarantine.integration.ts`,
+`packages/addon-analytic/tests/migration-integrity.integration.ts`,
+`packages/addon-analytic/tests/migration-quarantine-durability.integration.ts`,
+`packages/addon-analytic/tests/migration-checkpoint-history.integration.ts`,
+`packages/addon-analytic/tests/migration-input-validation.integration.ts`,
+`packages/addon-analytic/tests/migration-ipc.integration.ts`, and
+`packages/addon-analytic/tests/migration-safety.integration.ts`.
+An earlier targeted run under the exact canary
+(`bun` 1.4.6-canary.1+e3bbc3fc3), before the checkpoint-history suite was added,
+reported 49 tests in 11 files and 151 runtime `expect()` calls, 0 failures; 45
+were slice-specific and 4 were pre-existing history guard. That historical run
+does not cover the later tests. Red was actually observed: with record-ID
+validation and per-identity provenance temporarily disabled, two tests failed;
+with the current-scope association missing, one test failed; with blocked-scope
+checking disabled earlier one test failed; with the checkpoint-identity lookup
+and installation lock disabled two tests failed; and the first IPC run timed out
+before the child exit fix. All were restored and re-run green. With scope-wide
+checkpoint invalidation restored, the two new regression tests failed (before
+they were split into their own file) because an independent completed checkpoint
+and an earlier valid batch were deleted. After the batch-scoped fix, the new
+checkpoint-history file alone reported 3 pass / 22 assertions in 1 file, and it
+together with the durability file reported 7 pass / 43 assertions in 2 files,
+both with 0 failures. The bootstrap ownership regression was red at 1 pass /
+2 fail with 13 assertions before the startup check and green at 3 pass / 0 fail
+with 24 assertions after it; its fake Docker opened no socket and contacted no
+real database. The real owned-fixture catalog suite passed 4 pass / 0 fail with
+6 assertions, including migration apply and drift check exit 0.
+`bun fmt`, root `bun run lint` (including `generate:check`),
+`bun run check`, `bun run lint:boundaries`, the pre-commit hook, additive
+migration apply and drift check all pass under the canary, as does the pkg-db
+integration suite at 158 pass / 0 fail in 51 files. `.github/workflows/ci.yml`
+now runs the addon integration suite after the pkg-db constraints job through
+`env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" bun
+--filter @odoo/addon-analytic test:integration --max-concurrency=2`, so runner
+secrets and unrelated variables are not inherited and test concurrency is
+capped for the self-hosted runner. The addon tests create their own uniquely
+labeled PG19 fixtures and do not use the service database. That exact command
+was run locally with isolated canary: 35 pass / 0 fail in 7 files, 120
+assertions before the checkpoint-history suite was added, and the current addon
+run, in the recorded order, is 38 pass / 0 fail in 8 files with 153 assertions.
+The earlier 49-test run, these addon runs, and the pkg-db 158-test suite are
+separate runs, not one combined total. The simultaneous quarantine/valid test
+now accepts either lock order: it checks that the result, mapping, and
+checkpoint agree for S2, that the scope is blocked for later work, and that the
+source value stays in evidence. No `.github/tests` workflow guard exists in
+this repository, so the rule's guard command has no matching files here. GitHub
+Actions itself has not run this change yet, so CI success is not claimed. The
+step assumes the existing self-hosted Linux runner has a local Docker daemon
+with the default context, which the fixture seam verifies and otherwise
+refuses. Successful fixture tests used newly created owned containers; no
+existing baseline or stable database was touched. No real data was migrated; cutover
+remains blocked.
+
 ## Approved target differences
 
-| Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                                                                                                           |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Database and IDs   | Odoo's standard record ID column is `int4`.                                                                   | Use a separate PostgreSQL 19 database and generated 64-bit IDs. Keep legacy model/ID mappings for the future import; do not promise the same public IDs without a separate contract decision. | Foundation models use `BigInt`; import and legacy-ID mapping are not implemented. Source: `odoo-old/odoo/orm/fields_misc.py:88`.                                                                                                 |
-| Imported passwords | Existing accounts have Odoo password credentials.                                                             | Preserve user identity. Preserve credentials only when secure compatibility is verified; otherwise propose a reset or re-login and obtain user approval before cutover.                       | Decision selected; implementation and status are `unknown`. No reset flow or credential conversion is implemented.                                                                                                               |
-| Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                                                                                                       |
-| Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Fixed relational representation selected in [ADR 0003](adr/0003-fixed-analytic-representation.md); storage, import, and behavioral equivalence are not implemented or tested. See `packages/pkg-db/docs/odoo-reference-core.md`. |
-| Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.                                                                                          |
-| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are selected. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors are deferred pending inventory and contract tests.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                                                                                                               |
-| Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                                                                                                           |
-| Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete.                                                                                    |
+| Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                                                                                                                                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Database and IDs   | Odoo's standard record ID column is `int4`.                                                                   | Use a separate PostgreSQL 19 database and generated 64-bit IDs. Keep legacy model/ID mappings for the future import; do not promise the same public IDs without a separate contract decision. | Foundation models use `BigInt`; the tracer maps synthetic source identities, but no production importer or general legacy-ID mapping exists. Source: `odoo-old/odoo/orm/fields_misc.py:88`.                                                                                                                                                |
+| Imported passwords | Existing accounts have Odoo password credentials.                                                             | Preserve user identity. Preserve credentials only when secure compatibility is verified; otherwise propose a reset or re-login and obtain user approval before cutover.                       | Decision selected; implementation and status are `unknown`. No reset flow or credential conversion is implemented.                                                                                                                                                                                                                         |
+| Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                                                                                                                                                                                                                 |
+| Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Fixed relational representation selected in [ADR 0003](adr/0003-fixed-analytic-representation.md); the tracer stores synthetic root-plan rows and source-scoped mappings, but a production importer, full analytic storage/behavior, and equivalence remain unimplemented and untested. See `packages/pkg-db/docs/odoo-reference-core.md`. |
+| Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.                                                                                                                                                                                                    |
+| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are selected. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors are deferred pending inventory and contract tests.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                                                                                                                                                                                                                         |
+| Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                                                                                                                                                                                                                     |
+| Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete.                                                                                                                                                                                              |
 
 ## Scope and open decisions
 

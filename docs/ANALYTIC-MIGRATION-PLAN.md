@@ -34,8 +34,8 @@ inventory; that full inventory gates the affected real cutover.
 
 ## Approved test seams
 
-These seams are approved for future implementation. This documentation task
-writes no application tests.
+These seams are the approved public boundaries for implementation. The public-seam
+tests that already exist are named in `docs/DIFF.md`.
 
 | Seam                                                                    | Covers                                                                | Boundary                         |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------- |
@@ -94,6 +94,36 @@ public Odoo behavior on a synthetic fixture.
 - Stop line: a canonical identity inferred from equal IDs, a dropped unresolved
   reference, preflight failure, or a checkpoint that commits apart from its batch
   and mapping or marks a blocked item complete.
+- **Analytic-owner slice status (implemented, partial):** the public operation
+  is concrete and data-driven (`commitAnalyticPlanBatch`); callers supply source
+  data only, never a callback or raw transaction. The analytic addon validates
+  root-plan inputs and delegates to it. Real `AnalyticPlan` rows' generated
+  `BigInt` identities are written as FKs in `MigrationSourceMapping`; plan rows,
+  mappings, and checkpoints commit together. One source plan-name string is
+  carried and stored under `en_US`; translations and Odoo equivalence stay
+  unknown. Unsupported models, hierarchy, and malformed values fail closed.
+  Additive migration `20261129000000_source_identity_checkpoint` holds the
+  storage. Ownership uses a registered grant plus live container and endpoint
+  checks on every operation. Source version and addon profile are fixed per
+  installation, script version per scope; a deterministic content hash covers
+  every written field. Quarantine is append-only across the whole source/scope
+  and all scopes of a batch identity. A durable checkpoint-identity link
+  invalidates only the completed batches that claimed the unresolved identity,
+  not every batch in a blocked scope; `MigrationBlockedScope` keeps the affected
+  scopes blocked with accurate per-identity provenance. One advisory lock per
+  installation prevents cross-scope races at the cost of one batch at a time;
+  the measured-need follow-up is tracked in issue #30. The request item is the
+  only source of a plan name. Evidence and exact totals are in `docs/DIFF.md`.
+  Root plans only; no hierarchy, accounts, distributions, applicability,
+  authorization, importer, or cutover. M1 cannot close and M2 remains open.
+  There is no public or general fixture handoff and no recovery from a parent or
+  database-executor crash. A test-only IPC harness demonstrates a child
+  controller restart through a still-live parent-owned grant while the parent
+  remains the sole database executor; production migration resume stays
+  unproven. As recorded for this slice on 29 Nov 2026, the local default Bun
+  was stable 1.4.4 and an isolated canary 1.4.6-canary.1+e3bbc3fc3 was used
+  successfully for all exact gates; this is dated slice evidence, not a future
+  environment claim. GitHub Actions has not run this branch yet.
 
 ### M2 — Analytic fixed structures
 

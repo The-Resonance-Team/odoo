@@ -1,0 +1,27 @@
+{
+  "name": "@odoo/addon-analytic",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "bun check",
+    "check": "bun check",
+    "test": "bun test --pass-with-no-tests",
+    "test:integration": "bun test ./tests/migration.integration.ts ./tests/migration-quarantine.integration.ts ./tests/migration-integrity.integration.ts ./tests/migration-quarantine-durability.integration.ts ./tests/migration-checkpoint-history.integration.ts ./tests/migration-input-validation.integration.ts ./tests/migration-ipc.integration.ts ./tests/migration-safety.integration.ts",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
+  },
+  "dependencies": {
+    "@odoo/pkg-db": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.3",
+    "@types/node": "^24.0.0"
+  }
+}

@@ -74,7 +74,7 @@ Completion is a recorded preflight, not an assumption.
    item is complete.
 5. **Test on synthetic fixtures.** Completion: real assertions cover a positive
    case, a rerun, a resume, and a fail-closed case. Tests are not skipped or
-   weakened. This documentation task writes no application tests.
+   weakened. The implemented public-seam tests are named in `docs/DIFF.md`.
 
 ## Integrations and cutover
 
@@ -92,6 +92,67 @@ Completion is a recorded preflight, not an assumption.
 - Cutover gate: rewrite readiness, approved cutover, verified backup and
   restore, explicit source and target validation, and a freeze of writes to the
   old system. Record the gate status in the slice's `docs/DIFF.md` entry.
+
+## Implementation status: analytic-owner checkpoint tracer slice
+
+One transaction commits the real plan row, mapping, and checkpoint; a failure
+after the first plan and mapping are written rolls all three back. Fixture
+creation proves Docker uses the local `default` unix socket endpoint and starts
+the locally available `postgres:19` image pinned by digest. Every operation,
+including catalog reads and shadow database creation, revalidates the live
+creator-owned container, endpoint, and grant before use. Each call checks runtime
+mode, installation-level source version and addon profile, and scope script
+version before writes; a deterministic content hash covers every written field.
+Evidence discovered on a changed replay is committed as blocking quarantine
+rather than lost. Invalid modes, forged grants, arbitrary clients, and remote
+targets are refused. Evidence: the named public-seam tests in `docs/DIFF.md`,
+with 30 migrations applied and drift check exit 0. The addon integration command
+is a CI step with an env-allowlisted shell and a two-test concurrency cap; it has
+passed locally under the pinned canary (current counts in `docs/DIFF.md`), but
+CI execution of this branch is not yet observed.
+
+Bootstrap is identity-checked before the first write: `createMigrationFixture`
+starts the pinned PG19 container with a per-run label and nonce, requires a full
+64-character Docker id, and matches that live container id and run label with
+`inspectOwnership` before `CREATE DATABASE` or `prisma migrate deploy`. The
+loopback port is read from that same inspected container and checked as
+non-reserved before the first write. A failed bootstrap inspection leaves the
+container untouched; removal and stop require a fresh ownership proof.
+`checkMigrationDrift` proves the owned endpoint before it creates a shadow
+database. Evidence: `packages/pkg-db/tests/migration-fixture-bootstrap.test.ts`
+drives the public fixture entrypoint in an isolated child with a narrowly
+scoped fake Docker that opens no socket. Mismatched and missing inspections
+refuse before port resolution, migration, or removal, and no real database is
+contacted. The fixture stays test-only; no ambient database or production
+migration scope is widened.
+
+An installation-wide advisory lock intentionally limits throughput to one batch
+per installation; this is the smallest safe race-free strategy. Late evidence
+invalidates only the completed checkpoints whose identity rows claim the
+unresolved identity, not every completed batch in a blocked scope.
+`MigrationUnresolvedReference` preserves the source value and its evidence
+location; `MigrationBlockedScope` keeps the affected scope blocked for future
+work. A surviving independent batch checkpoint never makes the blocked scope or
+the cutover complete. A finer-grained lock needs measured need
+and must preserve the safety invariant; issue #30 tracks it and none exists.
+
+There is no public or general fixture handoff and no recovery from a parent or
+database-executor crash. A test-owned IPC harness demonstrates one narrow case:
+a static child sends source/batch data (bigint ids as decimal strings), the
+grant-owning parent constructs the target and is the sole database executor, the
+test kills the child after the parent commits and before its reply, and a
+restarted child replays the batch. The named test compares mapped plan ids and
+asserts no duplicate mappings or checkpoints; it does not assert row ids.
+A child without the authority is refused while the fixture is live, and
+loss of the parent grant refuses work. Parent/database-executor interruption
+remains unproven and blocked.
+
+As recorded for this slice on 29 Nov 2026, the local default `bun` was stable
+1.4.4 and an isolated canary 1.4.6-canary.1+e3bbc3fc3 was used successfully for
+`bun fmt`, root `bun lint`, `bun run lint:boundaries`, `bun run check`, and the
+red/green regression. This is dated slice evidence, not a claim about future
+environments. Other-domain atomicity, a production importer, and real cutover
+remain blocked; M1 is incomplete.
 
 ## Stop lines
 

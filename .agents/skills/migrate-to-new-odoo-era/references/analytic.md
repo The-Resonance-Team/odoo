@@ -73,6 +73,25 @@ No analytic behavior is implemented by this documentation.
    exist for reparenting history, partial updates, rounding, and combination
    parity before any equivalence claim. Until then those behaviors stay unknown.
 
+## Implementation status: root-plan tracer only
+
+A concrete, data-driven persistence operation creates root `AnalyticPlan` rows
+with generated `BigInt` identities. The validated request item carries one source
+plan-name string, which is stored under `en_US`; no translation is read,
+preserved, or verified, and Odoo multilingual equivalence stays unknown. The
+analytic addon validates inputs and calls it; no callback or raw transaction is
+exposed. Only root `account.analytic.plan` inputs are accepted: unsupported
+models, empty names or ids, and hierarchy references fail closed. Plan rows,
+legacy mappings, and checkpoints commit in one transaction. No generated `x_`
+field is created and no addon is installed at runtime. Hierarchy, applicability,
+analytic accounts, distributions, exact percentages, Odoo behavioral equivalence,
+and authorization stay unknown. Evidence: the named public-seam test paths in
+`docs/DIFF.md`.
+
+The plan name comes only from the validated request item; no second names array
+is accepted. A changed name for an already mapped source is refused rather
+than silently reusing the old plan.
+
 ## Stop lines
 
 Stop the slice and escalate when a plan cannot be represented as a row in the

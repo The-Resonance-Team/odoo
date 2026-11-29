@@ -1,0 +1,115 @@
+/// A real analytic plan row created by the analytic domain owner. Only root
+/// plans are in scope for this tracer; hierarchy, applicability, accounts,
+/// distributions, and runtime `x_` fields are not implemented.
+model AnalyticPlan {
+  id        BigInt   @id @default(autoincrement())
+  name      Json
+  createdAt DateTime @default(now()) @db.Timestamp(6) @map("created_at")
+
+  mappings MigrationSourceMapping[]
+}
+
+/// A legacy identity is source installation + Odoo model + source record ID.
+/// The source record ID stays text because it is a source value, never a
+/// canonical identity inferred from equal numbers. `planId` is a real FK to
+/// the generated identity of the analytic plan row created in the same
+/// transaction; no placeholder identity ledger exists.
+model MigrationSourceMapping {
+  id                BigInt       @id @default(autoincrement())
+  sourceInstallation String       @map("source_installation")
+  sourceModel        String       @map("source_model")
+  sourceRecordId     String       @map("source_record_id")
+  planId             BigInt       @unique @map("plan_id")
+  plan               AnalyticPlan @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt          DateTime     @default(now()) @db.Timestamp(6) @map("created_at")
+
+  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_legacy_identity_key")
+  @@index([sourceInstallation, sourceModel], name: "migration_source_scope_idx")
+}
+
+/// Append-only evidence. Each source value and each affected scope is kept;
+/// a duplicate is never silently discarded. There is no resolver in this
+/// slice, so a recorded reference blocks its scope until separately approved
+/// work provides one.
+model MigrationUnresolvedReference {
+  id                BigInt   @id @default(autoincrement())
+  sourceInstallation String  @map("source_installation")
+  sourceModel        String  @map("source_model")
+  sourceRecordId     String  @map("source_record_id")
+  sourceValue        String  @map("source_value")
+  scope              String
+  createdAt          DateTime @default(now()) @db.Timestamp(6) @map("created_at")
+
+  @@unique([sourceInstallation, sourceModel, sourceRecordId, sourceValue, scope], name: "migration_unresolved_evidence_key")
+  @@index([sourceInstallation, scope], name: "migration_unresolved_scope_idx")
+}
+
+/// Source version and addon profile fixed for one installation. Script version
+/// may vary by scope; source identity may not. This is a durable migration
+/// descriptor, not the disposable fixture's ownership label.
+model MigrationSourceVersion {
+  id                BigInt @id @default(autoincrement())
+  sourceInstallation String @map("source_installation")
+  sourceVersion     String @map("source_version")
+  addonProfile      String @map("addon_profile")
+
+  @@unique([sourceInstallation], name: "migration_source_version_key")
+}
+
+/// The script version fixed for one migration source and scope. Every batch
+/// must match it before any write.
+model MigrationRunDescriptor {
+  id                BigInt   @id @default(autoincrement())
+  sourceInstallation String  @map("source_installation")
+  scope             String
+  scriptVersion     String   @map("script_version")
+
+  @@unique([sourceInstallation, scope], name: "migration_run_descriptor_key")
+}
+
+/// Durable record that a scope was affected by unresolved evidence. There is
+/// no resolver in this slice, so a recorded scope stays blocked.
+model MigrationBlockedScope {
+  id                BigInt @id @default(autoincrement())
+  sourceInstallation String @map("source_installation")
+  scope             String
+  sourceModel       String @map("source_model")
+  sourceRecordId    String @map("source_record_id")
+
+  @@unique([sourceInstallation, scope, sourceModel, sourceRecordId], name: "migration_blocked_scope_key")
+  @@index([sourceInstallation, scope], name: "migration_blocked_scope_idx")
+}
+
+/// Durable link from a checkpoint to every legacy identity it claims complete.
+/// Late evidence for one identity can invalidate only the affected checkpoints.
+model MigrationCheckpointIdentity {
+  id                BigInt             @id @default(autoincrement())
+  checkpointId      BigInt             @map("checkpoint_id")
+  checkpoint        MigrationCheckpoint @relation(fields: [checkpointId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sourceInstallation String            @map("source_installation")
+  sourceModel       String             @map("source_model")
+  sourceRecordId    String             @map("source_record_id")
+
+  @@unique([checkpointId, sourceInstallation, sourceModel, sourceRecordId], name: "migration_checkpoint_identity_key")
+  @@index([sourceInstallation, sourceModel, sourceRecordId], name: "migration_checkpoint_identity_idx")
+}
+
+/// A completed batch commits its mappings and this checkpoint atomically.
+/// `contentHash` rejects a completed key replayed with different content.
+model MigrationCheckpoint {
+  id                BigInt   @id @default(autoincrement())
+  sourceInstallation String  @map("source_installation")
+  scope             String
+  batchKey          String   @map("batch_key")
+  sourceVersion     String   @map("source_version")
+  addonProfile      String   @map("addon_profile")
+  scriptVersion     String   @map("script_version")
+  contentHash       String   @map("content_hash")
+  mappedCount       Int      @map("mapped_count")
+  completedAt       DateTime @default(now()) @db.Timestamp(6) @map("completed_at")
+
+  @@unique([sourceInstallation, scope, batchKey], name: "migration_checkpoint_key")
+  @@index([sourceInstallation, scope], name: "migration_checkpoint_scope_idx")
+
+  identities MigrationCheckpointIdentity[]
+}

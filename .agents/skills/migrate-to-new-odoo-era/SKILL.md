@@ -45,6 +45,7 @@ approved scope. Do not describe a proposed script as an existing one.
 One row per migration-relevant feature change. Add the row in the same PR as the
 change and its `docs/DIFF.md` entry.
 
-| Feature change                          | DIFF entry                                        | Migration disposition                | Section updated                                      |
-| --------------------------------------- | ------------------------------------------------- | ------------------------------------ | ---------------------------------------------------- |
-| Baseline migration contract (docs only) | [Differences from Odoo 20](../../../docs/DIFF.md) | documentation only; no data migrated | router + analytic, identity-access, execution-safety |
+| Feature change                               | DIFF entry                                                                                       | Migration disposition                                                                                      | Section updated                                                                          |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Baseline migration contract (docs only)      | [Differences from Odoo 20](../../../docs/DIFF.md)                                                | documentation only; no data migrated                                                                       | router + analytic, identity-access, execution-safety                                     |
+| Analytic-plan identity and checkpoint tracer | [Analytic-plan source identity and checkpoint tracer (M1 slice, partial)](../../../docs/DIFF.md) | synthetic script needed inside approved analytic and migration seams; no real data migrated; M1 incomplete | analytic, identity-access, execution-safety; `docs/ANALYTIC-MIGRATION-PLAN.md` M1 status |

@@ -1,11 +1,48 @@
 /** Minimal-environment Docker helpers for owned disposable fixtures. */
 
 import { spawnSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import { sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MigrationOwnershipError } from './errors';
 
 export const RUN_LABEL_KEY = 'odoo.migration.run';
-const RESERVED_PORTS = new Set([5432, 55432, 55439]);
+export const PROJECT_ROOT = fileURLToPath(new URL('../../../', import.meta.url)).replace(/\/$/, '');
+export const FIXTURE_BUN = '/fixture-bun';
+
+export function prismaMounts(): string[] {
+  const bun = realpathSync(process.execPath);
+  if ([PROJECT_ROOT, bun].some((path) => /[,:\r\n]/.test(path))) {
+    throw new MigrationOwnershipError('fixture runtime path is not supported');
+  }
+  return [
+    '--mount',
+    `type=bind,source=${PROJECT_ROOT},target=${PROJECT_ROOT},readonly`,
+    '--mount',
+    `type=bind,source=${bun},target=${FIXTURE_BUN},readonly`,
+  ];
+}
+
+export function verifyRuntimeMounts(containerId: string): void {
+  const mounts: Array<{ Type: string; Source: string; Destination: string; RW: boolean }> =
+    JSON.parse(docker(['inspect', containerId, '--format', '{{json .Mounts}}']));
+  if (!Array.isArray(mounts))
+    throw new MigrationOwnershipError('fixture runtime mounts are invalid');
+  for (const [source, destination] of [
+    [PROJECT_ROOT, PROJECT_ROOT],
+    [realpathSync(process.execPath), FIXTURE_BUN],
+  ]) {
+    const found = mounts.filter((mount) => mount.Destination === destination);
+    if (
+      found.length !== 1 ||
+      found[0]?.Type !== 'bind' ||
+      found[0]?.Source !== source ||
+      found[0]?.RW !== false
+    ) {
+      throw new MigrationOwnershipError('fixture runtime mount changed');
+    }
+  }
+}
 
 export function dockerEnv(): Record<string, string> {
   const env: Record<string, string> = {};
@@ -37,12 +74,22 @@ export function run(
 }
 
 export function runPrisma(
+  containerId: string,
   args: ReadonlyArray<string>,
   env: Record<string, string>,
   cwd: string,
 ): CommandResult {
   const cli = fileURLToPath(import.meta.resolve('prisma/build/index.js'));
-  return run('bun', ['--no-env-file', cli, ...args], env, cwd);
+  if (!cli.startsWith(`${PROJECT_ROOT}${sep}`) || !cwd.startsWith(`${PROJECT_ROOT}${sep}`)) {
+    throw new MigrationOwnershipError('fixture Prisma runtime is outside the mounted project');
+  }
+  const keys = ['DATABASE_URL', 'SHADOW_DATABASE_URL', 'LEGACY_MIGRATIONS_DIR'];
+  const variables = keys.filter((key) => env[key] !== undefined).flatMap((key) => ['-e', key]);
+  return run(
+    'docker',
+    ['exec', ...variables, '-w', cwd, containerId, FIXTURE_BUN, '--no-env-file', cli, ...args],
+    env,
+  );
 }
 
 /** Keep failures actionable without echoing URLs, credentials, or row data. */
@@ -105,18 +152,6 @@ export function assertRunLabel(label: string): void {
   if (!/^[0-9a-f-]{36}$/.test(label)) {
     throw new MigrationOwnershipError('fixture run label is malformed');
   }
-}
-
-export function parsePort(output: string): number {
-  const mapping = output.split('\n')[0];
-  const port = Number(mapping.split(':').at(-1));
-  if (!mapping.startsWith('127.0.0.1:') || !Number.isInteger(port) || port < 1) {
-    throw new MigrationOwnershipError('fixture port is not a numeric loopback binding');
-  }
-  if (RESERVED_PORTS.has(port)) {
-    throw new MigrationOwnershipError('fixture port is reserved');
-  }
-  return port;
 }
 
 export function inspectOwnership(containerId: string, runLabel: string): void {

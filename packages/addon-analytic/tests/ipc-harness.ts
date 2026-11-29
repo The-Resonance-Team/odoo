@@ -75,7 +75,7 @@ export function runChildWorker(
   crashAfter?: string,
 ): Promise<readonly IpcOutcome[]> {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [CHILD], {
+    const child = spawn(process.execPath, ['--no-env-file', CHILD], {
       env: {
         PATH: process.env.PATH ?? '',
         HOME: process.env.HOME ?? '',

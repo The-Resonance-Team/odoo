@@ -17,7 +17,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await stopMigrationFixture(grant);
+  if (grant) await stopMigrationFixture(grant);
 });
 
 test('all pinned migrations apply to the owned disposable PG19', async () => {

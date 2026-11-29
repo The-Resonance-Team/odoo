@@ -1,27 +1,24 @@
 /** Owned disposable PostgreSQL fixture with a non-forgeable grant. */
 
-import { SQL } from 'bun';
-import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import { MigrationOwnershipError, MigrationPreflightError } from './errors';
+import { applyMigrations, createFixtureDatabase } from './fixture-deploy';
 import { verifyOwnedEndpoint } from './ownership';
+import { createFixtureSocket, removeFixtureSocket, verifySocket } from './socket';
+import type { FixtureSocket } from './socket';
 import {
   RUN_LABEL_KEY,
   assertLocalDockerDaemon,
   assertFullId,
   docker,
-  dockerEnv,
   dockerOk,
   dockerWithEnv,
   inspectOwnership,
-  parsePort,
-  runPrisma,
+  prismaMounts,
 } from './fixture-docker';
 
-const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
-export const FIXTURE_PASSWORD = 'fixture-secret-DO-NOT-PRINT';
 const DATABASE_NAME = 'odoo_migration_fixture';
 export const FIXTURE_SESSION_OPTIONS = '-c search_path=public -c default_transaction_read_only=off';
 const DATABASE_LABEL_KEY = 'odoo.migration.database';
@@ -40,6 +37,8 @@ export interface FixtureDetails {
   readonly database: string;
   readonly host: string;
   readonly port: number;
+  readonly password: string;
+  readonly socket: FixtureSocket;
   readonly client: PrismaClient;
 }
 
@@ -54,10 +53,12 @@ export function fixtureCleanupFailure(
   cleanupError: unknown,
   containerId: string,
   runLabel: string,
+  directory: string,
 ): AggregateError {
   return new AggregateError(
     [setupError, cleanupError],
-    `fixture setup and cleanup failed; container ${containerId}, run label ${runLabel}; verify ownership before cleanup`,
+    `fixture setup and cleanup failed; container ${containerId}, run label ${runLabel}, directory ${directory}; verify ownership before cleanup`,
+    { cause: cleanupError },
   );
 }
 
@@ -67,10 +68,13 @@ function makeClient(details: {
   port: number;
   password: string;
 }): PrismaClient {
-  const connectionString = `postgresql://postgres:${details.password}@${details.host}:${details.port}/${details.database}`;
   return new PrismaClient({
     adapter: new PrismaPg({
-      connectionString,
+      host: details.host,
+      port: details.port,
+      database: details.database,
+      user: 'postgres',
+      password: details.password,
       options: FIXTURE_SESSION_OPTIONS,
       ssl: false,
       sslnegotiation: 'postgres',
@@ -97,49 +101,15 @@ function detailsFor(grant: FixtureGrant): FixtureDetails {
   return details;
 }
 
-function applyMigrations(database: string, host: string, port: number, password: string): void {
-  const result = runPrisma(
-    ['migrate', 'deploy'],
-    {
-      ...dockerEnv(),
-      DATABASE_URL: `postgresql://postgres:${password}@${host}:${port}/${database}`,
-      // Deploy replays migrations; no shadow database is needed.
-      SHADOW_DATABASE_URL: 'postgresql://stub:stub@127.0.0.1:1/stub_shadow',
-    },
-    PACKAGE_ROOT,
-  );
-  if (result.status !== 0) {
-    throw new MigrationPreflightError('could not apply migrations to the owned fixture');
-  }
-}
-
-export function fixtureAdmin(host: string, port: number, password: string): SQL {
-  return new SQL({
-    url: `postgresql://postgres:${password}@${host}:${port}/postgres`,
-    hostname: host,
-    port,
-    username: 'postgres',
-    password,
-    database: 'postgres',
-    tls: false,
-    channelBinding: 'disable',
-    connection: { options: FIXTURE_SESSION_OPTIONS, client_encoding: 'UTF8' },
-  });
-}
-
-function createDatabase(
-  database: string,
-  host: string,
-  port: number,
-  password: string,
-): Promise<void> {
-  const admin = fixtureAdmin(host, port, password);
-  return admin.unsafe(`CREATE DATABASE ${database}`).finally(() => admin.close());
-}
-
 async function ensureReady(containerId: string): Promise<void> {
   for (let attempt = 0; attempt < 80; attempt += 1) {
-    if (dockerOk(['exec', containerId, 'pg_isready', '-U', 'postgres'])) return;
+    const processName = docker(['exec', containerId, 'cat', '/proc/1/comm']);
+    if (
+      processName === 'postgres' &&
+      dockerOk(['exec', containerId, 'pg_isready', '-h', '/fixture/socket', '-U', 'postgres'])
+    ) {
+      return;
+    }
     Bun.sleepSync(250);
   }
   throw new MigrationPreflightError('owned fixture did not become ready');
@@ -154,29 +124,62 @@ async function createFixture(migrate: boolean): Promise<FixtureGrant> {
   const name = `odoo-migration-${process.pid}-${randomUUID().slice(0, 8)}`;
   const runLabel = randomUUID();
   const nonce = randomUUID();
-  const containerId = dockerWithEnv(
-    [
-      'run',
-      '-d',
-      '--name',
-      name,
-      '--label',
-      `${RUN_LABEL_KEY}=${runLabel}`,
-      '--label',
-      `${DATABASE_LABEL_KEY}=${DATABASE_NAME}`,
-      '--label',
-      `${NONCE_LABEL_KEY}=${nonce}`,
-      '--tmpfs',
-      '/var/lib/postgresql',
-      '-e',
-      'POSTGRES_PASSWORD',
-      '-p',
-      '127.0.0.1::5432',
-      FIXTURE_IMAGE,
-    ],
-    { POSTGRES_PASSWORD: FIXTURE_PASSWORD },
-  );
-  assertFullId(containerId);
+  const password = randomBytes(32).toString('hex');
+  const socket = createFixtureSocket();
+  let mounts: string[];
+  try {
+    mounts = prismaMounts();
+  } catch (error) {
+    try {
+      removeFixtureSocket(socket);
+    } catch (cleanupError) {
+      throw new AggregateError(
+        [error, cleanupError],
+        `fixture setup and cleanup failed; directory ${socket.root}`,
+        { cause: cleanupError },
+      );
+    }
+    throw error;
+  }
+  let containerId: string;
+  try {
+    containerId = dockerWithEnv(
+      [
+        'run',
+        '-d',
+        '--name',
+        name,
+        '--label',
+        `${RUN_LABEL_KEY}=${runLabel}`,
+        '--label',
+        `${DATABASE_LABEL_KEY}=${DATABASE_NAME}`,
+        '--label',
+        `${NONCE_LABEL_KEY}=${nonce}`,
+        '--tmpfs',
+        '/var/lib/postgresql',
+        '--network',
+        'none',
+        '--mount',
+        `type=bind,source=${socket.shared},target=/fixture`,
+        ...mounts,
+        '-e',
+        'POSTGRES_PASSWORD',
+        FIXTURE_IMAGE,
+        'postgres',
+        '-c',
+        'listen_addresses=',
+        '-c',
+        'unix_socket_directories=/fixture/socket,/var/run/postgresql',
+      ],
+      { POSTGRES_PASSWORD: password },
+    );
+    assertFullId(containerId);
+  } catch (error) {
+    throw new MigrationOwnershipError(
+      `fixture creation could not be verified; container name ${name}, run label ${runLabel}, directory ${socket.root}; verify ownership before cleanup`,
+      { cause: error },
+    );
+  }
   // Bootstrap proof: the full id and run label returned by `docker run` must
   // match a live inspection of the new container before any database write or
   // migration deploy. On mismatch we leave the container untouched; cleanup
@@ -189,39 +192,46 @@ async function createFixture(migrate: boolean): Promise<FixtureGrant> {
         ? 'fixture ownership mismatch'
         : 'docker failed during fixture ownership verification';
     throw new MigrationOwnershipError(
-      `${reason}; container ${containerId}, run label ${runLabel} left untouched`,
+      `${reason}; container ${containerId}, run label ${runLabel}, directory ${socket.root} left untouched`,
       { cause: error },
     );
   }
+  let client: PrismaClient | undefined;
   try {
+    verifySocket(socket, containerId);
     await ensureReady(containerId);
-    // The local target association comes from the inspected container itself:
-    // a loopback-only, non-reserved binding, resolved before the first write.
-    const port = parsePort(docker(['port', containerId, '5432/tcp']));
     const database = DATABASE_NAME;
-    await createDatabase(database, '127.0.0.1', port, FIXTURE_PASSWORD);
-    if (migrate) applyMigrations(database, '127.0.0.1', port, FIXTURE_PASSWORD);
-    const client = makeClient({
+    inspectOwnership(containerId, runLabel);
+    verifySocket(socket, containerId);
+    createFixtureDatabase(containerId, database);
+    if (migrate) applyMigrations(containerId, database, password);
+    client = makeClient({
       database,
-      host: '127.0.0.1',
-      port,
-      password: FIXTURE_PASSWORD,
+      host: socket.host,
+      port: 5432,
+      password,
     });
-    return issue({
+    const details = {
       containerId,
       runLabel,
       nonce,
       database,
-      host: '127.0.0.1',
-      port,
+      host: socket.host,
+      port: 5432,
+      password,
+      socket,
       client,
-    });
+    };
+    await verifyOwnedEndpoint(details);
+    return issue(details);
   } catch (error) {
     try {
+      if (client) await client.$disconnect();
       inspectOwnership(containerId, runLabel);
       docker(['rm', '-f', containerId]);
+      removeFixtureSocket(socket);
     } catch (cleanupError) {
-      throw fixtureCleanupFailure(error, cleanupError, containerId, runLabel);
+      throw fixtureCleanupFailure(error, cleanupError, containerId, runLabel, socket.root);
     }
     throw error;
   }
@@ -248,17 +258,14 @@ export async function renewMigrationGrant(grant: FixtureGrant): Promise<FixtureG
   return issue({ ...details, client: details.client });
 }
 
-/** Internal details accessor; never re-exported through a public entrypoint. */
 export function getOwnedDetails(grant: FixtureGrant): FixtureDetails {
   return detailsFor(grant);
 }
 
-/** Internal to pkg-db; never re-exported through a public entrypoint. */
 export function getOwnedClient(grant: FixtureGrant): PrismaClient {
   return detailsFor(grant).client;
 }
 
-/** Internal endpoint facts for named catalog operations only. */
 export function getOwnedEndpoint(grant: FixtureGrant): {
   host: string;
   port: number;
@@ -270,15 +277,23 @@ export function getOwnedEndpoint(grant: FixtureGrant): {
     host: details.host,
     port: details.port,
     database: details.database,
-    password: FIXTURE_PASSWORD,
+    password: details.password,
   };
 }
 
 /** Remove only the container this grant created, after fresh ownership proof. */
 export async function stopMigrationFixture(grant: FixtureGrant): Promise<void> {
   const details = detailsFor(grant);
-  await details.client.$disconnect();
-  inspectOwnership(details.containerId, details.runLabel);
-  docker(['rm', '-f', details.containerId]);
+  try {
+    await details.client.$disconnect();
+    inspectOwnership(details.containerId, details.runLabel);
+    docker(['rm', '-f', details.containerId]);
+    removeFixtureSocket(details.socket);
+  } catch (error) {
+    throw new MigrationOwnershipError(
+      `fixture cleanup failed; container ${details.containerId}, run label ${details.runLabel}, directory ${details.socket.root}`,
+      { cause: error },
+    );
+  }
   grants.delete(grant);
 }

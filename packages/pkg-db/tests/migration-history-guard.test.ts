@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -21,7 +21,12 @@ function buildFixture(withFiles = true): string {
   for (const name of EXPECTED_MIGRATIONS) {
     const dir = join(fixture, name);
     mkdirSync(dir);
-    if (withFiles) writeFileSync(join(dir, 'migration.sql'), '-- fixture\nBEGIN;\nCOMMIT;\n');
+    if (withFiles) {
+      copyFileSync(
+        new URL(`../prisma/migrations/${name}/migration.sql`, import.meta.url),
+        join(dir, 'migration.sql'),
+      );
+    }
   }
   return fixture;
 }
@@ -51,6 +56,12 @@ test('migration inventory rejects a replaced directory even when the count is un
   expect(() => assertMigrationInventoryAt(dir)).toThrow();
 });
 
+test('migration inventory rejects changed SQL under an unchanged migration name', () => {
+  const dir = buildFixture();
+  writeFileSync(join(dir, EXPECTED_MIGRATIONS[1], 'migration.sql'), '-- changed history\n');
+  expect(() => assertMigrationInventoryAt(dir)).toThrow();
+});
+
 test('migration inventory fails closed on a missing migration.sql file', async () => {
   const dir = buildFixture();
   rmSync(join(dir, EXPECTED_MIGRATIONS[4], 'migration.sql'));
@@ -62,5 +73,5 @@ test('a complete fixture passes the inventory and pins the cutoff', async () => 
   const dir = buildFixture();
   assertMigrationInventoryAt(dir);
   expect(historyThrough(EXPECTED_MIGRATIONS[1], dir)).toHaveLength(2);
-  expect(await migrationSql(EXPECTED_MIGRATIONS[0], dir)).toContain('BEGIN;');
+  expect(await migrationSql(EXPECTED_MIGRATIONS[0], dir)).toContain('empty migration');
 });

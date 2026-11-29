@@ -2,13 +2,15 @@
 
 import type { PrismaClient } from '@prisma/client';
 import { MigrationOwnershipError, MigrationPreflightError } from './errors';
-import { docker, inspectOwnership, parsePort } from './fixture-docker';
+import { inspectOwnership } from './fixture-docker';
+import { verifySocket } from './socket';
+import type { FixtureSocket } from './socket';
 
 export interface EndpointDetails {
   readonly containerId: string;
   readonly runLabel: string;
   readonly database: string;
-  readonly port: number;
+  readonly socket: FixtureSocket;
   readonly client: PrismaClient;
 }
 
@@ -32,15 +34,12 @@ export async function verifyFixtureGrant(
 
 export async function verifyOwnedEndpoint(details: EndpointDetails): Promise<void> {
   inspectOwnership(details.containerId, details.runLabel);
-  const mappedPort = parsePort(docker(['port', details.containerId, '5432/tcp']));
-  if (mappedPort !== details.port) {
-    throw new MigrationOwnershipError('fixture endpoint changed');
-  }
+  verifySocket(details.socket, details.containerId);
   const rows = await details.client.$queryRaw<
     Array<{
       db: string;
-      addr: string;
-      port: number;
+      addr: string | null;
+      port: number | null;
       schema: string;
       read_only: string;
     }>
@@ -49,20 +48,11 @@ export async function verifyOwnedEndpoint(details: EndpointDetails): Promise<voi
            current_schema() AS schema, current_setting('transaction_read_only') AS read_only
   `;
   const endpoint = rows[0];
-  // The client reaches the container through a loopback port mapping, so the
-  // server reports its Docker network address and its internal port. Compare
-  // those with the live container, not with the host binding.
-  const containerIp = docker([
-    'inspect',
-    details.containerId,
-    '--format',
-    '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}',
-  ]);
   if (
     rows.length !== 1 ||
     endpoint?.db !== details.database ||
-    endpoint?.addr?.split('/')[0] !== containerIp ||
-    Number(endpoint?.port) !== 5432 ||
+    endpoint?.addr !== null ||
+    endpoint?.port !== null ||
     endpoint?.schema !== 'public' ||
     endpoint?.read_only !== 'off'
   ) {

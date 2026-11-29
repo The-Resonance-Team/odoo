@@ -95,20 +95,27 @@ Completion is a recorded preflight, not an assumption.
 
 ## Implementation status: analytic-owner checkpoint tracer slice
 
+The migration fixture has a local Linux socket-based candidate, tested below
+and awaiting independent review. The comparison cases run in their verified,
+network-isolated PostgreSQL container. A separate local schema gate used a
+newly owned, network-isolated container; the old host-TCP gate remains unsafe
+and must not be used. These boundaries trust the current OS user and local
+Docker daemon. Evidence and current status are in `docs/DIFF.md`.
+
 One transaction commits the real plan row, mapping, and checkpoint; a failure
 after the first plan and mapping are written rolls all three back. Fixture
-creation proves Docker uses the local `default` unix socket endpoint and starts
-the locally available `postgres:19` image pinned by digest. Every operation,
-including catalog reads and shadow database creation, revalidates the live
-creator-owned container, endpoint, and grant before use. Each call checks runtime
-mode, installation-level source version and addon profile, and scope script
+creation checks that Docker uses the local `default` unix socket endpoint and
+starts the locally available `postgres:19` image pinned by digest. Each call
+checks runtime mode, installation-level source version and addon profile, and scope script
 version before writes; a deterministic content hash covers every written field.
-Endpoint proof also requires the `public` schema and a writable session. The
-upgrade fixture deploys a fully pinned prior history before seeding synthetic
+The endpoint check also requires the `public` schema and a writable session.
+The upgrade fixture deploys a fully pinned prior history before seeding synthetic
 legacy rows and deploying the remaining migrations; its Prisma ledger is
 checked. Failed setup and cleanup report both errors and the fixture identity.
 Prisma subprocesses use an environment allowlist and disable automatic `.env`
 loading.
+An expected canonical ID verifies only a mapping that existed before the batch.
+Its synthetic regressions passed again on the socket fixture.
 Evidence discovered on a changed replay is committed as blocking quarantine
 rather than lost. Invalid modes, forged grants, arbitrary clients, and remote
 targets are refused. Evidence: the named public-seam tests in `docs/DIFF.md`,
@@ -117,20 +124,23 @@ is a CI step with an env-allowlisted shell and a two-test concurrency cap; it ha
 passed locally under the pinned canary (current counts in `docs/DIFF.md`).
 PR #31 later passed CI at `2e76ca2`; CI for the child tracer remains unobserved.
 
-Bootstrap is identity-checked before the first write: `createMigrationFixture`
+Bootstrap checks container identity before the first write: `createMigrationFixture`
 starts the pinned PG19 container with a per-run label and nonce, requires a full
 64-character Docker id, and matches that live container id and run label with
-`inspectOwnership` before `CREATE DATABASE` or `prisma migrate deploy`. The
-loopback port is read from that same inspected container and checked as
-non-reserved before the first write. A failed bootstrap inspection leaves the
-container untouched; removal and stop require a fresh ownership proof.
-`checkMigrationDrift` proves the owned endpoint before it creates a shadow
-database. Evidence: `packages/pkg-db/tests/migration-fixture-bootstrap.test.ts`
-drives the public fixture entrypoint in an isolated child with a narrowly
-scoped fake Docker that opens no socket. Mismatched and missing inspections
-refuse before port resolution, migration, or removal, and no real database is
-contacted. The fixture stays test-only; no ambient database or production
-migration scope is widened.
+`inspectOwnership` before database creation or Prisma deploy. The container has
+no network or published port. A Unix socket is mounted under a newly owned
+directory whose parent is owner-only; host clients use that path, while database
+creation and Prisma deploy/diff run inside the verified container. The project
+and the caller's Bun executable are mounted read-only. A failed bootstrap
+inspection leaves the container untouched; removal requires fresh ownership
+proof. `packages/pkg-db/tests/migration-fixture-bootstrap.test.ts` and
+`packages/pkg-db/tests/migration-unowned-socket.test.ts` exercise the public
+fixture entrypoint with fake Docker, a fake TCP endpoint, and changed mount,
+network, permission, socket-directory, and runtime-mount cases. The comparison
+fixture verifies its container identity, network isolation, and read-only
+runtime mounts before it creates databases or starts tests. Its seven cases use
+the public comparison entrypoint inside that container. Both fixtures stay
+test-only; no production migration scope is widened.
 
 An installation-wide advisory lock intentionally limits throughput to one batch
 per installation; this is the smallest safe race-free strategy. Late evidence

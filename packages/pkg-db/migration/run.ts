@@ -71,6 +71,7 @@ export async function commitAnalyticPlanBatch(
         )
         .map((mapping) => [mapping.sourceRecordId, mapping]),
     );
+    const mappedBeforeBatch = new Set(mappingsBySource.keys());
     const identities = [
       ...new Map(
         [
@@ -137,6 +138,9 @@ export async function commitAnalyticPlanBatch(
     const mappings: MigrationMapping[] = [];
     await request.batch.items.reduce(async (previous, item, index) => {
       await previous;
+      if (item.expectedPlanId !== undefined && !mappedBeforeBatch.has(item.recordId)) {
+        throw new MigrationConflictError('expected plan id has no existing mapping');
+      }
       const existing = mappingsBySource.get(item.recordId);
       if (existing) {
         if (item.expectedPlanId !== undefined && item.expectedPlanId !== existing.planId) {
@@ -166,11 +170,6 @@ export async function commitAnalyticPlanBatch(
           created: false,
         });
         return;
-      }
-      // An expected id may only verify an existing mapping; it can never be
-      // accepted because a newly generated id happens to have that value.
-      if (item.expectedPlanId !== undefined) {
-        throw new MigrationConflictError('expected plan id has no existing mapping');
       }
       const parentRef = item.parentRef?.trim() ? item.parentRef : null;
       const parent = parentRef === null ? undefined : mappingsBySource.get(parentRef);

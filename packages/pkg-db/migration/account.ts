@@ -171,9 +171,13 @@ export async function commitAnalyticAccountBatch(
         )
         .map((mapping) => [mapping.sourceRecordId, mapping]),
     );
+    const mappedBeforeBatch = new Set(accountsBySource.keys());
     const mappings: MigrationAccountMapping[] = [];
     await request.batch.items.reduce(async (previous, item) => {
       await previous;
+      if (item.expectedAccountId !== undefined && !mappedBeforeBatch.has(item.recordId)) {
+        throw new MigrationConflictError('expected account id has no existing mapping');
+      }
       const planMapping = plansByKey.get(
         identityKey({ sourceModel: PLAN_MODEL, sourceRecordId: item.planRef }),
       );
@@ -203,9 +207,6 @@ export async function commitAnalyticAccountBatch(
           created: false,
         });
         return;
-      }
-      if (item.expectedAccountId !== undefined) {
-        throw new MigrationConflictError('expected account id has no existing mapping');
       }
       const account = await raw.analyticAccount.create({
         data: {

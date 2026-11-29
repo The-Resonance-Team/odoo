@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dockerEnv, runPrisma } from './fixture-docker';
-import { fixtureAdmin, getOwnedDetails, getOwnedEndpoint } from './fixture';
+import { getOwnedDetails, getOwnedEndpoint } from './fixture';
+import { createFixtureDatabase, fixtureUrl } from './fixture-deploy';
 import type { FixtureGrant } from './fixture';
 import { verifyOwnedEndpoint } from './ownership';
 
@@ -11,14 +12,15 @@ const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 export async function checkMigrationDrift(
   grant: FixtureGrant,
 ): Promise<{ status: number | null; output: string }> {
-  await verifyOwnedEndpoint(getOwnedDetails(grant));
+  const details = getOwnedDetails(grant);
+  await verifyOwnedEndpoint(details);
   const endpoint = getOwnedEndpoint(grant);
   const shadow = `odoo_shadow_${randomUUID().replace(/-/g, '').slice(0, 12)}`;
-  const admin = fixtureAdmin(endpoint.host, endpoint.port, endpoint.password);
-  await admin.unsafe(`CREATE DATABASE ${shadow}`).finally(() => admin.close());
-  const url = `postgresql://postgres:${endpoint.password}@${endpoint.host}:${endpoint.port}/${endpoint.database}`;
-  const shadowUrl = `postgresql://postgres:${endpoint.password}@${endpoint.host}:${endpoint.port}/${shadow}`;
+  createFixtureDatabase(details.containerId, shadow);
+  const url = fixtureUrl(endpoint.database, endpoint.password);
+  const shadowUrl = fixtureUrl(shadow, endpoint.password);
   const result = runPrisma(
+    details.containerId,
     [
       'migrate',
       'diff',

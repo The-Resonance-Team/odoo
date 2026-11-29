@@ -1,6 +1,5 @@
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from 'pg';
 import {
@@ -13,8 +12,9 @@ import {
 } from './fixture';
 import type { FixtureGrant } from './fixture';
 import { MigrationOwnershipError, MigrationPreflightError } from './errors';
+import { fixtureUrl } from './fixture-deploy';
 import { dockerEnv, runPrisma } from './fixture-docker';
-import { EXPECTED_MIGRATIONS, historyThrough } from './inventory';
+import { EXPECTED_MIGRATIONS, assertStagedLegacyHistory, historyThrough } from './inventory';
 import { verifyOwnedEndpoint } from './ownership';
 
 const MIGRATIONS = new URL('../prisma/migrations/', import.meta.url);
@@ -50,6 +50,7 @@ async function deploy(grant: FixtureGrant, staged?: string): Promise<void> {
   await verifyOwnedEndpoint(details);
   const endpoint = getOwnedEndpoint(grant);
   const result = runPrisma(
+    details.containerId,
     [
       'migrate',
       'deploy',
@@ -57,7 +58,7 @@ async function deploy(grant: FixtureGrant, staged?: string): Promise<void> {
     ],
     {
       ...dockerEnv(),
-      DATABASE_URL: `postgresql://postgres:${endpoint.password}@${endpoint.host}:${endpoint.port}/${endpoint.database}?schema=public`,
+      DATABASE_URL: fixtureUrl(endpoint.database, endpoint.password),
       SHADOW_DATABASE_URL: 'postgresql://stub:stub@127.0.0.1:1/stub_shadow',
       ...(staged ? { LEGACY_MIGRATIONS_DIR: staged } : {}),
     },
@@ -69,7 +70,9 @@ async function deploy(grant: FixtureGrant, staged?: string): Promise<void> {
 }
 
 async function deployHistory(grant: FixtureGrant, history: readonly string[]): Promise<void> {
-  const temp = mkdtempSync(join(tmpdir(), 'odoo-legacy-migrations-'));
+  const details = getOwnedDetails(grant);
+  await verifyOwnedEndpoint(details);
+  const temp = mkdtempSync(join(details.socket.shared, 'legacy-'));
   await withCleanup(
     async () => {
       const staged = join(temp, 'migrations');
@@ -86,7 +89,8 @@ async function deployHistory(grant: FixtureGrant, history: readonly string[]): P
         fileURLToPath(new URL('migration_lock.toml', MIGRATIONS)),
         join(staged, 'migration_lock.toml'),
       );
-      await deploy(grant, staged);
+      assertStagedLegacyHistory(staged);
+      await deploy(grant, join('/fixture', basename(temp), 'migrations'));
     },
     () => rmSync(temp, { recursive: true, force: true }),
     `legacy migration staging and cleanup failed; directory ${temp}`,
@@ -123,12 +127,12 @@ export async function createLegacyEvidenceFixture(): Promise<FixtureGrant> {
       async () => {
         await client.connect();
         const owned = await details.client.$queryRaw<
-          Array<{ db: string; addr: string; port: number }>
+          Array<{ db: string; addr: string | null; port: number | null }>
         >`SELECT current_database() AS db, inet_server_addr()::text AS addr, inet_server_port() AS port`;
         const actual = await client.query<{
           db: string;
-          addr: string;
-          port: number;
+          addr: string | null;
+          port: number | null;
           schema: string;
           read_only: string;
         }>(
@@ -192,11 +196,11 @@ export async function createLegacyEvidenceFixture(): Promise<FixtureGrant> {
     );
     return grant;
   } catch (error) {
-    const { containerId, runLabel } = getOwnedDetails(grant);
+    const { containerId, runLabel, socket } = getOwnedDetails(grant);
     try {
       await stopMigrationFixture(grant);
     } catch (cleanupError) {
-      throw fixtureCleanupFailure(error, cleanupError, containerId, runLabel);
+      throw fixtureCleanupFailure(error, cleanupError, containerId, runLabel, socket.root);
     }
     throw error;
   }

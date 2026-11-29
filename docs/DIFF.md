@@ -821,14 +821,37 @@ migrations. `packages/pkg-db/tests/legacy-public-upgrade.integration.ts` checks
 the Prisma migration ledger and verifies the upgraded row blocks the public
 migration operation and invalidates its old checkpoint.
 
-The fixture fixes connection options and checks the database, `public` schema,
-server address, port, and writable session before migration writes. A child
-test supplies hostile PostgreSQL session, TLS, encoding, and URL environment
-values; the owned fixture still works. Replication mode is refused before
-Docker runs. Bootstrap and upgrade cleanup failures preserve both errors and
-report the container identity and run label for ownership-checked recovery.
-Prisma child processes use an environment allowlist and disable automatic
-`.env` loading.
+**Fixture safety rework; independent review pending:** the earlier loopback-port
+design allowed a later connection to reach a rebound port. The regression in
+`packages/pkg-db/tests/migration-unowned-socket.test.ts` reproduced a
+`CREATE DATABASE` attempt against a fake socket before the fix. The migration
+fixture now runs a local Linux container with no network and no published port.
+PostgreSQL exposes a Unix socket through a fresh, owner-only parent directory.
+Database creation and Prisma deploy/diff run inside the verified container;
+Prisma uses the caller's Bun executable, mounted read-only with the project.
+The host Prisma client and legacy seeder use the private Unix socket. The fake
+socket receives no connection; fake-Docker tests refuse changed socket or
+runtime mounts, network, directory permissions, or socket directory before
+database creation.
+
+This boundary assumes the current OS user and local Docker daemon are trusted:
+it does not defend against another process with the same user or Docker access.
+The comparison fixture now creates its two synthetic databases and runs its
+seven cases through `@odoo/pkg-db/comparison` inside a verified container with
+no network or published port. Fake-Docker regressions refuse a non-isolated
+network or writable project mount before database creation. A separate local
+schema gate deployed and tested within another newly owned isolated container;
+the former host-TCP gate remains unsafe and must not be used. These fixture
+changes are not yet independently reviewed or proven on other operating systems.
+
+The endpoint check requires the named database, `public` schema, Unix socket,
+and writable session. A child test supplies hostile PostgreSQL session, TLS,
+encoding, and URL environment values. Replication mode is refused before Docker
+runs. Bootstrap and upgrade cleanup failures preserve both errors and report
+the container identity, run label, and directory for ownership-checked recovery.
+Prisma subprocesses use an environment allowlist and disable automatic `.env`
+loading. The pinned inventory checks SQL contents for the first 34 migrations,
+and the staged legacy history is checked again before deploy.
 
 ### Wide migration keys and evidence batches (M1/M2 partial)
 
@@ -861,6 +884,13 @@ run; a prior checkpoint alone does not prove that a later failed attempt or
 cutover is complete. The tested quarantine cases include 40,000 distinct source
 identities in one batch.
 
+An expected plan or account ID must match a mapping that existed before the
+batch; a duplicate later in the same batch cannot validate an ID by coincidence.
+The two public-seam cases in
+`packages/addon-analytic/tests/migration-expected-identity.integration.ts` were
+red before the guard and passed after it. Both passed again on the isolated
+socket fixture; the fixture rework still awaits independent review.
+
 At earlier commit `ce7e95e`, under Bun `1.4.6-canary.1+618c2546e`, the analytic
 integration suite passed 152 / 152 with 683 assertions in 22 files, and the
 database integration suite passed 160 / 160 with 778 assertions in 52 files.
@@ -875,6 +905,13 @@ After the session, ledger, and large-batch fixes, the same local gates passed:
 161 / 161 database integration tests with 718 assertions in 52 files; and
 100 / 100 `pkg-db` unit tests. The fixture again deployed all 34 migrations
 with drift 0. CI for these later fixes has not been observed.
+
+On the current socket candidate, 161 / 161 analytic integration tests passed
+with 721 assertions in 24 files. A fresh isolated schema gate deployed all 34
+migrations, found no schema drift, and passed 154 / 154 tests with 702
+assertions in 50 files. The separate migration catalog and staged legacy upgrade
+suites passed 7 / 7 with 16 assertions in two files. The isolated comparison
+fixture passed all seven cases. CI and independent review remain open.
 
 ## Approved target differences
 

@@ -71,6 +71,7 @@ test('ambient PostgreSQL session options cannot change the owned upgrade schema'
   const child = Bun.spawn(
     [
       process.execPath,
+      '--no-env-file',
       '-e',
       `const seam = await import('@odoo/pkg-db/migration-fixture');
        const grant = await seam.createLegacyEvidenceFixture();

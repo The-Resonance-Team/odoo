@@ -1,0 +1,100 @@
+import { expect, test } from 'bun:test';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ID = 'b'.repeat(64);
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const DOCKER = `#!/bin/sh
+d=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+printf '%s\\n' "$*" >> "$d/log"
+case "$1" in
+  context) if [ "$2" = "show" ]; then echo default; else echo unix:///var/run/docker.sock; fi ;;
+  info) ;;
+  run)
+    for a in "$@"; do
+      case "$a" in
+        odoo.comparison.run=*) printf '%s' "\${a#odoo.comparison.run=}" > "$d/label" ;;
+        type=bind,source=*,target=/fixture-bun,readonly)
+          p="\${a#type=bind,source=}"; printf '%s' "\${p%,target=/fixture-bun,readonly}" > "$d/bun" ;;
+        type=bind,source=*,target=*,readonly)
+          p="\${a#type=bind,source=}"; printf '%s' "\${p%%,target=*}" > "$d/project" ;;
+      esac
+    done
+    echo ${ID} ;;
+  inspect)
+    case "$*" in
+      *NetworkMode*) cat "$d/network" ;;
+      *Mounts*)
+        rw=$(cat "$d/mount-rw")
+        printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":false}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$(cat "$d/bun")" ;;
+      *) printf '%s|%s\\n' ${ID} "$(cat "$d/label")" ;;
+    esac ;;
+  port) exit 1 ;;
+  exec)
+    if [ "$3" = "cat" ]; then echo postgres; fi
+    if [ "$3" = "createdb" ]; then echo synthetic-stop >&2; exit 1; fi ;;
+  rm) ;;
+  *) exit 1 ;;
+esac`;
+
+function scenario(network: string, mountRw = false): string[] {
+  const dir = mkdtempSync(join(tmpdir(), 'odoo-comparison-bootstrap-'));
+  try {
+    writeFileSync(join(dir, 'docker'), DOCKER, { mode: 0o755 });
+    writeFileSync(join(dir, 'network'), network);
+    writeFileSync(join(dir, 'mount-rw'), String(mountRw));
+    const child = spawnSync(
+      process.execPath,
+      [
+        '--no-env-file',
+        '-e',
+        `const fixture = await import('./comparison/tests/fixture-server');
+         try { await fixture.startFixture(); } catch {}`,
+      ],
+      {
+        cwd: ROOT,
+        env: {
+          HOME: process.env.HOME ?? '',
+          PATH: `${dir}:${process.env.PATH ?? ''}`,
+          TMPDIR: process.env.TMPDIR ?? tmpdir(),
+        },
+        encoding: 'utf8',
+      },
+    );
+    expect(child.status).toBe(0);
+    return readFileSync(join(dir, 'log'), 'utf8').trim().split('\n');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('comparison fixture never publishes a host PostgreSQL port', () => {
+  const lines = scenario('none');
+  const run = lines.find((line) => line.startsWith('run ')) ?? '';
+  const image = run.indexOf(' postgres:19@');
+  expect(image).toBeGreaterThan(0);
+  expect({
+    isolated: run.includes('--network none'),
+    published: run.slice(0, image).includes(' -p '),
+  }).toEqual({
+    isolated: true,
+    published: false,
+  });
+  expect(lines.some((line) => line.startsWith('port '))).toBe(false);
+  expect(lines.some((line) => line.includes(`exec ${ID} createdb`))).toBe(true);
+});
+
+test('comparison fixture refuses a non-isolated network before database creation', () => {
+  const lines = scenario('bridge');
+  expect(lines.some((line) => line.startsWith('exec '))).toBe(false);
+  expect(lines.some((line) => line.startsWith('rm '))).toBe(false);
+});
+
+test('comparison fixture refuses writable project mounts before database creation', () => {
+  const lines = scenario('none', true);
+  expect(lines.some((line) => line.startsWith('exec '))).toBe(false);
+  expect(lines.some((line) => line.startsWith('rm '))).toBe(false);
+});

@@ -1,4 +1,5 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const EXPECTED_MIGRATIONS = Object.freeze([
@@ -39,6 +40,27 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
 ] as const);
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
+const LEGACY_COUNT = 32;
+const LEGACY_CHECKSUM = '24818de9266fe1dd31dead15a1b45e188ebb8cbee41829e482d1b98f167e52a1';
+const HISTORY_COUNT = 34;
+const HISTORY_CHECKSUM = '55d7c0e397789df8352d4c1a938a6c2e14cda4eb42f2d78f5274f3da0e56dc04';
+
+function verifyHistory(root: string, count: number, expected: string): void {
+  const digest = createHash('sha256');
+  for (const name of EXPECTED_MIGRATIONS.slice(0, count)) {
+    const sql = readFileSync(`${root}/${name}/migration.sql`);
+    const fileHash = createHash('sha256').update(sql).digest('hex');
+    digest.update(`${name}:${fileHash}\n`);
+  }
+  if (EXPECTED_MIGRATIONS.length < count || digest.digest('hex') !== expected) {
+    throw new Error('Migration history contents differ from pinned history');
+  }
+}
+
+/** Verify copied legacy SQL before Prisma reads it from staging. */
+export function assertStagedLegacyHistory(root: string): void {
+  verifyHistory(root, LEGACY_COUNT, LEGACY_CHECKSUM);
+}
 
 // Fails closed on missing or unexpected migration directories and on missing
 // migration.sql files. Every pinned replay calls this first, including a
@@ -58,6 +80,7 @@ export function assertMigrationInventoryAt(dir: string | URL = DEFAULT_MIGRATION
       throw new Error(`Missing migration.sql for pinned migration: ${name}`);
     }
   }
+  verifyHistory(root, HISTORY_COUNT, HISTORY_CHECKSUM);
 }
 
 export function assertMigrationInventory(): void {

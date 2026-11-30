@@ -81,6 +81,9 @@ model PaymentProvider {
   paymentProviderCountries  PaymentProviderCountry[]
   paymentProviderCurrencies PaymentProviderCurrency[]
 
+  paymentProviderPricelists PaymentProviderPricelist[]
+  accountPaymentMethodLineAccountPayments AccountPaymentMethodLineAccountPayment[]
+
   @@index([companyId])
   @@index([expressCheckoutFormViewId])
   @@index([inlineFormViewId])
@@ -107,6 +110,8 @@ model PaymentToken {
   updatedAt       DateTime?       @map("updated_at") @db.Timestamptz(6)
 
   paymentTransactions PaymentTransaction[]
+
+  accountPaymentAccountPayments AccountPaymentAccountPayment[]
 
   @@index([companyId])
   @@index([partnerId])
@@ -158,6 +163,10 @@ model PaymentTransaction {
 
   paymentDatas                         PaymentData[]
   paymentTransactionSourceTransactions PaymentTransaction[] @relation("PaymentTransaction_sourceTransactionId")
+
+  accountInvoiceTransactions AccountInvoiceTransaction[]
+  paymentTransactionAccountPayment PaymentTransactionAccountPayment?
+  accountPaymentAccountPayments AccountPaymentAccountPayment[]
 
   @@unique([reference], map: "payment_transaction__reference_uniq")
   @@index([companyId])

@@ -235,6 +235,50 @@
     "product": {
       "tier": 5,
       "depends": ["base", "mail", "uom"]
+    },
+    "account": {
+      "tier": 8,
+      "depends": ["base_setup", "onboarding", "product", "analytic", "portal", "digest"]
+    },
+    "analytic": {
+      "tier": 5,
+      "depends": ["base", "mail", "uom"]
+    },
+    "account_check_printing": {
+      "tier": 9,
+      "depends": ["account"]
+    },
+    "account_debit_note": {
+      "tier": 9,
+      "depends": ["account"]
+    },
+    "account_edi": {
+      "tier": 9,
+      "depends": ["account"]
+    },
+    "account_edi_proxy_client": {
+      "tier": 9,
+      "depends": ["account", "certificate"]
+    },
+    "account_edi_ubl_cii": {
+      "tier": 9,
+      "depends": ["account"]
+    },
+    "account_payment": {
+      "tier": 9,
+      "depends": ["account", "payment"]
+    },
+    "account_test": {
+      "tier": 9,
+      "depends": ["account"]
+    },
+    "product_email_template": {
+      "tier": 9,
+      "depends": ["account"]
+    },
+    "snailmail_account": {
+      "tier": 9,
+      "depends": ["account", "snailmail"]
     }
   }
 }

@@ -21,6 +21,8 @@ model Action {
   embeddedActions  EmbeddedAction[]
   homeUsers        User[]           @relation("UserHomeAction")
 
+  accountReportLines AccountReportLine[]
+
   @@index([bindingModelId])
 }
 
@@ -49,6 +51,8 @@ model ActionWindow {
 
   mailTemplates MailTemplate[]
   smsTemplates  SmsTemplate[]
+
+  accountReportColumns AccountReportColumn[]
 
   @@index([modelName])
   @@index([viewId])
@@ -207,6 +211,10 @@ model ActionReport {
 
   snailmailLetters    SnailmailLetter[]
   mailTemplateReports MailTemplateReport[]
+
+  accountJournals AccountJournal[]
+  actionReportAccount ActionReportAccount?
+  partnerAccounts PartnerAccount[]
 
   @@index([paperformatId])
 }

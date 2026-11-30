@@ -1,0 +1,22 @@
+// `account_edi_proxy_client.user` (table `account_edi_proxy_client_user`).
+model AccountEdiProxyClientUser {
+  id                BigInt         @id @default(autoincrement())
+  active            Boolean?
+  companyId         BigInt         @map("company_id")
+  company           Company        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  ediIdentification String         @map("edi_identification")
+  ediMode           String?        @map("edi_mode") // closed selection, CHECK in the migration
+  idClient          String         @map("id_client")
+  isTokenOutOfSync  Boolean?       @map("is_token_out_of_sync")
+  privateKeyId      BigInt         @map("private_key_id")
+  privateKey        CertificateKey @relation(fields: [privateKeyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  proxyType         String         @map("proxy_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  refreshToken      String?        @map("refresh_token")
+  tokenSyncVersion  Int?           @map("token_sync_version")
+  createdAt         DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([idClient], map: "account_edi_proxy_client_user__unique_id_client")
+  @@unique([companyId, proxyType, ediMode], where: raw("active IS TRUE"), map: "account_edi_proxy_client_user__unique_active_company_proxy")
+  @@index([privateKeyId])
+}

@@ -31,6 +31,10 @@ model Attachment {
   mailTemplateAttachments         MailTemplateAttachment[]
   mailScheduledMessageAttachments MailScheduledMessageAttachment[]
 
+  accountMoves AccountMove[]
+  accountEdiDocuments AccountEdiDocument[]
+  accountBankStatementAttachments AccountBankStatementAttachment[]
+
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))
   @@index([storedFilename])

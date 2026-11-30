@@ -13,6 +13,10 @@ model ProductCategory {
   templates                   ProductTemplate[]
   productPricelistItems       ProductPricelistItem[]
 
+  productCategoryAccount ProductCategoryAccount?
+  accountAnalyticApplicabilityAccounts AccountAnalyticApplicabilityAccount[]
+  accountAnalyticDistributionModelAccounts AccountAnalyticDistributionModelAccount[]
+
   @@index([parentId])
   @@index([parentPath])
   @@index([companyId])
@@ -106,6 +110,10 @@ model ProductTemplate {
 
   productAttributeTemplates ProductAttributeTemplate[]
 
+  productTemplateAccountTags ProductTemplateAccountTag[]
+  productTemplateAccount ProductTemplateAccount?
+  productTemplateProductEmailTemplate ProductTemplateProductEmailTemplate?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -148,6 +156,10 @@ model ProductVariant {
   stockMoveLines              StockMoveLine[]
 
   productVariantUnits ProductVariantUnit[]
+
+  accountMoveLines AccountMoveLine[]
+  accountAnalyticDistributionModelAccounts AccountAnalyticDistributionModelAccount[]
+  accountAnalyticLineAccounts AccountAnalyticLineAccount[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

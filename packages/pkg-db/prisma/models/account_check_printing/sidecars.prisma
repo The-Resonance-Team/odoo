@@ -1,0 +1,31 @@
+// Sidecar for `res_company` columns declared by addon `account_check_printing` (ADR 0006).
+model CompanyAccountCheckPrinting {
+  companyId                       BigInt   @id @map("company_id")
+  company                         Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountCheckPrintingDateLabel   Boolean? @map("account_check_printing_date_label")
+  accountCheckPrintingLayout      String?  @map("account_check_printing_layout") // open selection (extended by selection_add, or values built in code): no CHECK
+  accountCheckPrintingMarginLeft  Float?   @map("account_check_printing_margin_left")
+  accountCheckPrintingMarginRight Float?   @map("account_check_printing_margin_right")
+  accountCheckPrintingMarginTop   Float?   @map("account_check_printing_margin_top")
+  accountCheckPrintingMultiStub   Boolean? @map("account_check_printing_multi_stub")
+}
+
+// Sidecar for `account_journal` columns declared by addon `account_check_printing` (ADR 0006).
+model AccountJournalAccountCheckPrinting {
+  accountJournalId        BigInt          @id @map("account_journal_id")
+  accountJournal          AccountJournal  @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bankCheckPrintingLayout String?         @map("bank_check_printing_layout") // open selection (extended by selection_add, or values built in code): no CHECK
+  checkManualSequencing   Boolean?        @map("check_manual_sequencing")
+  checkSequenceId         BigInt?         @map("check_sequence_id")
+  checkSequence           RecordSequence? @relation(fields: [checkSequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([checkSequenceId])
+}
+
+// Sidecar for `account_payment` columns declared by addon `account_check_printing` (ADR 0006).
+model AccountPaymentAccountCheckPrinting {
+  accountPaymentId   BigInt         @id @map("account_payment_id")
+  accountPayment     AccountPayment @relation(fields: [accountPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  checkAmountInWords String?        @map("check_amount_in_words")
+  checkNumber        String?        @map("check_number")
+}

@@ -1,0 +1,122 @@
+// `account.analytic.account` (table `account_analytic_account`).
+model AccountAnalyticAccount {
+  id                   BigInt                @id @default(autoincrement())
+  active               Boolean?
+  code                 String?
+  companyId            BigInt?               @map("company_id")
+  company              Company?              @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                 Json                   // translated
+  partnerId            BigInt?               @map("partner_id")
+  partner              Partner?              @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  planId               BigInt                @map("plan_id")
+  plan                 AccountAnalyticPlan   @relation("AccountAnalyticAccount_planId", fields: [planId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  rootPlanId           BigInt?               @map("root_plan_id")
+  rootPlan             AccountAnalyticPlan?  @relation("AccountAnalyticAccount_rootPlanId", fields: [rootPlanId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt            DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  accountAnalyticLines AccountAnalyticLine[]
+
+  @@index([code])
+  @@index([companyId])
+  @@index([partnerId])
+  @@index([planId])
+  @@index([rootPlanId])
+}
+
+// `account.analytic.applicability` (table `account_analytic_applicability`).
+model AccountAnalyticApplicability {
+  id                                  BigInt                               @id @default(autoincrement())
+  analyticPlanId                      BigInt?                              @map("analytic_plan_id")
+  analyticPlan                        AccountAnalyticPlan?                 @relation(fields: [analyticPlanId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  applicability                       String                                // closed selection, CHECK in the migration
+  businessDomain                      String                               @map("business_domain") // open selection (extended by selection_add, or values built in code): no CHECK
+  companyId                           BigInt?                              @map("company_id")
+  company                             Company?                             @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  accountAnalyticApplicabilityAccount AccountAnalyticApplicabilityAccount?
+
+  @@index([analyticPlanId])
+  @@index([companyId])
+}
+
+// `account.analytic.distribution.model` (table `account_analytic_distribution_model`).
+model AccountAnalyticDistributionModel {
+  id                                      BigInt                                   @id @default(autoincrement())
+  analyticDistribution                    Json                                     @map("analytic_distribution")
+  companyId                               BigInt?                                  @map("company_id")
+  company                                 Company?                                 @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerCategoryId                       BigInt?                                  @map("partner_category_id")
+  partnerCategory                         PartnerCategory?                         @relation(fields: [partnerCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId                               BigInt?                                  @map("partner_id")
+  partner                                 Partner?                                 @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                                Int?
+  createdAt                               DateTime?                                @map("created_at") @db.Timestamptz(6)
+  updatedAt                               DateTime?                                @map("updated_at") @db.Timestamptz(6)
+
+  accountAnalyticDistributionModelAccount AccountAnalyticDistributionModelAccount?
+
+  @@index([companyId])
+  @@index([partnerCategoryId])
+  @@index([partnerId])
+}
+
+// `account.analytic.line` (table `account_analytic_line`).
+model AccountAnalyticLine {
+  id                         BigInt                      @id @default(autoincrement())
+  amount                     Decimal                     @db.Decimal
+  category                   String?                      // open selection (extended by selection_add, or values built in code): no CHECK
+  companyId                  BigInt                      @map("company_id")
+  company                    Company                     @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                 BigInt?                     @map("currency_id")
+  currency                   Currency?                   @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date                       DateTime                    @db.Date
+  name                       String?
+  partnerId                  BigInt?                     @map("partner_id")
+  partner                    Partner?                    @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productUomId               BigInt?                     @map("product_uom_id")
+  productUom                 UnitOfMeasure?              @relation(fields: [productUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  unitAmount                 Float?                      @map("unit_amount")
+  userId                     BigInt?                     @map("user_id")
+  user                       User?                       @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountId                  BigInt?                     @map("account_id")
+  account                    AccountAnalyticAccount?     @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  accountAnalyticLineAccount AccountAnalyticLineAccount?
+
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([date])
+  @@index([partnerId])
+  @@index([productUomId])
+  @@index([userId])
+  @@index([accountId])
+}
+
+// `account.analytic.plan` (table `account_analytic_plan`).
+model AccountAnalyticPlan {
+  id                              BigInt                         @id @default(autoincrement())
+  color                           Int?
+  completeName                    String?                        @map("complete_name")
+  defaultApplicability            Json?                          @map("default_applicability") // open selection (extended by selection_add, or values built in code): no CHECK
+  description                     String?
+  name                            Json                            // translated
+  parentId                        BigInt?                        @map("parent_id")
+  parent                          AccountAnalyticPlan?           @relation("AccountAnalyticPlan_parentId", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentPath                      String?                        @map("parent_path")
+  sequence                        Int?
+  createdAt                       DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                      @map("updated_at") @db.Timestamptz(6)
+
+  accountAnalyticAccountPlans     AccountAnalyticAccount[]       @relation("AccountAnalyticAccount_planId")
+  accountAnalyticAccountRootPlans AccountAnalyticAccount[]       @relation("AccountAnalyticAccount_rootPlanId")
+  accountAnalyticApplicabilities  AccountAnalyticApplicability[]
+  accountAnalyticPlanParents      AccountAnalyticPlan[]          @relation("AccountAnalyticPlan_parentId")
+
+  @@index([parentId])
+  @@index([parentPath])
+}

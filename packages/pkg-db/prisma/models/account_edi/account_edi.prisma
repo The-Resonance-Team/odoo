@@ -1,0 +1,44 @@
+// `account.edi.document` (table `account_edi_document`).
+model AccountEdiDocument {
+  id            BigInt           @id @default(autoincrement())
+  attachmentId  BigInt?          @map("attachment_id")
+  attachment    Attachment?      @relation(fields: [attachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  blockingLevel String?          @map("blocking_level") // closed selection, CHECK in the migration
+  ediFormatId   BigInt           @map("edi_format_id")
+  ediFormat     AccountEdiFormat @relation(fields: [ediFormatId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  error         String?
+  moveId        BigInt           @map("move_id")
+  move          AccountMove      @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  state         String?           // closed selection, CHECK in the migration
+  createdAt     DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([ediFormatId, moveId], map: "account_edi_document__unique_edi_document_by_move_by_format")
+  @@index([attachmentId])
+  @@index([moveId])
+}
+
+// `account.edi.format` (table `account_edi_format`).
+model AccountEdiFormat {
+  id                       BigInt                    @id @default(autoincrement())
+  code                     String
+  name                     String?
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  accountEdiDocuments      AccountEdiDocument[]
+  accountEdiFormatJournals AccountEdiFormatJournal[]
+
+  @@unique([code], map: "account_edi_format__unique_code")
+}
+
+// Odoo relation table `account_edi_format_account_journal_rel` (account_journal_id -> account.journal, account_edi_format_id -> account.edi.format).
+model AccountEdiFormatJournal {
+  accountJournalId   BigInt           @map("account_journal_id")
+  accountJournal     AccountJournal   @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountEdiFormatId BigInt           @map("account_edi_format_id")
+  accountEdiFormat   AccountEdiFormat @relation(fields: [accountEdiFormatId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountJournalId, accountEdiFormatId])
+  @@index([accountEdiFormatId, accountJournalId])
+}

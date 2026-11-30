@@ -117,6 +117,28 @@ const s9Migrations = [
   't9_account_qr_code_emv__sidecars',
 ];
 
+// Slice S10 depends on S4 accounting tables.
+const s10Migrations = [
+  't1_l10n_fr__sidecars',
+  't3_l10n_us__county',
+  't9_l10n_account_withholding_tax__sidecars',
+  't9_l10n_au__sidecars',
+  't9_l10n_ca__sidecars',
+  't9_l10n_cn__balance_deduction',
+  't9_l10n_din5008__sidecars',
+  't9_l10n_eu_account_vies__sidecars',
+  't9_l10n_gcc_invoice__sidecars',
+  't9_l10n_id__qris',
+  't9_l10n_ke__item_code',
+  't9_l10n_kr__sidecars',
+  't9_l10n_latam_check__check',
+  't9_l10n_mx__sidecars',
+  't9_l10n_rs__sidecars',
+  't9_l10n_sk__sidecars',
+  't9_l10n_tr__tax_office',
+  't9_l10n_us_account__sidecars',
+];
+
 async function applyAll(client: Client, names: readonly string[]) {
   await names.reduce(async (prior, name) => {
     await prior;
@@ -165,7 +187,8 @@ test('slice S4 migrations leave existing rows untouched and start empty', async 
           !s6Migrations.includes(name) &&
           !s7Migrations.includes(name) &&
           !s8Migrations.includes(name) &&
-          !s9Migrations.includes(name),
+          !s9Migrations.includes(name) &&
+          !s10Migrations.includes(name),
       ),
     );
     const before = await snapshot(client);

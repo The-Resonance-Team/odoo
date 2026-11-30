@@ -1,0 +1,25 @@
+// `l10n_cn.balance.deduction` (table `l10n_cn_balance_deduction`).
+model L10nCnBalanceDeduction {
+  id               BigInt          @id @default(autoincrement())
+  companyId        BigInt?         @map("company_id")
+  company          Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deductAmount     Decimal?        @db.Decimal @map("deduct_amount")
+  eFapiaoNumber    String?         @map("e_fapiao_number")
+  expenseAccountId BigInt?         @map("expense_account_id")
+  expenseAccount   AccountAccount? @relation(fields: [expenseAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  issueDate        DateTime?       @db.Date @map("issue_date")
+  moveLineId       BigInt          @map("move_line_id")
+  moveLine         AccountMoveLine @relation(fields: [moveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  receiptCode      String?         @map("receipt_code")
+  receiptNumber    String?         @map("receipt_number")
+  remarks          String?
+  voucherNumber    String?         @map("voucher_number")
+  voucherTotal     Decimal?        @db.Decimal @map("voucher_total")
+  voucherType      String?         @map("voucher_type") // closed selection, CHECK in the migration
+  createdAt        DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@index([companyId])
+  @@index([expenseAccountId])
+  @@index([moveLineId])
+}

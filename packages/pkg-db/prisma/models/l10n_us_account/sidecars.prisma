@@ -1,0 +1,6 @@
+// Sidecar for `res_partner_bank` columns declared by addon `l10n_us_account` (ADR 0006).
+model PartnerBankAccountL10nUsAccount {
+  partnerBankAccountId BigInt             @id @map("partner_bank_account_id")
+  partnerBankAccount   PartnerBankAccount @relation(fields: [partnerBankAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  intermediaryBankBic  String?            @map("intermediary_bank_bic")
+}

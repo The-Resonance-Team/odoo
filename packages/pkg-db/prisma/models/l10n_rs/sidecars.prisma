@@ -1,0 +1,6 @@
+// Sidecar for `account_move` columns declared by addon `l10n_rs` (ADR 0006).
+model AccountMoveL10nRs {
+  accountMoveId      BigInt      @id @map("account_move_id")
+  accountMove        AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_rs_turnover_date DateTime?   @db.Date @map("l10n_rs_turnover_date")
+}

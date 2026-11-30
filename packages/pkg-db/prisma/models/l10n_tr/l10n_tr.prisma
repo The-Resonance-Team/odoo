@@ -1,0 +1,14 @@
+// `l10n_tr.tax.office` (table `l10n_tr_tax_office`).
+model L10nTrTaxOffice {
+  id             BigInt          @id @default(autoincrement())
+  code           Int?
+  name           Json?            // translated
+  stateId        BigInt?         @map("state_id")
+  state          CountryRegion?  @relation(fields: [stateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  partnerL10nTrs PartnerL10nTr[]
+
+  @@index([stateId])
+}

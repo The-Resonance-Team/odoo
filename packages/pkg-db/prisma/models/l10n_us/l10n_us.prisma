@@ -1,0 +1,13 @@
+// `l10n_us.res.county` (table `l10n_us_res_county`).
+model L10nUsResCounty {
+  id           BigInt        @id @default(autoincrement())
+  name         String
+  stateId      BigInt        @map("state_id")
+  state        CountryRegion @relation(fields: [stateId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  cityL10nUses CityL10nUs[]
+
+  @@index([stateId])
+}

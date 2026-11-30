@@ -51,6 +51,12 @@ model PartnerBankAccount {
 
   partnerBankAccountAccountQrCodeEmv PartnerBankAccountAccountQrCodeEmv?
 
+  l10nLatamChecks L10nLatamCheck[]
+  l10nIdQrisTransactions L10nIdQrisTransaction[]
+  partnerBankAccountL10nId PartnerBankAccountL10nId?
+  partnerBankAccountL10nUs PartnerBankAccountL10nUs?
+  partnerBankAccountL10nUsAccount PartnerBankAccountL10nUsAccount?
+
   @@unique([sanitizedAccountNumber, partnerId])
   @@index([bankBic])
   @@index([companyId])

@@ -1,0 +1,44 @@
+// `l10n_latam.check` (table `l10n_latam_check`).
+model L10nLatamCheck {
+  id                            BigInt                         @id @default(autoincrement())
+  amount                        Decimal?                       @db.Decimal
+  bankAccountId                 BigInt?                        @map("bank_account_id")
+  bankAccount                   PartnerBankAccount?            @relation(fields: [bankAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                     BigInt?                        @map("company_id")
+  company                       Company?                       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currentJournalId              BigInt?                        @map("current_journal_id")
+  currentJournal                AccountJournal?                @relation(fields: [currentJournalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  issueState                    String?                        @map("issue_state") // closed selection, CHECK in the migration
+  issuerVat                     String?                        @map("issuer_vat")
+  name                          String?
+  outstandingLineId             BigInt?                        @map("outstanding_line_id")
+  outstandingLine               AccountMoveLine?               @relation(fields: [outstandingLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentDate                   DateTime                       @db.Date @map("payment_date")
+  paymentId                     BigInt                         @map("payment_id")
+  payment                       AccountPayment                 @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  paymentMethodLineId           BigInt?                        @map("payment_method_line_id")
+  paymentMethodLine             AccountPaymentMethodLine?      @relation(fields: [paymentMethodLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                     DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                      @map("updated_at") @db.Timestamptz(6)
+
+  l10nLatamCheckAccountPayments L10nLatamCheckAccountPayment[]
+
+  @@unique([name, paymentMethodLineId], where: raw("outstanding_line_id IS NOT NULL"), map: "l10n_latam_check__unique")
+  @@index([bankAccountId])
+  @@index([companyId])
+  @@index([currentJournalId])
+  @@index([outstandingLineId])
+  @@index([paymentId])
+  @@index([paymentMethodLineId])
+}
+
+// Odoo relation table `l10n_latam_check_account_payment_rel` (check_id -> l10n_latam.check, payment_id -> account.payment).
+model L10nLatamCheckAccountPayment {
+  paymentId BigInt         @map("payment_id")
+  payment   AccountPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  checkId   BigInt         @map("check_id")
+  check     L10nLatamCheck @relation(fields: [checkId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([paymentId, checkId])
+  @@index([checkId, paymentId])
+}

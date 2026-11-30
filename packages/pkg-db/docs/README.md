@@ -59,3 +59,4 @@ fails if the client is missing or stale.
 - [People, projects and operations (slice S7)](schema-people-project-operations-map.md)
 - [Website, marketing and events (slice S8)](schema-website-marketing-events-map.md)
 - [Payment and delivery integrations (slice S9)](schema-payment-delivery-integrations-map.md)
+- [Localization (slice S10)](schema-localization-map.md)

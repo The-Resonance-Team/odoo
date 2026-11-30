@@ -178,7 +178,10 @@ of the tier 10 and above addons (`website_sale`, `website_slides`, `website_foru
 Slice S9 (payment and delivery integrations: 23 payment provider addons and `account_qr_code_emv`) adds no table and maps 97
 columns on `payment_provider`, `payment_token`, `payment_transaction` and `res_partner_bank` into 32 sidecar tables. The tier 10 addons
 `pos_adyen`, `pos_mollie` and `pos_stripe` (9 columns) are not mapped. See `packages/pkg-db/docs/schema-payment-delivery-integrations-map.md`.
-Slice S10 is not mapped yet.
+Slice S10 (localization: 58 addons at tier 9 and below, 18 with storage) adds 8 tables and maps 39 columns on core tables into 26
+sidecars; core tables get no country column. The 179 addons at tier 10 and above (`l10n_vn`, `l10n_in`, `l10n_br`, the e-invoicing addons) and the
+tax-blocked tables (`account_payment_withholding_line`, 11 `account_tax` columns) are not mapped. See
+`packages/pkg-db/docs/schema-localization-map.md`.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

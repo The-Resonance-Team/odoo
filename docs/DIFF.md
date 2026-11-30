@@ -1714,6 +1714,26 @@ Covers the 29 S9 addons: 23 payment provider addons, `account_qr_code_emv`, `acc
 | Defaults | Defaults set in Python. | No column defaults; nullability comes from the capture. | Same stance as earlier slices. |
 | Behavior | Provider onboarding, redirect and webhook handling, tokenization, refunds, EMV QR generation. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 
+### Port stack: slice S10, localization (migrations `t1_l10n_fr__sidecars`, `t3_l10n_us__county` and 16 `t9_l10n_*`)
+
+Covers the 237 S10 addons; 58 are at tier 9 and below, 18 of them get a model folder and migration. 179 addons at tier 10 and above are deferred. Storage map: `schema-localization-map.md`. Tests: `localization-s10.integration.ts`, `localization-s10-upgrade.integration.ts`. Counts and open decisions: `.agents/tasks/port-stack/s10/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| Localization layout | Country columns are added to `res.company`, `res.partner`, `account.move` and others by each `l10n_*` module. | Core stays clean. Each addon column on a core table is in the addon's sidecar (ADR 0006); each country is a model folder. | Implemented and tested (`localization-s10.integration.ts` checks that `Company` and `Partner` have no `l10n_*` column). |
+| New tables | 9 reported for tiers 9 and below (`l10n_cn_balance_deduction`, `l10n_id_qris_transaction`, `l10n_ke_item_code`, `l10n_latam_check`, `l10n_tr_tax_office`, `l10n_us_res_county`, 2 join tables, `account_payment_withholding_line`). | 8 tables. | Implemented. `account_payment_withholding_line` is tax-blocked and skipped. |
+| Columns on existing tables | 95 report rows at tier 9 and below, 55 of them on existing tables. | 39 columns in 26 sidecars. | Implemented. Skipped: 11 on `account_tax` (blocked table), 4 already stored, 1 not in the live capture (`res_partner_bank.account_type`). |
+| Tax-blocked | `account_payment_withholding_line` and 11 `account_tax` columns at tier 9 and below, plus `l10n_ar_partner_tax` and `l10n_gr_edi_preferred_classification` in deferred addons. | Skipped. | The tax-configuration rule text was not found, so the rule is neither applied nor guessed. Status: blocked. |
+| Tier 10 and above | 179 addons, 72 reported tables, 1,109 report rows, including `l10n_vn`, `l10n_vn_edi_viettel`, `l10n_in`, `l10n_br`, `l10n_ar`. | Deferred. | `t10_` sorts before `t1_` in migration names; waiting for the tier-number decision (open since S2). Status: deferred, not rejected. Vietnam has no stored data in this slice because both of its addons are tier 10 and above. |
+| Priority countries | Vietnam, China, United Kingdom, United States. | China (`l10n_cn`) and United States (`l10n_us`, `l10n_us_account`) mapped. United Kingdom (`l10n_uk`) owns no stored column. Vietnam deferred (tier 10). | Implemented as stated; Vietnam is not covered yet. English-language support is language data, not part of this slice. |
+| Charts of accounts, taxes, fiscal positions | XML data loaded per module. | Deployment data. Not stored by this slice. | Decision, not implemented. No loader exists. |
+| Scalar names | Column names such as `l10n_au_trading_name`. | Prisma fields are named like the column (`l10n_au_trading_name`), because the repository naming guard turns `l10nAu...` into `l_10n_au_...`. | Implemented. Columns keep their Odoo names. Differs from camelCase field naming elsewhere. |
+| `l10n_latam_check` index | `UniqueIndex('(name, payment_method_line_id) WHERE outstanding_line_id IS NOT NULL')`. | Same partial unique index. | Implemented. Not covered by an insert test (needs payment rows). |
+| Selections | Closed selections `issue_state`, `voucher_type`, `tax_rate`, `l10n_us_bank_account_type`, `withhold`, `l10n_cn_differential_taxation_method`. | 6 CHECKs, plus 1 jsonb object check on the translated `l10n_tr_tax_office.name`. | Implemented. Tested for `tax_rate` and `l10n_tr_tax_office.name`. |
+| Property columns | `l10n_tr_default_sales_return_account_id` on `product.template` is company-dependent (`jsonb` in the capture). | `jsonb` without a foreign key. | Implemented as captured. Not verified against a reference database. |
+| ORM-only constraints | `@api.constrains` on `l10n_latam_check`, `l10n_cn_balance_deduction`, `l10n_id_qris_transaction`. | Not ported. | Not implemented; invalid combinations can be stored. |
+| Behavior | Tax computation, e-invoicing, QR payments, identifier validation, report layouts. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

@@ -1,0 +1,7 @@
+// Sidecar for `account_move` columns declared by addon `l10n_ke` (ADR 0006).
+model AccountMoveL10nKe {
+  accountMoveId             BigInt      @id @map("account_move_id")
+  accountMove               AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ke_wh_certificate_date   DateTime?   @db.Date @map("l10n_ke_wh_certificate_date")
+  l10n_ke_wh_certificate_number String?     @map("l10n_ke_wh_certificate_number")
+}

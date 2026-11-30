@@ -1,0 +1,6 @@
+// Sidecar for `res_company` columns declared by addon `l10n_gcc_invoice` (ADR 0006).
+model CompanyL10nGccInvoice {
+  companyId                  BigInt   @id @map("company_id")
+  company                    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gcc_dual_language_invoice Boolean? @map("l10n_gcc_dual_language_invoice")
+}

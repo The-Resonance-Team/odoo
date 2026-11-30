@@ -35,3 +35,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [Stock](schema-stock-map.md)
 - [Kernel and platform (slice S1)](schema-kernel-platform-map.md)
 - [Communication platform (slice S2)](schema-communication-platform-map.md)
+- [Product catalog (slice S3)](schema-product-catalog-map.md)

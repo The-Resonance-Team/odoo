@@ -35,6 +35,12 @@ model View {
   viewPortal                              ViewPortal?
   mailMessageMailTrackings                MailMessageMailTracking[]
 
+  websiteConfiguratorFeatures WebsiteConfiguratorFeature[]
+  websiteControllerPageRecordViews WebsiteControllerPage[] @relation("WebsiteControllerPage_recordViewId")
+  websiteControllerPageViews WebsiteControllerPage[] @relation("WebsiteControllerPage_viewId")
+  websitePages WebsitePage[]
+  viewWebsite ViewWebsite?
+
   @@index([modelName])
   @@index([key], where: raw("key IS NOT NULL"))
   @@index([inheritId])

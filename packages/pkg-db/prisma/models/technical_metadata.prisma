@@ -40,6 +40,10 @@ model ModelMetadata {
 
   gamificationGoalDefinitions GamificationGoalDefinition[]
 
+  mailingFilters MailingFilter[]
+  mailingMailings MailingMailing[]
+  modelMetadataWebsite ModelMetadataWebsite?
+
   @@index([state])
 }
 
@@ -114,6 +118,9 @@ model ModelFieldMetadata {
   gamificationGoalDefinitionBatchDistinctiveFieldRels GamificationGoalDefinition[] @relation("GamificationGoalDefinition_batchDistinctiveField")
   gamificationGoalDefinitionFieldDates GamificationGoalDefinition[] @relation("GamificationGoalDefinition_fieldDateId")
   gamificationGoalDefinitionFields GamificationGoalDefinition[] @relation("GamificationGoalDefinition_fieldId")
+
+  modelMetadataWebsites ModelMetadataWebsite[]
+  modelFieldMetadataWebsite ModelFieldMetadataWebsite?
 
   @@unique([technicalModelName, name])
   @@index([modelId])

@@ -1,0 +1,453 @@
+// `hr.department` (table `hr_department`).
+model HrDepartment {
+  id                                 BigInt                              @id @default(autoincrement())
+  active                             Boolean?
+  color                              Int?
+  companyId                          BigInt?                             @map("company_id")
+  company                            Company?                            @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  managerId                          BigInt?                             @map("manager_id")
+  manager                            HrEmployee?                         @relation(fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  masterDepartmentId                 BigInt?                             @map("master_department_id")
+  masterDepartment                   HrDepartment?                       @relation("HrDepartment_masterDepartmentId", fields: [masterDepartmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                               Json                                 // translated
+  note                               String?
+  parentId                           BigInt?                             @map("parent_id")
+  parent                             HrDepartment?                       @relation("HrDepartment_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentPath                         String?                             @map("parent_path")
+  createdAt                          DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  hrDepartmentMasterDepartments      HrDepartment[]                      @relation("HrDepartment_masterDepartmentId")
+  hrDepartmentParents                HrDepartment[]                      @relation("HrDepartment_parentId")
+  hrJobs                             HrJob[]
+  hrVersions                         HrVersion[]
+  hrExpenses                         HrExpense[]
+  hrApplicants                       HrApplicant[]
+  hrResumeLines                      HrResumeLine[]
+  discussChannelHrDepartments        DiscussChannelHrDepartment[]
+  accountAnalyticLineHrTimesheets    AccountAnalyticLineHrTimesheet[]
+  maintenanceEquipmentHrMaintenances MaintenanceEquipmentHrMaintenance[]
+  mailActivityPlanHrs                MailActivityPlanHr[]
+
+  @@index([companyId])
+  @@index([managerId])
+  @@index([masterDepartmentId])
+  @@index([parentId])
+  @@index([parentPath])
+}
+
+// `hr.departure.reason` (table `hr_departure_reason`).
+model HrDepartureReason {
+  id                   BigInt                @id @default(autoincrement())
+  active               Boolean?
+  countryId            BigInt?               @map("country_id")
+  country              Country?              @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                 Json                   // translated
+  sequence             Int?
+  createdAt            DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  hrEmployeeDepartures HrEmployeeDeparture[]
+
+  @@index([countryId])
+}
+
+// `hr.employee` (table `hr_employee`).
+model HrEmployee {
+  id                                       BigInt                                @id @default(autoincrement())
+  active                                   Boolean?
+  additionalNote                           String?                               @map("additional_note")
+  barcode                                  String?
+  birthday                                 DateTime?                             @db.Date
+  birthdayMonth                            String?                               @map("birthday_month") // closed selection, CHECK in the migration
+  birthdayPublicDisplay                    Boolean?                              @map("birthday_public_display")
+  certificate                              String?                                // open selection (extended by selection_add, or values built in code): no CHECK
+  coachId                                  BigInt?                               @map("coach_id")
+  coach                                    HrEmployee?                           @relation("HrEmployee_coachId", fields: [coachId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color                                    Int?
+  companyId                                BigInt                                @map("company_id")
+  company                                  Company                               @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  contractTemplateId                       BigInt?                               @map("contract_template_id")
+  contractTemplate                         HrVersion?                            @relation("HrEmployee_contractTemplateId", fields: [contractTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryOfBirth                           BigInt?                               @map("country_of_birth")
+  countryOfBirthRel                        Country?                              @relation(fields: [countryOfBirth], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currentVersionId                         BigInt?                               @map("current_version_id")
+  currentVersion                           HrVersion?                            @relation("HrEmployee_currentVersionId", fields: [currentVersionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  drivingLicenseName                       String?                               @map("driving_license_name")
+  emergencyContact                         String?                               @map("emergency_contact")
+  emergencyPhone                           String?                               @map("emergency_phone")
+  employeeProperties                       Json?                                 @map("employee_properties")
+  firstContractDate                        DateTime?                             @db.Date @map("first_contract_date")
+  fridayLocationId                         BigInt?                               @map("friday_location_id")
+  fridayLocation                           HrWorkLocation?                       @relation("HrEmployee_fridayLocationId", fields: [fridayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  hourlyCost                               Decimal?                              @db.Decimal @map("hourly_cost")
+  idCardName                               String?                               @map("id_card_name")
+  lang                                     String?                                // open selection (extended by selection_add, or values built in code): no CHECK
+  legalName                                String?                               @map("legal_name")
+  messageMainAttachmentId                  BigInt?                               @map("message_main_attachment_id")
+  messageMainAttachment                    Attachment?                           @relation(fields: [messageMainAttachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mobilePhone                              String?                               @map("mobile_phone")
+  mondayLocationId                         BigInt?                               @map("monday_location_id")
+  mondayLocation                           HrWorkLocation?                       @relation("HrEmployee_mondayLocationId", fields: [mondayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                     String?
+  parentId                                 BigInt?                               @map("parent_id")
+  parent                                   HrEmployee?                           @relation("HrEmployee_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  permitNo                                 String?                               @map("permit_no")
+  pin                                      String?
+  placeOfBirth                             String?                               @map("place_of_birth")
+  privateEmail                             String?                               @map("private_email")
+  privatePhone                             String?                               @map("private_phone")
+  resourceId                               BigInt                                @map("resource_id")
+  resource                                 ResourceResource                      @relation(fields: [resourceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  salaryDistribution                       Json?                                 @map("salary_distribution")
+  saturdayLocationId                       BigInt?                               @map("saturday_location_id")
+  saturdayLocation                         HrWorkLocation?                       @relation("HrEmployee_saturdayLocationId", fields: [saturdayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  studyField                               String?                               @map("study_field")
+  sundayLocationId                         BigInt?                               @map("sunday_location_id")
+  sundayLocation                           HrWorkLocation?                       @relation("HrEmployee_sundayLocationId", fields: [sundayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  thursdayLocationId                       BigInt?                               @map("thursday_location_id")
+  thursdayLocation                         HrWorkLocation?                       @relation("HrEmployee_thursdayLocationId", fields: [thursdayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  todayLocationName                        String?                               @map("today_location_name")
+  tuesdayLocationId                        BigInt?                               @map("tuesday_location_id")
+  tuesdayLocation                          HrWorkLocation?                       @relation("HrEmployee_tuesdayLocationId", fields: [tuesdayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                                   BigInt?                               @map("user_id")
+  user                                     User?                                 @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  visaExpire                               DateTime?                             @db.Date @map("visa_expire")
+  visaNo                                   String?                               @map("visa_no")
+  wednesdayLocationId                      BigInt?                               @map("wednesday_location_id")
+  wednesdayLocation                        HrWorkLocation?                       @relation("HrEmployee_wednesdayLocationId", fields: [wednesdayLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workContactId                            BigInt?                               @map("work_contact_id")
+  workContact                              Partner?                              @relation(fields: [workContactId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workEmail                                String?                               @map("work_email")
+  workPermitExpirationDate                 DateTime?                             @db.Date @map("work_permit_expiration_date")
+  workPermitScheduledActivity              Boolean?                              @map("work_permit_scheduled_activity")
+  workPhone                                String?                               @map("work_phone")
+  createdAt                                DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                                DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  hrDepartments                            HrDepartment[]
+  hrEmployeeCoaches                        HrEmployee[]                          @relation("HrEmployee_coachId")
+  hrEmployeeParents                        HrEmployee[]                          @relation("HrEmployee_parentId")
+  hrEmployeeDepartures                     HrEmployeeDeparture[]
+  hrEmployeeLocations                      HrEmployeeLocation[]
+  hrJobs                                   HrJob[]
+  hrVersionEmployees                       HrVersion[]                           @relation("HrVersion_employeeId")
+  hrUserWorkEntryEmployees                 HrUserWorkEntryEmployee[]
+  hrExpenses                               HrExpense[]
+  hrApplicantEmployees                     HrApplicant[]                         @relation("HrApplicant_employeeId")
+  hrApplicantRecruiters                    HrApplicant[]                         @relation("HrApplicant_recruiterId")
+  hrEmployeeSkills                         HrEmployeeSkill[]
+  hrResumeLines                            HrResumeLine[]
+  accountAnalyticLineCalendarEmployees     AccountAnalyticLineCalendarEmployee[]
+  employeeBankAccounts                     EmployeeBankAccount[]
+  employeeCategories                       EmployeeCategory[]
+  jobFavoriteRecruiters                    JobFavoriteRecruiter[]
+  hrEmployeeHrSkills                       HrEmployeeHrSkill[]
+  accountAnalyticLineHrTimesheetEmployees  AccountAnalyticLineHrTimesheet[]      @relation("AccountAnalyticLineHrTimesheet_employeeId")
+  accountAnalyticLineHrTimesheetManagers   AccountAnalyticLineHrTimesheet[]      @relation("AccountAnalyticLineHrTimesheet_managerId")
+  maintenanceEquipmentHrMaintenances       MaintenanceEquipmentHrMaintenance[]
+  maintenanceRequestHrMaintenances         MaintenanceRequestHrMaintenance[]
+  fleetVehicleHrFleetDriverEmployees       FleetVehicleHrFleet[]                 @relation("FleetVehicleHrFleet_driverEmployeeId")
+  fleetVehicleHrFleetFutureDriverEmployees FleetVehicleHrFleet[]                 @relation("FleetVehicleHrFleet_futureDriverEmployeeId")
+  fleetVehicleAssignationLogHrFleets       FleetVehicleAssignationLogHrFleet[]
+  fleetVehicleLogServicesHrFleets          FleetVehicleLogServicesHrFleet[]
+  gamificationBadgeUserHrGamifications     GamificationBadgeUserHrGamification[]
+  hrEmployeeHrWorkEntry                    HrEmployeeHrWorkEntry?
+  hrEmployeeHrExpense                      HrEmployeeHrExpense?
+  hrJobHrRecruitments                      HrJobHrRecruitment[]
+
+  @@unique([barcode], map: "hr_employee__barcode_uniq")
+  @@unique([userId, companyId], map: "hr_employee__user_uniq")
+  @@index([coachId])
+  @@index([companyId])
+  @@index([contractTemplateId])
+  @@index([countryOfBirth])
+  @@index([currentVersionId])
+  @@index([fridayLocationId])
+  @@index([messageMainAttachmentId])
+  @@index([mondayLocationId])
+  @@index([parentId])
+  @@index([resourceId])
+  @@index([saturdayLocationId])
+  @@index([sundayLocationId])
+  @@index([thursdayLocationId])
+  @@index([tuesdayLocationId])
+  @@index([wednesdayLocationId])
+  @@index([workContactId])
+}
+
+// `hr.employee.category` (table `hr_employee_category`).
+model HrEmployeeCategory {
+  id                 BigInt             @id @default(autoincrement())
+  color              Int?
+  name               String
+  createdAt          DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  employeeCategories EmployeeCategory[]
+
+  @@unique([name], map: "hr_employee_category__name_uniq")
+}
+
+// `hr.employee.departure` (table `hr_employee_departure`).
+model HrEmployeeDeparture {
+  id                   BigInt            @id @default(autoincrement())
+  actionDate           DateTime?         @db.Date @map("action_date")
+  applyDate            DateTime?         @db.Date @map("apply_date")
+  departureDate        DateTime?         @db.Date @map("departure_date")
+  departureDescription String?           @map("departure_description")
+  departureReasonId    BigInt            @map("departure_reason_id")
+  departureReason      HrDepartureReason @relation(fields: [departureReasonId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  dismissalDate        DateTime          @db.Date @map("dismissal_date")
+  employeeId           BigInt            @map("employee_id")
+  employee             HrEmployee        @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lastContractDateEnd  DateTime?         @db.Date @map("last_contract_date_end")
+  createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  hrVersions           HrVersion[]
+
+  @@index([departureReasonId])
+  @@index([employeeId])
+}
+
+// `hr.employee.location` (table `hr_employee_location`).
+model HrEmployeeLocation {
+  id             BigInt         @id @default(autoincrement())
+  date           DateTime?      @db.Date
+  employeeId     BigInt         @map("employee_id")
+  employee       HrEmployee     @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workLocationId BigInt         @map("work_location_id")
+  workLocation   HrWorkLocation @relation(fields: [workLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt      DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([employeeId, date], map: "hr_employee_location__uniq_exceptional_per_day")
+  @@index([workLocationId])
+}
+
+// `hr.employee.type` (table `hr_employee_type`).
+model HrEmployeeType {
+  id         BigInt      @id @default(autoincrement())
+  code       String?
+  companyId  BigInt?     @map("company_id")
+  company    Company?    @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId  BigInt?     @map("country_id")
+  country    Country?    @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name       Json         // translated
+  sequence   Int?
+  createdAt  DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  hrJobs     HrJob[]
+  hrVersions HrVersion[]
+
+  @@index([companyId])
+  @@index([countryId])
+}
+
+// `hr.job` (table `hr_job`).
+model HrJob {
+  id                                     BigInt                                  @id @default(autoincrement())
+  active                                 Boolean?
+  companyId                              BigInt                                  @map("company_id")
+  company                                Company                                 @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  departmentId                           BigInt?                                 @map("department_id")
+  department                             HrDepartment?                           @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                            Json?                                    // translated
+  employeeTypeId                         BigInt?                                 @map("employee_type_id")
+  employeeType                           HrEmployeeType?                         @relation(fields: [employeeTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                   Json                                     // translated
+  noOfRecruitment                        Int?                                    @map("no_of_recruitment")
+  recruiterId                            BigInt?                                 @map("recruiter_id")
+  recruiter                              HrEmployee?                             @relation(fields: [recruiterId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  requirements                           String?
+  sequence                               Int?
+  createdAt                              DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                              DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  hrVersions                             HrVersion[]
+  hrApplicants                           HrApplicant[]
+  hrRecruitmentSources                   HrRecruitmentSource[]
+  hrJobSkills                            HrJobSkill[]
+  hrExpenseProductJobPositionLimitHrJobs HrExpenseProductJobPositionLimitHrJob[]
+  hrJobExtendedInterviewerResUserses     HrJobExtendedInterviewerResUsers[]
+  hrJobHrJobTags                         HrJobHrJobTag[]
+  hrJobHrRecruitmentStages               HrJobHrRecruitmentStage[]
+  hrJobResUserses                        HrJobResUsers[]
+  jobFavoriteRecruiters                  JobFavoriteRecruiter[]
+  hrJobHrSkills                          HrJobHrSkill[]
+  hrJobHrRecruitment                     HrJobHrRecruitment?
+
+  @@unique([name, companyId, departmentId], map: "hr_job__name_company_uniq")
+  @@index([companyId])
+  @@index([departmentId])
+  @@index([employeeTypeId])
+  @@index([recruiterId])
+}
+
+// `hr.payroll.structure.type` (table `hr_payroll_structure_type`).
+model HrPayrollStructureType {
+  id                        BigInt            @id @default(autoincrement())
+  countryId                 BigInt?           @map("country_id")
+  country                   Country?          @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultResourceCalendarId BigInt?           @map("default_resource_calendar_id")
+  defaultResourceCalendar   ResourceCalendar? @relation(fields: [defaultResourceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                      String?
+  createdAt                 DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  hrVersions                HrVersion[]
+
+  @@index([countryId])
+  @@index([defaultResourceCalendarId])
+}
+
+// `hr.version` (table `hr_version`).
+model HrVersion {
+  id                          BigInt                      @id @default(autoincrement())
+  active                      Boolean?
+  addressId                   BigInt?                     @map("address_id")
+  address                     Partner?                    @relation(fields: [addressId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  children                    Int?
+  companyId                   BigInt?                     @map("company_id")
+  company                     Company?                    @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  contractDateEnd             DateTime?                   @db.Date @map("contract_date_end")
+  contractDateStart           DateTime?                   @db.Date @map("contract_date_start")
+  contractTemplateId          BigInt?                     @map("contract_template_id")
+  contractTemplate            HrVersion?                  @relation("HrVersion_contractTemplateId", fields: [contractTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId                   BigInt?                     @map("country_id")
+  country                     Country?                    @relation("HrVersion_countryId", fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateVersion                 DateTime                    @db.Date @map("date_version")
+  departmentId                BigInt?                     @map("department_id")
+  department                  HrDepartment?               @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  departureId                 BigInt?                     @map("departure_id")
+  departure                   HrEmployeeDeparture?        @relation(fields: [departureId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  distanceHomeWork            Int?                        @map("distance_home_work")
+  distanceHomeWorkUnit        String                      @map("distance_home_work_unit") // closed selection, CHECK in the migration
+  employeeId                  BigInt?                     @map("employee_id")
+  employee                    HrEmployee?                 @relation("HrVersion_employeeId", fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  employeeTypeId              BigInt?                     @map("employee_type_id")
+  employeeType                HrEmployeeType?             @relation(fields: [employeeTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fixedTerm                   Boolean?                    @map("fixed_term")
+  hrResponsibleId             BigInt                      @map("hr_responsible_id")
+  hrResponsible               User                        @relation("HrVersion_hrResponsibleId", fields: [hrResponsibleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  identificationId            String?                     @map("identification_id")
+  isCustomJobTitle            Boolean?                    @map("is_custom_job_title")
+  jobId                       BigInt?                     @map("job_id")
+  job                         HrJob?                      @relation(fields: [jobId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  jobTitle                    String?                     @map("job_title")
+  kmHomeWork                  Int?                        @map("km_home_work")
+  lastModifiedDate            DateTime                    @db.Timestamptz(6) @map("last_modified_date")
+  lastModifiedUid             BigInt                      @map("last_modified_uid")
+  lastModifiedUidRel          User                        @relation("HrVersion_lastModifiedUid", fields: [lastModifiedUid], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  marital                     String                       // open selection (extended by selection_add, or values built in code): no CHECK
+  name                        String?
+  passportExpirationDate      DateTime?                   @db.Date @map("passport_expiration_date")
+  passportId                  String?                     @map("passport_id")
+  privateCity                 String?                     @map("private_city")
+  privateCountryId            BigInt?                     @map("private_country_id")
+  privateCountry              Country?                    @relation("HrVersion_privateCountryId", fields: [privateCountryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  privateStateId              BigInt?                     @map("private_state_id")
+  privateState                CountryRegion?              @relation(fields: [privateStateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  privateStreet               String?                     @map("private_street")
+  privateStreet2              String?                     @map("private_street_2")
+  privateZip                  String?                     @map("private_zip")
+  resourceCalendarId          BigInt                      @map("resource_calendar_id")
+  resourceCalendar            ResourceCalendar            @relation(fields: [resourceCalendarId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sex                         String?                      // closed selection, CHECK in the migration
+  spouseBirthdate             DateTime?                   @db.Date @map("spouse_birthdate")
+  spouseCompleteName          String?                     @map("spouse_complete_name")
+  structureTypeId             BigInt?                     @map("structure_type_id")
+  structureType               HrPayrollStructureType?     @relation(fields: [structureTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  trialDateEnd                DateTime?                   @db.Date @map("trial_date_end")
+  tz                          String                       // open selection (extended by selection_add, or values built in code): no CHECK
+  wage                        Decimal?                    @db.Decimal
+  workLocationId              BigInt?                     @map("work_location_id")
+  workLocation                HrWorkLocation?             @relation(fields: [workLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                   DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  hrEmployeeContractTemplates HrEmployee[]                @relation("HrEmployee_contractTemplateId")
+  hrEmployeeCurrentVersions   HrEmployee[]                @relation("HrEmployee_currentVersionId")
+  hrVersionContractTemplates  HrVersion[]                 @relation("HrVersion_contractTemplateId")
+  hrVersionHrAddressExtended  HrVersionHrAddressExtended?
+
+  @@unique([employeeId, dateVersion], where: raw("active = TRUE AND employee_id IS NOT NULL"), map: "hr_version__check_unique_date_version")
+  @@index([addressId])
+  @@index([companyId])
+  @@index([contractTemplateId])
+  @@index([countryId])
+  @@index([departmentId])
+  @@index([departureId])
+  @@index([employeeTypeId])
+  @@index([hrResponsibleId])
+  @@index([jobId])
+  @@index([lastModifiedUid])
+  @@index([privateCountryId])
+  @@index([privateStateId])
+  @@index([resourceCalendarId])
+  @@index([structureTypeId])
+  @@index([workLocationId])
+}
+
+// `hr.work.location` (table `hr_work_location`).
+model HrWorkLocation {
+  id                           BigInt               @id @default(autoincrement())
+  active                       Boolean?
+  addressId                    BigInt?              @map("address_id")
+  address                      Partner?             @relation(fields: [addressId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                    BigInt               @map("company_id")
+  company                      Company              @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationNumber               String?              @map("location_number")
+  locationType                 String               @map("location_type") // closed selection, CHECK in the migration
+  name                         String
+  createdAt                    DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  hrEmployeeFridayLocations    HrEmployee[]         @relation("HrEmployee_fridayLocationId")
+  hrEmployeeMondayLocations    HrEmployee[]         @relation("HrEmployee_mondayLocationId")
+  hrEmployeeSaturdayLocations  HrEmployee[]         @relation("HrEmployee_saturdayLocationId")
+  hrEmployeeSundayLocations    HrEmployee[]         @relation("HrEmployee_sundayLocationId")
+  hrEmployeeThursdayLocations  HrEmployee[]         @relation("HrEmployee_thursdayLocationId")
+  hrEmployeeTuesdayLocations   HrEmployee[]         @relation("HrEmployee_tuesdayLocationId")
+  hrEmployeeWednesdayLocations HrEmployee[]         @relation("HrEmployee_wednesdayLocationId")
+  hrEmployeeLocations          HrEmployeeLocation[]
+  hrVersions                   HrVersion[]
+
+  @@index([addressId])
+  @@index([companyId])
+}
+
+// Odoo relation table `discuss_channel_hr_department_rel` (discuss_channel_id -> discuss.channel, hr_department_id -> hr.department).
+model DiscussChannelHrDepartment {
+  discussChannelId BigInt         @map("discuss_channel_id")
+  discussChannel   DiscussChannel @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrDepartmentId   BigInt         @map("hr_department_id")
+  hrDepartment     HrDepartment   @relation(fields: [hrDepartmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussChannelId, hrDepartmentId])
+  @@index([hrDepartmentId, discussChannelId])
+}
+
+// Odoo relation table `employee_bank_account_rel` (employee_id -> hr.employee, bank_account_id -> res.partner.bank).
+model EmployeeBankAccount {
+  employeeId    BigInt             @map("employee_id")
+  employee      HrEmployee         @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bankAccountId BigInt             @map("bank_account_id")
+  bankAccount   PartnerBankAccount @relation(fields: [bankAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([employeeId, bankAccountId])
+  @@index([bankAccountId, employeeId])
+}
+
+// Odoo relation table `employee_category_rel` (employee_id -> hr.employee, category_id -> hr.employee.category).
+model EmployeeCategory {
+  employeeId BigInt             @map("employee_id")
+  employee   HrEmployee         @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  categoryId BigInt             @map("category_id")
+  category   HrEmployeeCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([employeeId, categoryId])
+  @@index([categoryId, employeeId])
+}

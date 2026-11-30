@@ -38,6 +38,15 @@ model Country {
   imLivechatChannelCountries ImLivechatChannelCountry[]
   discussChannelImLivechats DiscussChannelImLivechat[]
 
+  hrDepartureReasons HrDepartureReason[]
+  hrEmployees HrEmployee[]
+  hrEmployeeTypes HrEmployeeType[]
+  hrPayrollStructureTypes HrPayrollStructureType[]
+  hrVersionCountries HrVersion[] @relation("HrVersion_countryId")
+  hrVersionPrivateCountries HrVersion[] @relation("HrVersion_privateCountryId")
+  hrTimeRules HrTimeRule[]
+  hrWorkEntryTypes HrWorkEntryType[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -60,6 +69,8 @@ model CountryRegion {
   countryGroupRegions CountryGroupRegion[]
 
   crmLeads CrmLead[]
+
+  hrVersions HrVersion[]
 
   @@unique([countryId, code])
 }
@@ -111,6 +122,10 @@ model Currency {
   posPayments PosPayment[]
   loyaltyPrograms LoyaltyProgram[]
   posPaymentMethodResCurrencies PosPaymentMethodResCurrency[]
+
+  hrExpenses HrExpense[]
+  lunchCashmoves LunchCashmove[]
+  lunchOrders LunchOrder[]
 }
 
 model CurrencyRate {

@@ -37,6 +37,9 @@ model MaintenanceEquipment {
   maintenanceRequests                  MaintenanceRequest[]
   maintenanceEquipmentStockMaintenance MaintenanceEquipmentStockMaintenance?
 
+  maintenanceEquipmentFleetMaintenance MaintenanceEquipmentFleetMaintenance?
+  maintenanceEquipmentHrMaintenance MaintenanceEquipmentHrMaintenance?
+
   @@unique([serialNo], map: "maintenance_equipment__serial_no")
   @@index([categoryId])
   @@index([ownerUserId])
@@ -104,6 +107,8 @@ model MaintenanceRequest {
   updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
 
   maintenanceRequestResUserses MaintenanceRequestResUsers[]
+
+  maintenanceRequestHrMaintenance MaintenanceRequestHrMaintenance?
 
   @@index([categoryId])
   @@index([companyId])

@@ -1,0 +1,342 @@
+// `fleet.service.type` (table `fleet_service_type`).
+model FleetServiceType {
+  id                                       BigInt                                    @id @default(autoincrement())
+  category                                 String                                     // closed selection, CHECK in the migration
+  companyId                                BigInt?                                   @map("company_id")
+  company                                  Company?                                  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                     Json                                       // translated
+  createdAt                                DateTime?                                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                                DateTime?                                 @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicleLogContracts                 FleetVehicleLogContract[]
+  fleetVehicleLogServiceses                FleetVehicleLogServices[]
+  fleetServiceTypeFleetVehicleLogContracts FleetServiceTypeFleetVehicleLogContract[]
+
+  @@index([companyId])
+}
+
+// `fleet.vehicle` (table `fleet_vehicle`).
+model FleetVehicle {
+  id                                    BigInt                                 @id @default(autoincrement())
+  acquisitionDate                       DateTime?                              @db.Date @map("acquisition_date")
+  active                                Boolean?
+  brandId                               BigInt?                                @map("brand_id")
+  brand                                 FleetVehicleModelBrand?                @relation(fields: [brandId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  carValue                              Float?                                 @map("car_value")
+  categoryId                            BigInt?                                @map("category_id")
+  category                              FleetVehicleModelCategory?             @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  co2                                   Float?
+  co2EmissionUnit                       String                                 @map("co2_emission_unit") // closed selection, CHECK in the migration
+  co2Standard                           String?                                @map("co2_standard")
+  color                                 String?
+  companyId                             BigInt?                                @map("company_id")
+  company                               Company?                               @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  contractDateStart                     DateTime?                              @db.Date @map("contract_date_start")
+  description                           String?
+  doors                                 Int?
+  driverId                              BigInt?                                @map("driver_id")
+  driver                                Partner?                               @relation("FleetVehicle_driverId", fields: [driverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  electricAssistance                    Boolean?                               @map("electric_assistance")
+  frameSize                             Float?                                 @map("frame_size")
+  frameType                             String?                                @map("frame_type") // closed selection, CHECK in the migration
+  fuelType                              String?                                @map("fuel_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  futureDriverId                        BigInt?                                @map("future_driver_id")
+  futureDriver                          Partner?                               @relation("FleetVehicle_futureDriverId", fields: [futureDriverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  horsepower                            Float?
+  licensePlate                          String?                                @map("license_plate")
+  location                              String?
+  managerId                             BigInt?                                @map("manager_id")
+  manager                               User?                                  @relation(fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  modelId                               BigInt?                                @map("model_id")
+  model                                 FleetVehicleModel?                     @relation(fields: [modelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  modelYear                             String?                                @map("model_year") // open selection (extended by selection_add, or values built in code): no CHECK
+  name                                  String?
+  netCarValue                           Float?                                 @map("net_car_value")
+  nextAssignationDate                   DateTime?                              @db.Date @map("next_assignation_date")
+  odometerUnit                          String                                 @map("odometer_unit") // closed selection, CHECK in the migration
+  orderDate                             DateTime?                              @db.Date @map("order_date")
+  planToChangeVehicle                   Boolean?                               @map("plan_to_change_vehicle")
+  power                                 Float?
+  powerUnit                             String                                 @map("power_unit") // closed selection, CHECK in the migration
+  rangeUnit                             String                                 @map("range_unit") // closed selection, CHECK in the migration
+  residualValue                         Float?                                 @map("residual_value")
+  seats                                 Int?
+  stateId                               BigInt?                                @map("state_id")
+  state                                 FleetVehicleState?                     @relation(fields: [stateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  trailerHook                           Boolean?                               @map("trailer_hook")
+  transmission                          String?                                 // closed selection, CHECK in the migration
+  vehicleProperties                     Json?                                  @map("vehicle_properties")
+  vehicleRange                          Int?                                   @map("vehicle_range")
+  vinSn                                 String?                                @map("vin_sn")
+  writeOffDate                          DateTime?                              @db.Date @map("write_off_date")
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicleAssignationLogs           FleetVehicleAssignationLog[]
+  fleetVehicleLogContracts              FleetVehicleLogContract[]
+  fleetVehicleLogServiceses             FleetVehicleLogServices[]
+  fleetVehicleOdometers                 FleetVehicleOdometer[]
+  fleetVehicleVehicleTags               FleetVehicleVehicleTag[]
+  accountMoveLineAccountFleets          AccountMoveLineAccountFleet[]
+  maintenanceEquipmentFleetMaintenances MaintenanceEquipmentFleetMaintenance[]
+  stockPickingBatchStockFleets          StockPickingBatchStockFleet[]
+  fleetVehicleHrFleet                   FleetVehicleHrFleet?
+
+  @@unique([licensePlate], map: "fleet_vehicle__unique_license_plate")
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([companyId])
+  @@index([driverId])
+  @@index([futureDriverId])
+  @@index([managerId])
+  @@index([modelId])
+  @@index([stateId])
+}
+
+// `fleet.vehicle.assignation.log` (table `fleet_vehicle_assignation_log`).
+model FleetVehicleAssignationLog {
+  id                                BigInt                             @id @default(autoincrement())
+  dateEnd                           DateTime?                          @db.Date @map("date_end")
+  dateStart                         DateTime?                          @db.Date @map("date_start")
+  driverId                          BigInt                             @map("driver_id")
+  driver                            Partner                            @relation(fields: [driverId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  vehicleId                         BigInt                             @map("vehicle_id")
+  vehicle                           FleetVehicle                       @relation(fields: [vehicleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                         DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicleAssignationLogHrFleet FleetVehicleAssignationLogHrFleet?
+
+  @@index([driverId])
+  @@index([vehicleId])
+}
+
+// `fleet.vehicle.log.contract` (table `fleet_vehicle_log_contract`).
+model FleetVehicleLogContract {
+  id                                       BigInt                                    @id @default(autoincrement())
+  active                                   Boolean?
+  amount                                   Decimal?                                  @db.Decimal
+  companyId                                BigInt?                                   @map("company_id")
+  company                                  Company?                                  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  costFrequency                            String                                    @map("cost_frequency") // closed selection, CHECK in the migration
+  costGenerated                            Decimal?                                  @db.Decimal @map("cost_generated")
+  costSubtypeId                            BigInt?                                   @map("cost_subtype_id")
+  costSubtype                              FleetServiceType?                         @relation(fields: [costSubtypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date                                     DateTime?                                 @db.Date
+  expirationDate                           DateTime?                                 @db.Date @map("expiration_date")
+  insRef                                   String?                                   @map("ins_ref")
+  insurerId                                BigInt?                                   @map("insurer_id")
+  insurer                                  Partner?                                  @relation(fields: [insurerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                     String?
+  notes                                    String?
+  startDate                                DateTime?                                 @db.Date @map("start_date")
+  state                                    String?                                    // closed selection, CHECK in the migration
+  userId                                   BigInt?                                   @map("user_id")
+  user                                     User?                                     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  vehicleId                                BigInt                                    @map("vehicle_id")
+  vehicle                                  FleetVehicle                              @relation(fields: [vehicleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                                DateTime?                                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                                DateTime?                                 @map("updated_at") @db.Timestamptz(6)
+
+  fleetServiceTypeFleetVehicleLogContracts FleetServiceTypeFleetVehicleLogContract[]
+
+  @@index([companyId])
+  @@index([costSubtypeId])
+  @@index([insurerId])
+  @@index([userId])
+  @@index([vehicleId])
+}
+
+// `fleet.vehicle.log.services` (table `fleet_vehicle_log_services`).
+model FleetVehicleLogServices {
+  id                                  BigInt                               @id @default(autoincrement())
+  active                              Boolean?
+  amount                              Decimal?                             @db.Decimal
+  brandId                             BigInt?                              @map("brand_id")
+  brand                               FleetVehicleModelBrand?              @relation(fields: [brandId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                           BigInt?                              @map("company_id")
+  company                             Company?                             @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateFrom                            DateTime?                            @db.Date @map("date_from")
+  dateTo                              DateTime?                            @db.Date @map("date_to")
+  description                         String?
+  invRef                              String?                              @map("inv_ref")
+  managerId                           BigInt?                              @map("manager_id")
+  manager                             User?                                @relation(fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  modelId                             BigInt?                              @map("model_id")
+  model                               FleetVehicleModel?                   @relation(fields: [modelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  notes                               String?
+  odometerId                          BigInt?                              @map("odometer_id")
+  odometer                            FleetVehicleOdometer?                @relation(fields: [odometerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  purchaserId                         BigInt?                              @map("purchaser_id")
+  purchaser                           Partner?                             @relation("FleetVehicleLogServices_purchaserId", fields: [purchaserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  serviceTypeId                       BigInt                               @map("service_type_id")
+  serviceType                         FleetServiceType                     @relation(fields: [serviceTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  state                               String?                               // closed selection, CHECK in the migration
+  vehicleId                           BigInt                               @map("vehicle_id")
+  vehicle                             FleetVehicle                         @relation(fields: [vehicleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  vendorId                            BigInt?                              @map("vendor_id")
+  vendor                              Partner?                             @relation("FleetVehicleLogServices_vendorId", fields: [vendorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicleLogServicesAccountFleet FleetVehicleLogServicesAccountFleet?
+  fleetVehicleLogServicesHrFleet      FleetVehicleLogServicesHrFleet?
+
+  @@index([brandId])
+  @@index([companyId])
+  @@index([managerId])
+  @@index([modelId])
+  @@index([odometerId])
+  @@index([purchaserId])
+  @@index([serviceTypeId])
+  @@index([vehicleId])
+  @@index([vendorId])
+}
+
+// `fleet.vehicle.model` (table `fleet_vehicle_model`).
+model FleetVehicleModel {
+  id                          BigInt                     @id @default(autoincrement())
+  active                      Boolean?
+  brandId                     BigInt                     @map("brand_id")
+  brand                       FleetVehicleModelBrand     @relation(fields: [brandId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  categoryId                  BigInt?                    @map("category_id")
+  category                    FleetVehicleModelCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  co2Standard                 String?                    @map("co2_standard")
+  companyId                   BigInt?                    @map("company_id")
+  company                     Company?                   @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultCo2                  Float?                     @map("default_co_2")
+  defaultFuelType             String?                    @map("default_fuel_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  doors                       Int?
+  driveType                   String?                    @map("drive_type") // closed selection, CHECK in the migration
+  electricAssistance          Boolean?                   @map("electric_assistance")
+  horsepower                  Float?
+  modelYear                   String?                    @map("model_year") // open selection (extended by selection_add, or values built in code): no CHECK
+  name                        String
+  power                       Float?
+  powerUnit                   String                     @map("power_unit") // closed selection, CHECK in the migration
+  rangeUnit                   String                     @map("range_unit") // closed selection, CHECK in the migration
+  seats                       Int?
+  transmission                String?                     // closed selection, CHECK in the migration
+  vehiclePropertiesDefinition Json?                      @map("vehicle_properties_definition")
+  vehicleRange                Int?                       @map("vehicle_range")
+  vehicleType                 String                     @map("vehicle_type") // closed selection, CHECK in the migration
+  createdAt                   DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicles               FleetVehicle[]
+  fleetVehicleLogServiceses   FleetVehicleLogServices[]
+  fleetVehicleModelVendorses  FleetVehicleModelVendors[]
+
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([companyId])
+}
+
+// `fleet.vehicle.model.brand` (table `fleet_vehicle_model_brand`).
+model FleetVehicleModelBrand {
+  id                        BigInt                    @id @default(autoincrement())
+  active                    Boolean?
+  modelCount                Int?                      @map("model_count")
+  name                      String
+  createdAt                 DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicles             FleetVehicle[]
+  fleetVehicleLogServiceses FleetVehicleLogServices[]
+  fleetVehicleModels        FleetVehicleModel[]
+}
+
+// `fleet.vehicle.model.category` (table `fleet_vehicle_model_category`).
+model FleetVehicleModelCategory {
+  id                                  BigInt                               @id @default(autoincrement())
+  name                                String
+  sequence                            Int?
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicles                       FleetVehicle[]
+  fleetVehicleModels                  FleetVehicleModel[]
+  stockPickingBatchStockFleets        StockPickingBatchStockFleet[]
+  fleetVehicleModelCategoryStockFleet FleetVehicleModelCategoryStockFleet?
+
+  @@unique([name], map: "fleet_vehicle_model_category__name_uniq")
+}
+
+// `fleet.vehicle.odometer` (table `fleet_vehicle_odometer`).
+model FleetVehicleOdometer {
+  id                        BigInt                    @id @default(autoincrement())
+  date                      DateTime?                 @db.Date
+  driverId                  BigInt?                   @map("driver_id")
+  driver                    Partner?                  @relation(fields: [driverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                      String?
+  value                     Float?
+  vehicleId                 BigInt                    @map("vehicle_id")
+  vehicle                   FleetVehicle              @relation(fields: [vehicleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                 DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicleLogServiceses FleetVehicleLogServices[]
+
+  @@index([driverId])
+  @@index([vehicleId])
+}
+
+// `fleet.vehicle.state` (table `fleet_vehicle_state`).
+model FleetVehicleState {
+  id            BigInt         @id @default(autoincrement())
+  fold          Boolean?
+  name          Json            // translated
+  sequence      Int?
+  createdAt     DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicles FleetVehicle[]
+
+  @@unique([name], map: "fleet_vehicle_state__fleet_state_name_unique")
+}
+
+// `fleet.vehicle.tag` (table `fleet_vehicle_tag`).
+model FleetVehicleTag {
+  id                      BigInt                   @id @default(autoincrement())
+  color                   Int?
+  name                    Json                      // translated
+  createdAt               DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  fleetVehicleVehicleTags FleetVehicleVehicleTag[]
+
+  @@unique([name], map: "fleet_vehicle_tag__name_uniq")
+}
+
+// Odoo relation table `fleet_service_type_fleet_vehicle_log_contract_rel` (fleet_vehicle_log_contract_id -> fleet.vehicle.log.contract, fleet_service_type_id -> fleet.service.type).
+model FleetServiceTypeFleetVehicleLogContract {
+  fleetVehicleLogContractId BigInt                  @map("fleet_vehicle_log_contract_id")
+  fleetVehicleLogContract   FleetVehicleLogContract @relation(fields: [fleetVehicleLogContractId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  fleetServiceTypeId        BigInt                  @map("fleet_service_type_id")
+  fleetServiceType          FleetServiceType        @relation(fields: [fleetServiceTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([fleetVehicleLogContractId, fleetServiceTypeId])
+  @@index([fleetServiceTypeId, fleetVehicleLogContractId])
+}
+
+// Odoo relation table `fleet_vehicle_model_vendors` (model_id -> fleet.vehicle.model, partner_id -> res.partner).
+model FleetVehicleModelVendors {
+  modelId   BigInt            @map("model_id")
+  model     FleetVehicleModel @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId BigInt            @map("partner_id")
+  partner   Partner           @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([modelId, partnerId])
+  @@index([partnerId, modelId])
+}
+
+// Odoo relation table `fleet_vehicle_vehicle_tag_rel` (vehicle_tag_id -> fleet.vehicle, tag_id -> fleet.vehicle.tag).
+model FleetVehicleVehicleTag {
+  vehicleTagId BigInt          @map("vehicle_tag_id")
+  vehicleTag   FleetVehicle    @relation(fields: [vehicleTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId        BigInt          @map("tag_id")
+  tag          FleetVehicleTag @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([vehicleTagId, tagId])
+  @@index([tagId, vehicleTagId])
+}

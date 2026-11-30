@@ -43,6 +43,29 @@ const s6Migrations = [
   't9_point_of_sale__point_of_sale',
 ];
 
+// Slice S7 depends on S4 to S6 tables too.
+const s7Migrations = [
+  't5_fleet__fleet',
+  't5_gamification__gamification',
+  't5_lunch__lunch',
+  't6_fleet_maintenance__fleet_sidecars',
+  't8_hr__hr',
+  't8_project__project',
+  't9_account_fleet__fleet_sidecars',
+  't9_hr_address_extended__address_sidecars',
+  't9_hr_expense__expense',
+  't9_hr_fleet__fleet_sidecars',
+  't9_hr_gamification__gamification_sidecars',
+  't9_hr_maintenance__maintenance_sidecars',
+  't9_hr_recruitment__recruitment',
+  't9_hr_skills__skills',
+  't9_hr_timesheet__timesheet_sidecars',
+  't9_hr_work_entry__work_entry',
+  't9_project_sms__sms_sidecars',
+  't9_project_stock__stock_sidecars',
+  't9_stock_fleet__fleet_sidecars',
+];
+
 async function applyAll(client: Client, names: readonly string[]) {
   await names.reduce(async (prior, name) => {
     await prior;
@@ -88,7 +111,8 @@ test('slice S4 migrations leave existing rows untouched and start empty', async 
         (name) =>
           !s4Migrations.includes(name) &&
           !s5Migrations.includes(name) &&
-          !s6Migrations.includes(name),
+          !s6Migrations.includes(name) &&
+          !s7Migrations.includes(name),
       ),
     );
     const before = await snapshot(client);

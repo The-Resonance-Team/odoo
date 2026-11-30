@@ -1,0 +1,17 @@
+// Sidecar for `res_users` columns declared by addon `lunch` (ADR 0006).
+model UserLunch {
+  userId              BigInt         @id @map("user_id")
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lastLunchLocationId BigInt?        @map("last_lunch_location_id")
+  lastLunchLocation   LunchLocation? @relation(fields: [lastLunchLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([lastLunchLocationId])
+}
+
+// Sidecar for `res_company` columns declared by addon `lunch` (ADR 0006).
+model CompanyLunch {
+  companyId             BigInt  @id @map("company_id")
+  company               Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lunchMinimumThreshold Float?  @map("lunch_minimum_threshold")
+  lunchNotifyMessage    Json?   @map("lunch_notify_message") // translated
+}

@@ -1,0 +1,271 @@
+// `gamification.badge` (table `gamification_badge`).
+model GamificationBadge {
+  id                                 BigInt                       @id @default(autoincrement())
+  active                             Boolean?
+  description                        Json?                         // translated
+  level                              String?                       // closed selection, CHECK in the migration
+  name                               Json                          // translated
+  ruleAuth                           String                       @map("rule_auth") // closed selection, CHECK in the migration
+  ruleMax                            Boolean?                     @map("rule_max")
+  ruleMaxNumber                      Int?                         @map("rule_max_number")
+  createdAt                          DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  gamificationBadgeUsers             GamificationBadgeUser[]
+  gamificationChallengeRewardFirsts  GamificationChallenge[]      @relation("GamificationChallenge_rewardFirstId")
+  gamificationChallengeRewards       GamificationChallenge[]      @relation("GamificationChallenge_rewardId")
+  gamificationChallengeRewardSeconds GamificationChallenge[]      @relation("GamificationChallenge_rewardSecondId")
+  gamificationChallengeRewardThirds  GamificationChallenge[]      @relation("GamificationChallenge_rewardThirdId")
+  badgeUnlockedDefinitions           BadgeUnlockedDefinition[]
+  gamificationBadgeRuleBadgeBadge1s  GamificationBadgeRuleBadge[] @relation("GamificationBadgeRuleBadge_badge1Id")
+  gamificationBadgeRuleBadgeBadge2s  GamificationBadgeRuleBadge[] @relation("GamificationBadgeRuleBadge_badge2Id")
+  relBadgeAuthUserses                RelBadgeAuthUsers[]
+}
+
+// `gamification.badge.user` (table `gamification_badge_user`).
+model GamificationBadgeUser {
+  id                                  BigInt                               @id @default(autoincrement())
+  badgeId                             BigInt                               @map("badge_id")
+  badge                               GamificationBadge                    @relation(fields: [badgeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  challengeId                         BigInt?                              @map("challenge_id")
+  challenge                           GamificationChallenge?               @relation(fields: [challengeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  comment                             String?
+  level                               String?                               // open selection (extended by selection_add, or values built in code): no CHECK
+  senderId                            BigInt?                              @map("sender_id")
+  sender                              User?                                @relation("GamificationBadgeUser_senderId", fields: [senderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                              BigInt                               @map("user_id")
+  user                                User                                 @relation("GamificationBadgeUser_userId", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  gamificationBadgeUserHrGamification GamificationBadgeUserHrGamification?
+
+  @@index([badgeId])
+  @@index([challengeId])
+  @@index([senderId])
+  @@index([userId])
+}
+
+// `gamification.challenge` (table `gamification_challenge`).
+model GamificationChallenge {
+  id                           BigInt                       @id @default(autoincrement())
+  challengeCategory            String                       @map("challenge_category") // open selection (extended by selection_add, or values built in code): no CHECK
+  description                  Json?                         // translated
+  endDate                      DateTime?                    @db.Date @map("end_date")
+  lastReportDate               DateTime?                    @db.Date @map("last_report_date")
+  managerId                    BigInt?                      @map("manager_id")
+  manager                      User?                        @relation(fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                         Json                          // translated
+  nextReportDate               DateTime?                    @db.Date @map("next_report_date")
+  period                       String                        // closed selection, CHECK in the migration
+  remindUpdateDelay            Int?                         @map("remind_update_delay")
+  reportMessageFrequency       String                       @map("report_message_frequency") // closed selection, CHECK in the migration
+  reportMessageGroupId         BigInt?                      @map("report_message_group_id")
+  reportMessageGroup           DiscussChannel?              @relation(fields: [reportMessageGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reportTemplateId             BigInt                       @map("report_template_id")
+  reportTemplate               MailTemplate                 @relation(fields: [reportTemplateId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  rewardFailure                Boolean?                     @map("reward_failure")
+  rewardFirstId                BigInt?                      @map("reward_first_id")
+  rewardFirst                  GamificationBadge?           @relation("GamificationChallenge_rewardFirstId", fields: [rewardFirstId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rewardId                     BigInt?                      @map("reward_id")
+  reward                       GamificationBadge?           @relation("GamificationChallenge_rewardId", fields: [rewardId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rewardRealtime               Boolean?                     @map("reward_realtime")
+  rewardSecondId               BigInt?                      @map("reward_second_id")
+  rewardSecond                 GamificationBadge?           @relation("GamificationChallenge_rewardSecondId", fields: [rewardSecondId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rewardThirdId                BigInt?                      @map("reward_third_id")
+  rewardThird                  GamificationBadge?           @relation("GamificationChallenge_rewardThirdId", fields: [rewardThirdId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  startDate                    DateTime?                    @db.Date @map("start_date")
+  state                        String                        // closed selection, CHECK in the migration
+  userDomain                   String?                      @map("user_domain")
+  visibilityMode               String                       @map("visibility_mode") // closed selection, CHECK in the migration
+  createdAt                    DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  gamificationBadgeUsers       GamificationBadgeUser[]
+  gamificationChallengeLines   GamificationChallengeLine[]
+  gamificationGoals            GamificationGoal[]
+  gamificationChallengeUserses GamificationChallengeUsers[]
+  gamificationInvitedUserIdses GamificationInvitedUserIds[]
+
+  @@index([managerId])
+  @@index([reportMessageGroupId])
+  @@index([reportTemplateId])
+  @@index([rewardFirstId])
+  @@index([rewardId])
+  @@index([rewardSecondId])
+  @@index([rewardThirdId])
+}
+
+// `gamification.challenge.line` (table `gamification_challenge_line`).
+model GamificationChallengeLine {
+  id                BigInt                     @id @default(autoincrement())
+  challengeId       BigInt                     @map("challenge_id")
+  challenge         GamificationChallenge      @relation(fields: [challengeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  definitionId      BigInt                     @map("definition_id")
+  definition        GamificationGoalDefinition @relation(fields: [definitionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence          Int?
+  targetGoal        Float                      @map("target_goal")
+  createdAt         DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  gamificationGoals GamificationGoal[]
+
+  @@index([challengeId])
+  @@index([definitionId])
+}
+
+// `gamification.goal` (table `gamification_goal`).
+model GamificationGoal {
+  id                BigInt                     @id @default(autoincrement())
+  challengeId       BigInt?                    @map("challenge_id")
+  challenge         GamificationChallenge?     @relation(fields: [challengeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  closed            Boolean?
+  current           Float
+  definitionId      BigInt                     @map("definition_id")
+  definition        GamificationGoalDefinition @relation(fields: [definitionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  endDate           DateTime?                  @db.Date @map("end_date")
+  lastUpdate        DateTime?                  @db.Date @map("last_update")
+  lineId            BigInt?                    @map("line_id")
+  line              GamificationChallengeLine? @relation(fields: [lineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  remindUpdateDelay Int?                       @map("remind_update_delay")
+  startDate         DateTime?                  @db.Date @map("start_date")
+  state             String                      // closed selection, CHECK in the migration
+  targetGoal        Float                      @map("target_goal")
+  toUpdate          Boolean?                   @map("to_update")
+  userId            BigInt                     @map("user_id")
+  user              User                       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt         DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  @@index([challengeId])
+  @@index([definitionId])
+  @@index([lineId])
+  @@index([userId])
+}
+
+// `gamification.goal.definition` (table `gamification_goal_definition`).
+model GamificationGoalDefinition {
+  id                         BigInt                      @id @default(autoincrement())
+  actionId                   BigInt?                     @map("action_id")
+  action                     ActionWindow?               @relation(fields: [actionId], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  batchDistinctiveField      BigInt?                     @map("batch_distinctive_field")
+  batchDistinctiveFieldRel   ModelFieldMetadata?         @relation("GamificationGoalDefinition_batchDistinctiveField", fields: [batchDistinctiveField], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  batchMode                  Boolean?                    @map("batch_mode")
+  batchUserExpression        String?                     @map("batch_user_expression")
+  computationMode            String                      @map("computation_mode") // closed selection, CHECK in the migration
+  computeCode                String?                     @map("compute_code")
+  condition                  String                       // closed selection, CHECK in the migration
+  description                String?
+  displayMode                String                      @map("display_mode") // closed selection, CHECK in the migration
+  domain                     String
+  fieldDateId                BigInt?                     @map("field_date_id")
+  fieldDate                  ModelFieldMetadata?         @relation("GamificationGoalDefinition_fieldDateId", fields: [fieldDateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fieldId                    BigInt?                     @map("field_id")
+  field                      ModelFieldMetadata?         @relation("GamificationGoalDefinition_fieldId", fields: [fieldId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  modelId                    BigInt?                     @map("model_id")
+  model                      ModelMetadata?              @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  monetary                   Boolean?
+  name                       Json                         // translated
+  resIdField                 String?                     @map("res_id_field")
+  suffix                     Json?                        // translated
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  gamificationChallengeLines GamificationChallengeLine[]
+  gamificationGoals          GamificationGoal[]
+  badgeUnlockedDefinitions   BadgeUnlockedDefinition[]
+
+  @@index([actionId])
+  @@index([batchDistinctiveField])
+  @@index([fieldDateId])
+  @@index([fieldId])
+  @@index([modelId])
+}
+
+// `gamification.karma.rank` (table `gamification_karma_rank`).
+model GamificationKarmaRank {
+  id                        BigInt             @id @default(autoincrement())
+  description               Json?               // translated
+  descriptionMotivational   Json?              @map("description_motivational") // translated
+  karmaMin                  Int                @map("karma_min")
+  name                      Json                // translated
+  createdAt                 DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  userGamificationNextRanks UserGamification[] @relation("UserGamification_nextRankId")
+  userGamificationRanks     UserGamification[] @relation("UserGamification_rankId")
+}
+
+// `gamification.karma.tracking` (table `gamification_karma_tracking`).
+model GamificationKarmaTracking {
+  id                 BigInt    @id @default(autoincrement())
+  consolidated       Boolean?
+  newValue           Int       @map("new_value")
+  oldValue           Int?      @map("old_value")
+  originRef          String?   @map("origin_ref")
+  originRefModelName String?   @map("origin_ref_model_name") // open selection (extended by selection_add, or values built in code): no CHECK
+  reason             String?
+  trackingDate       DateTime? @db.Timestamptz(6) @map("tracking_date")
+  userId             BigInt    @map("user_id")
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt          DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([trackingDate])
+  @@index([userId])
+}
+
+// Odoo relation table `badge_unlocked_definition_rel` (gamification_badge_id -> gamification.badge, gamification_goal_definition_id -> gamification.goal.definition).
+model BadgeUnlockedDefinition {
+  gamificationBadgeId          BigInt                     @map("gamification_badge_id")
+  gamificationBadge            GamificationBadge          @relation(fields: [gamificationBadgeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gamificationGoalDefinitionId BigInt                     @map("gamification_goal_definition_id")
+  gamificationGoalDefinition   GamificationGoalDefinition @relation(fields: [gamificationGoalDefinitionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([gamificationBadgeId, gamificationGoalDefinitionId])
+  @@index([gamificationGoalDefinitionId, gamificationBadgeId])
+}
+
+// Odoo relation table `gamification_badge_rule_badge_rel` (badge1_id -> gamification.badge, badge2_id -> gamification.badge).
+model GamificationBadgeRuleBadge {
+  badge1Id BigInt            @map("badge1_id")
+  badge1   GamificationBadge @relation("GamificationBadgeRuleBadge_badge1Id", fields: [badge1Id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  badge2Id BigInt            @map("badge2_id")
+  badge2   GamificationBadge @relation("GamificationBadgeRuleBadge_badge2Id", fields: [badge2Id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([badge1Id, badge2Id])
+  @@index([badge2Id, badge1Id])
+}
+
+// Odoo relation table `gamification_challenge_users_rel` (gamification_challenge_id -> gamification.challenge, res_users_id -> res.users).
+model GamificationChallengeUsers {
+  gamificationChallengeId BigInt                @map("gamification_challenge_id")
+  gamificationChallenge   GamificationChallenge @relation(fields: [gamificationChallengeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId              BigInt                @map("res_users_id")
+  resUsers                User                  @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([gamificationChallengeId, resUsersId])
+  @@index([resUsersId, gamificationChallengeId])
+}
+
+// Odoo relation table `gamification_invited_user_ids_rel` (gamification_challenge_id -> gamification.challenge, res_users_id -> res.users).
+model GamificationInvitedUserIds {
+  gamificationChallengeId BigInt                @map("gamification_challenge_id")
+  gamificationChallenge   GamificationChallenge @relation(fields: [gamificationChallengeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId              BigInt                @map("res_users_id")
+  resUsers                User                  @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([gamificationChallengeId, resUsersId])
+  @@index([resUsersId, gamificationChallengeId])
+}
+
+// Odoo relation table `rel_badge_auth_users` (gamification_badge_id -> gamification.badge, res_users_id -> res.users).
+model RelBadgeAuthUsers {
+  gamificationBadgeId BigInt            @map("gamification_badge_id")
+  gamificationBadge   GamificationBadge @relation(fields: [gamificationBadgeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId          BigInt            @map("res_users_id")
+  resUsers            User              @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([gamificationBadgeId, resUsersId])
+  @@index([resUsersId, gamificationBadgeId])
+}

@@ -38,6 +38,8 @@ model ModelMetadata {
   spreadsheetDashboardModels     SpreadsheetDashboardModel[]
   modelMetadataMail              ModelMetadataMail?
 
+  gamificationGoalDefinitions GamificationGoalDefinition[]
+
   @@index([state])
 }
 
@@ -108,6 +110,10 @@ model ModelFieldMetadata {
   modelFieldMetadataMail   ModelFieldMetadataMail?
 
   crmLeadScoringFrequencyFields CrmLeadScoringFrequencyField[]
+
+  gamificationGoalDefinitionBatchDistinctiveFieldRels GamificationGoalDefinition[] @relation("GamificationGoalDefinition_batchDistinctiveField")
+  gamificationGoalDefinitionFieldDates GamificationGoalDefinition[] @relation("GamificationGoalDefinition_fieldDateId")
+  gamificationGoalDefinitionFields GamificationGoalDefinition[] @relation("GamificationGoalDefinition_fieldId")
 
   @@unique([technicalModelName, name])
   @@index([modelId])

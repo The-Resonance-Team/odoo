@@ -96,6 +96,42 @@ model User {
   posSessions PosSession[]
   imLivechatChannelOperators ImLivechatChannelOperator[]
 
+  fleetVehicles FleetVehicle[]
+  fleetVehicleLogContracts FleetVehicleLogContract[]
+  fleetVehicleLogServiceses FleetVehicleLogServices[]
+  projectProjects ProjectProject[]
+  projectTaskTypes ProjectTaskType[]
+  projectTaskStagePersonals ProjectTaskStagePersonal[]
+  projectUpdates ProjectUpdate[]
+  gamificationBadgeUserSenders GamificationBadgeUser[] @relation("GamificationBadgeUser_senderId")
+  gamificationBadgeUserUsers GamificationBadgeUser[] @relation("GamificationBadgeUser_userId")
+  gamificationChallenges GamificationChallenge[]
+  gamificationGoals GamificationGoal[]
+  gamificationKarmaTrackings GamificationKarmaTracking[]
+  hrEmployees HrEmployee[]
+  hrVersionHrResponsibles HrVersion[] @relation("HrVersion_hrResponsibleId")
+  hrVersionLastModifiedUidRels HrVersion[] @relation("HrVersion_lastModifiedUid")
+  hrUserWorkEntryEmployees HrUserWorkEntryEmployee[]
+  hrExpenses HrExpense[]
+  hrTalentPools HrTalentPool[]
+  accountAnalyticLineCalendarEmployees AccountAnalyticLineCalendarEmployee[]
+  lunchCashmoves LunchCashmove[]
+  lunchOrders LunchOrder[]
+  lunchSuppliers LunchSupplier[]
+  projectAllowedInternalUserses ProjectAllowedInternalUsers[]
+  projectFavoriteUsers ProjectFavoriteUser[]
+  projectRoleResUserses ProjectRoleResUsers[]
+  gamificationChallengeUserses GamificationChallengeUsers[]
+  gamificationInvitedUserIdses GamificationInvitedUserIds[]
+  relBadgeAuthUserses RelBadgeAuthUsers[]
+  hrApplicantResUsersInterviewerses HrApplicantResUsersInterviewers[]
+  hrJobExtendedInterviewerResUserses HrJobExtendedInterviewerResUsers[]
+  hrJobResUserses HrJobResUsers[]
+  lunchProductFavoriteUsers LunchProductFavoriteUser[]
+  userGamification UserGamification?
+  userLunch UserLunch?
+  hrEmployeeHrExpenses HrEmployeeHrExpense[]
+
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])

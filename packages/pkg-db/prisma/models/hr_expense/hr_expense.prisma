@@ -1,0 +1,105 @@
+// `hr.expense` (table `hr_expense`).
+model HrExpense {
+  id                           BigInt                     @id @default(autoincrement())
+  accountId                    BigInt?                    @map("account_id")
+  account                      AccountAccount?            @relation(fields: [accountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountMoveId                BigInt?                    @map("account_move_id")
+  accountMove                  AccountMove?               @relation("HrExpense_accountMoveId", fields: [accountMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  approvalDate                 DateTime?                  @db.Timestamptz(6) @map("approval_date")
+  approvalState                String?                    @map("approval_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  companyId                    BigInt                     @map("company_id")
+  company                      Company                    @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                   BigInt                     @map("currency_id")
+  currency                     Currency                   @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date                         DateTime?                  @db.Date
+  departmentId                 BigInt?                    @map("department_id")
+  department                   HrDepartment?              @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                  String?
+  employeeId                   BigInt?                    @map("employee_id")
+  employee                     HrEmployee?                @relation(fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  existingBillId               BigInt?                    @map("existing_bill_id")
+  existingBill                 AccountMove?               @relation("HrExpense_existingBillId", fields: [existingBillId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  formerSheetId                Int?                       @map("former_sheet_id")
+  hasExistingBill              Boolean?                   @map("has_existing_bill")
+  lastNotificationDate         DateTime?                  @db.Timestamptz(6) @map("last_notification_date")
+  managerId                    BigInt?                    @map("manager_id")
+  manager                      User?                      @relation(fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                         String?
+  paymentMethodLineId          BigInt?                    @map("payment_method_line_id")
+  paymentMethodLine            AccountPaymentMethodLine?  @relation(fields: [paymentMethodLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentMode                  String                     @map("payment_mode") // closed selection, CHECK in the migration
+  priceUnit                    Decimal                    @db.Decimal @map("price_unit")
+  productId                    BigInt?                    @map("product_id")
+  product                      ProductVariant?            @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productUomId                 BigInt?                    @map("product_uom_id")
+  productUom                   UnitOfMeasure?             @relation(fields: [productUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  quantity                     Decimal                    @db.Decimal
+  splitExpenseOriginId         BigInt?                    @map("split_expense_origin_id")
+  splitExpenseOrigin           HrExpense?                 @relation("HrExpense_splitExpenseOriginId", fields: [splitExpenseOriginId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state                        String?                     // closed selection, CHECK in the migration
+  taxAmount                    Decimal?                   @db.Decimal @map("tax_amount")
+  taxAmountCurrency            Decimal?                   @db.Decimal @map("tax_amount_currency")
+  totalAmount                  Decimal?                   @db.Decimal @map("total_amount")
+  totalAmountCurrency          Decimal?                   @db.Decimal @map("total_amount_currency")
+  untaxedAmount                Decimal?                   @db.Decimal @map("untaxed_amount")
+  untaxedAmountCurrency        Decimal?                   @db.Decimal @map("untaxed_amount_currency")
+  vendorId                     BigInt?                    @map("vendor_id")
+  vendor                       Partner?                   @relation(fields: [vendorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                    DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  hrExpenseSplitExpenseOrigins HrExpense[]                @relation("HrExpense_splitExpenseOriginId")
+  accountMoveLineHrExpenses    AccountMoveLineHrExpense[]
+
+  @@index([accountId])
+  @@index([accountMoveId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([departmentId])
+  @@index([employeeId])
+  @@index([existingBillId])
+  @@index([managerId])
+  @@index([paymentMethodLineId])
+  @@index([productId])
+  @@index([productUomId])
+  @@index([splitExpenseOriginId])
+  @@index([state])
+  @@index([vendorId])
+}
+
+// `hr.expense.product.job.position.limit` (table `hr_expense_product_job_position_limit`).
+model HrExpenseProductJobPositionLimit {
+  id                                     BigInt                                  @id @default(autoincrement())
+  limitAmount                            Decimal                                 @db.Decimal @map("limit_amount")
+  productId                              BigInt                                  @map("product_id")
+  product                                ProductVariant                          @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                               Int?
+  createdAt                              DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                              DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  hrExpenseProductJobPositionLimitHrJobs HrExpenseProductJobPositionLimitHrJob[]
+
+  @@index([productId])
+}
+
+// Odoo relation table `account_payment_method_line_res_company_rel` (res_company_id -> res.company, account_payment_method_line_id -> account.payment.method.line).
+model AccountPaymentMethodLineResCompany {
+  resCompanyId               BigInt                   @map("res_company_id")
+  resCompany                 Company                  @relation(fields: [resCompanyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountPaymentMethodLineId BigInt                   @map("account_payment_method_line_id")
+  accountPaymentMethodLine   AccountPaymentMethodLine @relation(fields: [accountPaymentMethodLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([resCompanyId, accountPaymentMethodLineId])
+  @@index([accountPaymentMethodLineId, resCompanyId])
+}
+
+// Odoo relation table `hr_expense_product_job_position_limit_hr_job_rel` (hr_expense_product_job_position_limit_id -> hr.expense.product.job.position.limit, hr_job_id -> hr.job).
+model HrExpenseProductJobPositionLimitHrJob {
+  hrExpenseProductJobPositionLimitId BigInt                           @map("hr_expense_product_job_position_limit_id")
+  hrExpenseProductJobPositionLimit   HrExpenseProductJobPositionLimit @relation(fields: [hrExpenseProductJobPositionLimitId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrJobId                            BigInt                           @map("hr_job_id")
+  hrJob                              HrJob                            @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrExpenseProductJobPositionLimitId, hrJobId])
+  @@index([hrJobId, hrExpenseProductJobPositionLimitId])
+}

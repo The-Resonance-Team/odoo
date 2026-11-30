@@ -1,0 +1,321 @@
+// `hr.applicant` (table `hr_applicant`).
+model HrApplicant {
+  id                                BigInt                            @id @default(autoincrement())
+  active                            Boolean?
+  applicantNotes                    String?                           @map("applicant_notes")
+  applicantProperties               Json?                             @map("applicant_properties")
+  availability                      DateTime?                         @db.Date
+  campaignId                        BigInt?                           @map("campaign_id")
+  campaign                          UtmCampaign?                      @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color                             Int?
+  companyId                         BigInt?                           @map("company_id")
+  company                           Company?                          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateClosed                        DateTime?                         @db.Timestamptz(6) @map("date_closed")
+  dateLastStageUpdate               DateTime?                         @db.Timestamptz(6) @map("date_last_stage_update")
+  dateOpen                          DateTime?                         @db.Timestamptz(6) @map("date_open")
+  delayClose                        Float?                            @map("delay_close")
+  departmentId                      BigInt?                           @map("department_id")
+  department                        HrDepartment?                     @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  emailFrom                         String?                           @map("email_from")
+  emailNormalized                   String?                           @map("email_normalized")
+  employeeId                        BigInt?                           @map("employee_id")
+  employee                          HrEmployee?                       @relation("HrApplicant_employeeId", fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  jobId                             BigInt?                           @map("job_id")
+  job                               HrJob?                            @relation(fields: [jobId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  kanbanState                       String                            @map("kanban_state") // closed selection, CHECK in the migration
+  lastStageId                       BigInt?                           @map("last_stage_id")
+  lastStage                         HrRecruitmentStage?               @relation("HrApplicant_lastStageId", fields: [lastStageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  linkedinProfile                   String?                           @map("linkedin_profile")
+  mediumId                          BigInt?                           @map("medium_id")
+  medium                            UtmMedium?                        @relation(fields: [mediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerId                         BigInt?                           @map("partner_id")
+  partner                           Partner?                          @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerName                       String?                           @map("partner_name")
+  partnerPhone                      String?                           @map("partner_phone")
+  partnerPhoneSanitized             String?                           @map("partner_phone_sanitized")
+  poolApplicantId                   BigInt?                           @map("pool_applicant_id")
+  poolApplicant                     HrApplicant?                      @relation("HrApplicant_poolApplicantId", fields: [poolApplicantId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priority                          String?                            // open selection (extended by selection_add, or values built in code): no CHECK
+  probability                       Float?
+  recruiterId                       BigInt?                           @map("recruiter_id")
+  recruiter                         HrEmployee?                       @relation("HrApplicant_recruiterId", fields: [recruiterId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  refuseDate                        DateTime?                         @db.Timestamptz(6) @map("refuse_date")
+  refuseReasonId                    BigInt?                           @map("refuse_reason_id")
+  refuseReason                      HrApplicantRefuseReason?          @relation(fields: [refuseReasonId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  salaryExpected                    Decimal?                          @db.Decimal @map("salary_expected")
+  salaryExpectedExtra               String?                           @map("salary_expected_extra")
+  salaryProposed                    Decimal?                          @db.Decimal @map("salary_proposed")
+  salaryProposedExtra               String?                           @map("salary_proposed_extra")
+  schedulePay                       String                            @map("schedule_pay") // closed selection, CHECK in the migration
+  sequence                          Int?
+  sourceId                          BigInt?                           @map("source_id")
+  source                            UtmSource?                        @relation(fields: [sourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  stageId                           BigInt?                           @map("stage_id")
+  stage                             HrRecruitmentStage?               @relation("HrApplicant_stageId", fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  typeId                            BigInt?                           @map("type_id")
+  type                              HrRecruitmentDegree?              @relation(fields: [typeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                         DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  hrApplicantPoolApplicants         HrApplicant[]                     @relation("HrApplicant_poolApplicantId")
+  hrApplicantHrApplicantCategories  HrApplicantHrApplicantCategory[]
+  hrApplicantHrTalentPools          HrApplicantHrTalentPool[]
+  hrApplicantResUsersInterviewerses HrApplicantResUsersInterviewers[]
+  calendarEventHrRecruitments       CalendarEventHrRecruitment[]
+
+  @@index([jobId, stageId], where: raw("active IS TRUE"), map: "hr_applicant__job_id_stage_id_idx")
+  @@index([active])
+  @@index([campaignId])
+  @@index([companyId])
+  @@index([dateLastStageUpdate])
+  @@index([departmentId])
+  @@index([employeeId])
+  @@index([lastStageId])
+  @@index([linkedinProfile])
+  @@index([mediumId])
+  @@index([partnerId])
+  @@index([partnerPhone])
+  @@index([partnerPhoneSanitized])
+  @@index([poolApplicantId])
+  @@index([recruiterId])
+  @@index([refuseReasonId])
+  @@index([sequence])
+  @@index([sourceId])
+  @@index([stageId])
+  @@index([typeId])
+}
+
+// `hr.applicant.category` (table `hr_applicant_category`).
+model HrApplicantCategory {
+  id                               BigInt                            @id @default(autoincrement())
+  color                            Int?
+  name                             String
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  hrApplicantCategoryHrTalentPools HrApplicantCategoryHrTalentPool[]
+  hrApplicantHrApplicantCategories HrApplicantHrApplicantCategory[]
+
+  @@unique([name], map: "hr_applicant_category__name_uniq")
+}
+
+// `hr.applicant.refuse.reason` (table `hr_applicant_refuse_reason`).
+model HrApplicantRefuseReason {
+  id           BigInt        @id @default(autoincrement())
+  active       Boolean?
+  name         Json           // translated
+  sequence     Int?
+  templateId   BigInt?       @map("template_id")
+  template     MailTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  hrApplicants HrApplicant[]
+
+  @@index([templateId])
+}
+
+// `hr.job.platform` (table `hr_job_platform`).
+model HrJobPlatform {
+  id        BigInt    @id @default(autoincrement())
+  email     String
+  name      String
+  regex     String?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([email], map: "hr_job_platform__email_uniq")
+}
+
+// `hr.job.tag` (table `hr_job_tag`).
+model HrJobTag {
+  id             BigInt          @id @default(autoincrement())
+  color          Int?
+  name           String
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  hrJobHrJobTags HrJobHrJobTag[]
+}
+
+// `hr.recruitment.degree` (table `hr_recruitment_degree`).
+model HrRecruitmentDegree {
+  id                  BigInt               @id @default(autoincrement())
+  name                Json                  // translated
+  score               Float
+  sequence            Int?
+  createdAt           DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  hrApplicants        HrApplicant[]
+  hrJobHrRecruitments HrJobHrRecruitment[]
+
+  @@unique([name], map: "hr_recruitment_degree__name_uniq")
+}
+
+// `hr.recruitment.source` (table `hr_recruitment_source`).
+model HrRecruitmentSource {
+  id         BigInt       @id @default(autoincrement())
+  aliasId    BigInt?      @map("alias_id")
+  alias      MailAlias?   @relation(fields: [aliasId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  campaignId BigInt?      @map("campaign_id")
+  campaign   UtmCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  jobId      BigInt?      @map("job_id")
+  job        HrJob?       @relation(fields: [jobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mediumId   BigInt?      @map("medium_id")
+  medium     UtmMedium?   @relation(fields: [mediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sourceId   BigInt       @map("source_id")
+  source     UtmSource    @relation(fields: [sourceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt  DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@index([aliasId])
+  @@index([campaignId])
+  @@index([jobId])
+  @@index([mediumId])
+  @@index([sourceId])
+}
+
+// `hr.recruitment.stage` (table `hr_recruitment_stage`).
+model HrRecruitmentStage {
+  id                       BigInt                    @id @default(autoincrement())
+  companyId                BigInt?                   @map("company_id")
+  company                  Company?                  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fold                     Boolean?
+  hiredStage               Boolean?                  @map("hired_stage")
+  name                     Json                       // translated
+  requirements             String?
+  rottingThresholdDays     Int?                      @map("rotting_threshold_days")
+  sequence                 Int?
+  templateId               BigInt?                   @map("template_id")
+  template                 MailTemplate?             @relation(fields: [templateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  hrApplicantLastStages    HrApplicant[]             @relation("HrApplicant_lastStageId")
+  hrApplicantStages        HrApplicant[]             @relation("HrApplicant_stageId")
+  hrJobHrRecruitmentStages HrJobHrRecruitmentStage[]
+
+  @@index([companyId])
+  @@index([templateId])
+}
+
+// `hr.talent.pool` (table `hr_talent_pool`).
+model HrTalentPool {
+  id                               BigInt                            @id @default(autoincrement())
+  active                           Boolean?
+  color                            Int?
+  companyId                        BigInt?                           @map("company_id")
+  company                          Company?                          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                      String?
+  name                             Json                               // translated
+  poolManager                      BigInt?                           @map("pool_manager")
+  poolManagerRel                   User?                             @relation(fields: [poolManager], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  hrApplicantCategoryHrTalentPools HrApplicantCategoryHrTalentPool[]
+  hrApplicantHrTalentPools         HrApplicantHrTalentPool[]
+
+  @@index([companyId])
+  @@index([poolManager])
+}
+
+// Odoo relation table `hr_applicant_category_hr_talent_pool_rel` (hr_talent_pool_id -> hr.talent.pool, hr_applicant_category_id -> hr.applicant.category).
+model HrApplicantCategoryHrTalentPool {
+  hrTalentPoolId        BigInt              @map("hr_talent_pool_id")
+  hrTalentPool          HrTalentPool        @relation(fields: [hrTalentPoolId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrApplicantCategoryId BigInt              @map("hr_applicant_category_id")
+  hrApplicantCategory   HrApplicantCategory @relation(fields: [hrApplicantCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrTalentPoolId, hrApplicantCategoryId])
+  @@index([hrApplicantCategoryId, hrTalentPoolId])
+}
+
+// Odoo relation table `hr_applicant_hr_applicant_category_rel` (hr_applicant_id -> hr.applicant, hr_applicant_category_id -> hr.applicant.category).
+model HrApplicantHrApplicantCategory {
+  hrApplicantId         BigInt              @map("hr_applicant_id")
+  hrApplicant           HrApplicant         @relation(fields: [hrApplicantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrApplicantCategoryId BigInt              @map("hr_applicant_category_id")
+  hrApplicantCategory   HrApplicantCategory @relation(fields: [hrApplicantCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrApplicantId, hrApplicantCategoryId])
+  @@index([hrApplicantCategoryId, hrApplicantId])
+}
+
+// Odoo relation table `hr_applicant_hr_talent_pool_rel` (hr_applicant_id -> hr.applicant, hr_talent_pool_id -> hr.talent.pool).
+model HrApplicantHrTalentPool {
+  hrApplicantId  BigInt       @map("hr_applicant_id")
+  hrApplicant    HrApplicant  @relation(fields: [hrApplicantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrTalentPoolId BigInt       @map("hr_talent_pool_id")
+  hrTalentPool   HrTalentPool @relation(fields: [hrTalentPoolId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrApplicantId, hrTalentPoolId])
+  @@index([hrTalentPoolId, hrApplicantId])
+}
+
+// Odoo relation table `hr_applicant_res_users_interviewers_rel` (hr_applicant_id -> hr.applicant, res_users_id -> res.users).
+model HrApplicantResUsersInterviewers {
+  hrApplicantId BigInt      @map("hr_applicant_id")
+  hrApplicant   HrApplicant @relation(fields: [hrApplicantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId    BigInt      @map("res_users_id")
+  resUsers      User        @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrApplicantId, resUsersId])
+  @@index([resUsersId, hrApplicantId])
+}
+
+// Odoo relation table `hr_job_extended_interviewer_res_users` (hr_job_id -> hr.job, res_users_id -> res.users).
+model HrJobExtendedInterviewerResUsers {
+  hrJobId    BigInt @map("hr_job_id")
+  hrJob      HrJob  @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId BigInt @map("res_users_id")
+  resUsers   User   @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrJobId, resUsersId])
+  @@index([resUsersId, hrJobId])
+}
+
+// Odoo relation table `hr_job_hr_job_tag_rel` (hr_job_id -> hr.job, hr_job_tag_id -> hr.job.tag).
+model HrJobHrJobTag {
+  hrJobId    BigInt   @map("hr_job_id")
+  hrJob      HrJob    @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrJobTagId BigInt   @map("hr_job_tag_id")
+  hrJobTag   HrJobTag @relation(fields: [hrJobTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrJobId, hrJobTagId])
+  @@index([hrJobTagId, hrJobId])
+}
+
+// Odoo relation table `hr_job_hr_recruitment_stage_rel` (hr_recruitment_stage_id -> hr.recruitment.stage, hr_job_id -> hr.job).
+model HrJobHrRecruitmentStage {
+  hrRecruitmentStageId BigInt             @map("hr_recruitment_stage_id")
+  hrRecruitmentStage   HrRecruitmentStage @relation(fields: [hrRecruitmentStageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrJobId              BigInt             @map("hr_job_id")
+  hrJob                HrJob              @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrRecruitmentStageId, hrJobId])
+  @@index([hrJobId, hrRecruitmentStageId])
+}
+
+// Odoo relation table `hr_job_res_users_rel` (hr_job_id -> hr.job, res_users_id -> res.users).
+model HrJobResUsers {
+  hrJobId    BigInt @map("hr_job_id")
+  hrJob      HrJob  @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId BigInt @map("res_users_id")
+  resUsers   User   @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrJobId, resUsersId])
+  @@index([resUsersId, hrJobId])
+}
+
+// Odoo relation table `job_favorite_recruiter_rel` (job_id -> hr.job, recruiter_id -> hr.employee).
+model JobFavoriteRecruiter {
+  jobId       BigInt     @map("job_id")
+  job         HrJob      @relation(fields: [jobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  recruiterId BigInt     @map("recruiter_id")
+  recruiter   HrEmployee @relation(fields: [recruiterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([jobId, recruiterId])
+  @@index([recruiterId, jobId])
+}

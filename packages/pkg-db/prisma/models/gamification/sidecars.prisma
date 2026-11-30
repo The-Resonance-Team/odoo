@@ -1,0 +1,13 @@
+// Sidecar for `res_users` columns declared by addon `gamification` (ADR 0006).
+model UserGamification {
+  userId     BigInt                 @id @map("user_id")
+  user       User                   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  karma      Int?
+  nextRankId BigInt?                @map("next_rank_id")
+  nextRank   GamificationKarmaRank? @relation("UserGamification_nextRankId", fields: [nextRankId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rankId     BigInt?                @map("rank_id")
+  rank       GamificationKarmaRank? @relation("UserGamification_rankId", fields: [rankId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([nextRankId])
+  @@index([rankId])
+}

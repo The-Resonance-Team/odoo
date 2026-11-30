@@ -1,0 +1,158 @@
+// `hr.employee.skill` (table `hr_employee_skill`).
+model HrEmployeeSkill {
+  id                    BigInt       @id @default(autoincrement())
+  employeeId            BigInt       @map("employee_id")
+  employee              HrEmployee   @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skillId               BigInt       @map("skill_id")
+  skill                 HrSkill      @relation(fields: [skillId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skillLevelId          BigInt       @map("skill_level_id")
+  skillLevel            HrSkillLevel @relation(fields: [skillLevelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skillTypeId           BigInt       @map("skill_type_id")
+  skillType             HrSkillType  @relation(fields: [skillTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  validFrom             DateTime?    @db.Date @map("valid_from")
+  validTo               DateTime?    @db.Date @map("valid_to")
+  displayWarningMessage Boolean?     @map("display_warning_message")
+  createdAt             DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@index([employeeId])
+  @@index([skillId])
+  @@index([skillLevelId])
+  @@index([skillTypeId])
+}
+
+// `hr.job.skill` (table `hr_job_skill`).
+model HrJobSkill {
+  id                    BigInt       @id @default(autoincrement())
+  jobId                 BigInt       @map("job_id")
+  job                   HrJob        @relation(fields: [jobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skillId               BigInt       @map("skill_id")
+  skill                 HrSkill      @relation(fields: [skillId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skillLevelId          BigInt       @map("skill_level_id")
+  skillLevel            HrSkillLevel @relation(fields: [skillLevelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skillTypeId           BigInt       @map("skill_type_id")
+  skillType             HrSkillType  @relation(fields: [skillTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  validFrom             DateTime?    @db.Date @map("valid_from")
+  validTo               DateTime?    @db.Date @map("valid_to")
+  displayWarningMessage Boolean?     @map("display_warning_message")
+  createdAt             DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@index([jobId])
+  @@index([skillId])
+  @@index([skillLevelId])
+  @@index([skillTypeId])
+}
+
+// `hr.resume.line` (table `hr_resume_line`).
+model HrResumeLine {
+  id                   BigInt            @id @default(autoincrement())
+  courseType           String            @map("course_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  dateEnd              DateTime?         @db.Date @map("date_end")
+  dateStart            DateTime          @db.Date @map("date_start")
+  description          Json?              // translated
+  duration             Int?
+  employeeId           BigInt            @map("employee_id")
+  employee             HrEmployee        @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  externalUrl          String?           @map("external_url")
+  lineTypeId           BigInt?           @map("line_type_id")
+  lineType             HrResumeLineType? @relation(fields: [lineTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                 Json               // translated
+  resumeLineProperties Json?             @map("resume_line_properties")
+  departmentId         BigInt?           @map("department_id")
+  department           HrDepartment?     @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  @@index([employeeId])
+  @@index([lineTypeId])
+  @@index([departmentId])
+}
+
+// `hr.resume.line.type` (table `hr_resume_line_type`).
+model HrResumeLineType {
+  id                                 BigInt         @id @default(autoincrement())
+  isCourse                           Boolean?       @map("is_course")
+  name                               Json            // translated
+  resumeLineTypePropertiesDefinition Json?          @map("resume_line_type_properties_definition")
+  sequence                           Int?
+  createdAt                          DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  hrResumeLines                      HrResumeLine[]
+}
+
+// `hr.skill` (table `hr_skill`).
+model HrSkill {
+  id                 BigInt              @id @default(autoincrement())
+  name               Json                 // translated
+  sequence           Int?
+  skillTypeId        BigInt              @map("skill_type_id")
+  skillType          HrSkillType         @relation(fields: [skillTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  hrEmployeeSkills   HrEmployeeSkill[]
+  hrJobSkills        HrJobSkill[]
+  hrEmployeeHrSkills HrEmployeeHrSkill[]
+  hrJobHrSkills      HrJobHrSkill[]
+
+  @@index([skillTypeId])
+}
+
+// `hr.skill.level` (table `hr_skill_level`).
+model HrSkillLevel {
+  id               BigInt            @id @default(autoincrement())
+  defaultLevel     Boolean?          @map("default_level")
+  levelProgress    Int?              @map("level_progress")
+  name             String
+  skillTypeId      BigInt?           @map("skill_type_id")
+  skillType        HrSkillType?      @relation(fields: [skillTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt        DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  hrEmployeeSkills HrEmployeeSkill[]
+  hrJobSkills      HrJobSkill[]
+
+  @@index([skillTypeId])
+}
+
+// `hr.skill.type` (table `hr_skill_type`).
+model HrSkillType {
+  id               BigInt            @id @default(autoincrement())
+  active           Boolean?
+  color            Int?
+  isCertification  Boolean?          @map("is_certification")
+  levelsCount      Int?              @map("levels_count")
+  name             Json               // translated
+  sequence         Int?
+  createdAt        DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  hrEmployeeSkills HrEmployeeSkill[]
+  hrJobSkills      HrJobSkill[]
+  hrSkills         HrSkill[]
+  hrSkillLevels    HrSkillLevel[]
+}
+
+// Odoo relation table `hr_employee_hr_skill_rel` (hr_employee_id -> hr.employee, hr_skill_id -> hr.skill).
+model HrEmployeeHrSkill {
+  hrEmployeeId BigInt     @map("hr_employee_id")
+  hrEmployee   HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrSkillId    BigInt     @map("hr_skill_id")
+  hrSkill      HrSkill    @relation(fields: [hrSkillId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrEmployeeId, hrSkillId])
+  @@index([hrSkillId, hrEmployeeId])
+}
+
+// Odoo relation table `hr_job_hr_skill_rel` (hr_job_id -> hr.job, hr_skill_id -> hr.skill).
+model HrJobHrSkill {
+  hrJobId   BigInt  @map("hr_job_id")
+  hrJob     HrJob   @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrSkillId BigInt  @map("hr_skill_id")
+  hrSkill   HrSkill @relation(fields: [hrSkillId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrJobId, hrSkillId])
+  @@index([hrSkillId, hrJobId])
+}

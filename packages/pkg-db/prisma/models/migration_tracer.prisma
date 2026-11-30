@@ -82,6 +82,20 @@ model MigrationCurrencyMapping {
   @@index([sourceInstallation, sourceModel], name: "migration_currency_source_scope_idx", where: raw("octet_length(source_installation) + octet_length(source_model) <= 2000"))
 }
 
+/// A fixture-only legacy identity mapped to a real generated Partner identity.
+model MigrationPartnerMapping {
+  id                 BigInt   @id @default(autoincrement())
+  sourceInstallation String   @map("source_installation")
+  sourceModel        String   @map("source_model")
+  sourceRecordId     String   @map("source_record_id")
+  partnerId          BigInt   @unique @map("partner_id")
+  partner            Partner  @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt          DateTime @default(now()) @db.Timestamp(6) @map("created_at")
+
+  @@unique([sourceInstallation, sourceModel, sourceRecordId], name: "migration_partner_identity_key", where: raw("octet_length(source_installation) + octet_length(source_model) + octet_length(source_record_id) <= 2000"))
+  @@index([sourceInstallation, sourceModel], name: "migration_partner_source_scope_idx", where: raw("octet_length(source_installation) + octet_length(source_model) <= 2000"))
+}
+
 /// Append-only evidence. Each source value and each affected scope is kept;
 /// a duplicate is never silently discarded. There is no resolver in this
 /// slice, so a recorded reference blocks its scope until separately approved

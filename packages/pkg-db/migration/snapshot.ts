@@ -18,7 +18,7 @@ import type {
 import { MigrationPreflightError, MigrationValidationError } from './errors';
 import { ACCOUNT_ITEM_KEYS, CURRENCY_ITEM_KEYS, PLAN_ITEM_KEYS } from './validation';
 
-const REQUEST_KEYS = {
+export const REQUEST_KEYS = {
   source: true,
   target: true,
   batch: true,
@@ -37,17 +37,17 @@ const TARGET_KEYS = {
   runLabel: true,
 } as const satisfies Record<keyof MigrationTarget, true>;
 
-const BATCH_KEYS = {
+export const BATCH_KEYS = {
   scope: true,
   batchKey: true,
   items: true,
 } as const satisfies Record<keyof MigrationBatch, true>;
 
-function fail(message = 'unsupported input shape'): never {
+export function fail(message = 'unsupported input shape'): never {
   throw new MigrationValidationError(message);
 }
 
-function asObject(value: unknown): object {
+export function asObject(value: unknown): object {
   if (typeof value !== 'object' || value === null) fail();
   // isProxy is a non-reflective intrinsic: it cannot invoke a caller trap.
   if (types.isProxy(value)) fail();
@@ -55,7 +55,7 @@ function asObject(value: unknown): object {
 }
 
 /** Copy own data descriptors without invoking caller-controlled getters. */
-function plainData(
+export function plainData(
   value: object,
   keys: object,
   fieldError = 'unsupported input shape',
@@ -73,7 +73,7 @@ function plainData(
   return copy;
 }
 
-function stringField(value: unknown): string {
+export function stringField(value: unknown): string {
   if (typeof value !== 'string') fail();
   return value;
 }
@@ -82,7 +82,7 @@ function optionalString(value: unknown): string | undefined {
   return value === undefined ? undefined : stringField(value);
 }
 
-function itemsOf(value: unknown): unknown[] {
+export function itemsOf(value: unknown): unknown[] {
   if (types.isProxy(value)) fail();
   if (!Array.isArray(value)) fail();
   const descriptor = Object.getOwnPropertyDescriptor(value, 'length');
@@ -153,7 +153,7 @@ function accountItemOf(value: unknown): MigrationAccountItem {
   });
 }
 
-function sourceOf(value: unknown): MigrationSource {
+export function sourceOf(value: unknown): MigrationSource {
   const source = plainData(asObject(value), SOURCE_KEYS);
   return Object.freeze({
     installation: stringField(source.installation),
@@ -163,7 +163,7 @@ function sourceOf(value: unknown): MigrationSource {
   });
 }
 
-function targetOf(value: unknown): MigrationTarget {
+export function targetOf(value: unknown): MigrationTarget {
   const target = plainData(asObject(value), TARGET_KEYS);
   const mode = stringField(target.mode);
   // Runtime mode is preflight policy, not input shape: refuse before any

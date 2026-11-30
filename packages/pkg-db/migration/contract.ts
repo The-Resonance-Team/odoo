@@ -158,3 +158,54 @@ export interface MigrationCurrencyResult {
   } | null;
   readonly blockedScopes: readonly string[];
 }
+
+/** Exact source representation for a field outside the synthetic projection. */
+export interface MigrationPartnerDeferred {
+  readonly field: string;
+  readonly encoding: 'json-text' | 'base64-bytes';
+  readonly raw: string;
+}
+
+/** No field may be omitted or inferred from a target default. */
+export interface MigrationPartnerItem {
+  readonly model: string;
+  readonly recordId: string;
+  readonly sourceName: string | null;
+  readonly sourceType: string | null;
+  readonly sourceIsCompany: boolean | null;
+  readonly sourceActive: boolean | null;
+  readonly companyRef: string | null;
+  readonly parentRef: string | null;
+  readonly commercialRef: string | null;
+  readonly countryRef: string | null;
+  readonly stateRef: string | null;
+  readonly industryRef: string | null;
+  readonly salespersonRef: string | null;
+  readonly deferred: readonly MigrationPartnerDeferred[];
+  readonly expectedPartnerId?: bigint;
+}
+
+export interface MigrationPartnerBatch {
+  readonly scope: string;
+  readonly batchKey: string;
+  readonly items: readonly MigrationPartnerItem[];
+}
+
+export interface MigrationPartnerRequest {
+  readonly source: MigrationSource;
+  readonly target: MigrationTarget;
+  readonly batch: MigrationPartnerBatch;
+}
+
+export interface MigrationPartnerMapping {
+  readonly model: string;
+  readonly recordId: string;
+  readonly partnerId: bigint;
+  readonly created: boolean;
+}
+
+export interface MigrationPartnerResult {
+  readonly mappings: readonly MigrationPartnerMapping[];
+  readonly checkpoint: { readonly scope: string; readonly batchKey: string } | null;
+  readonly blockedScopes: readonly string[];
+}

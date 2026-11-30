@@ -1,3 +1,4 @@
-/** Public base addon entrypoint for the synthetic currency identity tracer. */
+/** Public base addon entrypoint for synthetic identity tracers. */
 
 export { migrateResCurrencyBatch } from './lib/currency-owner';
+export { migrateResPartnerBatch } from './lib/partner-owner';

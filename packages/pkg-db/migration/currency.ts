@@ -6,7 +6,7 @@ import {
   invalidateMigrationCheckpoints,
 } from './checkpoint';
 import type { EvidenceRow, Identity } from './checkpoint';
-import { chunks } from './chunks';
+import { chunks, lookupChunks } from './chunks';
 import type {
   MigrationCurrencyItem,
   MigrationCurrencyMapping,
@@ -24,24 +24,6 @@ import { canonicalCurrencyHash, validateCurrencyBatch } from './validation';
 const CURRENCY_MODEL = 'res.currency';
 // Leave room for PostgreSQL index overhead; this is not an Odoo limit.
 const MAX_FIXTURE_CODE_BYTES = 2_000;
-
-function lookupChunks(values: readonly string[]): string[][] {
-  const result: string[][] = [];
-  let group: string[] = [];
-  let bytes = 0;
-  values.forEach((value) => {
-    const size = Buffer.byteLength(JSON.stringify(value), 'utf8');
-    if (group.length && (group.length === 500 || bytes + size > 64_000)) {
-      result.push(group);
-      group = [];
-      bytes = 0;
-    }
-    group.push(value);
-    bytes += size;
-  });
-  if (group.length) result.push(group);
-  return result;
-}
 
 function addConflictEvidence(
   rows: EvidenceRow[],

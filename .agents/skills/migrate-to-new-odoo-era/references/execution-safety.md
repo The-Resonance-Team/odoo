@@ -230,19 +230,31 @@ writes. This refusal preserves the untouched source and prevents an invalid
 string from becoming a replaced canonical identity or checkpoint; diagnostics
 do not echo the value. See the text-input sweep in `docs/DIFF.md`.
 
-## Isolated schema runner evidence (29 Nov 2026)
+## Isolated schema runner evidence (29 Nov 2026; guard follow-up 30 Nov 2026)
 
 `packages/pkg-db/scripts/isolated-schema-gate.sh` replaces the retired local
 host-TCP gate. It owns a fresh PG19 container, verifies the local default Docker
 context, full container id, run label, `none` network, empty port bindings, and
-recursive read-only runtime mounts before any database write. It requires an
-exact 34-migration deploy and a complete 34-row Prisma ledger before the drift
+recursive read-only runtime mounts before `createdb`, migration deploy, or suite
+writes. It requires an exact 36-migration deploy and a complete 36-row Prisma ledger before the drift
 check, then runs deploy, diff, and the exact 50 ordinary schema suites inside
 that container. `packages/pkg-db/tests/test-database.ts` accepts the generated
-URL only with the runner-issued proof; the two self-owning suites run separately
-in CI. `packages/pkg-db/tests/schema-gate.test.ts` holds fake-Docker regressions
-for temp ownership, default context, migration count, ledger completeness,
-recursive mounts, mount state, test inventory, and CI wiring.
+URL only with a proof bound to the full container id, password, and port, and
+only from root running `/fixture-bun` with the matching container hostname,
+PostgreSQL PID 1, and `POSTGRES_PASSWORD`. The runner invokes the real guard
+before `createdb`; matching strings on the host fail before client creation. The
+two self-owning suites run separately in CI.
+`packages/pkg-db/tests/schema-gate.test.ts` holds fake-Docker regressions for
+temp ownership, default context, changed id or label, network, published ports,
+recursive mounts, mount state, migration count, ledger completeness, test
+inventory, guard-before-write ordering, and CI wiring.
+
+This boundary trusts the current OS user and local Docker administrator. It
+refuses ordinary host invocation but does not resist a malicious same-user actor
+or Docker administrator who can reproduce the runtime context. A trusted
+administrator can still change the container after inspection and before use.
+Missing runtime facts, changed ownership or isolation, writable or shared
+mounts, and unsupported recursive propagation fail closed.
 
 Under pinned Bun `1.4.6-canary.1+618c2546e`, installed by
 `.github/scripts/install-pinned-bun.sh` in both CI workflows, the runner reported
@@ -258,6 +270,14 @@ ambient `PINNED_BUN_*` values. The installer creates the `bunx` and `bunpm`
 symlinks required by the CI scripts, and the `ci.yml` path filter includes
 `.github/scripts/**` so installer-only changes select the gates job. CI was
 updated but not observed.
+
+The direct-guard follow-up used the same pinned revision from a pre-existing
+binary with the pinned SHA-256 because the asset endpoint returned 404. Its host
+regression was red at 13 pass / 1 fail before the fix and the final focused guard
+and runner regressions passed 27 / 27. The real owned runner applied 35
+migrations, reported drift 0, and passed 154 / 154 tests in 50 files; all 35
+baseline migration files stayed byte-identical to `bb3c6d6`. No unowned database
+or GitHub Actions run was used.
 These are synthetic fixtures only. A real write still needs the separately
 approved cutover preflight and a fresh approved target; no cutover is approved.
 

@@ -44,7 +44,7 @@ function isPlainItem(item: object): boolean {
   return prototype === Object.prototype || prototype === null;
 }
 
-function invalidText(value: string): boolean {
+export function invalidText(value: string): boolean {
   return value.includes('\0') || Buffer.from(value, 'utf8').toString('utf8') !== value;
 }
 

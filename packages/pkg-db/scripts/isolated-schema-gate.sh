@@ -9,7 +9,6 @@ port=55493
 label="odoo-schema-$(cat /proc/sys/kernel/random/uuid)"
 name="odoo-schema-$$"
 password=$(cat /proc/sys/kernel/random/uuid)
-proof="${password}:${port}"
 
 if [[ "$(pwd -P)" != "$package_root" ]]; then
   printf 'Refusing an unexpected package directory.\n' >&2
@@ -75,6 +74,7 @@ if [[ ! "$cid" =~ ^[0-9a-f]{64}$ ]]; then
   printf 'Fixture id unavailable; name %s, label %s left untouched.\n' "$name" "$label" >&2
   exit 1
 fi
+proof="${cid}:${password}:${port}"
 
 verify_owner() {
   local identity mounts
@@ -150,23 +150,32 @@ verify_owner || {
   printf 'Fixture ownership changed.\n' >&2
   exit 1
 }
-dc exec "$cid" createdb -h /var/run/postgresql -p "$port" -U odoo_test odoo_shadow
-
 export DATABASE_URL="postgresql://odoo_test:$password@127.0.0.1:$port/odoo_test"
 export SHADOW_DATABASE_URL="postgresql://odoo_test:$password@127.0.0.1:$port/odoo_shadow"
 export SCHEMA_TEST_DATABASE_URL="$DATABASE_URL"
 export SCHEMA_TEST_FIXTURE_PROOF="$proof"
-cli=$(bun --no-env-file -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("prisma/build/index.js")));')
-[[ "$cli" == "$project_root"/* ]] || {
-  printf 'Refusing a Prisma CLI outside the mounted project.\n' >&2
-  exit 1
-}
 
 fixture_bun() {
   dc exec -w "$package_root" \
     -e DATABASE_URL -e SHADOW_DATABASE_URL -e SCHEMA_TEST_DATABASE_URL \
     -e SCHEMA_TEST_FIXTURE_PROOF \
     "$cid" /fixture-bun --no-env-file "$@"
+}
+
+if ! fixture_bun -e 'import { testDatabaseUrl } from "./tests/test-database"; testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);' >/dev/null 2>&1; then
+  printf 'Refusing a fixture without verified runner context.\n' >&2
+  exit 1
+fi
+verify_owner || {
+  printf 'Fixture ownership changed before database creation.\n' >&2
+  exit 1
+}
+dc exec "$cid" createdb -h /var/run/postgresql -p "$port" -U odoo_test odoo_shadow
+
+cli=$(bun --no-env-file -e 'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("prisma/build/index.js")));')
+[[ "$cli" == "$project_root"/* ]] || {
+  printf 'Refusing a Prisma CLI outside the mounted project.\n' >&2
+  exit 1
 }
 
 verify_owner || {
@@ -177,7 +186,7 @@ if ! fixture_bun "$cli" migrate deploy >"$scratch/deploy.log" 2>&1; then
   printf 'Prisma deployment failed on the owned fixture.\n' >&2
   exit 1
 fi
-grep -Fx '35 migrations found in prisma/migrations' "$scratch/deploy.log"
+grep -Fx '36 migrations found in prisma/migrations' "$scratch/deploy.log"
 grep -Fx 'All migrations have been successfully applied.' "$scratch/deploy.log"
 verify_owner || {
   printf 'Fixture ownership changed after deployment.\n' >&2
@@ -186,11 +195,11 @@ verify_owner || {
 ledger=$(dc exec "$cid" psql -X -A -t -v ON_ERROR_STOP=1 \
   -h /var/run/postgresql -p "$port" -U odoo_test -d odoo_test \
   -c 'SELECT count(*) FILTER (WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL)::text || '"'"'|'"'"' || count(*)::text FROM "_prisma_migrations"')
-[[ "$ledger" == '35|35' ]] || {
+[[ "$ledger" == '36|36' ]] || {
   printf 'Unexpected migration ledger.\n' >&2
   exit 1
 }
-printf 'APPLIED_MIGRATIONS 35\n'
+printf 'APPLIED_MIGRATIONS 36\n'
 
 if ! fixture_bun "$cli" migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code >"$scratch/drift.log" 2>&1; then
   printf 'Schema drift check failed on the owned fixture.\n' >&2

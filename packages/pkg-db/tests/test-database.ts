@@ -1,5 +1,24 @@
-/** Fail closed unless a schema URL comes from the owned isolated runner. */
+import { readFileSync } from 'node:fs';
+import { hostname } from 'node:os';
 
+function assertRunnerContext(containerId: string, password: string): void {
+  try {
+    // The runner executes the mounted Bun as root beside the PostgreSQL PID 1.
+    if (
+      process.getuid?.() !== 0 ||
+      process.execPath !== '/fixture-bun' ||
+      hostname() !== containerId.slice(0, 12) ||
+      readFileSync('/proc/1/comm', 'utf8').trim() !== 'postgres' ||
+      process.env.POSTGRES_PASSWORD !== password
+    ) {
+      throw new Error('unexpected runner context');
+    }
+  } catch {
+    throw new Error('Schema tests require the owned isolated fixture database');
+  }
+}
+
+/** Fail closed unless a schema URL comes from the owned isolated runner. */
 export function testDatabaseUrl(
   value: string | undefined,
   proof: string | undefined = process.env.SCHEMA_TEST_FIXTURE_PROOF,
@@ -13,9 +32,9 @@ export function testDatabaseUrl(
     throw new Error('Invalid schema test database URL');
   }
 
-  const match = proof ? /^([0-9a-f-]{36}):(\d{1,5})$/.exec(proof) : null;
+  const match = proof ? /^([0-9a-f]{64}):([0-9a-f-]{36}):(\d{1,5})$/.exec(proof) : null;
   if (!match) throw new Error('Schema tests require a runner-issued fixture proof');
-  const [, nonce, port] = match;
+  const [, containerId, nonce, port] = match;
 
   if (
     !['postgres:', 'postgresql:'].includes(url.protocol) ||
@@ -29,5 +48,6 @@ export function testDatabaseUrl(
   ) {
     throw new Error('Schema tests require the owned isolated fixture database');
   }
+  assertRunnerContext(containerId, nonce);
   return value;
 }

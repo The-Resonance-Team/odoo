@@ -29,7 +29,11 @@ export type EvidenceKind =
   | 'account-company'
   | 'currency-code'
   | 'currency-symbol'
-  | 'currency-conflict';
+  | 'currency-conflict'
+  | 'partner-scalar'
+  | 'partner-reference'
+  | 'partner-deferred'
+  | 'partner-item';
 
 export interface EvidenceRow extends Identity {
   readonly sourceValue: string;

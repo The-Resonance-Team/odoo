@@ -935,9 +935,13 @@ difference, not a product-behavior claim. The old `SCHEMA_TEST_DATABASE_URL`
 guard accepted a plain loopback TCP URL without proof, and CI deployed schema
 history over an unowned, host-published service port that a later process could
 rebind. That path is closed. `packages/pkg-db/tests/test-database.ts` now
-requires a runner-issued proof bound to the fixture password and port, refuses
-`localhost`, remote hosts, URL options, and non-`odoo_test` databases, and is
-used only by tests. The retired local gate at
+requires a runner-issued proof bound to the full container id, fixture password,
+and port. It also requires the process to run as root from `/fixture-bun`, with
+the container hostname, PostgreSQL PID 1, and `POSTGRES_PASSWORD` matching that
+proof. It refuses `localhost`, remote hosts, URL options, and non-`odoo_test`
+databases, and is used only by tests. The runner invokes this real guard after
+ownership inspection and before `createdb`; matching caller-supplied strings on
+the host fail before a client is constructed. The retired local gate at
 `/tmp/opencode/odoo-isolated-schema-gate.sh` and its local candidate now refuse
 to run; the committed runner is
 `packages/pkg-db/scripts/isolated-schema-gate.sh`.
@@ -945,8 +949,8 @@ to run; the committed runner is
 The runner creates a fresh disposable PG19 container, checks the local default
 Docker context and unix socket, checks the full container id, run label,
 `none` network, empty port bindings, and recursive read-only runtime mounts, and
-then creates the shadow database. Prisma deploy must report exactly 34
-migrations and a complete, non-rolled-back ledger of 34 before `migrate diff`
+then creates the shadow database. Prisma deploy must report exactly 36
+migrations and a complete, non-rolled-back ledger of 36 before `migrate diff`
 runs; drift must report `No difference detected`. The runner derives its test
 inventory from `package.json`, requires that it equal the on-disk integration
 suite set, excludes exactly the two self-owning fixture suites, and requires the
@@ -955,6 +959,17 @@ verified container. The two omitted suites run separately in CI through their
 owned fixture seam. The runner removes its owned scratch directory on success
 and failure. No production API changed, no host-published port is used,
 and no fixture grant, database URL, or host endpoint is exposed to a caller.
+
+The direct-invocation boundary trusts the current OS user and local Docker
+administrator. The kernel checks refuse an ordinary host process even when its
+URL, proof, and password strings match, but they do not claim to resist a
+malicious same-user actor or Docker administrator who can reproduce the
+container context. Docker inspection and use are separate operations, so a
+trusted administrator changing ownership, network, ports, or mounts after an
+inspection remains a time-of-check/time-of-use risk. Missing runtime facts,
+unsupported recursive mount propagation, a changed container identity or
+label, a published port, or a non-isolated network all fail closed before
+`createdb`, migration deploy, or suite writes.
 
 The migration and comparison fixture inspectors require both `RW=false` and
 `Propagation=rprivate`, matching their requested mounts; fake inspect data with
@@ -1024,6 +1039,33 @@ Limits: other operating systems, real cutover, production import,
 executor-crash recovery, Odoo parity, and CI execution remain unknown or blocked;
 if upstream retires the pinned asset, CI fails closed and needs re-approval.
 
+Direct-invocation guard follow-up (30 Nov 2026): the host regression drives the
+real `connectTestClient` path in a child process with a mocked client factory.
+It first went red at 13 pass / 1 fail: matching synthetic URL and proof strings
+reached the factory. After the guard change, the same seam refused before the
+factory ran; the final focused guard and fake-Docker runner regressions passed
+27 / 27 with 81 assertions. The fake-Docker cases cover changed container id,
+label, network, published port, writable or shared-propagation mounts, rejected
+recursive mounts, migration count and ledger gaps, and guard-before-write
+ordering. The real committed runner then created a fresh ownership-verified
+PG19 container with no published port, applied 35 migrations, reported drift 0,
+and passed 154 / 154 tests with 702 assertions in the retained 50 ordinary
+suites. The two self-owning suites passed 7 / 7 with 16 assertions, all pkg-db
+unit tests passed 140 / 140 with 404 assertions, analytic integration passed
+161 / 161 with 721 assertions, and currency integration passed 44 / 44 with 436
+assertions. All 35 baseline `migration.sql` files are byte-identical to
+`bb3c6d6df590c43b0d4b4e21cf6b9f5da135c633`.
+
+These runs used the pre-existing pinned Bun binary
+`1.4.6-canary.1+618c2546e` with SHA-256
+`b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`; the
+first-party asset endpoint currently returned 404, so no replacement artifact
+was accepted. An initial owned-runner attempt stopped at test typechecking
+because the generated Prisma client was absent; generation with placeholder
+URLs fixed the local setup without a database connection. No host or unowned
+database was contacted, no GitHub Actions run was observed, and no production
+import or cutover was performed.
+
 ### res.currency source identity and checkpoint tracer (fixture-only, partial)
 
 Odoo 20 stores `res.currency.name` as the required unique ISO code and a required `symbol`. Its ORM computes `decimal_places`, applies defaults, and manages rates and multi-company behavior. This fixture-only slice is an intentional physical difference, not Odoo parity: a real target `Currency` row receives only the exact supplied `sourceCode` and `sourceSymbol`, with no normalization, Odoo default, rate, company, partner, label, computed field, or business behavior. Source: `odoo-old/odoo/addons/base/models/res_currency.py:51-94`; target: `packages/pkg-db/prisma/models/locale.prisma`. Status: implemented for synthetic data only; omitted source fields stay unclaimed.
@@ -1048,6 +1090,166 @@ When recorded evidence already identifies a submitted currency as quarantined, a
 Both mapping and code lookups now select only submitted identities or codes in sequential parameterized groups of at most 500 values and 64,000 bytes measured over their individual JSON-encoded strings. A single larger value is sent intact in its own group; installation parameters and SQL framing are not included in that byte budget. This bounds individual lookup groups, not total input, process memory, evidence/JSON expansion, or the shared installation-wide evidence and checkpoint scans. The fixture-wide lock still serializes one currency batch per database and cannot protect external writers. Resource exhaustion, the transaction timeout, or PostgreSQL text limits can still prevent evidence persistence; failed transactions must not be described as successful quarantine or cutover readiness.
 
 Local red-green evidence under pinned Bun `1.4.6-canary.1+618c2546e`: the oversized-code test was red at 0 pass / 1 fail with zero evidence before the guard, including a deterministic high-entropy recheck with the new guard temporarily disabled; the same- and cross-scope replay tests were red at 0 / 2 before recorded-identity preservation, and the escaped multi-item replay was red at 0 / 1 with only three of six expected evidence rows. The focused new suites passed 6 / 0 with 106 assertions. The updated CI integration command now runs seven currency files and passed 44 / 0 with 436 assertions; the CI/runner guards passed 11 / 0 with 50 assertions; pkg-db unit tests passed 137 / 0 with 383 assertions; the 50-suite isolated schema gate applied 35 migrations with drift 0 and passed 154 / 0 with 702 assertions; the two self-owning suites passed 7 / 0 with 16 assertions; and analytic integration passed 161 / 0 with 721 assertions in 24 files. Format, lint, dependency boundaries, and type checking passed. All 35 migration SQL files remain byte-identical to `81c9c7e`, including all 34 files from base `3e5a69ab`; the 35-file inventory checksum remains `c22a9f68dcdb29b40104394190c3da1cc5b89315b8ef64cbff70b11db14d4343`. Database-backed integration and schema runs used newly owned, network-isolated fixtures without an ambient database URL. The CI/runner guards used stubs or file inspection, not PostgreSQL fixtures; formatting, lint, dependency boundaries, and type checking also used no PostgreSQL fixtures. No GitHub Actions run, real import, or cutover is claimed.
+
+### res.partner source identity tracer (fixture-only, partial)
+
+Odoo 20 defines partner name, type, active, company, hierarchy, location,
+industry, and salesperson fields in `odoo/addons/base/models/res_partner.py:301-375`.
+Its commercial partner is computed and, for a root, is the partner itself
+(`res_partner.py:395-398,602-608`; pinned source commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`). This slice is only a synthetic
+projection, not an implementation or proof of that Odoo behavior. It accepts
+only an explicitly nonblank name, type `contact`, explicit boolean-or-null
+`isCompany` and `active`, null company, parent, country, state, industry and
+salesperson references, a commercial reference equal to the same source record
+ID, and an empty deferred list. Supplied scalar values, including nulls, are
+written exactly; no Odoo or target default is inferred. Unrepresented fields are
+not claimed migrated: callers must supply deferred evidence for any such known
+value. In particular, a non-null company reference is quarantined, not replaced
+with null. Odoo's full partner behavior and a future jointly owned
+company/partner cycle remain unknown; no company importer or resolver is added.
+
+Additive migration `20261129060000_res_partner_identity` adds a legacy identity
+mapping from source installation, model, and record ID to the real generated
+`Partner.id` with `ON DELETE RESTRICT`. The fixture-only partial indexes and
+exact, installation-locked comparisons follow the existing identity tracer;
+the canonical Partner schema is not redesigned. The partner insert and its
+generated self-FK update, mapping, checkpoint, and dependency identity commit
+in one transaction, or all roll back. An expected partner ID verifies only a
+mapping present before that batch; names and equal numbers never infer identity.
+Only the named public migration operations and partner catalog observations are
+added; no raw client, transaction, callback, importer, or resolver is exposed.
+
+Unsupported or changed scalar and reference values, and every deferred field,
+are retained as typed evidence with field/encoding and whole-item provenance;
+affected identities and scopes are blocked and dependent checkpoints are
+invalidated. Deferred `raw` is a string with the explicitly supplied
+`json-text` or `base64-bytes` encoding. The snapshot retains its exact raw
+representation, deferred order and repeated elements; malformed encodings,
+missing fields, zero bytes and unpaired surrogates are refused before writes
+with static diagnostics. A supplied expected BigInt in a quarantined whole-item
+snapshot is tagged and recorded as decimal text. Evidence rows that are exact
+duplicates are idempotent, while distinct item pairings and duplicate elements
+inside a source item remain in its whole-item snapshot. Replay records new
+snapshots for an already quarantined identity, even in a different scope;
+scope-wide blocking alone does not attach evidence to unrelated identities.
+
+Red/green evidence: the first public-seam root/self-FK test was red at 0 pass /
+1 fail because `migrateResPartnerBatch` was absent, then green at 1 pass / 0
+fail with 7 assertions. The red was a missing-interface test, not a live Odoo
+oracle or a pre-implementation SQL failure. The owned PostgreSQL fixture tests
+observe the mapping FK's `RESTRICT` rule through the read-only catalog, not a
+delete probe; rollback tests inspect the absence of rows, mappings and
+checkpoints after a later expected-ID failure. A later regression for three
+conflicting items with two expected-ID associations was red at 0 / 1 with
+only two item snapshots, then green at 1 / 0 with five assertions; the conflict
+path now retains all distinct whole-item associations. The isolated schema runner
+applied all 36 migrations, reported drift 0, and passed 154 / 0 tests with 702
+assertions in the 50 ordinary suites.
+
+Final local gates used Bun `1.4.6-canary.1+618c2546e`: the partner integration
+command passed 24 / 0 with 223 assertions in five files; currency passed 44 / 0
+with 436 assertions in seven files; analytic passed 161 / 0 with 721 assertions
+in 24 files; and the two separately owned schema suites passed 7 / 0 with 16
+assertions. The pkg-db unit command passed 139 / 0 with 391 assertions in 21
+files. The partner/currency CI and schema-runner guards passed 13 / 0 with 58
+assertions. Format, lint including generated-client check, package boundaries,
+and uncached typecheck passed. All 35 earlier `migration.sql` files matched
+`bb3c6d6df590c43b0d4b4e21cf6b9f5da135c633` byte-for-byte; the 36-migration
+inventory checksum is `d0bee6c265bd692fc6535e48fb92c9fa37c80963a8044515ef744895a69ef44b`.
+
+Database-backed integration and schema tests used newly created, ownership-
+verified PG19 fixtures with no network or host-published port and no ambient
+database URL. The pkg-db unit command also includes an owned isolated comparison
+fixture, in addition to stubbed and static tests. The CI/runner guard tests use
+file inspection and stubs, not PostgreSQL. The workflow explicitly names all
+partner suites under an isolated environment and concurrency cap, and its guard
+checks the on-disk suite inventory and executes the workflow step with a stub.
+These are local results; no GitHub Actions run, real import, or cutover is claimed.
+
+One self-owning schema-suite attempt timed out at the default five-second limit
+during fixture cleanup (6 pass / 1 fail). Docker subsequently reported container
+`f37623fd73f681ddd899eb1d47638663d82390cd0bc00c0c86a479550ab57772` absent.
+Its private scratch root `/tmp/opencode/odoo-pg-HPXCRx` remained with inode
+`13707390`; a socket and its lock remained below it, but no PostgreSQL data files
+were found. The original inode ownership proof from the stopped test was lost,
+so the directory was left untouched for manual recovery. The stopped-grant case
+then passed alone (1 / 0), and both self-owning suites passed at concurrency
+one (7 / 0). This is a local timeout and cleanup limitation, not a CI result.
+
+During final checks the default `bun` changed to stable `1.4.4+38afee6c8`, and
+one lint attempt recursively invoked the package script until `E2BIG`. The
+checks were repeated with a private copy of the exact pinned binary, verified
+against SHA-256 `b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`
+and its full revision. The global Bun installation was not changed by this task.
+
+Limitations: each installation is serialized by the fixture advisory lock.
+Submitted mapping lookups use groups of at most 500 values and 64,000 bytes of
+individual JSON-encoded strings; one larger value is sent intact. Installation
+parameters and SQL framing are outside that budget. Evidence and checkpoint
+scans, total input, memory, JSON expansion and throughput remain unbounded or
+unmeasured, and the transaction timeout is 30 seconds. The partial indexes do
+not protect long keys against external writers; resource exhaustion, timeout or
+PostgreSQL text limits can prevent evidence persistence, in which case the
+transaction fails rather than reporting quarantine. No 2,000-byte currency
+code policy is applied to unindexed Partner.name. The fixture boundary trusts
+the current OS user and local Docker daemon. Real import, executor recovery,
+Odoo parity and production cutover are not established. A real cutover stays
+blocked until rewrite readiness, an approved cutover, verified backup/restore,
+source and target validation, and a freeze of source writes.
+
+### Integrated feature branch verification (30 Nov 2026)
+
+This branch combines the independently accepted partner tracer
+(`91600c780bfccd3056a1cf896d9586102d93cd1b`) and schema proof guard
+(`97127f737996c1181cf5e8abf33c603c65266e97`) with no new public contract,
+schema design, test seam, or behavior. Four files overlapped. The guard's
+fake-Docker regressions and guard-before-write ordering in
+`packages/pkg-db/tests/schema-gate.test.ts` were retained, with the fake
+inventory set to 36 migrations and the wrong-history cases set to 35 so they
+still fail before drift. The runner keeps the guard call before `createdb`
+and the 36-migration deploy, ledger, and `APPLIED_MIGRATIONS` checks. The
+coverage map and this ledger keep both features; current-state counts say 36,
+while earlier 34/35 counts stay as historical evidence of prior slices.
+
+Integrated local gates used the pre-existing pinned Bun binary at
+`/tmp/opencode/partner-bun.LuT2tl8L/bun`, revision
+`1.4.6-canary.1+618c2546e`, SHA-256
+`b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`. The
+first-party asset endpoint still returned 404, so no replacement artifact was
+accepted and the global Bun installation was not changed. Dependencies were
+installed from the local cache with `bun install --frozen-lockfile --offline`;
+Prisma client generation used placeholder URLs only, with no database
+connection. `bun run format:check` (227 files), `bun run lint` plus the
+generated-client check, `bun run lint:boundaries` (208 modules, 729
+dependencies), `bunx turbo run check --force` (6/6 packages, zero cached),
+and `git diff --check HEAD` all passed. No new `ponytail:` marker was
+introduced.
+
+The focused CI/runner guard command over `partner-ci`, `schema-gate`,
+`test-database`, `currency-ci`, `pinned-bun`,
+`migration-history-guard`, and `generate-check` passed 49 / 49 with 154
+assertions in seven files. All `@odoo/pkg-db` unit tests passed 142 / 142 with
+412 assertions in 21 files. The committed isolated runner, invoked with an
+`env -i` allowlist and a disposable ownership-verified PG19 container with no
+published host port, reported `36 migrations found`, `APPLIED_MIGRATIONS 36`,
+`No difference detected`, and 154 / 154 tests with 702 assertions in the
+retained 50 ordinary suites. The two self-owning suites passed 7 / 7 with 16
+assertions at concurrency one. Partner integration passed 24 / 24 with 223
+assertions in five files, currency integration 44 / 44 with 436 assertions in
+seven files, and analytic integration 161 / 161 with 721 assertions in 24
+files.
+
+All 35 earlier `migration.sql` files stayed byte-identical to
+`bb3c6d6df590c43b0d4b4e21cf6b9f5da135c633`; the 36th partner migration
+matches its accepted commit, and the 36-file inventory checksum remains
+`d0bee6c265bd692fc6535e48fb92c9fa37c80963a8044515ef744895a69ef44b`.
+Every database-backed command used a newly owned, network-isolated fixture
+with no host-published port and no ambient database URL; no unowned database
+was contacted. These are local results only: no GitHub Actions run, Odoo
+parity, production import, or cutover is claimed. The runner boundary still
+trusts the current OS user and local Docker administrator, and inspection and
+use remain separate operations.
 
 ## Approved target differences
 

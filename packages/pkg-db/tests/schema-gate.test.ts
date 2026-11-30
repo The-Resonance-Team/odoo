@@ -58,7 +58,15 @@ case "$a" in
         [ "$mode" = propagation ] && propagation=shared
         printf '[{"Type":"bind","Source":"%s","Destination":"%s","RW":%s,"Propagation":"%s"},{"Type":"bind","Source":"%s","Destination":"/fixture-bun","RW":%s,"Propagation":"%s"}]\\n' "$(cat "$d/project")" "$(cat "$d/project")" "$rw" "$propagation" "$(cat "$d/fake-bun")" "$rw" "$propagation"
         ;;
-      *) printf '%s|%s|%s|{}\\n' ${ID} "$(cat "$d/label")" "$(cat "$d/network-mode" 2>/dev/null || printf none)" ;;
+      *)
+        bindings='{}'
+        [ "$mode" = published-port ] && bindings='{"55493/tcp":[{"HostIp":"127.0.0.1","HostPort":"55493"}]}'
+        inspected_id=${ID}
+        inspected_label=$(cat "$d/label")
+        [ "$mode" = ownership ] && inspected_id=wrong
+        [ "$mode" = ownership-label ] && inspected_label=wrong
+        printf '%s|%s|%s|%s\\n' "$inspected_id" "$inspected_label" "$(cat "$d/network-mode" 2>/dev/null || printf none)" "$bindings"
+        ;;
     esac
     ;;
   exec*)
@@ -86,10 +94,27 @@ esac`;
 
 type Scenario = {
   readonly mode?: string;
+  readonly network?: string;
   readonly migrations?: string;
   readonly applied?: string;
   readonly extra?: Record<string, string>;
 };
+
+function runGate(dir: string, shared: string, extra: Record<string, string> = {}) {
+  return spawnSync('bash', [GATE], {
+    cwd: PACKAGE_ROOT,
+    encoding: 'utf8',
+    env: {
+      PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
+      HOME: process.env.HOME ?? '',
+      CI: 'true',
+      TMPDIR: shared,
+      FAKE_MIGRATIONS: '36',
+      FAKE_APPLIED: '36|36',
+      ...extra,
+    },
+  });
+}
 
 function scenario(options: Scenario = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'odoo-schema-gate-test-'));
@@ -98,21 +123,13 @@ function scenario(options: Scenario = {}) {
     mkdirSync(shared, { mode: 0o700 });
     writeFileSync(join(dir, 'docker'), FAKE_DOCKER, { mode: 0o755 });
     writeFileSync(join(dir, 'mode'), options.mode ?? 'matching');
-    const bunDir = dirname(BUN);
-    const child = spawnSync('bash', [GATE], {
-      cwd: PACKAGE_ROOT,
-      encoding: 'utf8',
-      env: {
-        PATH: `${dir}:${bunDir}:/usr/local/bin:/usr/bin:/bin`,
-        HOME: process.env.HOME ?? '',
-        CI: 'true',
-        TMPDIR: shared,
-        FAKE_MIGRATIONS: options.migrations ?? '35',
-        FAKE_APPLIED: options.applied ?? '35|35',
-        DOCKER_HOST: 'tcp://127.0.0.1:1',
-        DOCKER_CONTEXT: 'remote',
-        ...options.extra,
-      },
+    if (options.network) writeFileSync(join(dir, 'network-mode'), options.network);
+    const child = runGate(dir, shared, {
+      FAKE_MIGRATIONS: options.migrations ?? '36',
+      FAKE_APPLIED: options.applied ?? '36|36',
+      DOCKER_HOST: 'tcp://127.0.0.1:1',
+      DOCKER_CONTEXT: 'remote',
+      ...options.extra,
     });
     const callsPath = join(dir, 'calls');
     const calls = readFileSync(callsPath, 'utf8').trim().split('\n').filter(Boolean);
@@ -132,18 +149,7 @@ test('the schema runner uses the default Docker context and preserves existing t
     writeFileSync(join(dir, 'docker'), FAKE_DOCKER, { mode: 0o755 });
     writeFileSync(join(dir, 'mode'), 'matching');
     writeFileSync(join(dir, 'network-mode'), 'none');
-    const child = spawnSync('bash', [GATE], {
-      cwd: PACKAGE_ROOT,
-      encoding: 'utf8',
-      env: {
-        PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
-        HOME: process.env.HOME ?? '',
-        CI: 'true',
-        TMPDIR: shared,
-        FAKE_MIGRATIONS: '35',
-        FAKE_APPLIED: '35|35',
-      },
-    });
+    const child = runGate(dir, shared);
     expect(child.status).toBe(0);
     expect(child.stderr).toBe('');
     expect(readdirSync(shared).sort()).toEqual(names);
@@ -154,34 +160,11 @@ test('the schema runner uses the default Docker context and preserves existing t
     expect(calls.some((line) => line.includes('image inspect'))).toBe(true);
 
     writeFileSync(join(dir, 'mode'), 'rw');
-    const failed = spawnSync('bash', [GATE], {
-      cwd: PACKAGE_ROOT,
-      encoding: 'utf8',
-      env: {
-        PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
-        HOME: process.env.HOME ?? '',
-        CI: 'true',
-        TMPDIR: shared,
-        FAKE_MIGRATIONS: '35',
-        FAKE_APPLIED: '35|35',
-      },
-    });
-    expect(failed.status).not.toBe(0);
+    expect(runGate(dir, shared).status).not.toBe(0);
     expect(readdirSync(shared).sort()).toEqual(names);
 
     writeFileSync(join(dir, 'network-mode'), 'bridge');
-    const unowned = spawnSync('bash', [GATE], {
-      cwd: PACKAGE_ROOT,
-      encoding: 'utf8',
-      env: {
-        PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
-        HOME: process.env.HOME ?? '',
-        CI: 'true',
-        TMPDIR: shared,
-        FAKE_MIGRATIONS: '35',
-        FAKE_APPLIED: '35|35',
-      },
-    });
+    const unowned = runGate(dir, shared);
     expect(unowned.status).not.toBe(0);
     expect(unowned.stderr).toContain('left untouched');
     expect(readdirSync(shared).sort()).toEqual(names);
@@ -198,16 +181,7 @@ test('the schema runner refuses an untrusted temp parent before Docker runs', ()
     chmodSync(shared, 0o777);
     writeFileSync(join(dir, 'docker'), FAKE_DOCKER, { mode: 0o755 });
     writeFileSync(join(dir, 'mode'), 'matching');
-    const child = spawnSync('bash', [GATE], {
-      cwd: PACKAGE_ROOT,
-      encoding: 'utf8',
-      env: {
-        PATH: `${dir}:${dirname(BUN)}:/usr/local/bin:/usr/bin:/bin`,
-        HOME: process.env.HOME ?? '',
-        CI: 'true',
-        TMPDIR: shared,
-      },
-    });
+    const child = runGate(dir, shared);
     expect(child.status).not.toBe(0);
     expect(child.stderr).toContain('untrusted temporary directory');
   } finally {
@@ -215,17 +189,14 @@ test('the schema runner refuses an untrusted temp parent before Docker runs', ()
   }
 });
 
-test('the schema runner refuses a wrong migration count before drift', () => {
-  const { child, calls } = scenario({ migrations: '34' });
-  expect(child.status).not.toBe(0);
-  expect(calls.some((line) => line.includes('migrate diff'))).toBe(false);
-});
-
-test('the schema runner refuses an incomplete migration ledger before drift', () => {
-  const { child, calls } = scenario({ applied: '33|33' });
-  expect(child.status).not.toBe(0);
-  expect(calls.some((line) => line.includes('migrate diff'))).toBe(false);
-});
+test.each([{ migrations: '35' }, { applied: '35|35' }])(
+  'the schema runner refuses an incomplete migration history before drift %#',
+  (options) => {
+    const { child, calls } = scenario(options);
+    expect(child.status).not.toBe(0);
+    expect(calls.some((line) => line.includes('migrate diff'))).toBe(false);
+  },
+);
 
 test('the schema runner requires recursive read-only mounts at creation', () => {
   const { child, calls } = scenario({ mode: 'no-recursive' });
@@ -246,9 +217,32 @@ test.each(['rw', 'propagation'])(
   },
 );
 
-test('the schema runner covers every suite except the two self-owning fixture suites', () => {
+test.each(['ownership', 'ownership-label', 'published-port'])(
+  'the schema runner refuses changed isolation or ownership %#',
+  (mode) => {
+    const { child, calls } = scenario({ mode });
+    expect(child.status).not.toBe(0);
+    expect(child.stderr).toContain('left untouched');
+    expect(calls.some((line) => line.includes('createdb'))).toBe(false);
+    expect(calls.some((line) => line.includes('test --no-env-file --check'))).toBe(false);
+    expect(calls.some((line) => line.startsWith('--context default rm '))).toBe(false);
+  },
+);
+
+test('the schema runner refuses a changed network before database creation', () => {
+  const { child, calls } = scenario({ network: 'bridge' });
+  expect(child.status).not.toBe(0);
+  expect(calls.some((line) => line.includes('createdb'))).toBe(false);
+  expect(calls.some((line) => line.includes('test --no-env-file --check'))).toBe(false);
+});
+
+test('the schema runner invokes the guard before writes and covers the exact suite inventory', () => {
   const { child, calls } = scenario();
   expect(child.status).toBe(0);
+  const guard = calls.findIndex((line) => line.includes('testDatabaseUrl'));
+  const write = calls.findIndex((line) => line.includes('createdb'));
+  expect(guard).toBeGreaterThanOrEqual(0);
+  expect(write).toBeGreaterThan(guard);
   const line = calls.find((call) => call.includes('test --no-env-file --check')) ?? '';
   const files = line.split(' ').slice(line.split(' ').indexOf('--check') + 1);
   const packageJson = JSON.parse(readFileSync(join(PACKAGE_ROOT, 'package.json'), 'utf8'));
@@ -263,6 +257,10 @@ test('the schema runner covers every suite except the two self-owning fixture su
     .sort();
   expect(files.sort()).toEqual(expected);
   expect(files).toHaveLength(50);
+  const run = calls.find((call) => call.startsWith('--context default run ')) ?? '';
+  expect(run).toContain('--network none');
+  const dockerArgs = run.split(' postgres:19@', 1)[0] ?? '';
+  expect(dockerArgs).not.toMatch(/(?:^|\s)(?:-p|--publish)(?:\s|$)/);
   expect(calls.some((call) => call.includes('-e SCHEMA_TEST_FIXTURE_PROOF'))).toBe(true);
 });
 

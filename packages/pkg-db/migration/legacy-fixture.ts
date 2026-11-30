@@ -24,6 +24,7 @@ const AFTER = [
   '20261129030000_typed_migration_evidence',
   '20261129040000_wide_migration_keys',
   '20261129050000_res_currency_identity',
+  '20261129060000_res_partner_identity',
 ] as const;
 
 async function withCleanup(

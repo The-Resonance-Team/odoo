@@ -108,6 +108,10 @@ jobs:
         run: |
           env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
             bun --no-env-file --filter @odoo/addon-base test:integration --no-env-file --check --max-concurrency=2
+      - name: Test partner fixture integration
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
+            bun --no-env-file --filter @odoo/addon-base test:partner --no-env-file --check --max-concurrency=2
       - name: Rust format
         if: hashFiles('workers/**/Cargo.toml') != ''
         run: cargo fmt --all --check

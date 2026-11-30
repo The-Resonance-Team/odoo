@@ -87,6 +87,7 @@ model Partner {
   commercialPartnerId BigInt?          @map("commercial_partner_id")
   commercialPartner   Partner?         @relation("CommercialPartner", fields: [commercialPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   commercialChildren  Partner[]        @relation("CommercialPartner")
+  migrationMapping    MigrationPartnerMapping?
   countryId           BigInt?          @map("country_id")
   country             Country?         @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   regionId            BigInt?          @map("region_id")

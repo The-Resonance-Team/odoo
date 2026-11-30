@@ -7,8 +7,10 @@ import { getOwnedClient, getOwnedDetails } from './fixture';
 import type { FixtureGrant } from './fixture';
 import { verifyOwnedEndpoint } from './ownership';
 import { currencyCatalog } from './currency-catalog';
+import { partnerCatalog } from './partner-catalog';
+import type { PartnerCatalog } from './partner-catalog';
 
-export interface MigrationCatalog {
+export interface MigrationCatalog extends PartnerCatalog {
   planCount(): Promise<number>;
   mappingCount(recordId?: string): Promise<number>;
   checkpointCount(batchKey?: string): Promise<number>;
@@ -291,5 +293,6 @@ export function readMigrationCatalog(grant: FixtureGrant): MigrationCatalog {
       };
     },
     ...currencyCatalog(db, guard, fkRules),
+    ...partnerCatalog(db, guard, fkRules),
   };
 }

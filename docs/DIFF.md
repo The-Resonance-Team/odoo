@@ -559,6 +559,15 @@ Covers `stock`, `stock_warehouse`, `stock_quant` and `stock_movement` (11 models
 | `NOT NULL` and invariants | Nullable in Odoo or ORM-only (`active`, `sequence`, `state`). | Unchanged. | Considered, not applied: the reference profile shows them nullable and existing seeds omit them. |
 | Test-only changes | n/a | Tests that created rows with explicit ids through Prisma now relax the identity column inside their own rolled-back transaction (`tests/explicit-ids.ts`); warehouse tests use the valid `ship_only` delivery step; the `stock.integration.ts` catalog test no longer lists the dropped index. | Test-only. |
 
+### Planned PostgreSQL 19 syntax
+
+No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| `ALTER TABLE ... ALTER CONSTRAINT ... [NOT] ENFORCED` on CHECK constraints | CHECK constraints are always enforced; Odoo adds them at install with no staged enforcement. | Not used. A later migration could add a CHECK `NOT ENFORCED`, backfill, then `ENFORCED`. | Planned, not implemented. Executed once on `postgres:19.0` against a scratch table. Prisma 7.10.1 drift behavior for `NOT ENFORCED` constraints is unknown. The current `NOT VALID` plus `VALIDATE CONSTRAINT` pattern stays. |
+| `INSERT ... ON CONFLICT (...) DO SELECT` | Odoo's ORM does get-or-create in Python (`search` then `create`) and uses `ON CONFLICT DO NOTHING` for some inserts. | Not used. Could return the existing row on conflict without a no-op `DO UPDATE`. | Planned, not implemented. Executed once on `postgres:19.0` against a scratch table. Prisma 7.10.1 cannot emit it, so it needs raw SQL. Odoo parity for the get-or-create paths is unknown. |
+
 ## Approved target differences
 
 | Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                        |

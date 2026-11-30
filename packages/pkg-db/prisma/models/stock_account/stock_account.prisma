@@ -1,0 +1,44 @@
+// `product.value` (table `product_value`).
+model ProductValue {
+  id            BigInt          @id @default(autoincrement())
+  accountMoveId BigInt?         @map("account_move_id")
+  accountMove   AccountMove?    @relation(fields: [accountMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId     BigInt          @map("company_id")
+  company       Company         @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date          DateTime        @db.Timestamptz(6)
+  description   String?
+  lotId         BigInt?         @map("lot_id")
+  lot           StockLot?       @relation(fields: [lotId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  moveId        BigInt?         @map("move_id")
+  move          StockMove?      @relation(fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  newCost       Decimal?        @db.Decimal @map("new_cost")
+  newValue      Decimal?        @db.Decimal @map("new_value")
+  oldCost       Decimal?        @db.Decimal @map("old_cost")
+  oldValue      Decimal?        @db.Decimal @map("old_value")
+  productId     BigInt?         @map("product_id")
+  product       ProductVariant? @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quantity      Decimal?        @db.Decimal
+  userId        BigInt          @map("user_id")
+  user          User            @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  value         Decimal         @db.Decimal
+  createdAt     DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@index([accountMoveId])
+  @@index([companyId])
+  @@index([lotId])
+  @@index([moveId])
+  @@index([productId])
+  @@index([userId])
+}
+
+// Odoo relation table `account_analytic_line_stock_move_rel` (stock_move_id -> stock.move, account_analytic_line_id -> account.analytic.line).
+model AccountAnalyticLineStockMove {
+  stockMoveId           BigInt              @map("stock_move_id")
+  stockMove             StockMove           @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountAnalyticLineId BigInt              @map("account_analytic_line_id")
+  accountAnalyticLine   AccountAnalyticLine @relation(fields: [accountAnalyticLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockMoveId, accountAnalyticLineId])
+  @@index([accountAnalyticLineId, stockMoveId])
+}

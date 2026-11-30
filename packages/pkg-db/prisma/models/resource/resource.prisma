@@ -23,6 +23,8 @@ model ResourceCalendar {
   baseAutomations                    BaseAutomation[]
   companyResources                   CompanyResource[]
 
+  mrpWorkcenters MrpWorkcenter[]
+
   @@index([companyId])
   @@index([referenceCalendarId])
 }
@@ -71,6 +73,8 @@ model ResourceCalendarLeaves {
   createdAt  DateTime?         @map("created_at") @db.Timestamptz(6)
   updatedAt  DateTime?         @map("updated_at") @db.Timestamptz(6)
 
+  mrpWorkorders MrpWorkorder[]
+
   @@index([calendarId])
   @@index([companyId])
   @@index([resourceId])
@@ -95,6 +99,8 @@ model ResourceResource {
   updatedAt      DateTime?        @map("updated_at") @db.Timestamptz(6)
 
   resourceCalendarLeaveses ResourceCalendarLeaves[]
+
+  mrpWorkcenters MrpWorkcenter[]
 
   @@index([calendarId])
   @@index([companyId])

@@ -37,3 +37,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [Communication platform (slice S2)](schema-communication-platform-map.md)
 - [Product catalog (slice S3)](schema-product-catalog-map.md)
 - [Accounting and analytic (slice S4)](schema-accounting-analytic-map.md)
+- [Inventory, procurement, manufacturing (slice S5)](schema-inventory-mrp-map.md)

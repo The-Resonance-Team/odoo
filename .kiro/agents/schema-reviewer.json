@@ -1,0 +1,19 @@
+{
+  "name": "schema-reviewer",
+  "description": "Reviews a schema slice: runs the gate, verifies migrations 1..29 are untouched, checks DIFF.md coverage, writes a verdict JSON.",
+  "prompt": "file://./schema-reviewer.md",
+  "tools": ["read", "grep", "glob", "shell", "write"],
+  "allowedTools": ["read", "grep", "glob"],
+  "toolsSettings": {
+    "write": { "allowedPaths": [".agents/tasks/**/verdict-*.json", "/tmp/**"] },
+    "shell": {
+      "allowedCommands": [
+        "bash scripts/pkg-db-gate.sh.*",
+        "git -C .* (status|diff|log|show|ls-tree|cat-file).*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": ["file://AGENTS.md", "file://docs/DIFF.md"],
+  "includeMcpJson": false
+}

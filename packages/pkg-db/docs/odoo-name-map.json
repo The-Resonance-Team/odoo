@@ -1,0 +1,2007 @@
+{
+  "_comment": "Seeded from docs/schema-*-map.md tables. fields maps Odoo field -> Prisma column where the map names the column verbatim; columns lists every scalar column of the Prisma model. Odoo names that differ from the column are not yet mapped: extend by hand. Not a parity claim.",
+  "models": {
+    "activity_attachment_rel": {
+      "prismaModel": "ActivityAttachment",
+      "prismaFile": "mail_activity.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["activity_id", "attachment_id"]
+    },
+    "clearing_label": {
+      "prismaModel": "ClearingLabel",
+      "prismaFile": "banking.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "country_id": "country_id"
+      },
+      "columns": ["country_id", "created_at", "id", "name", "updated_at"]
+    },
+    "crm.tag": {
+      "prismaModel": "CrmTag",
+      "prismaFile": "sales_team.prisma",
+      "sourceMap": "schema-sales-team-map.md",
+      "fields": {},
+      "columns": ["color", "created_at", "id", "name", "updated_at"]
+    },
+    "crm.team": {
+      "prismaModel": "SalesTeam",
+      "prismaFile": "sales_team.prisma",
+      "sourceMap": "schema-sales-team-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "color",
+        "company_id",
+        "created_at",
+        "id",
+        "name",
+        "sequence",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "crm.team.member": {
+      "prismaModel": "CrmTeamMember",
+      "prismaFile": "sales_team.prisma",
+      "sourceMap": "schema-sales-team-map.md",
+      "fields": {},
+      "columns": ["active", "created_at", "crm_team_id", "id", "updated_at", "user_id"]
+    },
+    "decimal_precision": {
+      "prismaModel": "DecimalPrecision",
+      "prismaFile": "metadata.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "digits": "digits"
+      },
+      "columns": ["created_at", "digits", "id", "name", "updated_at"]
+    },
+    "ir.access": {
+      "prismaModel": "AccessRule",
+      "prismaFile": "access_rules.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "created_at",
+        "domain",
+        "id",
+        "model_id",
+        "name",
+        "note",
+        "operation",
+        "role_id",
+        "updated_at"
+      ]
+    },
+    "ir.actions.act_url": {
+      "prismaModel": "ActionUrl",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "target", "url"]
+    },
+    "ir.actions.act_window": {
+      "prismaModel": "ActionWindow",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": [
+        "action_id",
+        "cache",
+        "context",
+        "domain",
+        "filter",
+        "limit",
+        "mobile_view_mode",
+        "model_name",
+        "record_id",
+        "search_view_id",
+        "target",
+        "usage",
+        "view_id",
+        "view_mode"
+      ]
+    },
+    "ir.actions.act_window.view": {
+      "prismaModel": "ActionWindowView",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": [
+        "action_id",
+        "created_at",
+        "id",
+        "multi",
+        "sequence",
+        "updated_at",
+        "view_id",
+        "view_mode"
+      ]
+    },
+    "ir.actions.actions": {
+      "prismaModel": "Action",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": [
+        "binding_model_id",
+        "binding_type",
+        "binding_view_types",
+        "created_at",
+        "explanation",
+        "help",
+        "id",
+        "name",
+        "path",
+        "type",
+        "updated_at"
+      ]
+    },
+    "ir.actions.client": {
+      "prismaModel": "ActionClient",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "context", "model_name", "params_store", "tag", "target"]
+    },
+    "ir.actions.report": {
+      "prismaModel": "ActionReport",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": [
+        "action_id",
+        "attachment",
+        "attachment_use",
+        "domain",
+        "model_name",
+        "multi",
+        "paperformat_id",
+        "print_report_name",
+        "report_name",
+        "report_type",
+        "save_as_attachment",
+        "unresolved_paperformat_id"
+      ]
+    },
+    "ir.actions.server": {
+      "prismaModel": "ActionServer",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": [
+        "action_id",
+        "automated_name",
+        "code",
+        "created_at",
+        "crud_model_id",
+        "evaluation_type",
+        "html_value",
+        "link_field_id",
+        "model_id",
+        "parent_id",
+        "property_selection",
+        "resource_ref",
+        "selection_value_id",
+        "sequence",
+        "sequence_id",
+        "state",
+        "update_boolean_value",
+        "update_field_id",
+        "update_m2m_operation",
+        "update_path",
+        "update_property",
+        "update_related_model_id",
+        "updated_at",
+        "usage",
+        "value",
+        "webhook_url"
+      ]
+    },
+    "ir.actions.server.history": {
+      "prismaModel": "ActionServerHistory",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "code", "created_at", "id", "updated_at"]
+    },
+    "ir.actions.todo": {
+      "prismaModel": "ActionTodo",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "id", "name", "sequence", "state"]
+    },
+    "ir.attachment": {
+      "prismaModel": "Attachment",
+      "prismaFile": "attachments.prisma",
+      "sourceMap": "schema-attachment-map.md",
+      "fields": {},
+      "columns": [
+        "access_token",
+        "attachment_type",
+        "checksum",
+        "company_id",
+        "created_at",
+        "database_data",
+        "description",
+        "file_size",
+        "id",
+        "indexed_content",
+        "is_public",
+        "mimetype",
+        "name",
+        "resource_field",
+        "resource_id",
+        "resource_model",
+        "resource_name",
+        "stored_filename",
+        "updated_at",
+        "url"
+      ]
+    },
+    "ir.config_parameter": {
+      "prismaModel": "ConfigurationParameter",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": ["created_at", "id", "key", "updated_at", "value"]
+    },
+    "ir.cron": {
+      "prismaModel": "CronJob",
+      "prismaFile": "cron.prisma",
+      "sourceMap": "schema-cron-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "created_at",
+        "failure_count",
+        "first_failure_date",
+        "id",
+        "interval_number",
+        "interval_type",
+        "last_call",
+        "name",
+        "next_call",
+        "priority",
+        "server_action_id",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "ir.cron.progress": {
+      "prismaModel": "CronProgress",
+      "prismaFile": "cron.prisma",
+      "sourceMap": "schema-cron-map.md",
+      "fields": {},
+      "columns": ["cron_id", "deactivate", "done", "id", "remaining", "timed_out_counter"]
+    },
+    "ir.cron.trigger": {
+      "prismaModel": "CronTrigger",
+      "prismaFile": "cron.prisma",
+      "sourceMap": "schema-cron-map.md",
+      "fields": {},
+      "columns": ["call_at", "cron_id", "id"]
+    },
+    "ir.default": {
+      "prismaModel": "DefaultValue",
+      "prismaFile": "defaults.prisma",
+      "sourceMap": "schema-embedded-actions-defaults-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "condition",
+        "created_at",
+        "field_id",
+        "id",
+        "json_value",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "ir.embedded.actions": {
+      "prismaModel": "EmbeddedAction",
+      "prismaFile": "embedded_actions.prisma",
+      "sourceMap": "schema-embedded-actions-defaults-map.md",
+      "fields": {},
+      "columns": [
+        "action_id",
+        "context",
+        "created_at",
+        "default_view_mode",
+        "domain",
+        "id",
+        "name",
+        "parent_action_id",
+        "parent_model_name",
+        "parent_record_id",
+        "python_method",
+        "sequence",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "ir.exports": {
+      "prismaModel": "ExportTemplate",
+      "prismaFile": "filters_exports.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["created_at", "id", "name", "resource", "updated_at"]
+    },
+    "ir.exports.line": {
+      "prismaModel": "ExportLine",
+      "prismaFile": "filters_exports.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["created_at", "export_id", "id", "name", "sequence", "updated_at"]
+    },
+    "ir.filters": {
+      "prismaModel": "SavedFilter",
+      "prismaFile": "filters_exports.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": [
+        "action_id",
+        "active",
+        "context",
+        "created_at",
+        "domain",
+        "embedded_action_id",
+        "embedded_parent_record_id",
+        "id",
+        "is_default",
+        "model_name",
+        "name",
+        "sort",
+        "updated_at"
+      ]
+    },
+    "ir.model": {
+      "prismaModel": "ModelMetadata",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": [
+        "created_at",
+        "explanation",
+        "fold_name",
+        "id",
+        "info",
+        "is_abstract",
+        "is_transient",
+        "name",
+        "order",
+        "state",
+        "technical_name",
+        "updated_at"
+      ]
+    },
+    "ir.model.data": {
+      "prismaModel": "ExternalIdentifier",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": [
+        "created_at",
+        "id",
+        "model_name",
+        "module",
+        "name",
+        "no_update",
+        "record_id",
+        "updated_at"
+      ]
+    },
+    "ir.model.fields": {
+      "prismaModel": "ModelFieldMetadata",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": [
+        "column1",
+        "column2",
+        "company_dependent",
+        "compute",
+        "copied",
+        "created_at",
+        "currency_field",
+        "depends",
+        "domain",
+        "field_description",
+        "field_type",
+        "group_expand",
+        "help",
+        "id",
+        "index",
+        "model_id",
+        "name",
+        "on_delete",
+        "readonly",
+        "related",
+        "related_field_id",
+        "relation_field_id",
+        "relation_field_name",
+        "relation_model_field_name",
+        "relation_name",
+        "relation_table",
+        "required",
+        "sanitize",
+        "sanitize_attributes",
+        "sanitize_form",
+        "sanitize_overridable",
+        "sanitize_style",
+        "sanitize_tags",
+        "selectable",
+        "size",
+        "state",
+        "stored",
+        "strip_classes",
+        "strip_style",
+        "technical_model_name",
+        "translate",
+        "updated_at"
+      ]
+    },
+    "ir.model.fields.selection": {
+      "prismaModel": "ModelFieldSelection",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": ["created_at", "field_id", "id", "name", "sequence", "updated_at", "value"]
+    },
+    "ir.model.inherit": {
+      "prismaModel": "ModelInheritance",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": ["id", "model_id", "parent_field_id", "parent_id"]
+    },
+    "ir.sequence": {
+      "prismaModel": "RecordSequence",
+      "prismaFile": "base_sequences.prisma",
+      "sourceMap": "schema-sequences-product-extensions-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "code",
+        "company_id",
+        "created_at",
+        "id",
+        "implementation",
+        "name",
+        "number_increment",
+        "number_next",
+        "padding",
+        "prefix",
+        "suffix",
+        "updated_at",
+        "use_date_range"
+      ]
+    },
+    "ir.sequence.date_range": {
+      "prismaModel": "RecordSequenceDateRange",
+      "prismaFile": "base_sequences.prisma",
+      "sourceMap": "schema-sequences-product-extensions-map.md",
+      "fields": {},
+      "columns": [
+        "created_at",
+        "date_from",
+        "date_to",
+        "id",
+        "number_next",
+        "sequence_id",
+        "updated_at"
+      ]
+    },
+    "ir.ui.menu": {
+      "prismaModel": "Menu",
+      "prismaFile": "menus.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": [
+        "action_reference",
+        "active",
+        "created_at",
+        "id",
+        "name",
+        "parent_id",
+        "parent_path",
+        "sequence",
+        "updated_at",
+        "web_icon"
+      ]
+    },
+    "ir.ui.view": {
+      "prismaModel": "View",
+      "prismaFile": "views.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "arch_db",
+        "arch_fs",
+        "arch_prev",
+        "arch_updated",
+        "created_at",
+        "id",
+        "inherit_id",
+        "key",
+        "mode",
+        "model_name",
+        "name",
+        "notes",
+        "priority",
+        "technical_usage",
+        "type",
+        "updated_at"
+      ]
+    },
+    "ir.ui.view.custom": {
+      "prismaModel": "ViewCustom",
+      "prismaFile": "views.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["arch", "created_at", "id", "updated_at", "user_id", "view_id"]
+    },
+    "ir_act_server_group_rel": {
+      "prismaModel": "ActionServerRole",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "role_id"]
+    },
+    "ir_act_server_webhook_field_rel": {
+      "prismaModel": "ActionServerWebhookField",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "field_id"]
+    },
+    "ir_act_window_group_rel": {
+      "prismaModel": "ActionWindowRole",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "role_id"]
+    },
+    "ir_embedded_actions_res_groups_rel": {
+      "prismaModel": "EmbeddedActionRole",
+      "prismaFile": "embedded_actions.prisma",
+      "sourceMap": "schema-embedded-actions-defaults-map.md",
+      "fields": {},
+      "columns": ["embedded_action_id", "role_id"]
+    },
+    "ir_exports_res_lang_rel": {
+      "prismaModel": "ExportLanguage",
+      "prismaFile": "filters_exports.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["export_id", "language_id"]
+    },
+    "ir_filters_res_users_rel": {
+      "prismaModel": "SavedFilterUser",
+      "prismaFile": "filters_exports.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["filter_id", "user_id"]
+    },
+    "ir_model_fields_group_rel": {
+      "prismaModel": "ModelFieldRole",
+      "prismaFile": "technical_metadata.prisma",
+      "sourceMap": "schema-technical-metadata-map.md",
+      "fields": {},
+      "columns": ["field_id", "role_id"]
+    },
+    "ir_module_category": {
+      "prismaModel": "AddonCategory",
+      "prismaFile": "metadata.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "description": "description",
+        "sequence": "sequence",
+        "visible": "visible",
+        "exclusive": "exclusive",
+        "parent_id": "parent_id"
+      },
+      "columns": [
+        "created_at",
+        "description",
+        "exclusive",
+        "id",
+        "name",
+        "parent_id",
+        "sequence",
+        "updated_at",
+        "visible"
+      ]
+    },
+    "ir_ui_menu_group_rel": {
+      "prismaModel": "MenuRole",
+      "prismaFile": "menus.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["menu_id", "role_id"]
+    },
+    "ir_ui_view_group_rel": {
+      "prismaModel": "ViewRole",
+      "prismaFile": "views.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": ["role_id", "view_id"]
+    },
+    "mail.activity": {
+      "prismaModel": "MailActivity",
+      "prismaFile": "mail_activity.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {
+        "res_model": "res_model",
+        "res_id": "res_id"
+      },
+      "columns": [
+        "active",
+        "activity_type_id",
+        "automated",
+        "created_at",
+        "date_deadline",
+        "date_done",
+        "feedback",
+        "id",
+        "note",
+        "phone",
+        "res_id",
+        "res_model",
+        "res_model_id",
+        "role_id",
+        "summary",
+        "technical_usage",
+        "updated_at",
+        "user_id",
+        "user_tz"
+      ]
+    },
+    "mail.activity.type": {
+      "prismaModel": "MailActivityType",
+      "prismaFile": "mail_activity.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "category",
+        "created_at",
+        "decoration_type",
+        "default_note",
+        "default_role_id",
+        "default_user_id",
+        "delay_count",
+        "delay_from",
+        "delay_unit",
+        "icon",
+        "id",
+        "kpi_provider_visibility",
+        "name",
+        "res_model",
+        "sequence",
+        "suggested_next_type_id",
+        "summary",
+        "updated_at"
+      ]
+    },
+    "mail.followers": {
+      "prismaModel": "MailFollower",
+      "prismaFile": "mail.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {
+        "res_id": "res_id"
+      },
+      "columns": ["created_at", "id", "partner_id", "res_id", "res_model", "updated_at"]
+    },
+    "mail.mail": {
+      "prismaModel": "MailMail",
+      "prismaFile": "mail.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": [
+        "auto_delete",
+        "body_html",
+        "created_at",
+        "email_cc",
+        "email_to",
+        "failure_reason",
+        "failure_type",
+        "headers",
+        "id",
+        "is_notification",
+        "mail_message_id",
+        "references",
+        "scheduled_date",
+        "state",
+        "updated_at"
+      ]
+    },
+    "mail.message": {
+      "prismaModel": "MailMessage",
+      "prismaFile": "mail.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {
+        "res_id": "res_id"
+      },
+      "columns": [
+        "author_id",
+        "body",
+        "created_at",
+        "date",
+        "email_from",
+        "id",
+        "is_internal",
+        "mail_activity_type_id",
+        "message_id",
+        "message_type",
+        "model",
+        "parent_id",
+        "record_company_id",
+        "reply_to",
+        "res_id",
+        "subject",
+        "subtype_id",
+        "updated_at"
+      ]
+    },
+    "mail.message.subtype": {
+      "prismaModel": "MailMessageSubtype",
+      "prismaFile": "mail.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": [
+        "created_at",
+        "description",
+        "hidden",
+        "id",
+        "internal",
+        "is_default",
+        "name",
+        "parent_id",
+        "relation_field",
+        "res_model",
+        "sequence",
+        "track_recipients",
+        "updated_at"
+      ]
+    },
+    "mail.notification": {
+      "prismaModel": "MailNotification",
+      "prismaFile": "mail_notification.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": [
+        "author_id",
+        "failure_reason",
+        "failure_type",
+        "id",
+        "is_read",
+        "mail_email_address",
+        "mail_mail_id",
+        "mail_message_id",
+        "notification_status",
+        "notification_type",
+        "read_date",
+        "res_partner_id"
+      ]
+    },
+    "mail_activity_rel": {
+      "prismaModel": "MailActivityTypePrevious",
+      "prismaFile": "mail_activity.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["activity_id", "recommended_id"]
+    },
+    "mail_followers_mail_message_subtype_rel": {
+      "prismaModel": "MailFollowerSubtype",
+      "prismaFile": "mail_relations.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["follower_id", "subtype_id"]
+    },
+    "mail_mail_res_partner_cc_rel": {
+      "prismaModel": "MailMailRecipientCc",
+      "prismaFile": "mail_relations.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["mail_id", "partner_id"]
+    },
+    "mail_mail_res_partner_rel": {
+      "prismaModel": "MailMailRecipient",
+      "prismaFile": "mail_relations.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["mail_id", "partner_id"]
+    },
+    "mail_message_res_partner_cc_rel": {
+      "prismaModel": "MailMessageRecipientCc",
+      "prismaFile": "mail_relations.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["message_id", "partner_id"]
+    },
+    "mail_message_res_partner_rel": {
+      "prismaModel": "MailMessageRecipient",
+      "prismaFile": "mail_relations.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["message_id", "partner_id"]
+    },
+    "message_attachment_rel": {
+      "prismaModel": "MessageAttachment",
+      "prismaFile": "mail_relations.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["attachment_id", "message_id"]
+    },
+    "product": {
+      "prismaModel": "PartnerProductPricelist",
+      "prismaFile": "base_sequences.prisma",
+      "sourceMap": "schema-sequences-product-extensions-map.md",
+      "fields": {},
+      "columns": ["company_id", "created_at", "id", "partner_id", "pricelist_id", "updated_at"]
+    },
+    "product.attribute": {
+      "prismaModel": "ProductAttribute",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "create_variant",
+        "created_at",
+        "display_type",
+        "id",
+        "name",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "product.attribute.custom.value": {
+      "prismaModel": "ProductAttributeCustomValue",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["attribute_value_id", "created_at", "custom_value", "id", "updated_at"]
+    },
+    "product.attribute.value": {
+      "prismaModel": "ProductAttributeValue",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "attribute_id",
+        "color",
+        "created_at",
+        "default_extra_price",
+        "html_color",
+        "id",
+        "is_custom",
+        "name",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "product.base.unit": {
+      "prismaModel": "ProductBaseUnit",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["created_at", "id", "name", "updated_at"]
+    },
+    "product.category": {
+      "prismaModel": "ProductCategory",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "created_at",
+        "id",
+        "name",
+        "parent_id",
+        "parent_path",
+        "product_properties_definition",
+        "updated_at"
+      ]
+    },
+    "product.combo": {
+      "prismaModel": "ProductCombo",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["company_id", "created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "product.combo.item": {
+      "prismaModel": "ProductComboItem",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "combo_id",
+        "company_id",
+        "created_at",
+        "extra_price",
+        "id",
+        "updated_at",
+        "variant_id"
+      ]
+    },
+    "product.document": {
+      "prismaModel": "ProductDocument",
+      "prismaFile": "attachments.prisma",
+      "sourceMap": "schema-attachment-map.md",
+      "fields": {},
+      "columns": ["active", "attachment_id", "created_at", "id", "sequence", "updated_at"]
+    },
+    "product.pricelist": {
+      "prismaModel": "ProductPricelist",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "id",
+        "name",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "product.pricelist.item": {
+      "prismaModel": "ProductPricelistItem",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "applied_on",
+        "base",
+        "base_pricelist_id",
+        "category_id",
+        "company_id",
+        "compute_price",
+        "created_at",
+        "currency_id",
+        "end_date",
+        "fixed_price",
+        "id",
+        "min_quantity",
+        "price_discount",
+        "price_max_margin",
+        "price_min_margin",
+        "price_round",
+        "price_surcharge",
+        "pricelist_id",
+        "start_date",
+        "template_id",
+        "unit_id",
+        "updated_at",
+        "variant_id"
+      ]
+    },
+    "product.product": {
+      "prismaModel": "ProductVariant",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "barcode",
+        "base_unit_count",
+        "base_unit_id",
+        "can_image_variant_1024_be_zoomed",
+        "combination_indices",
+        "created_at",
+        "default_code",
+        "id",
+        "is_favorite",
+        "list_price",
+        "qty_available_by_company",
+        "standard_price_by_company",
+        "template_id",
+        "updated_at",
+        "volume",
+        "weight"
+      ]
+    },
+    "product.supplierinfo": {
+      "prismaModel": "ProductSupplierInfo",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "created_at",
+        "currency_id",
+        "delay",
+        "discount",
+        "end_date",
+        "id",
+        "min_quantity",
+        "partner_id",
+        "price",
+        "product_code",
+        "product_name",
+        "sequence",
+        "start_date",
+        "template_id",
+        "unit_id",
+        "updated_at",
+        "variant_id"
+      ]
+    },
+    "product.tag": {
+      "prismaModel": "ProductTag",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "color",
+        "created_at",
+        "id",
+        "name",
+        "sequence",
+        "updated_at",
+        "visible_to_customers"
+      ]
+    },
+    "product.template": {
+      "prismaModel": "ProductTemplate",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "barcode",
+        "base_unit_count",
+        "base_unit_id",
+        "can_image_1024_be_zoomed",
+        "categ_id",
+        "color",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "default_code",
+        "description",
+        "description_purchase",
+        "description_sale",
+        "has_configurable_attributes",
+        "id",
+        "is_favorite",
+        "is_storable",
+        "list_price",
+        "name",
+        "product_properties",
+        "purchase_ok",
+        "sale_ok",
+        "sequence",
+        "service_tracking",
+        "type",
+        "uom_id",
+        "updated_at",
+        "volume",
+        "weight"
+      ]
+    },
+    "product.template.attribute.line": {
+      "prismaModel": "ProductTemplateAttributeLine",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "attribute_id",
+        "created_at",
+        "id",
+        "sequence",
+        "template_id",
+        "updated_at",
+        "value_count"
+      ]
+    },
+    "product.template.attribute.value": {
+      "prismaModel": "ProductTemplateAttributeValue",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "attribute_id",
+        "color",
+        "created_at",
+        "id",
+        "line_id",
+        "price_extra",
+        "sequence",
+        "show_price_extra",
+        "template_id",
+        "updated_at",
+        "value_id"
+      ]
+    },
+    "product.uom": {
+      "prismaModel": "ProductUnit",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": [
+        "barcode",
+        "company_id",
+        "created_at",
+        "id",
+        "unit_id",
+        "updated_at",
+        "variant_id"
+      ]
+    },
+    "product_attribute_value_product_template_attribute_line_rel": {
+      "prismaModel": "ProductAttributeLineValue",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["line_id", "value_id"]
+    },
+    "product_combo_product_template_rel": {
+      "prismaModel": "ProductComboTemplate",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["combo_id", "template_id"]
+    },
+    "product_tag_product_product_rel": {
+      "prismaModel": "ProductTagVariant",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["tag_id", "variant_id"]
+    },
+    "product_tag_product_template_rel": {
+      "prismaModel": "ProductTagTemplate",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["tag_id", "template_id"]
+    },
+    "product_template_attribute_excluded_value_ids_rel": {
+      "prismaModel": "ProductTemplateAttributeExclusion",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["excluded_value_id", "value_id"]
+    },
+    "product_template_uom_uom_rel": {
+      "prismaModel": "ProductTemplateUnit",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["template_id", "unit_id"]
+    },
+    "product_variant_combination": {
+      "prismaModel": "ProductVariantAttributeValue",
+      "prismaFile": "products.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["value_id", "variant_id"]
+    },
+    "report.paperformat": {
+      "prismaModel": "ReportPaperFormat",
+      "prismaFile": "report_paperformat.prisma",
+      "sourceMap": "schema-ui-report-filter-export-map.md",
+      "fields": {},
+      "columns": [
+        "created_at",
+        "css_margins",
+        "disable_shrinking",
+        "dpi",
+        "format",
+        "header_line",
+        "header_spacing",
+        "id",
+        "is_default",
+        "margin_bottom",
+        "margin_left",
+        "margin_right",
+        "margin_top",
+        "name",
+        "orientation",
+        "page_height",
+        "page_width",
+        "updated_at"
+      ]
+    },
+    "res.role": {
+      "prismaModel": "MailRole",
+      "prismaFile": "mail_activity.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["active", "created_at", "id", "name", "updated_at"]
+    },
+    "res_company": {
+      "prismaModel": "Company",
+      "prismaFile": "partners.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "active": "active",
+        "partner_id": "partner_id",
+        "currency_id": "currency_id",
+        "parent_id": "parent_id"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "currency_id",
+        "id",
+        "name",
+        "parent_id",
+        "partner_id",
+        "updated_at"
+      ]
+    },
+    "res_company_users_rel": {
+      "prismaModel": "UserCompany",
+      "prismaFile": "identity.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "user_id": "user_id"
+      },
+      "columns": ["company_id", "user_id"]
+    },
+    "res_country": {
+      "prismaModel": "Country",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "code": "code",
+        "name": "name",
+        "currency_id": "currency_id",
+        "phone_code": "phone_code",
+        "name_position": "name_position",
+        "address_format": "address_format",
+        "state_required": "state_required"
+      },
+      "columns": [
+        "address_format",
+        "code",
+        "created_at",
+        "currency_id",
+        "id",
+        "name",
+        "name_position",
+        "phone_code",
+        "postal_requirement",
+        "state_required",
+        "tax_label",
+        "updated_at"
+      ]
+    },
+    "res_country_group": {
+      "prismaModel": "CountryGroup",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "code": "code"
+      },
+      "columns": ["code", "created_at", "id", "name", "updated_at"]
+    },
+    "res_country_group_pricelist_rel": {
+      "prismaModel": "ProductPricelistCountryGroup",
+      "prismaFile": "product_pricing.prisma",
+      "sourceMap": "schema-product-map.md",
+      "fields": {},
+      "columns": ["group_id", "pricelist_id"]
+    },
+    "res_country_res_country_group_rel": {
+      "prismaModel": "CountryGroupMember",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {},
+      "columns": ["country_id", "group_id"]
+    },
+    "res_country_state": {
+      "prismaModel": "CountryRegion",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "country_id": "country_id",
+        "name": "name",
+        "code": "code"
+      },
+      "columns": ["code", "country_id", "created_at", "id", "name", "updated_at"]
+    },
+    "res_currency": {
+      "prismaModel": "Currency",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "symbol": "symbol",
+        "iso_numeric": "iso_numeric",
+        "full_name": "full_name",
+        "decimal_places": "decimal_places",
+        "rounding": "rounding",
+        "active": "active",
+        "position": "position"
+      },
+      "columns": [
+        "active",
+        "code",
+        "created_at",
+        "decimal_places",
+        "full_name",
+        "id",
+        "iso_numeric",
+        "position",
+        "rounding",
+        "subunit_label",
+        "symbol",
+        "unit_label",
+        "updated_at"
+      ]
+    },
+    "res_currency_rate": {
+      "prismaModel": "CurrencyRate",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "currency_id": "currency_id",
+        "company_id": "company_id",
+        "rate": "rate"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "currency_id",
+        "effective_date",
+        "id",
+        "rate",
+        "updated_at"
+      ]
+    },
+    "res_groups": {
+      "prismaModel": "Role",
+      "prismaFile": "identity.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "sequence": "sequence",
+        "privilege_id": "privilege_id"
+      },
+      "columns": [
+        "api_key_duration_days",
+        "created_at",
+        "description",
+        "id",
+        "is_shared",
+        "name",
+        "privilege_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "res_groups_implied_rel": {
+      "prismaModel": "RoleInheritance",
+      "prismaFile": "identity.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {},
+      "columns": ["implied_role_id", "role_id"]
+    },
+    "res_groups_privilege": {
+      "prismaModel": "RolePrivilege",
+      "prismaFile": "identity.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "description": "description",
+        "placeholder": "placeholder",
+        "sequence": "sequence",
+        "category_id": "category_id"
+      },
+      "columns": [
+        "category_id",
+        "created_at",
+        "description",
+        "id",
+        "name",
+        "placeholder",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "res_groups_report_rel": {
+      "prismaModel": "ActionReportRole",
+      "prismaFile": "actions.prisma",
+      "sourceMap": "schema-actions-map.md",
+      "fields": {},
+      "columns": ["action_id", "role_id"]
+    },
+    "res_groups_users_rel": {
+      "prismaModel": "UserRole",
+      "prismaFile": "identity.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {},
+      "columns": ["role_id", "user_id"]
+    },
+    "res_lang": {
+      "prismaModel": "Language",
+      "prismaFile": "locale.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "code": "code",
+        "iso_code": "iso_code",
+        "url_code": "url_code",
+        "direction": "direction",
+        "date_format": "date_format",
+        "time_format": "time_format",
+        "week_start": "week_start",
+        "grouping": "grouping",
+        "decimal_point": "decimal_point",
+        "active": "active"
+      },
+      "columns": [
+        "active",
+        "code",
+        "created_at",
+        "date_format",
+        "decimal_point",
+        "direction",
+        "grouping",
+        "id",
+        "iso_code",
+        "name",
+        "thousands_separator",
+        "time_format",
+        "updated_at",
+        "url_code",
+        "week_start"
+      ]
+    },
+    "res_partner": {
+      "prismaModel": "Partner",
+      "prismaFile": "partners.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "additional_ids",
+        "barcode",
+        "city",
+        "color",
+        "commercial_name",
+        "commercial_partner_id",
+        "company_id",
+        "complete_name",
+        "country_id",
+        "created_at",
+        "email",
+        "id",
+        "industry_id",
+        "is_company",
+        "is_employee",
+        "is_shared",
+        "job_title",
+        "language",
+        "latitude",
+        "longitude",
+        "name",
+        "notes",
+        "parent_id",
+        "phone",
+        "postal_code",
+        "reference",
+        "region_id",
+        "salesperson_id",
+        "street",
+        "street2",
+        "tax_identifier",
+        "timezone",
+        "type",
+        "updated_at",
+        "website"
+      ]
+    },
+    "res_partner_bank": {
+      "prismaModel": "PartnerBankAccount",
+      "prismaFile": "banking.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "partner_id": "partner_id",
+        "company_id": "company_id",
+        "country_id": "country_id",
+        "clearing_label_id": "clearing_label_id"
+      },
+      "columns": [
+        "account_number",
+        "active",
+        "allow_outgoing_payment",
+        "bank_bic",
+        "bank_name",
+        "city",
+        "clearing_label_id",
+        "clearing_number",
+        "company_id",
+        "country_id",
+        "created_at",
+        "holder_name",
+        "id",
+        "note",
+        "partner_id",
+        "postal_code",
+        "region_id",
+        "sanitized_account_number",
+        "sequence",
+        "street",
+        "street2",
+        "updated_at"
+      ]
+    },
+    "res_partner_category": {
+      "prismaModel": "PartnerCategory",
+      "prismaFile": "partners.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "color": "color",
+        "active": "active",
+        "parent_id": "parent_id",
+        "parent_path": "parent_path"
+      },
+      "columns": [
+        "active",
+        "color",
+        "created_at",
+        "id",
+        "name",
+        "parent_id",
+        "parent_path",
+        "updated_at"
+      ]
+    },
+    "res_partner_industry": {
+      "prismaModel": "PartnerIndustry",
+      "prismaFile": "partners.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "name": "name",
+        "full_name": "full_name",
+        "active": "active"
+      },
+      "columns": ["active", "created_at", "full_name", "id", "name", "updated_at"]
+    },
+    "res_partner_res_partner_category_rel": {
+      "prismaModel": "PartnerCategoryMember",
+      "prismaFile": "partners.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "category_id": "category_id",
+        "partner_id": "partner_id"
+      },
+      "columns": ["category_id", "partner_id"]
+    },
+    "res_partner_stock_lot_rel": {
+      "prismaModel": "StockLotPartner",
+      "prismaFile": "stock.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": ["res_partner_id", "stock_lot_id"]
+    },
+    "res_role_res_users_rel": {
+      "prismaModel": "MailRoleUser",
+      "prismaFile": "mail_activity.prisma",
+      "sourceMap": "schema-mail-foundation-map.md",
+      "fields": {},
+      "columns": ["role_id", "user_id"]
+    },
+    "res_users": {
+      "prismaModel": "User",
+      "prismaFile": "identity.prisma",
+      "sourceMap": "schema-foundation-map.md",
+      "fields": {
+        "login": "login",
+        "active": "active",
+        "partner_id": "partner_id",
+        "signature": "signature"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "default_company_id",
+        "id",
+        "is_shared",
+        "login",
+        "partner_id",
+        "sale_team_id",
+        "signature",
+        "updated_at"
+      ]
+    },
+    "stock.location": {
+      "prismaModel": "StockLocation",
+      "prismaFile": "stock.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "barcode",
+        "company_id",
+        "complete_name",
+        "created_at",
+        "cyclic_inventory_frequency",
+        "id",
+        "last_inventory_date",
+        "location_id",
+        "name",
+        "parent_path",
+        "storage_category_id",
+        "updated_at",
+        "usage",
+        "warehouse_id"
+      ]
+    },
+    "stock.lot": {
+      "prismaModel": "StockLot",
+      "prismaFile": "stock.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "created_at",
+        "id",
+        "location_id",
+        "name",
+        "note",
+        "product_id",
+        "ref",
+        "updated_at"
+      ]
+    },
+    "stock.move": {
+      "prismaModel": "StockMove",
+      "prismaFile": "stock_movement.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "additional",
+        "company_id",
+        "created_at",
+        "date",
+        "date_deadline",
+        "id",
+        "is_inventory",
+        "is_scrap",
+        "location_dest_id",
+        "location_id",
+        "origin",
+        "origin_returned_move_id",
+        "partner_id",
+        "picked",
+        "picking_id",
+        "picking_type_id",
+        "priority",
+        "procure_method",
+        "product_id",
+        "product_qty",
+        "product_uom_qty",
+        "quantity",
+        "quantity_product_uom",
+        "reference",
+        "sequence",
+        "state",
+        "uom_id",
+        "updated_at",
+        "warehouse_id"
+      ]
+    },
+    "stock.move.line": {
+      "prismaModel": "StockMoveLine",
+      "prismaFile": "stock_movement.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "created_at",
+        "date",
+        "id",
+        "is_entire_pack",
+        "location_dest_id",
+        "location_id",
+        "lot_id",
+        "lot_name",
+        "move_id",
+        "owner_id",
+        "package_id",
+        "picked",
+        "picking_id",
+        "product_id",
+        "quantity",
+        "quantity_product_uom",
+        "result_package_id",
+        "state",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "stock.package": {
+      "prismaModel": "StockPackage",
+      "prismaFile": "stock_quant.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "complete_name",
+        "created_at",
+        "id",
+        "location_id",
+        "name",
+        "pack_date",
+        "package_dest_id",
+        "package_type_id",
+        "parent_package_id",
+        "parent_path",
+        "shipping_weight",
+        "updated_at"
+      ]
+    },
+    "stock.package.type": {
+      "prismaModel": "StockPackageType",
+      "prismaFile": "stock_quant.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "barcode",
+        "base_weight",
+        "company_id",
+        "created_at",
+        "height",
+        "id",
+        "max_weight",
+        "name",
+        "package_use",
+        "packaging_length",
+        "sequence",
+        "sequence_id",
+        "updated_at",
+        "width"
+      ]
+    },
+    "stock.picking": {
+      "prismaModel": "StockPicking",
+      "prismaFile": "stock_movement.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "backorder_id",
+        "batch_sequence",
+        "company_id",
+        "created_at",
+        "date_deadline",
+        "date_done",
+        "id",
+        "is_locked",
+        "location_dest_id",
+        "location_id",
+        "move_type",
+        "name",
+        "note",
+        "origin",
+        "owner_id",
+        "partner_id",
+        "picking_type_id",
+        "printed",
+        "priority",
+        "return_id",
+        "scheduled_date",
+        "shipping_weight",
+        "show_return",
+        "state",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "stock.picking.type": {
+      "prismaModel": "StockPickingType",
+      "prismaFile": "stock_movement.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "allocated_location_id",
+        "barcode",
+        "code",
+        "color",
+        "company_id",
+        "create_backorder",
+        "created_at",
+        "default_location_dest_id",
+        "default_location_src_id",
+        "id",
+        "move_type",
+        "name",
+        "reservation_method",
+        "return_picking_type_id",
+        "sequence",
+        "sequence_id",
+        "updated_at",
+        "warehouse_id"
+      ]
+    },
+    "stock.quant": {
+      "prismaModel": "StockQuant",
+      "prismaFile": "stock_quant.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "company_id",
+        "created_at",
+        "id",
+        "in_date",
+        "inventory_date",
+        "inventory_diff_quantity",
+        "inventory_quantity",
+        "inventory_quantity_set",
+        "location_id",
+        "lot_id",
+        "owner_id",
+        "package_id",
+        "product_id",
+        "quantity",
+        "reserved_quantity",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "stock.storage.category": {
+      "prismaModel": "StockStorageCategory",
+      "prismaFile": "stock_warehouse.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "allow_new_product",
+        "company_id",
+        "created_at",
+        "id",
+        "max_weight",
+        "name",
+        "updated_at"
+      ]
+    },
+    "stock.warehouse": {
+      "prismaModel": "StockWarehouse",
+      "prismaFile": "stock_warehouse.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": [
+        "active",
+        "code",
+        "company_id",
+        "created_at",
+        "delivery_steps",
+        "id",
+        "lot_stock_id",
+        "name",
+        "partner_id",
+        "reception_steps",
+        "sequence",
+        "updated_at",
+        "view_location_id",
+        "wh_input_stock_loc_id",
+        "wh_output_stock_loc_id",
+        "wh_pack_stock_loc_id",
+        "wh_qc_stock_loc_id"
+      ]
+    },
+    "stock_move_line_consume_rel": {
+      "prismaModel": "StockMoveLineConsumeRel",
+      "prismaFile": "stock_movement.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": ["consume_line_id", "produce_line_id"]
+    },
+    "stock_move_move_rel": {
+      "prismaModel": "StockMoveMoveRel",
+      "prismaFile": "stock_movement.prisma",
+      "sourceMap": "schema-stock-map.md",
+      "fields": {},
+      "columns": ["move_dest_id", "move_orig_id"]
+    },
+    "team_favorite_user_rel": {
+      "prismaModel": "TeamFavoriteUser",
+      "prismaFile": "sales_team.prisma",
+      "sourceMap": "schema-sales-team-map.md",
+      "fields": {},
+      "columns": ["team_id", "user_id"]
+    },
+    "uom.uom": {
+      "prismaModel": "UnitOfMeasure",
+      "prismaFile": "units.prisma",
+      "sourceMap": "schema-uom-map.md",
+      "fields": {
+        "name": "name",
+        "sequence": "sequence",
+        "relative_factor": "relative_factor",
+        "factor": "factor",
+        "active": "active",
+        "parent_path": "parent_path"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "factor",
+        "id",
+        "name",
+        "parent_path",
+        "relative_factor",
+        "relative_unit_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "utm.campaign": {
+      "prismaModel": "UtmCampaign",
+      "prismaFile": "utm.prisma",
+      "sourceMap": "schema-utm-map.md",
+      "fields": {
+        "name": "name",
+        "title": "title"
+      },
+      "columns": [
+        "active",
+        "color",
+        "created_at",
+        "id",
+        "is_auto_campaign",
+        "name",
+        "stage_id",
+        "title",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "utm.medium": {
+      "prismaModel": "UtmMedium",
+      "prismaFile": "utm.prisma",
+      "sourceMap": "schema-utm-map.md",
+      "fields": {},
+      "columns": ["active", "created_at", "id", "name", "updated_at"]
+    },
+    "utm.source": {
+      "prismaModel": "UtmSource",
+      "prismaFile": "utm.prisma",
+      "sourceMap": "schema-utm-map.md",
+      "fields": {},
+      "columns": ["created_at", "id", "name", "updated_at"]
+    },
+    "utm.stage": {
+      "prismaModel": "UtmStage",
+      "prismaFile": "utm.prisma",
+      "sourceMap": "schema-utm-map.md",
+      "fields": {},
+      "columns": ["created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "utm.tag": {
+      "prismaModel": "UtmTag",
+      "prismaFile": "utm.prisma",
+      "sourceMap": "schema-utm-map.md",
+      "fields": {},
+      "columns": ["color", "created_at", "id", "name", "updated_at"]
+    },
+    "utm_tag_rel": {
+      "prismaModel": "UtmTagRel",
+      "prismaFile": "utm.prisma",
+      "sourceMap": "schema-utm-map.md",
+      "fields": {},
+      "columns": ["campaign_id", "tag_id"]
+    }
+  }
+}

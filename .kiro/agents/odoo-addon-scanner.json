@@ -1,0 +1,22 @@
+{
+  "name": "odoo-addon-scanner",
+  "description": "Read-only. Scans one Odoo addon (stored fields, selections, constraints) and diffs it against the Prisma schema and slice maps.",
+  "prompt": "file://./odoo-addon-scanner.md",
+  "tools": ["read", "grep", "glob", "shell"],
+  "allowedTools": ["read", "grep", "glob"],
+  "toolsSettings": {
+    "shell": {
+      "allowedCommands": [
+        "python3 scripts/scan-odoo-addons.py .*",
+        "python3 -m json.tool.*",
+        "git -C .* (status|diff|log|show).*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://packages/pkg-db/docs/README.md",
+    "file://packages/pkg-db/docs/odoo-name-map.json"
+  ],
+  "includeMcpJson": false
+}

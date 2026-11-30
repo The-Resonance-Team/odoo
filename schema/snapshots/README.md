@@ -1,6 +1,6 @@
 # Snapshot artifacts — ticket #5
 
-Point-in-time evidence for [`SCHEMA-INVENTORY.md`](../../SCHEMA-INVENTORY.md). These files describe the
+Point-in-time evidence for [`SCHEMA-INVENTORY.md`](../../packages/pkg-db/docs/SCHEMA-INVENTORY.md). These files describe the
 **verified temporary** Odoo Server 20.0 database `odoo_schema_temp` (PostgreSQL 17.10, localhost:5433,
 `-i base --without-demo=1`, 16 installed modules). They are not production code and are not a generated
 Prisma Client.

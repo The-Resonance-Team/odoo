@@ -1,0 +1,33 @@
+{
+  "name": "schema-scan",
+  "description": "Scan Odoo addons in manifest dependency order with odoo-addon-scanner, then aggregate the coverage rows.",
+  "inputs": {
+    "odooOld": { "default": "/home/xiro/workspace/odoo-rewrite/odoo-old" },
+    "addons": { "default": "all", "description": "'all' or a list of addon names" }
+  },
+  "steps": [
+    {
+      "id": "order",
+      "type": "shell",
+      "run": "python3 scripts/scan-odoo-addons.py --odoo-old ${inputs.odooOld} --order",
+      "output": "addonOrder"
+    },
+    {
+      "id": "scan",
+      "type": "agent",
+      "agent": "odoo-addon-scanner",
+      "forEach": "${steps.order.addonOrder}",
+      "as": "addon",
+      "sequential": true,
+      "prompt": "Scan addon ${addon} under ${inputs.odooOld} and return the coverage rows.",
+      "output": "rows"
+    },
+    {
+      "id": "aggregate",
+      "type": "agent",
+      "agent": "odoo-addon-scanner",
+      "prompt": "Merge ${steps.scan.rows} into one coverage table (one row per addon/model) plus a gap list: unmapped models, unmapped fields, extension-only declarations. Write it to packages/pkg-db/docs/schema-rewrite-report.md only if the task asks; otherwise return it.",
+      "output": "report"
+    }
+  ]
+}

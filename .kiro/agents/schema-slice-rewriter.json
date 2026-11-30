@@ -1,0 +1,28 @@
+{
+  "name": "schema-slice-rewriter",
+  "description": "Applies the per-slice PG19 rewrite checklist to one pkg-db schema slice: migration, tests, DIFF.md entries, slice map.",
+  "prompt": "file://./schema-slice-rewriter.md",
+  "tools": ["read", "write", "grep", "glob", "shell"],
+  "allowedTools": ["read", "grep", "glob"],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": [
+        "packages/pkg-db/prisma/models/**",
+        "packages/pkg-db/prisma/migrations/2026112839*/**",
+        "packages/pkg-db/prisma/migrations/202611284*/**",
+        "packages/pkg-db/tests/**",
+        "packages/pkg-db/package.json",
+        "packages/pkg-db/docs/**",
+        "packages/pkg-db/GLOSSARY.md",
+        "docs/DIFF.md"
+      ]
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://docs/DIFF.md",
+    "file://packages/README.md",
+    "file://packages/pkg-db/docs/README.md"
+  ],
+  "includeMcpJson": false
+}

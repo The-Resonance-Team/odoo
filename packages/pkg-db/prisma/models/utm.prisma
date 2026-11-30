@@ -26,6 +26,15 @@ model UtmCampaign {
   hrApplicants HrApplicant[]
   hrRecruitmentSources HrRecruitmentSource[]
 
+  eventRegistrations EventRegistration[]
+  linkTrackers LinkTracker[]
+  linkTrackerClicks LinkTrackerClick[]
+  mailingMailings MailingMailing[]
+  mailingTraces MailingTrace[]
+  utmCampaignMassMailing UtmCampaignMassMailing?
+  utmCampaignMassMailingCrm UtmCampaignMassMailingCrm?
+  utmCampaignMassMailingSms UtmCampaignMassMailingSms?
+
   @@index([userId])
   @@index([stageId])
 }
@@ -51,6 +60,10 @@ model UtmMedium {
 
   hrApplicants HrApplicant[]
   hrRecruitmentSources HrRecruitmentSource[]
+
+  eventRegistrations EventRegistration[]
+  linkTrackers LinkTracker[]
+  mailingMailings MailingMailing[]
 }
 
 model UtmSource {
@@ -63,6 +76,10 @@ model UtmSource {
 
   hrApplicants HrApplicant[]
   hrRecruitmentSources HrRecruitmentSource[]
+
+  eventRegistrations EventRegistration[]
+  linkTrackers LinkTracker[]
+  mailingMailings MailingMailing[]
 }
 
 model UtmTag {

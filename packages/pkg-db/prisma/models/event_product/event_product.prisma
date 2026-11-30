@@ -1,0 +1,21 @@
+// Odoo relation table `event_event_ticket_product_product_rel` (event_event_ticket_id -> event.event.ticket, product_product_id -> product.product).
+model EventEventTicketProductProduct {
+  eventEventTicketId BigInt           @map("event_event_ticket_id")
+  eventEventTicket   EventEventTicket @relation(fields: [eventEventTicketId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productProductId   BigInt           @map("product_product_id")
+  productProduct     ProductVariant   @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventEventTicketId, productProductId])
+  @@index([productProductId, eventEventTicketId])
+}
+
+// Odoo relation table `event_type_ticket_product_product_rel` (event_type_ticket_id -> event.type.ticket, product_product_id -> product.product).
+model EventTypeTicketProductProduct {
+  eventTypeTicketId BigInt          @map("event_type_ticket_id")
+  eventTypeTicket   EventTypeTicket @relation(fields: [eventTypeTicketId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productProductId  BigInt          @map("product_product_id")
+  productProduct    ProductVariant  @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventTypeTicketId, productProductId])
+  @@index([productProductId, eventTypeTicketId])
+}

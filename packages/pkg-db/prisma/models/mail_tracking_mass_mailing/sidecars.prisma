@@ -1,0 +1,9 @@
+// Sidecar for `mail_message` columns declared by addon `mail_tracking_mass_mailing` (ADR 0006).
+model MailMessageMailTrackingMassMailing {
+  mailMessageId   BigInt          @id @map("mail_message_id")
+  mailMessage     MailMessage     @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sourceMailingId BigInt?         @map("source_mailing_id")
+  sourceMailing   MailingMailing? @relation(fields: [sourceMailingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([sourceMailingId])
+}

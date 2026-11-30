@@ -1,0 +1,10 @@
+// Odoo relation table `crm_lead_website_visitor_rel` (crm_lead_id -> crm.lead, website_visitor_id -> website.visitor).
+model CrmLeadWebsiteVisitor {
+  crmLeadId        BigInt         @map("crm_lead_id")
+  crmLead          CrmLead        @relation(fields: [crmLeadId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteVisitorId BigInt         @map("website_visitor_id")
+  websiteVisitor   WebsiteVisitor @relation(fields: [websiteVisitorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmLeadId, websiteVisitorId])
+  @@index([websiteVisitorId, crmLeadId])
+}

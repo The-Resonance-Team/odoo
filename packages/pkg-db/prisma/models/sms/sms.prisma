@@ -17,6 +17,8 @@ model SmsSms {
 
   smsSmsSmsTwilio SmsSmsSmsTwilio?
 
+  smsSmsMassMailingSms SmsSmsMassMailingSms?
+
   @@unique([uuid], map: "sms_sms__uuid_unique")
   @@index([mailMessageId])
   @@index([partnerId])
@@ -46,6 +48,8 @@ model SmsTemplate {
   projectProjectStageProjectSmses ProjectProjectStageProjectSms[]
   projectTaskTypeProjectSmses ProjectTaskTypeProjectSms[]
 
+  mailingMailingMassMailingSmses MailingMailingMassMailingSms[]
+
   @@index([model])
   @@index([modelId])
   @@index([sidebarActionId])
@@ -61,6 +65,8 @@ model SmsTracker {
   updatedAt          DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   smsTrackerSmsTwilio SmsTrackerSmsTwilio?
+
+  smsTrackerMassMailingSms SmsTrackerMassMailingSms?
 
   @@unique([smsUuid], map: "sms_tracker__sms_uuid_unique")
   @@index([mailNotificationId])

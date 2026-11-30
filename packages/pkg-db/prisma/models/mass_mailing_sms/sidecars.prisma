@@ -1,0 +1,57 @@
+// Sidecar for `utm_campaign` columns declared by addon `mass_mailing_sms` (ADR 0006).
+model UtmCampaignMassMailingSms {
+  utmCampaignId               BigInt      @id @map("utm_campaign_id")
+  utmCampaign                 UtmCampaign @relation(fields: [utmCampaignId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  abTestingSmsWinnerSelection String?     @map("ab_testing_sms_winner_selection") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `sms_sms` columns declared by addon `mass_mailing_sms` (ADR 0006).
+model SmsSmsMassMailingSms {
+  smsSmsId  BigInt          @id @map("sms_sms_id")
+  smsSms    SmsSms          @relation(fields: [smsSmsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingId BigInt?         @map("mailing_id")
+  mailing   MailingMailing? @relation(fields: [mailingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([mailingId])
+}
+
+// Sidecar for `sms_tracker` columns declared by addon `mass_mailing_sms` (ADR 0006).
+model SmsTrackerMassMailingSms {
+  smsTrackerId   BigInt        @id @map("sms_tracker_id")
+  smsTracker     SmsTracker    @relation(fields: [smsTrackerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingTraceId BigInt?       @map("mailing_trace_id")
+  mailingTrace   MailingTrace? @relation(fields: [mailingTraceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([mailingTraceId])
+}
+
+// Sidecar for `mailing_contact` columns declared by addon `mass_mailing_sms` (ADR 0006).
+model MailingContactMassMailingSms {
+  mailingContactId BigInt         @id @map("mailing_contact_id")
+  mailingContact   MailingContact @relation(fields: [mailingContactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mobile           String?
+}
+
+// Sidecar for `mailing_mailing` columns declared by addon `mass_mailing_sms` (ADR 0006).
+model MailingMailingMassMailingSms {
+  mailingMailingId    BigInt         @id @map("mailing_mailing_id")
+  mailingMailing      MailingMailing @relation(fields: [mailingMailingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bodyPlaintext       String?        @map("body_plaintext")
+  smsAllowUnsubscribe Boolean?       @map("sms_allow_unsubscribe")
+  smsForceSend        Boolean?       @map("sms_force_send")
+  smsTemplateId       BigInt?        @map("sms_template_id")
+  smsTemplate         SmsTemplate?   @relation(fields: [smsTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([smsTemplateId])
+}
+
+// Sidecar for `mailing_trace` columns declared by addon `mass_mailing_sms` (ADR 0006).
+model MailingTraceMassMailingSms {
+  mailingTraceId BigInt       @id @map("mailing_trace_id")
+  mailingTrace   MailingTrace @relation(fields: [mailingTraceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  smsCode        String?      @map("sms_code")
+  smsIdInt       Int?         @map("sms_id_int")
+  smsNumber      String?      @map("sms_number")
+
+  @@index([smsIdInt])
+}

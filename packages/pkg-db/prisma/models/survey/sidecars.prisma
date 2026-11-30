@@ -1,0 +1,17 @@
+// Sidecar for `digest_digest` columns declared by addon `survey` (ADR 0006).
+model DigestDigestSurvey {
+  digestDigestId                BigInt       @id @map("digest_digest_id")
+  digestDigest                  DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiNbrOfAnswers               Boolean?     @map("kpi_nbr_of_answers")
+  kpiNbrOfCertifiedParticipants Boolean?     @map("kpi_nbr_of_certified_participants")
+}
+
+// Sidecar for `gamification_badge` columns declared by addon `survey` (ADR 0006).
+model GamificationBadgeSurvey {
+  gamificationBadgeId BigInt            @id @map("gamification_badge_id")
+  gamificationBadge   GamificationBadge @relation(fields: [gamificationBadgeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  surveyId            BigInt?           @map("survey_id")
+  survey              SurveySurvey?     @relation(fields: [surveyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([surveyId])
+}

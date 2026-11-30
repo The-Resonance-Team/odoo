@@ -95,6 +95,26 @@ model Website {
   createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime? @map("updated_at") @db.Timestamptz(6)
 
+  websiteControllerPages WebsiteControllerPage[]
+  websiteMenus WebsiteMenu[]
+  websitePages WebsitePage[]
+  websiteRewrites WebsiteRewrite[]
+  websiteSnippetFilters WebsiteSnippetFilter[]
+  websiteVisitors WebsiteVisitor[]
+  websiteLangs WebsiteLang[]
+  companyWebsites CompanyWebsite[]
+  assetWebsites AssetWebsite[]
+  attachmentWebsites AttachmentWebsite[]
+  viewWebsites ViewWebsite[]
+  userWebsites UserWebsite[]
+  websiteWebsite WebsiteWebsite?
+  websiteWebsiteCrm WebsiteWebsiteCrm?
+  websiteWebsiteLivechat WebsiteWebsiteLivechat?
+  websiteWebsiteAddressAutocomplete WebsiteWebsiteAddressAutocomplete?
+  eventEventWebsites EventEventWebsite[]
+  eventTagWebsites EventTagWebsite[]
+  eventTagCategoryWebsites EventTagCategoryWebsite[]
+
   @@index([userId])
   @@index([companyId])
 }

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const STEP = 'Test partner fixture integration';
 const COMMAND = [
-  'env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \\',
+  'env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \\',
   '  bun --no-env-file --filter @odoo/addon-base test:partner --no-env-file --check --max-concurrency=2',
   '',
 ].join('\n');
@@ -57,7 +57,7 @@ test('CI runs the partner suite with a clean, capped environment', async () => {
         'arg=--no-env-file',
         'arg=--check',
         'arg=--max-concurrency=2',
-        'env=true|' + dir + '|unset|unset|unset',
+        'env=true|/tmp/odoo-ci-tmp|unset|unset|unset',
         '',
       ].join('\n'),
     );

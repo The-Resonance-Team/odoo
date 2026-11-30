@@ -1179,12 +1179,17 @@ These are local results; no GitHub Actions run, real import, or cutover is claim
 One self-owning schema-suite attempt timed out at the default five-second limit
 during fixture cleanup (6 pass / 1 fail). Docker subsequently reported container
 `f37623fd73f681ddd899eb1d47638663d82390cd0bc00c0c86a479550ab57772` absent.
-Its private scratch root `/tmp/opencode/odoo-pg-HPXCRx` remained with inode
-`13707390`; a socket and its lock remained below it, but no PostgreSQL data files
-were found. The original inode ownership proof from the stopped test was lost,
-so the directory was left untouched for manual recovery. The stopped-grant case
-then passed alone (1 / 0), and both self-owning suites passed at concurrency
-one (7 / 0). This is a local timeout and cleanup limitation, not a CI result.
+Its private scratch root `/tmp/opencode/odoo-pg-HPXCRx` remained with inodes
+`13707390` through `13707394`; a socket and its lock remained below it, but no
+PostgreSQL data files were found. On 30 Nov 2026, a separate worker removed the
+path through fresh ownership-checked recovery after verifying the empty/stale
+socket artifacts, the absent container, no `fuser` holders, and no matching
+`lsof +L1` entries. The original inode ownership proof from the stopped test was
+lost and was not recovered. This cleanup trusts the current OS user and local
+Docker administrator; it does not prove that a same-user actor was prevented.
+The stopped-grant case then passed alone (1 / 0), and both self-owning suites
+passed at concurrency one (7 / 0). This is a local timeout and cleanup
+limitation, not a CI result.
 
 During final checks the default `bun` changed to stable `1.4.4+38afee6c8`, and
 one lint attempt recursively invoked the package script until `E2BIG`. The
@@ -1348,6 +1353,56 @@ import, or cutover was used.
 Limits: GitHub Actions execution on the canary channel, other operating
 systems, Odoo parity, external-writer concurrency, and real cutover remain
 unobserved or blocked.
+
+### CI trusted temp root follow-up (30 Nov 2026)
+
+Odoo 20 has no equivalent CI harness. Status: implemented and locally verified;
+CI has not yet been rerun green. Migration disposition: CI-only infrastructure,
+no real data migrated, no production contract change, and no cutover.
+
+PR #31 run `46339360025`, job `141587163173`, failed at `Isolated schema gate`
+with `Refusing an untrusted temporary directory.` The workflow set
+`TMPDIR="${RUNNER_TEMP:-/tmp}"`. On runner-8,
+`RUNNER_TEMP=/home/xiro/github-runners/runner-8/_work/_temp`; its parent
+`/home/xiro/github-runners/runner-8/_work` was mode `0775`, uid `1000`, and
+group-writable without the sticky bit. The trusted-temp guard walked that parent
+and correctly rejected it. Bun canary `1.4.6-canary.1+1099a5e1a` was installed
+correctly; this was not a Bun installation failure.
+
+The gates job now creates `/tmp/odoo-ci-tmp` with `install -d -m 0700` and all
+five isolated `env -i` steps (schema gate, two owned suites, analytic, currency,
+and partner) set `TMPDIR="/tmp/odoo-ci-tmp"` instead of inheriting
+`RUNNER_TEMP`. The guard is unchanged. The 36-migration runner, 50 ordinary
+suites, two owned suites, no published port, recursive read-only mounts,
+ownership rechecks, SHA-pinned setup-bun canary action, and timeouts are
+unchanged.
+
+The approved CI/runner regression in
+`packages/pkg-db/tests/ci-temp.test.ts` parses the workflow and executes every
+isolated step with command stubs under a fake runner tree whose `_work` parent
+is mode `0775` and non-sticky. It was red at 6 fail / 14 pass across the new CI
+temp tests and existing schema-runner tests, then green at 28 / 0 with the
+partner, currency, and setup-bun guards. The negative schema-runner case still
+refuses a private temp directory below a group-writable non-sticky parent before
+Docker runs.
+
+Local evidence used Bun `1.4.6-canary.1+1099a5e1a` (binary SHA-256
+`6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`) and
+`env -i PATH=/home/xiro/.bun/bin:/usr/local/bin:/usr/bin:/bin HOME=... CI=true
+TMPDIR=/tmp/odoo-ci-tmp`; the temp root was newly created mode `0700`, uid
+`1000`. Format check passed on 228 files, lint and generated-client check on
+198 files, boundaries on 209 modules / 732 dependencies, and typecheck on all
+six packages. The focused CI/runner and fixture guards passed 53 / 0 with 181
+assertions in eight files; all pkg-db unit tests passed 146 / 0 with 439
+assertions in 22 files. The committed runner reported 36 migrations,
+`APPLIED_MIGRATIONS 36`, `No difference detected`, and 154 / 0 tests with 702
+assertions in the 50 ordinary suites. The two owned suites passed 7 / 0 with 16
+assertions; partner passed 24 / 0 with 223 assertions; currency passed 44 / 0
+with 436 assertions; and analytic passed 161 / 0 with 721 assertions. Every
+database-backed command used a newly owned, network-isolated PG19 fixture with
+no published host port and no ambient database URL. `git diff --check` passed,
+all 35 prior migration SQL files stayed byte-identical to base `bb3c6d6`, and
+the diff added no new Ponytail debt marker. No GitHub Actions success is claimed.
 
 ## Approved target differences
 

@@ -173,6 +173,24 @@ test('the schema runner uses the default Docker context and preserves existing t
   }
 });
 
+test('the schema runner refuses a private temp below a group-writable non-sticky parent', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'odoo-schema-gate-parent-'));
+  try {
+    const runnerWork = join(dir, 'runner-8', '_work');
+    const shared = join(runnerWork, '_temp');
+    mkdirSync(shared, { recursive: true, mode: 0o700 });
+    chmodSync(runnerWork, 0o775);
+    writeFileSync(join(dir, 'docker'), FAKE_DOCKER, { mode: 0o755 });
+    writeFileSync(join(dir, 'mode'), 'matching');
+    const child = runGate(dir, shared);
+    expect(child.status).not.toBe(0);
+    expect(child.stderr).toContain('untrusted temporary directory');
+    expect(() => readFileSync(join(dir, 'calls'), 'utf8')).toThrow();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('the schema runner refuses an untrusted temp parent before Docker runs', () => {
   const dir = mkdtempSync(join(tmpdir(), 'odoo-schema-gate-unsafe-'));
   try {

@@ -310,6 +310,32 @@ migration SQL files stayed byte-identical to base `bb3c6d6`. Actual GitHub
 Actions execution with the canary input has not been observed. Exact commands,
 the rule conflict, and limits are in `docs/DIFF.md`.
 
+## CI trusted temp root follow-up (30 Nov 2026)
+
+PR #31 run `46339360025`, job `141587163173`, failed at `Isolated schema gate`
+with `Refusing an untrusted temporary directory.` The workflow used
+`TMPDIR="${RUNNER_TEMP:-/tmp}"`; runner-8 supplied
+`/home/xiro/github-runners/runner-8/_work/_temp`, whose `_work` parent was mode
+`0775`, uid `1000`, group-writable, and non-sticky. The existing temp guard
+correctly refused that parent. Bun canary `1.4.6-canary.1+1099a5e1a` was already
+installed; this was not a Bun setup failure.
+
+The gates job now creates `/tmp/odoo-ci-tmp` mode `0700` and all five isolated
+`env -i` steps use it instead of `RUNNER_TEMP`. The ownership guard, 36-migration
+runner, 50 ordinary suites, two owned suites, no published port, recursive
+read-only mounts, ownership rechecks, setup-bun canary pin, and timeouts are
+unchanged. `packages/pkg-db/tests/ci-temp.test.ts` executes every isolated
+workflow step under a fake mode-`0775` non-sticky runner parent and was red at
+6 fail before the workflow fix, then green at 28 / 0 with the related guards.
+The schema-runner negative case still refuses a private temp below a
+group-writable non-sticky parent before Docker runs. Under the verified canary
+and the new private TMPDIR, the focused guards passed 53 / 0, pkg-db unit tests
+146 / 0, the 36-migration drift-0 runner 154 / 0 in 50 suites, the two owned
+suites 7 / 0, partner 24 / 0, currency 44 / 0, analytic 161 / 0, and format,
+lint, boundaries, typecheck, diff check, 35-file SQL immutability, and the
+no-new-marker check all passed. CI has not been rerun green. Exact commands,
+evidence, and limits are in `docs/DIFF.md`.
+
 ## Stop lines
 
 Stop the slice when a needed script cannot be opened, a synthetic preflight

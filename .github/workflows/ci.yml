@@ -77,6 +77,8 @@ jobs:
           DATABASE_URL: postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder
           SHADOW_DATABASE_URL: postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder_shadow
         run: bun --filter @odoo/pkg-db generate
+      - name: Create trusted CI temp root
+        run: install -d -m 0700 /tmp/odoo-ci-tmp
       - name: Format check
         run: bun run format:check
       - name: Lint
@@ -93,27 +95,27 @@ jobs:
       - name: Isolated schema gate
         working-directory: packages/pkg-db
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
             bash scripts/isolated-schema-gate.sh
       # These two suites create and remove their own uniquely labeled PG19
       # fixtures; they do not use the schema runner or an ambient URL.
       - name: Owned migration fixture suites
         working-directory: packages/pkg-db
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
             bun test --no-env-file --check ./tests/migration-catalog.integration.ts ./tests/legacy-public-upgrade.integration.ts
 
       - name: Test analytic-plan fixture integration
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
             bun --filter @odoo/addon-analytic test:integration --max-concurrency=2
       - name: Test currency fixture integration
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
             bun --no-env-file --filter @odoo/addon-base test:integration --no-env-file --check --max-concurrency=2
       - name: Test partner fixture integration
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" \
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
             bun --no-env-file --filter @odoo/addon-base test:partner --no-env-file --check --max-concurrency=2
       - name: Rust format
         if: hashFiles('workers/**/Cargo.toml') != ''

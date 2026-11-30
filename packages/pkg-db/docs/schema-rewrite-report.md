@@ -784,7 +784,7 @@ Editable statutory tax configuration (account tax, tax groups, fiscal positions)
 
 ## 6. Decisions needing the user
 
-1. **ADRs (offered, not written).** One ADR each for: identity columns instead of serial; `timestamptz` instead of naive `timestamp`; CHECK constraints instead of enums for closed selections. No `docs/adr/_proposed-*.md` stubs exist.
+1. **ADRs (written).** [0003 identity columns](../../../docs/adr/0003-identity-columns-replace-bigserial.md), [0004 timestamptz](../../../docs/adr/0004-timestamptz-replaces-timestamp.md) and [0005 CHECK for closed selections](../../../docs/adr/0005-check-constraints-for-closed-selections.md). No `docs/adr/_proposed-*.md` stubs exist.
 2. **Prisma 8.** Prisma 7.10.1 is pinned. Evaluate Prisma 8 for native support of identity, `timestamptz`, exclusion constraints, and PG19 syntax before relying on raw SQL migrations. Not evaluated yet.
 3. **Merge approval.** The branch `schema-rewrite` is local, unpushed, and not merged into your checkout. Merge needs your approval.
 4. **Extension strategy** for the 2358 extension declarations (section 5).

@@ -443,6 +443,8 @@ Import and behavioral parity are not implemented. Sources:
 
 ### Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)
 
+The identity, timestamp and closed-selection rows in the six modern-rewrite sections below are recorded as decisions in `docs/adr/0003-identity-columns-replace-bigserial.md`, `docs/adr/0004-timestamptz-replaces-timestamp.md` and `docs/adr/0005-check-constraints-for-closed-selections.md`.
+
 Covers the models in `identity`, `locale`, `banking`, `partners`, `access_rules`,
 `metadata` and `base_sequences` (21 models with an `id`). Storage maps:
 `packages/pkg-db/docs/schema-foundation-map.md` and

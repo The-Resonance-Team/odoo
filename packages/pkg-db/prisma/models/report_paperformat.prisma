@@ -1,0 +1,22 @@
+model ReportPaperFormat {
+  id               BigInt    @id @default(autoincrement())
+  name             String
+  isDefault        Boolean?  @map("is_default")
+  format           String?
+  orientation      String?
+  marginTop        Float?    @map("margin_top")
+  marginBottom     Float?    @map("margin_bottom")
+  marginLeft       Float?    @map("margin_left")
+  marginRight      Float?    @map("margin_right")
+  pageHeight       Int?      @map("page_height")
+  pageWidth        Int?      @map("page_width")
+  headerLine       Boolean?  @map("header_line")
+  headerSpacing    Int?      @map("header_spacing")
+  disableShrinking Boolean?  @map("disable_shrinking")
+  dpi              Int       @default(90)
+  cssMargins       Boolean?  @map("css_margins")
+  createdAt        DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt        DateTime? @map("updated_at") @db.Timestamp(6)
+
+  reports ActionReport[]
+}

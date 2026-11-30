@@ -1,0 +1,55 @@
+// Physical evidence: /tmp/opencode/odoo-community-inventory.7J7Y1m/
+// wh-ref-pg17.txt from a fresh isolated Odoo 20 `stock` profile (43 installed
+// addons, not stock-only). Source: odoo-old/addons/stock/models/
+// {stock_warehouse,stock_storage_category,stock_location}.py.
+// Routes, picking types, package capacity and all computed/operational fields
+// are deferred; only stored, source-backed columns are mapped here.
+
+model StockWarehouse {
+  id                 BigInt         @id @default(autoincrement())
+  name               String // source NOT NULL, non-translated
+  code               String // source NOT NULL, non-translated
+  active             Boolean? // ORM default true, no source SQL default
+  companyId          BigInt         @map("company_id")
+  company            Company        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerId          BigInt?        @map("partner_id")
+  partner            Partner?       @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  viewLocationId     BigInt         @map("view_location_id")
+  viewLocation       StockLocation  @relation("WarehouseViewLocation", fields: [viewLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lotStockId         BigInt         @map("lot_stock_id")
+  stockLocation      StockLocation  @relation("WarehouseStockLocation", fields: [lotStockId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  whInputStockLocId  BigInt?        @map("wh_input_stock_loc_id")
+  inputLocation      StockLocation? @relation("WarehouseInputLocation", fields: [whInputStockLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  whQcStockLocId     BigInt?        @map("wh_qc_stock_loc_id")
+  qcLocation         StockLocation? @relation("WarehouseQcLocation", fields: [whQcStockLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  whOutputStockLocId BigInt?        @map("wh_output_stock_loc_id")
+  outputLocation     StockLocation? @relation("WarehouseOutputLocation", fields: [whOutputStockLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  whPackStockLocId   BigInt?        @map("wh_pack_stock_loc_id")
+  packLocation       StockLocation? @relation("WarehousePackLocation", fields: [whPackStockLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  receptionSteps     String         @map("reception_steps") // source NOT NULL, extensible selection
+  deliverySteps      String         @map("delivery_steps") // source NOT NULL, extensible selection
+  sequence           Int? // ORM default 10, no source SQL default
+  createdAt          DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  warehouseLocations StockLocation[]    @relation("LocationWarehouse")
+  pickingTypes       StockPickingType[]
+  stockMoves         StockMove[]
+
+  @@unique([name, companyId], map: "stock_warehouse_warehouse_name_uniq")
+  @@unique([code, companyId], map: "stock_warehouse_warehouse_code_uniq")
+  @@index([viewLocationId], map: "stock_warehouse__view_location_id_index")
+}
+
+model StockStorageCategory {
+  id              BigInt    @id @default(autoincrement())
+  name            String // source NOT NULL, no SQL unique
+  allowNewProduct String    @map("allow_new_product") // source NOT NULL, extensible selection
+  maxWeight       Decimal?  @map("max_weight") @db.Decimal
+  companyId       BigInt?   @map("company_id")
+  company         Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt       DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamp(6)
+
+  locations StockLocation[]
+}

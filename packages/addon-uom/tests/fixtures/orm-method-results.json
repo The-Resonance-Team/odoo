@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "tier": "REAL-METHOD: actual UomUom method objects invoked on synthetic record stand-ins",
+    "note": "No ORM registry, addon installation, database, connection or real data.",
+    "python": "3.13.1",
+    "sourceRoot": "/home/xiro/workspace/odoo-rewrite/odoo-old",
+    "sourceHashes": {
+      "addons/uom/models/uom_uom.py": "db6f74c970b2f46e3021f194c8f5d80e85867b9ee1a1d8b7828b625a14afd350",
+      "odoo/tools/float_utils.py": "ab7d51a44033792414dc63f598517ee76b922f76b2de9fa3eeb977ab78d7a962"
+    },
+    "methodEvidence": {
+      "_compute_quantity": "uom_uom.py:142-172",
+      "_compute_price": "uom_uom.py:192-199",
+      "round": "uom_uom.py:114-117",
+      "compare": "uom_uom.py:119-127",
+      "is_zero": "uom_uom.py:129-132",
+      "_check_qty": "uom_uom.py:174-190",
+      "_compute_factor": "uom_uom.py:67-73"
+    }
+  },
+  "cases": [
+    {
+      "id": "ORM-P2",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2
+      },
+      "digits": 2,
+      "note": "unit -> dozen at configured digits=2",
+      "expected": 0.09
+    },
+    {
+      "id": "ORM-P4",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2
+      },
+      "digits": 4,
+      "note": "same input at configured digits=4",
+      "expected": 0.0834
+    },
+    {
+      "id": "ORM-R2",
+      "op": "roundProductUnit",
+      "args": {
+        "fromId": 1,
+        "value": 2.675
+      },
+      "digits": 2,
+      "note": "uom.round at configured digits=2",
+      "expected": 2.68
+    },
+    {
+      "id": "ORM-R4",
+      "op": "roundProductUnit",
+      "args": {
+        "fromId": 1,
+        "value": 2.675
+      },
+      "digits": 4,
+      "note": "uom.round at configured digits=4",
+      "expected": 2.675
+    },
+    {
+      "id": "ORM-Q01",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 2,
+        "qty": 2,
+        "toId": 1
+      },
+      "digits": 2,
+      "note": "qty * from.factor / to.factor",
+      "expected": 24.0
+    },
+    {
+      "id": "ORM-Q02",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2,
+        "roundingMethod": "HALF-UP"
+      },
+      "digits": 2,
+      "note": "explicit rounding method",
+      "expected": 0.08
+    },
+    {
+      "id": "ORM-Q03",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2,
+        "round": false
+      },
+      "digits": 2,
+      "note": "no rounding",
+      "expected": 0.08333333333333333
+    },
+    {
+      "id": "ORM-Q04",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 0,
+        "toId": 0
+      },
+      "digits": 2,
+      "note": "zero qty returns before any factor or precision use",
+      "expected": 0
+    },
+    {
+      "id": "ORM-Q05",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": null,
+        "qty": 5,
+        "toId": 2
+      },
+      "digits": 2,
+      "note": "empty self returns qty",
+      "expected": 5
+    },
+    {
+      "id": "ORM-Q06",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 2,
+        "qty": 5,
+        "toId": null
+      },
+      "digits": 2,
+      "note": "empty target skips division and rounding",
+      "expected": 60.0
+    },
+    {
+      "id": "ORM-Q07",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 2,
+        "qty": 5,
+        "toId": 2
+      },
+      "digits": 2,
+      "note": "same unit still rounds when target is set",
+      "expected": 5.0
+    },
+    {
+      "id": "ORM-PR01",
+      "op": "computePrice",
+      "args": {
+        "fromId": 2,
+        "price": 2,
+        "toId": 1
+      },
+      "digits": 2,
+      "note": "price * to.factor / from.factor, never rounded",
+      "expected": 0.16666666666666666
+    },
+    {
+      "id": "ORM-PR02",
+      "op": "computePrice",
+      "args": {
+        "fromId": 1,
+        "price": 24,
+        "toId": 2
+      },
+      "digits": 2,
+      "note": "inverse of quantity direction",
+      "expected": 288.0
+    },
+    {
+      "id": "ORM-C01",
+      "op": "checkQty",
+      "args": {
+        "selfId": 3,
+        "productQty": 13,
+        "targetId": 1
+      },
+      "digits": 2,
+      "note": "pack6._check_qty(13, unit): whole packs of 6",
+      "expected": 12.0
+    },
+    {
+      "id": "ORM-C02",
+      "op": "checkQty",
+      "args": {
+        "selfId": 1,
+        "productQty": 13,
+        "targetId": 3
+      },
+      "digits": 2,
+      "note": "unit._check_qty(13, pack6): reversed, distinct result",
+      "expected": 12.920000000000002
+    },
+    {
+      "id": "ORM-C03",
+      "op": "checkQty",
+      "args": {
+        "selfId": 3,
+        "productQty": -13,
+        "targetId": 1
+      },
+      "digits": 2,
+      "note": "negative packaging quantity",
+      "expected": -12.0
+    },
+    {
+      "id": "ORM-Z01",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 2,
+        "toId": 0
+      },
+      "digits": 2,
+      "note": "zero target factor raises float division by zero",
+      "error": "ZeroDivisionError",
+      "message": "float division by zero"
+    },
+    {
+      "id": "ORM-Z02",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 0,
+        "qty": 2,
+        "toId": 1
+      },
+      "digits": 2,
+      "note": "zero source factor multiplies to 0.0, no division error",
+      "expected": 0.0
+    },
+    {
+      "id": "ORM-Z03",
+      "op": "computePrice",
+      "args": {
+        "fromId": 0,
+        "price": 2,
+        "toId": 1
+      },
+      "digits": 2,
+      "note": "zero from factor raises in price conversion",
+      "error": "ZeroDivisionError",
+      "message": "float division by zero"
+    },
+    {
+      "id": "ORM-Z04",
+      "op": "computePrice",
+      "args": {
+        "fromId": 1,
+        "price": 2,
+        "toId": 0
+      },
+      "digits": 2,
+      "note": "zero to factor multiplies to 0.0, no division error",
+      "expected": 0.0
+    },
+    {
+      "id": "ORM-Z05",
+      "op": "computeQuantity",
+      "args": {
+        "fromId": 1,
+        "qty": 0,
+        "toId": 0
+      },
+      "digits": 2,
+      "note": "zero qty short-circuits before zero denominator",
+      "expected": 0
+    },
+    {
+      "id": "ORM-D01",
+      "op": "deriveFactor",
+      "args": {
+        "unitId": 10
+      },
+      "digits": 2,
+      "note": "m = 100 * cm.factor = 1000",
+      "expected": 1000.0
+    }
+  ]
+}

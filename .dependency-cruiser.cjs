@@ -94,6 +94,7 @@ module.exports = {
   ],
   options: {
     parser: 'swc',
+    exclude: { path: '^packages/[^/]+/src/generated/' },
     doNotFollow: { path: 'node_modules' },
     enhancedResolveOptions: {
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],

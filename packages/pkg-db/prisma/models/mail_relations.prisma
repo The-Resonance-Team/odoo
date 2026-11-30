@@ -1,0 +1,63 @@
+// Join tables replace Odoo's snake_case relation tables with the rewrite's
+// PascalCase identities. Composite primary keys and cascade deletes match the
+// captured PostgreSQL 17 profile; no delivery or authorization is implemented.
+
+model MessageAttachment {
+  messageId    BigInt      @map("message_id")
+  message      MailMessage @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachmentId BigInt      @map("attachment_id")
+  attachment   Attachment  @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([messageId, attachmentId])
+  @@index([attachmentId, messageId], map: "message_attachment_rel_attachment_id_message_id_idx")
+}
+
+model MailMessageRecipient {
+  messageId BigInt      @map("message_id")
+  message   MailMessage @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId BigInt      @map("partner_id")
+  partner   Partner     @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([messageId, partnerId])
+  @@index([partnerId, messageId], map: "mail_message_res_partner_rel_res_partner_id_mail_message_id_idx")
+}
+
+model MailMessageRecipientCc {
+  messageId BigInt      @map("message_id")
+  message   MailMessage @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId BigInt      @map("partner_id")
+  partner   Partner     @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([messageId, partnerId])
+  @@index([partnerId, messageId], map: "mail_message_res_partner_cc_r_res_partner_id_mail_message_i_idx")
+}
+
+model MailFollowerSubtype {
+  followerId BigInt             @map("follower_id")
+  follower   MailFollower       @relation(fields: [followerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subtypeId  BigInt             @map("subtype_id")
+  subtype    MailMessageSubtype @relation(fields: [subtypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([followerId, subtypeId])
+  @@index([subtypeId, followerId], map: "mail_followers_mail_message_s_mail_message_subtype_id_mail__idx")
+}
+
+model MailMailRecipient {
+  mailId    BigInt   @map("mail_id")
+  mail      MailMail @relation(fields: [mailId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId BigInt   @map("partner_id")
+  partner   Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailId, partnerId])
+  @@index([partnerId, mailId], map: "mail_mail_res_partner_rel_res_partner_id_mail_mail_id_idx")
+}
+
+model MailMailRecipientCc {
+  mailId    BigInt   @map("mail_id")
+  mail      MailMail @relation(fields: [mailId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId BigInt   @map("partner_id")
+  partner   Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailId, partnerId])
+  @@index([partnerId, mailId], map: "mail_mail_res_partner_cc_rel_res_partner_id_mail_mail_id_idx")
+}

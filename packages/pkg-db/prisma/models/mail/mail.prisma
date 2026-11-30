@@ -274,6 +274,8 @@ model MailAlias {
 
   mailGroups MailGroup[]
 
+  maintenanceTeams MaintenanceTeam[]
+
   @@unique([aliasName, aliasDomainId], where: raw("alias_domain_id IS NOT NULL"), map: "mail_alias__name_domain_unique")
   @@unique([aliasName], where: raw("alias_domain_id IS NULL"), map: "mail_alias__name_nodomain_unique")
   @@index([aliasDomainId])
@@ -629,6 +631,8 @@ model MailTemplate {
   mailMessageMailTrackings  MailMessageMailTracking[]
 
   productTemplateProductEmailTemplates ProductTemplateProductEmailTemplate[]
+
+  companyStocks CompanyStock[]
 
   @@index([mailServerId])
   @@index([model])

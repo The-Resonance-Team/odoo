@@ -29,12 +29,43 @@ model StockWarehouse {
   receptionSteps     String         @map("reception_steps") // source NOT NULL, closed selection, CHECK
   deliverySteps      String         @map("delivery_steps") // source NOT NULL, closed selection, CHECK
   sequence           Int? // ORM default 10, no source SQL default
+  deliveryRouteId BigInt? @map("delivery_route_id")
+  deliveryRoute StockRoute? @relation("StockWarehouse_deliveryRouteId", fields: [deliveryRouteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  inTypeId BigInt? @map("in_type_id")
+  inType StockPickingType? @relation("StockWarehouse_inTypeId", fields: [inTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  intTypeId BigInt? @map("int_type_id")
+  intType StockPickingType? @relation("StockWarehouse_intTypeId", fields: [intTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mtoPullId BigInt? @map("mto_pull_id")
+  mtoPull StockRule? @relation("StockWarehouse_mtoPullId", fields: [mtoPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  outTypeId BigInt? @map("out_type_id")
+  outType StockPickingType? @relation("StockWarehouse_outTypeId", fields: [outTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  packTypeId BigInt? @map("pack_type_id")
+  packType StockPickingType? @relation("StockWarehouse_packTypeId", fields: [packTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pickTypeId BigInt? @map("pick_type_id")
+  pickType StockPickingType? @relation("StockWarehouse_pickTypeId", fields: [pickTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  qcTypeId BigInt? @map("qc_type_id")
+  qcType StockPickingType? @relation("StockWarehouse_qcTypeId", fields: [qcTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  receptionRouteId BigInt? @map("reception_route_id")
+  receptionRoute StockRoute? @relation("StockWarehouse_receptionRouteId", fields: [receptionRouteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  storeTypeId BigInt? @map("store_type_id")
+  storeType StockPickingType? @relation("StockWarehouse_storeTypeId", fields: [storeTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  xdockTypeId BigInt? @map("xdock_type_id")
+  xdockType StockPickingType? @relation("StockWarehouse_xdockTypeId", fields: [xdockTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   createdAt          DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   warehouseLocations StockLocation[]    @relation("LocationWarehouse")
   pickingTypes       StockPickingType[]
   stockMoves         StockMove[]
+
+  stockRouteSuppliedWhs StockRoute[] @relation("StockRoute_suppliedWhId")
+  stockRouteSupplierWhs StockRoute[] @relation("StockRoute_supplierWhId")
+  stockRuleWarehouses StockRule[] @relation("StockRule_warehouseId")
+  stockWarehouseOrderpoints StockWarehouseOrderpoint[]
+  stockRouteWarehouses StockRouteWarehouse[]
+  stockWhResupplyTableSuppliedWhs StockWhResupplyTable[] @relation("StockWhResupplyTable_suppliedWhId")
+  stockWhResupplyTableSupplierWhs StockWhResupplyTable[] @relation("StockWhResupplyTable_supplierWhId")
+  stockWarehouseMrp StockWarehouseMrp?
 
   @@unique([name, companyId], map: "stock_warehouse_warehouse_name_uniq")
   @@unique([code, companyId], map: "stock_warehouse_warehouse_code_uniq")
@@ -46,6 +77,17 @@ model StockWarehouse {
   @@index([whQcStockLocId])
   @@index([whOutputStockLocId])
   @@index([whPackStockLocId])
+  @@index([deliveryRouteId])
+  @@index([inTypeId])
+  @@index([intTypeId])
+  @@index([mtoPullId])
+  @@index([outTypeId])
+  @@index([packTypeId])
+  @@index([pickTypeId])
+  @@index([qcTypeId])
+  @@index([receptionRouteId])
+  @@index([storeTypeId])
+  @@index([xdockTypeId])
 }
 
 model StockStorageCategory {
@@ -59,6 +101,9 @@ model StockStorageCategory {
   updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
 
   locations StockLocation[]
+
+  stockPutawayRules StockPutawayRule[]
+  stockStorageCategoryCapacities StockStorageCategoryCapacity[]
 
   @@index([companyId])
 }

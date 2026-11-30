@@ -20,6 +20,18 @@ const s4Migrations = [
   't9_snailmail_account__invoice_sending',
 ];
 
+// Later slices depend on S4 tables, so they replay after it and are left out of this test.
+const s5Migrations = [
+  't5_maintenance__maintenance',
+  't8_stock__inventory',
+  't9_mrp__manufacturing',
+  't9_product_expiry__expiry_sidecars',
+  't9_purchase__purchasing',
+  't9_stock_account__valuation_sidecars',
+  't9_stock_maintenance__maintenance_sidecars',
+  't9_stock_sms__sms_sidecars',
+];
+
 async function applyAll(client: Client, names: readonly string[]) {
   await names.reduce(async (prior, name) => {
     await prior;
@@ -61,7 +73,9 @@ test('slice S4 migrations leave existing rows untouched and start empty', async 
     `);
     await applyAll(
       client,
-      addonMigrations.filter((name) => !s4Migrations.includes(name)),
+      addonMigrations.filter(
+        (name) => !s4Migrations.includes(name) && !s5Migrations.includes(name),
+      ),
     );
     const before = await snapshot(client);
     await applyAll(client, s4Migrations);

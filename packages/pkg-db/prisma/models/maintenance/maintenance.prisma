@@ -1,0 +1,182 @@
+// `maintenance.equipment` (table `maintenance_equipment`).
+model MaintenanceEquipment {
+  id                                   BigInt                                @id @default(autoincrement())
+  active                               Boolean?
+  assignDate                           DateTime?                             @db.Date @map("assign_date")
+  categoryId                           BigInt?                               @map("category_id")
+  category                             MaintenanceEquipmentCategory?         @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color                                Int?
+  cost                                 Float?
+  equipmentAssignTo                    String                                @map("equipment_assign_to") // open selection (extended by selection_add, or values built in code): no CHECK
+  equipmentProperties                  Json?                                 @map("equipment_properties")
+  equipmentReqPropertiesDefinition     Json?                                 @map("equipment_req_properties_definition")
+  model                                String?
+  name                                 Json                                   // translated
+  note                                 String?
+  ownerUserId                          BigInt?                               @map("owner_user_id")
+  ownerUser                            User?                                 @relation("MaintenanceEquipment_ownerUserId", fields: [ownerUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerId                            BigInt?                               @map("partner_id")
+  partner                              Partner?                              @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerRef                           String?                               @map("partner_ref")
+  scrapDate                            DateTime?                             @db.Date @map("scrap_date")
+  serialNo                             String?                               @map("serial_no")
+  technicianUserId                     BigInt?                               @map("technician_user_id")
+  technicianUser                       User?                                 @relation("MaintenanceEquipment_technicianUserId", fields: [technicianUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  warrantyDate                         DateTime?                             @db.Date @map("warranty_date")
+  companyId                            BigInt?                               @map("company_id")
+  company                              Company?                              @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  maintenanceTeamId                    BigInt?                               @map("maintenance_team_id")
+  maintenanceTeam                      MaintenanceTeam?                      @relation(fields: [maintenanceTeamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  maintenanceCount                     Int?                                  @map("maintenance_count")
+  maintenanceOpenCount                 Int?                                  @map("maintenance_open_count")
+  expectedMtbf                         Int?                                  @map("expected_mtbf")
+  effectiveDate                        DateTime                              @db.Date @map("effective_date")
+  createdAt                            DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  maintenanceRequests                  MaintenanceRequest[]
+  maintenanceEquipmentStockMaintenance MaintenanceEquipmentStockMaintenance?
+
+  @@unique([serialNo], map: "maintenance_equipment__serial_no")
+  @@index([categoryId])
+  @@index([ownerUserId])
+  @@index([partnerId])
+  @@index([technicianUserId])
+  @@index([companyId])
+  @@index([maintenanceTeamId])
+}
+
+// `maintenance.equipment.category` (table `maintenance_equipment_category`).
+model MaintenanceEquipmentCategory {
+  id                            BigInt                 @id @default(autoincrement())
+  color                         Int?
+  companyId                     BigInt?                @map("company_id")
+  company                       Company?               @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  equipmentPropertiesDefinition Json?                  @map("equipment_properties_definition")
+  fold                          Boolean?
+  name                          Json                    // translated
+  note                          Json?                   // translated
+  technicianUserId              BigInt?                @map("technician_user_id")
+  technicianUser                User?                  @relation(fields: [technicianUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                     DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  maintenanceEquipments         MaintenanceEquipment[]
+  maintenanceRequests           MaintenanceRequest[]
+
+  @@index([companyId])
+  @@index([technicianUserId])
+}
+
+// `maintenance.request` (table `maintenance_request`).
+model MaintenanceRequest {
+  id                           BigInt                        @id @default(autoincrement())
+  categoryId                   BigInt?                       @map("category_id")
+  category                     MaintenanceEquipmentCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  closeDate                    DateTime?                     @db.Date @map("close_date")
+  color                        Int?
+  companyId                    BigInt                        @map("company_id")
+  company                      Company                       @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  description                  String?
+  duration                     Float?
+  equipmentId                  BigInt?                       @map("equipment_id")
+  equipment                    MaintenanceEquipment?         @relation(fields: [equipmentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  equipmentReqProperties       Json?                         @map("equipment_req_properties")
+  instructionText              String?                       @map("instruction_text")
+  maintenanceTeamId            BigInt                        @map("maintenance_team_id")
+  maintenanceTeam              MaintenanceTeam               @relation(fields: [maintenanceTeamId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  maintenanceType              String?                       @map("maintenance_type") // closed selection, CHECK in the migration
+  name                         String
+  ownerUserId                  BigInt?                       @map("owner_user_id")
+  ownerUser                    User?                         @relation(fields: [ownerUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priority                     String?                        // closed selection, CHECK in the migration
+  recurringMaintenance         Boolean?                      @map("recurring_maintenance")
+  repeatInterval               Int?                          @map("repeat_interval")
+  repeatType                   String?                       @map("repeat_type") // closed selection, CHECK in the migration
+  repeatUnit                   String?                       @map("repeat_unit") // closed selection, CHECK in the migration
+  repeatUntil                  DateTime?                     @db.Date @map("repeat_until")
+  scheduleDate                 DateTime?                     @db.Timestamptz(6) @map("schedule_date")
+  scheduleEnd                  DateTime?                     @db.Timestamptz(6) @map("schedule_end")
+  stageId                      BigInt?                       @map("stage_id")
+  stage                        MaintenanceStage?             @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  state                        String                         // closed selection, CHECK in the migration
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  maintenanceRequestResUserses MaintenanceRequestResUsers[]
+
+  @@index([categoryId])
+  @@index([companyId])
+  @@index([equipmentId])
+  @@index([maintenanceTeamId])
+  @@index([ownerUserId])
+  @@index([stageId])
+}
+
+// `maintenance.stage` (table `maintenance_stage`).
+model MaintenanceStage {
+  id                               BigInt                            @id @default(autoincrement())
+  fold                             Boolean?
+  name                             Json                               // translated
+  sequence                         Int?
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  maintenanceRequests              MaintenanceRequest[]
+  maintenanceStageMaintenanceTeams MaintenanceStageMaintenanceTeam[]
+}
+
+// `maintenance.team` (table `maintenance_team`).
+model MaintenanceTeam {
+  id                               BigInt                            @id @default(autoincrement())
+  active                           Boolean?
+  aliasId                          BigInt                            @map("alias_id")
+  alias                            MailAlias                         @relation(fields: [aliasId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  color                            Int?
+  companyId                        BigInt?                           @map("company_id")
+  company                          Company?                          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                             Json                               // translated
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  maintenanceEquipments            MaintenanceEquipment[]
+  maintenanceRequests              MaintenanceRequest[]
+  maintenanceStageMaintenanceTeams MaintenanceStageMaintenanceTeam[]
+  maintenanceTeamMembers           MaintenanceTeamMember[]
+
+  @@index([aliasId])
+  @@index([companyId])
+}
+
+// Odoo relation table `maintenance_request_res_users_rel` (maintenance_request_id -> maintenance.request, res_users_id -> res.users).
+model MaintenanceRequestResUsers {
+  maintenanceRequestId BigInt             @map("maintenance_request_id")
+  maintenanceRequest   MaintenanceRequest @relation(fields: [maintenanceRequestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId           BigInt             @map("res_users_id")
+  resUsers             User               @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([maintenanceRequestId, resUsersId])
+  @@index([resUsersId, maintenanceRequestId])
+}
+
+// Odoo relation table `maintenance_stage_maintenance_team_rel` (maintenance_stage_id -> maintenance.stage, maintenance_team_id -> maintenance.team).
+model MaintenanceStageMaintenanceTeam {
+  maintenanceStageId BigInt           @map("maintenance_stage_id")
+  maintenanceStage   MaintenanceStage @relation(fields: [maintenanceStageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  maintenanceTeamId  BigInt           @map("maintenance_team_id")
+  maintenanceTeam    MaintenanceTeam  @relation(fields: [maintenanceTeamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([maintenanceStageId, maintenanceTeamId])
+  @@index([maintenanceTeamId, maintenanceStageId])
+}
+
+// Odoo relation table `maintenance_team_users_rel` (maintenance_team_id -> maintenance.team, res_users_id -> res.users).
+model MaintenanceTeamMember {
+  maintenanceTeamId BigInt          @map("maintenance_team_id")
+  maintenanceTeam   MaintenanceTeam @relation(fields: [maintenanceTeamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId        BigInt          @map("res_users_id")
+  resUsers          User            @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([maintenanceTeamId, resUsersId])
+  @@index([resUsersId, maintenanceTeamId])
+}

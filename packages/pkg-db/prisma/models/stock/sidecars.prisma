@@ -1,0 +1,81 @@
+// Sidecar for `digest_digest` columns declared by addon `stock` (ADR 0006).
+model DigestDigestStock {
+  digestDigestId        BigInt       @id @map("digest_digest_id")
+  digestDigest          DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiStockDeliveryCount Boolean?     @map("kpi_stock_delivery_count")
+  kpiStockReceiptCount  Boolean?     @map("kpi_stock_receipt_count")
+}
+
+// Sidecar for `product_category` columns declared by addon `stock` (ADR 0006).
+model ProductCategoryStock {
+  productCategoryId      BigInt          @id @map("product_category_id")
+  productCategory        ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  packagingReserveMethod String?         @map("packaging_reserve_method") // closed selection, CHECK in the migration
+  removalStrategyId      BigInt?         @map("removal_strategy_id")
+  removalStrategy        ProductRemoval? @relation(fields: [removalStrategyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([removalStrategyId])
+}
+
+// Sidecar for `product_product` columns declared by addon `stock` (ADR 0006).
+model ProductVariantStock {
+  productVariantId        BigInt         @id @map("product_variant_id")
+  productVariant          ProductVariant @relation(fields: [productVariantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lotPropertiesDefinition Json?          @map("lot_properties_definition")
+}
+
+// Sidecar for `product_template` columns declared by addon `stock` (ADR 0006).
+model ProductTemplateStock {
+  productTemplateId       BigInt          @id @map("product_template_id")
+  productTemplate         ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  descriptionPicking      Json?           @map("description_picking") // translated
+  descriptionPickingin    Json?           @map("description_pickingin") // translated
+  descriptionPickingout   Json?           @map("description_pickingout") // translated
+  lotSequenceId           BigInt?         @map("lot_sequence_id")
+  lotSequence             RecordSequence? @relation(fields: [lotSequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  propertyStockInventory  Json?           @map("property_stock_inventory")
+  propertyStockProduction Json?           @map("property_stock_production")
+  responsibleId           Json?           @map("responsible_id")
+  tracking                String?          // closed selection, CHECK in the migration
+
+  @@index([lotSequenceId])
+}
+
+// Sidecar for `res_company` columns declared by addon `stock` (ADR 0006).
+model CompanyStock {
+  companyId                       BigInt         @id @map("company_id")
+  company                         Company        @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  annualInventoryDay              Int?           @map("annual_inventory_day")
+  annualInventoryMonth            String?        @map("annual_inventory_month") // closed selection, CHECK in the migration
+  horizonDays                     Int            @map("horizon_days")
+  internalTransitLocationId       BigInt?        @map("internal_transit_location_id")
+  internalTransitLocation         StockLocation? @relation(fields: [internalTransitLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  pickingPolicy                   String         @map("picking_policy") // closed selection, CHECK in the migration
+  stockConfirmationType           String?        @map("stock_confirmation_type") // closed selection, CHECK in the migration
+  stockMailConfirmationTemplateId BigInt?        @map("stock_mail_confirmation_template_id")
+  stockMailConfirmationTemplate   MailTemplate?  @relation(fields: [stockMailConfirmationTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  stockMoveEmailValidation        Boolean?       @map("stock_move_email_validation")
+  stockTextConfirmation           Boolean?       @map("stock_text_confirmation")
+
+  @@index([internalTransitLocationId])
+  @@index([stockMailConfirmationTemplateId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `stock` (ADR 0006).
+model PartnerStock {
+  partnerId             BigInt  @id @map("partner_id")
+  partner               Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pickingWarnMsg        String? @map("picking_warn_msg")
+  propertyStockCustomer Json?   @map("property_stock_customer")
+  propertyStockSupplier Json?   @map("property_stock_supplier")
+}
+
+// Sidecar for `uom_uom` columns declared by addon `stock` (ADR 0006).
+model UnitOfMeasureStock {
+  unitOfMeasureId BigInt            @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure     @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  packageTypeId   BigInt?           @map("package_type_id")
+  packageType     StockPackageType? @relation(fields: [packageTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([packageTypeId])
+}

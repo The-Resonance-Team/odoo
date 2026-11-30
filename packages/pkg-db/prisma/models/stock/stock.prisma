@@ -1,0 +1,428 @@
+// `product.removal` (table `product_removal`).
+model ProductRemoval {
+  id                    BigInt                 @id @default(autoincrement())
+  method                Json                    // translated
+  name                  Json                    // translated
+  createdAt             DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  stockLocations        StockLocation[]
+  productCategoryStocks ProductCategoryStock[]
+}
+
+// `stock.package.history` (table `stock_package_history`).
+model StockPackageHistory {
+  id                               BigInt                            @id @default(autoincrement())
+  companyId                        BigInt                            @map("company_id")
+  company                          Company                           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationDestId                   BigInt?                           @map("location_dest_id")
+  locationDest                     StockLocation?                    @relation("StockPackageHistory_locationDestId", fields: [locationDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  locationId                       BigInt?                           @map("location_id")
+  location                         StockLocation?                    @relation("StockPackageHistory_locationId", fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  outermostDestId                  BigInt?                           @map("outermost_dest_id")
+  outermostDest                    StockPackage?                     @relation("StockPackageHistory_outermostDestId", fields: [outermostDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  packageId                        BigInt                            @map("package_id")
+  package                          StockPackage                      @relation("StockPackageHistory_packageId", fields: [packageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  packageName                      String                            @map("package_name")
+  parentDestId                     BigInt?                           @map("parent_dest_id")
+  parentDest                       StockPackage?                     @relation("StockPackageHistory_parentDestId", fields: [parentDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentDestName                   String?                           @map("parent_dest_name")
+  parentOrigId                     BigInt?                           @map("parent_orig_id")
+  parentOrig                       StockPackage?                     @relation("StockPackageHistory_parentOrigId", fields: [parentOrigId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentOrigName                   String?                           @map("parent_orig_name")
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  stockPackageHistoryStockPickings StockPackageHistoryStockPicking[]
+  stockMoveLines                   StockMoveLine[]
+  stockPackageHistoryMrp           StockPackageHistoryMrp?
+
+  @@index([companyId])
+  @@index([locationDestId])
+  @@index([locationId])
+  @@index([outermostDestId])
+  @@index([packageId])
+  @@index([parentDestId])
+  @@index([parentOrigId])
+}
+
+// `stock.picking.batch` (table `stock_picking_batch`).
+model StockPickingBatch {
+  id            BigInt            @id @default(autoincrement())
+  companyId     BigInt            @map("company_id")
+  company       Company           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  description   String?
+  isWave        Boolean?          @map("is_wave")
+  name          String
+  pickingTypeId BigInt?           @map("picking_type_id")
+  pickingType   StockPickingType? @relation(fields: [pickingTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priority      String?            // open selection (extended by selection_add, or values built in code): no CHECK
+  properties    Json?
+  scheduledDate DateTime?         @db.Timestamptz(6) @map("scheduled_date")
+  state         String             // closed selection, CHECK in the migration
+  userId        BigInt?           @map("user_id")
+  user          User?             @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt     DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  stockPickings StockPicking[]
+
+  @@index([companyId])
+  @@index([pickingTypeId])
+  @@index([state])
+  @@index([userId])
+}
+
+// `stock.putaway.rule` (table `stock_putaway_rule`).
+model StockPutawayRule {
+  id                                BigInt                             @id @default(autoincrement())
+  active                            Boolean?
+  categoryId                        BigInt?                            @map("category_id")
+  category                          ProductCategory?                   @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId                         BigInt                             @map("company_id")
+  company                           Company                            @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationInId                      BigInt                             @map("location_in_id")
+  locationIn                        StockLocation                      @relation("StockPutawayRule_locationInId", fields: [locationInId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  locationOutId                     BigInt                             @map("location_out_id")
+  locationOut                       StockLocation                      @relation("StockPutawayRule_locationOutId", fields: [locationOutId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId                         BigInt?                            @map("product_id")
+  product                           ProductVariant?                    @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                          Int?
+  storageCategoryId                 BigInt?                            @map("storage_category_id")
+  storageCategory                   StockStorageCategory?              @relation(fields: [storageCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sublocation                       String?                             // closed selection, CHECK in the migration
+  createdAt                         DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  stockPackageTypeStockPutawayRules StockPackageTypeStockPutawayRule[]
+
+  @@index([categoryId])
+  @@index([companyId])
+  @@index([locationInId])
+  @@index([locationOutId])
+  @@index([productId])
+  @@index([storageCategoryId])
+}
+
+// `stock.reference` (table `stock_reference`).
+model StockReference {
+  id                        BigInt                     @id @default(autoincrement())
+  name                      String
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  stockReferenceMoves       StockReferenceMove[]
+  stockReferenceProductions StockReferenceProduction[]
+}
+
+// `stock.route` (table `stock_route`).
+model StockRoute {
+  id                            BigInt                       @id @default(autoincrement())
+  active                        Boolean?
+  companyId                     BigInt?                      @map("company_id")
+  company                       Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                          Json                          // translated
+  packageTypeSelectable         Boolean?                     @map("package_type_selectable")
+  productCategSelectable        Boolean?                     @map("product_categ_selectable")
+  productSelectable             Boolean?                     @map("product_selectable")
+  sequence                      Int?
+  suppliedWhId                  BigInt?                      @map("supplied_wh_id")
+  suppliedWh                    StockWarehouse?              @relation("StockRoute_suppliedWhId", fields: [suppliedWhId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  supplierWhId                  BigInt?                      @map("supplier_wh_id")
+  supplierWh                    StockWarehouse?              @relation("StockRoute_supplierWhId", fields: [supplierWhId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  warehouseSelectable           Boolean?                     @map("warehouse_selectable")
+  createdAt                     DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  stockRules                    StockRule[]
+  stockWarehouseOrderpoints     StockWarehouseOrderpoint[]
+  stockPackageTypeStockRoutes   StockPackageTypeStockRoute[]
+  stockRouteCategs              StockRouteCateg[]
+  stockRouteMoves               StockRouteMove[]
+  stockRouteProducts            StockRouteProduct[]
+  stockRouteWarehouses          StockRouteWarehouse[]
+  stockWarehouseDeliveryRoutes  StockWarehouse[]             @relation("StockWarehouse_deliveryRouteId")
+  stockWarehouseReceptionRoutes StockWarehouse[]             @relation("StockWarehouse_receptionRouteId")
+  stockWarehouseMrps            StockWarehouseMrp[]
+
+  @@index([companyId])
+  @@index([suppliedWhId])
+  @@index([supplierWhId])
+}
+
+// `stock.rule` (table `stock_rule`).
+model StockRule {
+  id                                   BigInt              @id @default(autoincrement())
+  action                               String               // open selection (extended by selection_add, or values built in code): no CHECK
+  active                               Boolean?
+  auto                                 String               // closed selection, CHECK in the migration
+  companyId                            BigInt?             @map("company_id")
+  company                              Company?            @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  delay                                Int?
+  locationDestFromRule                 Boolean?            @map("location_dest_from_rule")
+  locationDestId                       BigInt              @map("location_dest_id")
+  locationDest                         StockLocation       @relation("StockRule_locationDestId", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationSrcId                        BigInt?             @map("location_src_id")
+  locationSrc                          StockLocation?      @relation("StockRule_locationSrcId", fields: [locationSrcId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                 Json                 // translated
+  partnerAddressId                     BigInt?             @map("partner_address_id")
+  partnerAddress                       Partner?            @relation(fields: [partnerAddressId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pickingTypeId                        BigInt              @map("picking_type_id")
+  pickingType                          StockPickingType    @relation(fields: [pickingTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  procureMethod                        String              @map("procure_method") // closed selection, CHECK in the migration
+  propagateCancel                      Boolean?            @map("propagate_cancel")
+  propagateCarrier                     Boolean?            @map("propagate_carrier")
+  pushDomain                           String?             @map("push_domain")
+  routeId                              BigInt              @map("route_id")
+  route                                StockRoute          @relation(fields: [routeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  routeSequence                        Int?                @map("route_sequence")
+  sequence                             Int?
+  warehouseId                          BigInt?             @map("warehouse_id")
+  warehouse                            StockWarehouse?     @relation("StockRule_warehouseId", fields: [warehouseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                            DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  stockMoves                           StockMove[]
+  stockWarehouseMtoPulls               StockWarehouse[]    @relation("StockWarehouse_mtoPullId")
+  stockWarehouseMrpManufactureMtoPulls StockWarehouseMrp[] @relation("StockWarehouseMrp_manufactureMtoPullId")
+  stockWarehouseMrpManufacturePulls    StockWarehouseMrp[] @relation("StockWarehouseMrp_manufacturePullId")
+  stockWarehouseMrpPbmMtoPulls         StockWarehouseMrp[] @relation("StockWarehouseMrp_pbmMtoPullId")
+  stockWarehouseMrpSamRules            StockWarehouseMrp[] @relation("StockWarehouseMrp_samRuleId")
+
+  @@index([action])
+  @@index([companyId])
+  @@index([locationDestId])
+  @@index([locationSrcId])
+  @@index([partnerAddressId])
+  @@index([pickingTypeId])
+  @@index([routeId])
+  @@index([warehouseId])
+}
+
+// `stock.scrap.reason.tag` (table `stock_scrap_reason_tag`).
+model StockScrapReasonTag {
+  id                            BigInt                         @id @default(autoincrement())
+  color                         Int?
+  name                          Json                            // translated
+  sequence                      Int?
+  createdAt                     DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                      @map("updated_at") @db.Timestamptz(6)
+
+  stockMoveStockScrapReasonTags StockMoveStockScrapReasonTag[]
+
+  @@unique([name], map: "stock_scrap_reason_tag__name_uniq")
+}
+
+// `stock.storage.category.capacity` (table `stock_storage_category_capacity`).
+model StockStorageCategoryCapacity {
+  id                BigInt               @id @default(autoincrement())
+  packageTypeId     BigInt?              @map("package_type_id")
+  packageType       StockPackageType?    @relation(fields: [packageTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId         BigInt?              @map("product_id")
+  product           ProductVariant?      @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quantity          Float
+  storageCategoryId BigInt               @map("storage_category_id")
+  storageCategory   StockStorageCategory @relation(fields: [storageCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt         DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([productId, storageCategoryId], map: "stock_storage_category_capacity__unique_product")
+  @@unique([packageTypeId, storageCategoryId], map: "stock_storage_category_capacity__unique_package_type")
+  @@index([storageCategoryId])
+}
+
+// `stock.warehouse.orderpoint` (table `stock_warehouse_orderpoint`).
+model StockWarehouseOrderpoint {
+  id                          BigInt                       @id @default(autoincrement())
+  active                      Boolean?
+  companyId                   BigInt                       @map("company_id")
+  company                     Company                      @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  dailyDemand                 Decimal                      @db.Decimal @map("daily_demand")
+  deadlineDate                DateTime?                    @db.Date @map("deadline_date")
+  locationId                  BigInt                       @map("location_id")
+  location                    StockLocation                @relation(fields: [locationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  minMaxBasedOn               String                       @map("min_max_based_on") // closed selection, CHECK in the migration
+  minMaxBasedOnFactor         Int                          @map("min_max_based_on_factor")
+  name                        String
+  productId                   BigInt                       @map("product_id")
+  product                     ProductVariant               @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productMaxQty               Decimal                      @db.Decimal @map("product_max_qty")
+  productMinQty               Decimal                      @db.Decimal @map("product_min_qty")
+  qtyToOrderComputed          Decimal?                     @db.Decimal @map("qty_to_order_computed")
+  qtyToOrderManual            Decimal?                     @db.Decimal @map("qty_to_order_manual")
+  replenishmentUomId          BigInt?                      @map("replenishment_uom_id")
+  replenishmentUom            UnitOfMeasure?               @relation(fields: [replenishmentUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  routeId                     BigInt?                      @map("route_id")
+  route                       StockRoute?                  @relation(fields: [routeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  snoozedUntil                DateTime?                    @db.Date @map("snoozed_until")
+  trigger                     String                        // closed selection, CHECK in the migration
+  warehouseId                 BigInt                       @map("warehouse_id")
+  warehouse                   StockWarehouse               @relation(fields: [warehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  mrpProductions              MrpProduction[]
+  stockMoves                  StockMove[]
+  stockWarehouseOrderpointMrp StockWarehouseOrderpointMrp?
+
+  @@unique([productId, locationId, companyId], map: "stock_warehouse_orderpoint__product_location_check")
+  @@index([companyId])
+  @@index([locationId])
+  @@index([replenishmentUomId])
+  @@index([routeId])
+  @@index([warehouseId])
+}
+
+// Odoo relation table `picking_type_favorite_user_rel` (picking_type_id -> stock.picking.type, user_id -> res.users).
+model PickingTypeFavoriteUser {
+  pickingTypeId BigInt           @map("picking_type_id")
+  pickingType   StockPickingType @relation(fields: [pickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId        BigInt           @map("user_id")
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([pickingTypeId, userId])
+  @@index([userId, pickingTypeId])
+}
+
+// Odoo relation table `product_category_stock_picking_type_rel` (stock_picking_type_id -> stock.picking.type, product_category_id -> product.category).
+model ProductCategoryStockPickingType {
+  stockPickingTypeId BigInt           @map("stock_picking_type_id")
+  stockPickingType   StockPickingType @relation(fields: [stockPickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productCategoryId  BigInt           @map("product_category_id")
+  productCategory    ProductCategory  @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockPickingTypeId, productCategoryId])
+  @@index([productCategoryId, stockPickingTypeId])
+}
+
+// Odoo relation table `stock_location_stock_picking_type_rel` (stock_picking_type_id -> stock.picking.type, stock_location_id -> stock.location).
+model StockLocationStockPickingType {
+  stockPickingTypeId BigInt           @map("stock_picking_type_id")
+  stockPickingType   StockPickingType @relation(fields: [stockPickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockLocationId    BigInt           @map("stock_location_id")
+  stockLocation      StockLocation    @relation(fields: [stockLocationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockPickingTypeId, stockLocationId])
+  @@index([stockLocationId, stockPickingTypeId])
+}
+
+// Odoo relation table `stock_move_stock_scrap_reason_tag_rel` (stock_move_id -> stock.move, stock_scrap_reason_tag_id -> stock.scrap.reason.tag).
+model StockMoveStockScrapReasonTag {
+  stockMoveId           BigInt              @map("stock_move_id")
+  stockMove             StockMove           @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockScrapReasonTagId BigInt              @map("stock_scrap_reason_tag_id")
+  stockScrapReasonTag   StockScrapReasonTag @relation(fields: [stockScrapReasonTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockMoveId, stockScrapReasonTagId])
+  @@index([stockScrapReasonTagId, stockMoveId])
+}
+
+// Odoo relation table `stock_package_history_stock_picking_rel` (stock_package_history_id -> stock.package.history, stock_picking_id -> stock.picking).
+model StockPackageHistoryStockPicking {
+  stockPackageHistoryId BigInt              @map("stock_package_history_id")
+  stockPackageHistory   StockPackageHistory @relation(fields: [stockPackageHistoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockPickingId        BigInt              @map("stock_picking_id")
+  stockPicking          StockPicking        @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockPackageHistoryId, stockPickingId])
+  @@index([stockPickingId, stockPackageHistoryId])
+}
+
+// Odoo relation table `stock_package_type_stock_putaway_rule_rel` (stock_putaway_rule_id -> stock.putaway.rule, stock_package_type_id -> stock.package.type).
+model StockPackageTypeStockPutawayRule {
+  stockPutawayRuleId BigInt           @map("stock_putaway_rule_id")
+  stockPutawayRule   StockPutawayRule @relation(fields: [stockPutawayRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockPackageTypeId BigInt           @map("stock_package_type_id")
+  stockPackageType   StockPackageType @relation(fields: [stockPackageTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockPutawayRuleId, stockPackageTypeId])
+  @@index([stockPackageTypeId, stockPutawayRuleId])
+}
+
+// Odoo relation table `stock_package_type_stock_route_rel` (stock_package_type_id -> stock.package.type, stock_route_id -> stock.route).
+model StockPackageTypeStockRoute {
+  stockPackageTypeId BigInt           @map("stock_package_type_id")
+  stockPackageType   StockPackageType @relation(fields: [stockPackageTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockRouteId       BigInt           @map("stock_route_id")
+  stockRoute         StockRoute       @relation(fields: [stockRouteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockPackageTypeId, stockRouteId])
+  @@index([stockRouteId, stockPackageTypeId])
+}
+
+// Odoo relation table `stock_reference_move_rel` (move_id -> stock.move, reference_id -> stock.reference).
+model StockReferenceMove {
+  moveId      BigInt         @map("move_id")
+  move        StockMove      @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  referenceId BigInt         @map("reference_id")
+  reference   StockReference @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([moveId, referenceId])
+  @@index([referenceId, moveId])
+}
+
+// Odoo relation table `stock_route_categ` (categ_id -> product.category, route_id -> stock.route).
+model StockRouteCateg {
+  routeId BigInt          @map("route_id")
+  route   StockRoute      @relation(fields: [routeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  categId BigInt          @map("categ_id")
+  categ   ProductCategory @relation(fields: [categId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([routeId, categId])
+  @@index([categId, routeId])
+}
+
+// Odoo relation table `stock_route_move` (move_id -> stock.move, route_id -> stock.route).
+model StockRouteMove {
+  moveId  BigInt     @map("move_id")
+  move    StockMove  @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  routeId BigInt     @map("route_id")
+  route   StockRoute @relation(fields: [routeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([moveId, routeId])
+  @@index([routeId, moveId])
+}
+
+// Odoo relation table `stock_route_product` (product_id -> product.template, route_id -> stock.route).
+model StockRouteProduct {
+  routeId   BigInt          @map("route_id")
+  route     StockRoute      @relation(fields: [routeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId BigInt          @map("product_id")
+  product   ProductTemplate @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([routeId, productId])
+  @@index([productId, routeId])
+}
+
+// Odoo relation table `stock_route_warehouse` (route_id -> stock.route, warehouse_id -> stock.warehouse).
+model StockRouteWarehouse {
+  routeId     BigInt         @map("route_id")
+  route       StockRoute     @relation(fields: [routeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  warehouseId BigInt         @map("warehouse_id")
+  warehouse   StockWarehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([routeId, warehouseId])
+  @@index([warehouseId, routeId])
+}
+
+// Odoo relation table `stock_wh_resupply_table` (supplied_wh_id -> stock.warehouse, supplier_wh_id -> stock.warehouse).
+model StockWhResupplyTable {
+  suppliedWhId BigInt         @map("supplied_wh_id")
+  suppliedWh   StockWarehouse @relation("StockWhResupplyTable_suppliedWhId", fields: [suppliedWhId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  supplierWhId BigInt         @map("supplier_wh_id")
+  supplierWh   StockWarehouse @relation("StockWhResupplyTable_supplierWhId", fields: [supplierWhId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([suppliedWhId, supplierWhId])
+  @@index([supplierWhId, suppliedWhId])
+}
+
+// Odoo relation table `template_attribute_value_stock_move_rel` (move_id -> stock.move, template_attribute_value_id -> product.template.attribute.value).
+model TemplateAttributeValueStockMove {
+  moveId                   BigInt                        @map("move_id")
+  move                     StockMove                     @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  templateAttributeValueId BigInt                        @map("template_attribute_value_id")
+  templateAttributeValue   ProductTemplateAttributeValue @relation(fields: [templateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([moveId, templateAttributeValueId])
+  @@index([templateAttributeValueId, moveId])
+}

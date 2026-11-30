@@ -1,0 +1,127 @@
+// Sidecar for `stock_package_history` columns declared by addon `mrp` (ADR 0006).
+model StockPackageHistoryMrp {
+  stockPackageHistoryId BigInt              @id @map("stock_package_history_id")
+  stockPackageHistory   StockPackageHistory @relation(fields: [stockPackageHistoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productionId          BigInt?             @map("production_id")
+  production            MrpProduction?      @relation(fields: [productionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([productionId])
+}
+
+// Sidecar for `stock_warehouse_orderpoint` columns declared by addon `mrp` (ADR 0006).
+model StockWarehouseOrderpointMrp {
+  stockWarehouseOrderpointId BigInt                   @id @map("stock_warehouse_orderpoint_id")
+  stockWarehouseOrderpoint   StockWarehouseOrderpoint @relation(fields: [stockWarehouseOrderpointId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bomId                      BigInt?                  @map("bom_id")
+  bom                        MrpBom?                  @relation(fields: [bomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([bomId])
+}
+
+// Sidecar for `stock_move` columns declared by addon `mrp` (ADR 0006).
+model StockMoveMrp {
+  stockMoveId             BigInt                @id @map("stock_move_id")
+  stockMove               StockMove             @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bomLineId               BigInt?               @map("bom_line_id")
+  bomLine                 MrpBomLine?           @relation(fields: [bomLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  byproductId             BigInt?               @map("byproduct_id")
+  byproduct               MrpBomByproduct?      @relation(fields: [byproductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  consumeUnbuildId        BigInt?               @map("consume_unbuild_id")
+  consumeUnbuild          MrpUnbuild?           @relation("StockMoveMrp_consumeUnbuildId", fields: [consumeUnbuildId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  costShare               Decimal?              @db.Decimal @map("cost_share")
+  createdProductionId     BigInt?               @map("created_production_id")
+  createdProduction       MrpProduction?        @relation("StockMoveMrp_createdProductionId", fields: [createdProductionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  operationId             BigInt?               @map("operation_id")
+  operation               MrpRoutingWorkcenter? @relation(fields: [operationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productionGroupId       BigInt?               @map("production_group_id")
+  productionGroup         MrpProductionGroup?   @relation(fields: [productionGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productionId            BigInt?               @map("production_id")
+  production              MrpProduction?        @relation("StockMoveMrp_productionId", fields: [productionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  rawMaterialProductionId BigInt?               @map("raw_material_production_id")
+  rawMaterialProduction   MrpProduction?        @relation("StockMoveMrp_rawMaterialProductionId", fields: [rawMaterialProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  unbuildId               BigInt?               @map("unbuild_id")
+  unbuild                 MrpUnbuild?           @relation("StockMoveMrp_unbuildId", fields: [unbuildId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  unitFactor              Float?                @map("unit_factor")
+  workorderId             BigInt?               @map("workorder_id")
+  workorder               MrpWorkorder?         @relation(fields: [workorderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([bomLineId])
+  @@index([byproductId])
+  @@index([consumeUnbuildId])
+  @@index([createdProductionId])
+  @@index([operationId])
+  @@index([productionGroupId])
+  @@index([productionId])
+  @@index([rawMaterialProductionId])
+  @@index([unbuildId])
+  @@index([workorderId])
+}
+
+// Sidecar for `stock_move_line` columns declared by addon `mrp` (ADR 0006).
+model StockMoveLineMrp {
+  stockMoveLineId BigInt         @id @map("stock_move_line_id")
+  stockMoveLine   StockMoveLine  @relation(fields: [stockMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productionId    BigInt?        @map("production_id")
+  production      MrpProduction? @relation(fields: [productionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workorderId     BigInt?        @map("workorder_id")
+  workorder       MrpWorkorder?  @relation(fields: [workorderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([productionId])
+  @@index([workorderId])
+}
+
+// Sidecar for `stock_picking_type` columns declared by addon `mrp` (ADR 0006).
+model StockPickingTypeMrp {
+  stockPickingTypeId                BigInt           @id @map("stock_picking_type_id")
+  stockPickingType                  StockPickingType @relation(fields: [stockPickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  autoConfirmProduction             Boolean?         @map("auto_confirm_production")
+  autoPrintDoneMrpLot               Boolean?         @map("auto_print_done_mrp_lot")
+  autoPrintDoneMrpProductLabels     Boolean?         @map("auto_print_done_mrp_product_labels")
+  autoPrintDoneProductionOrder      Boolean?         @map("auto_print_done_production_order")
+  autoPrintGeneratedMrpLot          Boolean?         @map("auto_print_generated_mrp_lot")
+  autoPrintMrpReceptionReport       Boolean?         @map("auto_print_mrp_reception_report")
+  autoPrintMrpReceptionReportLabels Boolean?         @map("auto_print_mrp_reception_report_labels")
+  doneMrpLotLabelToPrint            String?          @map("done_mrp_lot_label_to_print") // open selection (extended by selection_add, or values built in code): no CHECK
+  generatedMrpLotLabelToPrint       String?          @map("generated_mrp_lot_label_to_print") // open selection (extended by selection_add, or values built in code): no CHECK
+  mrpProductLabelToPrint            String?          @map("mrp_product_label_to_print") // open selection (extended by selection_add, or values built in code): no CHECK
+  useCreateComponentsLots           Boolean?         @map("use_create_components_lots")
+  woPropertiesDefinition            Json?            @map("wo_properties_definition")
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `mrp` (ADR 0006).
+model StockWarehouseMrp {
+  stockWarehouseId     BigInt            @id @map("stock_warehouse_id")
+  stockWarehouse       StockWarehouse    @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  manuTypeId           BigInt?           @map("manu_type_id")
+  manuType             StockPickingType? @relation("StockWarehouseMrp_manuTypeId", fields: [manuTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  manufactureMtoPullId BigInt?           @map("manufacture_mto_pull_id")
+  manufactureMtoPull   StockRule?        @relation("StockWarehouseMrp_manufactureMtoPullId", fields: [manufactureMtoPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  manufacturePullId    BigInt?           @map("manufacture_pull_id")
+  manufacturePull      StockRule?        @relation("StockWarehouseMrp_manufacturePullId", fields: [manufacturePullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  manufactureSteps     String            @map("manufacture_steps") // closed selection, CHECK in the migration
+  pbmLocId             BigInt?           @map("pbm_loc_id")
+  pbmLoc               StockLocation?    @relation("StockWarehouseMrp_pbmLocId", fields: [pbmLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pbmMtoPullId         BigInt?           @map("pbm_mto_pull_id")
+  pbmMtoPull           StockRule?        @relation("StockWarehouseMrp_pbmMtoPullId", fields: [pbmMtoPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pbmRouteId           BigInt?           @map("pbm_route_id")
+  pbmRoute             StockRoute?       @relation(fields: [pbmRouteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  pbmTypeId            BigInt?           @map("pbm_type_id")
+  pbmType              StockPickingType? @relation("StockWarehouseMrp_pbmTypeId", fields: [pbmTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  samLocId             BigInt?           @map("sam_loc_id")
+  samLoc               StockLocation?    @relation("StockWarehouseMrp_samLocId", fields: [samLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  samRuleId            BigInt?           @map("sam_rule_id")
+  samRule              StockRule?        @relation("StockWarehouseMrp_samRuleId", fields: [samRuleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  samTypeId            BigInt?           @map("sam_type_id")
+  samType              StockPickingType? @relation("StockWarehouseMrp_samTypeId", fields: [samTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([manuTypeId])
+  @@index([manufactureMtoPullId])
+  @@index([manufacturePullId])
+  @@index([pbmLocId])
+  @@index([pbmMtoPullId])
+  @@index([pbmRouteId])
+  @@index([pbmTypeId])
+  @@index([samLocId])
+  @@index([samRuleId])
+  @@index([samTypeId])
+}

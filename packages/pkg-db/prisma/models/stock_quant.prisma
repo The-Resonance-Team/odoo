@@ -28,6 +28,11 @@ model StockPackageType {
 
   packages StockPackage[]
 
+  stockStorageCategoryCapacities StockStorageCategoryCapacity[]
+  stockPackageTypeStockPutawayRules StockPackageTypeStockPutawayRule[]
+  stockPackageTypeStockRoutes StockPackageTypeStockRoute[]
+  unitOfMeasureStocks UnitOfMeasureStock[]
+
   @@unique([barcode], map: "stock_package_type_barcode_uniq")
   @@index([companyId], map: "stock_package_type__company_id_index")
   @@index([sequenceId])
@@ -58,6 +63,11 @@ model StockPackage {
   quants              StockQuant[]
   sourceMoveLines     StockMoveLine[] @relation("MoveLinePackage")
   resultMoveLines     StockMoveLine[] @relation("MoveLineResultPackage")
+
+  stockPackageHistoryOutermostDests StockPackageHistory[] @relation("StockPackageHistory_outermostDestId")
+  stockPackageHistoryPackages StockPackageHistory[] @relation("StockPackageHistory_packageId")
+  stockPackageHistoryParentDests StockPackageHistory[] @relation("StockPackageHistory_parentDestId")
+  stockPackageHistoryParentOrigs StockPackageHistory[] @relation("StockPackageHistory_parentOrigId")
 
   @@index([companyId], map: "stock_package__company_id_index")
   @@index([locationId], map: "stock_package__location_id_index")
@@ -92,6 +102,9 @@ model StockQuant {
   inventoryDate         DateTime?      @map("inventory_date") @db.Date
   createdAt             DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt             DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  stockQuantStockAccount StockQuantStockAccount?
+  stockQuantProductExpiry StockQuantProductExpiry?
 
   @@index([companyId], where: raw("company_id IS NOT NULL"), map: "stock_quant__company_id_index")
   @@index([locationId], map: "stock_quant__location_id_index")

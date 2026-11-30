@@ -77,6 +77,20 @@ model User {
   accountLockExceptions AccountLockException[]
   accountMoves AccountMove[]
 
+  maintenanceEquipmentOwnerUsers MaintenanceEquipment[] @relation("MaintenanceEquipment_ownerUserId")
+  maintenanceEquipmentTechnicianUsers MaintenanceEquipment[] @relation("MaintenanceEquipment_technicianUserId")
+  maintenanceEquipmentCategories MaintenanceEquipmentCategory[]
+  maintenanceRequests MaintenanceRequest[]
+  stockPickingBatches StockPickingBatch[]
+  productValues ProductValue[]
+  purchaseOrders PurchaseOrder[]
+  mrpProductions MrpProduction[]
+  mrpWorkcenterProductivities MrpWorkcenterProductivity[]
+  maintenanceRequestResUserses MaintenanceRequestResUsers[]
+  maintenanceTeamMembers MaintenanceTeamMember[]
+  pickingTypeFavoriteUsers PickingTypeFavoriteUser[]
+  partnerPurchases PartnerPurchase[]
+
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])

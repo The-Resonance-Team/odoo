@@ -1,0 +1,82 @@
+// Sidecar for `product_category` columns declared by addon `stock_account` (ADR 0006).
+model ProductCategoryStockAccount {
+  productCategoryId  BigInt          @id @map("product_category_id")
+  productCategory    ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyCostMethod Json?           @map("property_cost_method") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `product_template` columns declared by addon `stock_account` (ADR 0006).
+model ProductTemplateStockAccount {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lotValuated       Boolean?        @map("lot_valuated")
+}
+
+// Sidecar for `res_company` columns declared by addon `stock_account` (ADR 0006).
+model CompanyStockAccount {
+  companyId                             BigInt          @id @map("company_id")
+  company                               Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountProductionWipAccountId         BigInt?         @map("account_production_wip_account_id")
+  accountProductionWipAccount           AccountAccount? @relation("CompanyStockAccount_accountProductionWipAccountId", fields: [accountProductionWipAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountProductionWipOverheadAccountId BigInt?         @map("account_production_wip_overhead_account_id")
+  accountProductionWipOverheadAccount   AccountAccount? @relation("CompanyStockAccount_accountProductionWipOverheadAccountId", fields: [accountProductionWipOverheadAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([accountProductionWipAccountId])
+  @@index([accountProductionWipOverheadAccountId])
+}
+
+// Sidecar for `account_move` columns declared by addon `stock_account` (ADR 0006).
+model AccountMoveStockAccount {
+  accountMoveId   BigInt      @id @map("account_move_id")
+  accountMove     AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  closingDatetime DateTime?   @db.Timestamptz(6) @map("closing_datetime")
+}
+
+// Sidecar for `account_move_line` columns declared by addon `stock_account` (ADR 0006).
+model AccountMoveLineStockAccount {
+  accountMoveLineId BigInt          @id @map("account_move_line_id")
+  accountMoveLine   AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockMoveId       BigInt?         @map("stock_move_id")
+  stockMove         StockMove?      @relation(fields: [stockMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([stockMoveId])
+}
+
+// Sidecar for `stock_location` columns declared by addon `stock_account` (ADR 0006).
+model StockLocationStockAccount {
+  stockLocationId    BigInt          @id @map("stock_location_id")
+  stockLocation      StockLocation   @relation(fields: [stockLocationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  valuationAccountId BigInt?         @map("valuation_account_id")
+  valuationAccount   AccountAccount? @relation(fields: [valuationAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([valuationAccountId])
+}
+
+// Sidecar for `stock_lot` columns declared by addon `stock_account` (ADR 0006).
+model StockLotStockAccount {
+  stockLotId    BigInt   @id @map("stock_lot_id")
+  stockLot      StockLot @relation(fields: [stockLotId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  standardPrice Json?    @map("standard_price")
+}
+
+// Sidecar for `stock_move` columns declared by addon `stock_account` (ADR 0006).
+model StockMoveStockAccount {
+  stockMoveId   BigInt       @id @map("stock_move_id")
+  stockMove     StockMove    @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountMoveId BigInt?      @map("account_move_id")
+  accountMove   AccountMove? @relation(fields: [accountMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isDropship    Boolean?     @map("is_dropship")
+  isIn          Boolean?     @map("is_in")
+  isOut         Boolean?     @map("is_out")
+  toRefund      Boolean?     @map("to_refund")
+  value         Decimal?     @db.Decimal
+
+  @@index([accountMoveId])
+}
+
+// Sidecar for `stock_quant` columns declared by addon `stock_account` (ADR 0006).
+model StockQuantStockAccount {
+  stockQuantId   BigInt     @id @map("stock_quant_id")
+  stockQuant     StockQuant @relation(fields: [stockQuantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountingDate DateTime?  @db.Date @map("accounting_date")
+}

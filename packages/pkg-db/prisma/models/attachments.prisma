@@ -26,6 +26,11 @@ model Attachment {
   originalOf       AttachmentOriginal?  @relation("AttachmentOriginalOf")
   derivedLinks     AttachmentOriginal[] @relation("AttachmentOriginalSource")
 
+  discussVoiceMetadatas           DiscussVoiceMetadata[]
+  snailmailLetters                SnailmailLetter[]
+  mailTemplateAttachments         MailTemplateAttachment[]
+  mailScheduledMessageAttachments MailScheduledMessageAttachment[]
+
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))
   @@index([storedFilename])

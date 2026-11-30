@@ -9,7 +9,7 @@ model TotpDevice {
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   scope          String?
   expirationDate DateTime? @map("expiration_date") @db.Timestamptz(6)
-  index          String @db.VarChar(8) // CHECK (char_length(index) = 8) in the migration
+  index          String    @db.VarChar(8) // CHECK (char_length(index) = 8) in the migration
   key            String // password hash, never the token
   createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
 
@@ -18,7 +18,7 @@ model TotpDevice {
 
 // Sidecar for res_users.totp_last_counter (ADR 0006).
 model UserTotpState {
-  userId      BigInt @id @map("user_id")
-  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  totpLastCounter Int? @map("totp_last_counter")
+  userId          BigInt @id @map("user_id")
+  user            User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  totpLastCounter Int?   @map("totp_last_counter")
 }

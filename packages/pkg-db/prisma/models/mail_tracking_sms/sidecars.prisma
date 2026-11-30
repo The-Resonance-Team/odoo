@@ -1,0 +1,9 @@
+// Sidecar for `mail_message` columns declared by addon `mail_tracking_sms` (ADR 0006).
+model MailMessageMailTrackingSms {
+  mailMessageId       BigInt       @id @map("mail_message_id")
+  mailMessage         MailMessage  @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sourceSmsTemplateId BigInt?      @map("source_sms_template_id")
+  sourceSmsTemplate   SmsTemplate? @relation(fields: [sourceSmsTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([sourceSmsTemplateId])
+}

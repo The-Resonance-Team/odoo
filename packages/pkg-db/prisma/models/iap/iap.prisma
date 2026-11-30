@@ -1,6 +1,6 @@
 // Slice S1, addon `iap`: in-app purchase services, packs and accounts.
 // Source: odoo-old/addons/iap/models/{iap_service,iap_service_pack,iap_account}.py.
-// iap_account.sender_name is declared by a later addon. account_token is a credential stored in
+// iap_account.sender_name is declared by `sms` (sidecar IapAccountSms, slice S2). account_token is a credential stored in
 // clear text as in Odoo (open secret-storage decision).
 
 model IapService {
@@ -47,6 +47,8 @@ model IapAccount {
 
   companies    IapAccountCompany[]
   warningUsers IapAccountWarningUser[]
+
+  iapAccountSms IapAccountSms?
 
   @@index([serviceId])
 }

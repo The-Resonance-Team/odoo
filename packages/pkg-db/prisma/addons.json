@@ -76,6 +76,149 @@
     "microsoft_account": {
       "tier": 3,
       "depends": ["base_setup"]
+    },
+    "auth_oauth": {
+      "tier": 6,
+      "depends": ["base", "web", "base_setup", "auth_signup"]
+    },
+    "auth_signup": {
+      "tier": 5,
+      "depends": ["base_setup", "mail", "web"]
+    },
+    "mail": {
+      "tier": 4,
+      "depends": ["base", "base_setup", "bus", "web_tour", "html_editor"]
+    },
+    "auth_timeout": {
+      "tier": 6,
+      "depends": ["auth_totp", "auth_totp_mail", "auth_passkey", "bus"]
+    },
+    "auth_totp_mail": {
+      "tier": 5,
+      "depends": ["auth_totp", "mail"]
+    },
+    "base_automation": {
+      "tier": 8,
+      "depends": ["base", "digest", "resource", "mail", "sms"]
+    },
+    "digest": {
+      "tier": 7,
+      "depends": ["mail", "portal", "resource"]
+    },
+    "portal": {
+      "tier": 6,
+      "depends": [
+        "auth_signup",
+        "base_address_extended",
+        "html_editor",
+        "http_routing",
+        "mail",
+        "web"
+      ]
+    },
+    "http_routing": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "resource": {
+      "tier": 2,
+      "depends": ["base", "web"]
+    },
+    "sms": {
+      "tier": 6,
+      "depends": ["base", "iap_mail", "mail", "phone_validation"]
+    },
+    "iap_mail": {
+      "tier": 5,
+      "depends": ["iap", "mail"]
+    },
+    "phone_validation": {
+      "tier": 5,
+      "depends": ["base", "mail"]
+    },
+    "calendar": {
+      "tier": 5,
+      "depends": ["base", "mail"]
+    },
+    "calendar_sms": {
+      "tier": 7,
+      "depends": ["calendar", "sms"]
+    },
+    "data_recycle": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "google_calendar": {
+      "tier": 6,
+      "depends": ["google_account", "calendar"]
+    },
+    "google_account": {
+      "tier": 3,
+      "depends": ["base_setup"]
+    },
+    "google_gmail": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "mail_bot": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "mail_group": {
+      "tier": 7,
+      "depends": ["mail", "portal"]
+    },
+    "mail_tracking": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "mail_tracking_sms": {
+      "tier": 7,
+      "depends": ["mail_tracking", "sms"]
+    },
+    "microsoft_calendar": {
+      "tier": 6,
+      "depends": ["microsoft_account", "calendar"]
+    },
+    "microsoft_outlook": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "partner_autocomplete": {
+      "tier": 6,
+      "depends": ["iap_mail"]
+    },
+    "payment": {
+      "tier": 7,
+      "depends": ["onboarding", "portal"]
+    },
+    "portal_rating": {
+      "tier": 7,
+      "depends": ["portal", "rating"]
+    },
+    "rating": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "privacy_lookup": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "sms_twilio": {
+      "tier": 7,
+      "depends": ["sms"]
+    },
+    "snailmail": {
+      "tier": 6,
+      "depends": ["iap_mail", "mail"]
+    },
+    "spreadsheet_dashboard": {
+      "tier": 8,
+      "depends": ["spreadsheet"]
+    },
+    "spreadsheet": {
+      "tier": 7,
+      "depends": ["bus", "web", "portal"]
     }
   }
 }

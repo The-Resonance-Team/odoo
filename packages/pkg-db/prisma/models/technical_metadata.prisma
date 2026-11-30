@@ -23,6 +23,21 @@ model ModelMetadata {
   modelConstraints ModelConstraint[]
   modelRelations   ModelRelation[]
 
+  fetchmailServers               FetchmailServer[]
+  mailActivityPlans              MailActivityPlan[]
+  mailAliasAliasModels           MailAlias[]                 @relation("MailAlias_aliasModelId")
+  mailAliasAliasParentModels     MailAlias[]                 @relation("MailAlias_aliasParentModelId")
+  mailTemplates                  MailTemplate[]
+  smsTemplates                   SmsTemplate[]
+  baseAutomations                BaseAutomation[]
+  calendarEvents                 CalendarEvent[]
+  ratingRatingParentResModelRels RatingRating[]              @relation("RatingRating_parentResModelId")
+  ratingRatingResModelRels       RatingRating[]              @relation("RatingRating_resModelId")
+  dataRecycleModels              DataRecycleModel[]
+  dataRecycleRecords             DataRecycleRecord[]
+  spreadsheetDashboardModels     SpreadsheetDashboardModel[]
+  modelMetadataMail              ModelMetadataMail?
+
   @@index([state])
 }
 
@@ -85,6 +100,13 @@ model ModelFieldMetadata {
   serializationHolders     ModelFieldSerialization[]  @relation("SerializationHolder")
   propertiesBaseDefinition PropertiesBaseDefinition?
 
+  baseAutomations          BaseAutomation[]
+  dataRecycleModels        DataRecycleModel[]
+  mailTrackingValues       MailTrackingValue[]
+  automationTriggerFields  AutomationTriggerField[]
+  automationOnchangeFields AutomationOnchangeField[]
+  modelFieldMetadataMail   ModelFieldMetadataMail?
+
   @@unique([technicalModelName, name])
   @@index([modelId])
   @@index([name])
@@ -103,6 +125,8 @@ model ModelFieldSelection {
   serverActions ActionServer[]
   createdAt     DateTime?          @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  baseAutomations BaseAutomation[]
 
   @@unique([fieldId, value])
 }

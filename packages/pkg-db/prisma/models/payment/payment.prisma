@@ -1,0 +1,218 @@
+// `payment.data` (table `payment_data`).
+model PaymentData {
+  id             BigInt             @id @default(autoincrement())
+  errorTraceback String?            @map("error_traceback")
+  errored        Boolean?
+  payload        Json
+  transactionId  BigInt             @map("transaction_id")
+  transaction    PaymentTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt      DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([transactionId])
+}
+
+// `payment.method` (table `payment_method`).
+model PaymentMethod {
+  id                     BigInt          @id @default(autoincrement())
+  active                 Boolean?
+  allowAmountSelection   Boolean?        @map("allow_amount_selection")
+  code                   String
+  name                   Json // translated
+  primaryPaymentMethodId BigInt?         @map("primary_payment_method_id")
+  primaryPaymentMethod   PaymentMethod?  @relation("PaymentMethod_primaryPaymentMethodId", fields: [primaryPaymentMethodId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  providerId             BigInt          @map("provider_id")
+  provider               PaymentProvider @relation(fields: [providerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence               Int?
+  supportExpressCheckout Boolean?        @map("support_express_checkout")
+  supportManualCapture   String          @map("support_manual_capture") // closed selection, CHECK in the migration
+  supportRefund          String          @map("support_refund") // closed selection, CHECK in the migration
+  supportTokenization    Boolean?        @map("support_tokenization")
+  createdAt              DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  paymentMethodPrimaryPaymentMethods PaymentMethod[]         @relation("PaymentMethod_primaryPaymentMethodId")
+  paymentTokens                      PaymentToken[]
+  paymentTransactions                PaymentTransaction[]
+  paymentMethodCountries             PaymentMethodCountry[]
+  paymentMethodCurrencies            PaymentMethodCurrency[]
+
+  @@unique([providerId, code], map: "payment_method__provider_id_code_uniq")
+  @@index([primaryPaymentMethodId])
+}
+
+// `payment.provider` (table `payment_provider`).
+model PaymentProvider {
+  id                        BigInt    @id @default(autoincrement())
+  active                    Boolean?
+  allowExpressCheckout      Boolean?  @map("allow_express_checkout")
+  allowTokenization         Boolean?  @map("allow_tokenization")
+  authMsg                   Json?     @map("auth_msg") // translated
+  cancelMsg                 Json?     @map("cancel_msg") // translated
+  captureManually           Boolean?  @map("capture_manually")
+  code                      String // open selection (extended by selection_add, or values built in code): no CHECK
+  companyId                 BigInt    @map("company_id")
+  company                   Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  doneMsg                   Json?     @map("done_msg") // translated
+  expressCheckoutFormViewId BigInt?   @map("express_checkout_form_view_id")
+  expressCheckoutFormView   View?     @relation("PaymentProvider_expressCheckoutFormViewId", fields: [expressCheckoutFormViewId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  inlineFormViewId          BigInt?   @map("inline_form_view_id")
+  inlineFormView            View?     @relation("PaymentProvider_inlineFormViewId", fields: [inlineFormViewId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isLive                    Boolean?  @map("is_live")
+  isPublished               Boolean?  @map("is_published")
+  maximumAmount             Decimal?  @map("maximum_amount") @db.Decimal
+  minimumAmount             Decimal?  @map("minimum_amount") @db.Decimal
+  moduleId                  BigInt?   @map("module_id")
+  module                    Addon?    @relation(fields: [moduleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                      Json // translated
+  pendingMsg                Json?     @map("pending_msg") // translated
+  preMsg                    Json?     @map("pre_msg") // translated
+  redirectFormViewId        BigInt?   @map("redirect_form_view_id")
+  redirectFormView          View?     @relation("PaymentProvider_redirectFormViewId", fields: [redirectFormViewId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequence                  Int?
+  tokenInlineFormViewId     BigInt?   @map("token_inline_form_view_id")
+  tokenInlineFormView       View?     @relation("PaymentProvider_tokenInlineFormViewId", fields: [tokenInlineFormViewId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                 DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  paymentMethods            PaymentMethod[]
+  paymentTokens             PaymentToken[]
+  paymentTransactions       PaymentTransaction[]
+  paymentProviderCountries  PaymentProviderCountry[]
+  paymentProviderCurrencies PaymentProviderCurrency[]
+
+  @@index([companyId])
+  @@index([expressCheckoutFormViewId])
+  @@index([inlineFormViewId])
+  @@index([moduleId])
+  @@index([redirectFormViewId])
+  @@index([tokenInlineFormViewId])
+}
+
+// `payment.token` (table `payment_token`).
+model PaymentToken {
+  id              BigInt          @id @default(autoincrement())
+  active          Boolean?
+  companyId       BigInt?         @map("company_id")
+  company         Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerId       BigInt          @map("partner_id")
+  partner         Partner         @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  paymentDetails  String?         @map("payment_details")
+  paymentMethodId BigInt          @map("payment_method_id")
+  paymentMethod   PaymentMethod   @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  providerId      BigInt          @map("provider_id")
+  provider        PaymentProvider @relation(fields: [providerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  providerRef     String          @map("provider_ref")
+  createdAt       DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  paymentTransactions PaymentTransaction[]
+
+  @@index([companyId])
+  @@index([partnerId])
+  @@index([paymentMethodId])
+  @@index([providerId])
+}
+
+// `payment.transaction` (table `payment_transaction`).
+model PaymentTransaction {
+  id                  BigInt              @id @default(autoincrement())
+  amount              Decimal             @db.Decimal
+  companyId           BigInt?             @map("company_id")
+  company             Company?            @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId          BigInt              @map("currency_id")
+  currency            Currency            @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isLive              Boolean?            @map("is_live")
+  isPostProcessed     Boolean?            @map("is_post_processed")
+  landingRoute        String?             @map("landing_route")
+  lastStateChange     DateTime?           @map("last_state_change") @db.Timestamptz(6)
+  operation           String? // closed selection, CHECK in the migration
+  partnerAddress      String?             @map("partner_address")
+  partnerCity         String?             @map("partner_city")
+  partnerCountryId    BigInt?             @map("partner_country_id")
+  partnerCountry      Country?            @relation(fields: [partnerCountryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerEmail        String?             @map("partner_email")
+  partnerId           BigInt              @map("partner_id")
+  partner             Partner             @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerLang         String?             @map("partner_lang") // open selection (extended by selection_add, or values built in code): no CHECK
+  partnerName         String?             @map("partner_name")
+  partnerPhone        String?             @map("partner_phone")
+  partnerStateId      BigInt?             @map("partner_state_id")
+  partnerState        CountryRegion?      @relation(fields: [partnerStateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerZip          String?             @map("partner_zip")
+  paymentMethodId     BigInt              @map("payment_method_id")
+  paymentMethod       PaymentMethod       @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  providerId          BigInt              @map("provider_id")
+  provider            PaymentProvider     @relation(fields: [providerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  providerReference   String?             @map("provider_reference")
+  reference           String
+  sourceTransactionId BigInt?             @map("source_transaction_id")
+  sourceTransaction   PaymentTransaction? @relation("PaymentTransaction_sourceTransactionId", fields: [sourceTransactionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state               String // closed selection, CHECK in the migration
+  stateMessage        String?             @map("state_message")
+  tokenId             BigInt?             @map("token_id")
+  token               PaymentToken?       @relation(fields: [tokenId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  tokenize            Boolean?
+  createdAt           DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  paymentDatas                         PaymentData[]
+  paymentTransactionSourceTransactions PaymentTransaction[] @relation("PaymentTransaction_sourceTransactionId")
+
+  @@unique([reference], map: "payment_transaction__reference_uniq")
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([operation])
+  @@index([partnerCountryId])
+  @@index([partnerId])
+  @@index([partnerStateId])
+  @@index([paymentMethodId])
+  @@index([providerId])
+  @@index([sourceTransactionId])
+  @@index([state])
+  @@index([tokenId])
+}
+
+// Odoo relation table `payment_country_rel` (payment_id -> payment.provider, country_id -> res.country).
+model PaymentProviderCountry {
+  paymentId BigInt          @map("payment_id")
+  payment   PaymentProvider @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  countryId BigInt          @map("country_id")
+  country   Country         @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([paymentId, countryId])
+  @@index([countryId, paymentId])
+}
+
+// Odoo relation table `payment_currency_rel` (payment_provider_id -> payment.provider, currency_id -> res.currency).
+model PaymentProviderCurrency {
+  paymentProviderId BigInt          @map("payment_provider_id")
+  paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  currencyId        BigInt          @map("currency_id")
+  currency          Currency        @relation(fields: [currencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([paymentProviderId, currencyId])
+  @@index([currencyId, paymentProviderId])
+}
+
+// Odoo relation table `payment_method_res_country_rel` (payment_method_id -> payment.method, res_country_id -> res.country).
+model PaymentMethodCountry {
+  paymentMethodId BigInt        @map("payment_method_id")
+  paymentMethod   PaymentMethod @relation(fields: [paymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCountryId    BigInt        @map("res_country_id")
+  resCountry      Country       @relation(fields: [resCountryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([paymentMethodId, resCountryId])
+  @@index([resCountryId, paymentMethodId])
+}
+
+// Odoo relation table `payment_method_res_currency_rel` (payment_method_id -> payment.method, res_currency_id -> res.currency).
+model PaymentMethodCurrency {
+  paymentMethodId BigInt        @map("payment_method_id")
+  paymentMethod   PaymentMethod @relation(fields: [paymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCurrencyId   BigInt        @map("res_currency_id")
+  resCurrency     Currency      @relation(fields: [resCurrencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([paymentMethodId, resCurrencyId])
+  @@index([resCurrencyId, paymentMethodId])
+}

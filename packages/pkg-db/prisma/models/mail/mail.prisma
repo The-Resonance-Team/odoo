@@ -1,0 +1,776 @@
+// `discuss.call.history` (table `discuss_call_history`).
+model DiscussCallHistory {
+  id                 BigInt         @id @default(autoincrement())
+  channelId          BigInt         @map("channel_id")
+  channel            DiscussChannel @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  endDt              DateTime?      @map("end_dt") @db.Timestamptz(6)
+  startCallMessageId BigInt?        @map("start_call_message_id")
+  startCallMessage   MailMessage?   @relation(fields: [startCallMessageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  startDt            DateTime       @map("start_dt") @db.Timestamptz(6)
+  createdAt          DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  mailCallArtifacts MailCallArtifact[]
+
+  @@unique([startCallMessageId], map: "discuss_call_history__message_id_unique_constraint")
+  @@index([channelId, endDt], where: raw("end_dt IS NULL"))
+  @@index([startDt])
+}
+
+// `discuss.category` (table `discuss_category`).
+model DiscussCategory {
+  id        BigInt    @id @default(autoincrement())
+  name      String
+  sequence  Int?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  discussChannels DiscussChannel[]
+
+  @@unique([name], map: "discuss_category__name_unique")
+}
+
+// `discuss.channel` (table `discuss_channel`).
+model DiscussChannel {
+  id                 BigInt           @id @default(autoincrement())
+  active             Boolean?
+  channelType        String           @map("channel_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  defaultDisplayMode String?          @map("default_display_mode") // closed selection, CHECK in the migration
+  description        String?
+  discussCategoryId  BigInt?          @map("discuss_category_id")
+  discussCategory    DiscussCategory? @relation(fields: [discussCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fromMessageId      BigInt?          @map("from_message_id")
+  fromMessage        MailMessage?     @relation(fields: [fromMessageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  groupPublicId      BigInt?          @map("group_public_id")
+  groupPublic        Role?            @relation(fields: [groupPublicId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isReadonly         Boolean?         @map("is_readonly")
+  lastInterestDt     DateTime?        @map("last_interest_dt") @db.Timestamptz(6)
+  memberIndices      String?          @map("member_indices")
+  name               String
+  parentChannelId    BigInt?          @map("parent_channel_id")
+  parentChannel      DiscussChannel?  @relation("DiscussChannel_parentChannelId", fields: [parentChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sfuChannelUuid     String?          @map("sfu_channel_uuid")
+  sfuServerUrl       String?          @map("sfu_server_url")
+  uuid               String?
+  createdAt          DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  discussCallHistories              DiscussCallHistory[]
+  discussChannelParentChannels      DiscussChannel[]                   @relation("DiscussChannel_parentChannelId")
+  discussChannelLastInterestUpdates DiscussChannelLastInterestUpdate[]
+  discussChannelMembers             DiscussChannelMember[]
+  discussChannelRtcSessions         DiscussChannelRtcSession[]
+  calendarEvents                    CalendarEvent[]
+  discussChannelRoles               DiscussChannelRole[]
+
+  @@unique([fromMessageId], map: "discuss_channel__from_message_id_unique")
+  @@unique([memberIndices], where: raw("channel_type = 'chat'"), map: "discuss_channel__member_indices_unique")
+  @@unique([uuid], map: "discuss_channel__uuid_unique")
+  @@index([discussCategoryId])
+  @@index([groupPublicId])
+  @@index([lastInterestDt])
+  @@index([parentChannelId])
+}
+
+// `discuss.channel.last.interest.update` (table `discuss_channel_last_interest_update`).
+model DiscussChannelLastInterestUpdate {
+  id             BigInt         @id @default(autoincrement())
+  channelId      BigInt         @map("channel_id")
+  channel        DiscussChannel @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lastInterestDt DateTime       @map("last_interest_dt") @db.Timestamptz(6)
+
+  @@index([channelId])
+}
+
+// `discuss.channel.member` (table `discuss_channel_member`).
+model DiscussChannelMember {
+  id                   BigInt                    @id @default(autoincrement())
+  channelId            BigInt                    @map("channel_id")
+  channel              DiscussChannel            @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  channelRole          String?                   @map("channel_role") // closed selection, CHECK in the migration
+  customNotifications  String?                   @map("custom_notifications") // closed selection, CHECK in the migration
+  guestId              BigInt?                   @map("guest_id")
+  guest                MailGuest?                @relation(fields: [guestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  invitationSentDt     DateTime?                 @map("invitation_sent_dt") @db.Timestamptz(6)
+  isFavorite           Boolean?                  @map("is_favorite")
+  lastInterestDt       DateTime?                 @map("last_interest_dt") @db.Timestamptz(6)
+  lastSeenDt           DateTime?                 @map("last_seen_dt") @db.Timestamptz(6)
+  muteUntilDt          DateTime?                 @map("mute_until_dt") @db.Timestamptz(6)
+  newMessageSeparator  Int                       @map("new_message_separator")
+  partnerId            BigInt?                   @map("partner_id")
+  partner              Partner?                  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  rtcInvitingSessionId BigInt?                   @map("rtc_inviting_session_id")
+  rtcInvitingSession   DiscussChannelRtcSession? @relation("DiscussChannelMember_rtcInvitingSessionId", fields: [rtcInvitingSessionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  seenMessageId        BigInt?                   @map("seen_message_id")
+  seenMessage          MailMessage?              @relation(fields: [seenMessageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  unpinDt              DateTime?                 @map("unpin_dt") @db.Timestamptz(6)
+  createdAt            DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  discussChannelRtcSessionChannelMembers DiscussChannelRtcSession[] @relation("DiscussChannelRtcSession_channelMemberId")
+
+  @@unique([channelId, partnerId], where: raw("partner_id IS NOT NULL"), map: "discuss_channel_member__partner_unique")
+  @@unique([channelId, guestId], where: raw("guest_id IS NOT NULL"), map: "discuss_channel_member__guest_unique")
+  @@index([channelId, id])
+  @@index([channelId, partnerId, seenMessageId])
+  @@index([guestId])
+  @@index([lastInterestDt])
+  @@index([partnerId])
+  @@index([rtcInvitingSessionId])
+  @@index([seenMessageId])
+  @@index([unpinDt])
+}
+
+// `discuss.channel.rtc.session` (table `discuss_channel_rtc_session`).
+model DiscussChannelRtcSession {
+  id                BigInt               @id @default(autoincrement())
+  channelId         BigInt?              @map("channel_id")
+  channel           DiscussChannel?      @relation(fields: [channelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  channelMemberId   BigInt               @map("channel_member_id")
+  channelMember     DiscussChannelMember @relation("DiscussChannelRtcSession_channelMemberId", fields: [channelMemberId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isCameraOn        Boolean?             @map("is_camera_on")
+  isDeaf            Boolean?             @map("is_deaf")
+  isMuted           Boolean?             @map("is_muted")
+  isScreenSharingOn Boolean?             @map("is_screen_sharing_on")
+  partnerId         BigInt?              @map("partner_id")
+  partner           Partner?             @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt         DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  discussChannelMemberRtcInvitingSessions DiscussChannelMember[] @relation("DiscussChannelMember_rtcInvitingSessionId")
+
+  @@unique([channelMemberId], map: "discuss_channel_rtc_session__channel_member_unique")
+  @@index([channelId])
+  @@index([partnerId])
+}
+
+// `discuss.gif.favorite` (table `discuss_gif_favorite`).
+model DiscussGifFavorite {
+  id         BigInt    @id @default(autoincrement())
+  tenorGifId String    @map("tenor_gif_id")
+  userId     BigInt?   @map("user_id")
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt  DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, tenorGifId], map: "discuss_gif_favorite__user_gif_favorite")
+}
+
+// `discuss.voice.metadata` (table `discuss_voice_metadata`).
+model DiscussVoiceMetadata {
+  id           BigInt      @id @default(autoincrement())
+  attachmentId BigInt?     @map("attachment_id")
+  attachment   Attachment? @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt    DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  @@index([attachmentId])
+}
+
+// `fetchmail.server` (table `fetchmail_server`).
+model FetchmailServer {
+  id            BigInt         @id @default(autoincrement())
+  active        Boolean?
+  attach        Boolean?
+  configuration String?
+  date          DateTime?      @db.Timestamptz(6)
+  errorDate     DateTime?      @map("error_date") @db.Timestamptz(6)
+  errorMessage  String?        @map("error_message")
+  isSsl         Boolean?       @map("is_ssl")
+  name          String
+  objectId      BigInt?        @map("object_id")
+  object        ModelMetadata? @relation(fields: [objectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  original      Boolean?
+  password      String?
+  port          Int?
+  priority      Int?
+  script        String?
+  server        String?
+  serverType    String         @map("server_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  state         String? // closed selection, CHECK in the migration
+  user          String?
+  createdAt     DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  mailMails                       MailMail[]
+  fetchmailServerGoogleGmail      FetchmailServerGoogleGmail?
+  fetchmailServerMicrosoftOutlook FetchmailServerMicrosoftOutlook?
+
+  @@index([objectId])
+  @@index([serverType])
+  @@index([state])
+}
+
+// `mail.activity.plan` (table `mail_activity_plan`).
+model MailActivityPlan {
+  id          BigInt        @id @default(autoincrement())
+  active      Boolean?
+  companyId   BigInt?       @map("company_id")
+  company     Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name        String
+  resModel    String        @map("res_model") // open selection (extended by selection_add, or values built in code): no CHECK
+  resModelId  BigInt        @map("res_model_id")
+  resModelRel ModelMetadata @relation(fields: [resModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt   DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  mailActivityPlanTemplates MailActivityPlanTemplate[]
+  mailActivities            MailActivity[]
+  actionServerMails         ActionServerMail[]
+
+  @@index([companyId])
+  @@index([resModelId])
+}
+
+// `mail.activity.plan.template` (table `mail_activity_plan_template`).
+model MailActivityPlanTemplate {
+  id              BigInt           @id @default(autoincrement())
+  activityTypeId  BigInt           @map("activity_type_id")
+  activityType    MailActivityType @relation(fields: [activityTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  delayCount      Int?             @map("delay_count")
+  delayFrom       String           @map("delay_from") // closed selection, CHECK in the migration
+  delayUnit       String           @map("delay_unit") // closed selection, CHECK in the migration
+  note            String?
+  planId          BigInt           @map("plan_id")
+  plan            MailActivityPlan @relation(fields: [planId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  responsibleId   BigInt?          @map("responsible_id")
+  responsible     User?            @relation(fields: [responsibleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  responsibleType String           @map("responsible_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  roleId          BigInt?          @map("role_id")
+  role            MailRole?        @relation(fields: [roleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence        Int?
+  summary         String?
+  createdAt       DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  mailActivities MailActivity[]
+
+  @@index([activityTypeId])
+  @@index([planId])
+  @@index([responsibleId])
+  @@index([roleId])
+}
+
+// `mail.alias` (table `mail_alias`).
+model MailAlias {
+  id                  BigInt           @id @default(autoincrement())
+  aliasBouncedContent Json?            @map("alias_bounced_content") // translated
+  aliasContact        String           @map("alias_contact") // open selection (extended by selection_add, or values built in code): no CHECK
+  aliasDefaults       String           @map("alias_defaults")
+  aliasDomainId       BigInt?          @map("alias_domain_id")
+  aliasDomain         MailAliasDomain? @relation(fields: [aliasDomainId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  aliasForceThreadId  Int?             @map("alias_force_thread_id")
+  aliasFullName       String?          @map("alias_full_name")
+  aliasIncomingLocal  Boolean?         @map("alias_incoming_local")
+  aliasModelId        BigInt           @map("alias_model_id")
+  aliasModel          ModelMetadata    @relation("MailAlias_aliasModelId", fields: [aliasModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  aliasName           String?          @map("alias_name")
+  aliasParentModelId  BigInt?          @map("alias_parent_model_id")
+  aliasParentModel    ModelMetadata?   @relation("MailAlias_aliasParentModelId", fields: [aliasParentModelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  aliasParentThreadId Int?             @map("alias_parent_thread_id")
+  aliasStatus         String?          @map("alias_status") // closed selection, CHECK in the migration
+  createdAt           DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  mailGroups MailGroup[]
+
+  @@unique([aliasName, aliasDomainId], where: raw("alias_domain_id IS NOT NULL"), map: "mail_alias__name_domain_unique")
+  @@unique([aliasName], where: raw("alias_domain_id IS NULL"), map: "mail_alias__name_nodomain_unique")
+  @@index([aliasDomainId])
+  @@index([aliasFullName])
+  @@index([aliasModelId])
+  @@index([aliasParentModelId])
+}
+
+// `mail.alias.domain` (table `mail_alias_domain`).
+model MailAliasDomain {
+  id            BigInt    @id @default(autoincrement())
+  bounceAlias   String    @map("bounce_alias")
+  catchallAlias String    @map("catchall_alias")
+  defaultFrom   String?   @map("default_from")
+  name          String
+  sequence      Int?
+  createdAt     DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailAliases  MailAlias[]
+  mailMessages MailMessage[]
+  companyMails CompanyMail[]
+
+  @@unique([bounceAlias, name], map: "mail_alias_domain__bounce_email_uniques")
+  @@unique([catchallAlias, name], map: "mail_alias_domain__catchall_email_uniques")
+}
+
+// `mail.blacklist` (table `mail_blacklist`).
+model MailBlacklist {
+  id        BigInt    @id @default(autoincrement())
+  active    Boolean?
+  email     String
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([email], map: "mail_blacklist__unique_email")
+}
+
+// `mail.call.artifact` (table `mail_call_artifact`).
+model MailCallArtifact {
+  id                     BigInt              @id @default(autoincrement())
+  discussCallHistoryId   BigInt?             @map("discuss_call_history_id")
+  discussCallHistory     DiscussCallHistory? @relation(fields: [discussCallHistoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  endMs                  Int                 @map("end_ms")
+  recordingStartedById   BigInt?             @map("recording_started_by_id")
+  recordingStartedBy     User?               @relation(fields: [recordingStartedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  recordingUploadPending Boolean?            @map("recording_upload_pending")
+  startMs                Int                 @map("start_ms")
+  createdAt              DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  @@index([discussCallHistoryId])
+  @@index([recordingStartedById])
+}
+
+// `mail.canned.response` (table `mail_canned_response`).
+model MailCannedResponse {
+  id           BigInt    @id @default(autoincrement())
+  isShared     Boolean?  @map("is_shared")
+  lastUsed     DateTime? @map("last_used") @db.Timestamptz(6)
+  source       String
+  substitution String
+  createdAt    DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailCannedResponseRoles MailCannedResponseRole[]
+}
+
+// `mail.gateway.allowed` (table `mail_gateway_allowed`).
+model MailGatewayAllowed {
+  id              BigInt    @id @default(autoincrement())
+  email           String
+  emailNormalized String?   @map("email_normalized")
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([emailNormalized])
+}
+
+// `mail.guest` (table `mail_guest`).
+model MailGuest {
+  id          BigInt    @id @default(autoincrement())
+  accessToken String    @map("access_token")
+  countryId   BigInt?   @map("country_id")
+  country     Country?  @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  email       String?
+  lang        String? // open selection (extended by selection_add, or values built in code): no CHECK
+  name        String
+  timezone    String? // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  discussChannelMembers DiscussChannelMember[]
+  mailMessageReactions  MailMessageReaction[]
+  mailPollVotes         MailPollVote[]
+  mailPresences         MailPresence[]
+  mailMessages          MailMessage[]
+
+  @@index([countryId])
+}
+
+// `mail.ice.server` (table `mail_ice_server`).
+model MailIceServer {
+  id         BigInt    @id @default(autoincrement())
+  credential String?
+  serverType String    @map("server_type") // closed selection, CHECK in the migration
+  uri        String
+  username   String?
+  createdAt  DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
+}
+
+// `mail.link.preview` (table `mail_link_preview`).
+model MailLinkPreview {
+  id            BigInt    @id @default(autoincrement())
+  imageMimetype String?   @map("image_mimetype")
+  ogDescription String?   @map("og_description")
+  ogImage       String?   @map("og_image")
+  ogMimetype    String?   @map("og_mimetype")
+  ogSiteName    String?   @map("og_site_name")
+  ogTitle       String?   @map("og_title")
+  ogType        String?   @map("og_type")
+  sourceUrl     String    @map("source_url")
+  createdAt     DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailMessageLinkPreviews MailMessageLinkPreview[]
+
+  @@unique([sourceUrl], map: "mail_link_preview__unique_source_url")
+}
+
+// `mail.message.link.preview` (table `mail_message_link_preview`).
+model MailMessageLinkPreview {
+  id            BigInt          @id @default(autoincrement())
+  isHidden      Boolean?        @map("is_hidden")
+  linkPreviewId BigInt          @map("link_preview_id")
+  linkPreview   MailLinkPreview @relation(fields: [linkPreviewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  messageId     BigInt          @map("message_id")
+  message       MailMessage     @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence      Int?
+  createdAt     DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([messageId, linkPreviewId], map: "mail_message_link_preview__unique_message_link_preview")
+  @@index([linkPreviewId])
+}
+
+// `mail.message.reaction` (table `mail_message_reaction`).
+model MailMessageReaction {
+  id        BigInt      @id @default(autoincrement())
+  content   String
+  guestId   BigInt?     @map("guest_id")
+  guest     MailGuest?  @relation(fields: [guestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  messageId BigInt      @map("message_id")
+  message   MailMessage @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId BigInt?     @map("partner_id")
+  partner   Partner?    @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([messageId, content, partnerId], where: raw("partner_id IS NOT NULL"), map: "mail_message_reaction__partner_unique")
+  @@unique([messageId, content, guestId], where: raw("guest_id IS NOT NULL"), map: "mail_message_reaction__guest_unique")
+  @@index([guestId])
+  @@index([partnerId])
+}
+
+// `mail.message.schedule` (table `mail_message_schedule`).
+model MailMessageSchedule {
+  id                     BigInt      @id @default(autoincrement())
+  mailMessageId          BigInt      @map("mail_message_id")
+  mailMessage            MailMessage @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  notificationParameters String?     @map("notification_parameters")
+  scheduledDatetime      DateTime    @map("scheduled_datetime") @db.Timestamptz(6)
+  createdAt              DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  @@index([mailMessageId])
+}
+
+// `mail.message.translation` (table `mail_message_translation`).
+model MailMessageTranslation {
+  id         BigInt      @id @default(autoincrement())
+  body       String
+  messageId  BigInt      @map("message_id")
+  message    MailMessage @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sourceLang String      @map("source_lang")
+  targetLang String      @map("target_lang")
+  createdAt  DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([messageId, targetLang], map: "mail_message_translation__unique")
+}
+
+// `mail.poll` (table `mail_poll`).
+model MailPoll {
+  id                   BigInt       @id @default(autoincrement())
+  allowMultipleOptions Boolean?     @map("allow_multiple_options")
+  endMessageId         BigInt?      @map("end_message_id")
+  endMessage           MailMessage? @relation("MailPoll_endMessageId", fields: [endMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pollEndDt            DateTime?    @map("poll_end_dt") @db.Timestamptz(6)
+  pollQuestion         String       @map("poll_question")
+  startMessageId       BigInt       @map("start_message_id")
+  startMessage         MailMessage  @relation("MailPoll_startMessageId", fields: [startMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt            DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  mailPollOptions MailPollOption[]
+
+  @@unique([startMessageId], map: "mail_poll__unique_start_message_id")
+  @@unique([endMessageId], map: "mail_poll__unique_end_message_id")
+  @@index([pollEndDt])
+}
+
+// `mail.poll.option` (table `mail_poll_option`).
+model MailPollOption {
+  id          BigInt    @id @default(autoincrement())
+  optionEmoji String?   @map("option_emoji")
+  optionLabel String    @map("option_label")
+  pollId      BigInt    @map("poll_id")
+  poll        MailPoll  @relation(fields: [pollId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailPollVotes MailPollVote[]
+
+  @@index([pollId])
+}
+
+// `mail.poll.vote` (table `mail_poll_vote`).
+model MailPollVote {
+  id        BigInt         @id @default(autoincrement())
+  guestId   BigInt?        @map("guest_id")
+  guest     MailGuest?     @relation(fields: [guestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  optionId  BigInt         @map("option_id")
+  option    MailPollOption @relation(fields: [optionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId    BigInt?        @map("user_id")
+  user      User?          @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([optionId, userId], map: "mail_poll_vote__unique_option_id_user_id")
+  @@unique([optionId, guestId], map: "mail_poll_vote__unique_option_id_guest_id")
+  @@index([guestId])
+  @@index([userId])
+}
+
+// `mail.presence` (table `mail_presence`).
+model MailPresence {
+  id           BigInt     @id @default(autoincrement())
+  guestId      BigInt?    @map("guest_id")
+  guest        MailGuest? @relation(fields: [guestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lastPoll     DateTime?  @map("last_poll") @db.Timestamptz(6)
+  lastPresence DateTime?  @map("last_presence") @db.Timestamptz(6)
+  status       String? // closed selection, CHECK in the migration
+  userId       BigInt?    @map("user_id")
+  user         User?      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([guestId], where: raw("guest_id IS NOT NULL"), map: "mail_presence__guest_unique")
+  @@unique([userId], where: raw("user_id IS NOT NULL"), map: "mail_presence__user_unique")
+}
+
+// `mail.push` (table `mail_push`).
+model MailPush {
+  id               BigInt         @id @default(autoincrement())
+  mailPushDeviceId BigInt         @map("mail_push_device_id")
+  mailPushDevice   MailPushDevice @relation(fields: [mailPushDeviceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  payload          String?
+  createdAt        DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@index([mailPushDeviceId])
+}
+
+// `mail.push.device` (table `mail_push_device`).
+model MailPushDevice {
+  id             BigInt    @id @default(autoincrement())
+  endpoint       String
+  expirationTime DateTime? @map("expiration_time") @db.Timestamptz(6)
+  keys           String
+  partnerId      BigInt    @map("partner_id")
+  partner        Partner   @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailPushes MailPush[]
+
+  @@unique([endpoint], map: "mail_push_device__endpoint_unique")
+  @@index([partnerId])
+}
+
+// `mail.scheduled.message` (table `mail_scheduled_message`).
+model MailScheduledMessage {
+  id                       BigInt    @id @default(autoincrement())
+  authorId                 BigInt    @map("author_id")
+  author                   Partner   @relation(fields: [authorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  body                     String?
+  compositionCommentOption String?   @map("composition_comment_option") // closed selection, CHECK in the migration
+  isNote                   Boolean?  @map("is_note")
+  model                    String
+  notificationParameters   String?   @map("notification_parameters")
+  resId                    BigInt    @map("res_id") // polymorphic id, no FK
+  scheduledDate            DateTime  @map("scheduled_date") @db.Timestamptz(6)
+  sendContext              Json?     @map("send_context")
+  subject                  String?
+  createdAt                DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailScheduledMessageRecipientCcs MailScheduledMessageRecipientCc[]
+  mailScheduledMessageRecipients   MailScheduledMessageRecipient[]
+  mailScheduledMessageAttachments  MailScheduledMessageAttachment[]
+  mailScheduledMessageSms          MailScheduledMessageSms?
+
+  @@index([authorId])
+}
+
+// `mail.template` (table `mail_template`).
+model MailTemplate {
+  id                     BigInt         @id @default(autoincrement())
+  active                 Boolean?
+  autoDelete             Boolean?       @map("auto_delete")
+  bodyHtml               Json?          @map("body_html") // translated
+  description            Json? // translated
+  emailCc                String?        @map("email_cc")
+  emailFrom              String?        @map("email_from")
+  emailLayoutForceFooter Boolean?       @map("email_layout_force_footer")
+  emailLayoutForceHeader Boolean?       @map("email_layout_force_header")
+  emailLayoutXmlid       String?        @map("email_layout_xmlid")
+  emailTo                String?        @map("email_to")
+  mailServerId           BigInt?        @map("mail_server_id")
+  mailServer             MailServer?    @relation(fields: [mailServerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  model                  String?
+  modelId                BigInt?        @map("model_id")
+  modelRel               ModelMetadata? @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                   Json? // translated
+  partnerCc              String?        @map("partner_cc")
+  partnerTo              String?        @map("partner_to")
+  refIrActWindow         BigInt?        @map("ref_ir_act_window")
+  refIrActWindowRel      ActionWindow?  @relation(fields: [refIrActWindow], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  replyTo                String?        @map("reply_to")
+  scheduledDate          String?        @map("scheduled_date")
+  subject                Json? // translated
+  useDefaultTo           Boolean?       @map("use_default_to")
+  userId                 BigInt?        @map("user_id")
+  user                   User?          @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  templateFs             String?        @map("template_fs")
+  lang                   String?
+  createdAt              DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  calendarAlarms            CalendarAlarm[]
+  mailTemplateAttachments   MailTemplateAttachment[]
+  mailActivityTypeTemplates MailActivityTypeTemplate[]
+  mailTemplateReports       MailTemplateReport[]
+  actionServerMails         ActionServerMail[]
+  mailMessageMailTrackings  MailMessageMailTracking[]
+
+  @@index([mailServerId])
+  @@index([model])
+  @@index([modelId])
+  @@index([refIrActWindow])
+  @@index([userId])
+}
+
+// `res.users.settings.volumes` (table `res_users_settings_volumes`).
+model UserSettingsVolume {
+  id            BigInt       @id @default(autoincrement())
+  guestId       BigInt?      @map("guest_id")
+  guest         Partner?     @relation("UserSettingsVolume_guestId", fields: [guestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId     BigInt?      @map("partner_id")
+  partner       Partner?     @relation("UserSettingsVolume_partnerId", fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userSettingId BigInt       @map("user_setting_id")
+  userSetting   UserSettings @relation(fields: [userSettingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  volume        Float?
+  createdAt     DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userSettingId, partnerId], where: raw("partner_id IS NOT NULL"), map: "res_users_settings_volumes__partner_unique")
+  @@unique([userSettingId, guestId], where: raw("guest_id IS NOT NULL"), map: "res_users_settings_volumes__guest_unique")
+  @@index([guestId])
+  @@index([partnerId])
+}
+
+// Odoo relation table `discuss_channel_res_groups_rel` (discuss_channel_id -> discuss.channel, res_groups_id -> res.groups).
+model DiscussChannelRole {
+  discussChannelId BigInt         @map("discuss_channel_id")
+  discussChannel   DiscussChannel @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resGroupsId      BigInt         @map("res_groups_id")
+  resGroups        Role           @relation(fields: [resGroupsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussChannelId, resGroupsId])
+  @@index([resGroupsId, discussChannelId])
+}
+
+// Odoo relation table `email_template_attachment_rel` (email_template_id -> mail.template, attachment_id -> ir.attachment).
+model MailTemplateAttachment {
+  emailTemplateId BigInt       @map("email_template_id")
+  emailTemplate   MailTemplate @relation(fields: [emailTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachmentId    BigInt       @map("attachment_id")
+  attachment      Attachment   @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([emailTemplateId, attachmentId])
+  @@index([attachmentId, emailTemplateId])
+}
+
+// Odoo relation table `ir_act_server_mail_message_subtype_rel` (ir_act_server_id -> ir.actions.server, mail_message_subtype_id -> mail.message.subtype).
+model ActionServerFollowerSubtype {
+  irActServerId        BigInt             @map("ir_act_server_id")
+  irActServer          ActionServer       @relation(fields: [irActServerId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  mailMessageSubtypeId BigInt             @map("mail_message_subtype_id")
+  mailMessageSubtype   MailMessageSubtype @relation(fields: [mailMessageSubtypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([irActServerId, mailMessageSubtypeId])
+  @@index([mailMessageSubtypeId, irActServerId])
+}
+
+// Odoo relation table `ir_act_server_res_partner_rel` (ir_act_server_id -> ir.actions.server, res_partner_id -> res.partner).
+model ActionServerPartner {
+  irActServerId BigInt       @map("ir_act_server_id")
+  irActServer   ActionServer @relation(fields: [irActServerId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId  BigInt       @map("res_partner_id")
+  resPartner    Partner      @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([irActServerId, resPartnerId])
+  @@index([resPartnerId, irActServerId])
+}
+
+// Odoo relation table `mail_activity_type_mail_template_rel` (mail_activity_type_id -> mail.activity.type, mail_template_id -> mail.template).
+model MailActivityTypeTemplate {
+  mailActivityTypeId BigInt           @map("mail_activity_type_id")
+  mailActivityType   MailActivityType @relation(fields: [mailActivityTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailTemplateId     BigInt           @map("mail_template_id")
+  mailTemplate       MailTemplate     @relation(fields: [mailTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailActivityTypeId, mailTemplateId])
+  @@index([mailTemplateId, mailActivityTypeId])
+}
+
+// Odoo relation table `mail_canned_response_res_groups_rel` (mail_canned_response_id -> mail.canned.response, res_groups_id -> res.groups).
+model MailCannedResponseRole {
+  mailCannedResponseId BigInt             @map("mail_canned_response_id")
+  mailCannedResponse   MailCannedResponse @relation(fields: [mailCannedResponseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resGroupsId          BigInt             @map("res_groups_id")
+  resGroups            Role               @relation(fields: [resGroupsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailCannedResponseId, resGroupsId])
+  @@index([resGroupsId, mailCannedResponseId])
+}
+
+// Odoo relation table `mail_message_res_partner_bookmarked_rel` (mail_message_id -> mail.message, res_partner_id -> res.partner).
+model MailMessageBookmark {
+  mailMessageId BigInt      @map("mail_message_id")
+  mailMessage   MailMessage @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId  BigInt      @map("res_partner_id")
+  resPartner    Partner     @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailMessageId, resPartnerId])
+  @@index([resPartnerId, mailMessageId])
+}
+
+// Odoo relation table `mail_scheduled_message_res_partner_cc_rel` (mail_scheduled_message_id -> mail.scheduled.message, res_partner_id -> res.partner).
+model MailScheduledMessageRecipientCc {
+  mailScheduledMessageId BigInt               @map("mail_scheduled_message_id")
+  mailScheduledMessage   MailScheduledMessage @relation(fields: [mailScheduledMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId           BigInt               @map("res_partner_id")
+  resPartner             Partner              @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailScheduledMessageId, resPartnerId])
+  @@index([resPartnerId, mailScheduledMessageId])
+}
+
+// Odoo relation table `mail_scheduled_message_res_partner_rel` (mail_scheduled_message_id -> mail.scheduled.message, res_partner_id -> res.partner).
+model MailScheduledMessageRecipient {
+  mailScheduledMessageId BigInt               @map("mail_scheduled_message_id")
+  mailScheduledMessage   MailScheduledMessage @relation(fields: [mailScheduledMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId           BigInt               @map("res_partner_id")
+  resPartner             Partner              @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailScheduledMessageId, resPartnerId])
+  @@index([resPartnerId, mailScheduledMessageId])
+}
+
+// Odoo relation table `mail_template_ir_actions_report_rel` (mail_template_id -> mail.template, ir_actions_report_id -> ir.actions.report).
+model MailTemplateReport {
+  mailTemplateId    BigInt       @map("mail_template_id")
+  mailTemplate      MailTemplate @relation(fields: [mailTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irActionsReportId BigInt       @map("ir_actions_report_id")
+  irActionsReport   ActionReport @relation(fields: [irActionsReportId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailTemplateId, irActionsReportId])
+  @@index([irActionsReportId, mailTemplateId])
+}
+
+// Odoo relation table `scheduled_message_attachment_rel` (scheduled_message_id -> mail.scheduled.message, attachment_id -> ir.attachment).
+model MailScheduledMessageAttachment {
+  scheduledMessageId BigInt               @map("scheduled_message_id")
+  scheduledMessage   MailScheduledMessage @relation(fields: [scheduledMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachmentId       BigInt               @map("attachment_id")
+  attachment         Attachment           @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([scheduledMessageId, attachmentId])
+  @@index([attachmentId, scheduledMessageId])
+}

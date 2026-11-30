@@ -1,0 +1,62 @@
+// `sms.sms` (table `sms_sms`).
+model SmsSms {
+  id            BigInt       @id @default(autoincrement())
+  body          String?
+  failureType   String?      @map("failure_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  mailMessageId BigInt?      @map("mail_message_id")
+  mailMessage   MailMessage? @relation(fields: [mailMessageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  number        String?
+  partnerId     BigInt?      @map("partner_id")
+  partner       Partner?     @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  smsType       String?      @map("sms_type") // closed selection, CHECK in the migration
+  state         String // closed selection, CHECK in the migration
+  toDelete      Boolean?     @map("to_delete")
+  uuid          String?
+  createdAt     DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  smsSmsSmsTwilio SmsSmsSmsTwilio?
+
+  @@unique([uuid], map: "sms_sms__uuid_unique")
+  @@index([mailMessageId])
+  @@index([partnerId])
+}
+
+// `sms.template` (table `sms_template`).
+model SmsTemplate {
+  id              BigInt        @id @default(autoincrement())
+  body            Json // translated
+  model           String?
+  modelId         BigInt        @map("model_id")
+  modelRel        ModelMetadata @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name            Json? // translated
+  sidebarActionId BigInt?       @map("sidebar_action_id")
+  sidebarAction   ActionWindow? @relation(fields: [sidebarActionId], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  templateFs      String?       @map("template_fs")
+  lang            String?
+  createdAt       DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  actionServerSmses            ActionServerSms[]
+  calendarAlarmCalendarSmses   CalendarAlarmCalendarSms[]
+  mailMessageMailTrackingSmses MailMessageMailTrackingSms[]
+
+  @@index([model])
+  @@index([modelId])
+  @@index([sidebarActionId])
+}
+
+// `sms.tracker` (table `sms_tracker`).
+model SmsTracker {
+  id                 BigInt            @id @default(autoincrement())
+  mailNotificationId BigInt?           @map("mail_notification_id")
+  mailNotification   MailNotification? @relation(fields: [mailNotificationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  smsUuid            String            @map("sms_uuid")
+  createdAt          DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  smsTrackerSmsTwilio SmsTrackerSmsTwilio?
+
+  @@unique([smsUuid], map: "sms_tracker__sms_uuid_unique")
+  @@index([mailNotificationId])
+}

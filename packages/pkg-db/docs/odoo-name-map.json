@@ -1251,10 +1251,15 @@
       "sourceMap": "schema-mail-foundation-map.md",
       "fields": {
         "res_model": "res_model",
-        "res_id": "res_id"
+        "res_id": "res_id",
+        "activity_plan_id": "activity_plan_id",
+        "activity_template_id": "activity_template_id",
+        "res_name": "res_name"
       },
       "columns": [
         "active",
+        "activity_plan_id",
+        "activity_template_id",
         "activity_type_id",
         "automated",
         "created_at",
@@ -1267,6 +1272,7 @@
         "res_id",
         "res_model",
         "res_model_id",
+        "res_name",
         "role_id",
         "summary",
         "technical_usage",
@@ -1315,7 +1321,9 @@
       "prismaModel": "MailMail",
       "prismaFile": "mail.prisma",
       "sourceMap": "schema-mail-foundation-map.md",
-      "fields": {},
+      "fields": {
+        "fetchmail_server_id": "fetchmail_server_id"
+      },
       "columns": [
         "auto_delete",
         "body_html",
@@ -1324,6 +1332,7 @@
         "email_to",
         "failure_reason",
         "failure_type",
+        "fetchmail_server_id",
         "headers",
         "id",
         "is_notification",
@@ -1339,23 +1348,43 @@
       "prismaFile": "mail.prisma",
       "sourceMap": "schema-mail-foundation-map.md",
       "fields": {
-        "res_id": "res_id"
+        "res_id": "res_id",
+        "author_guest_id": "author_guest_id",
+        "email_add_signature": "email_add_signature",
+        "email_layout_xmlid": "email_layout_xmlid",
+        "incoming_email_cc": "incoming_email_cc",
+        "incoming_email_to": "incoming_email_to",
+        "mail_server_id": "mail_server_id",
+        "outgoing_email_to": "outgoing_email_to",
+        "pinned_at": "pinned_at",
+        "record_alias_domain_id": "record_alias_domain_id",
+        "reply_to_force_new": "reply_to_force_new"
       },
       "columns": [
+        "author_guest_id",
         "author_id",
         "body",
         "created_at",
         "date",
+        "email_add_signature",
         "email_from",
+        "email_layout_xmlid",
         "id",
+        "incoming_email_cc",
+        "incoming_email_to",
         "is_internal",
         "mail_activity_type_id",
+        "mail_server_id",
         "message_id",
         "message_type",
         "model",
+        "outgoing_email_to",
         "parent_id",
+        "pinned_at",
+        "record_alias_domain_id",
         "record_company_id",
         "reply_to",
+        "reply_to_force_new",
         "res_id",
         "subject",
         "subtype_id",
@@ -3254,6 +3283,2726 @@
         "updated_at",
         "user_id"
       ]
+    },
+    "auth.oauth.provider": {
+      "prismaModel": "AuthOauthProvider",
+      "prismaFile": "auth_oauth/auth_oauth.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "auth_endpoint": "auth_endpoint",
+        "body": "body",
+        "client_id": "client_id",
+        "css_class": "css_class",
+        "data_endpoint": "data_endpoint",
+        "enabled": "enabled",
+        "icon": "icon",
+        "name": "name",
+        "scope": "scope",
+        "sequence": "sequence",
+        "validation_endpoint": "validation_endpoint"
+      },
+      "columns": [
+        "auth_endpoint",
+        "body",
+        "client_id",
+        "created_at",
+        "css_class",
+        "data_endpoint",
+        "enabled",
+        "icon",
+        "id",
+        "name",
+        "scope",
+        "sequence",
+        "updated_at",
+        "validation_endpoint"
+      ]
+    },
+    "base.automation": {
+      "prismaModel": "BaseAutomation",
+      "prismaFile": "base_automation/base_automation.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "description": "description",
+        "filter_domain": "filter_domain",
+        "filter_pre_domain": "filter_pre_domain",
+        "last_run": "last_run",
+        "log_webhook_calls": "log_webhook_calls",
+        "model_id": "model_id",
+        "name": "name",
+        "record_getter": "record_getter",
+        "trg_date_calendar_id": "trg_date_calendar_id",
+        "trg_date_id": "trg_date_id",
+        "trg_date_range": "trg_date_range",
+        "trg_date_range_mode": "trg_date_range_mode",
+        "trg_date_range_type": "trg_date_range_type",
+        "trg_field_ref": "trg_field_ref",
+        "trg_selection_field_id": "trg_selection_field_id",
+        "trigger": "trigger",
+        "webhook_uuid": "webhook_uuid"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "description",
+        "filter_domain",
+        "filter_pre_domain",
+        "id",
+        "last_run",
+        "log_webhook_calls",
+        "model_id",
+        "name",
+        "record_getter",
+        "trg_date_calendar_id",
+        "trg_date_id",
+        "trg_date_range",
+        "trg_date_range_mode",
+        "trg_date_range_type",
+        "trg_field_ref",
+        "trg_selection_field_id",
+        "trigger",
+        "updated_at",
+        "webhook_uuid"
+      ]
+    },
+    "base_automation_ir_model_fields_rel": {
+      "prismaModel": "AutomationTriggerField",
+      "prismaFile": "base_automation/base_automation.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["base_automation_id", "ir_model_fields_id"]
+    },
+    "base_automation_onchange_fields_rel": {
+      "prismaModel": "AutomationOnchangeField",
+      "prismaFile": "base_automation/base_automation.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["base_automation_id", "ir_model_fields_id"]
+    },
+    "calendar.alarm": {
+      "prismaModel": "CalendarAlarm",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "alarm_type": "alarm_type",
+        "body": "body",
+        "duration": "duration",
+        "duration_minutes": "duration_minutes",
+        "interval": "interval",
+        "mail_template_id": "mail_template_id",
+        "name": "name",
+        "notify_responsible": "notify_responsible"
+      },
+      "columns": [
+        "alarm_type",
+        "body",
+        "created_at",
+        "duration",
+        "duration_minutes",
+        "id",
+        "interval",
+        "mail_template_id",
+        "name",
+        "notify_responsible",
+        "updated_at"
+      ]
+    },
+    "calendar.attendee": {
+      "prismaModel": "CalendarAttendee",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_token": "access_token",
+        "availability": "availability",
+        "common_name": "common_name",
+        "event_id": "event_id",
+        "partner_id": "partner_id",
+        "state": "state"
+      },
+      "columns": [
+        "access_token",
+        "availability",
+        "common_name",
+        "created_at",
+        "event_id",
+        "id",
+        "partner_id",
+        "state",
+        "updated_at"
+      ]
+    },
+    "calendar.calendar": {
+      "prismaModel": "CalendarCalendar",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "calendar_default_privacy": "calendar_default_privacy",
+        "name": "name"
+      },
+      "columns": ["calendar_default_privacy", "created_at", "id", "name", "updated_at"]
+    },
+    "calendar.event": {
+      "prismaModel": "CalendarEvent",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_token": "access_token",
+        "active": "active",
+        "allday": "allday",
+        "calendar_id": "calendar_id",
+        "description": "description",
+        "duration": "duration",
+        "follow_recurrence": "follow_recurrence",
+        "is_draft": "is_draft",
+        "location": "location",
+        "name": "name",
+        "notes": "notes",
+        "privacy": "privacy",
+        "recurrence_id": "recurrence_id",
+        "recurrency": "recurrency",
+        "res_id": "res_id",
+        "res_model": "res_model",
+        "res_model_id": "res_model_id",
+        "show_as": "show_as",
+        "start": "start",
+        "start_date": "start_date",
+        "stop": "stop",
+        "stop_date": "stop_date",
+        "user_id": "user_id",
+        "videocall_channel_id": "videocall_channel_id",
+        "videocall_location": "videocall_location"
+      },
+      "columns": [
+        "access_token",
+        "active",
+        "allday",
+        "calendar_id",
+        "created_at",
+        "description",
+        "duration",
+        "follow_recurrence",
+        "id",
+        "is_draft",
+        "location",
+        "name",
+        "notes",
+        "privacy",
+        "recurrence_id",
+        "recurrency",
+        "res_id",
+        "res_model",
+        "res_model_id",
+        "show_as",
+        "start",
+        "start_date",
+        "stop",
+        "stop_date",
+        "updated_at",
+        "user_id",
+        "videocall_channel_id",
+        "videocall_location"
+      ]
+    },
+    "calendar.event.type": {
+      "prismaModel": "CalendarEventType",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "color": "color",
+        "name": "name"
+      },
+      "columns": ["color", "created_at", "id", "name", "updated_at"]
+    },
+    "calendar.filters": {
+      "prismaModel": "CalendarFilters",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "partner_id": "partner_id",
+        "user_id": "user_id"
+      },
+      "columns": ["active", "created_at", "id", "partner_id", "updated_at", "user_id"]
+    },
+    "calendar.recurrence": {
+      "prismaModel": "CalendarRecurrence",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "base_event_id": "base_event_id",
+        "byday": "byday",
+        "count": "count",
+        "day": "day",
+        "end_type": "end_type",
+        "event_tz": "event_tz",
+        "fri": "fri",
+        "interval": "interval",
+        "mon": "mon",
+        "month_by": "month_by",
+        "name": "name",
+        "rrule": "rrule",
+        "rrule_type": "rrule_type",
+        "sat": "sat",
+        "sun": "sun",
+        "thu": "thu",
+        "trigger_id": "trigger_id",
+        "tue": "tue",
+        "until": "until",
+        "wed": "wed",
+        "weekday": "weekday"
+      },
+      "columns": [
+        "base_event_id",
+        "byday",
+        "count",
+        "created_at",
+        "day",
+        "end_type",
+        "event_tz",
+        "fri",
+        "id",
+        "interval",
+        "mon",
+        "month_by",
+        "name",
+        "rrule",
+        "rrule_type",
+        "sat",
+        "sun",
+        "thu",
+        "trigger_id",
+        "tue",
+        "until",
+        "updated_at",
+        "wed",
+        "weekday"
+      ]
+    },
+    "calendar.user": {
+      "prismaModel": "CalendarUser",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_role": "access_role",
+        "calendar_id": "calendar_id",
+        "filter_color": "filter_color",
+        "is_filter_active": "is_filter_active",
+        "is_filter_checked": "is_filter_checked",
+        "is_primary": "is_primary",
+        "name": "name",
+        "user_id": "user_id"
+      },
+      "columns": [
+        "access_role",
+        "calendar_id",
+        "created_at",
+        "filter_color",
+        "id",
+        "is_filter_active",
+        "is_filter_checked",
+        "is_primary",
+        "name",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "calendar_alarm@calendar_sms": {
+      "prismaModel": "CalendarAlarmCalendarSms",
+      "prismaFile": "calendar_sms/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_alarm",
+      "fields": {
+        "sms_template_id": "sms_template_id"
+      },
+      "columns": ["calendar_alarm_id", "sms_template_id"]
+    },
+    "calendar_alarm_calendar_event_rel": {
+      "prismaModel": "CalendarEventAlarm",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["calendar_alarm_id", "calendar_event_id"]
+    },
+    "calendar_calendar@google_calendar": {
+      "prismaModel": "CalendarCalendarGoogleCalendar",
+      "prismaFile": "google_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_calendar",
+      "fields": {
+        "is_import_pending": "is_import_pending",
+        "google_id": "google_id",
+        "need_sync": "need_sync"
+      },
+      "columns": ["calendar_calendar_id", "google_id", "is_import_pending", "need_sync"]
+    },
+    "calendar_event@google_calendar": {
+      "prismaModel": "CalendarEventGoogleCalendar",
+      "prismaFile": "google_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_event",
+      "fields": {
+        "google_id": "google_id",
+        "guests_readonly": "guests_readonly",
+        "last_google_calendar_sync_path": "last_google_calendar_sync_path",
+        "need_sync": "need_sync"
+      },
+      "columns": [
+        "calendar_event_id",
+        "google_id",
+        "guests_readonly",
+        "last_google_calendar_sync_path",
+        "need_sync"
+      ]
+    },
+    "calendar_event@microsoft_calendar": {
+      "prismaModel": "CalendarEventMicrosoftCalendar",
+      "prismaFile": "microsoft_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_event",
+      "fields": {
+        "microsoft_recurrence_master_id": "microsoft_recurrence_master_id",
+        "microsoft_id": "microsoft_id",
+        "ms_universal_event_id": "ms_universal_event_id",
+        "need_sync_m": "need_sync_m"
+      },
+      "columns": [
+        "calendar_event_id",
+        "microsoft_id",
+        "microsoft_recurrence_master_id",
+        "ms_universal_event_id",
+        "need_sync_m"
+      ]
+    },
+    "calendar_event_res_partner_rel": {
+      "prismaModel": "CalendarEventPartner",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["calendar_event_id", "res_partner_id"]
+    },
+    "calendar_recurrence@google_calendar": {
+      "prismaModel": "CalendarRecurrenceGoogleCalendar",
+      "prismaFile": "google_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_recurrence",
+      "fields": {
+        "google_id": "google_id",
+        "last_google_calendar_sync_path": "last_google_calendar_sync_path",
+        "need_sync": "need_sync",
+        "active": "active"
+      },
+      "columns": [
+        "active",
+        "calendar_recurrence_id",
+        "google_id",
+        "last_google_calendar_sync_path",
+        "need_sync"
+      ]
+    },
+    "calendar_recurrence@microsoft_calendar": {
+      "prismaModel": "CalendarRecurrenceMicrosoftCalendar",
+      "prismaFile": "microsoft_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_recurrence",
+      "fields": {
+        "need_sync_m": "need_sync_m",
+        "microsoft_id": "microsoft_id",
+        "ms_universal_event_id": "ms_universal_event_id"
+      },
+      "columns": ["calendar_recurrence_id", "microsoft_id", "ms_universal_event_id", "need_sync_m"]
+    },
+    "calendar_user@google_calendar": {
+      "prismaModel": "CalendarUserGoogleCalendar",
+      "prismaFile": "google_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "calendar_user",
+      "fields": {
+        "google_sync_enabled": "google_sync_enabled",
+        "google_sync_token": "google_sync_token"
+      },
+      "columns": ["calendar_user_id", "google_sync_enabled", "google_sync_token"]
+    },
+    "data_recycle.model": {
+      "prismaModel": "DataRecycleModel",
+      "prismaFile": "data_recycle/data_recycle.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "domain": "domain",
+        "include_archived": "include_archived",
+        "last_notification": "last_notification",
+        "name": "name",
+        "notify_frequency": "notify_frequency",
+        "notify_frequency_period": "notify_frequency_period",
+        "recycle_action": "recycle_action",
+        "recycle_mode": "recycle_mode",
+        "res_model_id": "res_model_id",
+        "res_model_name": "res_model_name",
+        "time_field_delta": "time_field_delta",
+        "time_field_delta_unit": "time_field_delta_unit",
+        "time_field_id": "time_field_id"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "domain",
+        "id",
+        "include_archived",
+        "last_notification",
+        "name",
+        "notify_frequency",
+        "notify_frequency_period",
+        "recycle_action",
+        "recycle_mode",
+        "res_model_id",
+        "res_model_name",
+        "time_field_delta",
+        "time_field_delta_unit",
+        "time_field_id",
+        "updated_at"
+      ]
+    },
+    "data_recycle.record": {
+      "prismaModel": "DataRecycleRecord",
+      "prismaFile": "data_recycle/data_recycle.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "recycle_model_id": "recycle_model_id",
+        "res_id": "res_id",
+        "res_model_id": "res_model_id",
+        "res_model_name": "res_model_name"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "id",
+        "recycle_model_id",
+        "res_id",
+        "res_model_id",
+        "res_model_name",
+        "updated_at"
+      ]
+    },
+    "data_recycle_model_res_users_rel": {
+      "prismaModel": "DataRecycleModelUser",
+      "prismaFile": "data_recycle/data_recycle.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["data_recycle_model_id", "res_users_id"]
+    },
+    "digest.digest": {
+      "prismaModel": "DigestDigest",
+      "prismaFile": "digest/digest.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "kpi_mail_message_total": "kpi_mail_message_total",
+        "kpi_res_users_connected": "kpi_res_users_connected",
+        "name": "name",
+        "next_run_date": "next_run_date",
+        "periodicity": "periodicity",
+        "state": "state"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "id",
+        "kpi_mail_message_total",
+        "kpi_res_users_connected",
+        "name",
+        "next_run_date",
+        "periodicity",
+        "state",
+        "updated_at"
+      ]
+    },
+    "digest.tip": {
+      "prismaModel": "DigestTip",
+      "prismaFile": "digest/digest.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "group_id": "group_id",
+        "name": "name",
+        "sequence": "sequence",
+        "tip_description": "tip_description"
+      },
+      "columns": [
+        "created_at",
+        "group_id",
+        "id",
+        "name",
+        "sequence",
+        "tip_description",
+        "updated_at"
+      ]
+    },
+    "digest_digest_res_users_rel": {
+      "prismaModel": "DigestUser",
+      "prismaFile": "digest/digest.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["digest_digest_id", "res_users_id"]
+    },
+    "digest_tip_res_users_rel": {
+      "prismaModel": "DigestTipUser",
+      "prismaFile": "digest/digest.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["digest_tip_id", "res_users_id"]
+    },
+    "discuss.call.history": {
+      "prismaModel": "DiscussCallHistory",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "channel_id": "channel_id",
+        "end_dt": "end_dt",
+        "start_call_message_id": "start_call_message_id",
+        "start_dt": "start_dt"
+      },
+      "columns": [
+        "channel_id",
+        "created_at",
+        "end_dt",
+        "id",
+        "start_call_message_id",
+        "start_dt",
+        "updated_at"
+      ]
+    },
+    "discuss.category": {
+      "prismaModel": "DiscussCategory",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "discuss.channel": {
+      "prismaModel": "DiscussChannel",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "channel_type": "channel_type",
+        "default_display_mode": "default_display_mode",
+        "description": "description",
+        "discuss_category_id": "discuss_category_id",
+        "from_message_id": "from_message_id",
+        "group_public_id": "group_public_id",
+        "is_readonly": "is_readonly",
+        "last_interest_dt": "last_interest_dt",
+        "member_indices": "member_indices",
+        "name": "name",
+        "parent_channel_id": "parent_channel_id",
+        "sfu_channel_uuid": "sfu_channel_uuid",
+        "sfu_server_url": "sfu_server_url",
+        "uuid": "uuid"
+      },
+      "columns": [
+        "active",
+        "channel_type",
+        "created_at",
+        "default_display_mode",
+        "description",
+        "discuss_category_id",
+        "from_message_id",
+        "group_public_id",
+        "id",
+        "is_readonly",
+        "last_interest_dt",
+        "member_indices",
+        "name",
+        "parent_channel_id",
+        "sfu_channel_uuid",
+        "sfu_server_url",
+        "updated_at",
+        "uuid"
+      ]
+    },
+    "discuss.channel.last.interest.update": {
+      "prismaModel": "DiscussChannelLastInterestUpdate",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "channel_id": "channel_id",
+        "last_interest_dt": "last_interest_dt"
+      },
+      "columns": ["channel_id", "id", "last_interest_dt"]
+    },
+    "discuss.channel.member": {
+      "prismaModel": "DiscussChannelMember",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "channel_id": "channel_id",
+        "channel_role": "channel_role",
+        "custom_notifications": "custom_notifications",
+        "guest_id": "guest_id",
+        "invitation_sent_dt": "invitation_sent_dt",
+        "is_favorite": "is_favorite",
+        "last_interest_dt": "last_interest_dt",
+        "last_seen_dt": "last_seen_dt",
+        "mute_until_dt": "mute_until_dt",
+        "new_message_separator": "new_message_separator",
+        "partner_id": "partner_id",
+        "rtc_inviting_session_id": "rtc_inviting_session_id",
+        "seen_message_id": "seen_message_id",
+        "unpin_dt": "unpin_dt"
+      },
+      "columns": [
+        "channel_id",
+        "channel_role",
+        "created_at",
+        "custom_notifications",
+        "guest_id",
+        "id",
+        "invitation_sent_dt",
+        "is_favorite",
+        "last_interest_dt",
+        "last_seen_dt",
+        "mute_until_dt",
+        "new_message_separator",
+        "partner_id",
+        "rtc_inviting_session_id",
+        "seen_message_id",
+        "unpin_dt",
+        "updated_at"
+      ]
+    },
+    "discuss.channel.rtc.session": {
+      "prismaModel": "DiscussChannelRtcSession",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "channel_id": "channel_id",
+        "channel_member_id": "channel_member_id",
+        "is_camera_on": "is_camera_on",
+        "is_deaf": "is_deaf",
+        "is_muted": "is_muted",
+        "is_screen_sharing_on": "is_screen_sharing_on",
+        "partner_id": "partner_id"
+      },
+      "columns": [
+        "channel_id",
+        "channel_member_id",
+        "created_at",
+        "id",
+        "is_camera_on",
+        "is_deaf",
+        "is_muted",
+        "is_screen_sharing_on",
+        "partner_id",
+        "updated_at"
+      ]
+    },
+    "discuss.gif.favorite": {
+      "prismaModel": "DiscussGifFavorite",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "tenor_gif_id": "tenor_gif_id",
+        "create_uid": "user_id"
+      },
+      "columns": ["created_at", "id", "tenor_gif_id", "updated_at", "user_id"]
+    },
+    "discuss.voice.metadata": {
+      "prismaModel": "DiscussVoiceMetadata",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "attachment_id": "attachment_id"
+      },
+      "columns": ["attachment_id", "created_at", "id", "updated_at"]
+    },
+    "discuss_channel_res_groups_rel": {
+      "prismaModel": "DiscussChannelRole",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["discuss_channel_id", "res_groups_id"]
+    },
+    "email_template_attachment_rel": {
+      "prismaModel": "MailTemplateAttachment",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["attachment_id", "email_template_id"]
+    },
+    "fetchmail.server": {
+      "prismaModel": "FetchmailServer",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "attach": "attach",
+        "configuration": "configuration",
+        "date": "date",
+        "error_date": "error_date",
+        "error_message": "error_message",
+        "is_ssl": "is_ssl",
+        "name": "name",
+        "object_id": "object_id",
+        "original": "original",
+        "password": "password",
+        "port": "port",
+        "priority": "priority",
+        "script": "script",
+        "server": "server",
+        "server_type": "server_type",
+        "state": "state",
+        "user": "user"
+      },
+      "columns": [
+        "active",
+        "attach",
+        "configuration",
+        "created_at",
+        "date",
+        "error_date",
+        "error_message",
+        "id",
+        "is_ssl",
+        "name",
+        "object_id",
+        "original",
+        "password",
+        "port",
+        "priority",
+        "script",
+        "server",
+        "server_type",
+        "state",
+        "updated_at",
+        "user"
+      ]
+    },
+    "fetchmail_server@google_gmail": {
+      "prismaModel": "FetchmailServerGoogleGmail",
+      "prismaFile": "google_gmail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "fetchmail_server",
+      "fields": {
+        "google_gmail_access_token_expiration": "google_gmail_access_token_expiration",
+        "google_gmail_refresh_token": "google_gmail_refresh_token",
+        "google_gmail_access_token": "google_gmail_access_token"
+      },
+      "columns": [
+        "fetchmail_server_id",
+        "google_gmail_access_token",
+        "google_gmail_access_token_expiration",
+        "google_gmail_refresh_token"
+      ]
+    },
+    "fetchmail_server@microsoft_outlook": {
+      "prismaModel": "FetchmailServerMicrosoftOutlook",
+      "prismaFile": "microsoft_outlook/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "fetchmail_server",
+      "fields": {
+        "microsoft_outlook_access_token_expiration": "microsoft_outlook_access_token_expiration",
+        "microsoft_outlook_refresh_token": "microsoft_outlook_refresh_token",
+        "microsoft_outlook_access_token": "microsoft_outlook_access_token"
+      },
+      "columns": [
+        "fetchmail_server_id",
+        "microsoft_outlook_access_token",
+        "microsoft_outlook_access_token_expiration",
+        "microsoft_outlook_refresh_token"
+      ]
+    },
+    "iap_account@sms": {
+      "prismaModel": "IapAccountSms",
+      "prismaFile": "sms/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "iap_account",
+      "fields": {
+        "sender_name": "sender_name"
+      },
+      "columns": ["iap_account_id", "sender_name"]
+    },
+    "ir_act_server@base_automation": {
+      "prismaModel": "ActionServerBaseAutomation",
+      "prismaFile": "base_automation/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_act_server",
+      "fields": {
+        "base_automation_id": "base_automation_id"
+      },
+      "columns": ["action_id", "base_automation_id"]
+    },
+    "ir_act_server@mail": {
+      "prismaModel": "ActionServerMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_act_server",
+      "fields": {
+        "activity_date_deadline_range": "activity_date_deadline_range",
+        "activity_date_deadline_range_type": "activity_date_deadline_range_type",
+        "activity_note": "activity_note",
+        "activity_plan_id": "activity_plan_id",
+        "activity_role_id": "activity_role_id",
+        "activity_summary": "activity_summary",
+        "activity_type_id": "activity_type_id",
+        "activity_user_field_name": "activity_user_field_name",
+        "activity_user_id": "activity_user_id",
+        "activity_user_type": "activity_user_type",
+        "followers_partner_field_name": "followers_partner_field_name",
+        "followers_type": "followers_type",
+        "log_note_note": "log_note_note",
+        "mail_post_autofollow": "mail_post_autofollow",
+        "template_id": "template_id"
+      },
+      "columns": [
+        "action_id",
+        "activity_date_deadline_range",
+        "activity_date_deadline_range_type",
+        "activity_note",
+        "activity_plan_id",
+        "activity_role_id",
+        "activity_summary",
+        "activity_type_id",
+        "activity_user_field_name",
+        "activity_user_id",
+        "activity_user_type",
+        "followers_partner_field_name",
+        "followers_type",
+        "log_note_note",
+        "mail_post_autofollow",
+        "template_id"
+      ]
+    },
+    "ir_act_server@sms": {
+      "prismaModel": "ActionServerSms",
+      "prismaFile": "sms/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_act_server",
+      "fields": {
+        "sms_template_id": "sms_template_id"
+      },
+      "columns": ["action_id", "sms_template_id"]
+    },
+    "ir_act_server_mail_message_subtype_rel": {
+      "prismaModel": "ActionServerFollowerSubtype",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["ir_act_server_id", "mail_message_subtype_id"]
+    },
+    "ir_act_server_res_partner_rel": {
+      "prismaModel": "ActionServerPartner",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["ir_act_server_id", "res_partner_id"]
+    },
+    "ir_mail_server@mail": {
+      "prismaModel": "MailServerMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_mail_server",
+      "fields": {
+        "owner_limit_count": "owner_limit_count",
+        "owner_limit_time": "owner_limit_time",
+        "owner_user_id": "owner_user_id"
+      },
+      "columns": ["mail_server_id", "owner_limit_count", "owner_limit_time", "owner_user_id"]
+    },
+    "ir_model@mail": {
+      "prismaModel": "ModelMetadataMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_model",
+      "fields": {
+        "is_mail_activity": "is_mail_activity",
+        "is_mail_blacklist": "is_mail_blacklist",
+        "is_mail_thread": "is_mail_thread"
+      },
+      "columns": ["is_mail_activity", "is_mail_blacklist", "is_mail_thread", "model_id"]
+    },
+    "ir_model_fields@mail": {
+      "prismaModel": "ModelFieldMetadataMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_model_fields",
+      "fields": {
+        "tracking": "tracking"
+      },
+      "columns": ["field_id", "tracking"]
+    },
+    "ir_model_spreadsheet_dashboard_rel": {
+      "prismaModel": "SpreadsheetDashboardModel",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["ir_model_id", "spreadsheet_dashboard_id"]
+    },
+    "ir_ui_view@portal": {
+      "prismaModel": "ViewPortal",
+      "prismaFile": "portal/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "ir_ui_view",
+      "fields": {
+        "customize_show": "customize_show"
+      },
+      "columns": ["customize_show", "view_id"]
+    },
+    "mail.activity.plan": {
+      "prismaModel": "MailActivityPlan",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "name": "name",
+        "res_model": "res_model",
+        "res_model_id": "res_model_id"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "id",
+        "name",
+        "res_model",
+        "res_model_id",
+        "updated_at"
+      ]
+    },
+    "mail.activity.plan.template": {
+      "prismaModel": "MailActivityPlanTemplate",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "activity_type_id": "activity_type_id",
+        "delay_count": "delay_count",
+        "delay_from": "delay_from",
+        "delay_unit": "delay_unit",
+        "note": "note",
+        "plan_id": "plan_id",
+        "responsible_id": "responsible_id",
+        "responsible_type": "responsible_type",
+        "role_id": "role_id",
+        "sequence": "sequence",
+        "summary": "summary"
+      },
+      "columns": [
+        "activity_type_id",
+        "created_at",
+        "delay_count",
+        "delay_from",
+        "delay_unit",
+        "id",
+        "note",
+        "plan_id",
+        "responsible_id",
+        "responsible_type",
+        "role_id",
+        "sequence",
+        "summary",
+        "updated_at"
+      ]
+    },
+    "mail.alias": {
+      "prismaModel": "MailAlias",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "alias_bounced_content": "alias_bounced_content",
+        "alias_contact": "alias_contact",
+        "alias_defaults": "alias_defaults",
+        "alias_domain_id": "alias_domain_id",
+        "alias_force_thread_id": "alias_force_thread_id",
+        "alias_full_name": "alias_full_name",
+        "alias_incoming_local": "alias_incoming_local",
+        "alias_model_id": "alias_model_id",
+        "alias_name": "alias_name",
+        "alias_parent_model_id": "alias_parent_model_id",
+        "alias_parent_thread_id": "alias_parent_thread_id",
+        "alias_status": "alias_status"
+      },
+      "columns": [
+        "alias_bounced_content",
+        "alias_contact",
+        "alias_defaults",
+        "alias_domain_id",
+        "alias_force_thread_id",
+        "alias_full_name",
+        "alias_incoming_local",
+        "alias_model_id",
+        "alias_name",
+        "alias_parent_model_id",
+        "alias_parent_thread_id",
+        "alias_status",
+        "created_at",
+        "id",
+        "updated_at"
+      ]
+    },
+    "mail.alias.domain": {
+      "prismaModel": "MailAliasDomain",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "bounce_alias": "bounce_alias",
+        "catchall_alias": "catchall_alias",
+        "default_from": "default_from",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "bounce_alias",
+        "catchall_alias",
+        "created_at",
+        "default_from",
+        "id",
+        "name",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "mail.blacklist": {
+      "prismaModel": "MailBlacklist",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "email": "email"
+      },
+      "columns": ["active", "created_at", "email", "id", "updated_at"]
+    },
+    "mail.call.artifact": {
+      "prismaModel": "MailCallArtifact",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "discuss_call_history_id": "discuss_call_history_id",
+        "end_ms": "end_ms",
+        "recording_started_by_id": "recording_started_by_id",
+        "recording_upload_pending": "recording_upload_pending",
+        "start_ms": "start_ms"
+      },
+      "columns": [
+        "created_at",
+        "discuss_call_history_id",
+        "end_ms",
+        "id",
+        "recording_started_by_id",
+        "recording_upload_pending",
+        "start_ms",
+        "updated_at"
+      ]
+    },
+    "mail.canned.response": {
+      "prismaModel": "MailCannedResponse",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "is_shared": "is_shared",
+        "last_used": "last_used",
+        "source": "source",
+        "substitution": "substitution"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "is_shared",
+        "last_used",
+        "source",
+        "substitution",
+        "updated_at"
+      ]
+    },
+    "mail.gateway.allowed": {
+      "prismaModel": "MailGatewayAllowed",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "email": "email",
+        "email_normalized": "email_normalized"
+      },
+      "columns": ["created_at", "email", "email_normalized", "id", "updated_at"]
+    },
+    "mail.group": {
+      "prismaModel": "MailGroup",
+      "prismaFile": "mail_group/mail_group.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_group_id": "access_group_id",
+        "access_mode": "access_mode",
+        "active": "active",
+        "description": "description",
+        "is_closed": "is_closed",
+        "moderation": "moderation",
+        "moderation_guidelines": "moderation_guidelines",
+        "moderation_guidelines_msg": "moderation_guidelines_msg",
+        "moderation_notify": "moderation_notify",
+        "moderation_notify_msg": "moderation_notify_msg",
+        "name": "name",
+        "alias_id": "alias_id"
+      },
+      "columns": [
+        "access_group_id",
+        "access_mode",
+        "active",
+        "alias_id",
+        "created_at",
+        "description",
+        "id",
+        "is_closed",
+        "moderation",
+        "moderation_guidelines",
+        "moderation_guidelines_msg",
+        "moderation_notify",
+        "moderation_notify_msg",
+        "name",
+        "updated_at"
+      ]
+    },
+    "mail.group.member": {
+      "prismaModel": "MailGroupMember",
+      "prismaFile": "mail_group/mail_group.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "email": "email",
+        "email_normalized": "email_normalized",
+        "mail_group_id": "mail_group_id",
+        "partner_id": "partner_id"
+      },
+      "columns": [
+        "created_at",
+        "email",
+        "email_normalized",
+        "id",
+        "mail_group_id",
+        "partner_id",
+        "updated_at"
+      ]
+    },
+    "mail.group.message": {
+      "prismaModel": "MailGroupMessage",
+      "prismaFile": "mail_group/mail_group.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "email_from_normalized": "email_from_normalized",
+        "group_message_parent_id": "group_message_parent_id",
+        "mail_group_id": "mail_group_id",
+        "mail_message_id": "mail_message_id",
+        "moderation_status": "moderation_status",
+        "moderator_id": "moderator_id"
+      },
+      "columns": [
+        "created_at",
+        "email_from_normalized",
+        "group_message_parent_id",
+        "id",
+        "mail_group_id",
+        "mail_message_id",
+        "moderation_status",
+        "moderator_id",
+        "updated_at"
+      ]
+    },
+    "mail.group.moderation": {
+      "prismaModel": "MailGroupModeration",
+      "prismaFile": "mail_group/mail_group.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "email": "email",
+        "mail_group_id": "mail_group_id",
+        "status": "status"
+      },
+      "columns": ["created_at", "email", "id", "mail_group_id", "status", "updated_at"]
+    },
+    "mail.guest": {
+      "prismaModel": "MailGuest",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_token": "access_token",
+        "country_id": "country_id",
+        "email": "email",
+        "lang": "lang",
+        "name": "name",
+        "timezone": "timezone"
+      },
+      "columns": [
+        "access_token",
+        "country_id",
+        "created_at",
+        "email",
+        "id",
+        "lang",
+        "name",
+        "timezone",
+        "updated_at"
+      ]
+    },
+    "mail.ice.server": {
+      "prismaModel": "MailIceServer",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "credential": "credential",
+        "server_type": "server_type",
+        "uri": "uri",
+        "username": "username"
+      },
+      "columns": ["created_at", "credential", "id", "server_type", "updated_at", "uri", "username"]
+    },
+    "mail.link.preview": {
+      "prismaModel": "MailLinkPreview",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "image_mimetype": "image_mimetype",
+        "og_description": "og_description",
+        "og_image": "og_image",
+        "og_mimetype": "og_mimetype",
+        "og_site_name": "og_site_name",
+        "og_title": "og_title",
+        "og_type": "og_type",
+        "source_url": "source_url"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "image_mimetype",
+        "og_description",
+        "og_image",
+        "og_mimetype",
+        "og_site_name",
+        "og_title",
+        "og_type",
+        "source_url",
+        "updated_at"
+      ]
+    },
+    "mail.message.link.preview": {
+      "prismaModel": "MailMessageLinkPreview",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "is_hidden": "is_hidden",
+        "link_preview_id": "link_preview_id",
+        "message_id": "message_id",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "is_hidden",
+        "link_preview_id",
+        "message_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "mail.message.reaction": {
+      "prismaModel": "MailMessageReaction",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "content": "content",
+        "guest_id": "guest_id",
+        "message_id": "message_id",
+        "partner_id": "partner_id"
+      },
+      "columns": ["content", "guest_id", "id", "message_id", "partner_id"]
+    },
+    "mail.message.schedule": {
+      "prismaModel": "MailMessageSchedule",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "mail_message_id": "mail_message_id",
+        "notification_parameters": "notification_parameters",
+        "scheduled_datetime": "scheduled_datetime"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "mail_message_id",
+        "notification_parameters",
+        "scheduled_datetime",
+        "updated_at"
+      ]
+    },
+    "mail.message.translation": {
+      "prismaModel": "MailMessageTranslation",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "body": "body",
+        "message_id": "message_id",
+        "source_lang": "source_lang",
+        "target_lang": "target_lang"
+      },
+      "columns": [
+        "body",
+        "created_at",
+        "id",
+        "message_id",
+        "source_lang",
+        "target_lang",
+        "updated_at"
+      ]
+    },
+    "mail.poll": {
+      "prismaModel": "MailPoll",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "allow_multiple_options": "allow_multiple_options",
+        "end_message_id": "end_message_id",
+        "poll_end_dt": "poll_end_dt",
+        "poll_question": "poll_question",
+        "start_message_id": "start_message_id"
+      },
+      "columns": [
+        "allow_multiple_options",
+        "created_at",
+        "end_message_id",
+        "id",
+        "poll_end_dt",
+        "poll_question",
+        "start_message_id",
+        "updated_at"
+      ]
+    },
+    "mail.poll.option": {
+      "prismaModel": "MailPollOption",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "option_emoji": "option_emoji",
+        "option_label": "option_label",
+        "poll_id": "poll_id"
+      },
+      "columns": ["created_at", "id", "option_emoji", "option_label", "poll_id", "updated_at"]
+    },
+    "mail.poll.vote": {
+      "prismaModel": "MailPollVote",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "guest_id": "guest_id",
+        "option_id": "option_id",
+        "user_id": "user_id"
+      },
+      "columns": ["created_at", "guest_id", "id", "option_id", "updated_at", "user_id"]
+    },
+    "mail.presence": {
+      "prismaModel": "MailPresence",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "guest_id": "guest_id",
+        "last_poll": "last_poll",
+        "last_presence": "last_presence",
+        "status": "status",
+        "user_id": "user_id"
+      },
+      "columns": ["guest_id", "id", "last_poll", "last_presence", "status", "user_id"]
+    },
+    "mail.push": {
+      "prismaModel": "MailPush",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "mail_push_device_id": "mail_push_device_id",
+        "payload": "payload"
+      },
+      "columns": ["created_at", "id", "mail_push_device_id", "payload", "updated_at"]
+    },
+    "mail.push.device": {
+      "prismaModel": "MailPushDevice",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "endpoint": "endpoint",
+        "expiration_time": "expiration_time",
+        "keys": "keys",
+        "partner_id": "partner_id"
+      },
+      "columns": [
+        "created_at",
+        "endpoint",
+        "expiration_time",
+        "id",
+        "keys",
+        "partner_id",
+        "updated_at"
+      ]
+    },
+    "mail.scheduled.message": {
+      "prismaModel": "MailScheduledMessage",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "author_id": "author_id",
+        "body": "body",
+        "composition_comment_option": "composition_comment_option",
+        "is_note": "is_note",
+        "model": "model",
+        "notification_parameters": "notification_parameters",
+        "res_id": "res_id",
+        "scheduled_date": "scheduled_date",
+        "send_context": "send_context",
+        "subject": "subject"
+      },
+      "columns": [
+        "author_id",
+        "body",
+        "composition_comment_option",
+        "created_at",
+        "id",
+        "is_note",
+        "model",
+        "notification_parameters",
+        "res_id",
+        "scheduled_date",
+        "send_context",
+        "subject",
+        "updated_at"
+      ]
+    },
+    "mail.template": {
+      "prismaModel": "MailTemplate",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "auto_delete": "auto_delete",
+        "body_html": "body_html",
+        "description": "description",
+        "email_cc": "email_cc",
+        "email_from": "email_from",
+        "email_layout_force_footer": "email_layout_force_footer",
+        "email_layout_force_header": "email_layout_force_header",
+        "email_layout_xmlid": "email_layout_xmlid",
+        "email_to": "email_to",
+        "mail_server_id": "mail_server_id",
+        "model": "model",
+        "model_id": "model_id",
+        "name": "name",
+        "partner_cc": "partner_cc",
+        "partner_to": "partner_to",
+        "ref_ir_act_window": "ref_ir_act_window",
+        "reply_to": "reply_to",
+        "scheduled_date": "scheduled_date",
+        "subject": "subject",
+        "use_default_to": "use_default_to",
+        "user_id": "user_id",
+        "template_fs": "template_fs",
+        "lang": "lang"
+      },
+      "columns": [
+        "active",
+        "auto_delete",
+        "body_html",
+        "created_at",
+        "description",
+        "email_cc",
+        "email_from",
+        "email_layout_force_footer",
+        "email_layout_force_header",
+        "email_layout_xmlid",
+        "email_to",
+        "id",
+        "lang",
+        "mail_server_id",
+        "model",
+        "model_id",
+        "name",
+        "partner_cc",
+        "partner_to",
+        "ref_ir_act_window",
+        "reply_to",
+        "scheduled_date",
+        "subject",
+        "template_fs",
+        "updated_at",
+        "use_default_to",
+        "user_id"
+      ]
+    },
+    "mail.tracking.value": {
+      "prismaModel": "MailTrackingValue",
+      "prismaFile": "mail_tracking/mail_tracking.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "field_id": "field_id",
+        "field_info": "field_info",
+        "mail_message_id": "mail_message_id",
+        "new_value_char": "new_value_char",
+        "new_value_datetime": "new_value_datetime",
+        "new_value_float": "new_value_float",
+        "new_value_integer": "new_value_integer",
+        "new_value_text": "new_value_text",
+        "old_value_char": "old_value_char",
+        "old_value_datetime": "old_value_datetime",
+        "old_value_float": "old_value_float",
+        "old_value_integer": "old_value_integer",
+        "old_value_text": "old_value_text"
+      },
+      "columns": [
+        "created_at",
+        "field_id",
+        "field_info",
+        "id",
+        "mail_message_id",
+        "new_value_char",
+        "new_value_datetime",
+        "new_value_float",
+        "new_value_integer",
+        "new_value_text",
+        "old_value_char",
+        "old_value_datetime",
+        "old_value_float",
+        "old_value_integer",
+        "old_value_text",
+        "updated_at"
+      ]
+    },
+    "mail_activity@calendar": {
+      "prismaModel": "MailActivityCalendar",
+      "prismaFile": "calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "mail_activity",
+      "fields": {
+        "calendar_event_id": "calendar_event_id"
+      },
+      "columns": ["calendar_event_id", "mail_activity_id"]
+    },
+    "mail_activity_type_mail_template_rel": {
+      "prismaModel": "MailActivityTypeTemplate",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["mail_activity_type_id", "mail_template_id"]
+    },
+    "mail_canned_response_res_groups_rel": {
+      "prismaModel": "MailCannedResponseRole",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["mail_canned_response_id", "res_groups_id"]
+    },
+    "mail_group_moderator_rel": {
+      "prismaModel": "MailGroupModerator",
+      "prismaFile": "mail_group/mail_group.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["mail_group_id", "res_users_id"]
+    },
+    "mail_message@mail_tracking": {
+      "prismaModel": "MailMessageMailTracking",
+      "prismaFile": "mail_tracking/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "mail_message",
+      "fields": {
+        "source_template_id": "source_template_id",
+        "source_view_id": "source_view_id"
+      },
+      "columns": ["mail_message_id", "source_template_id", "source_view_id"]
+    },
+    "mail_message@mail_tracking_sms": {
+      "prismaModel": "MailMessageMailTrackingSms",
+      "prismaFile": "mail_tracking_sms/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "mail_message",
+      "fields": {
+        "source_sms_template_id": "source_sms_template_id"
+      },
+      "columns": ["mail_message_id", "source_sms_template_id"]
+    },
+    "mail_message_res_partner_bookmarked_rel": {
+      "prismaModel": "MailMessageBookmark",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["mail_message_id", "res_partner_id"]
+    },
+    "mail_notification@sms": {
+      "prismaModel": "MailNotificationSms",
+      "prismaFile": "sms/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "mail_notification",
+      "fields": {
+        "sms_id_int": "sms_id_int",
+        "sms_number": "sms_number"
+      },
+      "columns": ["mail_notification_id", "sms_id_int", "sms_number"]
+    },
+    "mail_notification@snailmail": {
+      "prismaModel": "MailNotificationSnailmail",
+      "prismaFile": "snailmail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "mail_notification",
+      "fields": {
+        "letter_id": "letter_id"
+      },
+      "columns": ["letter_id", "mail_notification_id"]
+    },
+    "mail_scheduled_message@sms": {
+      "prismaModel": "MailScheduledMessageSms",
+      "prismaFile": "sms/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "mail_scheduled_message",
+      "fields": {
+        "send_method": "send_method"
+      },
+      "columns": ["mail_scheduled_message_id", "send_method"]
+    },
+    "mail_scheduled_message_res_partner_cc_rel": {
+      "prismaModel": "MailScheduledMessageRecipientCc",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["mail_scheduled_message_id", "res_partner_id"]
+    },
+    "mail_scheduled_message_res_partner_rel": {
+      "prismaModel": "MailScheduledMessageRecipient",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["mail_scheduled_message_id", "res_partner_id"]
+    },
+    "mail_template_ir_actions_report_rel": {
+      "prismaModel": "MailTemplateReport",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["ir_actions_report_id", "mail_template_id"]
+    },
+    "meeting_category_rel": {
+      "prismaModel": "CalendarEventTypeLink",
+      "prismaFile": "calendar/calendar.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["event_id", "type_id"]
+    },
+    "payment.data": {
+      "prismaModel": "PaymentData",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "error_traceback": "error_traceback",
+        "errored": "errored",
+        "payload": "payload",
+        "transaction_id": "transaction_id"
+      },
+      "columns": [
+        "created_at",
+        "error_traceback",
+        "errored",
+        "id",
+        "payload",
+        "transaction_id",
+        "updated_at"
+      ]
+    },
+    "payment.method": {
+      "prismaModel": "PaymentMethod",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "allow_amount_selection": "allow_amount_selection",
+        "code": "code",
+        "name": "name",
+        "primary_payment_method_id": "primary_payment_method_id",
+        "provider_id": "provider_id",
+        "sequence": "sequence",
+        "support_express_checkout": "support_express_checkout",
+        "support_manual_capture": "support_manual_capture",
+        "support_refund": "support_refund",
+        "support_tokenization": "support_tokenization"
+      },
+      "columns": [
+        "active",
+        "allow_amount_selection",
+        "code",
+        "created_at",
+        "id",
+        "name",
+        "primary_payment_method_id",
+        "provider_id",
+        "sequence",
+        "support_express_checkout",
+        "support_manual_capture",
+        "support_refund",
+        "support_tokenization",
+        "updated_at"
+      ]
+    },
+    "payment.provider": {
+      "prismaModel": "PaymentProvider",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "allow_express_checkout": "allow_express_checkout",
+        "allow_tokenization": "allow_tokenization",
+        "auth_msg": "auth_msg",
+        "cancel_msg": "cancel_msg",
+        "capture_manually": "capture_manually",
+        "code": "code",
+        "company_id": "company_id",
+        "done_msg": "done_msg",
+        "express_checkout_form_view_id": "express_checkout_form_view_id",
+        "inline_form_view_id": "inline_form_view_id",
+        "is_live": "is_live",
+        "is_published": "is_published",
+        "maximum_amount": "maximum_amount",
+        "minimum_amount": "minimum_amount",
+        "module_id": "module_id",
+        "name": "name",
+        "pending_msg": "pending_msg",
+        "pre_msg": "pre_msg",
+        "redirect_form_view_id": "redirect_form_view_id",
+        "sequence": "sequence",
+        "token_inline_form_view_id": "token_inline_form_view_id"
+      },
+      "columns": [
+        "active",
+        "allow_express_checkout",
+        "allow_tokenization",
+        "auth_msg",
+        "cancel_msg",
+        "capture_manually",
+        "code",
+        "company_id",
+        "created_at",
+        "done_msg",
+        "express_checkout_form_view_id",
+        "id",
+        "inline_form_view_id",
+        "is_live",
+        "is_published",
+        "maximum_amount",
+        "minimum_amount",
+        "module_id",
+        "name",
+        "pending_msg",
+        "pre_msg",
+        "redirect_form_view_id",
+        "sequence",
+        "token_inline_form_view_id",
+        "updated_at"
+      ]
+    },
+    "payment.token": {
+      "prismaModel": "PaymentToken",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "partner_id": "partner_id",
+        "payment_details": "payment_details",
+        "payment_method_id": "payment_method_id",
+        "provider_id": "provider_id",
+        "provider_ref": "provider_ref"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "id",
+        "partner_id",
+        "payment_details",
+        "payment_method_id",
+        "provider_id",
+        "provider_ref",
+        "updated_at"
+      ]
+    },
+    "payment.transaction": {
+      "prismaModel": "PaymentTransaction",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "amount": "amount",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "is_live": "is_live",
+        "is_post_processed": "is_post_processed",
+        "landing_route": "landing_route",
+        "last_state_change": "last_state_change",
+        "operation": "operation",
+        "partner_address": "partner_address",
+        "partner_city": "partner_city",
+        "partner_country_id": "partner_country_id",
+        "partner_email": "partner_email",
+        "partner_id": "partner_id",
+        "partner_lang": "partner_lang",
+        "partner_name": "partner_name",
+        "partner_phone": "partner_phone",
+        "partner_state_id": "partner_state_id",
+        "partner_zip": "partner_zip",
+        "payment_method_id": "payment_method_id",
+        "provider_id": "provider_id",
+        "provider_reference": "provider_reference",
+        "reference": "reference",
+        "source_transaction_id": "source_transaction_id",
+        "state": "state",
+        "state_message": "state_message",
+        "token_id": "token_id",
+        "tokenize": "tokenize"
+      },
+      "columns": [
+        "amount",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "id",
+        "is_live",
+        "is_post_processed",
+        "landing_route",
+        "last_state_change",
+        "operation",
+        "partner_address",
+        "partner_city",
+        "partner_country_id",
+        "partner_email",
+        "partner_id",
+        "partner_lang",
+        "partner_name",
+        "partner_phone",
+        "partner_state_id",
+        "partner_zip",
+        "payment_method_id",
+        "provider_id",
+        "provider_reference",
+        "reference",
+        "source_transaction_id",
+        "state",
+        "state_message",
+        "token_id",
+        "tokenize",
+        "updated_at"
+      ]
+    },
+    "payment_country_rel": {
+      "prismaModel": "PaymentProviderCountry",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["country_id", "payment_id"]
+    },
+    "payment_currency_rel": {
+      "prismaModel": "PaymentProviderCurrency",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["currency_id", "payment_provider_id"]
+    },
+    "payment_method_res_country_rel": {
+      "prismaModel": "PaymentMethodCountry",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["payment_method_id", "res_country_id"]
+    },
+    "payment_method_res_currency_rel": {
+      "prismaModel": "PaymentMethodCurrency",
+      "prismaFile": "payment/payment.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["payment_method_id", "res_currency_id"]
+    },
+    "phone.blacklist": {
+      "prismaModel": "PhoneBlacklist",
+      "prismaFile": "phone_validation/phone_validation.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "number": "number"
+      },
+      "columns": ["active", "created_at", "id", "number", "updated_at"]
+    },
+    "portal.entry": {
+      "prismaModel": "PortalEntry",
+      "prismaFile": "portal/portal.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "category": "category",
+        "description": "description",
+        "is_config_card": "is_config_card",
+        "name": "name",
+        "placeholder_count": "placeholder_count",
+        "sequence": "sequence",
+        "show_in_portal": "show_in_portal",
+        "url": "url"
+      },
+      "columns": [
+        "category",
+        "created_at",
+        "description",
+        "id",
+        "is_config_card",
+        "name",
+        "placeholder_count",
+        "sequence",
+        "show_in_portal",
+        "updated_at",
+        "url"
+      ]
+    },
+    "privacy.log": {
+      "prismaModel": "PrivacyLog",
+      "prismaFile": "privacy_lookup/privacy_lookup.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "additional_note": "additional_note",
+        "anonymized_email": "anonymized_email",
+        "anonymized_name": "anonymized_name",
+        "date": "date",
+        "execution_details": "execution_details",
+        "records_description": "records_description",
+        "user_id": "user_id"
+      },
+      "columns": [
+        "additional_note",
+        "anonymized_email",
+        "anonymized_name",
+        "created_at",
+        "date",
+        "execution_details",
+        "id",
+        "records_description",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "rating.rating": {
+      "prismaModel": "RatingRating",
+      "prismaFile": "rating/rating.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_token": "access_token",
+        "consumed": "consumed",
+        "feedback": "feedback",
+        "is_internal": "is_internal",
+        "message_id": "message_id",
+        "parent_res_id": "parent_res_id",
+        "parent_res_model": "parent_res_model",
+        "parent_res_model_id": "parent_res_model_id",
+        "parent_res_name": "parent_res_name",
+        "partner_id": "partner_id",
+        "rated_on": "rated_on",
+        "rated_partner_id": "rated_partner_id",
+        "rating": "rating",
+        "rating_text": "rating_text",
+        "res_id": "res_id",
+        "res_model": "res_model",
+        "res_model_id": "res_model_id",
+        "res_name": "res_name"
+      },
+      "columns": [
+        "access_token",
+        "consumed",
+        "created_at",
+        "feedback",
+        "id",
+        "is_internal",
+        "message_id",
+        "parent_res_id",
+        "parent_res_model",
+        "parent_res_model_id",
+        "parent_res_name",
+        "partner_id",
+        "rated_on",
+        "rated_partner_id",
+        "rating",
+        "rating_text",
+        "res_id",
+        "res_model",
+        "res_model_id",
+        "res_name",
+        "updated_at"
+      ]
+    },
+    "rating_rating@portal_rating": {
+      "prismaModel": "RatingRatingPortalRating",
+      "prismaFile": "portal_rating/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "rating_rating",
+      "fields": {
+        "publisher_comment": "publisher_comment",
+        "publisher_datetime": "publisher_datetime",
+        "publisher_id": "publisher_id"
+      },
+      "columns": ["publisher_comment", "publisher_datetime", "publisher_id", "rating_rating_id"]
+    },
+    "res.users.settings.volumes": {
+      "prismaModel": "UserSettingsVolume",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "guest_id": "guest_id",
+        "partner_id": "partner_id",
+        "user_setting_id": "user_setting_id",
+        "volume": "volume"
+      },
+      "columns": [
+        "created_at",
+        "guest_id",
+        "id",
+        "partner_id",
+        "updated_at",
+        "user_setting_id",
+        "volume"
+      ]
+    },
+    "res_company@mail": {
+      "prismaModel": "CompanyMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "alias_domain_id": "alias_domain_id",
+        "email_primary_color": "email_primary_color",
+        "email_secondary_color": "email_secondary_color"
+      },
+      "columns": ["alias_domain_id", "company_id", "email_primary_color", "email_secondary_color"]
+    },
+    "res_company@partner_autocomplete": {
+      "prismaModel": "CompanyPartnerAutocomplete",
+      "prismaFile": "partner_autocomplete/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "iap_enrich_auto_done": "iap_enrich_auto_done"
+      },
+      "columns": ["company_id", "iap_enrich_auto_done"]
+    },
+    "res_company@payment": {
+      "prismaModel": "CompanyPayment",
+      "prismaFile": "payment/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "pay_later_label": "pay_later_label",
+        "pay_now_label": "pay_now_label"
+      },
+      "columns": ["company_id", "pay_later_label", "pay_now_label"]
+    },
+    "res_company@resource": {
+      "prismaModel": "CompanyResource",
+      "prismaFile": "resource/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "resource_calendar_id": "resource_calendar_id",
+        "tz": "tz"
+      },
+      "columns": ["company_id", "resource_calendar_id", "tz"]
+    },
+    "res_company@sms_twilio": {
+      "prismaModel": "CompanySmsTwilio",
+      "prismaFile": "sms_twilio/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "sms_provider": "sms_provider",
+        "sms_twilio_account_sid": "sms_twilio_account_sid",
+        "sms_twilio_auth_token": "sms_twilio_auth_token"
+      },
+      "columns": ["company_id", "sms_provider", "sms_twilio_account_sid", "sms_twilio_auth_token"]
+    },
+    "res_company@snailmail": {
+      "prismaModel": "CompanySnailmail",
+      "prismaFile": "snailmail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "snailmail_color": "snailmail_color",
+        "snailmail_cover": "snailmail_cover",
+        "snailmail_duplex": "snailmail_duplex"
+      },
+      "columns": ["company_id", "snailmail_color", "snailmail_cover", "snailmail_duplex"]
+    },
+    "res_company_spreadsheet_dashboard_rel": {
+      "prismaModel": "SpreadsheetDashboardCompany",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["res_company_id", "spreadsheet_dashboard_id"]
+    },
+    "res_groups@auth_timeout": {
+      "prismaModel": "RoleAuthTimeout",
+      "prismaFile": "auth_timeout/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_groups",
+      "fields": {
+        "lock_timeout": "lock_timeout",
+        "lock_timeout_inactivity": "lock_timeout_inactivity",
+        "lock_timeout_inactivity_mfa": "lock_timeout_inactivity_mfa",
+        "lock_timeout_mfa": "lock_timeout_mfa"
+      },
+      "columns": [
+        "lock_timeout",
+        "lock_timeout_inactivity",
+        "lock_timeout_inactivity_mfa",
+        "lock_timeout_mfa",
+        "role_id"
+      ]
+    },
+    "res_groups_spreadsheet_dashboard_rel": {
+      "prismaModel": "SpreadsheetDashboardRole",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["res_groups_id", "spreadsheet_dashboard_id"]
+    },
+    "res_partner@auth_signup": {
+      "prismaModel": "PartnerAuthSignup",
+      "prismaFile": "auth_signup/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "signup_type": "signup_type"
+      },
+      "columns": ["partner_id", "signup_type"]
+    },
+    "res_partner@calendar": {
+      "prismaModel": "PartnerCalendar",
+      "prismaFile": "calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "calendar_last_notif_ack": "calendar_last_notif_ack"
+      },
+      "columns": ["calendar_last_notif_ack", "partner_id"]
+    },
+    "res_partner@mail": {
+      "prismaModel": "PartnerMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "email_normalized": "email_normalized"
+      },
+      "columns": ["email_normalized", "partner_id"]
+    },
+    "res_users@auth_oauth": {
+      "prismaModel": "UserAuthOauth",
+      "prismaFile": "auth_oauth/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users",
+      "fields": {
+        "oauth_access_token": "oauth_access_token",
+        "oauth_provider_id": "oauth_provider_id",
+        "oauth_uid": "oauth_uid"
+      },
+      "columns": ["oauth_access_token", "oauth_provider_id", "oauth_uid", "user_id"]
+    },
+    "res_users@calendar": {
+      "prismaModel": "UserCalendar",
+      "prismaFile": "calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users",
+      "fields": {
+        "primary_calendar_id": "primary_calendar_id"
+      },
+      "columns": ["primary_calendar_id", "user_id"]
+    },
+    "res_users@mail": {
+      "prismaModel": "UserMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users",
+      "fields": {
+        "manual_im_status": "manual_im_status",
+        "notification_type": "notification_type",
+        "out_of_office_from": "out_of_office_from",
+        "out_of_office_message": "out_of_office_message",
+        "out_of_office_to": "out_of_office_to"
+      },
+      "columns": [
+        "manual_im_status",
+        "notification_type",
+        "out_of_office_from",
+        "out_of_office_message",
+        "out_of_office_to",
+        "user_id"
+      ]
+    },
+    "res_users@mail_bot": {
+      "prismaModel": "UserMailBot",
+      "prismaFile": "mail_bot/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users",
+      "fields": {
+        "odoobot_failed": "odoobot_failed",
+        "odoobot_state": "odoobot_state"
+      },
+      "columns": ["odoobot_failed", "odoobot_state", "user_id"]
+    },
+    "res_users_settings@calendar": {
+      "prismaModel": "UserSettingsCalendar",
+      "prismaFile": "calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users_settings",
+      "fields": {
+        "calendar_show_activities": "calendar_show_activities"
+      },
+      "columns": ["calendar_show_activities", "user_settings_id"]
+    },
+    "res_users_settings@google_calendar": {
+      "prismaModel": "UserSettingsGoogleCalendar",
+      "prismaFile": "google_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users_settings",
+      "fields": {
+        "google_account_email": "google_account_email",
+        "google_calendar_rtoken": "google_calendar_rtoken",
+        "google_calendar_sync_token": "google_calendar_sync_token",
+        "google_calendar_token": "google_calendar_token",
+        "google_calendar_token_validity": "google_calendar_token_validity",
+        "google_synchronization_stopped": "google_synchronization_stopped"
+      },
+      "columns": [
+        "google_account_email",
+        "google_calendar_rtoken",
+        "google_calendar_sync_token",
+        "google_calendar_token",
+        "google_calendar_token_validity",
+        "google_synchronization_stopped",
+        "user_settings_id"
+      ]
+    },
+    "res_users_settings@mail": {
+      "prismaModel": "UserSettingsMail",
+      "prismaFile": "mail/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users_settings",
+      "fields": {
+        "channel_notifications": "channel_notifications"
+      },
+      "columns": ["channel_notifications", "user_settings_id"]
+    },
+    "res_users_settings@microsoft_calendar": {
+      "prismaModel": "UserSettingsMicrosoftCalendar",
+      "prismaFile": "microsoft_calendar/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "res_users_settings",
+      "fields": {
+        "microsoft_account_email": "microsoft_account_email",
+        "microsoft_calendar_sync_token": "microsoft_calendar_sync_token",
+        "microsoft_last_sync_date": "microsoft_last_sync_date",
+        "microsoft_synchronization_stopped": "microsoft_synchronization_stopped"
+      },
+      "columns": [
+        "microsoft_account_email",
+        "microsoft_calendar_sync_token",
+        "microsoft_last_sync_date",
+        "microsoft_synchronization_stopped",
+        "user_settings_id"
+      ]
+    },
+    "res_users_spreadsheet_dashboard_favorite_filters_rel": {
+      "prismaModel": "SpreadsheetDashboardFavoriteFilterUser",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["res_users_id", "spreadsheet_dashboard_favorite_filters_id"]
+    },
+    "res_users_spreadsheet_dashboard_rel": {
+      "prismaModel": "SpreadsheetDashboardUser",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["res_users_id", "spreadsheet_dashboard_id"]
+    },
+    "resource.calendar": {
+      "prismaModel": "ResourceCalendar",
+      "prismaFile": "resource/resource.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "calendar_type": "calendar_type",
+        "company_id": "company_id",
+        "days_per_week": "days_per_week",
+        "full_time_required_hours": "full_time_required_hours",
+        "hours_per_day": "hours_per_day",
+        "hours_per_week": "hours_per_week",
+        "name": "name",
+        "reference_calendar_id": "reference_calendar_id",
+        "work_time_rate": "work_time_rate"
+      },
+      "columns": [
+        "active",
+        "calendar_type",
+        "company_id",
+        "created_at",
+        "days_per_week",
+        "full_time_required_hours",
+        "hours_per_day",
+        "hours_per_week",
+        "id",
+        "name",
+        "reference_calendar_id",
+        "updated_at",
+        "work_time_rate"
+      ]
+    },
+    "resource.calendar.attendance": {
+      "prismaModel": "ResourceCalendarAttendance",
+      "prismaFile": "resource/resource.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "calendar_id": "calendar_id",
+        "date": "date",
+        "day_period": "day_period",
+        "dayofweek": "dayofweek",
+        "duration_based": "duration_based",
+        "duration_hours": "duration_hours",
+        "hour_from": "hour_from",
+        "hour_to": "hour_to",
+        "recurrency": "recurrency",
+        "recurrency_count": "recurrency_count",
+        "recurrency_end_type": "recurrency_end_type",
+        "recurrency_excluded_occurences": "recurrency_excluded_occurences",
+        "recurrency_interval": "recurrency_interval",
+        "recurrency_type": "recurrency_type",
+        "recurrency_until": "recurrency_until",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "calendar_id",
+        "created_at",
+        "date",
+        "day_period",
+        "dayofweek",
+        "duration_based",
+        "duration_hours",
+        "hour_from",
+        "hour_to",
+        "id",
+        "recurrency",
+        "recurrency_count",
+        "recurrency_end_type",
+        "recurrency_excluded_occurences",
+        "recurrency_interval",
+        "recurrency_type",
+        "recurrency_until",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "resource.calendar.leaves": {
+      "prismaModel": "ResourceCalendarLeaves",
+      "prismaFile": "resource/resource.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "calendar_id": "calendar_id",
+        "company_id": "company_id",
+        "count_as": "count_as",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "name": "name",
+        "resource_id": "resource_id"
+      },
+      "columns": [
+        "calendar_id",
+        "company_id",
+        "count_as",
+        "created_at",
+        "date_from",
+        "date_to",
+        "id",
+        "name",
+        "resource_id",
+        "updated_at"
+      ]
+    },
+    "resource.resource": {
+      "prismaModel": "ResourceResource",
+      "prismaFile": "resource/resource.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "calendar_id": "calendar_id",
+        "color": "color",
+        "company_id": "company_id",
+        "name": "name",
+        "resource_type": "resource_type",
+        "time_efficiency": "time_efficiency",
+        "tz": "tz",
+        "user_id": "user_id"
+      },
+      "columns": [
+        "active",
+        "calendar_id",
+        "color",
+        "company_id",
+        "created_at",
+        "id",
+        "name",
+        "resource_type",
+        "time_efficiency",
+        "tz",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "scheduled_message_attachment_rel": {
+      "prismaModel": "MailScheduledMessageAttachment",
+      "prismaFile": "mail/mail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["attachment_id", "scheduled_message_id"]
+    },
+    "sms.sms": {
+      "prismaModel": "SmsSms",
+      "prismaFile": "sms/sms.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "body": "body",
+        "failure_type": "failure_type",
+        "mail_message_id": "mail_message_id",
+        "number": "number",
+        "partner_id": "partner_id",
+        "sms_type": "sms_type",
+        "state": "state",
+        "to_delete": "to_delete",
+        "uuid": "uuid"
+      },
+      "columns": [
+        "body",
+        "created_at",
+        "failure_type",
+        "id",
+        "mail_message_id",
+        "number",
+        "partner_id",
+        "sms_type",
+        "state",
+        "to_delete",
+        "updated_at",
+        "uuid"
+      ]
+    },
+    "sms.template": {
+      "prismaModel": "SmsTemplate",
+      "prismaFile": "sms/sms.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "body": "body",
+        "model": "model",
+        "model_id": "model_id",
+        "name": "name",
+        "sidebar_action_id": "sidebar_action_id",
+        "template_fs": "template_fs",
+        "lang": "lang"
+      },
+      "columns": [
+        "body",
+        "created_at",
+        "id",
+        "lang",
+        "model",
+        "model_id",
+        "name",
+        "sidebar_action_id",
+        "template_fs",
+        "updated_at"
+      ]
+    },
+    "sms.tracker": {
+      "prismaModel": "SmsTracker",
+      "prismaFile": "sms/sms.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "mail_notification_id": "mail_notification_id",
+        "sms_uuid": "sms_uuid"
+      },
+      "columns": ["created_at", "id", "mail_notification_id", "sms_uuid", "updated_at"]
+    },
+    "sms.twilio.number": {
+      "prismaModel": "SmsTwilioNumber",
+      "prismaFile": "sms_twilio/sms_twilio.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "country_id": "country_id",
+        "number": "number",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "company_id",
+        "country_id",
+        "created_at",
+        "id",
+        "number",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "sms_sms@sms_twilio": {
+      "prismaModel": "SmsSmsSmsTwilio",
+      "prismaFile": "sms_twilio/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "sms_sms",
+      "fields": {
+        "record_company_id": "record_company_id"
+      },
+      "columns": ["record_company_id", "sms_sms_id"]
+    },
+    "sms_tracker@sms_twilio": {
+      "prismaModel": "SmsTrackerSmsTwilio",
+      "prismaFile": "sms_twilio/sidecars.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "sidecarOf": "sms_tracker",
+      "fields": {
+        "sms_twilio_sid": "sms_twilio_sid"
+      },
+      "columns": ["sms_tracker_id", "sms_twilio_sid"]
+    },
+    "snailmail.letter": {
+      "prismaModel": "SnailmailLetter",
+      "prismaFile": "snailmail/snailmail.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "attachment_id": "attachment_id",
+        "city": "city",
+        "color": "color",
+        "company_id": "company_id",
+        "country_id": "country_id",
+        "cover": "cover",
+        "duplex": "duplex",
+        "error_code": "error_code",
+        "info_msg": "info_msg",
+        "letter_uid": "letter_uid",
+        "message_id": "message_id",
+        "model": "model",
+        "partner_id": "partner_id",
+        "report_template": "report_template",
+        "res_id": "res_id",
+        "state": "state",
+        "state_id": "state_id",
+        "street": "street",
+        "street2": "street2",
+        "user_id": "user_id",
+        "zip": "zip"
+      },
+      "columns": [
+        "attachment_id",
+        "city",
+        "color",
+        "company_id",
+        "country_id",
+        "cover",
+        "created_at",
+        "duplex",
+        "error_code",
+        "id",
+        "info_msg",
+        "letter_uid",
+        "message_id",
+        "model",
+        "partner_id",
+        "report_template",
+        "res_id",
+        "state",
+        "state_id",
+        "street",
+        "street2",
+        "updated_at",
+        "user_id",
+        "zip"
+      ]
+    },
+    "spreadsheet.dashboard": {
+      "prismaModel": "SpreadsheetDashboard",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "dashboard_group_id": "dashboard_group_id",
+        "is_published": "is_published",
+        "name": "name",
+        "sample_dashboard_file_path": "sample_dashboard_file_path",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "created_at",
+        "dashboard_group_id",
+        "id",
+        "is_published",
+        "name",
+        "sample_dashboard_file_path",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "spreadsheet.dashboard.favorite.filters": {
+      "prismaModel": "SpreadsheetDashboardFavoriteFilters",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "active": "active",
+        "dashboard_id": "dashboard_id",
+        "global_filters": "global_filters",
+        "is_default": "is_default",
+        "name": "name"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "dashboard_id",
+        "global_filters",
+        "id",
+        "is_default",
+        "name",
+        "updated_at"
+      ]
+    },
+    "spreadsheet.dashboard.group": {
+      "prismaModel": "SpreadsheetDashboardGroup",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "spreadsheet.dashboard.share": {
+      "prismaModel": "SpreadsheetDashboardShare",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {
+        "access_token": "access_token",
+        "active": "active",
+        "dashboard_id": "dashboard_id",
+        "name": "name"
+      },
+      "columns": [
+        "access_token",
+        "active",
+        "created_at",
+        "dashboard_id",
+        "id",
+        "name",
+        "updated_at"
+      ]
+    },
+    "spreadsheet_dashboard_allowed_users_rel": {
+      "prismaModel": "SpreadsheetDashboardAllowedUser",
+      "prismaFile": "spreadsheet_dashboard/spreadsheet_dashboard.prisma",
+      "sourceMap": "schema-communication-platform-map.md",
+      "fields": {},
+      "columns": ["res_users_id", "spreadsheet_dashboard_id"]
     }
   }
 }

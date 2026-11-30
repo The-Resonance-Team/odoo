@@ -136,7 +136,13 @@ group.
 
 Slice S1 (kernel and platform: `base`, `web`, `bus`, `iap`, `onboarding`, auth and platform
 addons) maps storage for 49 more tables and 8 sidecar tables; see
-`packages/pkg-db/docs/schema-kernel-platform-map.md`. Slices S2 to S10 are not mapped yet.
+`packages/pkg-db/docs/schema-kernel-platform-map.md`.
+
+Slice S2 (communication platform: `mail`, `resource`, `calendar`, `portal`, `sms`, `rating`,
+`digest`, `payment`, `mail_group`, `base_automation`, `spreadsheet_dashboard` and 18 more addons with
+tables or sidecars) maps
+storage for 104 more tables and 44 sidecar tables; see
+`packages/pkg-db/docs/schema-communication-platform-map.md`. Slices S3 to S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

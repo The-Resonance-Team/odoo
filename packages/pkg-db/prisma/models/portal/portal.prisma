@@ -1,0 +1,14 @@
+// `portal.entry` (table `portal_entry`).
+model PortalEntry {
+  id               BigInt    @id @default(autoincrement())
+  category         String?
+  description      Json? // translated
+  isConfigCard     Boolean?  @map("is_config_card")
+  name             Json // translated
+  placeholderCount String?   @map("placeholder_count")
+  sequence         Int?
+  showInPortal     Boolean?  @map("show_in_portal")
+  url              String?
+  createdAt        DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime? @map("updated_at") @db.Timestamptz(6)
+}

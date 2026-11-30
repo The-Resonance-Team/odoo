@@ -23,6 +23,13 @@ model Country {
   cities                 City[]
   countryAddressSettings CountryAddressSetting[]
 
+  mailGuests               MailGuest[]
+  paymentTransactions      PaymentTransaction[]
+  smsTwilioNumbers         SmsTwilioNumber[]
+  snailmailLetters         SnailmailLetter[]
+  paymentProviderCountries PaymentProviderCountry[]
+  paymentMethodCountries   PaymentMethodCountry[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -38,6 +45,9 @@ model CountryRegion {
   partners     Partner[]
   bankAccounts PartnerBankAccount[]
   cities       City[]
+
+  paymentTransactions PaymentTransaction[]
+  snailmailLetters    SnailmailLetter[]
 
   @@unique([countryId, code])
 }
@@ -64,6 +74,10 @@ model Currency {
   pricelists       ProductPricelist[]
   pricelistItems   ProductPricelistItem[]
   productTemplates ProductTemplate[]
+
+  paymentTransactions       PaymentTransaction[]
+  paymentProviderCurrencies PaymentProviderCurrency[]
+  paymentMethodCurrencies   PaymentMethodCurrency[]
 }
 
 model CurrencyRate {

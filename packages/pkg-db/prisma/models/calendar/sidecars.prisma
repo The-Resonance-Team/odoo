@@ -1,0 +1,33 @@
+// Sidecar for `res_partner` columns declared by addon `calendar` (ADR 0006).
+model PartnerCalendar {
+  partnerId            BigInt    @id @map("partner_id")
+  partner              Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  calendarLastNotifAck DateTime? @map("calendar_last_notif_ack") @db.Timestamptz(6)
+}
+
+// Sidecar for `res_users` columns declared by addon `calendar` (ADR 0006).
+model UserCalendar {
+  userId            BigInt            @id @map("user_id")
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  primaryCalendarId BigInt?           @map("primary_calendar_id")
+  primaryCalendar   CalendarCalendar? @relation(fields: [primaryCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([primaryCalendarId])
+}
+
+// Sidecar for `res_users_settings` columns declared by addon `calendar` (ADR 0006).
+model UserSettingsCalendar {
+  userSettingsId         BigInt       @id @map("user_settings_id")
+  userSettings           UserSettings @relation(fields: [userSettingsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  calendarShowActivities Boolean?     @map("calendar_show_activities")
+}
+
+// Sidecar for `mail_activity` columns declared by addon `calendar` (ADR 0006).
+model MailActivityCalendar {
+  mailActivityId  BigInt         @id @map("mail_activity_id")
+  mailActivity    MailActivity   @relation(fields: [mailActivityId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  calendarEventId BigInt?        @map("calendar_event_id")
+  calendarEvent   CalendarEvent? @relation(fields: [calendarEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([calendarEventId])
+}

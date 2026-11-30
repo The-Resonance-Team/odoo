@@ -11,7 +11,7 @@ model UserApiKey {
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   scope          String? // ORM required, source DDL nullable
   expirationDate DateTime? @map("expiration_date") @db.Timestamptz(6)
-  index          String @db.VarChar(8) // CHECK (char_length(index) = 8) in the migration
+  index          String    @db.VarChar(8) // CHECK (char_length(index) = 8) in the migration
   key            String // password hash, never the token
   createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
 
@@ -48,6 +48,12 @@ model UserSettings {
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   embeddedActions UserSettingsEmbeddedAction[]
+
+  userSettingsVolumes           UserSettingsVolume[]
+  userSettingsMail              UserSettingsMail?
+  userSettingsCalendar          UserSettingsCalendar?
+  userSettingsGoogleCalendar    UserSettingsGoogleCalendar?
+  userSettingsMicrosoftCalendar UserSettingsMicrosoftCalendar?
 }
 
 // res.device.log: user_id is a plain integer in Odoo (no FK), so device history survives user deletion.

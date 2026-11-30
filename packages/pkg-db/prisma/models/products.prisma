@@ -217,6 +217,11 @@ model ProductVariant {
   hrExpenses HrExpense[]
   hrExpenseProductJobPositionLimits HrExpenseProductJobPositionLimit[]
 
+  eventEventTicketProductProducts EventEventTicketProductProduct[]
+  eventTypeTicketProductProducts EventTypeTicketProductProduct[]
+  eventEventTicketEventProducts EventEventTicketEventProduct[]
+  eventTypeTicketEventProducts EventTypeTicketEventProduct[]
+
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])
   @@index([baseUnitId])

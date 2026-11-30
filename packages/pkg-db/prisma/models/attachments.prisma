@@ -38,6 +38,9 @@ model Attachment {
   projectTasks ProjectTask[]
   hrEmployees HrEmployee[]
 
+  massMailingIrAttachmentses MassMailingIrAttachments[]
+  attachmentWebsite AttachmentWebsite?
+
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))
   @@index([storedFilename])

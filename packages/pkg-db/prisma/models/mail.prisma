@@ -93,6 +93,8 @@ model MailMessage {
 
   chatbotMessages ChatbotMessage[]
 
+  mailMessageMailTrackingMassMailing MailMessageMailTrackingMassMailing?
+
   @@index([authorId], map: "mail_message__author_id_index")
   @@index([subtypeId], map: "mail_message__subtype_id_index")
   @@index([messageId], map: "mail_message__message_id_index")
@@ -146,6 +148,9 @@ model MailMail {
   recipients    MailMailRecipient[]
   recipientsCc  MailMailRecipientCc[]
   notifications MailNotification[]
+
+  mailingTraces MailingTrace[]
+  mailMailMassMailing MailMailMassMailing?
 
   @@index([mailMessageId], map: "mail_mail__mail_message_id_index")
   @@index([fetchmailServerId])

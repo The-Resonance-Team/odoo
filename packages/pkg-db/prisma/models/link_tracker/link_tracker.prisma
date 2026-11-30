@@ -1,0 +1,58 @@
+// `link.tracker` (table `link_tracker`).
+model LinkTracker {
+  id                     BigInt                  @id @default(autoincrement())
+  campaignId             BigInt?                 @map("campaign_id")
+  campaign               UtmCampaign?            @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  count                  Int?
+  label                  String?
+  mediumId               BigInt?                 @map("medium_id")
+  medium                 UtmMedium?              @relation(fields: [mediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sourceId               BigInt?                 @map("source_id")
+  source                 UtmSource?              @relation(fields: [sourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  title                  String?
+  url                    String
+  createdAt              DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  linkTrackerClicks      LinkTrackerClick[]
+  linkTrackerCodes       LinkTrackerCode[]
+  cardCampaigns          CardCampaign[]
+  linkTrackerMassMailing LinkTrackerMassMailing?
+
+  @@index([campaignId])
+  @@index([mediumId])
+  @@index([sourceId])
+}
+
+// `link.tracker.click` (table `link_tracker_click`).
+model LinkTrackerClick {
+  id                          BigInt                       @id @default(autoincrement())
+  campaignId                  BigInt?                      @map("campaign_id")
+  campaign                    UtmCampaign?                 @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId                   BigInt?                      @map("country_id")
+  country                     Country?                     @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ip                          String?
+  linkId                      BigInt                       @map("link_id")
+  link                        LinkTracker                  @relation(fields: [linkId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  linkTrackerClickMassMailing LinkTrackerClickMassMailing?
+
+  @@index([campaignId])
+  @@index([countryId])
+  @@index([linkId])
+}
+
+// `link.tracker.code` (table `link_tracker_code`).
+model LinkTrackerCode {
+  id        BigInt      @id @default(autoincrement())
+  code      String
+  linkId    BigInt      @map("link_id")
+  link      LinkTracker @relation(fields: [linkId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([code], map: "link_tracker_code__code")
+  @@index([linkId])
+}

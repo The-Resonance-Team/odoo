@@ -1,0 +1,86 @@
+// `event.lead.request` (table `event_lead_request`).
+model EventLeadRequest {
+  id                             BigInt                          @id @default(autoincrement())
+  eventId                        BigInt                          @map("event_id")
+  event                          EventEvent                      @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  processedRegistrationId        Int?                            @map("processed_registration_id")
+
+  eventLeadRequestEventLeadRules EventLeadRequestEventLeadRule[]
+
+  @@unique([eventId], map: "event_lead_request__uniq_event")
+}
+
+// `event.lead.rule` (table `event_lead_rule`).
+model EventLeadRule {
+  id                             BigInt                          @id @default(autoincrement())
+  active                         Boolean?
+  companyId                      BigInt?                         @map("company_id")
+  company                        Company?                        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  eventId                        BigInt?                         @map("event_id")
+  event                          EventEvent?                     @relation(fields: [eventId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  eventRegistrationFilter        String?                         @map("event_registration_filter")
+  leadCreationBasis              String                          @map("lead_creation_basis") // closed selection, CHECK in the migration
+  leadCreationTrigger            String                          @map("lead_creation_trigger") // closed selection, CHECK in the migration
+  leadSalesTeamId                BigInt?                         @map("lead_sales_team_id")
+  leadSalesTeam                  SalesTeam?                      @relation(fields: [leadSalesTeamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  leadType                       String                          @map("lead_type") // closed selection, CHECK in the migration
+  leadUserId                     BigInt?                         @map("lead_user_id")
+  leadUser                       User?                           @relation(fields: [leadUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                           Json                             // translated
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  crmTagEventLeadRules           CrmTagEventLeadRule[]
+  eventLeadRequestEventLeadRules EventLeadRequestEventLeadRule[]
+  eventLeadRuleEventTypes        EventLeadRuleEventType[]
+  crmLeadEventCrms               CrmLeadEventCrm[]
+
+  @@index([companyId])
+  @@index([eventId])
+  @@index([leadSalesTeamId])
+  @@index([leadUserId])
+}
+
+// Odoo relation table `crm_lead_event_registration_rel` (crm_lead_id -> crm.lead, event_registration_id -> event.registration).
+model CrmLeadEventRegistration {
+  crmLeadId           BigInt            @map("crm_lead_id")
+  crmLead             CrmLead           @relation(fields: [crmLeadId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventRegistrationId BigInt            @map("event_registration_id")
+  eventRegistration   EventRegistration @relation(fields: [eventRegistrationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmLeadId, eventRegistrationId])
+  @@index([eventRegistrationId, crmLeadId])
+}
+
+// Odoo relation table `crm_tag_event_lead_rule_rel` (event_lead_rule_id -> event.lead.rule, crm_tag_id -> crm.tag).
+model CrmTagEventLeadRule {
+  eventLeadRuleId BigInt        @map("event_lead_rule_id")
+  eventLeadRule   EventLeadRule @relation(fields: [eventLeadRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTagId        BigInt        @map("crm_tag_id")
+  crmTag          CrmTag        @relation(fields: [crmTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventLeadRuleId, crmTagId])
+  @@index([crmTagId, eventLeadRuleId])
+}
+
+// Odoo relation table `event_lead_request_event_lead_rule_rel` (event_lead_request_id -> event.lead.request, event_lead_rule_id -> event.lead.rule).
+model EventLeadRequestEventLeadRule {
+  eventLeadRequestId BigInt           @map("event_lead_request_id")
+  eventLeadRequest   EventLeadRequest @relation(fields: [eventLeadRequestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventLeadRuleId    BigInt           @map("event_lead_rule_id")
+  eventLeadRule      EventLeadRule    @relation(fields: [eventLeadRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventLeadRequestId, eventLeadRuleId])
+  @@index([eventLeadRuleId, eventLeadRequestId])
+}
+
+// Odoo relation table `event_lead_rule_event_type_rel` (event_lead_rule_id -> event.lead.rule, event_type_id -> event.type).
+model EventLeadRuleEventType {
+  eventLeadRuleId BigInt        @map("event_lead_rule_id")
+  eventLeadRule   EventLeadRule @relation(fields: [eventLeadRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTypeId     BigInt        @map("event_type_id")
+  eventType       EventType     @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventLeadRuleId, eventTypeId])
+  @@index([eventTypeId, eventLeadRuleId])
+}

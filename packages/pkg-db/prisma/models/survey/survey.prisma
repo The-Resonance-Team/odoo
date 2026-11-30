@@ -1,0 +1,261 @@
+// `survey.question` (table `survey_question`).
+model SurveyQuestion {
+  id                                  BigInt                               @id @default(autoincrement())
+  answerDate                          DateTime?                            @db.Date @map("answer_date")
+  answerDatetime                      DateTime?                            @db.Timestamptz(6) @map("answer_datetime")
+  answerNumericalBox                  Float?                               @map("answer_numerical_box")
+  answerScore                         Float?                               @map("answer_score")
+  commentCountAsAnswer                Boolean?                             @map("comment_count_as_answer")
+  commentsAllowed                     Boolean?                             @map("comments_allowed")
+  commentsMessage                     Json?                                @map("comments_message") // translated
+  constrErrorMsg                      Json?                                @map("constr_error_msg") // translated
+  constrMandatory                     Boolean?                             @map("constr_mandatory")
+  description                         Json?                                 // translated
+  isPage                              Boolean?                             @map("is_page")
+  isScoredQuestion                    Boolean?                             @map("is_scored_question")
+  isTimeCustomized                    Boolean?                             @map("is_time_customized")
+  isTimeLimited                       Boolean?                             @map("is_time_limited")
+  matrixSubtype                       String?                              @map("matrix_subtype") // closed selection, CHECK in the migration
+  pageId                              BigInt?                              @map("page_id")
+  page                                SurveyQuestion?                      @relation("SurveyQuestion_pageId", fields: [pageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  questionPlaceholder                 Json?                                @map("question_placeholder") // translated
+  questionType                        String?                              @map("question_type") // closed selection, CHECK in the migration
+  randomQuestionsCount                Int?                                 @map("random_questions_count")
+  saveAsEmail                         Boolean?                             @map("save_as_email")
+  saveAsNickname                      Boolean?                             @map("save_as_nickname")
+  scaleMax                            Int?                                 @map("scale_max")
+  scaleMaxLabel                       Json?                                @map("scale_max_label") // translated
+  scaleMin                            Int?                                 @map("scale_min")
+  scaleMinLabel                       Json?                                @map("scale_min_label") // translated
+  sequence                            Int?
+  surveyId                            BigInt?                              @map("survey_id")
+  survey                              SurveySurvey?                        @relation("SurveyQuestion_surveyId", fields: [surveyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  timeLimit                           Int?                                 @map("time_limit")
+  title                               Json                                  // translated
+  validationEmail                     Boolean?                             @map("validation_email")
+  validationErrorMsg                  Json?                                @map("validation_error_msg") // translated
+  validationLengthMax                 Int?                                 @map("validation_length_max")
+  validationLengthMin                 Int?                                 @map("validation_length_min")
+  validationMaxDate                   DateTime?                            @db.Date @map("validation_max_date")
+  validationMaxDatetime               DateTime?                            @db.Timestamptz(6) @map("validation_max_datetime")
+  validationMaxFloatValue             Float?                               @map("validation_max_float_value")
+  validationMinDate                   DateTime?                            @db.Date @map("validation_min_date")
+  validationMinDatetime               DateTime?                            @db.Timestamptz(6) @map("validation_min_datetime")
+  validationMinFloatValue             Float?                               @map("validation_min_float_value")
+  validationRequired                  Boolean?                             @map("validation_required")
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  surveyQuestionPages                 SurveyQuestion[]                     @relation("SurveyQuestion_pageId")
+  surveyQuestionAnswerMatrixQuestions SurveyQuestionAnswer[]               @relation("SurveyQuestionAnswer_matrixQuestionId")
+  surveyQuestionAnswerQuestions       SurveyQuestionAnswer[]               @relation("SurveyQuestionAnswer_questionId")
+  surveySurveySessionQuestions        SurveySurvey[]                       @relation("SurveySurvey_sessionQuestionId")
+  surveyUserInputs                    SurveyUserInput[]
+  surveyUserInputLines                SurveyUserInputLine[]
+  surveyQuestionSurveyQuestionAnswers SurveyQuestionSurveyQuestionAnswer[]
+  surveyQuestionSurveyUserInputs      SurveyQuestionSurveyUserInput[]
+
+  @@index([pageId])
+  @@index([surveyId])
+}
+
+// `survey.question.answer` (table `survey_question_answer`).
+model SurveyQuestionAnswer {
+  id                                  BigInt                               @id @default(autoincrement())
+  answerScore                         Float?                               @map("answer_score")
+  isCorrect                           Boolean?                             @map("is_correct")
+  matrixQuestionId                    BigInt?                              @map("matrix_question_id")
+  matrixQuestion                      SurveyQuestion?                      @relation("SurveyQuestionAnswer_matrixQuestionId", fields: [matrixQuestionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  questionId                          BigInt?                              @map("question_id")
+  question                            SurveyQuestion?                      @relation("SurveyQuestionAnswer_questionId", fields: [questionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                            Int?
+  value                               Json?                                 // translated
+  valueImageFilename                  String?                              @map("value_image_filename")
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  surveyUserInputLineMatrixRows       SurveyUserInputLine[]                @relation("SurveyUserInputLine_matrixRowId")
+  surveyUserInputLineSuggestedAnswers SurveyUserInputLine[]                @relation("SurveyUserInputLine_suggestedAnswerId")
+  surveyQuestionSurveyQuestionAnswers SurveyQuestionSurveyQuestionAnswer[]
+  surveyQuestionAnswerSurveyCrm       SurveyQuestionAnswerSurveyCrm?
+
+  @@index([matrixQuestionId])
+  @@index([questionId])
+}
+
+// `survey.survey` (table `survey_survey`).
+model SurveySurvey {
+  id                          BigInt                    @id @default(autoincrement())
+  accessMode                  String                    @map("access_mode") // closed selection, CHECK in the migration
+  accessToken                 String?                   @map("access_token")
+  active                      Boolean?
+  attemptsLimit               Int?                      @map("attempts_limit")
+  backgroundImageFilename     String?                   @map("background_image_filename")
+  certification               Boolean?
+  certificationBadgeId        BigInt?                   @map("certification_badge_id")
+  certificationBadge          GamificationBadge?        @relation(fields: [certificationBadgeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  certificationGiveBadge      Boolean?                  @map("certification_give_badge")
+  certificationMailTemplateId BigInt?                   @map("certification_mail_template_id")
+  certificationMailTemplate   MailTemplate?             @relation(fields: [certificationMailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  certificationReportLayout   String?                   @map("certification_report_layout") // closed selection, CHECK in the migration
+  color                       Int?
+  description                 Json?                      // translated
+  descriptionDone             Json?                     @map("description_done") // translated
+  isAttemptsLimited           Boolean?                  @map("is_attempts_limited")
+  isTimeLimited               Boolean?                  @map("is_time_limited")
+  progressionMode             String?                   @map("progression_mode") // closed selection, CHECK in the migration
+  questionsLayout             String                    @map("questions_layout") // closed selection, CHECK in the migration
+  questionsSelection          String                    @map("questions_selection") // closed selection, CHECK in the migration
+  scoringSuccessMin           Float?                    @map("scoring_success_min")
+  scoringType                 String                    @map("scoring_type") // closed selection, CHECK in the migration
+  sessionCode                 String?                   @map("session_code")
+  sessionQuestionCanAnswer    Boolean?                  @map("session_question_can_answer")
+  sessionQuestionId           BigInt?                   @map("session_question_id")
+  sessionQuestion             SurveyQuestion?           @relation("SurveySurvey_sessionQuestionId", fields: [sessionQuestionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sessionQuestionStartTime    DateTime?                 @db.Timestamptz(6) @map("session_question_start_time")
+  sessionSpeedRating          Boolean?                  @map("session_speed_rating")
+  sessionSpeedRatingTimeLimit Int?                      @map("session_speed_rating_time_limit")
+  sessionStartTime            DateTime?                 @db.Timestamptz(6) @map("session_start_time")
+  sessionState                String?                   @map("session_state") // closed selection, CHECK in the migration
+  surveyType                  String                    @map("survey_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  timeLimit                   Float?                    @map("time_limit")
+  title                       Json                       // translated
+  userId                      BigInt?                   @map("user_id")
+  user                        User?                     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  usersCanGoBack              Boolean?                  @map("users_can_go_back")
+  usersLoginRequired          Boolean?                  @map("users_login_required")
+  createdAt                   DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  surveyQuestionSurveys       SurveyQuestion[]          @relation("SurveyQuestion_surveyId")
+  surveyUserInputs            SurveyUserInput[]
+  surveyUserInputLines        SurveyUserInputLine[]
+  resLangSurveySurveys        ResLangSurveySurvey[]
+  resUsersSurveySurveys       ResUsersSurveySurvey[]
+  gamificationBadgeSurveys    GamificationBadgeSurvey[]
+  surveySurveySurveyCrm       SurveySurveySurveyCrm?
+
+  @@unique([accessToken], map: "survey_survey__access_token_unique")
+  @@unique([sessionCode], map: "survey_survey__session_code_unique")
+  @@unique([certificationBadgeId], map: "survey_survey__badge_uniq")
+  @@index([certificationMailTemplateId])
+  @@index([sessionQuestionId])
+  @@index([userId])
+}
+
+// `survey.user_input` (table `survey_user_input`).
+model SurveyUserInput {
+  id                             BigInt                          @id @default(autoincrement())
+  accessToken                    String                          @map("access_token")
+  deadline                       DateTime?                       @db.Timestamptz(6)
+  email                          String?
+  endDatetime                    DateTime?                       @db.Timestamptz(6) @map("end_datetime")
+  inviteToken                    String?                         @map("invite_token")
+  isSessionAnswer                Boolean?                        @map("is_session_answer")
+  langId                         BigInt?                         @map("lang_id")
+  lang                           Language?                       @relation(fields: [langId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lastDisplayedPageId            BigInt?                         @map("last_displayed_page_id")
+  lastDisplayedPage              SurveyQuestion?                 @relation(fields: [lastDisplayedPageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  nickname                       String?
+  partnerId                      BigInt?                         @map("partner_id")
+  partner                        Partner?                        @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  scoringPercentage              Float?                          @map("scoring_percentage")
+  scoringSuccess                 Boolean?                        @map("scoring_success")
+  scoringTotal                   Decimal?                        @db.Decimal @map("scoring_total")
+  startDatetime                  DateTime?                       @db.Timestamptz(6) @map("start_datetime")
+  state                          String?                          // closed selection, CHECK in the migration
+  surveyFirstSubmitted           Boolean?                        @map("survey_first_submitted")
+  surveyId                       BigInt                          @map("survey_id")
+  survey                         SurveySurvey                    @relation(fields: [surveyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  testEntry                      Boolean?                        @map("test_entry")
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  surveyUserInputLines           SurveyUserInputLine[]
+  surveyQuestionSurveyUserInputs SurveyQuestionSurveyUserInput[]
+  surveyUserInputSurveyCrm       SurveyUserInputSurveyCrm?
+
+  @@unique([accessToken], map: "survey_user_input__unique_token")
+  @@index([langId])
+  @@index([lastDisplayedPageId])
+  @@index([partnerId])
+  @@index([surveyId])
+}
+
+// `survey.user_input.line` (table `survey_user_input_line`).
+model SurveyUserInputLine {
+  id                BigInt                @id @default(autoincrement())
+  answerIsCorrect   Boolean?              @map("answer_is_correct")
+  answerScore       Float?                @map("answer_score")
+  answerType        String?               @map("answer_type") // closed selection, CHECK in the migration
+  matrixRowId       BigInt?               @map("matrix_row_id")
+  matrixRow         SurveyQuestionAnswer? @relation("SurveyUserInputLine_matrixRowId", fields: [matrixRowId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  questionId        BigInt                @map("question_id")
+  question          SurveyQuestion        @relation(fields: [questionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  questionSequence  Int?                  @map("question_sequence")
+  skipped           Boolean?
+  suggestedAnswerId BigInt?               @map("suggested_answer_id")
+  suggestedAnswer   SurveyQuestionAnswer? @relation("SurveyUserInputLine_suggestedAnswerId", fields: [suggestedAnswerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  surveyId          BigInt?               @map("survey_id")
+  survey            SurveySurvey?         @relation(fields: [surveyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userInputId       BigInt                @map("user_input_id")
+  userInput         SurveyUserInput       @relation(fields: [userInputId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  valueCharBox      String?               @map("value_char_box")
+  valueDate         DateTime?             @db.Date @map("value_date")
+  valueDatetime     DateTime?             @db.Timestamptz(6) @map("value_datetime")
+  valueNumericalBox Float?                @map("value_numerical_box")
+  valueScale        Int?                  @map("value_scale")
+  valueTextBox      String?               @map("value_text_box")
+  createdAt         DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  @@index([matrixRowId])
+  @@index([questionId])
+  @@index([suggestedAnswerId])
+  @@index([surveyId])
+  @@index([userInputId])
+}
+
+// Odoo relation table `res_lang_survey_survey_rel` (survey_survey_id -> survey.survey, res_lang_id -> res.lang).
+model ResLangSurveySurvey {
+  surveySurveyId BigInt       @map("survey_survey_id")
+  surveySurvey   SurveySurvey @relation(fields: [surveySurveyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resLangId      BigInt       @map("res_lang_id")
+  resLang        Language     @relation(fields: [resLangId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([surveySurveyId, resLangId])
+  @@index([resLangId, surveySurveyId])
+}
+
+// Odoo relation table `res_users_survey_survey_rel` (survey_survey_id -> survey.survey, res_users_id -> res.users).
+model ResUsersSurveySurvey {
+  surveySurveyId BigInt       @map("survey_survey_id")
+  surveySurvey   SurveySurvey @relation(fields: [surveySurveyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId     BigInt       @map("res_users_id")
+  resUsers       User         @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([surveySurveyId, resUsersId])
+  @@index([resUsersId, surveySurveyId])
+}
+
+// Odoo relation table `survey_question_survey_question_answer_rel` (survey_question_id -> survey.question, survey_question_answer_id -> survey.question.answer).
+model SurveyQuestionSurveyQuestionAnswer {
+  surveyQuestionId       BigInt               @map("survey_question_id")
+  surveyQuestion         SurveyQuestion       @relation(fields: [surveyQuestionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  surveyQuestionAnswerId BigInt               @map("survey_question_answer_id")
+  surveyQuestionAnswer   SurveyQuestionAnswer @relation(fields: [surveyQuestionAnswerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([surveyQuestionId, surveyQuestionAnswerId])
+  @@index([surveyQuestionAnswerId, surveyQuestionId])
+}
+
+// Odoo relation table `survey_question_survey_user_input_rel` (survey_user_input_id -> survey.user_input, survey_question_id -> survey.question).
+model SurveyQuestionSurveyUserInput {
+  surveyUserInputId BigInt          @map("survey_user_input_id")
+  surveyUserInput   SurveyUserInput @relation(fields: [surveyUserInputId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  surveyQuestionId  BigInt          @map("survey_question_id")
+  surveyQuestion    SurveyQuestion  @relation(fields: [surveyQuestionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([surveyUserInputId, surveyQuestionId])
+  @@index([surveyQuestionId, surveyUserInputId])
+}

@@ -28,6 +28,10 @@ model SalesTeam {
   chatbotScriptStepCrmLivechats ChatbotScriptStepCrmLivechat[]
   salesTeamCrm SalesTeamCrm?
 
+  eventLeadRules EventLeadRule[]
+  websiteWebsiteCrms WebsiteWebsiteCrm[]
+  surveySurveySurveyCrms SurveySurveySurveyCrm[]
+
   @@index([companyId], map: "crm_team__company_id_index")
   @@index([userId])
 }
@@ -56,6 +60,8 @@ model CrmTag {
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   crmLeadTags CrmLeadTag[]
+
+  crmTagEventLeadRules CrmTagEventLeadRule[]
 }
 
 model TeamFavoriteUser {

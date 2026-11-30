@@ -494,6 +494,111 @@
     "stock_fleet": {
       "tier": 9,
       "depends": ["stock", "fleet"]
+    },
+    "event": {
+      "tier": 8,
+      "depends": ["barcodes", "base_setup", "digest", "mail", "phone_validation", "portal", "utm"]
+    },
+    "event_booth": {
+      "tier": 9,
+      "depends": ["event"]
+    },
+    "event_crm": {
+      "tier": 9,
+      "depends": ["event", "crm"]
+    },
+    "event_product": {
+      "tier": 9,
+      "depends": ["event", "product", "account"]
+    },
+    "link_tracker": {
+      "tier": 5,
+      "depends": ["utm", "mail"]
+    },
+    "mail_tracking_mass_mailing": {
+      "tier": 9,
+      "depends": ["mail_tracking", "mass_mailing"]
+    },
+    "mass_mailing": {
+      "tier": 8,
+      "depends": [
+        "contacts",
+        "mail",
+        "html_builder",
+        "utm",
+        "link_tracker",
+        "social_media",
+        "web_tour",
+        "digest"
+      ]
+    },
+    "html_builder": {
+      "tier": 4,
+      "depends": ["html_editor"]
+    },
+    "social_media": {
+      "tier": 1,
+      "depends": ["base"]
+    },
+    "marketing_card": {
+      "tier": 9,
+      "depends": ["link_tracker", "mass_mailing", "website", "base_report_wkhtmltox"]
+    },
+    "website": {
+      "tier": 8,
+      "depends": [
+        "digest",
+        "web",
+        "html_editor",
+        "http_routing",
+        "portal",
+        "social_media",
+        "auth_signup",
+        "mail",
+        "google_recaptcha",
+        "utm",
+        "html_builder"
+      ]
+    },
+    "google_recaptcha": {
+      "tier": 3,
+      "depends": ["base_setup"]
+    },
+    "mass_mailing_crm": {
+      "tier": 9,
+      "depends": ["crm", "mass_mailing"]
+    },
+    "mass_mailing_sms": {
+      "tier": 9,
+      "depends": ["portal", "mass_mailing", "sms"]
+    },
+    "survey": {
+      "tier": 8,
+      "depends": ["auth_signup", "http_routing", "mail", "web_tour", "gamification", "digest"]
+    },
+    "survey_crm": {
+      "tier": 9,
+      "depends": ["survey", "crm"]
+    },
+    "website_address_autocomplete": {
+      "tier": 9,
+      "depends": ["website", "google_address_autocomplete"]
+    },
+    "website_crm": {
+      "tier": 9,
+      "depends": ["website", "crm"]
+    },
+    "website_livechat": {
+      "tier": 9,
+      "depends": ["website", "im_livechat"]
+    },
+    "website_partner": {
+      "tier": 9,
+      "depends": ["website"]
+    },
+    "website_project": {
+      "tier": 9,
+      "depends": ["website", "project"]
     }
   }
 }

@@ -180,6 +180,12 @@ model Company {
   companyHrTimesheet CompanyHrTimesheet?
   companyLunch CompanyLunch?
 
+  eventEvents EventEvent[]
+  eventRegistrations EventRegistration[]
+  eventLeadRules EventLeadRule[]
+  companySocialMedia CompanySocialMedia?
+  companyWebsite CompanyWebsite?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -344,6 +350,15 @@ model Partner {
   stockPickingBatchStockFleets StockPickingBatchStockFleet[]
   hrJobHrRecruitments HrJobHrRecruitment[]
 
+  eventEventAddresses EventEvent[] @relation("EventEvent_addressId")
+  eventEventOrganizers EventEvent[] @relation("EventEvent_organizerId")
+  eventRegistrations EventRegistration[]
+  eventBooths EventBooth[]
+  surveyUserInputs SurveyUserInput[]
+  websiteVisitors WebsiteVisitor[]
+  mailingContacts MailingContact[]
+  partnerWebsitePartner PartnerWebsitePartner?
+
   @@index([companyId])
   @@index([parentId])
   @@index([commercialPartnerId])
@@ -368,6 +383,8 @@ model PartnerCategory {
 
   accountAnalyticDistributionModels AccountAnalyticDistributionModel[]
   accountCashRoundingPartnerCategories AccountCashRoundingPartnerCategory[]
+
+  mailingContactResPartnerCategories MailingContactResPartnerCategory[]
 
   @@index([parentId])
   @@index([parentPath])

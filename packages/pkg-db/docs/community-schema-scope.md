@@ -166,7 +166,12 @@ Slice S7 (people, projects, operations: `fleet`, `gamification`, `lunch`, `hr`, 
 `hr_skills`, `hr_work_entry`, `hr_timesheet` and 9 small addons) maps storage for 109 more tables and 42 sidecar tables.
 The 17 tables of the tier 10 and above addons (`hr_holidays`, `hr_attendance`, `pos_hr`, `sale_timesheet`), 1 FK-dependent
 join table and 2 tables the live capture does not have are not mapped. See
-`packages/pkg-db/docs/schema-people-project-operations-map.md`. Slices S8 to S10 are not mapped yet.
+`packages/pkg-db/docs/schema-people-project-operations-map.md`. 
+Slice S8 (website, marketing, events: `link_tracker`, `event`, `mass_mailing`, `survey`, `website`, `event_booth`, `event_crm`,
+`event_product`, `marketing_card` and 10 small addons) maps storage for 76 more tables and 44 sidecar tables. The 84 tables
+of the tier 10 and above addons (`website_sale`, `website_slides`, `website_forum`, `website_blog`, `website_event_track`,
+`pos_self_order`) are not mapped. No S8 table is tax-blocked. See `packages/pkg-db/docs/schema-website-marketing-events-map.md`.
+Slices S9 and S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

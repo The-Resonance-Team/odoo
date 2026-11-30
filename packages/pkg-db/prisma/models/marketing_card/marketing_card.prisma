@@ -1,0 +1,106 @@
+// `card.campaign` (table `card_campaign`).
+model CardCampaign {
+  id                           BigInt                        @id @default(autoincrement())
+  active                       Boolean?
+  cardTemplateId               BigInt                        @map("card_template_id")
+  cardTemplate                 CardTemplate                  @relation(fields: [cardTemplateId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  contentButton                String?                       @map("content_button")
+  contentHeader                Json?                         @map("content_header") // translated
+  contentHeaderColor           String?                       @map("content_header_color")
+  contentHeaderDyn             Boolean?                      @map("content_header_dyn")
+  contentHeaderPath            String?                       @map("content_header_path")
+  contentImage1Path            String?                       @map("content_image1_path")
+  contentImage2Path            String?                       @map("content_image2_path")
+  contentSection               Json?                         @map("content_section") // translated
+  contentSectionDyn            Boolean?                      @map("content_section_dyn")
+  contentSectionPath           String?                       @map("content_section_path")
+  contentSubHeader             Json?                         @map("content_sub_header") // translated
+  contentSubHeaderColor        String?                       @map("content_sub_header_color")
+  contentSubHeaderDyn          Boolean?                      @map("content_sub_header_dyn")
+  contentSubHeaderPath         String?                       @map("content_sub_header_path")
+  contentSubSection1           Json?                         @map("content_sub_section_1") // translated
+  contentSubSection1Dyn        Boolean?                      @map("content_sub_section1_dyn")
+  contentSubSection1Path       String?                       @map("content_sub_section1_path")
+  contentSubSection2           Json?                         @map("content_sub_section_2") // translated
+  contentSubSection2Dyn        Boolean?                      @map("content_sub_section2_dyn")
+  contentSubSection2Path       String?                       @map("content_sub_section2_path")
+  imagePreview                 Bytes?                        @map("image_preview")
+  linkTrackerId                BigInt?                       @map("link_tracker_id")
+  linkTracker                  LinkTracker?                  @relation(fields: [linkTrackerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                         String
+  postSuggestion               String?                       @map("post_suggestion")
+  previewRecordRef             String                        @map("preview_record_ref")
+  requestDescription           Json?                         @map("request_description") // translated
+  requestTitle                 Json?                         @map("request_title") // translated
+  resModel                     String                        @map("res_model") // open selection (extended by selection_add, or values built in code): no CHECK
+  rewardMessage                Json?                         @map("reward_message") // translated
+  rewardTargetUrl              String?                       @map("reward_target_url")
+  targetUrl                    String?                       @map("target_url")
+  userId                       BigInt?                       @map("user_id")
+  user                         User?                         @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  cardCards                    CardCard[]
+  cardCampaignCardCampaignTags CardCampaignCardCampaignTag[]
+  mailingMailingMarketingCards MailingMailingMarketingCard[]
+
+  @@index([cardTemplateId])
+  @@index([linkTrackerId])
+  @@index([userId])
+}
+
+// `card.campaign.tag` (table `card_campaign_tag`).
+model CardCampaignTag {
+  id                           BigInt                        @id @default(autoincrement())
+  color                        Int?
+  name                         String
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  cardCampaignCardCampaignTags CardCampaignCardCampaignTag[]
+
+  @@unique([name], map: "card_campaign_tag__name_uniq")
+}
+
+// `card.card` (table `card_card`).
+model CardCard {
+  id           BigInt       @id @default(autoincrement())
+  active       Boolean?
+  campaignId   BigInt       @map("campaign_id")
+  campaign     CardCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lang         String        // open selection (extended by selection_add, or values built in code): no CHECK
+  requiresSync Boolean?     @map("requires_sync")
+  resId        BigInt       @map("res_id") // polymorphic id, no FK
+  shareStatus  String?      @map("share_status") // closed selection, CHECK in the migration
+  createdAt    DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([campaignId, lang, resId], map: "card_card__campaign_record_lang_unique")
+}
+
+// `card.template` (table `card_template`).
+model CardTemplate {
+  id                 BigInt         @id @default(autoincrement())
+  body               String?
+  name               Json            // translated
+  primaryColor       String         @map("primary_color")
+  primaryTextColor   String         @map("primary_text_color")
+  secondaryColor     String         @map("secondary_color")
+  secondaryTextColor String         @map("secondary_text_color")
+  createdAt          DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  cardCampaigns      CardCampaign[]
+}
+
+// Odoo relation table `card_campaign_card_campaign_tag_rel` (card_campaign_id -> card.campaign, card_campaign_tag_id -> card.campaign.tag).
+model CardCampaignCardCampaignTag {
+  cardCampaignId    BigInt          @map("card_campaign_id")
+  cardCampaign      CardCampaign    @relation(fields: [cardCampaignId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  cardCampaignTagId BigInt          @map("card_campaign_tag_id")
+  cardCampaignTag   CardCampaignTag @relation(fields: [cardCampaignTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([cardCampaignId, cardCampaignTagId])
+  @@index([cardCampaignTagId, cardCampaignId])
+}

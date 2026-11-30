@@ -78,6 +78,8 @@ model DiscussChannel {
   gamificationChallenges GamificationChallenge[]
   discussChannelHrDepartments DiscussChannelHrDepartment[]
 
+  discussChannelWebsiteLivechat DiscussChannelWebsiteLivechat?
+
   @@unique([fromMessageId], map: "discuss_channel__from_message_id_unique")
   @@unique([memberIndices], where: raw("channel_type = 'chat'"), map: "discuss_channel__member_indices_unique")
   @@unique([uuid], map: "discuss_channel__uuid_unique")
@@ -335,6 +337,8 @@ model MailBlacklist {
   email     String
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailBlacklistMassMailing MailBlacklistMassMailing?
 
   @@unique([email], map: "mail_blacklist__unique_email")
 }
@@ -669,6 +673,8 @@ model MailTemplate {
   gamificationChallenges GamificationChallenge[]
   hrApplicantRefuseReasons HrApplicantRefuseReason[]
   hrRecruitmentStages HrRecruitmentStage[]
+
+  surveySurveys SurveySurvey[]
 
   @@index([mailServerId])
   @@index([model])

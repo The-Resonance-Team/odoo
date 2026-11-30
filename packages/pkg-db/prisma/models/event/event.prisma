@@ -1,0 +1,420 @@
+// `event.event` (table `event_event`).
+model EventEvent {
+  id                               BigInt                    @id @default(autoincrement())
+  active                           Boolean?
+  addressId                        BigInt?                   @map("address_id")
+  address                          Partner?                  @relation("EventEvent_addressId", fields: [addressId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  badgeFormat                      String                    @map("badge_format") // closed selection, CHECK in the migration
+  companyId                        BigInt?                   @map("company_id")
+  company                          Company?                  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId                        BigInt?                   @map("country_id")
+  country                          Country?                  @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateBegin                        DateTime                  @db.Timestamptz(6) @map("date_begin")
+  dateEnd                          DateTime                  @db.Timestamptz(6) @map("date_end")
+  dateTz                           String                    @map("date_tz") // open selection (extended by selection_add, or values built in code): no CHECK
+  description                      Json?                      // translated
+  eventTypeId                      BigInt?                   @map("event_type_id")
+  eventType                        EventType?                @relation(fields: [eventTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  eventUrl                         String?                   @map("event_url")
+  isMultiSlots                     Boolean?                  @map("is_multi_slots")
+  kanbanState                      String?                   @map("kanban_state") // closed selection, CHECK in the migration
+  lang                             String?                    // open selection (extended by selection_add, or values built in code): no CHECK
+  name                             Json                       // translated
+  note                             String?
+  organizerId                      BigInt?                   @map("organizer_id")
+  organizer                        Partner?                  @relation("EventEvent_organizerId", fields: [organizerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  registrationPropertiesDefinition Json?                     @map("registration_properties_definition")
+  seatsLimited                     Boolean                   @map("seats_limited")
+  seatsMax                         Int?                      @map("seats_max")
+  stageId                          BigInt?                   @map("stage_id")
+  stage                            EventStage?               @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  ticketInstructions               Json?                     @map("ticket_instructions") // translated
+  userId                           BigInt?                   @map("user_id")
+  user                             User?                     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                        DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  eventEventTickets                EventEventTicket[]
+  eventMails                       EventMail[]
+  eventRegistrations               EventRegistration[]
+  eventSlots                       EventSlot[]
+  eventBooths                      EventBooth[]
+  eventLeadRequests                EventLeadRequest[]
+  eventLeadRules                   EventLeadRule[]
+  eventEventEventQuestions         EventEventEventQuestion[]
+  eventEventEventTags              EventEventEventTag[]
+  crmLeadEventCrms                 CrmLeadEventCrm[]
+  eventEventWebsite                EventEventWebsite?
+
+  @@index([addressId])
+  @@index([companyId])
+  @@index([countryId])
+  @@index([eventTypeId])
+  @@index([organizerId])
+  @@index([stageId])
+  @@index([userId])
+}
+
+// `event.event.ticket` (table `event_event_ticket`).
+model EventEventTicket {
+  id                              BigInt                           @id @default(autoincrement())
+  color                           String?
+  endSaleDatetime                 DateTime?                        @db.Timestamptz(6) @map("end_sale_datetime")
+  entryLimit                      Int?                             @map("entry_limit")
+  eventId                         BigInt                           @map("event_id")
+  event                           EventEvent                       @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTypeId                     BigInt?                          @map("event_type_id")
+  eventType                       EventType?                       @relation(fields: [eventTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  limitMaxPerOrder                Int?                             @map("limit_max_per_order")
+  startSaleDatetime               DateTime?                        @db.Timestamptz(6) @map("start_sale_datetime")
+  sequence                        Int?
+  seatsMax                        Int?                             @map("seats_max")
+  name                            Json                              // translated
+  description                     Json?                             // translated
+  seatsLimited                    Boolean?                         @map("seats_limited")
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  eventRegistrations              EventRegistration[]
+  eventEventTicketProductProducts EventEventTicketProductProduct[]
+  eventEventTicketEventProduct    EventEventTicketEventProduct?
+
+  @@index([eventId])
+  @@index([eventTypeId])
+}
+
+// `event.mail` (table `event_mail`).
+model EventMail {
+  id                     BigInt                  @id @default(autoincrement())
+  errorDatetime          DateTime?               @db.Timestamptz(6) @map("error_datetime")
+  eventId                BigInt                  @map("event_id")
+  event                  EventEvent              @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  intervalNbr            Int?                    @map("interval_nbr")
+  intervalType           String                  @map("interval_type") // closed selection, CHECK in the migration
+  intervalUnit           String                  @map("interval_unit") // closed selection, CHECK in the migration
+  lastRegistrationId     BigInt?                 @map("last_registration_id")
+  lastRegistration       EventRegistration?      @relation(fields: [lastRegistrationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mailCountDone          Int?                    @map("mail_count_done")
+  mailDone               Boolean?                @map("mail_done")
+  scheduledDate          DateTime?               @db.Timestamptz(6) @map("scheduled_date")
+  sequence               Int?
+  templateRef            String                  @map("template_ref")
+  createdAt              DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  eventMailRegistrations EventMailRegistration[]
+  eventMailSlots         EventMailSlot[]
+
+  @@index([eventId])
+  @@index([lastRegistrationId])
+}
+
+// `event.mail.registration` (table `event_mail_registration`).
+model EventMailRegistration {
+  id             BigInt            @id @default(autoincrement())
+  mailSent       Boolean?          @map("mail_sent")
+  registrationId BigInt            @map("registration_id")
+  registration   EventRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  scheduledDate  DateTime?         @db.Timestamptz(6) @map("scheduled_date")
+  schedulerId    BigInt            @map("scheduler_id")
+  scheduler      EventMail         @relation(fields: [schedulerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt      DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  @@index([registrationId])
+  @@index([schedulerId])
+}
+
+// `event.mail.slot` (table `event_mail_slot`).
+model EventMailSlot {
+  id                 BigInt             @id @default(autoincrement())
+  eventSlotId        BigInt             @map("event_slot_id")
+  eventSlot          EventSlot          @relation(fields: [eventSlotId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lastRegistrationId BigInt?            @map("last_registration_id")
+  lastRegistration   EventRegistration? @relation(fields: [lastRegistrationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mailCountDone      Int?               @map("mail_count_done")
+  mailDone           Boolean?           @map("mail_done")
+  scheduledDate      DateTime?          @db.Timestamptz(6) @map("scheduled_date")
+  schedulerId        BigInt             @map("scheduler_id")
+  scheduler          EventMail          @relation(fields: [schedulerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt          DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([eventSlotId])
+  @@index([lastRegistrationId])
+  @@index([schedulerId])
+}
+
+// `event.question` (table `event_question`).
+model EventQuestion {
+  id                       BigInt                    @id @default(autoincrement())
+  active                   Boolean?
+  isDefault                Boolean?                  @map("is_default")
+  isMandatoryAnswer        Boolean?                  @map("is_mandatory_answer")
+  isReusable               Boolean?                  @map("is_reusable")
+  oncePerOrder             Boolean?                  @map("once_per_order")
+  questionType             String                    @map("question_type") // closed selection, CHECK in the migration
+  sequence                 Int?
+  title                    Json                       // translated
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  eventQuestionAnswers     EventQuestionAnswer[]
+  eventRegistrationAnswers EventRegistrationAnswer[]
+  eventEventEventQuestions EventEventEventQuestion[]
+  eventQuestionEventTypes  EventQuestionEventType[]
+}
+
+// `event.question.answer` (table `event_question_answer`).
+model EventQuestionAnswer {
+  id                       BigInt                    @id @default(autoincrement())
+  name                     Json                       // translated
+  questionId               BigInt                    @map("question_id")
+  question                 EventQuestion             @relation(fields: [questionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                 Int?
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  eventRegistrationAnswers EventRegistrationAnswer[]
+
+  @@index([questionId])
+}
+
+// `event.registration` (table `event_registration`).
+model EventRegistration {
+  id                                 BigInt                         @id @default(autoincrement())
+  active                             Boolean?
+  barcode                            String?
+  companyId                          BigInt?                        @map("company_id")
+  company                            Company?                       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyName                        String?                        @map("company_name")
+  dateClosed                         DateTime?                      @db.Timestamptz(6) @map("date_closed")
+  email                              String?
+  eventBeginDate                     DateTime?                      @db.Timestamptz(6) @map("event_begin_date")
+  eventId                            BigInt                         @map("event_id")
+  event                              EventEvent                     @relation(fields: [eventId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  eventSlotId                        BigInt?                        @map("event_slot_id")
+  eventSlot                          EventSlot?                     @relation(fields: [eventSlotId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  eventTicketId                      BigInt?                        @map("event_ticket_id")
+  eventTicket                        EventEventTicket?              @relation(fields: [eventTicketId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  mainRegistrationId                 BigInt?                        @map("main_registration_id")
+  mainRegistration                   EventRegistration?             @relation("EventRegistration_mainRegistrationId", fields: [mainRegistrationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                               String?
+  partnerId                          BigInt?                        @map("partner_id")
+  partner                            Partner?                       @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  phone                              String?
+  registrationProperties             Json?                          @map("registration_properties")
+  state                              String?                         // closed selection, CHECK in the migration
+  utmCampaignId                      BigInt?                        @map("utm_campaign_id")
+  utmCampaign                        UtmCampaign?                   @relation(fields: [utmCampaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  utmMediumId                        BigInt?                        @map("utm_medium_id")
+  utmMedium                          UtmMedium?                     @relation(fields: [utmMediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  utmSourceId                        BigInt?                        @map("utm_source_id")
+  utmSource                          UtmSource?                     @relation(fields: [utmSourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                          DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                      @map("updated_at") @db.Timestamptz(6)
+
+  eventMails                         EventMail[]
+  eventMailRegistrations             EventMailRegistration[]
+  eventMailSlots                     EventMailSlot[]
+  eventRegistrationMainRegistrations EventRegistration[]            @relation("EventRegistration_mainRegistrationId")
+  eventRegistrationAnswers           EventRegistrationAnswer[]
+  crmLeadEventRegistrations          CrmLeadEventRegistration[]
+  eventRegistrationEventProduct      EventRegistrationEventProduct?
+
+  @@unique([barcode], map: "event_registration__barcode_event_uniq")
+  @@index([companyId])
+  @@index([eventId])
+  @@index([eventSlotId])
+  @@index([eventTicketId])
+  @@index([mainRegistrationId])
+  @@index([partnerId])
+  @@index([utmCampaignId])
+  @@index([utmMediumId])
+  @@index([utmSourceId])
+}
+
+// `event.registration.answer` (table `event_registration_answer`).
+model EventRegistrationAnswer {
+  id             BigInt               @id @default(autoincrement())
+  questionId     BigInt               @map("question_id")
+  question       EventQuestion        @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  registrationId BigInt               @map("registration_id")
+  registration   EventRegistration    @relation(fields: [registrationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  valueAnswerId  BigInt?              @map("value_answer_id")
+  valueAnswer    EventQuestionAnswer? @relation(fields: [valueAnswerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  valueTextBox   String?              @map("value_text_box")
+  createdAt      DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  @@index([questionId])
+  @@index([registrationId])
+  @@index([valueAnswerId])
+}
+
+// `event.slot` (table `event_slot`).
+model EventSlot {
+  id                 BigInt              @id @default(autoincrement())
+  color              Int?
+  date               DateTime            @db.Date
+  endDatetime        DateTime?           @db.Timestamptz(6) @map("end_datetime")
+  endHour            Float               @map("end_hour")
+  eventId            BigInt              @map("event_id")
+  event              EventEvent          @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  startDatetime      DateTime?           @db.Timestamptz(6) @map("start_datetime")
+  startHour          Float               @map("start_hour")
+  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  eventMailSlots     EventMailSlot[]
+  eventRegistrations EventRegistration[]
+
+  @@index([eventId])
+}
+
+// `event.stage` (table `event_stage`).
+model EventStage {
+  id          BigInt       @id @default(autoincrement())
+  description Json?         // translated
+  fold        Boolean?
+  name        Json          // translated
+  pipeEnd     Boolean?     @map("pipe_end")
+  sequence    Int?
+  createdAt   DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  eventEvents EventEvent[]
+}
+
+// `event.tag` (table `event_tag`).
+model EventTag {
+  id                  BigInt               @id @default(autoincrement())
+  categoryId          BigInt               @map("category_id")
+  category            EventTagCategory     @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  categorySequence    Int?                 @map("category_sequence")
+  color               Int?
+  name                Json                  // translated
+  sequence            Int?
+  createdAt           DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  eventEventEventTags EventEventEventTag[]
+  eventTagEventTypes  EventTagEventType[]
+  eventTagWebsite     EventTagWebsite?
+
+  @@index([categoryId])
+}
+
+// `event.tag.category` (table `event_tag_category`).
+model EventTagCategory {
+  id                      BigInt                   @id @default(autoincrement())
+  name                    Json                      // translated
+  sequence                Int?
+  createdAt               DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  eventTags               EventTag[]
+  eventTagCategoryWebsite EventTagCategoryWebsite?
+}
+
+// `event.type` (table `event_type`).
+model EventType {
+  id                      BigInt                   @id @default(autoincrement())
+  defaultTimezone         String?                  @map("default_timezone") // open selection (extended by selection_add, or values built in code): no CHECK
+  hasSeatsLimitation      Boolean?                 @map("has_seats_limitation")
+  name                    Json                      // translated
+  note                    String?
+  seatsMax                Int?                     @map("seats_max")
+  sequence                Int?
+  ticketInstructions      Json?                    @map("ticket_instructions") // translated
+  createdAt               DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  eventEvents             EventEvent[]
+  eventEventTickets       EventEventTicket[]
+  eventTypeMails          EventTypeMail[]
+  eventTypeTickets        EventTypeTicket[]
+  eventBooths             EventBooth[]
+  eventTypeBooths         EventTypeBooth[]
+  eventQuestionEventTypes EventQuestionEventType[]
+  eventTagEventTypes      EventTagEventType[]
+  eventLeadRuleEventTypes EventLeadRuleEventType[]
+}
+
+// `event.type.mail` (table `event_type_mail`).
+model EventTypeMail {
+  id           BigInt    @id @default(autoincrement())
+  eventTypeId  BigInt    @map("event_type_id")
+  eventType    EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  intervalNbr  Int?      @map("interval_nbr")
+  intervalType String    @map("interval_type") // closed selection, CHECK in the migration
+  intervalUnit String    @map("interval_unit") // closed selection, CHECK in the migration
+  templateRef  String    @map("template_ref")
+  createdAt    DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([eventTypeId])
+}
+
+// `event.type.ticket` (table `event_type_ticket`).
+model EventTypeTicket {
+  id                             BigInt                          @id @default(autoincrement())
+  description                    Json?                            // translated
+  eventTypeId                    BigInt                          @map("event_type_id")
+  eventType                      EventType                       @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                           Json                             // translated
+  seatsLimited                   Boolean?                        @map("seats_limited")
+  seatsMax                       Int?                            @map("seats_max")
+  sequence                       Int?
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  eventTypeTicketProductProducts EventTypeTicketProductProduct[]
+  eventTypeTicketEventProduct    EventTypeTicketEventProduct?
+
+  @@index([eventTypeId])
+}
+
+// Odoo relation table `event_event_event_question_rel` (event_event_id -> event.event, event_question_id -> event.question).
+model EventEventEventQuestion {
+  eventEventId    BigInt        @map("event_event_id")
+  eventEvent      EventEvent    @relation(fields: [eventEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventQuestionId BigInt        @map("event_question_id")
+  eventQuestion   EventQuestion @relation(fields: [eventQuestionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventEventId, eventQuestionId])
+  @@index([eventQuestionId, eventEventId])
+}
+
+// Odoo relation table `event_event_event_tag_rel` (event_event_id -> event.event, event_tag_id -> event.tag).
+model EventEventEventTag {
+  eventEventId BigInt     @map("event_event_id")
+  eventEvent   EventEvent @relation(fields: [eventEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTagId   BigInt     @map("event_tag_id")
+  eventTag     EventTag   @relation(fields: [eventTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventEventId, eventTagId])
+  @@index([eventTagId, eventEventId])
+}
+
+// Odoo relation table `event_question_event_type_rel` (event_type_id -> event.type, event_question_id -> event.question).
+model EventQuestionEventType {
+  eventTypeId     BigInt        @map("event_type_id")
+  eventType       EventType     @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventQuestionId BigInt        @map("event_question_id")
+  eventQuestion   EventQuestion @relation(fields: [eventQuestionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventTypeId, eventQuestionId])
+  @@index([eventQuestionId, eventTypeId])
+}
+
+// Odoo relation table `event_tag_event_type_rel` (event_type_id -> event.type, event_tag_id -> event.tag).
+model EventTagEventType {
+  eventTypeId BigInt    @map("event_type_id")
+  eventType   EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTagId  BigInt    @map("event_tag_id")
+  eventTag    EventTag  @relation(fields: [eventTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventTypeId, eventTagId])
+  @@index([eventTagId, eventTypeId])
+}

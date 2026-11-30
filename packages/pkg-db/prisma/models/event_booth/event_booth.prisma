@@ -1,0 +1,53 @@
+// `event.booth` (table `event_booth`).
+model EventBooth {
+  id              BigInt             @id @default(autoincrement())
+  contactEmail    String?            @map("contact_email")
+  contactName     String?            @map("contact_name")
+  contactPhone    String?            @map("contact_phone")
+  eventId         BigInt             @map("event_id")
+  event           EventEvent         @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTypeId     BigInt?            @map("event_type_id")
+  eventType       EventType?         @relation(fields: [eventTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerId       BigInt?            @map("partner_id")
+  partner         Partner?           @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state           String              // closed selection, CHECK in the migration
+  boothCategoryId BigInt             @map("booth_category_id")
+  boothCategory   EventBoothCategory @relation(fields: [boothCategoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name            Json                // translated
+  createdAt       DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([eventId])
+  @@index([eventTypeId])
+  @@index([partnerId])
+  @@index([boothCategoryId])
+}
+
+// `event.booth.category` (table `event_booth_category`).
+model EventBoothCategory {
+  id              BigInt           @id @default(autoincrement())
+  active          Boolean?
+  description     Json?             // translated
+  name            Json              // translated
+  sequence        Int?
+  createdAt       DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  eventBooths     EventBooth[]
+  eventTypeBooths EventTypeBooth[]
+}
+
+// `event.type.booth` (table `event_type_booth`).
+model EventTypeBooth {
+  id              BigInt             @id @default(autoincrement())
+  boothCategoryId BigInt             @map("booth_category_id")
+  boothCategory   EventBoothCategory @relation(fields: [boothCategoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  eventTypeId     BigInt             @map("event_type_id")
+  eventType       EventType          @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name            Json                // translated
+  createdAt       DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([boothCategoryId])
+  @@index([eventTypeId])
+}

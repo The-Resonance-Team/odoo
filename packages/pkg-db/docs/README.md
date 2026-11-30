@@ -1,0 +1,34 @@
+# Database documentation
+
+These documents describe storage and source evidence. A mapped field does not
+establish import support or Odoo behavior parity. The project-wide compatibility
+ledger remains in [`docs/DIFF.md`](../../../docs/DIFF.md).
+
+## Scope and reference profiles
+
+- [Community schema scope](community-schema-scope.md)
+- [Base snapshot inventory](SCHEMA-INVENTORY.md)
+- [Core addon reference profile](odoo-reference-core.md)
+- [Product reference profile](odoo-product-reference-pg17.md)
+
+The historical snapshot artifacts are retained only in the original local
+capture, not in the public PR. The full and data-only dumps contain temporary
+password hashes and an Odoo database secret; they are not sanitized evidence.
+Snapshot-based claims cannot be independently reproduced from this PR alone.
+
+## Storage maps
+
+- [Foundation](schema-foundation-map.md)
+- [Units of measure](schema-uom-map.md)
+- [Product](schema-product-map.md)
+- [Attachments](schema-attachment-map.md)
+- [Sequences and product extensions](schema-sequences-product-extensions-map.md)
+- [Technical metadata](schema-technical-metadata-map.md)
+- [Actions](schema-actions-map.md)
+- [Scheduled actions](schema-cron-map.md)
+- [Views, reports, filters and exports](schema-ui-report-filter-export-map.md)
+- [Embedded actions and defaults](schema-embedded-actions-defaults-map.md)
+- [Mail](schema-mail-foundation-map.md)
+- [Sales teams](schema-sales-team-map.md)
+- [UTM](schema-utm-map.md)
+- [Stock](schema-stock-map.md)

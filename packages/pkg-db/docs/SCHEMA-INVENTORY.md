@@ -1,8 +1,14 @@
 # SCHEMA-INVENTORY.md — ticket #5
 
+> The historical full and data-only dumps contain temporary password hashes
+> and an Odoo database secret. They are not sanitized evidence and the
+> snapshot artifacts are not included in the public PR.
+
 Complete inventory of the **verified temporary Odoo Server 20.0 + PostgreSQL snapshot**, not of the whole
-Odoo product. Every number below is measured from [`schema/snapshots/catalog.txt`](schema/snapshots/catalog.txt)
-or from an artifact linked in this file. Nothing is inferred from memory, and no schema is invented.
+Odoo product. Every number below was measured from the historical local
+`schema/snapshots/catalog.txt` or another captured artifact. Those artifacts
+are unavailable in the public PR, so these measurements cannot be independently
+reproduced from the PR alone.
 
 **Status:** snapshot, classification and Prisma-v7 migration path are verified. This is **not** a claim of
 100% Prisma coverage, full no-loss migration, or full coverage of the 674 addons that are not installed in the
@@ -21,24 +27,24 @@ snapshot. Those stay open for tickets #6, #7, #8 and #9.
 | Prisma             | 7.10.1, `prisma-client` generator, `previewFeatures = ["partialIndexes"]`                                                                                                                                                                                                          |
 | Environment note   | The supplied verified snapshot runs on this machine's **native** PostgreSQL 17 cluster, not a repo `docker-compose.yml` (none exists here). This task did not install or start a native server; the existing temp snapshot was used as instructed and no existing DB was modified. |
 
-Snapshot artifact checksums are in [`schema/snapshots/CHECKSUMS.sha256`](schema/snapshots/CHECKSUMS.sha256).
+Snapshot artifact checksums were recorded locally in `schema/snapshots/CHECKSUMS.sha256`.
 
-## Linked artifacts
+## Historical artifacts
 
-| Artifact                                                                                                                                                         | Contents                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [`schema/snapshots/odoo_schema_temp-full.sql`](schema/snapshots/odoo_schema_temp-full.sql)                                                                       | full `pg_dump` — **schema + data** (37,123 lines)                                                        |
-| [`schema/snapshots/odoo_schema_temp-full.dump`](schema/snapshots/odoo_schema_temp-full.dump)                                                                     | same full dump, custom format (restorable with `pg_restore`)                                             |
-| [`schema/snapshots/odoo_schema_temp-schema.sql`](schema/snapshots/odoo_schema_temp-schema.sql)                                                                   | schema-only `pg_dump` (18,698 lines — matches the supplied baseline except the random `\restrict` token) |
-| [`schema/snapshots/odoo_schema_temp-data.sql`](schema/snapshots/odoo_schema_temp-data.sql)                                                                       | data-only `pg_dump` (18,452 lines)                                                                       |
-| [`schema/snapshots/odoo_schema_temp-data-warnings.log`](schema/snapshots/odoo_schema_temp-data-warnings.log)                                                     | 14 `pg_dump` warnings about circular foreign keys (12 tables)                                            |
-| [`schema/snapshots/catalog.sql`](schema/snapshots/catalog.sql) / [`catalog.txt`](schema/snapshots/catalog.txt)                                                   | exact read-only `information_schema` + `pg_catalog` queries and their recorded output                    |
-| [`schema/snapshots/view-definitions.txt`](schema/snapshots/view-definitions.txt)                                                                                 | definitions of the two SQL views                                                                         |
-| [`schema/snapshots/prisma/schema.prisma`](schema/snapshots/prisma/schema.prisma)                                                                                 | Prisma 7 introspection output: 136 models, 0 views, 0 enums                                              |
-| [`schema/snapshots/prisma/prisma.config.ts`](schema/snapshots/prisma/prisma.config.ts)                                                                           | v7 config; datasource URL comes from the environment, not from `schema.prisma`                           |
-| [`schema/snapshots/prisma/db-pull.log`](schema/snapshots/prisma/db-pull.log)                                                                                     | complete, unedited `prisma db pull` warning output                                                       |
-| [`schema/snapshots/prisma/migrations/20261128060000_init_snapshot/migration.sql`](schema/snapshots/prisma/migrations/20261128060000_init_snapshot/migration.sql) | generated baseline migration, hand-edited for Prisma-unsupported objects                                 |
-| [`schema/snapshots/prisma/migrations/migration_lock.toml`](schema/snapshots/prisma/migrations/migration_lock.toml)                                               | `provider = "postgresql"`                                                                                |
+| Artifact                                                                        | Contents                                                                                                 |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `schema/snapshots/odoo_schema_temp-full.sql`                                    | full `pg_dump` — **schema + data** (37,123 lines)                                                        |
+| `schema/snapshots/odoo_schema_temp-full.dump`                                   | same full dump, custom format (restorable with `pg_restore`)                                             |
+| `schema/snapshots/odoo_schema_temp-schema.sql`                                  | schema-only `pg_dump` (18,698 lines — matches the supplied baseline except the random `\restrict` token) |
+| `schema/snapshots/odoo_schema_temp-data.sql`                                    | data-only `pg_dump` (18,452 lines)                                                                       |
+| `schema/snapshots/odoo_schema_temp-data-warnings.log`                           | 14 `pg_dump` warnings about circular foreign keys (12 tables)                                            |
+| `schema/snapshots/catalog.sql` / `catalog.txt`                                  | exact read-only `information_schema` + `pg_catalog` queries and their recorded output                    |
+| `schema/snapshots/view-definitions.txt`                                         | definitions of the two SQL views                                                                         |
+| `schema/snapshots/prisma/schema.prisma`                                         | Prisma 7 introspection output: 136 models, 0 views, 0 enums                                              |
+| `schema/snapshots/prisma/prisma.config.ts`                                      | v7 config; datasource URL comes from the environment, not from `schema.prisma`                           |
+| `schema/snapshots/prisma/db-pull.log`                                           | complete, unedited `prisma db pull` warning output                                                       |
+| `schema/snapshots/prisma/migrations/20261128060000_init_snapshot/migration.sql` | generated baseline migration, hand-edited for Prisma-unsupported objects                                 |
+| `schema/snapshots/prisma/migrations/migration_lock.toml`                        | `provider = "postgresql"`                                                                                |
 
 ## 1. Object inventory
 
@@ -48,7 +54,7 @@ All counts are from the `public` schema of `odoo_schema_temp`.
 | -------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
 | Base tables (`relkind='r'`)                        | 136              | includes 5 inherited children and 21 `*_rel` tables                                                            |
 | Columns                                            | 1318             | 945 nullable, 134 with a default, **0 generated**, 0 with a non-default collation                              |
-| SQL views                                          | 2                | `res_device`, `res_session`; full definitions linked above                                                     |
+| SQL views                                          | 2                | `res_device`, `res_session`; full definitions were captured in a local artifact                                |
 | Materialized views                                 | 0                |                                                                                                                |
 | Sequences                                          | 108              | all 108 are owned by a table column; none standalone                                                           |
 | Indexes                                            | 291              | all btree; 14 partial; 1 expression index                                                                      |
@@ -150,9 +156,10 @@ unsupported database semantics are carried as explicit hand-edited SQL inside th
 
 ## 5. Ownership and boundaries
 
-- Per resolved ticket #10 the eventual single schema owner is `@odoo/pkg-db`. `packages/pkg-db` does **not**
-  exist in this repo, so ticket #5 did **not** create a stub package, wire a Prisma project into a package,
-  or move production ownership. All Prisma files here are **snapshot evidence** under `schema/snapshots/`.
+- Per resolved ticket #10 the single schema owner is `@odoo/pkg-db`. At capture
+  time `packages/pkg-db` did not yet exist, so ticket #5 did not create it or
+  move ownership. The historical snapshot Prisma files remain local evidence
+  and are not included in the public PR.
 - No Odoo + Prisma dual schema mutation: Odoo was used only to establish the supplied snapshot; all
   verification writes went to throwaway databases that were dropped.
 - No Python runtime, Python shim, old runtime or stale generated client was added to the rewrite repo.
@@ -160,6 +167,11 @@ unsupported database semantics are carried as explicit hand-edited SQL inside th
   package owner can adopt it without re-deriving it.
 
 ## 6. Reproduction
+
+These historical commands describe the original capture, not instructions to
+access an existing database. Future captures require a new isolated reference
+profile; do not publish credentials or data dumps. The referenced local
+artifacts are not included in the public PR.
 
 ```sh
 # Snapshot (read-only against the verified temp DB)

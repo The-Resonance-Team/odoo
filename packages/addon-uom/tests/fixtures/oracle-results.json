@@ -1,0 +1,991 @@
+{
+  "meta": {
+    "tier": "DIRECT float_utils.py import + SHIM uom_uom.py method bodies on synthetic records",
+    "note": "Synthetic inputs and expected outputs only; no database, ORM registry, addon installation or real data.",
+    "python": "3.13.1",
+    "sourceRoot": "/home/xiro/workspace/odoo-rewrite/odoo-old",
+    "sourceHashes": {
+      "odoo/tools/float_utils.py": "ab7d51a44033792414dc63f598517ee76b922f76b2de9fa3eeb977ab78d7a962",
+      "addons/uom/models/uom_uom.py": "db6f74c970b2f46e3021f194c8f5d80e85867b9ee1a1d8b7828b625a14afd350",
+      "odoo/addons/base/models/decimal_precision.py": "621213c469a4f9c4d885c134cf5b946f0a41583dfc128a5f3208b8e3b196baa3",
+      "addons/uom/data/uom_data.xml": "f439396bf7f4da3527f60713783390989c6a6251d08ed62fbce8fcc1e1c90d44"
+    },
+    "lineEvidence": {
+      "round": "uom_uom.py:114-117",
+      "compare": "uom_uom.py:119-127",
+      "is_zero": "uom_uom.py:129-132",
+      "compute_quantity": "uom_uom.py:142-172",
+      "compute_price": "uom_uom.py:192-199",
+      "check_qty": "uom_uom.py:174-190",
+      "compute_factor": "uom_uom.py:67-73",
+      "float_round": "float_utils.py:72-153",
+      "float_compare": "float_utils.py:216-260",
+      "float_is_zero": "float_utils.py:170-197"
+    },
+    "limitations": [
+      "No Odoo ORM, registry, addon installation or PostgreSQL involved.",
+      "precision_get is a synthetic constant 2 (or 4 for Q10); no database lookup.",
+      "Recordset equality is synthetic id equality; no parent_path/category logic.",
+      "An empty recordset is a synthetic falsy object whose ensure_one raises ValueError.",
+      "Python int results (HALF-EVEN at 0 digits) serialize as JSON integers.",
+      "-0.0 is serialized by json as -0.0 and must be compared with Object.is in JS."
+    ],
+    "units": {
+      "7": {
+        "id": 7,
+        "factor": 1.0,
+        "relativeFactor": 1.0,
+        "parentId": null
+      },
+      "6": {
+        "id": 6,
+        "factor": 10.0,
+        "relativeFactor": 10.0,
+        "parentId": 7
+      },
+      "10": {
+        "id": 10,
+        "factor": 1000.0,
+        "relativeFactor": 100.0,
+        "parentId": 6
+      },
+      "1": {
+        "id": 1,
+        "factor": 1.0,
+        "relativeFactor": 1.0,
+        "parentId": null
+      },
+      "2": {
+        "id": 2,
+        "factor": 12.0,
+        "relativeFactor": 12.0,
+        "parentId": 1
+      },
+      "3": {
+        "id": 3,
+        "factor": 6.0,
+        "relativeFactor": 6.0,
+        "parentId": 1
+      },
+      "4": {
+        "id": 4,
+        "factor": 0.0166667,
+        "relativeFactor": 0.0166667,
+        "parentId": null
+      },
+      "5": {
+        "id": 5,
+        "factor": 1.0,
+        "relativeFactor": 1.0,
+        "parentId": null
+      },
+      "9": {
+        "id": 9,
+        "factor": 1.005,
+        "relativeFactor": 1.005,
+        "parentId": null
+      },
+      "0": {
+        "id": 0,
+        "factor": 0.0,
+        "relativeFactor": 1.005,
+        "parentId": null
+      }
+    }
+  },
+  "floatCases": [
+    {
+      "id": "FR01",
+      "op": "floatRound",
+      "call": "float_round(2.675, precision_digits=2)",
+      "args": {
+        "value": 2.675,
+        "precisionDigits": 2
+      },
+      "expected": 2.68,
+      "note": "ULP tie tips to 2.68"
+    },
+    {
+      "id": "FR02",
+      "op": "floatRound",
+      "call": "float_round(-2.675, precision_digits=2)",
+      "args": {
+        "value": -2.675,
+        "precisionDigits": 2
+      },
+      "expected": -2.68,
+      "note": "symmetric negative tie"
+    },
+    {
+      "id": "FR03",
+      "op": "floatRound",
+      "call": "float_round(0.004, precision_digits=2)",
+      "args": {
+        "value": 0.004,
+        "precisionDigits": 2
+      },
+      "expected": 0.0,
+      "note": "small positive rounds to +0.0"
+    },
+    {
+      "id": "FR04",
+      "op": "floatRound",
+      "call": "float_round(-0.004, precision_digits=2)",
+      "args": {
+        "value": -0.004,
+        "precisionDigits": 2
+      },
+      "expected": -0.0,
+      "note": "HALF-UP preserves negative zero"
+    },
+    {
+      "id": "FR05",
+      "op": "floatRound",
+      "call": "float_round(0.004, digits=2, method=UP)",
+      "args": {
+        "value": 0.004,
+        "precisionDigits": 2,
+        "roundingMethod": "UP"
+      },
+      "expected": 0.01,
+      "note": "UP is away from zero"
+    },
+    {
+      "id": "FR06",
+      "op": "floatRound",
+      "call": "float_round(-0.004, digits=2, method=UP)",
+      "args": {
+        "value": -0.004,
+        "precisionDigits": 2,
+        "roundingMethod": "UP"
+      },
+      "expected": -0.01,
+      "note": "UP keeps -0.01"
+    },
+    {
+      "id": "FR07",
+      "op": "floatRound",
+      "call": "float_round(0.004, digits=2, method=DOWN)",
+      "args": {
+        "value": 0.004,
+        "precisionDigits": 2,
+        "roundingMethod": "DOWN"
+      },
+      "expected": 0.0,
+      "note": "DOWN is toward zero"
+    },
+    {
+      "id": "FR08",
+      "op": "floatRound",
+      "call": "float_round(-0.004, digits=2, method=DOWN)",
+      "args": {
+        "value": -0.004,
+        "precisionDigits": 2,
+        "roundingMethod": "DOWN"
+      },
+      "expected": 0.0,
+      "note": "python trunc returns int 0, not -0"
+    },
+    {
+      "id": "FR09",
+      "op": "floatRound",
+      "call": "float_round(2.5, precision_digits=0)",
+      "args": {
+        "value": 2.5,
+        "precisionDigits": 0
+      },
+      "expected": 3.0,
+      "note": "HALF-UP away from zero"
+    },
+    {
+      "id": "FR10",
+      "op": "floatRound",
+      "call": "float_round(3.5, precision_digits=0)",
+      "args": {
+        "value": 3.5,
+        "precisionDigits": 0
+      },
+      "expected": 4.0,
+      "note": "HALF-UP away from zero"
+    },
+    {
+      "id": "FR11",
+      "op": "floatRound",
+      "call": "float_round(2.5, digits=0, method=HALF-EVEN)",
+      "args": {
+        "value": 2.5,
+        "precisionDigits": 0,
+        "roundingMethod": "HALF-EVEN"
+      },
+      "expected": 2,
+      "note": "tie to even"
+    },
+    {
+      "id": "FR12",
+      "op": "floatRound",
+      "call": "float_round(-2.5, digits=0, method=HALF-EVEN)",
+      "args": {
+        "value": -2.5,
+        "precisionDigits": 0,
+        "roundingMethod": "HALF-EVEN"
+      },
+      "expected": -2,
+      "note": "negative tie to even"
+    },
+    {
+      "id": "FR13",
+      "op": "floatRound",
+      "call": "float_round(2.5, digits=0, method=HALF-DOWN)",
+      "args": {
+        "value": 2.5,
+        "precisionDigits": 0,
+        "roundingMethod": "HALF-DOWN"
+      },
+      "expected": 2.0,
+      "note": "tie toward zero"
+    },
+    {
+      "id": "FR14",
+      "op": "floatRound",
+      "call": "float_round(-2.5, digits=0, method=HALF-DOWN)",
+      "args": {
+        "value": -2.5,
+        "precisionDigits": 0,
+        "roundingMethod": "HALF-DOWN"
+      },
+      "expected": -2.0,
+      "note": "negative tie toward zero"
+    },
+    {
+      "id": "FR15",
+      "op": "floatRound",
+      "call": "float_round(1.005, precision_digits=2)",
+      "args": {
+        "value": 1.005,
+        "precisionDigits": 2
+      },
+      "expected": 1.01,
+      "note": "epsilon corrects 1.004999..."
+    },
+    {
+      "id": "FR16",
+      "op": "floatRound",
+      "call": "float_round(1.005, digits=2, method=HALF-DOWN)",
+      "args": {
+        "value": 1.005,
+        "precisionDigits": 2,
+        "roundingMethod": "HALF-DOWN"
+      },
+      "expected": 1.0,
+      "note": "same ULP, opposite tie"
+    },
+    {
+      "id": "FR17",
+      "op": "floatRound",
+      "call": "float_round(2.6, precision_rounding=1.0)",
+      "args": {
+        "value": 2.6,
+        "precisionRounding": 1.0
+      },
+      "expected": 3.0,
+      "note": "precision_rounding path"
+    },
+    {
+      "id": "FR18",
+      "op": "floatRound",
+      "call": "float_round(-2.6, precision_rounding=1.0)",
+      "args": {
+        "value": -2.6,
+        "precisionRounding": 1.0
+      },
+      "expected": -3.0,
+      "note": "negative precision_rounding path"
+    },
+    {
+      "id": "FR19",
+      "op": "floatRound",
+      "call": "float_round(0, digits=2, method=BOGUS)",
+      "args": {
+        "value": 0,
+        "precisionDigits": 2,
+        "roundingMethod": "BOGUS"
+      },
+      "expected": 0.0,
+      "note": "zero returns before method validation"
+    },
+    {
+      "id": "FR20",
+      "op": "floatRound",
+      "call": "float_round(1.2345678901235, precision_digits=12)",
+      "args": {
+        "value": 1.2345678901235,
+        "precisionDigits": 12
+      },
+      "expected": 1.234567890124,
+      "note": "digits beyond _INVERTDICT use the source float_invert fallback"
+    },
+    {
+      "id": "FZ01",
+      "op": "floatIsZero",
+      "call": "float_is_zero(0.004, digits=2)",
+      "args": {
+        "value": 0.004,
+        "precisionDigits": 2
+      },
+      "expected": true,
+      "note": "inside Product Unit epsilon"
+    },
+    {
+      "id": "FZ02",
+      "op": "floatIsZero",
+      "call": "float_is_zero(0.006, digits=2)",
+      "args": {
+        "value": 0.006,
+        "precisionDigits": 2
+      },
+      "expected": false,
+      "note": "outside epsilon"
+    },
+    {
+      "id": "FZ03",
+      "op": "floatIsZero",
+      "call": "float_is_zero(-0.004, digits=2)",
+      "args": {
+        "value": -0.004,
+        "precisionDigits": 2
+      },
+      "expected": true,
+      "note": "sign independent"
+    },
+    {
+      "id": "FZ04",
+      "op": "floatIsZero",
+      "call": "float_is_zero(0.0, digits=2)",
+      "args": {
+        "value": 0.0,
+        "precisionDigits": 2
+      },
+      "expected": true,
+      "note": "exact zero"
+    },
+    {
+      "id": "FC01",
+      "op": "floatCompare",
+      "call": "float_compare(0.006, 0.002, digits=2)",
+      "args": {
+        "left": 0.006,
+        "right": 0.002,
+        "precisionDigits": 2
+      },
+      "expected": 1,
+      "note": "rounds before comparing"
+    },
+    {
+      "id": "FC02",
+      "op": "floatCompare",
+      "call": "float_compare(1.432, 1.431, digits=2)",
+      "args": {
+        "left": 1.432,
+        "right": 1.431,
+        "precisionDigits": 2
+      },
+      "expected": 0,
+      "note": "equal at 2 digits"
+    },
+    {
+      "id": "FC03",
+      "op": "floatCompare",
+      "call": "float_compare(-1.432, -1.431, digits=2)",
+      "args": {
+        "left": -1.432,
+        "right": -1.431,
+        "precisionDigits": 2
+      },
+      "expected": 0,
+      "note": "negative equality"
+    },
+    {
+      "id": "FC04",
+      "op": "floatCompare",
+      "call": "float_compare(2, -2, digits=2)",
+      "args": {
+        "left": 2,
+        "right": -2,
+        "precisionDigits": 2
+      },
+      "expected": 1,
+      "note": "opposite signs"
+    }
+  ],
+  "uomCases": [
+    {
+      "id": "Q01",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(5, unit)",
+      "args": {
+        "fromId": 1,
+        "qty": 5,
+        "toId": 1
+      },
+      "expected": 5.0,
+      "note": "same unit returns qty, still rounded"
+    },
+    {
+      "id": "Q02",
+      "op": "computeQuantity",
+      "call": "dozen._compute_quantity(0, unit)",
+      "args": {
+        "fromId": 2,
+        "qty": 0,
+        "toId": 1
+      },
+      "expected": 0,
+      "note": "falsy qty short-circuits before rounding"
+    },
+    {
+      "id": "Q03",
+      "op": "computeQuantity",
+      "call": "dozen._compute_quantity(2, unit)",
+      "args": {
+        "fromId": 2,
+        "qty": 2,
+        "toId": 1
+      },
+      "expected": 24.0,
+      "note": "qty * from.factor / to.factor"
+    },
+    {
+      "id": "Q04",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(1, dozen)",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2
+      },
+      "expected": 0.09,
+      "note": "default rounding method is UP"
+    },
+    {
+      "id": "Q05",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(1, dozen, HALF-UP)",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2,
+        "roundingMethod": "HALF-UP"
+      },
+      "expected": 0.08,
+      "note": "explicit HALF-UP"
+    },
+    {
+      "id": "Q06",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(-1, dozen)",
+      "args": {
+        "fromId": 1,
+        "qty": -1,
+        "toId": 2
+      },
+      "expected": -0.09,
+      "note": "negative UP away from zero"
+    },
+    {
+      "id": "Q07",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(-1, dozen, HALF-UP)",
+      "args": {
+        "fromId": 1,
+        "qty": -1,
+        "toId": 2,
+        "roundingMethod": "HALF-UP"
+      },
+      "expected": -0.08,
+      "note": "negative HALF-UP"
+    },
+    {
+      "id": "Q08",
+      "op": "computeQuantity",
+      "call": "minute._compute_quantity(3, empty)",
+      "args": {
+        "fromId": 4,
+        "qty": 3,
+        "toId": null
+      },
+      "expected": 0.0500001,
+      "note": "empty target: no division and no rounding"
+    },
+    {
+      "id": "Q09",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(1, dozen, round=False)",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2,
+        "round": false
+      },
+      "expected": 0.08333333333333333,
+      "note": "unrounded IEEE-754 result"
+    },
+    {
+      "id": "Q10",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(1, dozen, HALF-UP) @ 4 digits",
+      "args": {
+        "fromId": 1,
+        "qty": 1,
+        "toId": 2,
+        "roundingMethod": "HALF-UP",
+        "digits": 4,
+        "envDigits": 4
+      },
+      "expected": 0.0833,
+      "note": "configurable Product Unit digits"
+    },
+    {
+      "id": "Q11",
+      "op": "computeQuantity",
+      "call": "empty._compute_quantity(5, unit)",
+      "args": {
+        "fromId": null,
+        "qty": 5,
+        "toId": 1
+      },
+      "expected": 5,
+      "note": "empty self short-circuits"
+    },
+    {
+      "id": "Q12",
+      "op": "computeQuantity",
+      "call": "dozen._compute_quantity(2, hour)",
+      "args": {
+        "fromId": 2,
+        "qty": 2,
+        "toId": 5
+      },
+      "expected": 24.0,
+      "note": "no category check in current source"
+    },
+    {
+      "id": "Q13",
+      "op": "computeQuantity",
+      "call": "tie._compute_quantity(1, unit)",
+      "args": {
+        "fromId": 9,
+        "qty": 1,
+        "toId": 1
+      },
+      "expected": 1.01,
+      "note": "factor 1.005 with default UP"
+    },
+    {
+      "id": "Q14",
+      "op": "computeQuantity",
+      "call": "tie._compute_quantity(1, unit, HALF-DOWN)",
+      "args": {
+        "fromId": 9,
+        "qty": 1,
+        "toId": 1,
+        "roundingMethod": "HALF-DOWN"
+      },
+      "expected": 1.0,
+      "note": "factor tie toward zero"
+    },
+    {
+      "id": "Q15",
+      "op": "computeQuantity",
+      "call": "tie._compute_quantity(-1, unit, HALF-UP)",
+      "args": {
+        "fromId": 9,
+        "qty": -1,
+        "toId": 1,
+        "roundingMethod": "HALF-UP"
+      },
+      "expected": -1.01,
+      "note": "negative factor tie"
+    },
+    {
+      "id": "Q16",
+      "op": "computeQuantity",
+      "call": "tie._compute_quantity(-1, unit, HALF-DOWN)",
+      "args": {
+        "fromId": 9,
+        "qty": -1,
+        "toId": 1,
+        "roundingMethod": "HALF-DOWN"
+      },
+      "expected": -1.0,
+      "note": "negative factor tie toward zero"
+    },
+    {
+      "id": "Q20",
+      "op": "computeQuantity",
+      "call": "zeroUnit._compute_quantity(2, unit)",
+      "args": {
+        "fromId": 0,
+        "qty": 2,
+        "toId": 1
+      },
+      "expected": 0.0,
+      "note": "zero numerator factor multiplies to 0.0; only division raises"
+    },
+    {
+      "id": "Q21",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(0, zeroUnit)",
+      "args": {
+        "fromId": 1,
+        "qty": 0,
+        "toId": 0
+      },
+      "expected": 0,
+      "note": "zero qty returns before touching a zero denominator"
+    },
+    {
+      "id": "P10",
+      "op": "computePrice",
+      "call": "unit._compute_price(2, zeroUnit)",
+      "args": {
+        "fromId": 1,
+        "price": 2,
+        "toId": 0
+      },
+      "expected": 0.0,
+      "note": "zero target factor multiplies to 0.0; only division raises"
+    },
+    {
+      "id": "P01",
+      "op": "computePrice",
+      "call": "unit._compute_price(2, unit)",
+      "args": {
+        "fromId": 1,
+        "price": 2,
+        "toId": 1
+      },
+      "expected": 2,
+      "note": "same unit returns price"
+    },
+    {
+      "id": "P02",
+      "op": "computePrice",
+      "call": "dozen._compute_price(0, unit)",
+      "args": {
+        "fromId": 2,
+        "price": 0,
+        "toId": 1
+      },
+      "expected": 0,
+      "note": "zero price short-circuits"
+    },
+    {
+      "id": "P04",
+      "op": "computePrice",
+      "call": "dozen._compute_price(5, empty)",
+      "args": {
+        "fromId": 2,
+        "price": 5,
+        "toId": null
+      },
+      "expected": 5,
+      "note": "empty target returns price"
+    },
+    {
+      "id": "P05",
+      "op": "computePrice",
+      "call": "dozen._compute_price(2, unit)",
+      "args": {
+        "fromId": 2,
+        "price": 2,
+        "toId": 1
+      },
+      "expected": 0.16666666666666666,
+      "note": "price * to.factor / from.factor"
+    },
+    {
+      "id": "P06",
+      "op": "computePrice",
+      "call": "unit._compute_price(24, dozen)",
+      "args": {
+        "fromId": 1,
+        "price": 24,
+        "toId": 2
+      },
+      "expected": 288.0,
+      "note": "inverse of quantity direction"
+    },
+    {
+      "id": "P07",
+      "op": "computePrice",
+      "call": "dozen._compute_price(-2, unit)",
+      "args": {
+        "fromId": 2,
+        "price": -2,
+        "toId": 1
+      },
+      "expected": -0.16666666666666666,
+      "note": "negative price, unrounded"
+    },
+    {
+      "id": "P08",
+      "op": "computePrice",
+      "call": "dozen._compute_price(2, hour)",
+      "args": {
+        "fromId": 2,
+        "price": 2,
+        "toId": 5
+      },
+      "expected": 0.16666666666666666,
+      "note": "no category check for price either"
+    },
+    {
+      "id": "P09",
+      "op": "computePrice",
+      "call": "tie._compute_price(1, unit)",
+      "args": {
+        "fromId": 9,
+        "price": 1,
+        "toId": 1
+      },
+      "expected": 0.9950248756218907,
+      "note": "price is never rounded"
+    },
+    {
+      "id": "R01",
+      "op": "roundProductUnit",
+      "call": "unit.round(2.675)",
+      "args": {
+        "value": 2.675
+      },
+      "expected": 2.68,
+      "note": "HALF-UP default"
+    },
+    {
+      "id": "R02",
+      "op": "roundProductUnit",
+      "call": "unit.round(-2.675)",
+      "args": {
+        "value": -2.675
+      },
+      "expected": -2.68,
+      "note": "negative HALF-UP"
+    },
+    {
+      "id": "R03",
+      "op": "roundProductUnit",
+      "call": "unit.round(0.004, UP)",
+      "args": {
+        "value": 0.004,
+        "roundingMethod": "UP"
+      },
+      "expected": 0.01,
+      "note": "UP default of _compute_quantity differs from round()"
+    },
+    {
+      "id": "R04",
+      "op": "roundProductUnit",
+      "call": "unit.round(-0.004, UP)",
+      "args": {
+        "value": -0.004,
+        "roundingMethod": "UP"
+      },
+      "expected": -0.01,
+      "note": "negative UP"
+    },
+    {
+      "id": "R05",
+      "op": "roundProductUnit",
+      "call": "unit.round(-0.004, DOWN)",
+      "args": {
+        "value": -0.004,
+        "roundingMethod": "DOWN"
+      },
+      "expected": 0.0,
+      "note": "DOWN loses negative zero"
+    },
+    {
+      "id": "R06",
+      "op": "roundProductUnit",
+      "call": "unit.round(2.5, HALF-EVEN) @ 0 digits",
+      "args": {
+        "value": 2.5,
+        "roundingMethod": "HALF-EVEN",
+        "envDigits": 0,
+        "digits": 0
+      },
+      "expected": 2,
+      "note": "HALF-EVEN with a zero-digit env"
+    },
+    {
+      "id": "R07",
+      "op": "compareProductUnit",
+      "call": "unit.compare(0.006, 0.002)",
+      "args": {
+        "left": 0.006,
+        "right": 0.002
+      },
+      "expected": 1,
+      "note": "Product Unit comparison"
+    },
+    {
+      "id": "R08",
+      "op": "isZeroProductUnit",
+      "call": "unit.is_zero(0.004)",
+      "args": {
+        "value": 0.004
+      },
+      "expected": true,
+      "note": "Product Unit zero test"
+    },
+    {
+      "id": "C01",
+      "op": "checkQty",
+      "call": "pack6._check_qty(13, unit)",
+      "args": {
+        "selfId": 3,
+        "productQty": 13,
+        "targetId": 1
+      },
+      "expected": 12.0,
+      "note": "self is packaging: round to whole packs of 6"
+    },
+    {
+      "id": "C02",
+      "op": "checkQty",
+      "call": "unit._check_qty(13, unit)",
+      "args": {
+        "selfId": 1,
+        "productQty": 13,
+        "targetId": 1
+      },
+      "expected": 13,
+      "note": "same packaging returns qty"
+    },
+    {
+      "id": "C03",
+      "op": "checkQty",
+      "call": "pack6._check_qty(-13, unit)",
+      "args": {
+        "selfId": 3,
+        "productQty": -13,
+        "targetId": 1
+      },
+      "expected": -12.0,
+      "note": "negative packaging rounding"
+    },
+    {
+      "id": "C04",
+      "op": "checkQty",
+      "call": "unit._check_qty(13, pack6)",
+      "args": {
+        "selfId": 1,
+        "productQty": 13,
+        "targetId": 3
+      },
+      "expected": 12.920000000000002,
+      "note": "reversed direction gives a different result; never alias these calls"
+    },
+    {
+      "id": "D01",
+      "op": "deriveFactor",
+      "call": "meter._compute_factor()",
+      "args": {
+        "unitId": 10
+      },
+      "expected": 1000.0,
+      "note": "meter = relative_factor 100 * cm.factor 10 = 1000"
+    }
+  ],
+  "errorCases": [
+    {
+      "id": "E01",
+      "op": "floatRound",
+      "call": "float_round(1, digits=2, rounding=0.01)",
+      "args": {
+        "value": 1,
+        "precisionDigits": 2,
+        "precisionRounding": 0.01
+      },
+      "error": "AssertionError",
+      "message": "exactly one of precision_digits and precision_rounding must be specified",
+      "note": "exactly one precision is required"
+    },
+    {
+      "id": "E02",
+      "op": "floatRound",
+      "call": "float_round(1, precision_rounding=0)",
+      "args": {
+        "value": 1,
+        "precisionRounding": 0
+      },
+      "error": "AssertionError",
+      "message": "precision_rounding must be positive, got 0",
+      "note": "rounding step must be positive"
+    },
+    {
+      "id": "E03",
+      "op": "floatRound",
+      "call": "float_round(1, precision_digits=-1)",
+      "args": {
+        "value": 1,
+        "precisionDigits": -1
+      },
+      "error": "AssertionError",
+      "message": "precision_digits must be a non-negative integer, got -1",
+      "note": "digits must be non-negative"
+    },
+    {
+      "id": "E04",
+      "op": "floatRound",
+      "call": "float_round(1, digits=2, method=BOGUS)",
+      "args": {
+        "value": 1,
+        "precisionDigits": 2,
+        "roundingMethod": "BOGUS"
+      },
+      "error": "ValueError",
+      "message": "unknown rounding method: BOGUS",
+      "note": "unsupported rounding method"
+    },
+    {
+      "id": "E05",
+      "op": "computePrice",
+      "call": "empty._compute_price(5, unit)",
+      "args": {
+        "fromId": null,
+        "price": 5,
+        "toId": 1
+      },
+      "error": "ValueError",
+      "message": "Expected singleton: <empty synthetic recordset>",
+      "note": "ensure_one() runs before the empty-recordset check (models.py:5417-5428)"
+    },
+    {
+      "id": "E06",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(2, zeroUnit)",
+      "args": {
+        "fromId": 1,
+        "qty": 2,
+        "toId": 0
+      },
+      "error": "ZeroDivisionError",
+      "message": "float division by zero",
+      "note": "zero denominator: Python float division by zero"
+    },
+    {
+      "id": "E07",
+      "op": "computePrice",
+      "call": "zeroUnit._compute_price(2, unit)",
+      "args": {
+        "fromId": 0,
+        "price": 2,
+        "toId": 1
+      },
+      "error": "ZeroDivisionError",
+      "message": "float division by zero",
+      "note": "zero denominator in price conversion"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+// Slice S1, addon `base`: server log rows and profiler captures.
+// Source: odoo-old/odoo/addons/base/models/ir_logging.py, ir_profile.py, ir_profile_query.py.
+// ir_logging.write_uid FK is dropped by Odoo's init(); the rewrite has no create_uid/write_uid.
+
+model LogEntry {
+  id        BigInt    @id @default(autoincrement())
+  name      String
+  type      String // closed selection (client, server), CHECK in the migration
+  dbname    String?
+  level     String?
+  message   String
+  path      String
+  func      String
+  line      String
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([type])
+  @@index([dbname])
+  @@index([level])
+}
+
+model Profile {
+  id             BigInt         @id @default(autoincrement())
+  session        String?
+  name           String?
+  initStackTrace String?        @map("init_stack_trace")
+  duration       Decimal?       @db.Decimal
+  cpuDuration    Decimal?       @map("cpu_duration") @db.Decimal
+  sqlCount       Int?           @map("sql_count")
+  entryCount     Int?           @map("entry_count")
+  sql            String?
+  tracesAsync    String?        @map("traces_async")
+  qweb           String?
+  others         String?
+  createdAt      DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?      @map("updated_at") @db.Timestamptz(6)
+  queries        ProfileQuery[]
+
+  @@index([session])
+}
+
+model ProfileQuery {
+  id        BigInt    @id @default(autoincrement())
+  profileId BigInt    @map("profile_id")
+  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  query     String?
+  fullQuery String    @map("full_query")
+  plan      String?
+  time      Decimal?  @db.Decimal
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+}

@@ -1,0 +1,50 @@
+// Slice S1, addon `web_tour`: guided tours and their steps.
+// Source: odoo-old/addons/web_tour/models/tour.py. `res.users.tour_enabled` lands in a sidecar.
+
+model Tour {
+  id                BigInt    @id @default(autoincrement())
+  name              String    @unique(map: "web_tour_tour_uniq_name")
+  sequence          Int?
+  url               String?
+  rainbowManMessage Json?     @map("rainbow_man_message") // translated
+  active            Boolean?
+  custom            Boolean?
+  createdAt         DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  steps         TourStep[]
+  consumedUsers TourConsumedUser[]
+}
+
+model TourStep {
+  id              BigInt    @id @default(autoincrement())
+  tourId          BigInt    @map("tour_id")
+  tour            Tour      @relation(fields: [tourId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence        Int?
+  trigger         String
+  content         String?
+  tooltipPosition String?   @map("tooltip_position") // closed selection, CHECK in the migration
+  run             String?
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([tourId])
+}
+
+// Odoo relation table res_users_web_tour_tour_rel (Tour.user_consumed_ids).
+model TourConsumedUser {
+  tourId BigInt @map("tour_id")
+  userId BigInt @map("user_id")
+  tour   Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([tourId, userId])
+  @@index([userId, tourId])
+}
+
+// Sidecar for res_users.tour_enabled (ADR 0006): one row per user that has a stored value.
+model UserTourSetting {
+  userId      BigInt   @id @map("user_id")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tourEnabled Boolean? @map("tour_enabled")
+}

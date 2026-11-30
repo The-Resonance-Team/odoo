@@ -1,0 +1,49 @@
+// Slice S1, addon `certificate`: stored certificates and keys.
+// Source: odoo-old/addons/certificate/models/{certificate,key}.py.
+// `content` and `pem_*` are Binary fields (attachment=True by default in Odoo), so Odoo keeps them in
+// ir_attachment rows (res_field), not in these tables; Attachment already models that storage.
+// Secrets (pkcs12_password, key password) are plain text as in Odoo (open secret-storage decision).
+
+model CertificateKey {
+  id           BigInt    @id @default(autoincrement())
+  companyId    BigInt    @map("company_id")
+  company      Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name         String?
+  password     String?
+  loadingError String?   @map("loading_error")
+  public       Boolean?
+  active       Boolean?
+  createdAt    DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  privateKeyCertificates Certificate[] @relation("CertificatePrivateKey")
+  publicKeyCertificates  Certificate[] @relation("CertificatePublicKey")
+
+  @@index([companyId])
+}
+
+model Certificate {
+  id                BigInt          @id @default(autoincrement())
+  companyId         BigInt          @map("company_id")
+  company           Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  privateKeyId      BigInt?         @map("private_key_id")
+  privateKey        CertificateKey? @relation("CertificatePrivateKey", fields: [privateKeyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  publicKeyId       BigInt?         @map("public_key_id")
+  publicKey         CertificateKey? @relation("CertificatePublicKey", fields: [publicKeyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name              String?
+  pkcsPassword      String?         @map("pkcs_password") // Odoo pkcs12_password
+  scope             String? // open selection (selection_add by l10n_es_edi_*): no CHECK
+  contentFormat     String?         @map("content_format") // stored computed, closed selection, CHECK in the migration
+  subjectCommonName String?         @map("subject_common_name")
+  serialNumber      String?         @map("serial_number")
+  loadingError      String?         @map("loading_error")
+  active            Boolean?
+  dateStart         DateTime?       @map("date_start") @db.Timestamptz(6)
+  dateEnd           DateTime?       @map("date_end") @db.Timestamptz(6)
+  createdAt         DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@index([companyId])
+  @@index([privateKeyId])
+  @@index([publicKeyId])
+}

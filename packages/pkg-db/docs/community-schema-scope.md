@@ -132,6 +132,13 @@ communication-platform addons, 90 sales/CRM/PoS addons, 78 website/marketing/
 events addons, and 33 inventory/procurement/manufacturing addons are in that
 group.
 
+## Port stack coverage
+
+Slice S1 (kernel and platform: `base`, `web`, `bus`, `iap`, `onboarding`, auth and platform
+addons) maps storage for 49 more tables and 8 sidecar tables; see
+`packages/pkg-db/docs/schema-kernel-platform-map.md`. Slices S2 to S10 are not mapped yet.
+Coverage is a storage statement, not a claim about runtime support.
+
 ## Next slices and stop lines
 
 Continue with base metadata and access storage, then communication and product

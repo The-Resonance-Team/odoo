@@ -1,0 +1,90 @@
+// Slice S1, addon `base`: per-user support tables and the website record.
+// Source: odoo-old/odoo/addons/base/models/res_users.py (apikeys, log), res_users_deletion.py,
+// res_users_settings.py, res_device.py, website.py.
+// res_users_settings columns beyond user_id belong to mail, calendar, livechat and similar
+// (later slices). website columns beyond the six below belong to website* addons (S8).
+
+model UserApiKey {
+  id             BigInt    @id @default(autoincrement())
+  name           String
+  userId         BigInt    @map("user_id")
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  scope          String? // ORM required, source DDL nullable
+  expirationDate DateTime? @map("expiration_date") @db.Timestamptz(6)
+  index          String @db.VarChar(8) // CHECK (char_length(index) = 8) in the migration
+  key            String // password hash, never the token
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId, index])
+}
+
+model UserDeletion {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt?   @map("user_id")
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userIdInt Int?      @map("user_id_int") // user id kept after the user row is gone
+  state     String // closed selection (todo, done, fail), CHECK in the migration
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([userId])
+}
+
+// Odoo records the user in the magic create_uid column; the rewrite stores it as user_id.
+model UserLog {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt?   @map("user_id")
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId])
+}
+
+model UserSettings {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt    @unique(map: "res_users_settings_unique_user_id") @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  embeddedActions UserSettingsEmbeddedAction[]
+}
+
+// res.device.log: user_id is a plain integer in Odoo (no FK), so device history survives user deletion.
+model UserDeviceLog {
+  id                BigInt    @id @default(autoincrement())
+  userId            BigInt    @map("user_id")
+  sessionIdentifier String    @map("session_identifier")
+  ipAddress         String    @map("ip_address")
+  userAgent         String    @map("user_agent")
+  country           String?
+  city              String?
+  revoked           Boolean?
+  firstActivity     DateTime  @map("first_activity") @db.Timestamptz(6)
+  lastActivity      DateTime  @map("last_activity") @db.Timestamptz(6)
+  createdAt         DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([userId])
+  @@index([sessionIdentifier])
+  @@index([lastActivity])
+  @@index([sessionIdentifier, ipAddress, userAgent, id], where: raw("revoked IS NOT TRUE"), map: "res_device_log__composite_idx")
+  @@index([revoked], where: raw("revoked IS NOT TRUE"), map: "res_device_log__revoked_idx")
+}
+
+model Website {
+  id             BigInt    @id @default(autoincrement())
+  name           String
+  sequence       Int?
+  userId         BigInt    @map("user_id") // public user
+  user           User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId      BigInt    @map("company_id")
+  company        Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  domain         String?   @unique(map: "website_domain_unique")
+  domainPunycode String?   @map("domain_punycode") // stored computed from domain
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([userId])
+  @@index([companyId])
+}

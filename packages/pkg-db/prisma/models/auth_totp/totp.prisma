@@ -1,0 +1,24 @@
+// Slice S1, addon `auth_totp`: trusted-device keys and the last accepted TOTP counter.
+// Source: odoo-old/addons/auth_totp/models/{auth_totp,res_users}.py. auth_totp.device is
+// `_auto = False` and inherits the res.users.apikeys DDL from init(), so it has the same shape.
+
+model TotpDevice {
+  id             BigInt    @id @default(autoincrement())
+  name           String
+  userId         BigInt    @map("user_id")
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  scope          String?
+  expirationDate DateTime? @map("expiration_date") @db.Timestamptz(6)
+  index          String @db.VarChar(8) // CHECK (char_length(index) = 8) in the migration
+  key            String // password hash, never the token
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId, index])
+}
+
+// Sidecar for res_users.totp_last_counter (ADR 0006).
+model UserTotpState {
+  userId      BigInt @id @map("user_id")
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  totpLastCounter Int? @map("totp_last_counter")
+}

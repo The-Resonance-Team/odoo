@@ -33,3 +33,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [Sales teams](schema-sales-team-map.md)
 - [UTM](schema-utm-map.md)
 - [Stock](schema-stock-map.md)
+- [Kernel and platform (slice S1)](schema-kernel-platform-map.md)

@@ -1,0 +1,101 @@
+// Physical evidence: /tmp/opencode/odoo-community-inventory.7J7Y1m/
+// quant-ref-pg17.txt from a fresh isolated Odoo 20 `stock` profile (43 addons,
+// not stock-only). Source: odoo-old/addons/stock/models/
+// {stock_package,stock_package_type,stock_quant}.py.
+// Quant numeric columns are unbounded PostgreSQL numeric and map to Prisma
+// Decimal with @db.Decimal (plain DECIMAL) so fractional and negative values
+// round-trip without float conversion. No quant unique key or nonnegative
+// CHECK: Odoo permits duplicates and negative quantities. Package and package
+// type dimension fields are source float8; no trigram index is created.
+
+model StockPackageType {
+  id                BigInt          @id @default(autoincrement())
+  name              String // source NOT NULL, non-translated
+  sequence          Int? // ORM default 1, no source SQL default
+  sequenceId        BigInt?         @map("sequence_id")
+  referenceSequence RecordSequence? @relation(fields: [sequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  barcode           String? // named UNIQUE in source
+  packageUse        String          @map("package_use") // source NOT NULL, extensible selection
+  height            Float? // source float8, non-negative CHECK
+  width             Float? // source float8, non-negative CHECK
+  packagingLength   Float?          @map("packaging_length") // source float8, non-negative CHECK
+  baseWeight        Float?          @map("base_weight") // source float8, no CHECK
+  maxWeight         Float?          @map("max_weight") // source float8, non-negative CHECK
+  companyId         BigInt?         @map("company_id")
+  company           Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt         DateTime?       @map("created_at") @db.Timestamp(6)
+  updatedAt         DateTime?       @map("updated_at") @db.Timestamp(6)
+
+  packages StockPackage[]
+
+  @@unique([barcode], map: "stock_package_type_barcode_uniq")
+  @@index([companyId], map: "stock_package_type__company_id_index")
+}
+
+model StockPackage {
+  id              BigInt            @id @default(autoincrement())
+  name            String // source NOT NULL, non-translated
+  completeName    String?           @map("complete_name") // stored computed value, not maintained
+  parentPath      String?           @map("parent_path")
+  packDate        DateTime?         @map("pack_date") @db.Date
+  shippingWeight  Float?            @map("shipping_weight") // source float8
+  packageTypeId   BigInt?           @map("package_type_id")
+  packageType     StockPackageType? @relation(fields: [packageTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  locationId      BigInt?           @map("location_id")
+  location        StockLocation?    @relation(fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId       BigInt?           @map("company_id")
+  company         Company?          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentPackageId BigInt?           @map("parent_package_id")
+  parentPackage   StockPackage?     @relation("PackageHierarchy", fields: [parentPackageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  packageDestId   BigInt?           @map("package_dest_id")
+  packageDest     StockPackage?     @relation("PackageDestination", fields: [packageDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt       DateTime?         @map("created_at") @db.Timestamp(6)
+  updatedAt       DateTime?         @map("updated_at") @db.Timestamp(6)
+
+  childPackages       StockPackage[]  @relation("PackageHierarchy")
+  destinationChildren StockPackage[]  @relation("PackageDestination")
+  quants              StockQuant[]
+  sourceMoveLines     StockMoveLine[] @relation("MoveLinePackage")
+  resultMoveLines     StockMoveLine[] @relation("MoveLineResultPackage")
+
+  @@index([companyId], map: "stock_package__company_id_index")
+  @@index([locationId], map: "stock_package__location_id_index")
+  @@index([packageDestId], where: raw("package_dest_id IS NOT NULL"), map: "stock_package__package_dest_id_index")
+  @@index([packageTypeId], map: "stock_package__package_type_id_index")
+  @@index([parentPackageId], where: raw("parent_package_id IS NOT NULL"), map: "stock_package__parent_package_id_index")
+  @@index([parentPath], map: "stock_package__parent_path_index")
+}
+
+model StockQuant {
+  id                    BigInt         @id @default(autoincrement())
+  productId             BigInt         @map("product_id")
+  product               ProductVariant @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationId            BigInt         @map("location_id")
+  location              StockLocation  @relation(fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId             BigInt?        @map("company_id")
+  company               Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lotId                 BigInt?        @map("lot_id")
+  lot                   StockLot?      @relation(fields: [lotId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  packageId             BigInt?        @map("package_id")
+  package               StockPackage?  @relation(fields: [packageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  ownerId               BigInt?        @map("owner_id")
+  owner                 Partner?       @relation(fields: [ownerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                BigInt?        @map("user_id")
+  user                  User?          @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  quantity              Decimal?       @db.Decimal // source unbounded numeric, NULL allowed
+  reservedQuantity      Decimal        @map("reserved_quantity") @db.Decimal // source NOT NULL numeric, default 0 in ORM only
+  inventoryQuantity     Decimal?       @map("inventory_quantity") @db.Decimal
+  inventoryDiffQuantity Decimal?       @map("inventory_diff_quantity") @db.Decimal
+  inventoryQuantitySet  Boolean?       @map("inventory_quantity_set")
+  inDate                DateTime       @map("in_date") @db.Timestamp(6)
+  inventoryDate         DateTime?      @map("inventory_date") @db.Date
+  createdAt             DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt             DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  @@index([companyId], where: raw("company_id IS NOT NULL"), map: "stock_quant__company_id_index")
+  @@index([locationId], map: "stock_quant__location_id_index")
+  @@index([lotId], map: "stock_quant__lot_id_index")
+  @@index([ownerId], where: raw("owner_id IS NOT NULL"), map: "stock_quant__owner_id_index")
+  @@index([packageId], map: "stock_quant__package_id_index")
+  @@index([productId], map: "stock_quant__product_id_index")
+}

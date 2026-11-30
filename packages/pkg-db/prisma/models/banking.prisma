@@ -1,0 +1,45 @@
+model ClearingLabel {
+  id           BigInt               @id @default(autoincrement())
+  name         String
+  countryId    BigInt?              @map("country_id")
+  country      Country?             @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt    DateTime?            @map("created_at") @db.Timestamp(6)
+  updatedAt    DateTime?            @map("updated_at") @db.Timestamp(6)
+  bankAccounts PartnerBankAccount[]
+}
+
+model PartnerBankAccount {
+  id                     BigInt         @id @default(autoincrement())
+  partnerId              BigInt         @map("partner_id")
+  partner                Partner        @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId              BigInt?        @map("company_id")
+  company                Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId              BigInt?        @map("country_id")
+  country                Country?       @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  regionId               BigInt?        @map("region_id")
+  region                 CountryRegion? @relation(fields: [regionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  clearingLabelId        BigInt         @map("clearing_label_id")
+  clearingLabel          ClearingLabel  @relation(fields: [clearingLabelId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequence               Int?
+  accountNumber          String         @map("account_number")
+  sanitizedAccountNumber String?        @map("sanitized_account_number")
+  holderName             String?        @map("holder_name")
+  bankName               String?        @map("bank_name")
+  street                 String?
+  street2                String?
+  postalCode             String?        @map("postal_code")
+  city                   String?
+  bankBic                String?        @map("bank_bic")
+  clearingNumber         String?        @map("clearing_number")
+  note                   String?
+  active                 Boolean?
+  allowOutgoingPayment   Boolean?       @map("allow_outgoing_payment")
+  createdAt              DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt              DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  @@unique([sanitizedAccountNumber, partnerId])
+  @@index([bankBic])
+  @@index([companyId])
+  @@index([countryId])
+  @@index([partnerId])
+}

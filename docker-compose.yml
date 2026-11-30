@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:19
+    container_name: odoo-rewrite-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: odoo
+    ports:
+      - '5432:5432'
+    volumes:
+      - odoo-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U odoo -d odoo']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  odoo-postgres-data:

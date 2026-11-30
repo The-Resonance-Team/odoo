@@ -1,0 +1,307 @@
+model ProductCategory {
+  id                          BigInt                 @id @default(autoincrement())
+  name                        Json
+  parentId                    BigInt?                @map("parent_id")
+  parent                      ProductCategory?       @relation("ProductCategoryHierarchy", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  children                    ProductCategory[]      @relation("ProductCategoryHierarchy")
+  parentPath                  String?                @map("parent_path")
+  productPropertiesDefinition Json?                  @map("product_properties_definition")
+  companyId                   BigInt?                @map("company_id")
+  company                     Company?               @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                   DateTime?              @map("created_at") @db.Timestamp(6)
+  updatedAt                   DateTime?              @map("updated_at") @db.Timestamp(6)
+  templates                   ProductTemplate[]
+  productPricelistItems       ProductPricelistItem[]
+
+  @@index([parentId])
+  @@index([parentPath])
+}
+
+model ProductBaseUnit {
+  id        BigInt            @id @default(autoincrement())
+  name      Json
+  createdAt DateTime?         @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime?         @map("updated_at") @db.Timestamp(6)
+  templates ProductTemplate[]
+  variants  ProductVariant[]
+}
+
+model ProductTag {
+  id                 BigInt               @id @default(autoincrement())
+  name               Json                 @unique
+  sequence           Int?
+  color              String?
+  visibleToCustomers Boolean?             @map("visible_to_customers")
+  createdAt          DateTime?            @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime?            @map("updated_at") @db.Timestamp(6)
+  templates          ProductTagTemplate[]
+  variants           ProductTagVariant[]
+}
+
+model ProductTagTemplate {
+  tagId      BigInt          @map("tag_id")
+  templateId BigInt          @map("template_id")
+  tag        ProductTag      @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  template   ProductTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([tagId, templateId])
+  @@index([templateId, tagId])
+}
+
+model ProductTagVariant {
+  tagId     BigInt         @map("tag_id")
+  variantId BigInt         @map("variant_id")
+  tag       ProductTag     @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([tagId, variantId])
+  @@index([variantId, tagId])
+}
+
+model ProductTemplate {
+  id                             BigInt                          @id @default(autoincrement())
+  name                           Json
+  sequence                       Int?
+  description                    Json?
+  descriptionPurchase            Json?                           @map("description_purchase")
+  descriptionSale                Json?                           @map("description_sale")
+  type                           String
+  serviceTracking                String                          @map("service_tracking")
+  categId                        BigInt?                         @map("categ_id")
+  category                       ProductCategory?                @relation(fields: [categId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId                     BigInt?                         @map("currency_id")
+  currency                       Currency?                       @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  listPrice                      Decimal?                        @map("list_price") @db.Decimal
+  isStorable                     Boolean?                        @map("is_storable")
+  volume                         Decimal?                        @db.Decimal
+  weight                         Decimal?                        @db.Decimal
+  saleOk                         Boolean?                        @map("sale_ok")
+  purchaseOk                     Boolean?                        @map("purchase_ok")
+  uomId                          BigInt                          @map("uom_id")
+  uom                            UnitOfMeasure                   @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId                      BigInt?                         @map("company_id")
+  company                        Company?                        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  active                         Boolean?
+  color                          Int?
+  barcode                        String?
+  defaultCode                    String?                         @map("default_code")
+  canImage1024BeZoomed           Boolean?                        @map("can_image_1024_be_zoomed")
+  hasConfigurableAttributes      Boolean?                        @map("has_configurable_attributes")
+  isFavorite                     Boolean?                        @map("is_favorite")
+  productProperties              Json?                           @map("product_properties")
+  baseUnitCount                  Decimal                         @map("base_unit_count") @db.Decimal
+  baseUnitId                     BigInt?                         @map("base_unit_id")
+  baseUnit                       ProductBaseUnit?                @relation(fields: [baseUnitId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamp(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamp(6)
+  variants                       ProductVariant[]
+  attributeLines                 ProductTemplateAttributeLine[]
+  units                          ProductTemplateUnit[]
+  tags                           ProductTagTemplate[]
+  supplierInfos                  ProductSupplierInfo[]
+  combos                         ProductComboTemplate[]
+  pricelistItems                 ProductPricelistItem[]
+  productTemplateAttributeValues ProductTemplateAttributeValue[]
+
+  @@index([categId])
+  @@index([companyId])
+  @@index([uomId])
+  @@index([baseUnitId])
+  @@index([barcode])
+  @@index([defaultCode])
+  @@index([isFavorite], where: raw("is_favorite IS TRUE"))
+}
+
+model ProductVariant {
+  id                          BigInt                         @id @default(autoincrement())
+  templateId                  BigInt                         @map("template_id")
+  template                    ProductTemplate                @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  defaultCode                 String?                        @map("default_code")
+  barcode                     String?
+  combinationIndices          String?                        @map("combination_indices")
+  standardPriceByCompany      Json?                          @map("standard_price_by_company")
+  qtyAvailableByCompany       Json?                          @map("qty_available_by_company")
+  listPrice                   Decimal?                       @map("list_price") @db.Decimal
+  volume                      Decimal?                       @db.Decimal
+  weight                      Decimal?                       @db.Decimal
+  baseUnitCount               Decimal                        @map("base_unit_count") @db.Decimal
+  baseUnitId                  BigInt?                        @map("base_unit_id")
+  baseUnit                    ProductBaseUnit?               @relation(fields: [baseUnitId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  active                      Boolean?
+  canImageVariant1024BeZoomed Boolean?                       @map("can_image_variant_1024_be_zoomed")
+  isFavorite                  Boolean?                       @map("is_favorite")
+  createdAt                   DateTime?                      @map("created_at") @db.Timestamp(6)
+  updatedAt                   DateTime?                      @map("updated_at") @db.Timestamp(6)
+  attributeValues             ProductVariantAttributeValue[]
+  units                       ProductUnit[]
+  tags                        ProductTagVariant[]
+  supplierInfos               ProductSupplierInfo[]
+  comboItems                  ProductComboItem[]
+  pricelistItems              ProductPricelistItem[]
+  stockLots                   StockLot[]
+  stockQuants                 StockQuant[]
+  stockMoves                  StockMove[]
+  stockMoveLines              StockMoveLine[]
+
+  @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
+  @@index([templateId])
+  @@index([baseUnitId])
+  @@index([defaultCode])
+  @@index([barcode])
+  @@index([combinationIndices])
+  @@index([standardPriceByCompany])
+  @@index([qtyAvailableByCompany])
+  @@index([isFavorite], where: raw("is_favorite IS TRUE"))
+}
+
+model ProductTemplateUnit {
+  templateId BigInt          @map("template_id")
+  unitId     BigInt          @map("unit_id")
+  template   ProductTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  unit       UnitOfMeasure   @relation(fields: [unitId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([templateId, unitId])
+  @@index([unitId, templateId])
+}
+
+model ProductUnit {
+  id        BigInt         @id @default(autoincrement())
+  variantId BigInt         @map("variant_id")
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  unitId    BigInt         @map("unit_id")
+  unit      UnitOfMeasure  @relation(fields: [unitId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  barcode   String         @unique
+  companyId BigInt?        @map("company_id")
+  company   Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  @@index([variantId])
+  @@index([unitId])
+  @@index([companyId])
+  @@index([barcode], where: raw("barcode IS NOT NULL"))
+}
+
+model ProductAttribute {
+  id             BigInt                          @id @default(autoincrement())
+  name           Json
+  active         Boolean?
+  createVariant  String                          @map("create_variant")
+  displayType    String                          @map("display_type")
+  sequence       Int?
+  createdAt      DateTime?                       @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime?                       @map("updated_at") @db.Timestamp(6)
+  values         ProductAttributeValue[]
+  lines          ProductTemplateAttributeLine[]
+  templateValues ProductTemplateAttributeValue[]
+
+  @@index([sequence])
+}
+
+model ProductAttributeValue {
+  id                BigInt                          @id @default(autoincrement())
+  attributeId       BigInt                          @map("attribute_id")
+  attribute         ProductAttribute                @relation(fields: [attributeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name              Json
+  sequence          Int?
+  defaultExtraPrice Decimal?                        @map("default_extra_price") @db.Decimal
+  isCustom          Boolean?                        @map("is_custom")
+  htmlColor         String?                         @map("html_color")
+  color             Int?
+  active            Boolean?
+  createdAt         DateTime?                       @map("created_at") @db.Timestamp(6)
+  updatedAt         DateTime?                       @map("updated_at") @db.Timestamp(6)
+  lines             ProductAttributeLineValue[]
+  templateValues    ProductTemplateAttributeValue[]
+
+  @@index([attributeId])
+  @@index([sequence])
+}
+
+model ProductTemplateAttributeLine {
+  id             BigInt                          @id @default(autoincrement())
+  templateId     BigInt                          @map("template_id")
+  template       ProductTemplate                 @relation(fields: [templateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attributeId    BigInt                          @map("attribute_id")
+  attribute      ProductAttribute                @relation(fields: [attributeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequence       Int?
+  valueCount     Int?                            @map("value_count")
+  active         Boolean?
+  createdAt      DateTime?                       @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime?                       @map("updated_at") @db.Timestamp(6)
+  values         ProductAttributeLineValue[]
+  templateValues ProductTemplateAttributeValue[]
+
+  @@index([templateId])
+  @@index([attributeId])
+}
+
+model ProductAttributeLineValue {
+  lineId  BigInt                       @map("line_id")
+  valueId BigInt                       @map("value_id")
+  line    ProductTemplateAttributeLine @relation(fields: [lineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  value   ProductAttributeValue        @relation(fields: [valueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([lineId, valueId])
+  @@index([valueId, lineId])
+}
+
+model ProductTemplateAttributeValue {
+  id             BigInt                              @id @default(autoincrement())
+  sequence       Int?
+  valueId        BigInt                              @map("value_id")
+  value          ProductAttributeValue               @relation(fields: [valueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lineId         BigInt                              @map("line_id")
+  line           ProductTemplateAttributeLine        @relation(fields: [lineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  templateId     BigInt?                             @map("template_id")
+  template       ProductTemplate?                    @relation(fields: [templateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  attributeId    BigInt?                             @map("attribute_id")
+  attribute      ProductAttribute?                   @relation(fields: [attributeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color          Int?
+  priceExtra     Decimal?                            @map("price_extra") @db.Decimal
+  active         Boolean?                            @map("active")
+  showPriceExtra Boolean?                            @map("show_price_extra")
+  createdAt      DateTime?                           @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime?                           @map("updated_at") @db.Timestamp(6)
+  variants       ProductVariantAttributeValue[]
+  customValues   ProductAttributeCustomValue[]
+  excludedBy     ProductTemplateAttributeExclusion[] @relation("OriginalValue")
+  excludes       ProductTemplateAttributeExclusion[] @relation("ExcludedValue")
+
+  @@unique([lineId, valueId])
+  @@index([valueId])
+  @@index([lineId])
+  @@index([templateId])
+  @@index([attributeId])
+}
+
+model ProductVariantAttributeValue {
+  variantId BigInt                        @map("variant_id")
+  valueId   BigInt                        @map("value_id")
+  variant   ProductVariant                @relation(fields: [variantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  value     ProductTemplateAttributeValue @relation(fields: [valueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([variantId, valueId])
+  @@index([valueId, variantId])
+}
+
+model ProductTemplateAttributeExclusion {
+  valueId         BigInt                        @map("value_id")
+  excludedValueId BigInt                        @map("excluded_value_id")
+  value           ProductTemplateAttributeValue @relation("OriginalValue", fields: [valueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  excludedValue   ProductTemplateAttributeValue @relation("ExcludedValue", fields: [excludedValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([valueId, excludedValueId])
+  @@index([excludedValueId, valueId])
+}
+
+model ProductAttributeCustomValue {
+  id               BigInt                        @id @default(autoincrement())
+  attributeValueId BigInt                        @map("attribute_value_id")
+  attributeValue   ProductTemplateAttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  customValue      String?                       @map("custom_value")
+  createdAt        DateTime?                     @map("created_at") @db.Timestamp(6)
+  updatedAt        DateTime?                     @map("updated_at") @db.Timestamp(6)
+
+  @@index([attributeValueId])
+}

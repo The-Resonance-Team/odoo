@@ -1,0 +1,219 @@
+model Action {
+  id               BigInt           @id @default(autoincrement())
+  name             Json
+  type             String
+  path             String?          @unique
+  bindingType      String           @map("binding_type")
+  bindingViewTypes String?          @map("binding_view_types")
+  help             Json?
+  explanation      String?
+  bindingModelId   BigInt?          @map("binding_model_id")
+  bindingModel     ModelMetadata?   @relation(fields: [bindingModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt        DateTime?        @map("created_at") @db.Timestamp(6)
+  updatedAt        DateTime?        @map("updated_at") @db.Timestamp(6)
+  window           ActionWindow?
+  url              ActionUrl?
+  client           ActionClient?
+  server           ActionServer?
+  report           ActionReport?
+  todos            ActionTodo[]
+  savedFilters     SavedFilter[]
+  embeddedActions  EmbeddedAction[]
+
+  @@index([bindingModelId])
+}
+
+model ActionWindow {
+  actionId        BigInt             @id @map("action_id")
+  action          Action             @relation(fields: [actionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  domain          String?
+  context         String
+  recordId        BigInt?            @map("record_id")
+  viewId          BigInt?            @map("view_id")
+  view            View?              @relation("WindowPrimaryView", fields: [viewId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  searchViewId    BigInt?            @map("search_view_id")
+  searchView      View?              @relation("WindowSearchView", fields: [searchViewId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  modelName       String             @map("model_name")
+  target          String?
+  viewMode        String             @map("view_mode")
+  mobileViewMode  String?            @map("mobile_view_mode")
+  usage           String?
+  limit           Int?
+  filter          Boolean?
+  cache           Boolean?
+  viewModes       ActionWindowView[]
+  embeddedActions EmbeddedAction[]
+  roles           ActionWindowRole[]
+
+  @@index([modelName])
+  @@index([viewId])
+  @@index([searchViewId])
+}
+
+model ActionWindowView {
+  id        BigInt        @id @default(autoincrement())
+  actionId  BigInt?       @map("action_id")
+  action    ActionWindow? @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  viewId    BigInt?       @map("view_id")
+  view      View?         @relation("WindowModeView", fields: [viewId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  viewMode  String        @map("view_mode")
+  sequence  Int?
+  multi     Boolean?
+  createdAt DateTime?     @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime?     @map("updated_at") @db.Timestamp(6)
+
+  @@unique([actionId, viewMode])
+  @@index([actionId])
+  @@index([viewId])
+}
+
+model ActionWindowRole {
+  actionId BigInt       @map("action_id")
+  roleId   BigInt       @map("role_id")
+  action   ActionWindow @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  role     Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([actionId, roleId])
+  @@index([roleId, actionId])
+}
+
+model ActionUrl {
+  actionId BigInt @id @map("action_id")
+  action   Action @relation(fields: [actionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  url      String
+  target   String
+}
+
+model ActionClient {
+  actionId    BigInt  @id @map("action_id")
+  action      Action  @relation(fields: [actionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tag         String
+  target      String?
+  modelName   String? @map("model_name")
+  context     String
+  paramsStore String? @map("params_store")
+}
+
+model ActionServer {
+  actionId             BigInt                     @id @map("action_id")
+  action               Action                     @relation(fields: [actionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence             Int?
+  modelId              BigInt                     @map("model_id")
+  model                ModelMetadata              @relation("ServerActionModel", fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentId             BigInt?                    @map("parent_id")
+  parent               ActionServer?              @relation("ServerActionHierarchy", fields: [parentId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  children             ActionServer[]             @relation("ServerActionHierarchy")
+  crudModelId          BigInt?                    @map("crud_model_id")
+  crudModel            ModelMetadata?             @relation("ServerActionCrudModel", fields: [crudModelId], references: [id], onUpdate: NoAction)
+  linkFieldId          BigInt?                    @map("link_field_id")
+  linkField            ModelFieldMetadata?        @relation("ServerActionLinkField", fields: [linkFieldId], references: [id], onUpdate: NoAction)
+  updateFieldId        BigInt?                    @map("update_field_id")
+  updateField          ModelFieldMetadata?        @relation("ServerActionUpdateField", fields: [updateFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  updateRelatedModelId BigInt?                    @map("update_related_model_id")
+  updateRelatedModel   ModelMetadata?             @relation("ServerActionRelatedModel", fields: [updateRelatedModelId], references: [id], onUpdate: NoAction)
+  sequenceId           BigInt?                    @map("sequence_id")
+  recordSequence       RecordSequence?            @relation(fields: [sequenceId], references: [id], onUpdate: NoAction)
+  selectionValueId     BigInt?                    @map("selection_value_id")
+  selectionValue       ModelFieldSelection?       @relation(fields: [selectionValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  automatedName        String?                    @map("automated_name")
+  usage                String
+  state                String
+  updateProperty       String?                    @map("update_property")
+  updatePath           String?                    @map("update_path")
+  updateM2mOperation   String?                    @map("update_m2m_operation")
+  updateBooleanValue   String?                    @map("update_boolean_value")
+  evaluationType       String?                    @map("evaluation_type")
+  resourceRef          String?                    @map("resource_ref")
+  propertySelection    String?                    @map("property_selection")
+  webhookUrl           String?                    @map("webhook_url")
+  code                 String?
+  value                String?
+  htmlValue            String?                    @map("html_value")
+  createdAt            DateTime?                  @map("created_at") @db.Timestamp(6)
+  updatedAt            DateTime?                  @map("updated_at") @db.Timestamp(6)
+  roles                ActionServerRole[]
+  webhookFields        ActionServerWebhookField[]
+  history              ActionServerHistory[]
+  cronJobs             CronJob[]
+
+  @@index([modelId])
+  @@index([parentId])
+  @@index([crudModelId])
+  @@index([linkFieldId])
+  @@index([updateFieldId])
+  @@index([updateRelatedModelId])
+  @@index([sequenceId])
+  @@index([selectionValueId])
+}
+
+model ActionServerRole {
+  actionId BigInt       @map("action_id")
+  roleId   BigInt       @map("role_id")
+  action   ActionServer @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  role     Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([actionId, roleId])
+  @@index([roleId, actionId])
+}
+
+model ActionServerWebhookField {
+  actionId BigInt             @map("action_id")
+  fieldId  BigInt             @map("field_id")
+  action   ActionServer       @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  field    ModelFieldMetadata @relation("ServerActionWebhookField", fields: [fieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([actionId, fieldId])
+  @@index([fieldId, actionId])
+}
+
+model ActionServerHistory {
+  id        BigInt       @id @default(autoincrement())
+  actionId  BigInt       @map("action_id")
+  action    ActionServer @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  code      String?
+  createdAt DateTime?    @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime?    @map("updated_at") @db.Timestamp(6)
+
+  @@index([actionId])
+}
+
+model ActionReport {
+  actionId                BigInt             @id @map("action_id")
+  action                  Action             @relation(fields: [actionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  modelName               String             @map("model_name")
+  reportType              String             @map("report_type")
+  reportName              String             @map("report_name")
+  paperformatId           BigInt?            @map("paperformat_id")
+  unresolvedPaperformatId BigInt?            @map("unresolved_paperformat_id")
+  paperFormat             ReportPaperFormat? @relation(fields: [paperformatId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  printReportName         Json?              @map("print_report_name")
+  multi                   Boolean?
+  saveAsAttachment        Boolean?           @map("save_as_attachment")
+  attachmentUse           Boolean?           @map("attachment_use")
+  attachment              String?
+  domain                  String?
+  roles                   ActionReportRole[]
+
+  @@index([paperformatId])
+}
+
+model ActionReportRole {
+  actionId BigInt       @map("action_id")
+  roleId   BigInt       @map("role_id")
+  action   ActionReport @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  role     Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([actionId, roleId])
+  @@index([roleId, actionId])
+}
+
+model ActionTodo {
+  id       BigInt  @id @default(autoincrement())
+  actionId BigInt  @map("action_id")
+  action   Action  @relation(fields: [actionId], references: [id], onUpdate: NoAction)
+  sequence Int?
+  state    String
+  name     String?
+
+  @@index([actionId])
+}

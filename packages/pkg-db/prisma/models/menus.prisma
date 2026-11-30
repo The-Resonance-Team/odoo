@@ -1,0 +1,29 @@
+model Menu {
+  id              BigInt    @id @default(autoincrement())
+  name            Json
+  active          Boolean?  @default(true)
+  sequence        Int?      @default(10)
+  parentId        BigInt?   @map("parent_id")
+  parent          Menu?     @relation("MenuHierarchy", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  children        Menu[]    @relation("MenuHierarchy")
+  parentPath      String?   @map("parent_path")
+  webIcon         String?   @map("web_icon")
+  actionReference String?   @map("action_reference")
+  createdAt       DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamp(6)
+
+  roles MenuRole[]
+
+  @@index([parentId])
+  @@index([parentPath])
+}
+
+model MenuRole {
+  menuId BigInt @map("menu_id")
+  menu   Menu   @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  roleId BigInt @map("role_id")
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([menuId, roleId])
+  @@index([roleId, menuId])
+}

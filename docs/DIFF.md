@@ -971,11 +971,20 @@ unsupported recursive mount propagation, a changed container identity or
 label, a published port, or a non-isolated network all fail closed before
 `createdb`, migration deploy, or suite writes.
 
+**Retired 30 Nov 2026 — historical evidence below.** The exact first-party asset
+installer described in this dated entry was replaced by the SHA-pinned
+`oven-sh/setup-bun` `canary` channel; see
+[Canary CI runtime switch](#canary-ci-runtime-switch-30-nov-2026). Asset
+`806649343` now returns HTTP 404. The digests, revisions, counts, and claims in
+this section remain evidence of the earlier slice, not statements about current
+CI.
+
 The migration and comparison fixture inspectors require both `RW=false` and
 `Propagation=rprivate`, matching their requested mounts; fake inspect data with
-shared propagation is refused before database creation. Both CI workflows install
-Bun with `.github/scripts/install-pinned-bun.sh` instead of following the
-floating canary channel or passing a strict semver to `setup-bun`.
+shared propagation is refused before database creation. At the time of that
+slice, both CI workflows installed Bun with
+`.github/scripts/install-pinned-bun.sh` instead of following the floating canary
+channel or passing a strict semver to `setup-bun`.
 
 At the pinned `oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6`,
 `src/download-url.ts` maps a strict semver to release tag `bun-v${version}`. The
@@ -1251,6 +1260,95 @@ parity, production import, or cutover is claimed. The runner boundary still
 trusts the current OS user and local Docker administrator, and inspection and
 use remain separate operations.
 
+### Canary CI runtime switch (30 Nov 2026)
+
+Odoo 20 has no Bun CI bootstrap. Status: implemented and locally verified on the
+new canary revision; actual GitHub Actions execution has not been observed.
+Migration disposition: CI-only infrastructure, no real data migrated, no
+production contract, packageManager, or lockfile change, and no cutover.
+
+**Decision and rule conflict, recorded truthfully.** Mandatory team
+`github-actions` rule #1 requires a Bun-native `ci.yml` to provision with
+`oven-sh/setup-bun@v2` and `bun-version-file: package.json`, so the runtime
+comes from `packageManager`/`devEngines` and never a hand-typed tag. For this
+task the user decided to override that version-file guidance and pass the
+`canary` channel explicitly through the action. No rule patch was proposed, no
+human approval exists, and the team rule was not changed. The action itself
+remains full-SHA pinned with a trailing version comment, per the supply-chain
+rule.
+
+**Why the old pin was retired.** The first-party asset `806649343` recorded in
+the dated pin entry above now returns HTTP 404 (verified directly against the
+GitHub release asset API). The current canary release exposes asset
+`810423529`: archive SHA-256
+`7d037c686ae2a7c02c29dc196d36a5f50d9be4b4064687d8b48bf95edb138b3d`, extracted
+binary SHA-256
+`6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`,
+`bun --version` `1.4.6`, and `bun --revision`
+`1.4.6-canary.1+1099a5e1a`. That revision is newer and different than the
+`1.4.6-canary.1+618c2546e` used for every earlier gate; cross-revision parity
+is not assumed.
+
+**Changed files.** Both `.github/workflows/ci.yml` and
+`.github/workflows/force-gate.yml` now install Bun with
+`uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` and
+`bun-version: canary`; timeouts, env allowlists, checkout pinning, isolated
+fixture steps, and the uncached force gate are unchanged. The explicit action
+input governs CI, not `packageManager`. `.github/scripts/install-pinned-bun.sh`
+and its seven now-false tests in `packages/pkg-db/tests/pinned-bun.test.ts`
+were removed. The new approved-seam regression
+`packages/pkg-db/tests/setup-bun-ci.test.ts` parses both workflows and refuses
+a missing SHA pin, missing `# v2` comment, strict semver, version file, mutable
+action tag, or any installer path; `schema-gate.test.ts` was updated to require
+the setup-bun pin. The `ci.yml` code filter already contains
+`.github/workflows/**`, so workflow changes still select gates; no filter edit
+was needed. The regression was red before the workflow change at 14 pass / 3
+fail (72 assertions), then green at 17 pass / 0 fail (96 assertions) in the two
+files.
+
+**Floating-channel tradeoff.** setup-bun `canary` is a floating channel: a
+future upstream release changes the CI runtime without this repository's
+approval. Exact reproducibility from the retired asset/revision pin is
+intentionally traded for channel availability; this is not a claim of an
+immutable pin. Local gates were rerun with the newly verified canary binary,
+not the retired one; a GitHub Actions run with this input has not yet been
+observed.
+
+**Gate evidence on the new revision** (binary SHA-256
+`6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`,
+`bun --revision` `1.4.6-canary.1+1099a5e1a`; every command used an `env -i`
+PATH/HOME/CI/TMPDIR allowlist with a new disposable directory and no ambient
+database URL): `bun install --frozen-lockfile --offline`, Prisma generation
+with placeholder URLs, `bun run format:check` (227 files),
+`bun run lint` plus the generated-client check (197 files),
+`bun run lint:boundaries` (208 modules, 726 dependencies), and
+`bunx turbo run check --force` (6/6 packages, zero cached) all passed.
+The focused CI/runner guards over `partner-ci`, `schema-gate`,
+`test-database`, `currency-ci`, `setup-bun-ci`, `migration-history-guard`,
+and `generate-check` passed 46 / 0 with 150 assertions in seven files; all
+`pkg-db` unit tests passed 139 / 0 with 408 assertions in 21 files. The
+committed isolated runner, using a newly owned, ownership-verified PG19
+container with `none` network, recursively read-only mounts, and no published
+host port, reported `36 migrations found`, `APPLIED_MIGRATIONS 36`,
+`No difference detected`, and 154 / 0 tests with 702 assertions in the 50
+ordinary suites. The two self-owning suites passed 7 / 0 with 16 assertions;
+partner integration 24 / 0 with 223 assertions in five files; currency
+integration 44 / 0 with 436 assertions in seven files; and analytic integration
+161 / 0 with 721 assertions in 24 files. `git diff --check HEAD` passed. All
+35 earlier `migration.sql` files remain byte-identical to base `bb3c6d6` by
+git blob id (concatenated SHA-256
+`a2cd2ca25f03e3da69c4f74828325340812a359849a1f7ccd80ac2c2272218b9`
+in both trees); the 36th matches accepted commit `8919965`, and the
+36-file inventory concatenation hashes to
+`36a74bc2db326667b9a45d91ad087c9c644d7934a826ee9b915c099d0e58af32`.
+Every database-backed command created and removed its own fixture; no unowned
+database, ambient URL, real source data, snapshot, credential, production
+import, or cutover was used.
+
+Limits: GitHub Actions execution on the canary channel, other operating
+systems, Odoo parity, external-writer concurrency, and real cutover remain
+unobserved or blocked.
+
 ## Approved target differences
 
 | Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -1271,6 +1369,7 @@ use remain separate operations.
 - Migration covers the entire source system: historical records, files, users and access, configuration, integrations, and custom addons. Where automation cannot prove equivalence, record a manual rewrite or design, write and test an explicit script within approved scope; a documentation-only, no-op, or blocked slice needs no new script. No capability is silently discarded.
 - Typed REST and a Next.js BFF remain selected. RPC and OWL/QWeb stay deferred, not dropped. Live integration dependencies must be inventoried and the affected cutover blocked until an adapter or tested client migration exists.
 - The NestJS `forRootAsync` `providers: []` rule needs a proposed correction and human approval through the rules workflow. The `rules:write` scope was unavailable, so no patch exists and no team rule was changed.
+- Mandatory team `github-actions` rule #1 requires `bun-version-file: package.json` in Bun-native CI. For this task the user chose the floating `setup-bun` canary channel instead, overriding that guidance only for this change; see [Canary CI runtime switch](#canary-ci-runtime-switch-30-nov-2026). No rule patch, approval, or team rule change is claimed.
 - Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` conflicts with that requirement. The user selected separation of editable company policy from the statutory ledger without waiving the rule. Submission of any exception proposal was blocked by the missing `rules:write` scope; no approval, rule patch, or pull request exists. Tax configuration remains blocked.
 - Existing Odoo deployments may contain custom addons, fields, data, and PostgreSQL objects not represented by the base snapshot. Their compatibility is unknown until inventoried.
 

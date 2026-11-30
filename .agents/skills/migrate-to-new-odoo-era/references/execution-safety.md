@@ -281,6 +281,35 @@ or GitHub Actions run was used.
 These are synthetic fixtures only. A real write still needs the separately
 approved cutover preflight and a fresh approved target; no cutover is approved.
 
+## Canary CI runtime switch (30 Nov 2026)
+
+Both CI workflows now use the SHA-pinned
+`oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` action with
+`bun-version: canary`. The retired first-party installer is removed with its
+now-false tests, and a fail-closed CI/runner regression covers both workflows.
+The user overrode mandatory team `github-actions` rule #1's
+`bun-version-file: package.json` requirement for this change; no rule patch,
+approval, or team rule change exists. The old asset `806649343` returned HTTP
+404; the current canary asset `810423529` was independently verified at zip
+SHA-256 `7d037c686ae2a7c02c29dc196d36a5f50d9be4b4064687d8b48bf95edb138b3d`,
+binary SHA-256 `6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`,
+`bun --version` 1.4.6, and `bun --revision`
+`1.4.6-canary.1+1099a5e1a`. That revision is newer and different from the
+earlier `1.4.6-canary.1+618c2546e`; parity is not assumed and all gates were
+rerun on the new binary.
+
+The channel is floating: a future upstream release changes the CI runtime
+without this repository's approval, so exact reproducibility is intentionally
+traded for channel availability, with no immutable-pin claim. On the new
+revision, format, lint, boundaries, typecheck, 46 / 0 CI guards, 139 / 0 pkg-db
+unit tests, the 36-migration drift-0 50-suite isolated runner, the two owned
+suites, partner 24 / 0, currency 44 / 0, analytic 161 / 0, and `git diff
+--check` all passed in clean runner-like environments using newly owned,
+network-isolated PG19 fixtures with no published host port. The 35 earlier
+migration SQL files stayed byte-identical to base `bb3c6d6`. Actual GitHub
+Actions execution with the canary input has not been observed. Exact commands,
+the rule conflict, and limits are in `docs/DIFF.md`.
+
 ## Stop lines
 
 Stop the slice when a needed script cannot be opened, a synthetic preflight

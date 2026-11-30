@@ -1,0 +1,9 @@
+// `l10n_ke.item.code` (table `l10n_ke_item_code`).
+model L10nKeItemCode {
+  id          BigInt    @id @default(autoincrement())
+  code        String?
+  description String?
+  taxRate     String?   @map("tax_rate") // closed selection, CHECK in the migration
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+}

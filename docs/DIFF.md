@@ -1696,6 +1696,24 @@ Covers the 98 S8 addons; 19 of them get a model folder and migration. 160 tables
 | ORM-only constraints | `@api.constrains` on event, ticket, survey, mailing and website models. | Not ported. | Not implemented; invalid combinations can be stored. |
 | Behavior | Page rendering, visitor tracking, mailing sending and tracing, link redirects, survey scoring, event registration and reminders. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 
+### Port stack: slice S9, payment and delivery integrations (migrations `t8_payment_*__sidecars` and `t9_account_qr_code_emv__sidecars`)
+
+Covers the 29 S9 addons: 23 payment provider addons, `account_qr_code_emv`, `account_payment_custom`, `pos_adyen`, `pos_mollie` and `pos_stripe`. No table is reported missing for the slice; 129 report rows are columns on existing tables. Storage map: `schema-payment-delivery-integrations-map.md`. Tests: `payment-delivery-s9.integration.ts`, `payment-delivery-s9-upgrade.integration.ts`. Counts and open decisions: `.agents/tasks/port-stack/s9/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| New tables | None reported for S9. | None. 32 sidecar tables. | Implemented and tested (`payment-delivery-s9.integration.ts`). |
+| Columns on existing tables | 129 report rows on `payment_provider`, `payment_token`, `payment_transaction`, `res_partner_bank`, `pos_config`, `pos_payment_method`. | 97 columns in sidecars (ADR 0006). 23 `code` rows already stored in `PaymentProvider`. 9 deferred (tier 10). | Implemented. The report counts 129 rows; the slice summary counts 126. The difference was not traced. |
+| `payment_provider.code` | Each provider addon extends the selection with `selection_add`. | Stays an open `text` column, no CHECK. | Implemented. A provider code that no installed addon declares can be stored. |
+| Tier 10 addons | `pos_adyen`, `pos_mollie`, `pos_stripe` add 9 columns on POS tables; `account_payment_custom` adds none. | Deferred. | `t10_` sorts before `t1_` in migration names. Waiting for the tier-number decision (open since S2). Status: deferred, not rejected. |
+| Delivery | The slice name mentions delivery, but no `delivery_*` addon is assigned to S9 in `05-addon-order.csv`. | Nothing added. | Unknown whether delivery addons were intended here; carriers belong to other slices. |
+| Tax-blocked tables | None in S9, no foreign key to a blocked table. | Nothing skipped for the tax rule. | The rule text was not found, so it is neither applied nor guessed. |
+| Secrets | Provider credentials (API keys, HMAC keys, access and refresh tokens) are `Char` fields, some with `groups=` access. | Plain `text`, no encryption, no column access control. | Same stance as S1 to S8. Not implemented. Credentials are stored readable by anyone with table access. |
+| Selections | Closed selections `asiapay_brand`, `asiapay_secure_hash_function`, `demo_simulated_state`. | 3 CHECKs. | Implemented and tested for `asiapay_brand`. |
+| Constraints and indexes | None in the S9 addons (no `_sql_constraints`, `models.Constraint` or `init`). | None. | Checked by reading the addon sources only. `@api.constrains` rules are not ported. |
+| Defaults | Defaults set in Python. | No column defaults; nullability comes from the capture. | Same stance as earlier slices. |
+| Behavior | Provider onboarding, redirect and webhook handling, tokenization, refunds, EMV QR generation. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

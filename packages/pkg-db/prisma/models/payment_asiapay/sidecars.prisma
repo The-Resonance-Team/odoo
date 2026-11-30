@@ -1,0 +1,9 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_asiapay` (ADR 0006).
+model PaymentProviderPaymentAsiapay {
+  paymentProviderId         BigInt          @id @map("payment_provider_id")
+  paymentProvider           PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  asiapayBrand              String?         @map("asiapay_brand") // closed selection, CHECK in the migration
+  asiapayMerchantId         String?         @map("asiapay_merchant_id")
+  asiapaySecureHashFunction String?         @map("asiapay_secure_hash_function") // closed selection, CHECK in the migration
+  asiapaySecureHashSecret   String?         @map("asiapay_secure_hash_secret")
+}

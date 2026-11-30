@@ -1,0 +1,13 @@
+// Slice S1, addon `base_import`: remembered column-to-field mappings for the import wizard.
+// Source: odoo-old/addons/base_import/models/base_import.py (base_import.mapping).
+
+model ImportMapping {
+  id         BigInt    @id @default(autoincrement())
+  resModel   String?   @map("res_model")
+  columnName String?   @map("column_name")
+  fieldName  String?   @map("field_name")
+  createdAt  DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([resModel])
+}

@@ -12,40 +12,66 @@ model Company {
   createdAt  DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
 
-  scopedPartners    Partner[]                 @relation("PartnerCompany")
-  defaultUsers      User[]                    @relation("UserDefaultCompany")
-  memberships       UserCompany[]
-  currencyRates     CurrencyRate[]
-  bankAccounts      PartnerBankAccount[]
-  productCategories ProductCategory[]
-  productTemplates  ProductTemplate[]
-  productUnits      ProductUnit[]
-  supplierInfos     ProductSupplierInfo[]
-  pricelists        ProductPricelist[]
-  pricelistItems    ProductPricelistItem[]
-  productCombos     ProductCombo[]
-  productComboItems ProductComboItem[]
-  attachments       Attachment[]
-  sequences         RecordSequence[]
-  partnerPricelists PartnerProductPricelist[]
-  defaultValues     DefaultValue[]
-  messageRecords    MailMessage[]
-  salesTeams        SalesTeam[]
-  stockLocations    StockLocation[]
-  stockLots         StockLot[]
-  stockWarehouses   StockWarehouse[]
-  stockCategories   StockStorageCategory[]
-  stockPackageTypes StockPackageType[]
-  stockPackages     StockPackage[]
-  stockQuants       StockQuant[]
-  pickingTypes      StockPickingType[]
-  pickings          StockPicking[]
-  stockMoves        StockMove[]
-  stockMoveLines    StockMoveLine[]
+  scopedPartners          Partner[]                 @relation("PartnerCompany")
+  defaultUsers            User[]                    @relation("UserDefaultCompany")
+  memberships             UserCompany[]
+  currencyRates           CurrencyRate[]
+  bankAccounts            PartnerBankAccount[]
+  productCategories       ProductCategory[]
+  productTemplates        ProductTemplate[]
+  productUnits            ProductUnit[]
+  supplierInfos           ProductSupplierInfo[]
+  pricelists              ProductPricelist[]
+  pricelistItems          ProductPricelistItem[]
+  productCombos           ProductCombo[]
+  productComboItems       ProductComboItem[]
+  attachments             Attachment[]
+  sequences               RecordSequence[]
+  partnerPricelists       PartnerProductPricelist[]
+  defaultValues           DefaultValue[]
+  messageRecords          MailMessage[]
+  salesTeams              SalesTeam[]
+  stockLocations          StockLocation[]
+  stockLots               StockLot[]
+  stockWarehouses         StockWarehouse[]
+  stockCategories         StockStorageCategory[]
+  stockPackageTypes       StockPackageType[]
+  stockPackages           StockPackage[]
+  stockQuants             StockQuant[]
+  pickingTypes            StockPickingType[]
+  pickings                StockPicking[]
+  stockMoves              StockMove[]
+  stockMoveLines          StockMoveLine[]
+  sequence                Int?
+  parentPath              String?                   @map("parent_path")
+  email                   String?
+  phone                   String?
+  reportHeader            Json?                     @map("report_header") // translated Html
+  reportFooter            Json?                     @map("report_footer") // translated Html
+  companyDetails          Json?                     @map("company_details") // translated Html, stored computed
+  usesDefaultLogo         Boolean?                  @map("uses_default_logo")
+  primaryColor            String?                   @map("primary_color")
+  secondaryColor          String?                   @map("secondary_color")
+  font                    String? // closed selection, CHECK in the migration
+  tableDesign             String?                   @map("table_design") // Odoo report_tables_id, closed selection, CHECK in the migration
+  paperformatId           BigInt?                   @map("paperformat_id")
+  paperformat             ReportPaperFormat?        @relation(fields: [paperformatId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  externalReportLayoutId  BigInt?                   @map("external_report_layout_id")
+  externalReportLayout    View?                     @relation("CompanyReportLayout", fields: [externalReportLayoutId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyLdaps            CompanyLdap[]
+  websites                Website[]
+  certificateKeys         CertificateKey[]
+  certificates            Certificate[]
+  iapAccountCompanies     IapAccountCompany[]
+  onboardingProgresses    OnboardingProgress[]
+  onboardingProgressSteps OnboardingProgressStep[]
 
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
+  @@index([parentPath])
+  @@index([paperformatId])
+  @@index([externalReportLayoutId])
 }
 
 model Partner {
@@ -117,6 +143,8 @@ model Partner {
   ownedPickings         StockPicking[]            @relation("PickingOwner")
   stockMoves            StockMove[]
   stockMoveLines        StockMoveLine[]
+  partnerAddressDetails PartnerAddressDetail[]
+  partnerGeolocations   PartnerGeolocation[]
 
   @@index([companyId])
   @@index([parentId])

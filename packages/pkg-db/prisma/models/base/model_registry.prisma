@@ -1,0 +1,45 @@
+// Slice S1, addon `base`: registry rows that ir.model.data-style bookkeeping hangs off.
+// Source: odoo-old/odoo/addons/base/models/ir_model.py, properties_base_definition.py.
+
+model ModelConstraint {
+  id         BigInt        @id @default(autoincrement())
+  modelId    BigInt        @map("model_id") // Odoo column `model`
+  model      ModelMetadata @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  addonId    BigInt        @map("addon_id") // Odoo column `module`
+  addon      Addon         @relation(fields: [addonId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name       String
+  definition String?
+  type       String        @db.VarChar(1) // one character: 'f', 'u', 'c' ...
+  message    Json? // translated
+  createdAt  DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([name, addonId], map: "ir_model_constraint_module_name_uniq")
+  @@index([modelId])
+  @@index([addonId])
+  @@index([name])
+}
+
+model ModelRelation {
+  id        BigInt        @id @default(autoincrement())
+  modelId   BigInt        @map("model_id") // Odoo column `model`
+  model     ModelMetadata @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  addonId   BigInt        @map("addon_id") // Odoo column `module`
+  addon     Addon         @relation(fields: [addonId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name      String
+  createdAt DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@index([modelId])
+  @@index([addonId])
+  @@index([name])
+}
+
+model PropertiesBaseDefinition {
+  id                   BigInt             @id @default(autoincrement())
+  propertiesFieldId    BigInt             @unique(map: "properties_base_definition_unique_properties_field_id") @map("properties_field_id")
+  propertiesField      ModelFieldMetadata @relation(fields: [propertiesFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertiesDefinition Json?              @map("properties_definition")
+  createdAt            DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?          @map("updated_at") @db.Timestamptz(6)
+}

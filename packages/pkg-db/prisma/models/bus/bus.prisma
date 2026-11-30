@@ -1,0 +1,12 @@
+// Slice S1, addon `bus`: the long-polling message table.
+// Source: odoo-old/addons/bus/models/bus.py. Storage only: no polling or notification behavior.
+
+model BusMessage {
+  id        BigInt    @id @default(autoincrement())
+  channel   String?
+  message   String?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([createdAt])
+}

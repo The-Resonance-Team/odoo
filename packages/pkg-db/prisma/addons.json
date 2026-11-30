@@ -1,0 +1,81 @@
+{
+  "_comment": "Addon tier registry (ADR 0006). tier = longest dependency chain length in the production addon graph (docs: 05-addon-order.csv level); depends copied from odoo-old manifests. tests/addon-tiers.test.ts checks model folders, migration names and tier order against it. Add an entry when an addon gets tables.",
+  "addons": {
+    "base": {
+      "tier": 0,
+      "depends": []
+    },
+    "base_setup": {
+      "tier": 2,
+      "depends": ["base", "web"]
+    },
+    "base_sparse_field": {
+      "tier": 1,
+      "depends": ["base"]
+    },
+    "populate": {
+      "tier": 1,
+      "depends": ["base"]
+    },
+    "printer": {
+      "tier": 1,
+      "depends": ["base"]
+    },
+    "web": {
+      "tier": 1,
+      "depends": ["base"]
+    },
+    "auth_totp": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "base_address_extended": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "base_import": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "bus": {
+      "tier": 2,
+      "depends": ["base", "web"]
+    },
+    "onboarding": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "web_tour": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "auth_ldap": {
+      "tier": 3,
+      "depends": ["base", "base_setup"]
+    },
+    "auth_passkey": {
+      "tier": 3,
+      "depends": ["base_setup", "web"]
+    },
+    "base_geolocalize": {
+      "tier": 3,
+      "depends": ["base_setup"]
+    },
+    "certificate": {
+      "tier": 3,
+      "depends": ["base_setup"]
+    },
+    "html_editor": {
+      "tier": 3,
+      "depends": ["base", "bus", "web"]
+    },
+    "iap": {
+      "tier": 3,
+      "depends": ["web", "base_setup"]
+    },
+    "microsoft_account": {
+      "tier": 3,
+      "depends": ["base_setup"]
+    }
+  }
+}

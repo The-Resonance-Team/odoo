@@ -13,27 +13,43 @@ model User {
   createdAt        DateTime?  @map("created_at") @db.Timestamptz(6)
   updatedAt        DateTime?  @map("updated_at") @db.Timestamptz(6)
 
-  companies       UserCompany[]
-  roles           UserRole[]
-  partners        Partner[]          @relation("PartnerSalesperson")
-  cronJobs        CronJob[]
-  viewCustoms     ViewCustom[]
-  savedFilters    SavedFilterUser[]
-  embeddedActions EmbeddedAction[]
-  defaultValues   DefaultValue[]
-  mailRoles       MailRoleUser[]
-  activities      MailActivity[]
-  activityTypes   MailActivityType[]
-  ledSalesTeams   SalesTeam[]        @relation("TeamLeader")
-  crmMemberships  CrmTeamMember[]
-  teamFavorites   TeamFavoriteUser[]
-  utmCampaigns    UtmCampaign[]
-  stockQuants     StockQuant[]
-  pickings        StockPicking[]
+  companies              UserCompany[]
+  roles                  UserRole[]
+  partners               Partner[]               @relation("PartnerSalesperson")
+  cronJobs               CronJob[]
+  viewCustoms            ViewCustom[]
+  savedFilters           SavedFilterUser[]
+  embeddedActions        EmbeddedAction[]
+  defaultValues          DefaultValue[]
+  mailRoles              MailRoleUser[]
+  activities             MailActivity[]
+  activityTypes          MailActivityType[]
+  ledSalesTeams          SalesTeam[]             @relation("TeamLeader")
+  crmMemberships         CrmTeamMember[]
+  teamFavorites          TeamFavoriteUser[]
+  utmCampaigns           UtmCampaign[]
+  stockQuants            StockQuant[]
+  pickings               StockPicking[]
+  actionId               BigInt?                 @map("action_id") // home action
+  action                 Action?                 @relation("UserHomeAction", fields: [actionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ldapTemplates          CompanyLdap[]           @relation("LdapTemplateUser")
+  passkeyKeys            PasskeyKey[]
+  totpDevices            TotpDevice[]
+  userTotpStates         UserTotpState[]
+  userApiKeys            UserApiKey[]
+  userDeletions          UserDeletion[]
+  userLogs               UserLog[]
+  userSettings           UserSettings?
+  websites               Website[]
+  iapAccountWarningUsers IapAccountWarningUser[]
+  userMicrosoftTokens    UserMicrosoftToken[]
+  tourConsumedUsers      TourConsumedUser[]
+  userTourSettings       UserTourSetting[]
 
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])
+  @@index([actionId])
 }
 
 model UserCompany {

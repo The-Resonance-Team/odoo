@@ -1,0 +1,8 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_ecpay` (ADR 0006).
+model PaymentProviderPaymentEcpay {
+  paymentProviderId BigInt          @id @map("payment_provider_id")
+  paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ecpayHashIv       String?         @map("ecpay_hash_iv")
+  ecpayHashKey      String?         @map("ecpay_hash_key")
+  ecpayMerchantId   String?         @map("ecpay_merchant_id")
+}

@@ -51,6 +51,34 @@ const s8Migrations = [
   't9_website_project__project_sidecars',
 ];
 
+// Slice S9 depends on S4 payment tables.
+const s9Migrations = [
+  't8_payment_adyen__sidecars',
+  't8_payment_aps__sidecars',
+  't8_payment_asiapay__sidecars',
+  't8_payment_authorize__sidecars',
+  't8_payment_buckaroo__sidecars',
+  't8_payment_demo__sidecars',
+  't8_payment_dpo__sidecars',
+  't8_payment_ecpay__sidecars',
+  't8_payment_flutterwave__sidecars',
+  't8_payment_iyzico__sidecars',
+  't8_payment_mercado_pago__sidecars',
+  't8_payment_mollie__sidecars',
+  't8_payment_nuvei__sidecars',
+  't8_payment_paymob__sidecars',
+  't8_payment_paypal__sidecars',
+  't8_payment_payu__sidecars',
+  't8_payment_qfpay__sidecars',
+  't8_payment_razorpay__sidecars',
+  't8_payment_redsys__sidecars',
+  't8_payment_stripe__sidecars',
+  't8_payment_toss_payments__sidecars',
+  't8_payment_worldline__sidecars',
+  't8_payment_xendit__sidecars',
+  't9_account_qr_code_emv__sidecars',
+];
+
 async function applyAll(client: Client, names: readonly string[]) {
   await names.reduce(async (prior, name) => {
     await prior;
@@ -94,7 +122,10 @@ test('slice S7 migrations leave existing rows untouched and start empty', async 
     await applyAll(
       client,
       addonMigrations.filter(
-        (name) => !s7Migrations.includes(name) && !s8Migrations.includes(name),
+        (name) =>
+          !s7Migrations.includes(name) &&
+          !s8Migrations.includes(name) &&
+          !s9Migrations.includes(name),
       ),
     );
     const before = await snapshot(client);

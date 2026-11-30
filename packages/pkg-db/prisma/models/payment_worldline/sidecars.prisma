@@ -1,0 +1,10 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_worldline` (ADR 0006).
+model PaymentProviderPaymentWorldline {
+  paymentProviderId      BigInt          @id @map("payment_provider_id")
+  paymentProvider        PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  worldlineApiKey        String?         @map("worldline_api_key")
+  worldlineApiSecret     String?         @map("worldline_api_secret")
+  worldlinePspid         String?         @map("worldline_pspid")
+  worldlineWebhookKey    String?         @map("worldline_webhook_key")
+  worldlineWebhookSecret String?         @map("worldline_webhook_secret")
+}

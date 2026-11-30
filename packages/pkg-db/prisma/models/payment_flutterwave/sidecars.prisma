@@ -1,0 +1,15 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_flutterwave` (ADR 0006).
+model PaymentProviderPaymentFlutterwave {
+  paymentProviderId        BigInt          @id @map("payment_provider_id")
+  paymentProvider          PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  flutterwavePublicKey     String?         @map("flutterwave_public_key")
+  flutterwaveSecretKey     String?         @map("flutterwave_secret_key")
+  flutterwaveWebhookSecret String?         @map("flutterwave_webhook_secret")
+}
+
+// Sidecar for `payment_token` columns declared by addon `payment_flutterwave` (ADR 0006).
+model PaymentTokenPaymentFlutterwave {
+  paymentTokenId           BigInt       @id @map("payment_token_id")
+  paymentToken             PaymentToken @relation(fields: [paymentTokenId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  flutterwaveCustomerEmail String?      @map("flutterwave_customer_email")
+}

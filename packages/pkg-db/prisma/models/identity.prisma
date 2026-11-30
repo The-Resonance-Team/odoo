@@ -10,8 +10,8 @@ model User {
   isShared         Boolean?   @map("is_shared")
   saleTeamId       BigInt?    @map("sale_team_id")
   saleTeam         SalesTeam? @relation("UserSaleTeam", fields: [saleTeamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt        DateTime?  @map("created_at") @db.Timestamp(6)
-  updatedAt        DateTime?  @map("updated_at") @db.Timestamp(6)
+  createdAt        DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?  @map("updated_at") @db.Timestamptz(6)
 
   companies       UserCompany[]
   roles           UserRole[]
@@ -33,6 +33,7 @@ model User {
 
   @@index([partnerId])
   @@index([defaultCompanyId])
+  @@index([saleTeamId])
 }
 
 model UserCompany {
@@ -54,8 +55,8 @@ model Role {
   apiKeyDurationDays Float?         @map("api_key_duration_days")
   privilegeId        BigInt?        @map("privilege_id")
   privilege          RolePrivilege? @relation(fields: [privilegeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt          DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt          DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt          DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   users           UserRole[]
   implies         RoleInheritance[]    @relation("ImplyingRole")
@@ -100,8 +101,8 @@ model RolePrivilege {
   sequence    Int?
   categoryId  BigInt?        @map("category_id")
   category    AddonCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt   DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt   DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt   DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?      @map("updated_at") @db.Timestamptz(6)
   roles       Role[]
 
   @@index([categoryId])

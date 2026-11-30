@@ -31,14 +31,9 @@ test('movement batch reuses canonical identities and preserves link direction wi
           listPrice: '1',
         },
       });
-      const product = await tx.productVariant.create({
-        data: {
-          id: 22n,
-          templateId: template.id,
-          baseUnitCount: '1',
-          listPrice: '1',
-        },
-      });
+      await tx.$executeRaw`INSERT INTO "ProductVariant" (id, template_id, base_unit_count, list_price)
+    OVERRIDING SYSTEM VALUE VALUES (${22n}, ${template.id}, 1, 1)`;
+      const product = await tx.productVariant.findUniqueOrThrow({ where: { id: 22n } });
       const source = await tx.stockLocation.create({
         data: {
           id: 22n,

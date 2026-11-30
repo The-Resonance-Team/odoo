@@ -8,8 +8,8 @@ model Country {
   taxLabel          Json?                @map("tax_label")
   addressFormat     String?              @map("address_format")
   stateRequired     Boolean?             @map("state_required")
-  createdAt         DateTime?            @map("created_at") @db.Timestamp(6)
-  updatedAt         DateTime?            @map("updated_at") @db.Timestamp(6)
+  createdAt         DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?            @map("updated_at") @db.Timestamptz(6)
   currencyId        BigInt?              @map("currency_id")
   currency          Currency?            @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   regions           CountryRegion[]
@@ -17,6 +17,8 @@ model Country {
   groups            CountryGroupMember[]
   clearingLabels    ClearingLabel[]
   bankAccounts      PartnerBankAccount[]
+
+  @@index([currencyId])
 }
 
 model CountryRegion {
@@ -25,8 +27,8 @@ model CountryRegion {
   country      Country              @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   code         String
   name         String
-  createdAt    DateTime?            @map("created_at") @db.Timestamp(6)
-  updatedAt    DateTime?            @map("updated_at") @db.Timestamp(6)
+  createdAt    DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?            @map("updated_at") @db.Timestamptz(6)
   partners     Partner[]
   bankAccounts PartnerBankAccount[]
 
@@ -45,8 +47,8 @@ model Currency {
   position      String?
   unitLabel     Json?     @map("unit_label")
   subunitLabel  Json?     @map("subunit_label")
-  createdAt     DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt     DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt     DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamptz(6)
 
   companies        Company[]
   countries        Country[]
@@ -65,10 +67,11 @@ model CurrencyRate {
   company       Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   effectiveDate DateTime  @map("effective_date") @db.Date
   rate          Decimal?  @db.Decimal
-  createdAt     DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt     DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt     DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamptz(6)
 
   @@unique([currencyId, companyId, effectiveDate], map: "CurrencyRate_scope_date_key")
+  @@index([companyId])
 }
 
 model Language {
@@ -85,8 +88,8 @@ model Language {
   decimalPoint       String           @map("decimal_point")
   thousandsSeparator String?          @map("thousands_separator")
   active             Boolean?
-  createdAt          DateTime?        @map("created_at") @db.Timestamp(6)
-  updatedAt          DateTime?        @map("updated_at") @db.Timestamp(6)
+  createdAt          DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?        @map("updated_at") @db.Timestamptz(6)
   exports            ExportLanguage[]
 }
 
@@ -94,8 +97,8 @@ model CountryGroup {
   id         BigInt                         @id @default(autoincrement())
   name       Json
   code       String?                        @unique
-  createdAt  DateTime?                      @map("created_at") @db.Timestamp(6)
-  updatedAt  DateTime?                      @map("updated_at") @db.Timestamp(6)
+  createdAt  DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?                      @map("updated_at") @db.Timestamptz(6)
   countries  CountryGroupMember[]
   pricelists ProductPricelistCountryGroup[]
 }

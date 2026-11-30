@@ -3,9 +3,11 @@ model ClearingLabel {
   name         String
   countryId    BigInt?              @map("country_id")
   country      Country?             @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt    DateTime?            @map("created_at") @db.Timestamp(6)
-  updatedAt    DateTime?            @map("updated_at") @db.Timestamp(6)
+  createdAt    DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?            @map("updated_at") @db.Timestamptz(6)
   bankAccounts PartnerBankAccount[]
+
+  @@index([countryId])
 }
 
 model PartnerBankAccount {
@@ -34,12 +36,14 @@ model PartnerBankAccount {
   note                   String?
   active                 Boolean?
   allowOutgoingPayment   Boolean?       @map("allow_outgoing_payment")
-  createdAt              DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt              DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt              DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   @@unique([sanitizedAccountNumber, partnerId])
   @@index([bankBic])
   @@index([companyId])
   @@index([countryId])
   @@index([partnerId])
+  @@index([regionId])
+  @@index([clearingLabelId])
 }

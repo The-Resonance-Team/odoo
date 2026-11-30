@@ -28,9 +28,9 @@ async function variant(tx: import('@prisma/client').Prisma.TransactionClient, id
       listPrice: '1',
     },
   });
-  return tx.productVariant.create({
-    data: { id, templateId: template.id, baseUnitCount: '1', listPrice: '1' },
-  });
+  await tx.$executeRaw`INSERT INTO "ProductVariant" (id, template_id, base_unit_count, list_price)
+    OVERRIDING SYSTEM VALUE VALUES (${id}, ${template.id}, 1, 1)`;
+  return tx.productVariant.findUniqueOrThrow({ where: { id } });
 }
 
 test('stock locations and lots reuse canonical identities with source NULL semantics', async () => {

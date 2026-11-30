@@ -4,6 +4,7 @@
 Usage:
   scan-odoo-addons.py --odoo-old PATH --addon uom [--addon base ...]
   scan-odoo-addons.py --odoo-old PATH --all          # every addon, dependency order
+  scan-odoo-addons.py --odoo-old PATH --all --production   # the 632 production addons
   scan-odoo-addons.py --odoo-old PATH --order        # only print dependency order
 
 Per addon: depends, models (defining classes and _inherit extensions), stored fields,
@@ -253,22 +254,45 @@ def scan_addon(root: Path, name: str):
     }
 
 
+# Not production candidates (packages/pkg-db/docs/community-schema-scope.md): 36 test-only
+# addons, the translation-development tool and the manifest-non-installable iot_drivers.
+NON_PRODUCTION = frozenset("""
+l10n_account_edi_ubl_cii_tests l10n_test_pos_qr_payment test_assetsbundle
+test_base test_base_automation test_crm_full test_data_module
+test_data_module_install test_discuss_full test_event_full
+test_html_field_history test_http test_import_export test_inherit
+test_inherit_depends test_inherits_depends test_l10n test_lint test_mail
+test_mail_full test_mail_sms test_main_flows test_mass_mailing test_populate
+test_resource test_sale_product_configurators test_sale_purchase_edi_ubl
+test_spreadsheet test_tests test_translation test_uninstall test_utm test_web
+test_website test_website_modules test_website_slides_full
+test_translation_mode iot_drivers
+""".split())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--odoo-old", required=True, type=Path)
     parser.add_argument("--addon", action="append", default=[])
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--production", action="store_true",
+                        help="with --all/--order: skip the 38 non-production addons (632 remain)")
     parser.add_argument("--order", action="store_true", help="print dependency order and exit")
     args = parser.parse_args()
     root = args.odoo_old.resolve()
     if not root.is_dir():
         sys.exit(f"odoo-old path not found: {root}")
     if args.order:
-        json.dump(dependency_order(root), sys.stdout, indent=2)
+        order = dependency_order(root)
+        if args.production:
+            order = [n for n in order if n not in NON_PRODUCTION]
+        json.dump(order, sys.stdout, indent=2)
         print()
         return
     if args.all:
         names = dependency_order(root)
+        if args.production:
+            names = [n for n in names if n not in NON_PRODUCTION]
     elif args.addon:
         names = [n for n in dependency_order(root) if n in set(args.addon)]
         names += [n for n in args.addon if n not in names]

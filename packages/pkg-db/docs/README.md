@@ -8,6 +8,7 @@ ledger remains in [`docs/DIFF.md`](../../../docs/DIFF.md).
 
 - [Community schema scope](community-schema-scope.md)
 - [Base snapshot inventory](SCHEMA-INVENTORY.md)
+- [Schema rewrite report](schema-rewrite-report.md)
 - [Core addon reference profile](odoo-reference-core.md)
 - [Product reference profile](odoo-product-reference-pg17.md)
 

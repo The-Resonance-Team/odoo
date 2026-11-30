@@ -104,6 +104,8 @@ model ProductTemplate {
   pricelistItems                 ProductPricelistItem[]
   productTemplateAttributeValues ProductTemplateAttributeValue[]
 
+  productAttributeTemplates ProductAttributeTemplate[]
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -144,6 +146,8 @@ model ProductVariant {
   stockQuants                 StockQuant[]
   stockMoves                  StockMove[]
   stockMoveLines              StockMoveLine[]
+
+  productVariantUnits ProductVariantUnit[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])
@@ -195,6 +199,8 @@ model ProductAttribute {
   values         ProductAttributeValue[]
   lines          ProductTemplateAttributeLine[]
   templateValues ProductTemplateAttributeValue[]
+
+  productAttributeTemplates ProductAttributeTemplate[]
 
   @@index([sequence])
 }

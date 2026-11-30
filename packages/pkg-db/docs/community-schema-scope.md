@@ -142,7 +142,11 @@ Slice S2 (communication platform: `mail`, `resource`, `calendar`, `portal`, `sms
 `digest`, `payment`, `mail_group`, `base_automation`, `spreadsheet_dashboard` and 18 more addons with
 tables or sidecars) maps
 storage for 104 more tables and 44 sidecar tables; see
-`packages/pkg-db/docs/schema-communication-platform-map.md`. Slices S3 to S10 are not mapped yet.
+`packages/pkg-db/docs/schema-communication-platform-map.md`.
+
+Slice S3 (product catalog: `uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product`) maps storage for
+4 more tables and 3 sidecar tables; the other S3 report rows are columns the catalog already stores under
+renamed names. See `packages/pkg-db/docs/schema-product-catalog-map.md`. Slices S4 to S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

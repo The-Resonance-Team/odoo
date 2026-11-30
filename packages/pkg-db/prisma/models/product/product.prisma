@@ -1,0 +1,21 @@
+// Odoo relation table `product_attribute_product_template_rel` (product_attribute_id -> product.attribute, product_template_id -> product.template).
+model ProductAttributeTemplate {
+  productAttributeId BigInt           @map("product_attribute_id")
+  productAttribute ProductAttribute @relation(fields: [productAttributeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateId BigInt           @map("product_template_id")
+  productTemplate ProductTemplate  @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productAttributeId, productTemplateId])
+  @@index([productTemplateId, productAttributeId])
+}
+
+// Odoo relation table `product_product_uom_uom_rel` (product_product_id -> product.product, uom_uom_id -> uom.uom).
+model ProductVariantUnit {
+  productProductId BigInt         @map("product_product_id")
+  productProduct ProductVariant @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uomUomId BigInt         @map("uom_uom_id")
+  uomUom UnitOfMeasure  @relation(fields: [uomUomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productProductId, uomUomId])
+  @@index([uomUomId, productProductId])
+}

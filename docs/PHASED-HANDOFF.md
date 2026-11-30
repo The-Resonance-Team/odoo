@@ -109,9 +109,10 @@ Missing items keep the slice `unknown` or `blocked`.
    evidence. Planned behavior is never described as implemented.
 8. An ADR for any hard-to-reverse decision. No ADR here may contradict an
    accepted base ADR.
-9. A Coverage map row in
-   `.agents/skills/migrate-to-new-odoo-era/SKILL.md`, updated in the same PR as
-   the `docs/DIFF.md` entry.
+9. Updated status in `docs/ANALYTIC-MIGRATION-PLAN.md` in the same PR as the
+   `docs/DIFF.md` entry (and an update to
+   `skills/migrate-to-new-odoo-era/` only if client-facing migration contracts
+   change, keeping the skill free of repository references).
 
 ## Stop lines
 

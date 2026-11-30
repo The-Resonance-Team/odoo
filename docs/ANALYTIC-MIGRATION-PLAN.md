@@ -7,9 +7,11 @@ representation and the migration rules executable in dependency order. It extend
 
 The fixed representation is selected in
 [ADR 0003](adr/0003-fixed-analytic-representation.md). Storage is not parity.
-Every slice still ends with a `docs/DIFF.md` entry and a skill coverage update in
-the same PR, as required by the
-[migration skill](../.agents/skills/migrate-to-new-odoo-era/SKILL.md).
+Every slice ends with a `docs/DIFF.md` entry and status update here in the same
+PR. Client-facing migration guidance lives in the self-contained
+[migration skill](../skills/migrate-to-new-odoo-era/SKILL.md); update it only
+when client-facing migration contracts or safety rules change, without adding
+repository-internal links.
 
 ## Dependency order
 

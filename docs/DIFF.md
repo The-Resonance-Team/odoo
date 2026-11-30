@@ -37,13 +37,12 @@ decisions` and `Compatibility decisions to verify` record what is blocked or
 unproven. Planned behavior stays planned. A stored row, passing catalog check,
 or successful script is not business parity.
 
-Each migration-relevant feature change adds or updates its entry here and the
-matching section of `.agents/skills/migrate-to-new-odoo-era/` in the same PR;
-`AGENTS.md` carries the trigger. Long detail may move into a skill reference
-only after the entry here faithfully represents it. Do not bulk-remove existing
-evidence. The [migration skill](../.agents/skills/migrate-to-new-odoo-era/SKILL.md)
-routes script validation and authoring, analytic representation, identity and
-access conversion, checkpoints, and cutover.
+Each migration-relevant feature change adds or updates its entry here (and in
+`docs/ANALYTIC-MIGRATION-PLAN.md` when slice status changes) in the same PR. Do
+not bulk-remove existing evidence. Client-facing migration instructions live in
+the self-contained [migration skill](../skills/migrate-to-new-odoo-era/SKILL.md),
+which must not reference repository-internal paths, PRs, or CI history; update
+it only when client-facing migration contracts or safety rules change.
 
 ## Implemented or current
 

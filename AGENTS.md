@@ -8,13 +8,15 @@ Issues are tracked in this repo's GitHub Issues (`The-Resonance-Team/odoo`) via 
 
 The five canonical triage labels are used as-is (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
 
-### Migration to the new Odoo era
+### Client migration skills (`skills/`)
 
-For any rewrite/migration slice, data migration, or cutover, read
-`.agents/skills/migrate-to-new-odoo-era/SKILL.md` before changing behavior,
-schema, APIs, or integrations. It routes script validation and authoring,
-analytic representation, identity and access, and execution safety. Update that
-skill and `docs/DIFF.md` in the same PR as each migration-relevant change.
+Distributable client/operator skills live under `<root>/skills/` (with multi-agent
+plugin manifests in `plugin.json`, `.claude-plugin/`, and `.cursor-plugin/`).
+Keep them strictly self-contained with zero references to internal repository
+files, PRs, or CI history, because users install them on client devices without
+cloning this repository. Internal slice tracking belongs in `docs/DIFF.md` and
+`docs/ANALYTIC-MIGRATION-PLAN.md`; update `skills/migrate-to-new-odoo-era/` only
+when client-facing migration contracts or safety rules change.
 
 ### Domain docs
 

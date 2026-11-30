@@ -1,0 +1,189 @@
+// `crm.lead` (table `crm_lead`).
+model CrmLead {
+  id                              BigInt              @id @default(autoincrement())
+  active                          Boolean?
+  automatedProbability            Float?              @map("automated_probability")
+  campaignId                      BigInt?             @map("campaign_id")
+  campaign                        UtmCampaign?        @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  city                            String?
+  color                           Int?
+  companyId                       BigInt?             @map("company_id")
+  company                         Company?            @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  contactName                     String?             @map("contact_name")
+  countryId                       BigInt?             @map("country_id")
+  country                         Country?            @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateAutomationLast              DateTime?           @db.Timestamptz(6) @map("date_automation_last")
+  dateClosed                      DateTime?           @db.Timestamptz(6) @map("date_closed")
+  dateConversion                  DateTime?           @db.Timestamptz(6) @map("date_conversion")
+  dateDeadline                    DateTime?           @db.Date @map("date_deadline")
+  dateLastStageUpdate             DateTime?           @db.Timestamptz(6) @map("date_last_stage_update")
+  dateOpen                        DateTime?           @db.Timestamptz(6) @map("date_open")
+  dayClose                        Float?              @map("day_close")
+  dayOpen                         Float?              @map("day_open")
+  description                     String?
+  emailDomainCriterion            String?             @map("email_domain_criterion")
+  emailFrom                       String?             @map("email_from")
+  emailNormalized                 String?             @map("email_normalized")
+  emailState                      String?             @map("email_state") // closed selection, CHECK in the migration
+  expectedRevenue                 Decimal?            @db.Decimal @map("expected_revenue")
+  function                        String?
+  langId                          BigInt?             @map("lang_id")
+  lang                            Language?           @relation(fields: [langId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  leadProperties                  Json?               @map("lead_properties")
+  lostReasonId                    BigInt?             @map("lost_reason_id")
+  lostReason                      CrmLostReason?      @relation(fields: [lostReasonId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  mediumId                        BigInt?             @map("medium_id")
+  medium                          UtmMedium?          @relation(fields: [mediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                            String
+  partnerId                       BigInt?             @map("partner_id")
+  partner                         Partner?            @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerName                     String?             @map("partner_name")
+  phone                           String?
+  phoneSanitized                  String?             @map("phone_sanitized")
+  phoneState                      String?             @map("phone_state") // closed selection, CHECK in the migration
+  priority                        String?              // open selection (extended by selection_add, or values built in code): no CHECK
+  probability                     Float?
+  proratedRevenue                 Decimal?            @db.Decimal @map("prorated_revenue")
+  recurringPlan                   BigInt?             @map("recurring_plan")
+  recurringPlanRel                CrmRecurringPlan?   @relation(fields: [recurringPlan], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  recurringRevenue                Decimal?            @db.Decimal @map("recurring_revenue")
+  recurringRevenueMonthly         Decimal?            @db.Decimal @map("recurring_revenue_monthly")
+  recurringRevenueMonthlyProrated Decimal?            @db.Decimal @map("recurring_revenue_monthly_prorated")
+  recurringRevenueProrated        Decimal?            @db.Decimal @map("recurring_revenue_prorated")
+  referred                        String?
+  sourceId                        BigInt?             @map("source_id")
+  source                          UtmSource?          @relation(fields: [sourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  stageId                         BigInt?             @map("stage_id")
+  stage                           CrmStage?           @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  stateId                         BigInt?             @map("state_id")
+  state                           CountryRegion?      @relation(fields: [stateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  street                          String?
+  street2                         String?
+  teamId                          BigInt?             @map("team_id")
+  team                            SalesTeam?          @relation(fields: [teamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  type                            String               // closed selection, CHECK in the migration
+  userId                          BigInt?             @map("user_id")
+  user                            User?               @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  website                         String?
+  wonStatus                       String?             @map("won_status") // closed selection, CHECK in the migration
+  zip                             String?
+  utmReference                    String?             @map("utm_reference")
+  createdAt                       DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  crmLeadTags                     CrmLeadTag[]
+  calendarEventCrms               CalendarEventCrm[]
+  crmLeadIapCrm                   CrmLeadIapCrm?
+  crmLeadCrmLivechat              CrmLeadCrmLivechat?
+
+  @@index([userId, teamId, type])
+  @@index([createdAt, teamId])
+  @@index([priority(sort: Desc), id(sort: Desc)], where: raw("active IS TRUE"), map: "crm_lead__default_order_idx")
+  @@index([campaignId])
+  @@index([companyId])
+  @@index([countryId])
+  @@index([dateLastStageUpdate])
+  @@index([emailDomainCriterion])
+  @@index([langId])
+  @@index([lostReasonId])
+  @@index([mediumId])
+  @@index([partnerId])
+  @@index([phoneSanitized])
+  @@index([recurringPlan])
+  @@index([sourceId])
+  @@index([stageId])
+  @@index([stateId])
+  @@index([teamId])
+  @@index([type])
+  @@index([utmReference])
+}
+
+// `crm.lead.scoring.frequency` (table `crm_lead_scoring_frequency`).
+model CrmLeadScoringFrequency {
+  id        BigInt     @id @default(autoincrement())
+  lostCount Decimal?   @db.Decimal @map("lost_count")
+  teamId    BigInt?    @map("team_id")
+  team      SalesTeam? @relation(fields: [teamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  value     String?
+  variable  String?
+  wonCount  Decimal?   @db.Decimal @map("won_count")
+  createdAt DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  @@index([teamId])
+  @@index([variable])
+}
+
+// `crm.lead.scoring.frequency.field` (table `crm_lead_scoring_frequency_field`).
+model CrmLeadScoringFrequencyField {
+  id        BigInt             @id @default(autoincrement())
+  color     Int?
+  fieldId   BigInt             @map("field_id")
+  field     ModelFieldMetadata @relation(fields: [fieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([fieldId])
+}
+
+// `crm.lost.reason` (table `crm_lost_reason`).
+model CrmLostReason {
+  id        BigInt    @id @default(autoincrement())
+  active    Boolean?
+  name      Json       // translated
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  crmLeads  CrmLead[]
+}
+
+// `crm.recurring.plan` (table `crm_recurring_plan`).
+model CrmRecurringPlan {
+  id             BigInt    @id @default(autoincrement())
+  active         Boolean?
+  name           Json       // translated
+  numberOfMonths Int       @map("number_of_months")
+  sequence       Int?
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  crmLeads       CrmLead[]
+}
+
+// `crm.stage` (table `crm_stage`).
+model CrmStage {
+  id                   BigInt            @id @default(autoincrement())
+  fold                 Boolean?
+  isWon                Boolean?          @map("is_won")
+  name                 Json               // translated
+  requirements         String?
+  rottingThresholdDays Int?              @map("rotting_threshold_days")
+  sequence             Int?
+  createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  crmLeads             CrmLead[]
+  crmStageCrmTeams     CrmStageCrmTeam[]
+}
+
+// Odoo relation table `crm_stage_crm_team_rel` (crm_stage_id -> crm.stage, crm_team_id -> crm.team).
+model CrmStageCrmTeam {
+  crmStageId BigInt    @map("crm_stage_id")
+  crmStage   CrmStage  @relation(fields: [crmStageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTeamId  BigInt    @map("crm_team_id")
+  crmTeam    SalesTeam @relation(fields: [crmTeamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmStageId, crmTeamId])
+  @@index([crmTeamId, crmStageId])
+}
+
+// Odoo relation table `crm_tag_rel` (lead_id -> crm.lead, tag_id -> crm.tag).
+model CrmLeadTag {
+  leadId BigInt  @map("lead_id")
+  lead   CrmLead @relation(fields: [leadId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId  BigInt  @map("tag_id")
+  tag    CrmTag  @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([leadId, tagId])
+  @@index([tagId, leadId])
+}

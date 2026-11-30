@@ -675,6 +675,27 @@ Covers the 25 S5 addons; 8 of them get a model folder and migration. 86 tables a
 | ORM-only constraints | `@api.constrains` on production, BoM, workorder, picking and warehouse models. | Not ported. | Not implemented; invalid combinations can be stored. |
 | Behavior | Reservation, procurement rules, replenishment, MO planning, valuation, purchase flow. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 
+### Port stack: slice S6, sales, CRM, point of sale (migrations `t8_crm__*`, `t8_im_livechat__*`, `t8_payment_custom__*`, `t9_loyalty__*`, `t9_point_of_sale__*` and two `t9_*` sidecar migrations)
+
+Covers the 79 S6 addons; 7 of them get a model folder and migration. 134 tables are reported missing for the slice. Storage map: `schema-sales-crm-pos-map.md`. Tests: `sales-crm-pos-s6.integration.ts`, `sales-crm-pos-s6-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s6/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| New tables | 134 reported missing: 8 `crm`, 20 `im_livechat`, 10 `loyalty`, 33 `point_of_sale`, 63 in addons at tier 10 and above, and others. | 69 ported (34 with an `id`, 35 relation tables), plus 23 sidecars. | Implemented and tested (`sales-crm-pos-s6.integration.ts`). |
+| Tier 10 and above addons | `sale`, `sale_management`, `delivery`, `repair`, `pos_restaurant`, `sale_loyalty`, `sale_stock`, `sale_pdf_quote_builder`, `crm_iap_mine`, `partnership` and others own 63 tables and 505 report rows in total. | Deferred. | Migration directory names sort as text, and `t10_` sorts before `t1_`. Waiting for the tier-number decision (open since S2). Status: deferred, not rejected. Sales orders, order lines, quotation templates and carriers have no storage until then. |
+| Tax-blocked join table | `account_fiscal_position_pos_config_rel` (inferred as a join of the fiscal position configuration). | Not created. | Left with the tax-blocked group. The test asserts it is absent. |
+| FK-dependent join table | `account_tax_pos_order_line_rel`. | Not created. | Its foreign key would point at the blocked `account_tax`. The test asserts it is absent. |
+| Columns that point at a blocked table | `pos_config.default_fiscal_position_id`, `pos_order.fiscal_position_id`, `pos_preset.fiscal_position_id`. | Not ported. | Arrive with the tax configuration, which stays blocked by `rule:prisma:no-runtime-statutory-config` (text not found, scope unknown). |
+| Existing sales tables | `crm_team`, `crm_team_member`, `utm_campaign` already store what `sales_team` and `utm` declare. | No column added in place. `crm` columns go to sidecars `SalesTeamCrm`, `CrmTeamMemberCrm`. | Implemented (ADR 0006). |
+| Physical names | Odoo snake_case tables. | PascalCase tables from the Prisma model names (as in S1 to S5), snake_case columns. `odoo-name-map.json` maps both. | Implemented. |
+| Mixin columns | `utm_reference` of `crm_lead` (from `utm.mixin`, tier 2). | Inline column of `CrmLead`. | A tier 2 sidecar cannot reference a tier 8 table (S2 decision 3). |
+| Selections | Closed selections of the S6 models. | 32 CHECKs on the closed ones. Selections extended with `selection_add` or built in code stay open. | Implemented. The `selection_add` values of later addons are not checked. |
+| Constraints | `models.Constraint` rules on `crm_lead`, `crm_recurring_plan`, `im_livechat_*`, `loyalty_*`, 10 unique keys. | 12 CHECKs and 10 unique keys copied. | Implemented and tested for CRM, loyalty and POS. Constraint names are not compared with a real Odoo catalog. The `l10n_in_pos` UPI unique key is not ported. |
+| Indexes | Trigram indexes on `crm_lead` text columns; 4 plain or partial indexes. | The 4 plain or partial indexes ported; trigram not ported. | Prisma cannot enable `pg_trgm`. Lead search by name is unindexed. |
+| Defaults | Column defaults and `required` flags set in Python. | No column defaults; nullability comes from the capture. | Same stance as earlier slices. A sidecar row with a `NOT NULL` column (for example `CompanyPointOfSale.point_of_sale_ticket_portal_url_display_mode`, `SalesTeamCrm.alias_id`) needs a value on insert, so a service must write it. Unknown whether a service-less insert must work. |
+| ORM-only constraints | `@api.constrains` on lead, program, session and order models. | Not ported. | Not implemented; invalid combinations can be stored. |
+| Behavior | Lead scoring, pipeline, loyalty rules, POS sessions and payments, live chat routing. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

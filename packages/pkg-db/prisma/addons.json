@@ -311,6 +311,89 @@
     "stock_sms": {
       "tier": 9,
       "depends": ["stock", "sms"]
+    },
+    "crm": {
+      "tier": 8,
+      "depends": [
+        "base_setup",
+        "base_install_request",
+        "sales_team",
+        "mail",
+        "calendar",
+        "resource",
+        "utm",
+        "web_tour",
+        "contacts",
+        "digest",
+        "phone_validation"
+      ]
+    },
+    "base_install_request": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "sales_team": {
+      "tier": 5,
+      "depends": ["base", "mail"]
+    },
+    "utm": {
+      "tier": 2,
+      "depends": ["base", "web"]
+    },
+    "contacts": {
+      "tier": 5,
+      "depends": ["base_address_extended", "mail", "web_hierarchy"]
+    },
+    "web_hierarchy": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "crm_livechat": {
+      "tier": 9,
+      "depends": ["crm", "im_livechat"]
+    },
+    "im_livechat": {
+      "tier": 8,
+      "depends": ["mail", "digest", "utm", "phone_validation"]
+    },
+    "iap_crm": {
+      "tier": 9,
+      "depends": ["crm", "iap_mail"]
+    },
+    "loyalty": {
+      "tier": 9,
+      "depends": ["product", "portal", "account"]
+    },
+    "payment_custom": {
+      "tier": 8,
+      "depends": ["payment"]
+    },
+    "point_of_sale": {
+      "tier": 9,
+      "depends": [
+        "resource",
+        "product",
+        "account",
+        "barcodes_gs1_nomenclature",
+        "html_editor",
+        "digest",
+        "phone_validation",
+        "google_address_autocomplete",
+        "base_report_wkhtmltox",
+        "iot_webserial"
+      ]
+    },
+    "google_address_autocomplete": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "base_report_wkhtmltox": {
+      "tier": 0,
+      "depends": []
+    },
+    "iot_webserial": {
+      "tier": 2,
+      "depends": ["web"]
     }
   }
 }

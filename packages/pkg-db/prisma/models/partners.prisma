@@ -135,6 +135,18 @@ model Company {
   companyPurchase CompanyPurchase?
   companyStockSms CompanyStockSms?
 
+  crmLeads CrmLead[]
+  posConfigs PosConfig[]
+  posOrders PosOrder[]
+  posOrderLines PosOrderLine[]
+  posPayments PosPayment[]
+  posPaymentMethods PosPaymentMethod[]
+  loyaltyCards LoyaltyCard[]
+  loyaltyPrograms LoyaltyProgram[]
+  loyaltyRewards LoyaltyReward[]
+  loyaltyRules LoyaltyRule[]
+  companyPointOfSale CompanyPointOfSale?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -266,6 +278,17 @@ model Partner {
   stockMovesRestricted StockMove[] @relation("StockMove_restrictPartnerId")
   partnerStock PartnerStock?
   partnerPurchase PartnerPurchase?
+
+  crmLeads CrmLead[]
+  chatbotScripts ChatbotScript[]
+  imLivechatChannelMemberHistories ImLivechatChannelMemberHistory[]
+  posConfigs PosConfig[]
+  posOrders PosOrder[]
+  loyaltyCards LoyaltyCard[]
+  imLivechatMemberHistoryAgentChannels ImLivechatMemberHistoryAgentChannel[]
+  imLivechatMemberHistoryBotChannels ImLivechatMemberHistoryBotChannel[]
+  imLivechatMemberHistoryCustomerChannels ImLivechatMemberHistoryCustomerChannel[]
+  loyaltyProgramResPartners LoyaltyProgramResPartner[]
 
   @@index([companyId])
   @@index([parentId])

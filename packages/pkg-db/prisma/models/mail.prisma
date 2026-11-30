@@ -91,6 +91,8 @@ model MailMessage {
   mailMessageMailTracking    MailMessageMailTracking?
   mailMessageMailTrackingSms MailMessageMailTrackingSms?
 
+  chatbotMessages ChatbotMessage[]
+
   @@index([authorId], map: "mail_message__author_id_index")
   @@index([subtypeId], map: "mail_message__subtype_id_index")
   @@index([messageId], map: "mail_message__message_id_index")

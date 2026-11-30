@@ -1,0 +1,713 @@
+// `pos.bill` (table `pos_bill`).
+model PosBill {
+  id                BigInt             @id @default(autoincrement())
+  name              String
+  value             Decimal            @db.Decimal
+  createdAt         DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  posBillPosConfigs PosBillPosConfig[]
+}
+
+// `pos.category` (table `pos_category`).
+model PosCategory {
+  id                          BigInt                       @id @default(autoincrement())
+  active                      Boolean?
+  color                       Int?
+  completeName                String?                      @map("complete_name")
+  hourAfter                   Float?                       @map("hour_after")
+  hourUntil                   Float?                       @map("hour_until")
+  name                        Json                          // translated
+  parentId                    BigInt?                      @map("parent_id")
+  parent                      PosCategory?                 @relation("PosCategory_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                    Int?
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  posCategoryParents          PosCategory[]                @relation("PosCategory_parentId")
+  posCategoryPosConfigs       PosCategoryPosConfig[]
+  posCategoryProductTemplates PosCategoryProductTemplate[]
+  printerCategories           PrinterCategory[]
+
+  @@index([parentId])
+}
+
+// `pos.config` (table `pos_config`).
+model PosConfig {
+  id                                            BigInt                                         @id @default(autoincrement())
+  accessToken                                   String?                                        @map("access_token")
+  active                                        Boolean?
+  amountAuthorizedDiff                          Float?                                         @map("amount_authorized_diff")
+  autoValidateElectronicPayment                 Boolean?                                       @map("auto_validate_electronic_payment")
+  basicReceipt                                  Boolean?                                       @map("basic_receipt")
+  cashRounding                                  Boolean?                                       @map("cash_rounding")
+  closingJournalId                              BigInt                                         @map("closing_journal_id")
+  closingJournal                                AccountJournal                                 @relation("PosConfig_closingJournalId", fields: [closingJournalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId                                     BigInt                                         @map("company_id")
+  company                                       Company                                        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                                    BigInt?                                        @map("currency_id")
+  currency                                      Currency?                                      @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  customEmail                                   String?                                        @map("custom_email")
+  customLogoName                                String?                                        @map("custom_logo_name")
+  customPhone                                   String?                                        @map("custom_phone")
+  customReceiptAddress                          String?                                        @map("custom_receipt_address")
+  customWebsite                                 String?                                        @map("custom_website")
+  customerDisplayBgImgName                      String?                                        @map("customer_display_bg_img_name")
+  defaultPartnerId                              BigInt                                         @map("default_partner_id")
+  defaultPartner                                Partner                                        @relation(fields: [defaultPartnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  defaultPresetId                               BigInt?                                        @map("default_preset_id")
+  defaultPreset                                 PosPreset?                                     @relation(fields: [defaultPresetId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deviceSeqId                                   BigInt?                                        @map("device_seq_id")
+  deviceSeq                                     RecordSequence?                                @relation("PosConfig_deviceSeqId", fields: [deviceSeqId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  email                                         String?
+  fallbackNomenclatureId                        BigInt?                                        @map("fallback_nomenclature_id")
+  fallbackNomenclature                          BarcodeNomenclature?                           @relation(fields: [fallbackNomenclatureId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  groupPosManagerId                             BigInt?                                        @map("group_pos_manager_id")
+  groupPosManager                               Role?                                          @relation("PosConfig_groupPosManagerId", fields: [groupPosManagerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  groupPosUserId                                BigInt?                                        @map("group_pos_user_id")
+  groupPosUser                                  Role?                                          @relation("PosConfig_groupPosUserId", fields: [groupPosUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ifaceBigScrollbars                            Boolean?                                       @map("iface_big_scrollbars")
+  ifaceGroupByCateg                             Boolean?                                       @map("iface_group_by_categ")
+  ifacePrintAuto                                Boolean?                                       @map("iface_print_auto")
+  ifacePrintbill                                Boolean?                                       @map("iface_printbill")
+  ifaceTaxIncluded                              String                                         @map("iface_tax_included") // closed selection, CHECK in the migration
+  ifaceTipproduct                               Boolean?                                       @map("iface_tipproduct")
+  isMarginsCostsAccessibleToEveryUser           Boolean?                                       @map("is_margins_costs_accessible_to_every_user")
+  journalId                                     BigInt?                                        @map("journal_id")
+  journal                                       AccountJournal?                                @relation("PosConfig_journalId", fields: [journalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lastDataChange                                DateTime?                                      @db.Timestamptz(6) @map("last_data_change")
+  limitCategories                               Boolean?                                       @map("limit_categories")
+  manualDiscount                                Boolean?                                       @map("manual_discount")
+  modulePosAppointment                          Boolean?                                       @map("module_pos_appointment")
+  modulePosAvatax                               Boolean?                                       @map("module_pos_avatax")
+  modulePosDiscount                             Boolean?                                       @map("module_pos_discount")
+  modulePosHr                                   Boolean?                                       @map("module_pos_hr")
+  modulePosRestaurant                           Boolean?                                       @map("module_pos_restaurant")
+  modulePosSms                                  Boolean?                                       @map("module_pos_sms")
+  name                                          Json                                            // translated
+  onlyRoundCashMethod                           Boolean?                                       @map("only_round_cash_method")
+  orderBackendSeqId                             BigInt?                                        @map("order_backend_seq_id")
+  orderBackendSeq                               RecordSequence?                                @relation("PosConfig_orderBackendSeqId", fields: [orderBackendSeqId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderLineSeqId                                BigInt?                                        @map("order_line_seq_id")
+  orderLineSeq                                  RecordSequence?                                @relation("PosConfig_orderLineSeqId", fields: [orderLineSeqId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderSeqId                                    BigInt?                                        @map("order_seq_id")
+  orderSeq                                      RecordSequence?                                @relation("PosConfig_orderSeqId", fields: [orderSeqId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  otherDevices                                  Boolean?                                       @map("other_devices")
+  phone                                         String?
+  preparationDevices                            Boolean?                                       @map("preparation_devices")
+  pricelistId                                   BigInt?                                        @map("pricelist_id")
+  pricelist                                     ProductPricelist?                              @relation(fields: [pricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  receiptAddress                                String?                                        @map("receipt_address")
+  receiptFooter                                 String?                                        @map("receipt_footer")
+  receiptHeader                                 String?                                        @map("receipt_header")
+  restrictPriceControl                          Boolean?                                       @map("restrict_price_control")
+  roundingMethod                                BigInt?                                        @map("rounding_method")
+  roundingMethodRel                             AccountCashRounding?                           @relation(fields: [roundingMethod], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sessionClosingDailyHour                       Float?                                         @map("session_closing_daily_hour")
+  sessionClosingMode                            String?                                        @map("session_closing_mode") // closed selection, CHECK in the migration
+  setMaximumDifference                          Boolean?                                       @map("set_maximum_difference")
+  setTipAfterPayment                            Boolean?                                       @map("set_tip_after_payment")
+  showCategoryImages                            Boolean?                                       @map("show_category_images")
+  showProductImages                             Boolean?                                       @map("show_product_images")
+  taxRegimeSelection                            Boolean?                                       @map("tax_regime_selection")
+  tipPercentage1                                Int?                                           @map("tip_percentage_1")
+  tipPercentage2                                Int?                                           @map("tip_percentage_2")
+  tipPercentage3                                Int?                                           @map("tip_percentage_3")
+  tipProductId                                  BigInt?                                        @map("tip_product_id")
+  tipProduct                                    ProductVariant?                                @relation(fields: [tipProductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  useClosingEntryByProduct                      Boolean?                                       @map("use_closing_entry_by_product")
+  useCustomReceiptInfo                          Boolean?                                       @map("use_custom_receipt_info")
+  useDownloadInvoice                            Boolean?                                       @map("use_download_invoice")
+  useFastPayment                                Boolean?                                       @map("use_fast_payment")
+  useHeaderOrFooter                             Boolean?                                       @map("use_header_or_footer")
+  useOrderPrinter                               Boolean?                                       @map("use_order_printer")
+  usePresets                                    Boolean?                                       @map("use_presets")
+  usePricelist                                  Boolean?                                       @map("use_pricelist")
+  uuid                                          String?
+  website                                       String?
+  createdAt                                     DateTime?                                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                                     DateTime?                                      @map("updated_at") @db.Timestamptz(6)
+
+  posOrders                                     PosOrder[]
+  posSessions                                   PosSession[]
+  posSnoozes                                    PosSnooze[]
+  posBillPosConfigs                             PosBillPosConfig[]
+  posCategoryPosConfigs                         PosCategoryPosConfig[]
+  posConfigPosNotes                             PosConfigPosNote[]
+  posConfigPosPaymentMethods                    PosConfigPosPaymentMethod[]
+  posConfigPosPresets                           PosConfigPosPreset[]
+  posConfigPrinters                             PosConfigPrinter[]
+  posConfigProductPricelists                    PosConfigProductPricelist[]
+  posConfigReceiptPrinters                      PosConfigReceiptPrinter[]
+  posConfigTrustLinkIsTrustingRels              PosConfigTrustLink[]                           @relation("PosConfigTrustLink_isTrusting")
+  posConfigTrustLinkIsTrustedRels               PosConfigTrustLink[]                           @relation("PosConfigTrustLink_isTrusted")
+  posPaymentMethodConfigFastValidationRelations PosPaymentMethodConfigFastValidationRelation[]
+
+  @@index([closingJournalId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([defaultPartnerId])
+  @@index([defaultPresetId])
+  @@index([deviceSeqId])
+  @@index([fallbackNomenclatureId])
+  @@index([groupPosManagerId])
+  @@index([groupPosUserId])
+  @@index([journalId])
+  @@index([orderBackendSeqId])
+  @@index([orderLineSeqId])
+  @@index([orderSeqId])
+  @@index([pricelistId])
+  @@index([roundingMethod])
+  @@index([tipProductId])
+}
+
+// `pos.note` (table `pos_note`).
+model PosNote {
+  id                BigInt             @id @default(autoincrement())
+  color             Int?
+  name              String
+  sequence          Int?
+  createdAt         DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  posConfigPosNotes PosConfigPosNote[]
+
+  @@unique([name], map: "pos_note__name_unique")
+}
+
+// `pos.order` (table `pos_order`).
+model PosOrder {
+  id                      BigInt                   @id @default(autoincrement())
+  accountMove             BigInt?                  @map("account_move")
+  accountMoveRel          AccountMove?             @relation(fields: [accountMove], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  amountDifference        Decimal?                 @db.Decimal @map("amount_difference")
+  amountPaid              Decimal                  @db.Decimal @map("amount_paid")
+  amountReturn            Decimal                  @db.Decimal @map("amount_return")
+  amountTax               Decimal                  @db.Decimal @map("amount_tax")
+  amountTotal             Decimal                  @db.Decimal @map("amount_total")
+  companyId               BigInt                   @map("company_id")
+  company                 Company                  @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  configId                BigInt?                  @map("config_id")
+  config                  PosConfig?               @relation(fields: [configId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyRate            Decimal?                 @db.Decimal @map("currency_rate")
+  dateOrder               DateTime?                @db.Timestamptz(6) @map("date_order")
+  deferInvoicePdf         Boolean?                 @map("defer_invoice_pdf")
+  email                   String?
+  floatingOrderName       String?                  @map("floating_order_name")
+  generalCustomerNote     String?                  @map("general_customer_note")
+  hasDeletedLine          Boolean?                 @map("has_deleted_line")
+  internalNote            String?                  @map("internal_note")
+  isRefund                Boolean?                 @map("is_refund")
+  isTipped                Boolean?                 @map("is_tipped")
+  mobile                  String?
+  name                    String
+  nbPrint                 Int?                     @map("nb_print")
+  partnerId               BigInt?                  @map("partner_id")
+  partner                 Partner?                 @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posReference            String?                  @map("pos_reference")
+  presetId                BigInt?                  @map("preset_id")
+  preset                  PosPreset?               @relation(fields: [presetId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  presetTime              DateTime?                @db.Timestamptz(6) @map("preset_time")
+  pricelistId             BigInt?                  @map("pricelist_id")
+  pricelist               ProductPricelist?        @relation(fields: [pricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  printHistory            Json?                    @map("print_history")
+  saleJournal             BigInt?                  @map("sale_journal")
+  saleJournalRel          AccountJournal?          @relation(fields: [saleJournal], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequenceNumber          Int?                     @map("sequence_number")
+  sessionId               BigInt?                  @map("session_id")
+  session                 PosSession?              @relation(fields: [sessionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  source                  String?                   // open selection (extended by selection_add, or values built in code): no CHECK
+  state                   String?                   // closed selection, CHECK in the migration
+  ticketCode              String?                  @map("ticket_code")
+  tipAmount               Decimal?                 @db.Decimal @map("tip_amount")
+  toInvoice               Boolean?                 @map("to_invoice")
+  trackingNumber          String?                  @map("tracking_number")
+  userId                  BigInt?                  @map("user_id")
+  user                    User?                    @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  uuid                    String?
+  accessToken             String?                  @map("access_token")
+  createdAt               DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  posOrderLines           PosOrderLine[]
+  posPayments             PosPayment[]
+  posPrepOrders           PosPrepOrder[]
+  accountMovePointOfSales AccountMovePointOfSale[]
+
+  @@unique([uuid], map: "pos_order__unique_uuid")
+  @@index([accountMove])
+  @@index([companyId])
+  @@index([configId])
+  @@index([dateOrder])
+  @@index([deferInvoicePdf])
+  @@index([partnerId])
+  @@index([posReference])
+  @@index([presetId])
+  @@index([pricelistId])
+  @@index([saleJournal])
+  @@index([sessionId])
+  @@index([state])
+  @@index([userId])
+}
+
+// `pos.order.line` (table `pos_order_line`).
+model PosOrderLine {
+  id                                         BigInt                                      @id @default(autoincrement())
+  comboItemId                                BigInt?                                     @map("combo_item_id")
+  comboItem                                  ProductComboItem?                           @relation(fields: [comboItemId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  comboParentId                              BigInt?                                     @map("combo_parent_id")
+  comboParent                                PosOrderLine?                               @relation("PosOrderLine_comboParentId", fields: [comboParentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                                  BigInt?                                     @map("company_id")
+  company                                    Company?                                    @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  customerNote                               String?                                     @map("customer_note")
+  discount                                   Decimal?                                    @db.Decimal
+  extraTaxData                               Json?                                       @map("extra_tax_data")
+  fullProductName                            String?                                     @map("full_product_name")
+  isEdited                                   Boolean?                                    @map("is_edited")
+  isTotalCostComputed                        Boolean?                                    @map("is_total_cost_computed")
+  name                                       String
+  note                                       String?
+  notice                                     String?
+  orderId                                    BigInt                                      @map("order_id")
+  order                                      PosOrder                                    @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  priceExtra                                 Float?                                      @map("price_extra")
+  priceSubtotal                              Decimal                                     @db.Decimal @map("price_subtotal")
+  priceSubtotalIncl                          Decimal                                     @db.Decimal @map("price_subtotal_incl")
+  priceType                                  String?                                     @map("price_type") // closed selection, CHECK in the migration
+  priceUnit                                  Decimal?                                    @db.Decimal @map("price_unit")
+  productId                                  BigInt                                      @map("product_id")
+  product                                    ProductVariant                              @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  qty                                        Decimal?                                    @db.Decimal
+  refundedOrderlineId                        BigInt?                                     @map("refunded_orderline_id")
+  refundedOrderline                          PosOrderLine?                               @relation("PosOrderLine_refundedOrderlineId", fields: [refundedOrderlineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  totalCost                                  Decimal?                                    @db.Decimal @map("total_cost")
+  uuid                                       String?
+  createdAt                                  DateTime?                                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                                  DateTime?                                   @map("updated_at") @db.Timestamptz(6)
+
+  posOrderLineComboParents                   PosOrderLine[]                              @relation("PosOrderLine_comboParentId")
+  posOrderLineRefundedOrderlines             PosOrderLine[]                              @relation("PosOrderLine_refundedOrderlineId")
+  posPrepLines                               PosPrepLine[]
+  posOrderLineProductTemplateAttributeValues PosOrderLineProductTemplateAttributeValue[]
+  accountMoveLinePointOfSales                AccountMoveLinePointOfSale[]
+  productAttributeCustomValuePointOfSales    ProductAttributeCustomValuePointOfSale[]
+
+  @@unique([uuid], map: "pos_order_line__unique_uuid")
+  @@index([comboItemId])
+  @@index([comboParentId])
+  @@index([companyId])
+  @@index([orderId])
+  @@index([productId])
+  @@index([refundedOrderlineId])
+}
+
+// `pos.payment` (table `pos_payment`).
+model PosPayment {
+  id                       BigInt           @id @default(autoincrement())
+  accountMoveId            BigInt?          @map("account_move_id")
+  accountMove              AccountMove?     @relation(fields: [accountMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  amount                   Decimal          @db.Decimal
+  amountCurrency           Decimal?         @db.Decimal @map("amount_currency")
+  cardBrand                String?          @map("card_brand")
+  cardNo                   String?          @map("card_no")
+  cardType                 String?          @map("card_type")
+  cardholderName           String?          @map("cardholder_name")
+  companyId                BigInt?          @map("company_id")
+  company                  Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyRate             Float?           @map("currency_rate")
+  foreignCurrencyId        BigInt?          @map("foreign_currency_id")
+  foreignCurrency          Currency?        @relation(fields: [foreignCurrencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isChange                 Boolean?         @map("is_change")
+  name                     String?
+  paymentDate              DateTime         @db.Timestamptz(6) @map("payment_date")
+  paymentMethodAuthcode    String?          @map("payment_method_authcode")
+  paymentMethodId          BigInt           @map("payment_method_id")
+  paymentMethod            PosPaymentMethod @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  paymentMethodIssuerBank  String?          @map("payment_method_issuer_bank")
+  paymentMethodPaymentMode String?          @map("payment_method_payment_mode")
+  paymentRefNo             String?          @map("payment_ref_no")
+  paymentStatus            String?          @map("payment_status")
+  posOrderId               BigInt           @map("pos_order_id")
+  posOrder                 PosOrder         @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  qrCode                   String?          @map("qr_code")
+  sessionId                BigInt?          @map("session_id")
+  session                  PosSession?      @relation(fields: [sessionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ticket                   String?
+  transactionId            String?          @map("transaction_id")
+  uuid                     String?
+  createdAt                DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([uuid], map: "pos_payment__unique_uuid")
+  @@index([accountMoveId])
+  @@index([companyId])
+  @@index([foreignCurrencyId])
+  @@index([paymentMethodId])
+  @@index([posOrderId])
+  @@index([sessionId])
+}
+
+// `pos.payment.method` (table `pos_payment_method`).
+model PosPaymentMethod {
+  id                                            BigInt                                         @id @default(autoincrement())
+  accountBankStatementId                        BigInt?                                        @map("account_bank_statement_id")
+  accountBankStatement                          AccountBankStatement?                          @relation(fields: [accountBankStatementId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  active                                        Boolean?
+  companyId                                     BigInt                                         @map("company_id")
+  company                                       Company                                        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  journalId                                     BigInt?                                        @map("journal_id")
+  journal                                       AccountJournal?                                @relation(fields: [journalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                                          Json                                            // translated
+  outstandingAccountId                          BigInt?                                        @map("outstanding_account_id")
+  outstandingAccount                            AccountAccount?                                @relation("PosPaymentMethod_outstandingAccountId", fields: [outstandingAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  paymentMethodType                             String                                         @map("payment_method_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  paymentProvider                               String?                                        @map("payment_provider") // open selection (extended by selection_add, or values built in code): no CHECK
+  qrCodeMethod                                  String?                                        @map("qr_code_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  receivableAccountId                           BigInt?                                        @map("receivable_account_id")
+  receivableAccount                             AccountAccount?                                @relation("PosPaymentMethod_receivableAccountId", fields: [receivableAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequence                                      Int?
+  type                                          String                                          // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt                                     DateTime?                                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                                     DateTime?                                      @map("updated_at") @db.Timestamptz(6)
+
+  posPayments                                   PosPayment[]
+  posConfigPosPaymentMethods                    PosConfigPosPaymentMethod[]
+  posPaymentMethodConfigFastValidationRelations PosPaymentMethodConfigFastValidationRelation[]
+  posPaymentMethodResCurrencies                 PosPaymentMethodResCurrency[]
+  accountPaymentPointOfSales                    AccountPaymentPointOfSale[]
+
+  @@index([accountBankStatementId])
+  @@index([companyId])
+  @@index([journalId])
+  @@index([outstandingAccountId])
+  @@index([receivableAccountId])
+}
+
+// `pos.prep.line` (table `pos_prep_line`).
+model PosPrepLine {
+  id                                        BigInt                                     @id @default(autoincrement())
+  cancelled                                 Float?
+  comboParentId                             BigInt?                                    @map("combo_parent_id")
+  comboParent                               PosPrepLine?                               @relation("PosPrepLine_comboParentId", fields: [comboParentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posOrderLineId                            BigInt?                                    @map("pos_order_line_id")
+  posOrderLine                              PosOrderLine?                              @relation(fields: [posOrderLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  prepOrderId                               BigInt?                                    @map("prep_order_id")
+  prepOrder                                 PosPrepOrder?                              @relation(fields: [prepOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId                                 BigInt?                                    @map("product_id")
+  product                                   ProductVariant?                            @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  quantity                                  Float
+  uuid                                      String?
+  createdAt                                 DateTime?                                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                                 DateTime?                                  @map("updated_at") @db.Timestamptz(6)
+
+  posPrepLineComboParents                   PosPrepLine[]                              @relation("PosPrepLine_comboParentId")
+  posPrepLineProductTemplateAttributeValues PosPrepLineProductTemplateAttributeValue[]
+
+  @@index([comboParentId])
+  @@index([posOrderLineId])
+  @@index([prepOrderId])
+  @@index([productId])
+}
+
+// `pos.prep.order` (table `pos_prep_order`).
+model PosPrepOrder {
+  id           BigInt        @id @default(autoincrement())
+  posOrderId   BigInt?       @map("pos_order_id")
+  posOrder     PosOrder?     @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uuid         String?
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  posPrepLines PosPrepLine[]
+
+  @@index([posOrderId])
+}
+
+// `pos.preset` (table `pos_preset`).
+model PosPreset {
+  id                  BigInt               @id @default(autoincrement())
+  color               Int?
+  identification      String                // closed selection, CHECK in the migration
+  intervalTime        Int?                 @map("interval_time")
+  isReturn            Boolean?             @map("is_return")
+  name                Json                  // translated
+  pricelistId         BigInt?              @map("pricelist_id")
+  pricelist           ProductPricelist?    @relation(fields: [pricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  resourceCalendarId  BigInt?              @map("resource_calendar_id")
+  resourceCalendar    ResourceCalendar?    @relation(fields: [resourceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  serviceFee          Boolean?             @map("service_fee")
+  serviceFeeAmount    Float?               @map("service_fee_amount")
+  serviceFeeBasedOn   String?              @map("service_fee_based_on") // closed selection, CHECK in the migration
+  serviceFeeProductId BigInt?              @map("service_fee_product_id")
+  serviceFeeProduct   ProductVariant?      @relation(fields: [serviceFeeProductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  serviceFeeType      String?              @map("service_fee_type") // closed selection, CHECK in the migration
+  slotsPerInterval    Int?                 @map("slots_per_interval")
+  useTiming           Boolean?             @map("use_timing")
+  createdAt           DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  posConfigs          PosConfig[]
+  posOrders           PosOrder[]
+  posConfigPosPresets PosConfigPosPreset[]
+
+  @@index([pricelistId])
+  @@index([resourceCalendarId])
+  @@index([serviceFeeProductId])
+}
+
+// `pos.printer` (table `pos_printer`).
+model PosPrinter {
+  id                       BigInt                    @id @default(autoincrement())
+  isSplitPerProduct        Boolean?                  @map("is_split_per_product")
+  name                     String
+  paperSize                String                    @map("paper_size") // open selection (extended by selection_add, or values built in code): no CHECK
+  printerIp                String?                   @map("printer_ip")
+  printerType              String?                   @map("printer_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  timeout                  Int?
+  useCashdrawer            Boolean?                  @map("use_cashdrawer")
+  useLna                   Boolean?                  @map("use_lna")
+  useType                  String?                   @map("use_type") // closed selection, CHECK in the migration
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  posConfigPrinters        PosConfigPrinter[]
+  posConfigReceiptPrinters PosConfigReceiptPrinter[]
+  printerCategories        PrinterCategory[]
+}
+
+// `pos.session` (table `pos_session`).
+model PosSession {
+  id                                          BigInt                                @id @default(autoincrement())
+  bankStatementId                             BigInt?                               @map("bank_statement_id")
+  bankStatement                               AccountBankStatement?                 @relation(fields: [bankStatementId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  closingNotes                                String?                               @map("closing_notes")
+  configId                                    BigInt                                @map("config_id")
+  config                                      PosConfig                             @relation(fields: [configId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                                        String?
+  openingNotes                                String?                               @map("opening_notes")
+  startAt                                     DateTime?                             @db.Timestamptz(6) @map("start_at")
+  state                                       String                                 // closed selection, CHECK in the migration
+  stopAt                                      DateTime?                             @db.Timestamptz(6) @map("stop_at")
+  userId                                      BigInt                                @map("user_id")
+  user                                        User                                  @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  accessToken                                 String?                               @map("access_token")
+  createdAt                                   DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                                   DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  posOrders                                   PosOrder[]
+  posPayments                                 PosPayment[]
+  accountMovePointOfSalePosSessionCorrections AccountMovePointOfSale[]              @relation("AccountMovePointOfSale_posSessionCorrectionId")
+  accountMovePointOfSalePosSessionRefundses   AccountMovePointOfSale[]              @relation("AccountMovePointOfSale_posSessionRefundsId")
+  accountMovePointOfSalePosSessionSaleses     AccountMovePointOfSale[]              @relation("AccountMovePointOfSale_posSessionSalesId")
+  accountBankStatementLinePointOfSales        AccountBankStatementLinePointOfSale[]
+  accountPaymentPointOfSales                  AccountPaymentPointOfSale[]
+
+  @@index([bankStatementId])
+  @@index([configId])
+  @@index([state])
+  @@index([userId])
+}
+
+// `pos.snooze` (table `pos_snooze`).
+model PosSnooze {
+  id                BigInt           @id @default(autoincrement())
+  endTime           DateTime?        @db.Timestamptz(6) @map("end_time")
+  posConfigId       BigInt           @map("pos_config_id")
+  posConfig         PosConfig        @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateId BigInt?          @map("product_template_id")
+  productTemplate   ProductTemplate? @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  startTime         DateTime         @db.Timestamptz(6) @map("start_time")
+  type              String            // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt         DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  @@index([posConfigId])
+  @@index([productTemplateId])
+}
+
+// Odoo relation table `pos_bill_pos_config_rel` (pos_config_id -> pos.config, pos_bill_id -> pos.bill).
+model PosBillPosConfig {
+  posConfigId BigInt    @map("pos_config_id")
+  posConfig   PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posBillId   BigInt    @map("pos_bill_id")
+  posBill     PosBill   @relation(fields: [posBillId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, posBillId])
+  @@index([posBillId, posConfigId])
+}
+
+// Odoo relation table `pos_category_pos_config_rel` (pos_category_id -> pos.category, pos_config_id -> pos.config).
+model PosCategoryPosConfig {
+  posCategoryId BigInt      @map("pos_category_id")
+  posCategory   PosCategory @relation(fields: [posCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posConfigId   BigInt      @map("pos_config_id")
+  posConfig     PosConfig   @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posCategoryId, posConfigId])
+  @@index([posConfigId, posCategoryId])
+}
+
+// Odoo relation table `pos_category_product_template_rel` (product_template_id -> product.template, pos_category_id -> pos.category).
+model PosCategoryProductTemplate {
+  productTemplateId BigInt          @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posCategoryId     BigInt          @map("pos_category_id")
+  posCategory       PosCategory     @relation(fields: [posCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productTemplateId, posCategoryId])
+  @@index([posCategoryId, productTemplateId])
+}
+
+// Odoo relation table `pos_config_pos_note_rel` (pos_config_id -> pos.config, pos_note_id -> pos.note).
+model PosConfigPosNote {
+  posConfigId BigInt    @map("pos_config_id")
+  posConfig   PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posNoteId   BigInt    @map("pos_note_id")
+  posNote     PosNote   @relation(fields: [posNoteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, posNoteId])
+  @@index([posNoteId, posConfigId])
+}
+
+// Odoo relation table `pos_config_pos_payment_method_rel` (pos_config_id -> pos.config, pos_payment_method_id -> pos.payment.method).
+model PosConfigPosPaymentMethod {
+  posConfigId        BigInt           @map("pos_config_id")
+  posConfig          PosConfig        @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posPaymentMethodId BigInt           @map("pos_payment_method_id")
+  posPaymentMethod   PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, posPaymentMethodId])
+  @@index([posPaymentMethodId, posConfigId])
+}
+
+// Odoo relation table `pos_config_pos_preset_rel` (pos_config_id -> pos.config, pos_preset_id -> pos.preset).
+model PosConfigPosPreset {
+  posConfigId BigInt    @map("pos_config_id")
+  posConfig   PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posPresetId BigInt    @map("pos_preset_id")
+  posPreset   PosPreset @relation(fields: [posPresetId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, posPresetId])
+  @@index([posPresetId, posConfigId])
+}
+
+// Odoo relation table `pos_config_printer_rel` (config_id -> pos.config, printer_id -> pos.printer).
+model PosConfigPrinter {
+  configId  BigInt     @map("config_id")
+  config    PosConfig  @relation(fields: [configId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  printerId BigInt     @map("printer_id")
+  printer   PosPrinter @relation(fields: [printerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([configId, printerId])
+  @@index([printerId, configId])
+}
+
+// Odoo relation table `pos_config_product_pricelist_rel` (pos_config_id -> pos.config, product_pricelist_id -> product.pricelist).
+model PosConfigProductPricelist {
+  posConfigId        BigInt           @map("pos_config_id")
+  posConfig          PosConfig        @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productPricelistId BigInt           @map("product_pricelist_id")
+  productPricelist   ProductPricelist @relation(fields: [productPricelistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, productPricelistId])
+  @@index([productPricelistId, posConfigId])
+}
+
+// Odoo relation table `pos_config_receipt_printer_rel` (printer_id -> pos.printer, config_id -> pos.config).
+model PosConfigReceiptPrinter {
+  configId  BigInt     @map("config_id")
+  config    PosConfig  @relation(fields: [configId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  printerId BigInt     @map("printer_id")
+  printer   PosPrinter @relation(fields: [printerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([configId, printerId])
+  @@index([printerId, configId])
+}
+
+// Odoo relation table `pos_config_trust_relation` (is_trusting -> pos.config, is_trusted -> pos.config).
+model PosConfigTrustLink {
+  isTrusting    BigInt    @map("is_trusting")
+  isTrustingRel PosConfig @relation("PosConfigTrustLink_isTrusting", fields: [isTrusting], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isTrusted     BigInt    @map("is_trusted")
+  isTrustedRel  PosConfig @relation("PosConfigTrustLink_isTrusted", fields: [isTrusted], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([isTrusting, isTrusted])
+  @@index([isTrusted, isTrusting])
+}
+
+// Odoo relation table `pos_order_line_product_template_attribute_value_rel` (pos_order_line_id -> pos.order.line, product_template_attribute_value_id -> product.template.attribute.value).
+model PosOrderLineProductTemplateAttributeValue {
+  posOrderLineId                  BigInt                        @map("pos_order_line_id")
+  posOrderLine                    PosOrderLine                  @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posOrderLineId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, posOrderLineId])
+}
+
+// Odoo relation table `pos_payment_method_config_fast_validation_relation` (pos_config_id -> pos.config, pos_payment_method_id -> pos.payment.method).
+model PosPaymentMethodConfigFastValidationRelation {
+  posConfigId        BigInt           @map("pos_config_id")
+  posConfig          PosConfig        @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posPaymentMethodId BigInt           @map("pos_payment_method_id")
+  posPaymentMethod   PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, posPaymentMethodId])
+  @@index([posPaymentMethodId, posConfigId])
+}
+
+// Odoo relation table `pos_payment_method_res_currency_rel` (pos_payment_method_id -> pos.payment.method, res_currency_id -> res.currency).
+model PosPaymentMethodResCurrency {
+  posPaymentMethodId BigInt           @map("pos_payment_method_id")
+  posPaymentMethod   PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCurrencyId      BigInt           @map("res_currency_id")
+  resCurrency        Currency         @relation(fields: [resCurrencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posPaymentMethodId, resCurrencyId])
+  @@index([resCurrencyId, posPaymentMethodId])
+}
+
+// Odoo relation table `pos_prep_line_product_template_attribute_value_rel` (pos_prep_line_id -> pos.prep.line, product_template_attribute_value_id -> product.template.attribute.value).
+model PosPrepLineProductTemplateAttributeValue {
+  posPrepLineId                   BigInt                        @map("pos_prep_line_id")
+  posPrepLine                     PosPrepLine                   @relation(fields: [posPrepLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posPrepLineId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, posPrepLineId])
+}
+
+// Odoo relation table `pos_product_optional_rel` (src_id -> product.template, dest_id -> product.template).
+model PosProductOptional {
+  srcId  BigInt          @map("src_id")
+  src    ProductTemplate @relation("PosProductOptional_srcId", fields: [srcId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  destId BigInt          @map("dest_id")
+  dest   ProductTemplate @relation("PosProductOptional_destId", fields: [destId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([srcId, destId])
+  @@index([destId, srcId])
+}
+
+// Odoo relation table `printer_category_rel` (printer_id -> pos.printer, category_id -> pos.category).
+model PrinterCategory {
+  printerId  BigInt      @map("printer_id")
+  printer    PosPrinter  @relation(fields: [printerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  categoryId BigInt      @map("category_id")
+  category   PosCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([printerId, categoryId])
+  @@index([categoryId, printerId])
+}
+
+// Odoo relation table `refunded_invoices` (refund_account_move -> account.move, original_account_move -> account.move).
+model PosOrderRefundedInvoice {
+  refundAccountMove      BigInt      @map("refund_account_move")
+  refundAccountMoveRel   AccountMove @relation("PosOrderRefundedInvoice_refundAccountMove", fields: [refundAccountMove], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  originalAccountMove    BigInt      @map("original_account_move")
+  originalAccountMoveRel AccountMove @relation("PosOrderRefundedInvoice_originalAccountMove", fields: [originalAccountMove], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([refundAccountMove, originalAccountMove])
+  @@index([originalAccountMove, refundAccountMove])
+}

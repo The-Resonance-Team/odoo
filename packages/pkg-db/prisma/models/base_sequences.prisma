@@ -24,6 +24,11 @@ model RecordSequence {
 
   productTemplateStocks ProductTemplateStock[]
 
+  posConfigDeviceSeqs PosConfig[] @relation("PosConfig_deviceSeqId")
+  posConfigOrderBackendSeqs PosConfig[] @relation("PosConfig_orderBackendSeqId")
+  posConfigOrderLineSeqs PosConfig[] @relation("PosConfig_orderLineSeqId")
+  posConfigOrderSeqs PosConfig[] @relation("PosConfig_orderSeqId")
+
   @@index([companyId])
 }
 

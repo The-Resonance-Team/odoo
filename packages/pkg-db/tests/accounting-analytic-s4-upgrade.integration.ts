@@ -32,6 +32,17 @@ const s5Migrations = [
   't9_stock_sms__sms_sidecars',
 ];
 
+// Slice S6 depends on S4 and S5 tables too.
+const s6Migrations = [
+  't8_crm__crm',
+  't8_im_livechat__livechat',
+  't8_payment_custom__custom_sidecars',
+  't9_crm_livechat__crm_livechat_sidecars',
+  't9_iap_crm__iap_sidecars',
+  't9_loyalty__loyalty',
+  't9_point_of_sale__point_of_sale',
+];
+
 async function applyAll(client: Client, names: readonly string[]) {
   await names.reduce(async (prior, name) => {
     await prior;
@@ -74,7 +85,10 @@ test('slice S4 migrations leave existing rows untouched and start empty', async 
     await applyAll(
       client,
       addonMigrations.filter(
-        (name) => !s4Migrations.includes(name) && !s5Migrations.includes(name),
+        (name) =>
+          !s4Migrations.includes(name) &&
+          !s5Migrations.includes(name) &&
+          !s6Migrations.includes(name),
       ),
     );
     const before = await snapshot(client);

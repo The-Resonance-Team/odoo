@@ -22,6 +22,12 @@ model SalesTeam {
   favorites     TeamFavoriteUser[]
   saleTeamUsers User[]             @relation("UserSaleTeam")
 
+  crmLeads CrmLead[]
+  crmLeadScoringFrequencies CrmLeadScoringFrequency[]
+  crmStageCrmTeams CrmStageCrmTeam[]
+  chatbotScriptStepCrmLivechats ChatbotScriptStepCrmLivechat[]
+  salesTeamCrm SalesTeamCrm?
+
   @@index([companyId], map: "crm_team__company_id_index")
   @@index([userId])
 }
@@ -36,6 +42,8 @@ model CrmTeamMember {
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
+  crmTeamMemberCrm CrmTeamMemberCrm?
+
   @@index([crmTeamId], map: "crm_team_member__crm_team_id_index")
   @@index([userId], map: "crm_team_member__user_id_index")
 }
@@ -46,6 +54,8 @@ model CrmTag {
   color     Int? // ORM random default, no source SQL default
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  crmLeadTags CrmLeadTag[]
 }
 
 model TeamFavoriteUser {

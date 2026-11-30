@@ -57,6 +57,10 @@ model AccountAccount {
   companyStockAccountAccountProductionWipOverheadAccounts CompanyStockAccount[] @relation("CompanyStockAccount_accountProductionWipOverheadAccountId")
   stockLocationStockAccounts StockLocationStockAccount[]
 
+  posPaymentMethodOutstandingAccounts PosPaymentMethod[] @relation("PosPaymentMethod_outstandingAccountId")
+  posPaymentMethodReceivableAccounts PosPaymentMethod[] @relation("PosPaymentMethod_receivableAccountId")
+  accountPaymentPointOfSales AccountPaymentPointOfSale[]
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -110,6 +114,9 @@ model AccountBankStatement {
   accountMoveLines                AccountMoveLine[]
   accountBankStatementAttachments AccountBankStatementAttachment[]
 
+  posPaymentMethods PosPaymentMethod[]
+  posSessions PosSession[]
+
   @@index([journalId, date(sort: Desc), id(sort: Desc)])
   @@index([journalId, firstLineIndex])
   @@index([companyId])
@@ -152,6 +159,8 @@ model AccountBankStatementLine {
   accountMoveLines             AccountMoveLine[]
   accountPaymentStatementLines AccountPaymentStatementLine[]
 
+  accountBankStatementLinePointOfSale AccountBankStatementLinePointOfSale?
+
   @@index([journalId, companyId, internalIndex], where: raw("is_reconciled IS NOT TRUE"), map: "account_bank_statement_line_unreconciled_idx")
   @@index([journalId, companyId, internalIndex], where: raw("statement_id IS NULL"), map: "account_bank_statement_line_orphan_idx")
   @@index([journalId, companyId, internalIndex], map: "account_bank_statement_line_main_idx")
@@ -184,6 +193,8 @@ model AccountCashRounding {
   accountCashRoundingPaymentMethodLines AccountCashRoundingPaymentMethodLine[]
   accountCashRoundingCurrencies         AccountCashRoundingCurrency[]
   accountCashRoundingPartnerCategories  AccountCashRoundingPartnerCategory[]
+
+  posConfigs PosConfig[]
 
   @@index([companyId])
 }
@@ -271,6 +282,11 @@ model AccountJournal {
   accountAnalyticLineAccounts                 AccountAnalyticLineAccount[]
   accountJournalAccountCheckPrinting          AccountJournalAccountCheckPrinting?
   accountJournalAccountDebitNote              AccountJournalAccountDebitNote?
+
+  posConfigClosingJournals PosConfig[] @relation("PosConfig_closingJournalId")
+  posConfigJournals PosConfig[] @relation("PosConfig_journalId")
+  posOrders PosOrder[]
+  posPaymentMethods PosPaymentMethod[]
 
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
@@ -429,6 +445,12 @@ model AccountMove {
   accountMoveStockAccount AccountMoveStockAccount?
   stockMoveStockAccounts StockMoveStockAccount[]
 
+  posOrders PosOrder[]
+  posPayments PosPayment[]
+  posOrderRefundedInvoiceRefundAccountMoveRels PosOrderRefundedInvoice[] @relation("PosOrderRefundedInvoice_refundAccountMove")
+  posOrderRefundedInvoiceOriginalAccountMoveRels PosOrderRefundedInvoice[] @relation("PosOrderRefundedInvoice_originalAccountMove")
+  accountMovePointOfSale AccountMovePointOfSale?
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -540,6 +562,8 @@ model AccountMoveLine {
 
   accountMoveLineStockAccount AccountMoveLineStockAccount?
   accountMoveLinePurchase AccountMoveLinePurchase?
+
+  accountMoveLinePointOfSale AccountMoveLinePointOfSale?
 
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
@@ -653,6 +677,8 @@ model AccountPayment {
   accountPaymentAccountCheckPrinting           AccountPaymentAccountCheckPrinting?
   accountPaymentAccountPaymentSourcePayments   AccountPaymentAccountPayment[]      @relation("AccountPaymentAccountPayment_sourcePaymentId")
   accountPaymentAccountPayment                 AccountPaymentAccountPayment?       @relation("AccountPaymentAccountPayment_accountPaymentId")
+
+  accountPaymentPointOfSale AccountPaymentPointOfSale?
 
   @@index([journalId, companyId], map: "account_payment_journal_id_company_id_idx")
   @@index([journalId, companyId], where: raw("is_matched IS NOT TRUE"), map: "account_payment_unmatched_idx")

@@ -96,6 +96,8 @@ model CalendarEvent {
   calendarEventMicrosoftCalendar CalendarEventMicrosoftCalendar?
   mailActivityCalendars          MailActivityCalendar[]
 
+  calendarEventCrm CalendarEventCrm?
+
   @@unique([accessToken], map: "calendar_event__access_token_unique")
   @@index([calendarId])
   @@index([recurrenceId])

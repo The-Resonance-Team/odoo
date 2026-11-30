@@ -1,0 +1,114 @@
+// Sidecar for `digest_digest` columns declared by addon `point_of_sale` (ADR 0006).
+model DigestDigestPointOfSale {
+  digestDigestId BigInt       @id @map("digest_digest_id")
+  digestDigest   DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiPosTotal    Boolean?     @map("kpi_pos_total")
+}
+
+// Sidecar for `account_move` columns declared by addon `point_of_sale` (ADR 0006).
+model AccountMovePointOfSale {
+  accountMoveId          BigInt      @id @map("account_move_id")
+  accountMove            AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posSessionCorrectionId BigInt?     @map("pos_session_correction_id")
+  posSessionCorrection   PosSession? @relation("AccountMovePointOfSale_posSessionCorrectionId", fields: [posSessionCorrectionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posSessionRefundsId    BigInt?     @map("pos_session_refunds_id")
+  posSessionRefunds      PosSession? @relation("AccountMovePointOfSale_posSessionRefundsId", fields: [posSessionRefundsId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posSessionSalesId      BigInt?     @map("pos_session_sales_id")
+  posSessionSales        PosSession? @relation("AccountMovePointOfSale_posSessionSalesId", fields: [posSessionSalesId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reversedPosOrderId     BigInt?     @map("reversed_pos_order_id")
+  reversedPosOrder       PosOrder?   @relation(fields: [reversedPosOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posSessionCorrectionId])
+  @@index([posSessionRefundsId])
+  @@index([posSessionSalesId])
+  @@index([reversedPosOrderId])
+}
+
+// Sidecar for `account_move_line` columns declared by addon `point_of_sale` (ADR 0006).
+model AccountMoveLinePointOfSale {
+  accountMoveLineId BigInt          @id @map("account_move_line_id")
+  accountMoveLine   AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posOrderLineId    BigInt?         @map("pos_order_line_id")
+  posOrderLine      PosOrderLine?   @relation(fields: [posOrderLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posOrderLineId])
+}
+
+// Sidecar for `product_attribute_custom_value` columns declared by addon `point_of_sale` (ADR 0006).
+model ProductAttributeCustomValuePointOfSale {
+  productAttributeCustomValueId BigInt                      @id @map("product_attribute_custom_value_id")
+  productAttributeCustomValue   ProductAttributeCustomValue @relation(fields: [productAttributeCustomValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posOrderLineId                BigInt?                     @map("pos_order_line_id")
+  posOrderLine                  PosOrderLine?               @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uuid                          String?
+
+  @@index([posOrderLineId])
+}
+
+// Sidecar for `product_template` columns declared by addon `point_of_sale` (ADR 0006).
+model ProductTemplatePointOfSale {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  availableInPos    Boolean?        @map("available_in_pos")
+  posSequence       Int?            @map("pos_sequence")
+  publicDescription Json?           @map("public_description") // translated
+  toWeight          Boolean?        @map("to_weight")
+}
+
+// Sidecar for `res_company` columns declared by addon `point_of_sale` (ADR 0006).
+model CompanyPointOfSale {
+  companyId                             BigInt   @id @map("company_id")
+  company                               Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pointOfSaleTicketPortalUrlDisplayMode String   @map("point_of_sale_ticket_portal_url_display_mode") // closed selection, CHECK in the migration
+  pointOfSaleTicketUniqueCode           Boolean? @map("point_of_sale_ticket_unique_code")
+  pointOfSaleUseTicketQrCode            Boolean? @map("point_of_sale_use_ticket_qr_code")
+}
+
+// Sidecar for `account_bank_statement_line` columns declared by addon `point_of_sale` (ADR 0006).
+model AccountBankStatementLinePointOfSale {
+  accountBankStatementLineId BigInt                   @id @map("account_bank_statement_line_id")
+  accountBankStatementLine   AccountBankStatementLine @relation(fields: [accountBankStatementLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posSessionId               BigInt?                  @map("pos_session_id")
+  posSession                 PosSession?              @relation(fields: [posSessionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posSessionId])
+}
+
+// Sidecar for `account_payment` columns declared by addon `point_of_sale` (ADR 0006).
+model AccountPaymentPointOfSale {
+  accountPaymentId          BigInt            @id @map("account_payment_id")
+  accountPayment            AccountPayment    @relation(fields: [accountPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  forceOutstandingAccountId BigInt?           @map("force_outstanding_account_id")
+  forceOutstandingAccount   AccountAccount?   @relation(fields: [forceOutstandingAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posPaymentMethodId        BigInt?           @map("pos_payment_method_id")
+  posPaymentMethod          PosPaymentMethod? @relation(fields: [posPaymentMethodId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posSessionId              BigInt?           @map("pos_session_id")
+  posSession                PosSession?       @relation(fields: [posSessionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([forceOutstandingAccountId])
+  @@index([posPaymentMethodId])
+  @@index([posSessionId])
+}
+
+// Sidecar for `product_combo` columns declared by addon `point_of_sale` (ADR 0006).
+model ProductComboPointOfSale {
+  productComboId BigInt       @id @map("product_combo_id")
+  productCombo   ProductCombo @relation(fields: [productComboId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isUpsell       Boolean?     @map("is_upsell")
+  qtyFree        Int?         @map("qty_free")
+  qtyMax         Int?         @map("qty_max")
+}
+
+// Sidecar for `product_tag` columns declared by addon `point_of_sale` (ADR 0006).
+model ProductTagPointOfSale {
+  productTagId   BigInt     @id @map("product_tag_id")
+  productTag     ProductTag @relation(fields: [productTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posDescription Json?      @map("pos_description") // translated
+}
+
+// Sidecar for `uom_uom` columns declared by addon `point_of_sale` (ADR 0006).
+model UnitOfMeasurePointOfSale {
+  unitOfMeasureId BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isPosGroupable  Boolean?      @map("is_pos_groupable")
+}

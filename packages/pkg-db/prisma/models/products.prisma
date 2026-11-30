@@ -24,6 +24,9 @@ model ProductCategory {
   productCategoryStockAccount ProductCategoryStockAccount?
   productCategoryPurchase ProductCategoryPurchase?
 
+  loyaltyRewards LoyaltyReward[]
+  loyaltyRules LoyaltyRule[]
+
   @@index([parentId])
   @@index([parentPath])
   @@index([companyId])
@@ -48,6 +51,11 @@ model ProductTag {
   updatedAt          DateTime?            @map("updated_at") @db.Timestamptz(6)
   templates          ProductTagTemplate[]
   variants           ProductTagVariant[]
+
+  loyaltyRewardDiscountProductTags LoyaltyReward[] @relation("LoyaltyReward_discountProductTagId")
+  loyaltyRewardRewardProductTags LoyaltyReward[] @relation("LoyaltyReward_rewardProductTagId")
+  loyaltyRules LoyaltyRule[]
+  productTagPointOfSale ProductTagPointOfSale?
 }
 
 model ProductTagTemplate {
@@ -129,6 +137,12 @@ model ProductTemplate {
   productTemplatePurchase ProductTemplatePurchase?
   productTemplateProductExpiry ProductTemplateProductExpiry?
 
+  posSnoozes PosSnooze[]
+  posCategoryProductTemplates PosCategoryProductTemplate[]
+  posProductOptionalSrcs PosProductOptional[] @relation("PosProductOptional_srcId")
+  posProductOptionalDests PosProductOptional[] @relation("PosProductOptional_destId")
+  productTemplatePointOfSale ProductTemplatePointOfSale?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -188,6 +202,15 @@ model ProductVariant {
   mrpUnbuilds MrpUnbuild[]
   mrpWorkcenterCapacities MrpWorkcenterCapacity[]
   productVariantStock ProductVariantStock?
+
+  posConfigs PosConfig[]
+  posOrderLines PosOrderLine[]
+  posPrepLines PosPrepLine[]
+  posPresets PosPreset[]
+  loyaltyRewardDiscountLineProducts LoyaltyReward[] @relation("LoyaltyReward_discountLineProductId")
+  loyaltyRewardRewardProducts LoyaltyReward[] @relation("LoyaltyReward_rewardProductId")
+  loyaltyRewardProductProducts LoyaltyRewardProductProduct[]
+  loyaltyRuleProductProducts LoyaltyRuleProductProduct[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])
@@ -322,6 +345,9 @@ model ProductTemplateAttributeValue {
   mrpRoutingWorkcenterProductTemplateAttributeValues MrpRoutingWorkcenterProductTemplateAttributeValue[]
   templateAttributeValueMrpProductions TemplateAttributeValueMrpProduction[]
 
+  posOrderLineProductTemplateAttributeValues PosOrderLineProductTemplateAttributeValue[]
+  posPrepLineProductTemplateAttributeValues PosPrepLineProductTemplateAttributeValue[]
+
   @@unique([lineId, valueId])
   @@index([valueId])
   @@index([templateId])
@@ -355,6 +381,8 @@ model ProductAttributeCustomValue {
   customValue      String?                       @map("custom_value")
   createdAt        DateTime?                     @map("created_at") @db.Timestamptz(6)
   updatedAt        DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  productAttributeCustomValuePointOfSale ProductAttributeCustomValuePointOfSale?
 
   @@index([attributeValueId])
 }

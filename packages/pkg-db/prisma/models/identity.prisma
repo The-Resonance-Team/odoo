@@ -91,6 +91,11 @@ model User {
   pickingTypeFavoriteUsers PickingTypeFavoriteUser[]
   partnerPurchases PartnerPurchase[]
 
+  crmLeads CrmLead[]
+  posOrders PosOrder[]
+  posSessions PosSession[]
+  imLivechatChannelOperators ImLivechatChannelOperator[]
+
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])
@@ -138,6 +143,9 @@ model Role {
   mailCannedResponseRoles   MailCannedResponseRole[]
   spreadsheetDashboardRoles SpreadsheetDashboardRole[]
   roleAuthTimeout           RoleAuthTimeout?
+
+  posConfigGroupPosManagers PosConfig[] @relation("PosConfig_groupPosManagerId")
+  posConfigGroupPosUsers PosConfig[] @relation("PosConfig_groupPosUserId")
 
   @@index([privilegeId])
 }

@@ -21,6 +21,8 @@ model UtmCampaign {
 
   campaignTagLinks UtmTagRel[] @relation("CampaignTagLink")
 
+  crmLeads CrmLead[]
+
   @@index([userId])
   @@index([stageId])
 }
@@ -41,6 +43,8 @@ model UtmMedium {
   active    Boolean? // ORM default true, no source SQL default
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  crmLeads CrmLead[]
 }
 
 model UtmSource {
@@ -48,6 +52,8 @@ model UtmSource {
   name      String    @unique(map: "utm_source_unique_name") // non-translated varchar
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  crmLeads CrmLead[]
 }
 
 model UtmTag {

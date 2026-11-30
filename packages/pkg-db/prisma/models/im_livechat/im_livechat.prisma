@@ -1,0 +1,304 @@
+// `chatbot.message` (table `chatbot_message`).
+model ChatbotMessage {
+  id                    BigInt               @id @default(autoincrement())
+  discussChannelId      BigInt               @map("discuss_channel_id")
+  discussChannel        DiscussChannel       @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailMessageId         BigInt?              @map("mail_message_id")
+  mailMessage           MailMessage?         @relation(fields: [mailMessageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  scriptStepId          BigInt?              @map("script_step_id")
+  scriptStep            ChatbotScriptStep?   @relation(fields: [scriptStepId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userRawAnswer         String?              @map("user_raw_answer")
+  userRawScriptAnswerId Int?                 @map("user_raw_script_answer_id")
+  userScriptAnswerId    BigInt?              @map("user_script_answer_id")
+  userScriptAnswer      ChatbotScriptAnswer? @relation(fields: [userScriptAnswerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt             DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([mailMessageId], map: "chatbot_message__unique_mail_message_id")
+  @@index([discussChannelId, userRawScriptAnswerId], where: raw("user_raw_script_answer_id IS NOT NULL"), map: "chatbot_message__channel_id_user_raw_script_answer_id_idx")
+  @@index([scriptStepId])
+  @@index([userScriptAnswerId])
+}
+
+// `chatbot.script` (table `chatbot_script`).
+model ChatbotScript {
+  id                               BigInt                           @id @default(autoincrement())
+  active                           Boolean?
+  operatorPartnerId                BigInt                           @map("operator_partner_id")
+  operatorPartner                  Partner                          @relation(fields: [operatorPartnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  title                            Json                              // translated
+  createdAt                        DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  chatbotScriptSteps               ChatbotScriptStep[]
+  imLivechatChannelMemberHistories ImLivechatChannelMemberHistory[]
+  imLivechatChannelRules           ImLivechatChannelRule[]
+
+  @@index([operatorPartnerId])
+}
+
+// `chatbot.script.answer` (table `chatbot_script_answer`).
+model ChatbotScriptAnswer {
+  id                                    BigInt                                 @id @default(autoincrement())
+  name                                  Json                                    // translated
+  redirectLink                          String?                                @map("redirect_link")
+  scriptStepId                          BigInt                                 @map("script_step_id")
+  scriptStep                            ChatbotScriptStep                      @relation(fields: [scriptStepId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                              Int?
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  chatbotMessages                       ChatbotMessage[]
+  chatbotScriptAnswerChatbotScriptSteps ChatbotScriptAnswerChatbotScriptStep[]
+
+  @@index([scriptStepId])
+}
+
+// `chatbot.script.step` (table `chatbot_script_step`).
+model ChatbotScriptStep {
+  id                                    BigInt                                 @id @default(autoincrement())
+  chatbotScriptId                       BigInt                                 @map("chatbot_script_id")
+  chatbotScript                         ChatbotScript                          @relation(fields: [chatbotScriptId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  message                               Json?                                   // translated
+  sequence                              Int?
+  stepType                              String                                 @map("step_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  chatbotMessages                       ChatbotMessage[]
+  chatbotScriptAnswers                  ChatbotScriptAnswer[]
+  chatbotScriptAnswerChatbotScriptSteps ChatbotScriptAnswerChatbotScriptStep[]
+  chatbotScriptStepImLivechatExpertises ChatbotScriptStepImLivechatExpertise[]
+  discussChannelImLivechats             DiscussChannelImLivechat[]
+  chatbotScriptStepCrmLivechat          ChatbotScriptStepCrmLivechat?
+
+  @@index([chatbotScriptId])
+}
+
+// `im_livechat.channel` (table `im_livechat_channel`).
+model ImLivechatChannel {
+  id                         BigInt                      @id @default(autoincrement())
+  blockAssignmentDuringCall  Boolean?                    @map("block_assignment_during_call")
+  buttonBackgroundColor      String?                     @map("button_background_color")
+  buttonText                 Json?                       @map("button_text") // translated
+  buttonTextColor            String?                     @map("button_text_color")
+  defaultMessage             Json?                       @map("default_message") // translated
+  headerBackgroundColor      String?                     @map("header_background_color")
+  maxSessions                Int?                        @map("max_sessions")
+  maxSessionsMode            String?                     @map("max_sessions_mode") // closed selection, CHECK in the migration
+  name                       String
+  reviewLink                 String?                     @map("review_link")
+  titleColor                 String?                     @map("title_color")
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  imLivechatChannelRules     ImLivechatChannelRule[]
+  imLivechatChannelOperators ImLivechatChannelOperator[]
+  discussChannelImLivechats  DiscussChannelImLivechat[]
+}
+
+// `im_livechat.channel.member.history` (table `im_livechat_channel_member_history`).
+model ImLivechatChannelMemberHistory {
+  id                                                             BigInt                             @id @default(autoincrement())
+  callDurationHour                                               Float?                             @map("call_duration_hour")
+  channelId                                                      BigInt?                            @map("channel_id")
+  channel                                                        DiscussChannel?                    @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  chatbotScriptId                                                BigInt?                            @map("chatbot_script_id")
+  chatbotScript                                                  ChatbotScript?                     @relation(fields: [chatbotScriptId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  guestId                                                        BigInt?                            @map("guest_id")
+  guest                                                          MailGuest?                         @relation(fields: [guestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  hasCall                                                        Float?                             @map("has_call")
+  helpStatus                                                     String?                            @map("help_status") // closed selection, CHECK in the migration
+  livechatMemberType                                             String?                            @map("livechat_member_type") // closed selection, CHECK in the migration
+  memberId                                                       BigInt?                            @map("member_id")
+  member                                                         DiscussChannelMember?              @relation(fields: [memberId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  messageCount                                                   Int?                               @map("message_count")
+  partnerId                                                      BigInt?                            @map("partner_id")
+  partner                                                        Partner?                           @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rating                                                         String?                             // closed selection, CHECK in the migration
+  responseTimeHour                                               Float?                             @map("response_time_hour")
+  sessionDurationHour                                            Float?                             @map("session_duration_hour")
+  createdAt                                                      DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                                                      DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  discussCallHistoryLivechatMembers                              DiscussCallHistoryLivechatMember[]
+  imLivechatMemberHistoryExpertises                              ImLivechatMemberHistoryExpertise[]
+  discussChannelImLivechatLivechatAgentProvidingHelpHistoryRels  DiscussChannelImLivechat[]         @relation("DiscussChannelImLivechat_livechatAgentProvidingHelpHistory")
+  discussChannelImLivechatLivechatAgentRequestingHelpHistoryRels DiscussChannelImLivechat[]         @relation("DiscussChannelImLivechat_livechatAgentRequestingHelpHistory")
+
+  @@unique([memberId], map: "im_livechat_channel_member_history__member_id_unique")
+  @@unique([channelId, partnerId], where: raw("partner_id IS NOT NULL"), map: "im_livechat_member_history__channel_partner_unique")
+  @@unique([channelId, guestId], where: raw("guest_id IS NOT NULL"), map: "im_livechat_member_history__channel_guest_unique")
+  @@index([chatbotScriptId])
+  @@index([guestId])
+  @@index([partnerId])
+}
+
+// `im_livechat.channel.rule` (table `im_livechat_channel_rule`).
+model ImLivechatChannelRule {
+  id                         BigInt                     @id @default(autoincrement())
+  action                     String                      // closed selection, CHECK in the migration
+  autoPopupTimer             Int?                       @map("auto_popup_timer")
+  channelId                  BigInt?                    @map("channel_id")
+  channel                    ImLivechatChannel?         @relation(fields: [channelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  chatbotEnabledCondition    String                     @map("chatbot_enabled_condition") // closed selection, CHECK in the migration
+  chatbotScriptId            BigInt?                    @map("chatbot_script_id")
+  chatbotScript              ChatbotScript?             @relation(fields: [chatbotScriptId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  regexUrl                   String?                    @map("regex_url")
+  sequence                   Int?
+  createdAt                  DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  imLivechatChannelCountries ImLivechatChannelCountry[]
+
+  @@index([channelId])
+  @@index([chatbotScriptId])
+}
+
+// `im_livechat.expertise` (table `im_livechat_expertise`).
+model ImLivechatExpertise {
+  id                                    BigInt                                 @id @default(autoincrement())
+  color                                 Int?
+  name                                  Json                                    // translated
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  chatbotScriptStepImLivechatExpertises ChatbotScriptStepImLivechatExpertise[]
+  discussChannelImLivechatExpertises    DiscussChannelImLivechatExpertise[]
+  imLivechatMemberHistoryExpertises     ImLivechatMemberHistoryExpertise[]
+  imLivechatExpertiseResUsersSettingses ImLivechatExpertiseResUsersSettings[]
+
+  @@unique([name], map: "im_livechat_expertise__name_unique")
+}
+
+// Odoo relation table `chatbot_script_answer_chatbot_script_step_rel` (chatbot_script_step_id -> chatbot.script.step, chatbot_script_answer_id -> chatbot.script.answer).
+model ChatbotScriptAnswerChatbotScriptStep {
+  chatbotScriptStepId   BigInt              @map("chatbot_script_step_id")
+  chatbotScriptStep     ChatbotScriptStep   @relation(fields: [chatbotScriptStepId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  chatbotScriptAnswerId BigInt              @map("chatbot_script_answer_id")
+  chatbotScriptAnswer   ChatbotScriptAnswer @relation(fields: [chatbotScriptAnswerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([chatbotScriptStepId, chatbotScriptAnswerId])
+  @@index([chatbotScriptAnswerId, chatbotScriptStepId])
+}
+
+// Odoo relation table `chatbot_script_step_im_livechat_expertise_rel` (chatbot_script_step_id -> chatbot.script.step, im_livechat_expertise_id -> im_livechat.expertise).
+model ChatbotScriptStepImLivechatExpertise {
+  chatbotScriptStepId   BigInt              @map("chatbot_script_step_id")
+  chatbotScriptStep     ChatbotScriptStep   @relation(fields: [chatbotScriptStepId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  imLivechatExpertiseId BigInt              @map("im_livechat_expertise_id")
+  imLivechatExpertise   ImLivechatExpertise @relation(fields: [imLivechatExpertiseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([chatbotScriptStepId, imLivechatExpertiseId])
+  @@index([imLivechatExpertiseId, chatbotScriptStepId])
+}
+
+// Odoo relation table `discuss_call_history_im_livechat_channel_member_history_rel` (discuss_call_history_id -> discuss.call.history, im_livechat_channel_member_history_id -> im_livechat.channel.member.history).
+model DiscussCallHistoryLivechatMember {
+  discussCallHistoryId             BigInt                         @map("discuss_call_history_id")
+  discussCallHistory               DiscussCallHistory             @relation(fields: [discussCallHistoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  imLivechatChannelMemberHistoryId BigInt                         @map("im_livechat_channel_member_history_id")
+  imLivechatChannelMemberHistory   ImLivechatChannelMemberHistory @relation(fields: [imLivechatChannelMemberHistoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussCallHistoryId, imLivechatChannelMemberHistoryId])
+  @@index([imLivechatChannelMemberHistoryId, discussCallHistoryId])
+}
+
+// Odoo relation table `discuss_channel_im_livechat_expertise_rel` (discuss_channel_id -> discuss.channel, im_livechat_expertise_id -> im_livechat.expertise).
+model DiscussChannelImLivechatExpertise {
+  discussChannelId      BigInt              @map("discuss_channel_id")
+  discussChannel        DiscussChannel      @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  imLivechatExpertiseId BigInt              @map("im_livechat_expertise_id")
+  imLivechatExpertise   ImLivechatExpertise @relation(fields: [imLivechatExpertiseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussChannelId, imLivechatExpertiseId])
+  @@index([imLivechatExpertiseId, discussChannelId])
+}
+
+// Odoo relation table `im_livechat_channel_country_rel` (channel_id -> im_livechat.channel.rule, country_id -> res.country).
+model ImLivechatChannelCountry {
+  channelId BigInt                @map("channel_id")
+  channel   ImLivechatChannelRule @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  countryId BigInt                @map("country_id")
+  country   Country               @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([channelId, countryId])
+  @@index([countryId, channelId])
+}
+
+// Odoo relation table `im_livechat_channel_im_user` (user_id -> res.users, channel_id -> im_livechat.channel).
+model ImLivechatChannelOperator {
+  userId    BigInt            @map("user_id")
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  channelId BigInt            @map("channel_id")
+  channel   ImLivechatChannel @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([userId, channelId])
+  @@index([channelId, userId])
+}
+
+// Odoo relation table `im_livechat_channel_member_history_discuss_channel_agent_rel` (discuss_channel_id -> discuss.channel, res_partner_id -> res.partner).
+model ImLivechatMemberHistoryAgentChannel {
+  discussChannelId BigInt         @map("discuss_channel_id")
+  discussChannel   DiscussChannel @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId     BigInt         @map("res_partner_id")
+  resPartner       Partner        @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussChannelId, resPartnerId])
+  @@index([resPartnerId, discussChannelId])
+}
+
+// Odoo relation table `im_livechat_channel_member_history_discuss_channel_bot_rel` (discuss_channel_id -> discuss.channel, res_partner_id -> res.partner).
+model ImLivechatMemberHistoryBotChannel {
+  discussChannelId BigInt         @map("discuss_channel_id")
+  discussChannel   DiscussChannel @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId     BigInt         @map("res_partner_id")
+  resPartner       Partner        @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussChannelId, resPartnerId])
+  @@index([resPartnerId, discussChannelId])
+}
+
+// Odoo relation table `im_livechat_channel_member_history_discuss_channel_customer_rel` (discuss_channel_id -> discuss.channel, res_partner_id -> res.partner).
+model ImLivechatMemberHistoryCustomerChannel {
+  discussChannelId BigInt         @map("discuss_channel_id")
+  discussChannel   DiscussChannel @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId     BigInt         @map("res_partner_id")
+  resPartner       Partner        @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([discussChannelId, resPartnerId])
+  @@index([resPartnerId, discussChannelId])
+}
+
+// Odoo relation table `im_livechat_channel_member_history_im_livechat_expertise_rel` (im_livechat_channel_member_history_id -> im_livechat.channel.member.history, im_livechat_expertise_id -> im_livechat.expertise).
+model ImLivechatMemberHistoryExpertise {
+  imLivechatChannelMemberHistoryId BigInt                         @map("im_livechat_channel_member_history_id")
+  imLivechatChannelMemberHistory   ImLivechatChannelMemberHistory @relation(fields: [imLivechatChannelMemberHistoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  imLivechatExpertiseId            BigInt                         @map("im_livechat_expertise_id")
+  imLivechatExpertise              ImLivechatExpertise            @relation(fields: [imLivechatExpertiseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([imLivechatChannelMemberHistoryId, imLivechatExpertiseId])
+  @@index([imLivechatExpertiseId, imLivechatChannelMemberHistoryId])
+}
+
+// Odoo relation table `im_livechat_expertise_res_users_settings_rel` (res_users_settings_id -> res.users.settings, im_livechat_expertise_id -> im_livechat.expertise).
+model ImLivechatExpertiseResUsersSettings {
+  resUsersSettingsId    BigInt              @map("res_users_settings_id")
+  resUsersSettings      UserSettings        @relation(fields: [resUsersSettingsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  imLivechatExpertiseId BigInt              @map("im_livechat_expertise_id")
+  imLivechatExpertise   ImLivechatExpertise @relation(fields: [imLivechatExpertiseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([resUsersSettingsId, imLivechatExpertiseId])
+  @@index([imLivechatExpertiseId, resUsersSettingsId])
+}
+
+// Odoo relation table `res_lang_res_users_settings_rel` (res_users_settings_id -> res.users.settings, res_lang_id -> res.lang).
+model UserSettingsLanguage {
+  resUsersSettingsId BigInt       @map("res_users_settings_id")
+  resUsersSettings   UserSettings @relation(fields: [resUsersSettingsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resLangId          BigInt       @map("res_lang_id")
+  resLang            Language     @relation(fields: [resLangId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([resUsersSettingsId, resLangId])
+  @@index([resLangId, resUsersSettingsId])
+}

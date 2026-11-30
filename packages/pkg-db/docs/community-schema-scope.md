@@ -155,7 +155,12 @@ Slice S4 (accounting and analytic: `analytic`, `account` and 9 more addons) maps
 Slice S5 (inventory, procurement, manufacturing: `maintenance`, `stock`, `mrp`, `purchase` and 4 small addons) maps storage
 for 65 more tables, 33 sidecar tables and 68 columns on existing stock tables. The 20 tables of the tier 10 and above
 addons, 1 FK-dependent join table and 1 column that points at a blocked table are not mapped. See
-`packages/pkg-db/docs/schema-inventory-mrp-map.md`. Slices S6 to S10 are not mapped yet.
+`packages/pkg-db/docs/schema-inventory-mrp-map.md`. 
+
+Slice S6 (sales, CRM, point of sale: `crm`, `im_livechat`, `loyalty`, `point_of_sale` and 5 small addons) maps storage for
+69 more tables and 23 sidecar tables. The 63 tables of the tier 10 and above addons (`sale`, `delivery`, `repair`,
+`pos_restaurant` and others), 1 tax-blocked join table and 1 FK-dependent join table are not mapped. See
+`packages/pkg-db/docs/schema-sales-crm-pos-map.md`. Slices S7 to S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

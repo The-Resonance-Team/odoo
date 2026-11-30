@@ -1,0 +1,50 @@
+// Sidecar for `digest_digest` columns declared by addon `im_livechat` (ADR 0006).
+model DigestDigestImLivechat {
+  digestDigestId           BigInt       @id @map("digest_digest_id")
+  digestDigest             DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiLivechatConversations Boolean?     @map("kpi_livechat_conversations")
+  kpiLivechatRating        Boolean?     @map("kpi_livechat_rating")
+  kpiLivechatResponse      Boolean?     @map("kpi_livechat_response")
+}
+
+// Sidecar for `discuss_channel` columns declared by addon `im_livechat` (ADR 0006).
+model DiscussChannelImLivechat {
+  discussChannelId                      BigInt                          @id @map("discuss_channel_id")
+  discussChannel                        DiscussChannel                  @relation(fields: [discussChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  chatbotCurrentStepId                  BigInt?                         @map("chatbot_current_step_id")
+  chatbotCurrentStep                    ChatbotScriptStep?              @relation(fields: [chatbotCurrentStepId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId                             BigInt?                         @map("country_id")
+  country                               Country?                        @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  livechatAgentProvidingHelpHistory     BigInt?                         @map("livechat_agent_providing_help_history")
+  livechatAgentProvidingHelpHistoryRel  ImLivechatChannelMemberHistory? @relation("DiscussChannelImLivechat_livechatAgentProvidingHelpHistory", fields: [livechatAgentProvidingHelpHistory], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  livechatAgentRequestingHelpHistory    BigInt?                         @map("livechat_agent_requesting_help_history")
+  livechatAgentRequestingHelpHistoryRel ImLivechatChannelMemberHistory? @relation("DiscussChannelImLivechat_livechatAgentRequestingHelpHistory", fields: [livechatAgentRequestingHelpHistory], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  livechatChannelId                     BigInt?                         @map("livechat_channel_id")
+  livechatChannel                       ImLivechatChannel?              @relation(fields: [livechatChannelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  livechatEndDt                         DateTime?                       @db.Timestamptz(6) @map("livechat_end_dt")
+  livechatFailure                       String?                         @map("livechat_failure") // closed selection, CHECK in the migration
+  livechatIsEscalated                   Boolean?                        @map("livechat_is_escalated")
+  livechatLangId                        BigInt?                         @map("livechat_lang_id")
+  livechatLang                          Language?                       @relation(fields: [livechatLangId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  livechatLookingForHelpSinceDt         DateTime?                       @db.Timestamptz(6) @map("livechat_looking_for_help_since_dt")
+  livechatNote                          String?                         @map("livechat_note")
+  livechatOutcome                       String?                         @map("livechat_outcome") // closed selection, CHECK in the migration
+  livechatRating                        String?                         @map("livechat_rating") // closed selection, CHECK in the migration
+  livechatStartHour                     Float?                          @map("livechat_start_hour")
+  livechatStatus                        String?                         @map("livechat_status") // closed selection, CHECK in the migration
+  livechatWeekDay                       String?                         @map("livechat_week_day") // closed selection, CHECK in the migration
+
+  @@index([chatbotCurrentStepId])
+  @@index([countryId])
+  @@index([livechatAgentProvidingHelpHistory])
+  @@index([livechatAgentRequestingHelpHistory])
+  @@index([livechatChannelId])
+  @@index([livechatLangId])
+}
+
+// Sidecar for `res_users_settings` columns declared by addon `im_livechat` (ADR 0006).
+model UserSettingsImLivechat {
+  userSettingsId   BigInt       @id @map("user_settings_id")
+  userSettings     UserSettings @relation(fields: [userSettingsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  livechatUsername String?      @map("livechat_username")
+}

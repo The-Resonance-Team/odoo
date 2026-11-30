@@ -1,0 +1,17 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_adyen` (ADR 0006).
+model PaymentProviderPaymentAdyen {
+  paymentProviderId    BigInt          @id @map("payment_provider_id")
+  paymentProvider      PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  adyenApiKey          String?         @map("adyen_api_key")
+  adyenApiUrlPrefix    String?         @map("adyen_api_url_prefix")
+  adyenClientKey       String?         @map("adyen_client_key")
+  adyenHmacKey         String?         @map("adyen_hmac_key")
+  adyenMerchantAccount String?         @map("adyen_merchant_account")
+}
+
+// Sidecar for `payment_token` columns declared by addon `payment_adyen` (ADR 0006).
+model PaymentTokenPaymentAdyen {
+  paymentTokenId        BigInt       @id @map("payment_token_id")
+  paymentToken          PaymentToken @relation(fields: [paymentTokenId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  adyenShopperReference String?      @map("adyen_shopper_reference")
+}

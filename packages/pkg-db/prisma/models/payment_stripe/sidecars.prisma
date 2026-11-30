@@ -1,0 +1,16 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_stripe` (ADR 0006).
+model PaymentProviderPaymentStripe {
+  paymentProviderId    BigInt          @id @map("payment_provider_id")
+  paymentProvider      PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stripePublishableKey String?         @map("stripe_publishable_key")
+  stripeSecretKey      String?         @map("stripe_secret_key")
+  stripeWebhookSecret  String?         @map("stripe_webhook_secret")
+}
+
+// Sidecar for `payment_token` columns declared by addon `payment_stripe` (ADR 0006).
+model PaymentTokenPaymentStripe {
+  paymentTokenId      BigInt       @id @map("payment_token_id")
+  paymentToken        PaymentToken @relation(fields: [paymentTokenId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stripeMandate       String?      @map("stripe_mandate")
+  stripePaymentMethod String?      @map("stripe_payment_method")
+}

@@ -86,6 +86,29 @@ model PaymentProvider {
 
   paymentProviderPaymentCustom PaymentProviderPaymentCustom?
 
+  paymentProviderPaymentAdyen PaymentProviderPaymentAdyen?
+  paymentProviderPaymentAps PaymentProviderPaymentAps?
+  paymentProviderPaymentAsiapay PaymentProviderPaymentAsiapay?
+  paymentProviderPaymentAuthorize PaymentProviderPaymentAuthorize?
+  paymentProviderPaymentBuckaroo PaymentProviderPaymentBuckaroo?
+  paymentProviderPaymentDpo PaymentProviderPaymentDpo?
+  paymentProviderPaymentEcpay PaymentProviderPaymentEcpay?
+  paymentProviderPaymentFlutterwave PaymentProviderPaymentFlutterwave?
+  paymentProviderPaymentIyzico PaymentProviderPaymentIyzico?
+  paymentProviderPaymentMercadoPago PaymentProviderPaymentMercadoPago?
+  paymentProviderPaymentMollie PaymentProviderPaymentMollie?
+  paymentProviderPaymentNuvei PaymentProviderPaymentNuvei?
+  paymentProviderPaymentPaymob PaymentProviderPaymentPaymob?
+  paymentProviderPaymentPaypal PaymentProviderPaymentPaypal?
+  paymentProviderPaymentPayu PaymentProviderPaymentPayu?
+  paymentProviderPaymentQfpay PaymentProviderPaymentQfpay?
+  paymentProviderPaymentRazorpay PaymentProviderPaymentRazorpay?
+  paymentProviderPaymentRedsys PaymentProviderPaymentRedsys?
+  paymentProviderPaymentStripe PaymentProviderPaymentStripe?
+  paymentProviderPaymentTossPayments PaymentProviderPaymentTossPayments?
+  paymentProviderPaymentWorldline PaymentProviderPaymentWorldline?
+  paymentProviderPaymentXendit PaymentProviderPaymentXendit?
+
   @@index([companyId])
   @@index([expressCheckoutFormViewId])
   @@index([inlineFormViewId])
@@ -114,6 +137,14 @@ model PaymentToken {
   paymentTransactions PaymentTransaction[]
 
   accountPaymentAccountPayments AccountPaymentAccountPayment[]
+
+  paymentTokenPaymentAdyen PaymentTokenPaymentAdyen?
+  paymentTokenPaymentAuthorize PaymentTokenPaymentAuthorize?
+  paymentTokenPaymentDemo PaymentTokenPaymentDemo?
+  paymentTokenPaymentFlutterwave PaymentTokenPaymentFlutterwave?
+  paymentTokenPaymentMercadoPago PaymentTokenPaymentMercadoPago?
+  paymentTokenPaymentMollie PaymentTokenPaymentMollie?
+  paymentTokenPaymentStripe PaymentTokenPaymentStripe?
 
   @@index([companyId])
   @@index([partnerId])
@@ -169,6 +200,9 @@ model PaymentTransaction {
   accountInvoiceTransactions AccountInvoiceTransaction[]
   paymentTransactionAccountPayment PaymentTransactionAccountPayment?
   accountPaymentAccountPayments AccountPaymentAccountPayment[]
+
+  paymentTransactionPaymentPaypal PaymentTransactionPaymentPaypal?
+  paymentTransactionPaymentTossPayments PaymentTransactionPaymentTossPayments?
 
   @@unique([reference], map: "payment_transaction__reference_uniq")
   @@index([companyId])

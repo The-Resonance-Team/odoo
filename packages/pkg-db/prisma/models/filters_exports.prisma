@@ -1,0 +1,65 @@
+model SavedFilter {
+  id                     BigInt          @id @default(autoincrement())
+  name                   String
+  domain                 String          @default("[]")
+  context                String          @default("{}")
+  sort                   String          @default("[]")
+  modelName              String          @map("model_name")
+  isDefault              Boolean?        @map("is_default")
+  actionId               BigInt?         @map("action_id")
+  action                 Action?         @relation(fields: [actionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  embeddedActionId       BigInt?         @map("embedded_action_id")
+  embeddedAction         EmbeddedAction? @relation(fields: [embeddedActionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  embeddedParentRecordId BigInt?         @map("embedded_parent_record_id")
+  active                 Boolean?        @default(true)
+  createdAt              DateTime?       @map("created_at") @db.Timestamp(6)
+  updatedAt              DateTime?       @map("updated_at") @db.Timestamp(6)
+
+  users SavedFilterUser[]
+
+  @@index([modelName, actionId, embeddedActionId, embeddedParentRecordId], map: "SavedFilter_get_filters_idx")
+  @@index([embeddedActionId], where: raw("embedded_action_id IS NOT NULL"), map: "SavedFilter_embedded_action_id_idx")
+}
+
+model SavedFilterUser {
+  filterId BigInt      @map("filter_id")
+  filter   SavedFilter @relation(fields: [filterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId   BigInt      @map("user_id")
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([filterId, userId])
+  @@index([userId, filterId])
+}
+
+model ExportTemplate {
+  id        BigInt    @id @default(autoincrement())
+  name      String?
+  resource  String?
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+
+  lines     ExportLine[]
+  languages ExportLanguage[]
+}
+
+model ExportLine {
+  id        BigInt          @id @default(autoincrement())
+  sequence  Int?            @default(10)
+  exportId  BigInt?         @map("export_id")
+  export    ExportTemplate? @relation(fields: [exportId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name      String?
+  createdAt DateTime?       @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime?       @map("updated_at") @db.Timestamp(6)
+
+  @@index([exportId])
+}
+
+model ExportLanguage {
+  exportId   BigInt         @map("export_id")
+  export     ExportTemplate @relation(fields: [exportId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languageId BigInt         @map("language_id")
+  language   Language       @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([exportId, languageId])
+  @@index([languageId, exportId])
+}

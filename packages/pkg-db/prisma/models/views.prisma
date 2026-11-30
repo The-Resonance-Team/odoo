@@ -1,0 +1,54 @@
+model View {
+  id              BigInt    @id @default(autoincrement())
+  name            String
+  modelName       String?   @map("model_name")
+  key             String?
+  priority        Int       @default(16)
+  type            String?
+  archDb          Json?     @map("arch_db")
+  archFs          String?   @map("arch_fs")
+  archUpdated     Boolean?  @map("arch_updated")
+  archPrev        String?   @map("arch_prev")
+  inheritId       BigInt?   @map("inherit_id")
+  inherit         View?     @relation("ViewInheritance", fields: [inheritId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  inheritChildren View[]    @relation("ViewInheritance")
+  mode            String    @default("primary")
+  technicalUsage  String?   @map("technical_usage")
+  notes           String?
+  active          Boolean?  @default(true)
+  createdAt       DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamp(6)
+
+  roles               ViewRole[]
+  customizations      ViewCustom[]
+  windowActions       ActionWindow[]     @relation("WindowPrimaryView")
+  searchWindowActions ActionWindow[]     @relation("WindowSearchView")
+  windowViewModes     ActionWindowView[] @relation("WindowModeView")
+
+  @@index([modelName])
+  @@index([key], where: raw("key IS NOT NULL"))
+  @@index([inheritId])
+}
+
+model ViewCustom {
+  id        BigInt    @id @default(autoincrement())
+  viewId    BigInt    @map("view_id")
+  view      View      @relation(fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId    BigInt    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  arch      String
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+
+  @@index([userId, viewId])
+}
+
+model ViewRole {
+  viewId BigInt @map("view_id")
+  view   View   @relation(fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  roleId BigInt @map("role_id")
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([viewId, roleId])
+  @@index([roleId, viewId])
+}

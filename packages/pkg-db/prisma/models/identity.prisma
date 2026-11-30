@@ -1,0 +1,108 @@
+model User {
+  id               BigInt     @id @default(autoincrement())
+  login            String     @unique
+  active           Boolean?   @default(true)
+  partnerId        BigInt     @map("partner_id")
+  partner          Partner    @relation("UserPartner", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  defaultCompanyId BigInt     @map("default_company_id")
+  defaultCompany   Company    @relation("UserDefaultCompany", fields: [defaultCompanyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  signature        String?
+  isShared         Boolean?   @map("is_shared")
+  saleTeamId       BigInt?    @map("sale_team_id")
+  saleTeam         SalesTeam? @relation("UserSaleTeam", fields: [saleTeamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt        DateTime?  @map("created_at") @db.Timestamp(6)
+  updatedAt        DateTime?  @map("updated_at") @db.Timestamp(6)
+
+  companies       UserCompany[]
+  roles           UserRole[]
+  partners        Partner[]          @relation("PartnerSalesperson")
+  cronJobs        CronJob[]
+  viewCustoms     ViewCustom[]
+  savedFilters    SavedFilterUser[]
+  embeddedActions EmbeddedAction[]
+  defaultValues   DefaultValue[]
+  mailRoles       MailRoleUser[]
+  activities      MailActivity[]
+  activityTypes   MailActivityType[]
+  ledSalesTeams   SalesTeam[]        @relation("TeamLeader")
+  crmMemberships  CrmTeamMember[]
+  teamFavorites   TeamFavoriteUser[]
+  utmCampaigns    UtmCampaign[]
+  stockQuants     StockQuant[]
+  pickings        StockPicking[]
+
+  @@index([partnerId])
+  @@index([defaultCompanyId])
+}
+
+model UserCompany {
+  userId    BigInt  @map("user_id")
+  companyId BigInt  @map("company_id")
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([userId, companyId])
+  @@index([companyId, userId])
+}
+
+model Role {
+  id                 BigInt         @id @default(autoincrement())
+  name               Json
+  description        Json?
+  sequence           Int?
+  isShared           Boolean?       @map("is_shared")
+  apiKeyDurationDays Float?         @map("api_key_duration_days")
+  privilegeId        BigInt?        @map("privilege_id")
+  privilege          RolePrivilege? @relation(fields: [privilegeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt          DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  users           UserRole[]
+  implies         RoleInheritance[]    @relation("ImplyingRole")
+  impliedBy       RoleInheritance[]    @relation("ImpliedRole")
+  modelFields     ModelFieldRole[]
+  accessRules     AccessRule[]
+  windowActions   ActionWindowRole[]
+  serverActions   ActionServerRole[]
+  reportActions   ActionReportRole[]
+  views           ViewRole[]
+  menus           MenuRole[]
+  embeddedActions EmbeddedActionRole[]
+
+  @@index([privilegeId])
+}
+
+model UserRole {
+  userId BigInt @map("user_id")
+  roleId BigInt @map("role_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([userId, roleId])
+  @@index([roleId, userId])
+}
+
+model RoleInheritance {
+  roleId        BigInt @map("role_id")
+  impliedRoleId BigInt @map("implied_role_id")
+  role          Role   @relation("ImplyingRole", fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  impliedRole   Role   @relation("ImpliedRole", fields: [impliedRoleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([roleId, impliedRoleId])
+  @@index([impliedRoleId, roleId])
+}
+
+model RolePrivilege {
+  id          BigInt         @id @default(autoincrement())
+  name        Json
+  description Json?
+  placeholder Json?
+  sequence    Int?
+  categoryId  BigInt?        @map("category_id")
+  category    AddonCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt   DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime?      @map("updated_at") @db.Timestamp(6)
+  roles       Role[]
+
+  @@index([categoryId])
+}

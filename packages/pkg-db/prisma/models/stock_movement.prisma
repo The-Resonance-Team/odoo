@@ -1,0 +1,226 @@
+// Physical evidence: /tmp/opencode/odoo-community-inventory.7J7Y1m/
+// move-ref-pg17.txt, one fresh isolated Odoo 20 `stock` profile (43 installed
+// addons, not stock-only). Source: odoo-old/addons/stock/models/
+// {stock_picking_type,stock_picking,stock_move,stock_move_line}.py.
+// One canonical move and move.line identity each; no duplicate facsimiles.
+// All numeric quantities are unbounded DECIMAL; no invented uniqueness,
+// nonnegative CHECK or SQL default. Unrepresented targets are deferred.
+
+model StockPickingType {
+  id                    BigInt            @id @default(autoincrement())
+  name                  Json // required translated jsonb
+  code                  String // source NOT NULL, non-translated
+  moveType              String            @map("move_type") // source NOT NULL, extensible selection
+  sequence              Int?
+  color                 Int?
+  barcode               String?
+  active                Boolean? // ORM default true, no SQL default
+  companyId             BigInt            @map("company_id")
+  company               Company           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  defaultLocationSrcId  BigInt            @map("default_location_src_id")
+  defaultLocationSrc    StockLocation     @relation("PickingTypeSource", fields: [defaultLocationSrcId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  defaultLocationDestId BigInt            @map("default_location_dest_id")
+  defaultLocationDest   StockLocation     @relation("PickingTypeDestination", fields: [defaultLocationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  allocatedLocationId   BigInt?           @map("allocated_location_id")
+  allocatedLocation     StockLocation?    @relation(fields: [allocatedLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  warehouseId           BigInt?           @map("warehouse_id")
+  warehouse             StockWarehouse?   @relation(fields: [warehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  returnPickingTypeId   BigInt?           @map("return_picking_type_id")
+  returnPickingType     StockPickingType? @relation("ReturnPickingType", fields: [returnPickingTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequenceId            BigInt?           @map("sequence_id")
+  referenceSequence     RecordSequence?   @relation(fields: [sequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createBackorder       String            @map("create_backorder") // source NOT NULL
+  reservationMethod     String            @map("reservation_method") // source NOT NULL
+  createdAt             DateTime?         @map("created_at") @db.Timestamp(6)
+  updatedAt             DateTime?         @map("updated_at") @db.Timestamp(6)
+
+  returnedFrom StockPickingType[] @relation("ReturnPickingType")
+  pickings     StockPicking[]
+  moves        StockMove[]
+
+  @@index([companyId], map: "stock_picking_type__company_id_index")
+  @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
+}
+
+model StockPicking {
+  id             BigInt           @id @default(autoincrement())
+  name           String? // source column nullable, named UNIQUE with company
+  origin         String?
+  note           String? // inert HTML
+  moveType       String           @map("move_type") // source NOT NULL, extensible selection
+  state          String? // extensible selection string
+  priority       String?
+  backorderId    BigInt?          @map("backorder_id")
+  backorder      StockPicking?    @relation("PickingBackorder", fields: [backorderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  returnId       BigInt?          @map("return_id")
+  returnedFrom   StockPicking?    @relation("PickingReturn", fields: [returnId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  locationId     BigInt           @map("location_id")
+  location       StockLocation    @relation("PickingSource", fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationDestId BigInt           @map("location_dest_id")
+  locationDest   StockLocation    @relation("PickingDestination", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  pickingTypeId  BigInt           @map("picking_type_id")
+  pickingType    StockPickingType @relation(fields: [pickingTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerId      BigInt?          @map("partner_id")
+  partner        Partner?         @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId      BigInt?          @map("company_id")
+  company        Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId         BigInt?          @map("user_id")
+  user           User?            @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ownerId        BigInt?          @map("owner_id")
+  owner          Partner?         @relation("PickingOwner", fields: [ownerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  scheduledDate  DateTime?        @map("scheduled_date") @db.Timestamp(6)
+  dateDeadline   DateTime?        @map("date_deadline") @db.Timestamp(6)
+  dateDone       DateTime?        @map("date_done") @db.Timestamp(6)
+  shippingWeight Decimal?         @map("shipping_weight") @db.Decimal
+  printed        Boolean?
+  isLocked       Boolean?         @map("is_locked")
+  showReturn     Boolean?         @map("show_return")
+  batchSequence  Int?             @map("batch_sequence")
+  createdAt      DateTime?        @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime?        @map("updated_at") @db.Timestamp(6)
+
+  backorders StockPicking[]  @relation("PickingBackorder")
+  returns    StockPicking[]  @relation("PickingReturn")
+  moves      StockMove[]
+  moveLines  StockMoveLine[]
+
+  @@unique([name, companyId], map: "stock_picking_name_uniq")
+  @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
+  @@index([companyId], map: "stock_picking__company_id_index")
+  @@index([ownerId], where: raw("owner_id IS NOT NULL"), map: "stock_picking__owner_id_index")
+  @@index([partnerId], where: raw("partner_id IS NOT NULL"), map: "stock_picking__partner_id_index")
+  @@index([pickingTypeId], map: "stock_picking__picking_type_id_index")
+  @@index([returnId], where: raw("return_id IS NOT NULL"), map: "stock_picking__return_id_index")
+  @@index([scheduledDate], map: "stock_picking__scheduled_date_index")
+  @@index([state], map: "stock_picking__state_index")
+}
+
+model StockMove {
+  id                   BigInt            @id @default(autoincrement())
+  sequence             Int?
+  priority             String? // extensible selection string
+  state                String? // extensible selection string
+  date                 DateTime          @db.Timestamp(6)
+  dateDeadline         DateTime?         @map("date_deadline") @db.Timestamp(6)
+  companyId            BigInt            @map("company_id")
+  company              Company           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productId            BigInt            @map("product_id")
+  product              ProductVariant    @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uomId                BigInt            @map("uom_id")
+  uom                  UnitOfMeasure     @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationId           BigInt            @map("location_id")
+  location             StockLocation     @relation("MoveSource", fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationDestId       BigInt            @map("location_dest_id")
+  locationDest         StockLocation     @relation("MoveDestination", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerId            BigInt?           @map("partner_id")
+  partner              Partner?          @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pickingId            BigInt?           @map("picking_id")
+  picking              StockPicking?     @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pickingTypeId        BigInt?           @map("picking_type_id")
+  pickingType          StockPickingType? @relation(fields: [pickingTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  originReturnedMoveId BigInt?           @map("origin_returned_move_id")
+  originReturnedMove   StockMove?        @relation("ReturnedMove", fields: [originReturnedMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  warehouseId          BigInt?           @map("warehouse_id")
+  warehouse            StockWarehouse?   @relation(fields: [warehouseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productQty           Decimal?          @map("product_qty") @db.Decimal
+  productUomQty        Decimal           @map("product_uom_qty") @db.Decimal
+  quantity             Decimal?          @db.Decimal
+  quantityProductUom   Decimal?          @map("quantity_product_uom") @db.Decimal
+  procureMethod        String            @map("procure_method") // source NOT NULL
+  origin               String?
+  reference            String?
+  isScrap              Boolean?          @map("is_scrap")
+  isInventory          Boolean?          @map("is_inventory")
+  picked               Boolean?
+  additional           Boolean?
+  createdAt            DateTime?         @map("created_at") @db.Timestamp(6)
+  updatedAt            DateTime?         @map("updated_at") @db.Timestamp(6)
+
+  moveLines        StockMoveLine[]
+  returnedMoves    StockMove[]        @relation("ReturnedMove")
+  originLinks      StockMoveMoveRel[] @relation("MoveOriginLink")
+  destinationLinks StockMoveMoveRel[] @relation("MoveDestinationLink")
+
+  @@index([companyId], map: "stock_move__company_id_index")
+  @@index([date], map: "stock_move__date_index")
+  @@index([locationId], map: "stock_move__location_id_index")
+  @@index([locationDestId], map: "stock_move__location_dest_id_index")
+  @@index([originReturnedMoveId], map: "stock_move__origin_returned_move_id_index")
+  @@index([partnerId], where: raw("partner_id IS NOT NULL"), map: "stock_move__partner_id_index")
+  @@index([pickingId], map: "stock_move__picking_id_index")
+  @@index([pickingTypeId], where: raw("picking_type_id IS NOT NULL"), map: "stock_move__picking_type_id_index")
+  @@index([productId], map: "stock_move__product_id_index")
+  @@index([state], map: "stock_move__state_index")
+  @@index([productId, locationId, locationDestId, companyId, state], map: "stock_move_product_location_index")
+}
+
+model StockMoveLine {
+  id                 BigInt          @id @default(autoincrement())
+  pickingId          BigInt?         @map("picking_id")
+  picking            StockPicking?   @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  moveId             BigInt?         @map("move_id")
+  move               StockMove?      @relation(fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId          BigInt          @map("company_id")
+  company            Company         @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productId          BigInt?         @map("product_id")
+  product            ProductVariant? @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uomId              BigInt          @map("uom_id")
+  uom                UnitOfMeasure   @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  packageId          BigInt?         @map("package_id")
+  package            StockPackage?   @relation("MoveLinePackage", fields: [packageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  resultPackageId    BigInt?         @map("result_package_id")
+  resultPackage      StockPackage?   @relation("MoveLineResultPackage", fields: [resultPackageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lotId              BigInt?         @map("lot_id")
+  lot                StockLot?       @relation(fields: [lotId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ownerId            BigInt?         @map("owner_id")
+  owner              Partner?        @relation(fields: [ownerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  locationId         BigInt          @map("location_id")
+  location           StockLocation   @relation("MoveLineSource", fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationDestId     BigInt          @map("location_dest_id")
+  locationDest       StockLocation   @relation("MoveLineDestination", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  quantity           Decimal?        @db.Decimal
+  quantityProductUom Decimal?        @map("quantity_product_uom") @db.Decimal
+  state              String? // extensible selection string, stored from move
+  lotName            String?         @map("lot_name")
+  picked             Boolean?
+  isEntirePack       Boolean?        @map("is_entire_pack")
+  date               DateTime?       @db.Timestamp(6)
+  createdAt          DateTime?       @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime?       @map("updated_at") @db.Timestamp(6)
+
+  consumedLinks StockMoveLineConsumeRel[] @relation("ConsumedLineLink")
+  producedLinks StockMoveLineConsumeRel[] @relation("ProducedLineLink")
+
+  @@index([companyId], map: "stock_move_line__company_id_index")
+  @@index([locationId], map: "stock_move_line__location_id_index")
+  @@index([locationDestId], map: "stock_move_line__location_dest_id_index")
+  @@index([lotId], map: "stock_move_line__lot_id_index")
+  @@index([moveId], map: "stock_move_line__move_id_index")
+  @@index([ownerId], where: raw("owner_id IS NOT NULL"), map: "stock_move_line__owner_id_index")
+  @@index([pickingId], map: "stock_move_line__picking_id_index")
+  @@index([productId], map: "stock_move_line__product_id_index")
+  @@index([resultPackageId], where: raw("result_package_id IS NOT NULL"), map: "stock_move_line__result_package_id_index")
+}
+
+model StockMoveMoveRel {
+  moveOrigId BigInt    @map("move_orig_id")
+  moveOrig   StockMove @relation("MoveOriginLink", fields: [moveOrigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moveDestId BigInt    @map("move_dest_id")
+  moveDest   StockMove @relation("MoveDestinationLink", fields: [moveDestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([moveOrigId, moveDestId])
+  @@index([moveDestId, moveOrigId], map: "stock_move_move_rel_move_dest_id_move_orig_id_idx")
+}
+
+// Odoo source: consume_line_id holds the PRODUCED (finished) line and
+// produce_line_id holds the CONSUMED (raw) line. Target fields are semantic;
+// physical columns, PK order and reverse index order are unchanged.
+model StockMoveLineConsumeRel {
+  produced     BigInt        @map("consume_line_id")
+  producedLine StockMoveLine @relation("ProducedLineLink", fields: [produced], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  consumed     BigInt        @map("produce_line_id")
+  consumedLine StockMoveLine @relation("ConsumedLineLink", fields: [consumed], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([produced, consumed])
+  @@index([consumed, produced], map: "stock_move_line_consume_rel_produce_line_id_consume_line_id_idx")
+}

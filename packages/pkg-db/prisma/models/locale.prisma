@@ -1,0 +1,111 @@
+model Country {
+  id                BigInt               @id @default(autoincrement())
+  code              String               @unique @db.VarChar(2)
+  name              Json                 @unique
+  phoneCode         Int?                 @map("phone_code")
+  namePosition      String?              @map("name_position")
+  postalRequirement String               @map("postal_requirement")
+  taxLabel          Json?                @map("tax_label")
+  addressFormat     String?              @map("address_format")
+  stateRequired     Boolean?             @map("state_required")
+  createdAt         DateTime?            @map("created_at") @db.Timestamp(6)
+  updatedAt         DateTime?            @map("updated_at") @db.Timestamp(6)
+  currencyId        BigInt?              @map("currency_id")
+  currency          Currency?            @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  regions           CountryRegion[]
+  partners          Partner[]
+  groups            CountryGroupMember[]
+  clearingLabels    ClearingLabel[]
+  bankAccounts      PartnerBankAccount[]
+}
+
+model CountryRegion {
+  id           BigInt               @id @default(autoincrement())
+  countryId    BigInt               @map("country_id")
+  country      Country              @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  code         String
+  name         String
+  createdAt    DateTime?            @map("created_at") @db.Timestamp(6)
+  updatedAt    DateTime?            @map("updated_at") @db.Timestamp(6)
+  partners     Partner[]
+  bankAccounts PartnerBankAccount[]
+
+  @@unique([countryId, code])
+}
+
+model Currency {
+  id            BigInt    @id @default(autoincrement())
+  code          String    @unique
+  symbol        String
+  isoNumeric    Int?      @map("iso_numeric")
+  fullName      String?   @map("full_name")
+  decimalPlaces Int?      @map("decimal_places")
+  rounding      Decimal?  @db.Decimal
+  active        Boolean?
+  position      String?
+  unitLabel     Json?     @map("unit_label")
+  subunitLabel  Json?     @map("subunit_label")
+  createdAt     DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamp(6)
+
+  companies        Company[]
+  countries        Country[]
+  rates            CurrencyRate[]
+  supplierInfos    ProductSupplierInfo[]
+  pricelists       ProductPricelist[]
+  pricelistItems   ProductPricelistItem[]
+  productTemplates ProductTemplate[]
+}
+
+model CurrencyRate {
+  id            BigInt    @id @default(autoincrement())
+  currencyId    BigInt    @map("currency_id")
+  currency      Currency  @relation(fields: [currencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId     BigInt?   @map("company_id")
+  company       Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  effectiveDate DateTime  @map("effective_date") @db.Date
+  rate          Decimal?  @db.Decimal
+  createdAt     DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamp(6)
+
+  @@unique([currencyId, companyId, effectiveDate], map: "CurrencyRate_scope_date_key")
+}
+
+model Language {
+  id                 BigInt           @id @default(autoincrement())
+  name               String           @unique
+  code               String           @unique
+  isoCode            String?          @map("iso_code")
+  urlCode            String           @unique @map("url_code")
+  direction          String
+  dateFormat         String           @map("date_format")
+  timeFormat         String           @map("time_format")
+  weekStart          String           @map("week_start")
+  grouping           String
+  decimalPoint       String           @map("decimal_point")
+  thousandsSeparator String?          @map("thousands_separator")
+  active             Boolean?
+  createdAt          DateTime?        @map("created_at") @db.Timestamp(6)
+  updatedAt          DateTime?        @map("updated_at") @db.Timestamp(6)
+  exports            ExportLanguage[]
+}
+
+model CountryGroup {
+  id         BigInt                         @id @default(autoincrement())
+  name       Json
+  code       String?                        @unique
+  createdAt  DateTime?                      @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime?                      @map("updated_at") @db.Timestamp(6)
+  countries  CountryGroupMember[]
+  pricelists ProductPricelistCountryGroup[]
+}
+
+model CountryGroupMember {
+  countryId BigInt       @map("country_id")
+  groupId   BigInt       @map("group_id")
+  country   Country      @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  group     CountryGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([countryId, groupId])
+  @@index([groupId, countryId])
+}

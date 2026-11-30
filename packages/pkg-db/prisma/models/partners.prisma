@@ -1,0 +1,163 @@
+model Company {
+  id         BigInt    @id @default(autoincrement())
+  name       String    @unique
+  active     Boolean?  @default(true)
+  partnerId  BigInt    @map("partner_id")
+  partner    Partner   @relation("CompanyPartner", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId BigInt    @map("currency_id")
+  currency   Currency  @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  parentId   BigInt?   @map("parent_id")
+  parent     Company?  @relation("CompanyHierarchy", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  children   Company[] @relation("CompanyHierarchy")
+  createdAt  DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime? @map("updated_at") @db.Timestamp(6)
+
+  scopedPartners    Partner[]                 @relation("PartnerCompany")
+  defaultUsers      User[]                    @relation("UserDefaultCompany")
+  memberships       UserCompany[]
+  currencyRates     CurrencyRate[]
+  bankAccounts      PartnerBankAccount[]
+  productCategories ProductCategory[]
+  productTemplates  ProductTemplate[]
+  productUnits      ProductUnit[]
+  supplierInfos     ProductSupplierInfo[]
+  pricelists        ProductPricelist[]
+  pricelistItems    ProductPricelistItem[]
+  productCombos     ProductCombo[]
+  productComboItems ProductComboItem[]
+  attachments       Attachment[]
+  sequences         RecordSequence[]
+  partnerPricelists PartnerProductPricelist[]
+  defaultValues     DefaultValue[]
+  messageRecords    MailMessage[]
+  salesTeams        SalesTeam[]
+  stockLocations    StockLocation[]
+  stockLots         StockLot[]
+  stockWarehouses   StockWarehouse[]
+  stockCategories   StockStorageCategory[]
+  stockPackageTypes StockPackageType[]
+  stockPackages     StockPackage[]
+  stockQuants       StockQuant[]
+  pickingTypes      StockPickingType[]
+  pickings          StockPicking[]
+  stockMoves        StockMove[]
+  stockMoveLines    StockMoveLine[]
+
+  @@index([partnerId])
+  @@index([parentId])
+}
+
+model Partner {
+  id             BigInt    @id @default(autoincrement())
+  name           String?
+  completeName   String?   @map("complete_name")
+  type           String?   @default("contact")
+  reference      String?
+  active         Boolean?  @default(true)
+  isCompany      Boolean?  @map("is_company")
+  isEmployee     Boolean?  @map("is_employee")
+  isShared       Boolean?  @map("is_shared")
+  language       String?
+  timezone       String?
+  taxIdentifier  String?   @map("tax_identifier")
+  additionalIds  Json?     @map("additional_ids")
+  barcode        Json?
+  notes          String?
+  jobTitle       String?   @map("job_title")
+  email          String?
+  phone          String?
+  website        String?
+  street         String?
+  street2        String?
+  postalCode     String?   @map("postal_code")
+  city           String?
+  latitude       Decimal?  @db.Decimal
+  longitude      Decimal?  @db.Decimal
+  commercialName String?   @map("commercial_name")
+  color          Int?
+  createdAt      DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamp(6)
+
+  companyId           BigInt?          @map("company_id")
+  company             Company?         @relation("PartnerCompany", fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentId            BigInt?          @map("parent_id")
+  parent              Partner?         @relation("PartnerHierarchy", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  children            Partner[]        @relation("PartnerHierarchy")
+  commercialPartnerId BigInt?          @map("commercial_partner_id")
+  commercialPartner   Partner?         @relation("CommercialPartner", fields: [commercialPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  commercialChildren  Partner[]        @relation("CommercialPartner")
+  countryId           BigInt?          @map("country_id")
+  country             Country?         @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  regionId            BigInt?          @map("region_id")
+  region              CountryRegion?   @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  salespersonId       BigInt?          @map("salesperson_id")
+  salesperson         User?            @relation("PartnerSalesperson", fields: [salespersonId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  industryId          BigInt?          @map("industry_id")
+  industry            PartnerIndustry? @relation(fields: [industryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  companies             Company[]                 @relation("CompanyPartner")
+  users                 User[]                    @relation("UserPartner")
+  categories            PartnerCategoryMember[]
+  bankAccounts          PartnerBankAccount[]
+  supplierInfos         ProductSupplierInfo[]
+  productPricelists     PartnerProductPricelist[]
+  authoredMessages      MailMessage[]
+  messageRecipients     MailMessageRecipient[]
+  messageRecipientsCc   MailMessageRecipientCc[]
+  followers             MailFollower[]
+  mailRecipients        MailMailRecipient[]
+  mailRecipientsCc      MailMailRecipientCc[]
+  authoredNotifications MailNotification[]        @relation("NotificationAuthor")
+  receivedNotifications MailNotification[]        @relation("NotificationRecipient")
+  stockLotLinks         StockLotPartner[]
+  stockWarehouses       StockWarehouse[]
+  ownedQuants           StockQuant[]
+  pickings              StockPicking[]
+  ownedPickings         StockPicking[]            @relation("PickingOwner")
+  stockMoves            StockMove[]
+  stockMoveLines        StockMoveLine[]
+
+  @@index([companyId])
+  @@index([parentId])
+  @@index([commercialPartnerId])
+  @@index([countryId])
+  @@index([regionId])
+  @@index([salespersonId])
+}
+
+model PartnerCategory {
+  id         BigInt                  @id @default(autoincrement())
+  name       Json
+  color      Int?
+  active     Boolean?
+  parentPath String?                 @map("parent_path")
+  parentId   BigInt?                 @map("parent_id")
+  parent     PartnerCategory?        @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  children   PartnerCategory[]       @relation("CategoryHierarchy")
+  createdAt  DateTime?               @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime?               @map("updated_at") @db.Timestamp(6)
+  partners   PartnerCategoryMember[]
+
+  @@index([parentId])
+  @@index([parentPath])
+}
+
+model PartnerCategoryMember {
+  categoryId BigInt          @map("category_id")
+  partnerId  BigInt          @map("partner_id")
+  category   PartnerCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partner    Partner         @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([categoryId, partnerId])
+  @@index([partnerId, categoryId])
+}
+
+model PartnerIndustry {
+  id        BigInt    @id @default(autoincrement())
+  name      Json?
+  fullName  Json?     @map("full_name")
+  active    Boolean?
+  createdAt DateTime? @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  partners  Partner[]
+}

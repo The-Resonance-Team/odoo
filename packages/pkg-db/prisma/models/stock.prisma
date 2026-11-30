@@ -1,0 +1,88 @@
+// Physical evidence: /tmp/opencode/odoo-community-inventory.7J7Y1m/
+// stock-ref-pg17.txt from a fresh isolated Odoo 20 `stock` profile (43 installed
+// addons, not stock-only). Source: odoo-old/addons/stock/models/stock_location.py
+// and stock_lot.py. Lot-number uniqueness is Python-only in Odoo and gets no
+// SQL constraint here. The source trigram index on lot name is not present in
+// the captured profile (only plpgsql is installed), so none is created.
+
+model StockLocation {
+  id                       BigInt                @id @default(autoincrement())
+  name                     String // source NOT NULL, non-translated
+  completeName             String?               @map("complete_name") // stored computed value, not maintained
+  active                   Boolean? // ORM default true, no source SQL default
+  usage                    String // source NOT NULL, extensible selection string
+  locationId               BigInt?               @map("location_id")
+  parent                   StockLocation?        @relation("LocationHierarchy", fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentPath               String?               @map("parent_path")
+  companyId                BigInt?               @map("company_id")
+  company                  Company?              @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  barcode                  String?
+  cyclicInventoryFrequency Int?                  @map("cyclic_inventory_frequency")
+  lastInventoryDate        DateTime?             @map("last_inventory_date") @db.Date
+  warehouseId              BigInt?               @map("warehouse_id")
+  warehouse                StockWarehouse?       @relation("LocationWarehouse", fields: [warehouseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  storageCategoryId        BigInt?               @map("storage_category_id")
+  storageCategory          StockStorageCategory? @relation(fields: [storageCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                DateTime?             @map("created_at") @db.Timestamp(6)
+  updatedAt                DateTime?             @map("updated_at") @db.Timestamp(6)
+
+  children                 StockLocation[]    @relation("LocationHierarchy")
+  lots                     StockLot[]
+  packages                 StockPackage[]
+  quants                   StockQuant[]
+  warehouseViewLocations   StockWarehouse[]   @relation("WarehouseViewLocation")
+  warehouseStockLocations  StockWarehouse[]   @relation("WarehouseStockLocation")
+  warehouseInputLocations  StockWarehouse[]   @relation("WarehouseInputLocation")
+  warehouseQcLocations     StockWarehouse[]   @relation("WarehouseQcLocation")
+  warehouseOutputLocations StockWarehouse[]   @relation("WarehouseOutputLocation")
+  warehousePackLocations   StockWarehouse[]   @relation("WarehousePackLocation")
+  pickingTypeSources       StockPickingType[] @relation("PickingTypeSource")
+  pickingTypeDestinations  StockPickingType[] @relation("PickingTypeDestination")
+  allocatedPickingTypes    StockPickingType[]
+  sourcePickings           StockPicking[]     @relation("PickingSource")
+  destinationPickings      StockPicking[]     @relation("PickingDestination")
+  sourceMoves              StockMove[]        @relation("MoveSource")
+  destinationMoves         StockMove[]        @relation("MoveDestination")
+  sourceMoveLines          StockMoveLine[]    @relation("MoveLineSource")
+  destinationMoveLines     StockMoveLine[]    @relation("MoveLineDestination")
+
+  @@unique([barcode, companyId], map: "stock_location_barcode_company_uniq")
+  @@index([companyId], map: "stock_location__company_id_index")
+  @@index([locationId], map: "stock_location__location_id_index")
+  @@index([parentPath], map: "stock_location__parent_path_index")
+  @@index([usage], map: "stock_location__usage_index")
+  @@index([storageCategoryId], where: raw("storage_category_id IS NOT NULL"), map: "stock_location__storage_category_id_index")
+  @@index([parentPath, id], map: "stock_location_parent_path_id_idx")
+}
+
+model StockLot {
+  id         BigInt         @id @default(autoincrement())
+  name       String // source NOT NULL, no SQL unique and no trigram index in target
+  ref        String?
+  productId  BigInt         @map("product_id")
+  product    ProductVariant @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId  BigInt?        @map("company_id")
+  company    Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  locationId BigInt?        @map("location_id")
+  location   StockLocation? @relation(fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  note       String? // inert HTML text
+  createdAt  DateTime?      @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime?      @map("updated_at") @db.Timestamp(6)
+
+  partnerLinks StockLotPartner[]
+  quants       StockQuant[]
+  moveLines    StockMoveLine[]
+
+  @@index([companyId], map: "stock_lot__company_id_index")
+  @@index([productId], map: "stock_lot__product_id_index")
+}
+
+model StockLotPartner {
+  stockLotId   BigInt   @map("stock_lot_id")
+  stockLot     StockLot @relation(fields: [stockLotId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId BigInt   @map("res_partner_id")
+  resPartner   Partner  @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockLotId, resPartnerId])
+  @@index([resPartnerId, stockLotId], map: "res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx")
+}

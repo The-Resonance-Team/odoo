@@ -1,0 +1,24 @@
+model UnitOfMeasure {
+  id             BigInt                 @id @default(autoincrement())
+  name           Json
+  sequence       Int?
+  relativeFactor Decimal                @map("relative_factor") @db.Decimal
+  factor         Decimal?               @db.Decimal
+  active         Boolean?
+  parentPath     String?                @map("parent_path")
+  relativeUnitId BigInt?                @map("relative_unit_id")
+  relativeUnit   UnitOfMeasure?         @relation("UnitHierarchy", fields: [relativeUnitId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  relatedUnits   UnitOfMeasure[]        @relation("UnitHierarchy")
+  templates      ProductTemplate[]
+  packaging      ProductUnit[]
+  templateUnits  ProductTemplateUnit[]
+  supplierInfos  ProductSupplierInfo[]
+  pricelistItems ProductPricelistItem[]
+  stockMoves     StockMove[]
+  stockMoveLines StockMoveLine[]
+  createdAt      DateTime?              @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime?              @map("updated_at") @db.Timestamp(6)
+
+  @@index([relativeUnitId])
+  @@index([parentPath])
+}

@@ -7,8 +7,8 @@ model MailRole {
   id        BigInt    @id @default(autoincrement())
   name      String    @unique(map: "res_role_unique_name")
   active    Boolean?
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   users         MailRoleUser[]
   activities    MailActivity[]
@@ -46,14 +46,18 @@ model MailActivityType {
   defaultUser           User?             @relation(fields: [defaultUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   defaultRoleId         BigInt?           @map("default_role_id")
   defaultRole           MailRole?         @relation(fields: [defaultRoleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt             DateTime?         @map("created_at") @db.Timestamp(6)
-  updatedAt             DateTime?         @map("updated_at") @db.Timestamp(6)
+  createdAt             DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   suggestedFor  MailActivityType[]         @relation("ActivityTypeSuggestion")
   previousTypes MailActivityTypePrevious[] @relation("PreviousActivityType")
   recommends    MailActivityTypePrevious[] @relation("RecommendedActivityType")
   activities    MailActivity[]
   messages      MailMessage[]
+
+  @@index([suggestedNextTypeId])
+  @@index([defaultUserId])
+  @@index([defaultRoleId])
 }
 
 model MailActivityTypePrevious {
@@ -88,8 +92,8 @@ model MailActivity {
   active         Boolean?
   technicalUsage String?           @map("technical_usage")
   userTz         String?           @map("user_tz")
-  createdAt      DateTime?         @map("created_at") @db.Timestamp(6)
-  updatedAt      DateTime?         @map("updated_at") @db.Timestamp(6)
+  createdAt      DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   attachments ActivityAttachment[]
 

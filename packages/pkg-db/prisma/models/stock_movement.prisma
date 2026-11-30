@@ -10,7 +10,7 @@ model StockPickingType {
   id                    BigInt            @id @default(autoincrement())
   name                  Json // required translated jsonb
   code                  String // source NOT NULL, non-translated
-  moveType              String            @map("move_type") // source NOT NULL, extensible selection
+  moveType              String            @map("move_type") // source NOT NULL, closed selection, CHECK
   sequence              Int?
   color                 Int?
   barcode               String?
@@ -29,10 +29,10 @@ model StockPickingType {
   returnPickingType     StockPickingType? @relation("ReturnPickingType", fields: [returnPickingTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   sequenceId            BigInt?           @map("sequence_id")
   referenceSequence     RecordSequence?   @relation(fields: [sequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createBackorder       String            @map("create_backorder") // source NOT NULL
-  reservationMethod     String            @map("reservation_method") // source NOT NULL
-  createdAt             DateTime?         @map("created_at") @db.Timestamp(6)
-  updatedAt             DateTime?         @map("updated_at") @db.Timestamp(6)
+  createBackorder       String            @map("create_backorder") // source NOT NULL, closed selection, CHECK
+  reservationMethod     String            @map("reservation_method") // source NOT NULL, closed selection, CHECK
+  createdAt             DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   returnedFrom StockPickingType[] @relation("ReturnPickingType")
   pickings     StockPicking[]
@@ -40,6 +40,11 @@ model StockPickingType {
 
   @@index([companyId], map: "stock_picking_type__company_id_index")
   @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
+  @@index([defaultLocationSrcId])
+  @@index([defaultLocationDestId])
+  @@index([allocatedLocationId])
+  @@index([warehouseId])
+  @@index([sequenceId])
 }
 
 model StockPicking {
@@ -47,7 +52,7 @@ model StockPicking {
   name           String? // source column nullable, named UNIQUE with company
   origin         String?
   note           String? // inert HTML
-  moveType       String           @map("move_type") // source NOT NULL, extensible selection
+  moveType       String           @map("move_type") // source NOT NULL, closed selection, CHECK
   state          String? // extensible selection string
   priority       String?
   backorderId    BigInt?          @map("backorder_id")
@@ -68,16 +73,16 @@ model StockPicking {
   user           User?            @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   ownerId        BigInt?          @map("owner_id")
   owner          Partner?         @relation("PickingOwner", fields: [ownerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  scheduledDate  DateTime?        @map("scheduled_date") @db.Timestamp(6)
-  dateDeadline   DateTime?        @map("date_deadline") @db.Timestamp(6)
-  dateDone       DateTime?        @map("date_done") @db.Timestamp(6)
+  scheduledDate  DateTime?        @map("scheduled_date") @db.Timestamptz(6)
+  dateDeadline   DateTime?        @map("date_deadline") @db.Timestamptz(6)
+  dateDone       DateTime?        @map("date_done") @db.Timestamptz(6)
   shippingWeight Decimal?         @map("shipping_weight") @db.Decimal
   printed        Boolean?
   isLocked       Boolean?         @map("is_locked")
   showReturn     Boolean?         @map("show_return")
   batchSequence  Int?             @map("batch_sequence")
-  createdAt      DateTime?        @map("created_at") @db.Timestamp(6)
-  updatedAt      DateTime?        @map("updated_at") @db.Timestamp(6)
+  createdAt      DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?        @map("updated_at") @db.Timestamptz(6)
 
   backorders StockPicking[]  @relation("PickingBackorder")
   returns    StockPicking[]  @relation("PickingReturn")
@@ -93,6 +98,9 @@ model StockPicking {
   @@index([returnId], where: raw("return_id IS NOT NULL"), map: "stock_picking__return_id_index")
   @@index([scheduledDate], map: "stock_picking__scheduled_date_index")
   @@index([state], map: "stock_picking__state_index")
+  @@index([locationId])
+  @@index([locationDestId])
+  @@index([userId])
 }
 
 model StockMove {
@@ -100,8 +108,8 @@ model StockMove {
   sequence             Int?
   priority             String? // extensible selection string
   state                String? // extensible selection string
-  date                 DateTime          @db.Timestamp(6)
-  dateDeadline         DateTime?         @map("date_deadline") @db.Timestamp(6)
+  date                 DateTime          @db.Timestamptz(6)
+  dateDeadline         DateTime?         @map("date_deadline") @db.Timestamptz(6)
   companyId            BigInt            @map("company_id")
   company              Company           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   productId            BigInt            @map("product_id")
@@ -126,15 +134,15 @@ model StockMove {
   productUomQty        Decimal           @map("product_uom_qty") @db.Decimal
   quantity             Decimal?          @db.Decimal
   quantityProductUom   Decimal?          @map("quantity_product_uom") @db.Decimal
-  procureMethod        String            @map("procure_method") // source NOT NULL
+  procureMethod        String            @map("procure_method") // source NOT NULL, closed selection, CHECK
   origin               String?
   reference            String?
   isScrap              Boolean?          @map("is_scrap")
   isInventory          Boolean?          @map("is_inventory")
   picked               Boolean?
   additional           Boolean?
-  createdAt            DateTime?         @map("created_at") @db.Timestamp(6)
-  updatedAt            DateTime?         @map("updated_at") @db.Timestamp(6)
+  createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   moveLines        StockMoveLine[]
   returnedMoves    StockMove[]        @relation("ReturnedMove")
@@ -149,9 +157,10 @@ model StockMove {
   @@index([partnerId], where: raw("partner_id IS NOT NULL"), map: "stock_move__partner_id_index")
   @@index([pickingId], map: "stock_move__picking_id_index")
   @@index([pickingTypeId], where: raw("picking_type_id IS NOT NULL"), map: "stock_move__picking_type_id_index")
-  @@index([productId], map: "stock_move__product_id_index")
   @@index([state], map: "stock_move__state_index")
   @@index([productId, locationId, locationDestId, companyId, state], map: "stock_move_product_location_index")
+  @@index([uomId])
+  @@index([warehouseId])
 }
 
 model StockMoveLine {
@@ -184,9 +193,9 @@ model StockMoveLine {
   lotName            String?         @map("lot_name")
   picked             Boolean?
   isEntirePack       Boolean?        @map("is_entire_pack")
-  date               DateTime?       @db.Timestamp(6)
-  createdAt          DateTime?       @map("created_at") @db.Timestamp(6)
-  updatedAt          DateTime?       @map("updated_at") @db.Timestamp(6)
+  date               DateTime?       @db.Timestamptz(6)
+  createdAt          DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?       @map("updated_at") @db.Timestamptz(6)
 
   consumedLinks StockMoveLineConsumeRel[] @relation("ConsumedLineLink")
   producedLinks StockMoveLineConsumeRel[] @relation("ProducedLineLink")
@@ -200,6 +209,8 @@ model StockMoveLine {
   @@index([pickingId], map: "stock_move_line__picking_id_index")
   @@index([productId], map: "stock_move_line__product_id_index")
   @@index([resultPackageId], where: raw("result_package_id IS NOT NULL"), map: "stock_move_line__result_package_id_index")
+  @@index([uomId])
+  @@index([packageId])
 }
 
 model StockMoveMoveRel {

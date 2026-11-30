@@ -16,18 +16,21 @@ model UtmCampaign {
   active         Boolean? // ORM default true, no source SQL default
   isAutoCampaign Boolean?  @map("is_auto_campaign")
   color          Int?
-  createdAt      DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt      DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamptz(6)
 
   campaignTagLinks UtmTagRel[] @relation("CampaignTagLink")
+
+  @@index([userId])
+  @@index([stageId])
 }
 
 model UtmStage {
   id        BigInt    @id @default(autoincrement())
   name      Json // translated jsonb
   sequence  Int? // ORM default 1, no source SQL default
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   campaigns UtmCampaign[]
 }
@@ -36,23 +39,23 @@ model UtmMedium {
   id        BigInt    @id @default(autoincrement())
   name      String    @unique(map: "utm_medium_unique_name") // non-translated varchar
   active    Boolean? // ORM default true, no source SQL default
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 }
 
 model UtmSource {
   id        BigInt    @id @default(autoincrement())
   name      String    @unique(map: "utm_source_unique_name") // non-translated varchar
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 }
 
 model UtmTag {
   id        BigInt    @id @default(autoincrement())
   name      Json      @unique(map: "utm_tag_name_uniq") // translated jsonb
   color     Int? // ORM random default, no source SQL default
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   tagCampaignLinks UtmTagRel[] @relation("TagCampaignLink")
 }

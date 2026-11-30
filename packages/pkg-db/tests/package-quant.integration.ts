@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { allowExplicitIds } from './explicit-ids';
 import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
@@ -36,6 +37,13 @@ async function product(tx: import('@prisma/client').Prisma.TransactionClient, id
 test('quant reuses canonical identities and round-trips negative fractional values', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, [
+        'StockLocation',
+        'StockLot',
+        'StockPackageType',
+        'StockPackage',
+        'StockQuant',
+      ]);
       const owner = await user(tx);
       const variant = await product(tx, 22n);
       const location = await tx.stockLocation.create({

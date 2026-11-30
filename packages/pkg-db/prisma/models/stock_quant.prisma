@@ -15,7 +15,7 @@ model StockPackageType {
   sequenceId        BigInt?         @map("sequence_id")
   referenceSequence RecordSequence? @relation(fields: [sequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   barcode           String? // named UNIQUE in source
-  packageUse        String          @map("package_use") // source NOT NULL, extensible selection
+  packageUse        String          @map("package_use") // source NOT NULL, closed selection, CHECK
   height            Float? // source float8, non-negative CHECK
   width             Float? // source float8, non-negative CHECK
   packagingLength   Float?          @map("packaging_length") // source float8, non-negative CHECK
@@ -23,13 +23,14 @@ model StockPackageType {
   maxWeight         Float?          @map("max_weight") // source float8, non-negative CHECK
   companyId         BigInt?         @map("company_id")
   company           Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt         DateTime?       @map("created_at") @db.Timestamp(6)
-  updatedAt         DateTime?       @map("updated_at") @db.Timestamp(6)
+  createdAt         DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?       @map("updated_at") @db.Timestamptz(6)
 
   packages StockPackage[]
 
   @@unique([barcode], map: "stock_package_type_barcode_uniq")
   @@index([companyId], map: "stock_package_type__company_id_index")
+  @@index([sequenceId])
 }
 
 model StockPackage {
@@ -49,8 +50,8 @@ model StockPackage {
   parentPackage   StockPackage?     @relation("PackageHierarchy", fields: [parentPackageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   packageDestId   BigInt?           @map("package_dest_id")
   packageDest     StockPackage?     @relation("PackageDestination", fields: [packageDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt       DateTime?         @map("created_at") @db.Timestamp(6)
-  updatedAt       DateTime?         @map("updated_at") @db.Timestamp(6)
+  createdAt       DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   childPackages       StockPackage[]  @relation("PackageHierarchy")
   destinationChildren StockPackage[]  @relation("PackageDestination")
@@ -87,10 +88,10 @@ model StockQuant {
   inventoryQuantity     Decimal?       @map("inventory_quantity") @db.Decimal
   inventoryDiffQuantity Decimal?       @map("inventory_diff_quantity") @db.Decimal
   inventoryQuantitySet  Boolean?       @map("inventory_quantity_set")
-  inDate                DateTime       @map("in_date") @db.Timestamp(6)
+  inDate                DateTime       @map("in_date") @db.Timestamptz(6)
   inventoryDate         DateTime?      @map("inventory_date") @db.Date
-  createdAt             DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt             DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt             DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   @@index([companyId], where: raw("company_id IS NOT NULL"), map: "stock_quant__company_id_index")
   @@index([locationId], map: "stock_quant__location_id_index")
@@ -98,4 +99,5 @@ model StockQuant {
   @@index([ownerId], where: raw("owner_id IS NOT NULL"), map: "stock_quant__owner_id_index")
   @@index([packageId], map: "stock_quant__package_id_index")
   @@index([productId], map: "stock_quant__product_id_index")
+  @@index([userId])
 }

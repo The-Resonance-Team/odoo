@@ -10,7 +10,7 @@ model StockLocation {
   name                     String // source NOT NULL, non-translated
   completeName             String?               @map("complete_name") // stored computed value, not maintained
   active                   Boolean? // ORM default true, no source SQL default
-  usage                    String // source NOT NULL, extensible selection string
+  usage                    String // source NOT NULL, closed selection, CHECK
   locationId               BigInt?               @map("location_id")
   parent                   StockLocation?        @relation("LocationHierarchy", fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   parentPath               String?               @map("parent_path")
@@ -23,8 +23,8 @@ model StockLocation {
   warehouse                StockWarehouse?       @relation("LocationWarehouse", fields: [warehouseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   storageCategoryId        BigInt?               @map("storage_category_id")
   storageCategory          StockStorageCategory? @relation(fields: [storageCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt                DateTime?             @map("created_at") @db.Timestamp(6)
-  updatedAt                DateTime?             @map("updated_at") @db.Timestamp(6)
+  createdAt                DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?             @map("updated_at") @db.Timestamptz(6)
 
   children                 StockLocation[]    @relation("LocationHierarchy")
   lots                     StockLot[]
@@ -49,10 +49,10 @@ model StockLocation {
   @@unique([barcode, companyId], map: "stock_location_barcode_company_uniq")
   @@index([companyId], map: "stock_location__company_id_index")
   @@index([locationId], map: "stock_location__location_id_index")
-  @@index([parentPath], map: "stock_location__parent_path_index")
   @@index([usage], map: "stock_location__usage_index")
   @@index([storageCategoryId], where: raw("storage_category_id IS NOT NULL"), map: "stock_location__storage_category_id_index")
   @@index([parentPath, id], map: "stock_location_parent_path_id_idx")
+  @@index([warehouseId])
 }
 
 model StockLot {
@@ -66,8 +66,8 @@ model StockLot {
   locationId BigInt?        @map("location_id")
   location   StockLocation? @relation(fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   note       String? // inert HTML text
-  createdAt  DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt  DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt  DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   partnerLinks StockLotPartner[]
   quants       StockQuant[]
@@ -75,6 +75,7 @@ model StockLot {
 
   @@index([companyId], map: "stock_lot__company_id_index")
   @@index([productId], map: "stock_lot__product_id_index")
+  @@index([locationId])
 }
 
 model StockLotPartner {

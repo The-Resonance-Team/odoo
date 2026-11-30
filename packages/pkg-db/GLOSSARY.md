@@ -16,3 +16,20 @@ The single identity used for the same entity across the rewrite's addons.
 **Unresolved reference**:
 A source reference whose intended canonical identity has not been established
 unambiguously.
+
+**Identity column**:
+A `bigint` `id` declared `GENERATED ALWAYS AS IDENTITY`. The database rejects an
+explicit `id` unless the insert says `OVERRIDING SYSTEM VALUE`. The Prisma
+schema still declares `@default(autoincrement())`.
+
+**timestamptz**:
+`timestamp with time zone`, stored as an instant. Odoo stores naive UTC, so
+migrations read existing values as UTC.
+
+**Closed selection**:
+A selection column whose value set no addon extends with `selection_add`. It
+gets a `CHECK (col IN (...))` constraint.
+
+**Open selection**:
+A selection column that an addon may extend, or that is open by decision (for
+example `state` and `priority`). It stays a plain string with no `CHECK`.

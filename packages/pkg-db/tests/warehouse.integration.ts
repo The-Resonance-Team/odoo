@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { allowExplicitIds } from './explicit-ids';
 import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
@@ -17,6 +18,7 @@ afterAll(async () => {
 test('warehouses reference canonical locations and locations point back losslessly', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: {
@@ -51,7 +53,7 @@ test('warehouses reference canonical locations and locations point back lossless
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
       await tx.stockLocation.update({
@@ -100,7 +102,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
       await tx.stockWarehouse.create({
@@ -111,7 +113,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
     }),
@@ -142,7 +144,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
       await tx.stockLocation.delete({ where: { id: view.id } });

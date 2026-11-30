@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { allowExplicitIds } from './explicit-ids';
 import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
@@ -157,6 +158,7 @@ test('utm catalog has named unique constraints, swapped join FKs and no mixin ta
 test('natural campaignId and tagId API keeps asymmetric overlapping IDs distinct', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'Stage' } },

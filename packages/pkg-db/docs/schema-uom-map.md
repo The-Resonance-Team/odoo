@@ -23,3 +23,8 @@ Creating these records does not calculate unit conversions. The source addon
 also validates reference-unit choices through the ORM, which the rewrite does
 not yet implement. Its installed physical schema, addon combinations, and
 behavioral equivalence still need independent verification.
+
+## Modern rewrite (migration `20261128400000_modern_technical_product`)
+
+`UnitOfMeasure.id` is `GENERATED ALWAYS AS IDENTITY` and its timestamps are
+`timestamptz(6)`. No selection or index change. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".

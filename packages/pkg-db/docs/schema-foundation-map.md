@@ -71,3 +71,17 @@ runtime addon/custom-field behavior.
 ## Test the constraints
 
 Use a disposable PostgreSQL 19 database named `odoo_test` or `odoo_test_*` on localhost. The connection URL must use `postgres` or `postgresql` and have no query options. Apply the migrations to it, then run `SCHEMA_TEST_DATABASE_URL=<test-url> bun --filter @odoo/pkg-db test:integration` from the repository root. The schema tests roll back their rows, but PostgreSQL sequences still advance. The upgrade tests create and drop randomly named schemas and run historical SQL, synthetic seed data, and corrective SQL there. They check column positions and types, object identities, seeded rows, surviving constraints, invalid legacy country-code handling, the real action/cron migration history, the populated UI/report/filter/export migration, lossless unresolved paper-format preservation and locking, the embedded-action/default migration and rollback, and the two-client access-note migration race. Do not point these tests at a database with valuable data.
+
+## Modern rewrite (migration `20261128390000_modern_base_core`)
+
+Applies to every model in this map except the join tables without an `id`.
+`id` columns are `GENERATED ALWAYS AS IDENTITY`; `created_at` and `updated_at` are
+`timestamptz(6)`. Closed selections have CHECK constraints: `Country.name_position`,
+`Country.postal_requirement`, `Currency.position`, `Language.direction`,
+`Language.time_format`, `Language.week_start`, `Language.grouping`.
+`Partner.type` stays open because `l10n_es_edi_facturae` extends it. `Country.code`'s
+CHECK is validated. New foreign-key indexes: `User.sale_team_id`,
+`Country.currency_id`, `CurrencyRate.company_id`, `ClearingLabel.country_id`,
+`PartnerBankAccount.region_id` and `.clearing_label_id`, `Company.currency_id`,
+`Partner.industry_id`. `CurrencyRate_scope_date_key` is unchanged (already
+`NULLS NOT DISTINCT`). Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)".

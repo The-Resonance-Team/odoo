@@ -16,8 +16,8 @@ model UnitOfMeasure {
   pricelistItems ProductPricelistItem[]
   stockMoves     StockMove[]
   stockMoveLines StockMoveLine[]
-  createdAt      DateTime?              @map("created_at") @db.Timestamp(6)
-  updatedAt      DateTime?              @map("updated_at") @db.Timestamp(6)
+  createdAt      DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?              @map("updated_at") @db.Timestamptz(6)
 
   @@index([relativeUnitId])
   @@index([parentPath])

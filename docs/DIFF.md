@@ -428,7 +428,7 @@ Import and behavioral parity are not implemented. Sources:
 ### SQL naming and country-code check
 
 - **Implemented naming difference:** Odoo uses tables such as `res_partner` and columns such as `create_date`, `write_date`, `vat`, `zip`, and `company_id` on `res_users`. The rewrite keeps its existing quoted PascalCase table names and maps camelCase Prisma scalar fields to snake_case SQL columns, for example `created_at`, `updated_at`, `tax_identifier`, `postal_code`, and `default_company_id`. Other renamed concepts follow the rewrite field name, not necessarily the Odoo column name. Relation fields are not SQL columns. Evidence: `schema/snapshots/prisma/schema.prisma` and `packages/pkg-db/prisma/models/`; the snake_case and corrective migrations rename or relax columns in place without changing the public Prisma field names.
-- **Implemented database check, validation pending:** Odoo's `res_country.py` declares `CHECK (length(code) = 2 and upper(code) = code)`. The rewrite adds the same expression to `Country.code` as `NOT VALID`. New or updated rows must pass; pre-existing rows remain until reviewed and repaired. An update to any pre-existing invalid row can fail even if the update does not change its code. Validate the check only after that review. This expression does not restrict codes to alphabetic characters. Odoo's ORM also uppercases country codes on create and write; the rewrite does not implement that normalization, so lowercase Prisma writes fail instead. Prisma migration drift checks do not verify PostgreSQL CHECK expressions.
+- **Implemented database check, validated by migration `20261128390000_modern_base_core`:** Odoo's `res_country.py` declares `CHECK (length(code) = 2 and upper(code) = code)`. The rewrite added the same expression to `Country.code` as `NOT VALID` in `20261128130000_snake_case`. The base-core migration fails loudly if any row violates it, then runs `VALIDATE CONSTRAINT`, so the check now covers all rows. The expression does not restrict codes to alphabetic characters. Odoo's ORM also uppercases country codes on create and write; the rewrite does not implement that normalization, so lowercase Prisma writes fail instead. `NOT ENFORCED` was evaluated and not adopted: it would stop checking new rows, while the check must keep rejecting them. Prisma migration drift checks do not verify PostgreSQL CHECK expressions. Evidence: `packages/pkg-db/tests/base-core-modern.integration.ts` and `base-core-modern-upgrade.integration.ts`. Status: implemented and tested.
 - **Corrected access-note mapping:** Odoo's `ir.access.note` is non-translated
   `fields.Html` stored as text in the base snapshot. The rewrite now uses
   `AccessRule.note String?`; migration `20261128210000_source_mapping_fixes`
@@ -439,7 +439,58 @@ Import and behavioral parity are not implemented. Sources:
   than converted ambiguously. A two-client regression verifies that an
   uncommitted invalid insert cannot commit between preflight and conversion.
   Access domains and notes remain inert metadata and do not grant permission.
-- **Unknown or deferred:** The base snapshot has an unbounded `res_currency.name` column, while Odoo's source declares `size=3` for the ORM field. A three-character SQL limit is not added: legacy stored values and ORM input conversion need further evidence. ORM defaults, selections that addons may extend, cross-table rules, and hierarchy rules are not inferred as new SQL constraints. Existing optional columns stay nullable. See `packages/pkg-db/docs/schema-foundation-map.md`.
+- **Unknown or deferred:** The base snapshot has an unbounded `res_currency.name` column, while Odoo's source declares `size=3` for the ORM field. A three-character SQL limit is not added: legacy stored values and ORM input conversion need further evidence. ORM defaults, cross-table rules, and hierarchy rules are not inferred as new SQL constraints. Selections that no addon extends are checked by the modern-rewrite migrations below; selections that addons extend stay open. Existing optional columns stay nullable. See `packages/pkg-db/docs/schema-foundation-map.md`.
+
+### Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)
+
+Covers the models in `identity`, `locale`, `banking`, `partners`, `access_rules`,
+`metadata` and `base_sequences` (21 models with an `id`). Storage maps:
+`packages/pkg-db/docs/schema-foundation-map.md` and
+`schema-sequences-product-extensions-map.md`. Test evidence:
+`packages/pkg-db/tests/base-core-modern.integration.ts` (constraint behavior on the
+migrated database) and `base-core-modern-upgrade.integration.ts` (populated
+pre-migration schema, replayed to `20261128380000_base_stock_movement`, then
+upgraded). Every change below is a rewrite decision, not Odoo behavior. The migration
+is non-destructive and fails before changing anything when a preflight finds rows
+the new constraints would reject.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Identity feasibility pilot | `id` is an `int4` serial column. | A scratch migration converted `Currency.id` to `GENERATED ALWAYS AS IDENTITY`; `prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code` on PostgreSQL 19.0 with Prisma 7.10.1 reported no difference. The scratch migration was deleted. | Passed, so identity is adopted for slices 1-6. See the next row. |
+| Generated ids | Serial column with an owned sequence. | Every `id` column in this slice is `GENERATED ALWAYS AS IDENTITY`. The migration drops the default and the owned sequence and restarts the identity after the larger of `max(id)+1` and the old sequence position, so ids that were handed out and later deleted are not reused. The Prisma schema keeps `BigInt @default(autoincrement())`. An explicit `id` now needs `OVERRIDING SYSTEM VALUE`. | Implemented and tested (identity flag, rejection with SQLSTATE `428C9`, counter ahead of seeded data). Tests that created rows with explicit ids through Prisma now insert those rows with raw SQL. Existing deployments importing legacy ids must use `OVERRIDING SYSTEM VALUE`. |
+| Timestamps | Naive UTC `timestamp` columns. | All `created_at` and `updated_at` columns in the slice are `timestamptz(6)`. Existing values are read as UTC (`AT TIME ZONE 'UTC'`), so each instant is preserved. | Implemented and tested (column types, round trip under a non-UTC session zone, upgrade preserves instants). |
+| Closed selections | Python selection, stored as `varchar`, checked by the ORM only. | `CHECK (col IN (...))`, added `NOT VALID` and validated in the same migration after a preflight. NULL stays allowed. Columns: `Country.name_position`, `Country.postal_requirement`, `Currency.position`, `Language.direction`, `Language.time_format`, `Language.week_start`, `Language.grouping`, `RecordSequence.implementation`. | Implemented and tested. Closed means no `selection_add` for that field in `odoo-old/addons` (scanner output `scripts/scan-odoo-addons.py --all`). Odoo does not enforce these in SQL, so data written by custom code can now be rejected. The test helper `ui-test-helpers.ts` used `'HH:mm:ss'` and `'3'` for a language; it now uses Odoo's `'%H:%M:%S'` and `'[3,0]'`. |
+| Open selections left as strings | `Partner.type` is extended by `l10n_es_edi_facturae`; `ir.access` `operation` has no static value list; `Language.date_format` is computed. | No CHECK on `Partner.type`, `AccessRule.operation`, `Language.date_format`. | Evaluated, not adopted: addons extend or compute the values. Evidence: scanner output. |
+| `Country.code` | `CHECK (length(code) = 2 and upper(code) = code)` | The `NOT VALID` check is validated after a preflight. | Implemented and tested. See "SQL naming and country-code check". `NOT ENFORCED` evaluated, not adopted. |
+| Sequence date ranges | `UNIQUE(sequence_id, date_from, date_to)` only. `ir_sequence.py` has no overlap or order check. | `EXCLUDE USING gist (sequence_id WITH =, daterange(date_from, date_to, '[]') WITH &&)` (needs `btree_gist`) and `CHECK (date_from <= date_to)`. The migration aborts if existing ranges overlap or are reversed. | Intentional stricter rule, implemented and tested; `prisma migrate diff` stays clean with the exclusion constraint. PostgreSQL 18 `WITHOUT OVERLAPS` needs one range column, so it does not apply to two date columns. Odoo behavior for overlapping ranges: unknown (it picks the first match with `limit=1`). |
+| `CurrencyRate` | `_unique_name_per_day` is `UNIQUE (currency_id, company_id, name) NULLS NOT DISTINCT` (`res_currency.py:433`). | `CurrencyRate_scope_date_key` already is `UNIQUE (currency_id, company_id, effective_date) NULLS NOT DISTINCT` (since `20261128070000_foundation`) and is unchanged. The table stores one `effective_date`, not a range, so `WITHOUT OVERLAPS` does not apply. | Evaluated, no change needed. Odoo's second index (`name DESC`) is a physical duplicate and is not mirrored. |
+| Foreign-key indexes added | Not compared index by index. | Added: `User.sale_team_id`, `Country.currency_id`, `CurrencyRate.company_id`, `ClearingLabel.country_id`, `PartnerBankAccount.region_id`, `PartnerBankAccount.clearing_label_id`, `Company.currency_id`, `Partner.industry_id`. | Implemented; these columns are used by `ON DELETE` actions and joins. `prisma migrate diff` and an index-name test cover them. No query-plan measurement was made. |
+| Redundant indexes | n/a | None found in this slice. | Reviewed. |
+| `NOT NULL` and invariant checks | Many columns are nullable in Odoo, including `active`, `create_date`, `write_date`. | Unchanged. | Considered, not applied: the Prisma schema, the reference profile (`odoo-reference-core.md`) and existing tests keep these nullable, and none proves a safe `NOT NULL`. |
+| `NOT ENFORCED` constraints | n/a | Not used. | Evaluated, not adopted: no rule in this slice must be documented without enforcement. |
+| Test-only changes | n/a | Tests that created `ProductVariant` rows with explicit ids through Prisma (a table converted by the next migration) now insert them with raw SQL and `OVERRIDING SYSTEM VALUE`. | `stock.integration.ts`, `package-quant.integration.ts`, `stock-movement.integration.ts`. |
+
+### Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)
+
+Covers the models in `technical_metadata`, `attachments`, `units`, `products` and
+`product_pricing` (25 models with an `id`). Storage maps:
+`schema-technical-metadata-map.md`, `schema-attachment-map.md`, `schema-uom-map.md`,
+`schema-product-map.md`. Tests: `technical-product-modern.integration.ts` and
+`technical-product-modern-upgrade.integration.ts` (replayed to
+`20261128390000_modern_base_core`, then upgraded). Same preflight and non-destructive
+rules as the base-core migration.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for every `id` column in the slice, with the same restart rule as the base-core migration. | Implemented and tested. Identity pilot result is recorded in the base-core section. |
+| Timestamps | Naive UTC. | `created_at`, `updated_at` and `ProductPricelistItem.start_date`/`end_date` are `timestamptz(6)`; values are read as UTC. `ProductSupplierInfo` `start_date`/`end_date` stay `date`. | Implemented and tested. |
+| Closed selections | ORM-only check. | CHECK added for `ModelMetadata.state`, `ModelFieldMetadata.state`, `ModelFieldMetadata.translate`, `ModelFieldMetadata.on_delete`, `ProductTemplate.type`, `ProductAttribute.create_variant`, `ProductAttribute.display_type`, `ProductPricelistItem.applied_on`, `ProductPricelistItem.base`, `ProductPricelistItem.compute_price`. | Implemented and tested. Each has no `selection_add` in `odoo-old/addons` (scanner output). |
+| Open selections left as strings | `ProductTemplate.service_tracking` is extended by `sale_project`, `event_product`, `repair` and others; `Attachment.attachment_type` by `cloud_storage`; `ModelFieldMetadata.field_type` (`ttype`) by `base_sparse_field`; `ModelFieldMetadata.index` has no static list. | No CHECK. | Evaluated, not adopted. Evidence: scanner output; `technical-product-modern.integration.ts` inserts an extended value into `service_tracking` and `attachment_type`. |
+| `ProductPricelistItem` dates | `date_start`/`date_end` are datetimes. | The rewrite columns are timestamps and become `timestamptz(6)`. The rewrite adds no range constraint. Odoo's `_check_date_range` rejects `date_start >= date_end` in the ORM (`product_pricelist_item.py:382`); that rule is not added. | Considered, not applied: not proven safe for existing data. |
+| Redundant indexes dropped | n/a | Dropped `ModelFieldMetadata_technical_model_name_idx` (prefix of the unique key `technical_model_name, name`), `ModelFieldSelection_field_id_idx` (prefix of `field_id, value`), `ProductTemplateAttributeValue_line_id_idx` (prefix of `line_id, value_id`), and `ProductUnit_barcode_idx` (partial copy of the unique `barcode` index). | Implemented; reads covered by the unique indexes keep their plan. No query-plan measurement was made. |
+| Foreign-key indexes added | n/a | Added `ProductCategory.company_id` and `ProductTemplate.currency_id`. | Implemented. |
+| `NOT NULL` and invariant checks | Nullable in Odoo. | Unchanged. | Considered, not applied (same reason as base core). |
+| `NULLS NOT DISTINCT` | n/a | No unique key in this slice changed. | Considered, not applied: NULL semantics of each Odoo unique definition in this slice were not re-verified; behavior is unchanged. |
 
 ## Approved target differences
 

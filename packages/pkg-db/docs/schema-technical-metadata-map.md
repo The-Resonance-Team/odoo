@@ -46,3 +46,11 @@ types. Integration tests verify canonical metadata relations, uniqueness, source
 checks, successful conversion, full rollback on rejected data, and the two-client
 lock race. They do not prove registry, import, authorization, or Odoo business
 behavior.
+
+## Modern rewrite (migration `20261128400000_modern_technical_product`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY` and timestamps are `timestamptz(6)`. CHECK
+constraints cover `ModelMetadata.state`, `ModelFieldMetadata.state`, `.translate` and
+`.on_delete`. `ModelFieldMetadata.field_type` stays open (`base_sparse_field` extends
+it). The redundant indexes `ModelFieldMetadata_technical_model_name_idx` and
+`ModelFieldSelection_field_id_idx` are dropped; the unique keys cover them. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".

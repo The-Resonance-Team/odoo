@@ -81,3 +81,14 @@ authorization, UOM conversion, price calculation, attachment handling,
 variant generation, and addon extensions are not implemented. The successful
 PostgreSQL tests verify storage, canonical relations, selected source
 constraints, and additive migration behavior, not Odoo business parity.
+
+## Modern rewrite (migration `20261128400000_modern_technical_product`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps, including
+`ProductPricelistItem.start_date` and `.end_date`, are `timestamptz(6)`. CHECK
+constraints cover `ProductTemplate.type`, `ProductAttribute.create_variant` and
+`.display_type`, and `ProductPricelistItem.applied_on`, `.base` and `.compute_price`.
+`ProductTemplate.service_tracking` stays open (extended by `sale_project` and other
+addons). Dropped redundant indexes: `ProductTemplateAttributeValue_line_id_idx` and
+`ProductUnit_barcode_idx`. Added: `ProductCategory.company_id`,
+`ProductTemplate.currency_id`. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".

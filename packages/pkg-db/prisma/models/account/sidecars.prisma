@@ -1,0 +1,221 @@
+// Sidecar for `digest_digest` columns declared by addon `account` (ADR 0006).
+model DigestDigestAccount {
+  digestDigestId         BigInt       @id @map("digest_digest_id")
+  digestDigest           DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiAccountTotalRevenue Boolean?     @map("kpi_account_total_revenue")
+}
+
+// Sidecar for `ir_act_report_xml` columns declared by addon `account` (ADR 0006).
+model ActionReportAccount {
+  actionId        BigInt       @id @map("action_id")
+  action          ActionReport @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  isInvoiceReport Boolean?     @map("is_invoice_report")
+}
+
+// Sidecar for `product_category` columns declared by addon `account` (ADR 0006).
+model ProductCategoryAccount {
+  productCategoryId                BigInt          @id @map("product_category_id")
+  productCategory                  ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyAccountExpenseCategId    Json?           @map("property_account_expense_categ_id")
+  propertyAccountIncomeCategId     Json?           @map("property_account_income_categ_id")
+  propertyCostMethod               Json?           @map("property_cost_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  propertyPriceDifferenceAccountId Json?           @map("property_price_difference_account_id")
+  propertyStockJournal             Json?           @map("property_stock_journal")
+  propertyStockValuationAccountId  Json?           @map("property_stock_valuation_account_id")
+  propertyValuation                Json?           @map("property_valuation") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `product_template` columns declared by addon `account` (ADR 0006).
+model ProductTemplateAccount {
+  productTemplateId        BigInt          @id @map("product_template_id")
+  productTemplate          ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyAccountExpenseId Json?           @map("property_account_expense_id")
+  propertyAccountIncomeId  Json?           @map("property_account_income_id")
+}
+
+// Sidecar for `res_company` columns declared by addon `account` (ADR 0006).
+model CompanyAccount {
+  companyId                                   BigInt            @id @map("company_id")
+  company                                     Company           @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountCashBasisBaseAccountId               BigInt?           @map("account_cash_basis_base_account_id")
+  accountCashBasisBaseAccount                 AccountAccount?   @relation("CompanyAccount_accountCashBasisBaseAccountId", fields: [accountCashBasisBaseAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountDefaultPosReceivableAccountId        BigInt?           @map("account_default_pos_receivable_account_id")
+  accountDefaultPosReceivableAccount          AccountAccount?   @relation("CompanyAccount_accountDefaultPosReceivableAccountId", fields: [accountDefaultPosReceivableAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountDiscountExpenseAllocationId          BigInt?           @map("account_discount_expense_allocation_id")
+  accountDiscountExpenseAllocation            AccountAccount?   @relation("CompanyAccount_accountDiscountExpenseAllocationId", fields: [accountDiscountExpenseAllocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountDiscountIncomeAllocationId           BigInt?           @map("account_discount_income_allocation_id")
+  accountDiscountIncomeAllocation             AccountAccount?   @relation("CompanyAccount_accountDiscountIncomeAllocationId", fields: [accountDiscountIncomeAllocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountFiscalCountryId                      BigInt?           @map("account_fiscal_country_id")
+  accountFiscalCountry                        Country?          @relation(fields: [accountFiscalCountryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountJournalEarlyPayDiscountGainAccountId BigInt?           @map("account_journal_early_pay_discount_gain_account_id")
+  accountJournalEarlyPayDiscountGainAccount   AccountAccount?   @relation("CompanyAccount_accountJournalEarlyPayDiscountGainAccountId", fields: [accountJournalEarlyPayDiscountGainAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountJournalEarlyPayDiscountLossAccountId BigInt?           @map("account_journal_early_pay_discount_loss_account_id")
+  accountJournalEarlyPayDiscountLossAccount   AccountAccount?   @relation("CompanyAccount_accountJournalEarlyPayDiscountLossAccountId", fields: [accountJournalEarlyPayDiscountLossAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountJournalSuspenseAccountId             BigInt?           @map("account_journal_suspense_account_id")
+  accountJournalSuspenseAccount               AccountAccount?   @relation("CompanyAccount_accountJournalSuspenseAccountId", fields: [accountJournalSuspenseAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountOpeningDate                          DateTime?         @db.Date @map("account_opening_date")
+  accountOpeningMoveId                        BigInt?           @map("account_opening_move_id")
+  accountOpeningMove                          AccountMove?      @relation(fields: [accountOpeningMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountPriceInclude                         String            @map("account_price_include") // closed selection, CHECK in the migration
+  accountStorno                               Boolean?          @map("account_storno")
+  accountUseCreditLimit                       Boolean?          @map("account_use_credit_limit")
+  angloSaxonAccounting                        Boolean?          @map("anglo_saxon_accounting")
+  automaticEntryDefaultJournalId              BigInt?           @map("automatic_entry_default_journal_id")
+  automaticEntryDefaultJournal                AccountJournal?   @relation("CompanyAccount_automaticEntryDefaultJournalId", fields: [automaticEntryDefaultJournalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  autopostBills                               Boolean?          @map("autopost_bills")
+  bankAccountCodePrefix                       String?           @map("bank_account_code_prefix")
+  batchPaymentSequenceId                      BigInt?           @map("batch_payment_sequence_id")
+  batchPaymentSequence                        RecordSequence?   @relation(fields: [batchPaymentSequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  cashAccountCodePrefix                       String?           @map("cash_account_code_prefix")
+  chartTemplate                               String?           @map("chart_template") // open selection (extended by selection_add, or values built in code): no CHECK
+  currencyExchangeJournalId                   BigInt?           @map("currency_exchange_journal_id")
+  currencyExchangeJournal                     AccountJournal?   @relation("CompanyAccount_currencyExchangeJournalId", fields: [currencyExchangeJournalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultCashDifferenceExpenseAccountId       BigInt?           @map("default_cash_difference_expense_account_id")
+  defaultCashDifferenceExpenseAccount         AccountAccount?   @relation("CompanyAccount_defaultCashDifferenceExpenseAccountId", fields: [defaultCashDifferenceExpenseAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultCashDifferenceIncomeAccountId        BigInt?           @map("default_cash_difference_income_account_id")
+  defaultCashDifferenceIncomeAccount          AccountAccount?   @relation("CompanyAccount_defaultCashDifferenceIncomeAccountId", fields: [defaultCashDifferenceIncomeAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  displayInvoiceAmountTotalWords              Boolean?          @map("display_invoice_amount_total_words")
+  displayInvoiceTaxCompanyCurrency            Boolean?          @map("display_invoice_tax_company_currency")
+  documentSequenceEditable                    Boolean?          @map("document_sequence_editable")
+  expectsChartOfAccounts                      Boolean?          @map("expects_chart_of_accounts")
+  expenseAccrualAccountId                     BigInt?           @map("expense_accrual_account_id")
+  expenseAccrualAccount                       AccountAccount?   @relation("CompanyAccount_expenseAccrualAccountId", fields: [expenseAccrualAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  expenseCurrencyExchangeAccountId            BigInt?           @map("expense_currency_exchange_account_id")
+  expenseCurrencyExchangeAccount              AccountAccount?   @relation("CompanyAccount_expenseCurrencyExchangeAccountId", fields: [expenseCurrencyExchangeAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fiscalyearLastDay                           Int               @map("fiscalyear_last_day")
+  fiscalyearLastMonth                         String            @map("fiscalyear_last_month") // open selection (extended by selection_add, or values built in code): no CHECK
+  fiscalyearLockDate                          DateTime?         @db.Date @map("fiscalyear_lock_date")
+  hardLockDate                                DateTime?         @db.Date @map("hard_lock_date")
+  incomeCurrencyExchangeAccountId             BigInt?           @map("income_currency_exchange_account_id")
+  incomeCurrencyExchangeAccount               AccountAccount?   @relation("CompanyAccount_incomeCurrencyExchangeAccountId", fields: [incomeCurrencyExchangeAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  incotermId                                  BigInt?           @map("incoterm_id")
+  incoterm                                    AccountIncoterms? @relation(fields: [incotermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  inventoryPeriod                             String            @map("inventory_period") // closed selection, CHECK in the migration
+  invoiceTerms                                Json?             @map("invoice_terms") // translated
+  invoiceTermsHtml                            Json?             @map("invoice_terms_html") // translated
+  linkQrCode                                  Boolean?          @map("link_qr_code")
+  priceDifferenceAccountId                    BigInt?           @map("price_difference_account_id")
+  priceDifferenceAccount                      AccountAccount?   @relation("CompanyAccount_priceDifferenceAccountId", fields: [priceDifferenceAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  purchaseLockDate                            DateTime?         @db.Date @map("purchase_lock_date")
+  qrCode                                      Boolean?          @map("qr_code")
+  quickEditMode                               String?           @map("quick_edit_mode") // closed selection, CHECK in the migration
+  quickEditModeEnabled                        Boolean?          @map("quick_edit_mode_enabled")
+  restrictiveAuditTrail                       Boolean?          @map("restrictive_audit_trail")
+  revenueAccrualAccountId                     BigInt?           @map("revenue_accrual_account_id")
+  revenueAccrualAccount                       AccountAccount?   @relation("CompanyAccount_revenueAccrualAccountId", fields: [revenueAccrualAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  saleLockDate                                DateTime?         @db.Date @map("sale_lock_date")
+  setToReviewDocuments                        Boolean?          @map("set_to_review_documents")
+  taxCalculationRoundingMethod                String?           @map("tax_calculation_rounding_method") // closed selection, CHECK in the migration
+  taxCashBasisJournalId                       BigInt?           @map("tax_cash_basis_journal_id")
+  taxCashBasisJournal                         AccountJournal?   @relation("CompanyAccount_taxCashBasisJournalId", fields: [taxCashBasisJournalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxExigibility                              Boolean?          @map("tax_exigibility")
+  taxLockDate                                 DateTime?         @db.Date @map("tax_lock_date")
+  termsType                                   String?           @map("terms_type") // closed selection, CHECK in the migration
+  transferAccountCodePrefix                   String?           @map("transfer_account_code_prefix")
+  transferAccountId                           BigInt?           @map("transfer_account_id")
+  transferAccount                             AccountAccount?   @relation("CompanyAccount_transferAccountId", fields: [transferAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  vatCheckVies                                Boolean?          @map("vat_check_vies")
+  vatDisabled                                 Boolean?          @map("vat_disabled")
+
+  @@index([accountCashBasisBaseAccountId])
+  @@index([accountDefaultPosReceivableAccountId])
+  @@index([accountDiscountExpenseAllocationId])
+  @@index([accountDiscountIncomeAllocationId])
+  @@index([accountFiscalCountryId])
+  @@index([accountJournalEarlyPayDiscountGainAccountId])
+  @@index([accountJournalEarlyPayDiscountLossAccountId])
+  @@index([accountJournalSuspenseAccountId])
+  @@index([accountOpeningMoveId])
+  @@index([automaticEntryDefaultJournalId])
+  @@index([batchPaymentSequenceId])
+  @@index([currencyExchangeJournalId])
+  @@index([defaultCashDifferenceExpenseAccountId])
+  @@index([defaultCashDifferenceIncomeAccountId])
+  @@index([expenseAccrualAccountId])
+  @@index([expenseCurrencyExchangeAccountId])
+  @@index([incomeCurrencyExchangeAccountId])
+  @@index([incotermId])
+  @@index([priceDifferenceAccountId])
+  @@index([revenueAccrualAccountId])
+  @@index([taxCashBasisJournalId])
+  @@index([transferAccountId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `account` (ADR 0006).
+model PartnerAccount {
+  partnerId                           BigInt        @id @map("partner_id")
+  partner                             Partner       @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  autopostBills                       String        @map("autopost_bills") // closed selection, CHECK in the migration
+  creditLimit                         Json?         @map("credit_limit")
+  customerRank                        Int?          @map("customer_rank")
+  ignoreAbnormalInvoiceAmount         Json?         @map("ignore_abnormal_invoice_amount")
+  ignoreAbnormalInvoiceDate           Json?         @map("ignore_abnormal_invoice_date")
+  invoiceEdiFormatStore               Json?         @map("invoice_edi_format_store")
+  invoiceSendingMethod                Json?         @map("invoice_sending_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  invoiceTemplatePdfReportId          BigInt?       @map("invoice_template_pdf_report_id")
+  invoiceTemplatePdfReport            ActionReport? @relation(fields: [invoiceTemplatePdfReportId], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  propertyAccountPayableId            Json?         @map("property_account_payable_id")
+  propertyAccountReceivableId         Json?         @map("property_account_receivable_id")
+  propertyInboundPaymentMethodLineId  Json?         @map("property_inbound_payment_method_line_id")
+  propertyOutboundPaymentMethodLineId Json?         @map("property_outbound_payment_method_line_id")
+  propertyPaymentTermId               Json?         @map("property_payment_term_id")
+  propertySupplierPaymentTermId       Json?         @map("property_supplier_payment_term_id")
+  qrCodeMethod                        Json?         @map("qr_code_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  supplierRank                        Int?          @map("supplier_rank")
+  trust                               Json?          // open selection (extended by selection_add, or values built in code): no CHECK
+
+  @@index([invoiceTemplatePdfReportId])
+}
+
+// Sidecar for `res_partner_bank` columns declared by addon `account` (ADR 0006).
+model PartnerBankAccountAccount {
+  partnerBankAccountId BigInt             @id @map("partner_bank_account_id")
+  partnerBankAccount   PartnerBankAccount @relation(fields: [partnerBankAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hasPhishingWarnings  Boolean?           @map("has_phishing_warnings")
+}
+
+// Sidecar for `account_analytic_applicability` columns declared by addon `account` (ADR 0006).
+model AccountAnalyticApplicabilityAccount {
+  accountAnalyticApplicabilityId BigInt                       @id @map("account_analytic_applicability_id")
+  accountAnalyticApplicability   AccountAnalyticApplicability @relation(fields: [accountAnalyticApplicabilityId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountPrefix                  String?                      @map("account_prefix")
+  productCategId                 BigInt?                      @map("product_categ_id")
+  productCateg                   ProductCategory?             @relation(fields: [productCategId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([productCategId])
+}
+
+// Sidecar for `account_analytic_distribution_model` columns declared by addon `account` (ADR 0006).
+model AccountAnalyticDistributionModelAccount {
+  accountAnalyticDistributionModelId BigInt                           @id @map("account_analytic_distribution_model_id")
+  accountAnalyticDistributionModel   AccountAnalyticDistributionModel @relation(fields: [accountAnalyticDistributionModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountPrefix                      String?                          @map("account_prefix")
+  productCategId                     BigInt?                          @map("product_categ_id")
+  productCateg                       ProductCategory?                 @relation(fields: [productCategId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId                          BigInt?                          @map("product_id")
+  product                            ProductVariant?                  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([productCategId])
+  @@index([productId])
+}
+
+// Sidecar for `account_analytic_line` columns declared by addon `account` (ADR 0006).
+model AccountAnalyticLineAccount {
+  accountAnalyticLineId BigInt              @id @map("account_analytic_line_id")
+  accountAnalyticLine   AccountAnalyticLine @relation(fields: [accountAnalyticLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  code                  String?
+  generalAccountId      BigInt?             @map("general_account_id")
+  generalAccount        AccountAccount?     @relation(fields: [generalAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  journalId             BigInt?             @map("journal_id")
+  journal               AccountJournal?     @relation(fields: [journalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  moveLineId            BigInt?             @map("move_line_id")
+  moveLine              AccountMoveLine?    @relation(fields: [moveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId             BigInt?             @map("product_id")
+  product               ProductVariant?     @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ref                   String?
+
+  @@index([generalAccountId])
+  @@index([journalId])
+  @@index([moveLineId])
+  @@index([productId])
+}

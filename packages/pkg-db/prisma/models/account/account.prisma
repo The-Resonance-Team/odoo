@@ -1,0 +1,1110 @@
+// `account.account` (table `account_account`).
+model AccountAccount {
+  id                                                       BigInt                       @id @default(autoincrement())
+  accountStockExpenseId                                    BigInt?                      @map("account_stock_expense_id")
+  accountStockExpense                                      AccountAccount?              @relation("AccountAccount_accountStockExpenseId", fields: [accountStockExpenseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountStockVariationId                                  BigInt?                      @map("account_stock_variation_id")
+  accountStockVariation                                    AccountAccount?              @relation("AccountAccount_accountStockVariationId", fields: [accountStockVariationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountType                                              String                       @map("account_type") // closed selection, CHECK in the migration
+  active                                                   Boolean?
+  codeStore                                                Json?                        @map("code_store")
+  currencyId                                               BigInt?                      @map("currency_id")
+  currency                                                 Currency?                    @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                                              Json?                         // translated
+  name                                                     Json                          // translated
+  nonTrade                                                 Boolean?                     @map("non_trade")
+  note                                                     String?
+  parentId                                                 BigInt?                      @map("parent_id")
+  parent                                                   AccountAccount?              @relation("AccountAccount_parentId", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  parentPath                                               String?                      @map("parent_path")
+  reconcile                                                Boolean?
+  createdAt                                                DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                                                DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  accountAccountAccountStockExpenses                       AccountAccount[]             @relation("AccountAccount_accountStockExpenseId")
+  accountAccountAccountStockVariations                     AccountAccount[]             @relation("AccountAccount_accountStockVariationId")
+  accountAccountParents                                    AccountAccount[]             @relation("AccountAccount_parentId")
+  accountJournalDefaultAccounts                            AccountJournal[]             @relation("AccountJournal_defaultAccountId")
+  accountJournalLossAccounts                               AccountJournal[]             @relation("AccountJournal_lossAccountId")
+  accountJournalNonDeductibleAccounts                      AccountJournal[]             @relation("AccountJournal_nonDeductibleAccountId")
+  accountJournalProfitAccounts                             AccountJournal[]             @relation("AccountJournal_profitAccountId")
+  accountJournalSuspenseAccounts                           AccountJournal[]             @relation("AccountJournal_suspenseAccountId")
+  accountMoveLines                                         AccountMoveLine[]
+  accountPaymentDestinationAccounts                        AccountPayment[]             @relation("AccountPayment_destinationAccountId")
+  accountPaymentOutstandingAccounts                        AccountPayment[]             @relation("AccountPayment_outstandingAccountId")
+  accountPaymentMethodLines                                AccountPaymentMethodLine[]
+  accountReconcileModelLines                               AccountReconcileModelLine[]
+  accountAccountTagLinks                                   AccountAccountTagLink[]
+  accountAccountCompanies                                  AccountAccountCompany[]
+  companyAccountAccountCashBasisBaseAccounts               CompanyAccount[]             @relation("CompanyAccount_accountCashBasisBaseAccountId")
+  companyAccountAccountDefaultPosReceivableAccounts        CompanyAccount[]             @relation("CompanyAccount_accountDefaultPosReceivableAccountId")
+  companyAccountAccountDiscountExpenseAllocations          CompanyAccount[]             @relation("CompanyAccount_accountDiscountExpenseAllocationId")
+  companyAccountAccountDiscountIncomeAllocations           CompanyAccount[]             @relation("CompanyAccount_accountDiscountIncomeAllocationId")
+  companyAccountAccountJournalEarlyPayDiscountGainAccounts CompanyAccount[]             @relation("CompanyAccount_accountJournalEarlyPayDiscountGainAccountId")
+  companyAccountAccountJournalEarlyPayDiscountLossAccounts CompanyAccount[]             @relation("CompanyAccount_accountJournalEarlyPayDiscountLossAccountId")
+  companyAccountAccountJournalSuspenseAccounts             CompanyAccount[]             @relation("CompanyAccount_accountJournalSuspenseAccountId")
+  companyAccountDefaultCashDifferenceExpenseAccounts       CompanyAccount[]             @relation("CompanyAccount_defaultCashDifferenceExpenseAccountId")
+  companyAccountDefaultCashDifferenceIncomeAccounts        CompanyAccount[]             @relation("CompanyAccount_defaultCashDifferenceIncomeAccountId")
+  companyAccountExpenseAccrualAccounts                     CompanyAccount[]             @relation("CompanyAccount_expenseAccrualAccountId")
+  companyAccountExpenseCurrencyExchangeAccounts            CompanyAccount[]             @relation("CompanyAccount_expenseCurrencyExchangeAccountId")
+  companyAccountIncomeCurrencyExchangeAccounts             CompanyAccount[]             @relation("CompanyAccount_incomeCurrencyExchangeAccountId")
+  companyAccountPriceDifferenceAccounts                    CompanyAccount[]             @relation("CompanyAccount_priceDifferenceAccountId")
+  companyAccountRevenueAccrualAccounts                     CompanyAccount[]             @relation("CompanyAccount_revenueAccrualAccountId")
+  companyAccountTransferAccounts                           CompanyAccount[]             @relation("CompanyAccount_transferAccountId")
+  accountAnalyticLineAccounts                              AccountAnalyticLineAccount[]
+
+  @@index([accountStockExpenseId])
+  @@index([accountStockVariationId])
+  @@index([accountType])
+  @@index([currencyId])
+  @@index([parentId])
+  @@index([parentPath])
+}
+
+// `account.account.tag` (table `account_account_tag`).
+model AccountAccountTag {
+  id                         BigInt                      @id @default(autoincrement())
+  active                     Boolean?
+  applicability              String                       // closed selection, CHECK in the migration
+  color                      Int?
+  countryId                  BigInt?                     @map("country_id")
+  country                    Country?                    @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                       Json                         // translated
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  accountAccountTagLinks     AccountAccountTagLink[]
+  accountMoveLineTags        AccountMoveLineTag[]
+  productTemplateAccountTags ProductTemplateAccountTag[]
+
+  @@unique([name, applicability, countryId], map: "account_account_tag__name_uniq")
+  @@index([countryId])
+}
+
+// `account.bank.statement` (table `account_bank_statement`).
+model AccountBankStatement {
+  id                              BigInt                           @id @default(autoincrement())
+  balanceEnd                      Decimal?                         @db.Decimal @map("balance_end")
+  balanceEndReal                  Decimal?                         @db.Decimal @map("balance_end_real")
+  balanceStart                    Decimal?                         @db.Decimal @map("balance_start")
+  companyId                       BigInt?                          @map("company_id")
+  company                         Company?                         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId                      BigInt?                          @map("currency_id")
+  currency                        Currency?                        @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date                            DateTime?                        @db.Date
+  firstLineIndex                  String?                          @map("first_line_index")
+  isComplete                      Boolean?                         @map("is_complete")
+  isStatementPosted               Boolean?                         @map("is_statement_posted")
+  journalId                       BigInt?                          @map("journal_id")
+  journal                         AccountJournal?                  @relation(fields: [journalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                            String?
+  reference                       String?
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  accountBankStatementLines       AccountBankStatementLine[]
+  accountMoveLines                AccountMoveLine[]
+  accountBankStatementAttachments AccountBankStatementAttachment[]
+
+  @@index([journalId, date(sort: Desc), id(sort: Desc)])
+  @@index([journalId, firstLineIndex])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([date])
+}
+
+// `account.bank.statement.line` (table `account_bank_statement_line`).
+model AccountBankStatementLine {
+  id                           BigInt                        @id @default(autoincrement())
+  accountNumber                String?                       @map("account_number")
+  amount                       Decimal?                      @db.Decimal
+  amountCurrency               Decimal?                      @db.Decimal @map("amount_currency")
+  amountResidual               Float?                        @map("amount_residual")
+  companyId                    BigInt                        @map("company_id")
+  company                      Company                       @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                   BigInt?                       @map("currency_id")
+  currency                     Currency?                     @relation("AccountBankStatementLine_currencyId", fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  foreignCurrencyId            BigInt?                       @map("foreign_currency_id")
+  foreignCurrency              Currency?                     @relation("AccountBankStatementLine_foreignCurrencyId", fields: [foreignCurrencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  internalIndex                String?                       @map("internal_index")
+  isReconciled                 Boolean?                      @map("is_reconciled")
+  journalId                    BigInt                        @map("journal_id")
+  journal                      AccountJournal                @relation(fields: [journalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  moveId                       BigInt                        @map("move_id")
+  move                         AccountMove                   @relation("AccountBankStatementLine_moveId", fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId                    BigInt?                       @map("partner_id")
+  partner                      Partner?                      @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerName                  String?                       @map("partner_name")
+  paymentRef                   String?                       @map("payment_ref")
+  sequence                     Int?
+  statementId                  BigInt?                       @map("statement_id")
+  statement                    AccountBankStatement?         @relation(fields: [statementId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  transactionDetails           Json?                         @map("transaction_details")
+  transactionType              String?                       @map("transaction_type")
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveStatementLines    AccountMove[]                 @relation("AccountMove_statementLineId")
+  accountMoveLines             AccountMoveLine[]
+  accountPaymentStatementLines AccountPaymentStatementLine[]
+
+  @@index([journalId, companyId, internalIndex], where: raw("is_reconciled IS NOT TRUE"), map: "account_bank_statement_line_unreconciled_idx")
+  @@index([journalId, companyId, internalIndex], where: raw("statement_id IS NULL"), map: "account_bank_statement_line_orphan_idx")
+  @@index([journalId, companyId, internalIndex], map: "account_bank_statement_line_main_idx")
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([foreignCurrencyId])
+  @@index([moveId])
+  @@index([partnerId])
+  @@index([partnerName])
+  @@index([statementId])
+}
+
+// `account.cash.rounding` (table `account_cash_rounding`).
+model AccountCashRounding {
+  id                                    BigInt                                 @id @default(autoincrement())
+  active                                Boolean?
+  companyId                             BigInt?                                @map("company_id")
+  company                               Company?                               @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lossAccountId                         Json?                                  @map("loss_account_id")
+  name                                  Json?                                   // translated
+  profitAccountId                       Json?                                  @map("profit_account_id")
+  rounding                              Float
+  roundingMethod                        String                                 @map("rounding_method") // closed selection, CHECK in the migration
+  sequence                              Int
+  strategy                              String                                  // closed selection, CHECK in the migration
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  accountMoves                          AccountMove[]
+  accountCashRoundingPaymentMethodLines AccountCashRoundingPaymentMethodLine[]
+  accountCashRoundingCurrencies         AccountCashRoundingCurrency[]
+  accountCashRoundingPartnerCategories  AccountCashRoundingPartnerCategory[]
+
+  @@index([companyId])
+}
+
+// `account.full.reconcile` (table `account_full_reconcile`).
+model AccountFullReconcile {
+  id                       BigInt                    @id @default(autoincrement())
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveLines         AccountMoveLine[]
+  accountPartialReconciles AccountPartialReconcile[]
+}
+
+// `account.incoterms` (table `account_incoterms`).
+model AccountIncoterms {
+  id              BigInt           @id @default(autoincrement())
+  active          Boolean?
+  code            String
+  name            Json              // translated
+  createdAt       DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  accountMoves    AccountMove[]
+  companyAccounts CompanyAccount[]
+}
+
+// `account.journal` (table `account_journal`).
+model AccountJournal {
+  id                                          BigInt                              @id @default(autoincrement())
+  active                                      Boolean?
+  bankAccountId                               BigInt?                             @map("bank_account_id")
+  bankAccount                                 PartnerBankAccount?                 @relation(fields: [bankAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  bankStatementsSource                        String?                             @map("bank_statements_source") // open selection (extended by selection_add, or values built in code): no CHECK
+  code                                        String
+  color                                       Int?
+  companyId                                   BigInt                              @map("company_id")
+  company                                     Company                             @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                                  BigInt?                             @map("currency_id")
+  currency                                    Currency?                           @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultAccountId                            BigInt?                             @map("default_account_id")
+  defaultAccount                              AccountAccount?                     @relation("AccountJournal_defaultAccountId", fields: [defaultAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  disableDashboardGraph                       Boolean?                            @map("disable_dashboard_graph")
+  incomingEinvoiceNotificationEmail           String?                             @map("incoming_einvoice_notification_email")
+  invoiceReferenceModel                       String                              @map("invoice_reference_model") // open selection (extended by selection_add, or values built in code): no CHECK
+  invoiceReferenceType                        String                              @map("invoice_reference_type") // closed selection, CHECK in the migration
+  invoiceTemplatePdfReportId                  BigInt?                             @map("invoice_template_pdf_report_id")
+  invoiceTemplatePdfReport                    ActionReport?                       @relation(fields: [invoiceTemplatePdfReportId], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  isSelfBilling                               Boolean?                            @map("is_self_billing")
+  journalGroupId                              BigInt?                             @map("journal_group_id")
+  journalGroup                                AccountJournalGroup?                @relation(fields: [journalGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lossAccountId                               BigInt?                             @map("loss_account_id")
+  lossAccount                                 AccountAccount?                     @relation("AccountJournal_lossAccountId", fields: [lossAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                        Json                                 // translated
+  nonDeductibleAccountId                      BigInt?                             @map("non_deductible_account_id")
+  nonDeductibleAccount                        AccountAccount?                     @relation("AccountJournal_nonDeductibleAccountId", fields: [nonDeductibleAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentSequence                             Boolean?                            @map("payment_sequence")
+  profitAccountId                             BigInt?                             @map("profit_account_id")
+  profitAccount                               AccountAccount?                     @relation("AccountJournal_profitAccountId", fields: [profitAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  refundSequence                              Boolean?                            @map("refund_sequence")
+  restrictModeHashTable                       Boolean?                            @map("restrict_mode_hash_table")
+  sequence                                    Int?
+  sequenceOverrideRegex                       String?                             @map("sequence_override_regex")
+  showOnDashboard                             Boolean?                            @map("show_on_dashboard")
+  suspenseAccountId                           BigInt?                             @map("suspense_account_id")
+  suspenseAccount                             AccountAccount?                     @relation("AccountJournal_suspenseAccountId", fields: [suspenseAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  type                                        String                               // closed selection, CHECK in the migration
+  createdAt                                   DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                                   DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  accountBankStatements                       AccountBankStatement[]
+  accountBankStatementLines                   AccountBankStatementLine[]
+  accountMoves                                AccountMove[]
+  accountMoveLines                            AccountMoveLine[]
+  accountPayments                             AccountPayment[]
+  accountPaymentMethodLines                   AccountPaymentMethodLine[]
+  accountJournalReconcileModels               AccountJournalReconcileModel[]
+  accountEdiFormatJournals                    AccountEdiFormatJournal[]
+  companyAccountAutomaticEntryDefaultJournals CompanyAccount[]                    @relation("CompanyAccount_automaticEntryDefaultJournalId")
+  companyAccountCurrencyExchangeJournals      CompanyAccount[]                    @relation("CompanyAccount_currencyExchangeJournalId")
+  companyAccountTaxCashBasisJournals          CompanyAccount[]                    @relation("CompanyAccount_taxCashBasisJournalId")
+  accountAnalyticLineAccounts                 AccountAnalyticLineAccount[]
+  accountJournalAccountCheckPrinting          AccountJournalAccountCheckPrinting?
+  accountJournalAccountDebitNote              AccountJournalAccountDebitNote?
+
+  @@unique([companyId, code], map: "account_journal__code_company_uniq")
+  @@index([bankAccountId])
+  @@index([currencyId])
+  @@index([defaultAccountId])
+  @@index([invoiceTemplatePdfReportId])
+  @@index([journalGroupId])
+  @@index([lossAccountId])
+  @@index([nonDeductibleAccountId])
+  @@index([profitAccountId])
+  @@index([suspenseAccountId])
+}
+
+// `account.journal.group` (table `account_journal_group`).
+model AccountJournalGroup {
+  id              BigInt           @id @default(autoincrement())
+  name            Json              // translated
+  sequence        Int?
+  createdAt       DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  accountJournals AccountJournal[]
+
+  @@unique([name], map: "account_journal_group__uniq_name")
+}
+
+// `account.lock_exception` (table `account_lock_exception`).
+model AccountLockException {
+  id              BigInt    @id @default(autoincrement())
+  active          Boolean?
+  companyId       BigInt    @map("company_id")
+  company         Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyLockDate DateTime? @db.Date @map("company_lock_date")
+  endDatetime     DateTime? @db.Timestamptz(6) @map("end_datetime")
+  lockDate        DateTime? @db.Date @map("lock_date")
+  lockDateField   String    @map("lock_date_field") // closed selection, CHECK in the migration
+  reason          String?
+  userId          BigInt?   @map("user_id")
+  user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([companyId, userId, endDatetime], where: raw("active IS TRUE"))
+  @@index([userId])
+}
+
+// `account.move` (table `account_move`).
+model AccountMove {
+  id                                           BigInt                        @id @default(autoincrement())
+  alwaysTaxExigible                            Boolean?                      @map("always_tax_exigible")
+  amountResidual                               Decimal?                      @db.Decimal @map("amount_residual")
+  amountResidualSigned                         Decimal?                      @db.Decimal @map("amount_residual_signed")
+  amountTax                                    Decimal?                      @db.Decimal @map("amount_tax")
+  amountTaxSigned                              Decimal?                      @db.Decimal @map("amount_tax_signed")
+  amountTotal                                  Decimal?                      @db.Decimal @map("amount_total")
+  amountTotalInCurrencySigned                  Decimal?                      @db.Decimal @map("amount_total_in_currency_signed")
+  amountTotalSigned                            Decimal?                      @db.Decimal @map("amount_total_signed")
+  amountUntaxed                                Decimal?                      @db.Decimal @map("amount_untaxed")
+  amountUntaxedInCurrencySigned                Decimal?                      @db.Decimal @map("amount_untaxed_in_currency_signed")
+  amountUntaxedSigned                          Decimal?                      @db.Decimal @map("amount_untaxed_signed")
+  autoPost                                     String                        @map("auto_post") // closed selection, CHECK in the migration
+  autoPostOriginId                             BigInt?                       @map("auto_post_origin_id")
+  autoPostOrigin                               AccountMove?                  @relation("AccountMove_autoPostOriginId", fields: [autoPostOriginId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  autoPostUntil                                DateTime?                     @db.Date @map("auto_post_until")
+  commercialPartnerId                          BigInt?                       @map("commercial_partner_id")
+  commercialPartner                            Partner?                      @relation("AccountMove_commercialPartnerId", fields: [commercialPartnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId                                    BigInt?                       @map("company_id")
+  company                                      Company?                      @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId                                   BigInt                        @map("currency_id")
+  currency                                     Currency                      @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date                                         DateTime                      @db.Date
+  deliveryDate                                 DateTime?                     @db.Date @map("delivery_date")
+  documentTaxMode                              String?                       @map("document_tax_mode") // closed selection, CHECK in the migration
+  importSourceAttachmentId                     BigInt?                       @map("import_source_attachment_id")
+  importSourceAttachment                       Attachment?                   @relation(fields: [importSourceAttachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  inalterableHash                              String?                       @map("inalterable_hash")
+  incotermLocation                             String?                       @map("incoterm_location")
+  inventoryClosing                             Boolean?                      @map("inventory_closing")
+  invoiceCashRoundingId                        BigInt?                       @map("invoice_cash_rounding_id")
+  invoiceCashRounding                          AccountCashRounding?          @relation(fields: [invoiceCashRoundingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  invoiceCurrencyRate                          Decimal?                      @db.Decimal @map("invoice_currency_rate")
+  invoiceDate                                  DateTime?                     @db.Date @map("invoice_date")
+  invoiceDateDue                               DateTime?                     @db.Date @map("invoice_date_due")
+  invoiceIncotermId                            BigInt?                       @map("invoice_incoterm_id")
+  invoiceIncoterm                              AccountIncoterms?             @relation(fields: [invoiceIncotermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  invoiceOrigin                                String?                       @map("invoice_origin")
+  invoicePartnerDisplayName                    String?                       @map("invoice_partner_display_name")
+  invoicePaymentTermId                         BigInt?                       @map("invoice_payment_term_id")
+  invoicePaymentTerm                           AccountPaymentTerm?           @relation(fields: [invoicePaymentTermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  invoiceSourceEmail                           String?                       @map("invoice_source_email")
+  invoiceUserId                                BigInt?                       @map("invoice_user_id")
+  invoiceUser                                  User?                         @relation(fields: [invoiceUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isManuallyModified                           Boolean?                      @map("is_manually_modified")
+  isMoveSent                                   Boolean?                      @map("is_move_sent")
+  journalId                                    BigInt                        @map("journal_id")
+  journal                                      AccountJournal                @relation(fields: [journalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  madeSequenceGap                              Boolean?                      @map("made_sequence_gap")
+  moveType                                     String                        @map("move_type") // closed selection, CHECK in the migration
+  name                                         String?
+  narration                                    Json?                          // translated
+  originPaymentId                              BigInt?                       @map("origin_payment_id")
+  originPayment                                AccountPayment?               @relation("AccountMove_originPaymentId", fields: [originPaymentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerBankId                                BigInt?                       @map("partner_bank_id")
+  partnerBank                                  PartnerBankAccount?           @relation(fields: [partnerBankId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerId                                    BigInt?                       @map("partner_id")
+  partner                                      Partner?                      @relation("AccountMove_partnerId", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerShippingId                            BigInt?                       @map("partner_shipping_id")
+  partnerShipping                              Partner?                      @relation("AccountMove_partnerShippingId", fields: [partnerShippingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentReference                             String?                       @map("payment_reference")
+  paymentState                                 String?                       @map("payment_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  postedBefore                                 Boolean?                      @map("posted_before")
+  preferredPaymentMethodLineId                 BigInt?                       @map("preferred_payment_method_line_id")
+  preferredPaymentMethodLine                   AccountPaymentMethodLine?     @relation(fields: [preferredPaymentMethodLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  qrCodeMethod                                 String?                       @map("qr_code_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  quickEditTotalAmount                         Decimal?                      @db.Decimal @map("quick_edit_total_amount")
+  ref                                          String?
+  reversedEntryId                              BigInt?                       @map("reversed_entry_id")
+  reversedEntry                                AccountMove?                  @relation("AccountMove_reversedEntryId", fields: [reversedEntryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reviewState                                  String                        @map("review_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  secureSequenceNumber                         Int?                          @map("secure_sequence_number")
+  sendingData                                  Json?                         @map("sending_data")
+  state                                        String                         // closed selection, CHECK in the migration
+  statementLineId                              BigInt?                       @map("statement_line_id")
+  statementLine                                AccountBankStatementLine?     @relation("AccountMove_statementLineId", fields: [statementLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxCashBasisOriginMoveId                     BigInt?                       @map("tax_cash_basis_origin_move_id")
+  taxCashBasisOriginMove                       AccountMove?                  @relation("AccountMove_taxCashBasisOriginMoveId", fields: [taxCashBasisOriginMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxCashBasisRecId                            BigInt?                       @map("tax_cash_basis_rec_id")
+  taxCashBasisRec                              AccountPartialReconcile?      @relation("AccountMove_taxCashBasisRecId", fields: [taxCashBasisRecId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxableSupplyDate                            DateTime?                     @db.Date @map("taxable_supply_date")
+  sequenceNumber                               Int?                          @map("sequence_number")
+  sequencePrefix                               String?                       @map("sequence_prefix")
+  createdAt                                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  accountBankStatementLineMoves                AccountBankStatementLine[]    @relation("AccountBankStatementLine_moveId")
+  accountMoveAutoPostOrigins                   AccountMove[]                 @relation("AccountMove_autoPostOriginId")
+  accountMoveReversedEntries                   AccountMove[]                 @relation("AccountMove_reversedEntryId")
+  accountMoveTaxCashBasisOriginMoves           AccountMove[]                 @relation("AccountMove_taxCashBasisOriginMoveId")
+  accountMoveLines                             AccountMoveLine[]
+  accountPartialReconcileExchangeMoves         AccountPartialReconcile[]     @relation("AccountPartialReconcile_exchangeMoveId")
+  accountPaymentMoves                          AccountPayment[]              @relation("AccountPayment_moveId")
+  accountEdiDocuments                          AccountEdiDocument[]
+  accountMovePaymentLinks                      AccountMovePaymentLink[]
+  accountMoveAdjustingEntryMoves               AccountMoveAdjustingEntry[]   @relation("AccountMoveAdjustingEntry_moveId")
+  accountMoveAdjustingEntryAdjustingEntryMoves AccountMoveAdjustingEntry[]   @relation("AccountMoveAdjustingEntry_adjustingEntryMoveId")
+  accountInvoiceTransactions                   AccountInvoiceTransaction[]
+  companyAccounts                              CompanyAccount[]
+  accountMoveAccountDebitNoteDebitOrigins      AccountMoveAccountDebitNote[] @relation("AccountMoveAccountDebitNote_debitOriginId")
+  accountMoveAccountDebitNote                  AccountMoveAccountDebitNote?  @relation("AccountMoveAccountDebitNote_accountMoveId")
+  accountMoveAccountEdi                        AccountMoveAccountEdi?
+  accountMoveAccountEdiUblCii                  AccountMoveAccountEdiUblCii?
+
+  @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
+  @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
+  @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
+  @@index([journalId, date], map: "account_move_journal_id_date_idx")
+  @@index([journalId, companyId, date], map: "account_move_journal_id_company_id_idx")
+  @@index([journalId, state, paymentState, moveType, date], where: raw("made_sequence_gap IS TRUE"), map: "account_move_made_gaps")
+  @@index([ref], where: raw("move_type = ANY (ARRAY['in_invoice'::text, 'in_refund'::text, 'in_receipt'::text])"), map: "account_move_duplicate_bills_idx")
+  @@index([autoPostOriginId])
+  @@index([commercialPartnerId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([date])
+  @@index([importSourceAttachmentId])
+  @@index([inalterableHash])
+  @@index([invoiceCashRoundingId])
+  @@index([invoiceDate])
+  @@index([invoiceDateDue])
+  @@index([invoiceIncotermId])
+  @@index([invoicePaymentTermId])
+  @@index([invoiceUserId])
+  @@index([moveType])
+  @@index([originPaymentId])
+  @@index([partnerBankId])
+  @@index([partnerId])
+  @@index([partnerShippingId])
+  @@index([preferredPaymentMethodLineId])
+  @@index([reversedEntryId])
+  @@index([secureSequenceNumber])
+  @@index([statementLineId])
+  @@index([taxCashBasisOriginMoveId])
+  @@index([taxCashBasisRecId])
+}
+
+// `account.move.line` (table `account_move_line`).
+model AccountMoveLine {
+  id                                 BigInt                       @id @default(autoincrement())
+  accountId                          BigInt?                      @map("account_id")
+  account                            AccountAccount?              @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  amountCurrency                     Decimal?                     @db.Decimal @map("amount_currency")
+  amountResidual                     Decimal?                     @db.Decimal @map("amount_residual")
+  amountResidualCurrency             Decimal?                     @db.Decimal @map("amount_residual_currency")
+  analyticDistribution               Json?                        @map("analytic_distribution")
+  balance                            Decimal?                     @db.Decimal
+  cogsOriginId                       BigInt?                      @map("cogs_origin_id")
+  cogsOrigin                         AccountMoveLine?             @relation("AccountMoveLine_cogsOriginId", fields: [cogsOriginId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  collapseComposition                Boolean?                     @map("collapse_composition")
+  collapsePrices                     Boolean?                     @map("collapse_prices")
+  companyCurrencyId                  BigInt?                      @map("company_currency_id")
+  companyCurrency                    Currency?                    @relation("AccountMoveLine_companyCurrencyId", fields: [companyCurrencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                          BigInt?                      @map("company_id")
+  company                            Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  credit                             Decimal?                     @db.Decimal
+  currencyId                         BigInt                       @map("currency_id")
+  currency                           Currency                     @relation("AccountMoveLine_currencyId", fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date                               DateTime?                    @db.Date
+  dateMaturity                       DateTime?                    @db.Date @map("date_maturity")
+  debit                              Decimal?                     @db.Decimal
+  deductiblePercentage               Float?                       @map("deductible_percentage")
+  discount                           Decimal?                     @db.Decimal
+  discountAmountCurrency             Decimal?                     @db.Decimal @map("discount_amount_currency")
+  discountBalance                    Decimal?                     @db.Decimal @map("discount_balance")
+  discountDate                       DateTime?                    @db.Date @map("discount_date")
+  displayType                        String                       @map("display_type") // closed selection, CHECK in the migration
+  extraTaxData                       Json?                        @map("extra_tax_data")
+  fullReconcileId                    BigInt?                      @map("full_reconcile_id")
+  fullReconcile                      AccountFullReconcile?        @relation(fields: [fullReconcileId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  invoiceDate                        DateTime?                    @db.Date @map("invoice_date")
+  isImported                         Boolean?                     @map("is_imported")
+  isStorno                           Boolean?                     @map("is_storno")
+  journalId                          BigInt?                      @map("journal_id")
+  journal                            AccountJournal?              @relation(fields: [journalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  matchingNumber                     String?                      @map("matching_number")
+  moveId                             BigInt                       @map("move_id")
+  move                               AccountMove                  @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moveName                           String?                      @map("move_name")
+  name                               String?
+  noFollowup                         Boolean?                     @map("no_followup")
+  parentState                        String?                      @map("parent_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  partnerId                          BigInt?                      @map("partner_id")
+  partner                            Partner?                     @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  paymentId                          BigInt?                      @map("payment_id")
+  payment                            AccountPayment?              @relation(fields: [paymentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priceSubtotal                      Decimal?                     @db.Decimal @map("price_subtotal")
+  priceTotal                         Decimal?                     @db.Decimal @map("price_total")
+  priceUnit                          Decimal?                     @db.Decimal @map("price_unit")
+  productId                          BigInt?                      @map("product_id")
+  product                            ProductVariant?              @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productUomId                       BigInt?                      @map("product_uom_id")
+  productUom                         UnitOfMeasure?               @relation(fields: [productUomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  quantity                           Decimal?                     @db.Decimal
+  reconcileModelId                   BigInt?                      @map("reconcile_model_id")
+  reconcileModel                     AccountReconcileModel?       @relation(fields: [reconcileModelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reconciled                         Boolean?
+  ref                                String?
+  sequence                           Int?
+  statementId                        BigInt?                      @map("statement_id")
+  statement                          AccountBankStatement?        @relation(fields: [statementId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  statementLineId                    BigInt?                      @map("statement_line_id")
+  statementLine                      AccountBankStatementLine?    @relation(fields: [statementLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxBaseAmount                      Decimal?                     @db.Decimal @map("tax_base_amount")
+  createdAt                          DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveLineCogsOrigins         AccountMoveLine[]            @relation("AccountMoveLine_cogsOriginId")
+  accountPartialReconcileCreditMoves AccountPartialReconcile[]    @relation("AccountPartialReconcile_creditMoveId")
+  accountPartialReconcileDebitMoves  AccountPartialReconcile[]    @relation("AccountPartialReconcile_debitMoveId")
+  accountMoveLineTags                AccountMoveLineTag[]
+  accountAnalyticLineAccounts        AccountAnalyticLineAccount[]
+
+  @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
+  @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
+  @@index([accountId, partnerId], where: raw("reconciled IS NOT TRUE"), map: "account_move_line_unreconciled_index")
+  @@index([journalId], where: raw("amount_residual < 0"), map: "account_move_line_journal_id_neg_amnt_residual_idx")
+  @@index([accountId, date], map: "account_move_line_account_id_date_idx")
+  @@index([cogsOriginId])
+  @@index([companyCurrencyId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([dateMaturity])
+  @@index([fullReconcileId])
+  @@index([matchingNumber])
+  @@index([moveId])
+  @@index([moveName])
+  @@index([paymentId])
+  @@index([productId])
+  @@index([productUomId])
+  @@index([reconcileModelId])
+  @@index([statementId])
+  @@index([statementLineId])
+}
+
+// `account.partial.reconcile` (table `account_partial_reconcile`).
+model AccountPartialReconcile {
+  id                          BigInt                @id @default(autoincrement())
+  amount                      Decimal?              @db.Decimal
+  companyId                   BigInt?               @map("company_id")
+  company                     Company?              @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  creditAmountCurrency        Decimal?              @db.Decimal @map("credit_amount_currency")
+  creditCurrencyId            BigInt?               @map("credit_currency_id")
+  creditCurrency              Currency?             @relation("AccountPartialReconcile_creditCurrencyId", fields: [creditCurrencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  creditMoveId                BigInt                @map("credit_move_id")
+  creditMove                  AccountMoveLine       @relation("AccountPartialReconcile_creditMoveId", fields: [creditMoveId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  debitAmountCurrency         Decimal?              @db.Decimal @map("debit_amount_currency")
+  debitCurrencyId             BigInt?               @map("debit_currency_id")
+  debitCurrency               Currency?             @relation("AccountPartialReconcile_debitCurrencyId", fields: [debitCurrencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  debitMoveId                 BigInt                @map("debit_move_id")
+  debitMove                   AccountMoveLine       @relation("AccountPartialReconcile_debitMoveId", fields: [debitMoveId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  draftCabaMoveVals           Json?                 @map("draft_caba_move_vals")
+  exchangeMoveId              BigInt?               @map("exchange_move_id")
+  exchangeMove                AccountMove?          @relation("AccountPartialReconcile_exchangeMoveId", fields: [exchangeMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fullReconcileId             BigInt?               @map("full_reconcile_id")
+  fullReconcile               AccountFullReconcile? @relation(fields: [fullReconcileId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  maxDate                     DateTime?             @db.Date @map("max_date")
+  createdAt                   DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveTaxCashBasisRecs AccountMove[]         @relation("AccountMove_taxCashBasisRecId")
+
+  @@index([companyId])
+  @@index([creditCurrencyId])
+  @@index([creditMoveId])
+  @@index([debitCurrencyId])
+  @@index([debitMoveId])
+  @@index([exchangeMoveId])
+  @@index([fullReconcileId])
+}
+
+// `account.payment` (table `account_payment`).
+model AccountPayment {
+  id                                           BigInt                              @id @default(autoincrement())
+  amount                                       Decimal?                            @db.Decimal
+  amountCompanyCurrencySigned                  Decimal?                            @db.Decimal @map("amount_company_currency_signed")
+  commercialPartnerId                          BigInt?                             @map("commercial_partner_id")
+  commercialPartner                            Partner?                            @relation("AccountPayment_commercialPartnerId", fields: [commercialPartnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId                                    BigInt                              @map("company_id")
+  company                                      Company                             @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                                   BigInt?                             @map("currency_id")
+  currency                                     Currency?                           @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date                                         DateTime                            @db.Date
+  destinationAccountId                         BigInt?                             @map("destination_account_id")
+  destinationAccount                           AccountAccount?                     @relation("AccountPayment_destinationAccountId", fields: [destinationAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isMatched                                    Boolean?                            @map("is_matched")
+  isReconciled                                 Boolean?                            @map("is_reconciled")
+  isSent                                       Boolean?                            @map("is_sent")
+  journalId                                    BigInt                              @map("journal_id")
+  journal                                      AccountJournal                      @relation(fields: [journalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  memo                                         String?
+  moveId                                       BigInt?                             @map("move_id")
+  move                                         AccountMove?                        @relation("AccountPayment_moveId", fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                         String?
+  outstandingAccountId                         BigInt?                             @map("outstanding_account_id")
+  outstandingAccount                           AccountAccount?                     @relation("AccountPayment_outstandingAccountId", fields: [outstandingAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pairedInternalTransferPaymentId              BigInt?                             @map("paired_internal_transfer_payment_id")
+  pairedInternalTransferPayment                AccountPayment?                     @relation("AccountPayment_pairedInternalTransferPaymentId", fields: [pairedInternalTransferPaymentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerBankId                                BigInt?                             @map("partner_bank_id")
+  partnerBank                                  PartnerBankAccount?                 @relation("AccountPayment_partnerBankId", fields: [partnerBankId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerId                                    BigInt?                             @map("partner_id")
+  partner                                      Partner?                            @relation("AccountPayment_partnerId", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerType                                  String                              @map("partner_type") // closed selection, CHECK in the migration
+  paymentMethodId                              BigInt?                             @map("payment_method_id")
+  paymentMethod                                AccountPaymentMethod?               @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentMethodLineId                          BigInt?                             @map("payment_method_line_id")
+  paymentMethodLine                            AccountPaymentMethodLine?           @relation(fields: [paymentMethodLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentReference                             String?                             @map("payment_reference")
+  paymentType                                  String                              @map("payment_type") // closed selection, CHECK in the migration
+  returnPartnerBankId                          BigInt?                             @map("return_partner_bank_id")
+  returnPartnerBank                            PartnerBankAccount?                 @relation("AccountPayment_returnPartnerBankId", fields: [returnPartnerBankId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  state                                        String                               // closed selection, CHECK in the migration
+  transactionUuid                              String?                             @map("transaction_uuid")
+  createdAt                                    DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                                    DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveOriginPayments                    AccountMove[]                       @relation("AccountMove_originPaymentId")
+  accountMoveLines                             AccountMoveLine[]
+  accountPaymentPairedInternalTransferPayments AccountPayment[]                    @relation("AccountPayment_pairedInternalTransferPaymentId")
+  accountMovePaymentLinks                      AccountMovePaymentLink[]
+  accountPaymentStatementLines                 AccountPaymentStatementLine[]
+  paymentTransactionAccountPayments            PaymentTransactionAccountPayment[]
+  accountPaymentAccountCheckPrinting           AccountPaymentAccountCheckPrinting?
+  accountPaymentAccountPaymentSourcePayments   AccountPaymentAccountPayment[]      @relation("AccountPaymentAccountPayment_sourcePaymentId")
+  accountPaymentAccountPayment                 AccountPaymentAccountPayment?       @relation("AccountPaymentAccountPayment_accountPaymentId")
+
+  @@index([journalId, companyId], map: "account_payment_journal_id_company_id_idx")
+  @@index([journalId, companyId], where: raw("is_matched IS NOT TRUE"), map: "account_payment_unmatched_idx")
+  @@index([commercialPartnerId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([destinationAccountId])
+  @@index([moveId])
+  @@index([outstandingAccountId])
+  @@index([pairedInternalTransferPaymentId])
+  @@index([partnerBankId])
+  @@index([partnerId])
+  @@index([paymentMethodId])
+  @@index([paymentMethodLineId])
+  @@index([returnPartnerBankId])
+  @@index([transactionUuid])
+}
+
+// `account.payment.method` (table `account_payment_method`).
+model AccountPaymentMethod {
+  id                        BigInt                     @id @default(autoincrement())
+  code                      String
+  name                      Json                        // translated
+  paymentType               String                     @map("payment_type") // closed selection, CHECK in the migration
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  accountPayments           AccountPayment[]
+  accountPaymentMethodLines AccountPaymentMethodLine[]
+
+  @@unique([code, paymentType], map: "account_payment_method__name_code_unique")
+}
+
+// `account.payment.method.line` (table `account_payment_method_line`).
+model AccountPaymentMethodLine {
+  id                                     BigInt                                  @id @default(autoincrement())
+  journalId                              BigInt?                                 @map("journal_id")
+  journal                                AccountJournal?                         @relation(fields: [journalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                   String?
+  paymentAccountId                       BigInt?                                 @map("payment_account_id")
+  paymentAccount                         AccountAccount?                         @relation(fields: [paymentAccountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  paymentMethodId                        BigInt                                  @map("payment_method_id")
+  paymentMethod                          AccountPaymentMethod                    @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequence                               Int?
+  createdAt                              DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                              DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  accountMoves                           AccountMove[]
+  accountPayments                        AccountPayment[]
+  accountCashRoundingPaymentMethodLines  AccountCashRoundingPaymentMethodLine[]
+  accountPaymentMethodLineAccountPayment AccountPaymentMethodLineAccountPayment?
+
+  @@index([journalId])
+  @@index([paymentAccountId])
+  @@index([paymentMethodId])
+}
+
+// `account.payment.term` (table `account_payment_term`).
+model AccountPaymentTerm {
+  id                          BigInt                   @id @default(autoincrement())
+  active                      Boolean?
+  companyId                   BigInt?                  @map("company_id")
+  company                     Company?                 @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  discountDays                Int?                     @map("discount_days")
+  discountPercentage          Float?                   @map("discount_percentage")
+  displayOnInvoice            Boolean?                 @map("display_on_invoice")
+  earlyDiscount               Boolean?                 @map("early_discount")
+  earlyPayDiscountComputation String?                  @map("early_pay_discount_computation") // closed selection, CHECK in the migration
+  name                        Json                      // translated
+  note                        Json?                     // translated
+  sequence                    Int
+  createdAt                   DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  accountMoves                AccountMove[]
+  accountPaymentTermLines     AccountPaymentTermLine[]
+
+  @@index([companyId])
+}
+
+// `account.payment.term.line` (table `account_payment_term_line`).
+model AccountPaymentTermLine {
+  id            BigInt             @id @default(autoincrement())
+  daysNextMonth String?            @map("days_next_month")
+  delayType     String             @map("delay_type") // closed selection, CHECK in the migration
+  nbDays        Int?               @map("nb_days")
+  paymentId     BigInt             @map("payment_id")
+  payment       AccountPaymentTerm @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  value         String              // closed selection, CHECK in the migration
+  valueAmount   Decimal?           @db.Decimal @map("value_amount")
+  createdAt     DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([paymentId])
+}
+
+// `account.reconcile.model` (table `account_reconcile_model`).
+model AccountReconcileModel {
+  id                            BigInt                         @id @default(autoincrement())
+  active                        Boolean?
+  canBeProposed                 Boolean?                       @map("can_be_proposed")
+  companyId                     BigInt                         @map("company_id")
+  company                       Company                        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  mappedPartnerId               BigInt?                        @map("mapped_partner_id")
+  mappedPartner                 Partner?                       @relation(fields: [mappedPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  matchAmount                   String?                        @map("match_amount") // closed selection, CHECK in the migration
+  matchAmountMax                Float?                         @map("match_amount_max")
+  matchAmountMin                Float?                         @map("match_amount_min")
+  matchLabel                    String?                        @map("match_label") // closed selection, CHECK in the migration
+  matchLabelParam               String?                        @map("match_label_param")
+  matchingOrder                 String                         @map("matching_order") // closed selection, CHECK in the migration
+  name                          Json                            // translated
+  nextActivityTypeId            BigInt?                        @map("next_activity_type_id")
+  nextActivityType              MailActivityType?              @relation(fields: [nextActivityTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentTolerance              Float                          @map("payment_tolerance")
+  paymentToleranceType          String                         @map("payment_tolerance_type") // closed selection, CHECK in the migration
+  ruleType                      String?                        @map("rule_type") // closed selection, CHECK in the migration
+  sequence                      Int
+  trigger                       String                          // closed selection, CHECK in the migration
+  createdAt                     DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                      @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveLines              AccountMoveLine[]
+  accountReconcileModelLines    AccountReconcileModelLine[]
+  accountJournalReconcileModels AccountJournalReconcileModel[]
+  accountReconcileModelPartners AccountReconcileModelPartner[]
+
+  @@index([companyId])
+  @@index([mappedPartnerId])
+  @@index([nextActivityTypeId])
+}
+
+// `account.reconcile.model.line` (table `account_reconcile_model_line`).
+model AccountReconcileModelLine {
+  id                   BigInt                 @id @default(autoincrement())
+  accountId            BigInt?                @map("account_id")
+  account              AccountAccount?        @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  amount               Float?
+  amountString         String                 @map("amount_string")
+  amountType           String                 @map("amount_type") // closed selection, CHECK in the migration
+  companyId            BigInt?                @map("company_id")
+  company              Company?               @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  label                Json?                   // translated
+  modelId              BigInt?                @map("model_id")
+  model                AccountReconcileModel? @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId            BigInt?                @map("partner_id")
+  partner              Partner?               @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence             Int
+  analyticDistribution Json?                  @map("analytic_distribution")
+  createdAt            DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  @@index([accountId])
+  @@index([companyId])
+  @@index([modelId])
+  @@index([partnerId])
+}
+
+// `account.report` (table `account_report`).
+model AccountReport {
+  id                              BigInt                 @id @default(autoincrement())
+  activeFallback                  Boolean?               @map("active_fallback")
+  activeSelection                 Json?                  @map("active_selection") // open selection (extended by selection_add, or values built in code): no CHECK
+  allowForeignVat                 Boolean?               @map("allow_foreign_vat")
+  availabilityCondition           String?                @map("availability_condition") // closed selection, CHECK in the migration
+  chartTemplate                   String?                @map("chart_template") // open selection (extended by selection_add, or values built in code): no CHECK
+  countryId                       BigInt?                @map("country_id")
+  country                         Country?               @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyTranslation             String?                @map("currency_translation") // closed selection, CHECK in the migration
+  defaultOpeningDateFilter        String?                @map("default_opening_date_filter") // closed selection, CHECK in the migration
+  enableSnapshots                 Boolean?               @map("enable_snapshots")
+  filterAccountType               String?                @map("filter_account_type") // closed selection, CHECK in the migration
+  filterAmlIrFilters              Boolean?               @map("filter_aml_ir_filters")
+  filterBudgets                   Boolean?               @map("filter_budgets")
+  filterDateRange                 Boolean?               @map("filter_date_range")
+  filterGrowthComparison          Boolean?               @map("filter_growth_comparison")
+  filterHide0Lines                String?                @map("filter_hide0_lines") // closed selection, CHECK in the migration
+  filterHierarchy                 String?                @map("filter_hierarchy") // closed selection, CHECK in the migration
+  filterJournals                  Boolean?               @map("filter_journals")
+  filterLineComparison            Boolean?               @map("filter_line_comparison")
+  filterMultiCompany              String?                @map("filter_multi_company") // closed selection, CHECK in the migration
+  filterPartner                   Boolean?               @map("filter_partner")
+  filterPeriodComparison          Boolean?               @map("filter_period_comparison")
+  filterShowDraft                 Boolean?               @map("filter_show_draft")
+  filterUnfoldAll                 Boolean?               @map("filter_unfold_all")
+  filterUnreconciled              Boolean?               @map("filter_unreconciled")
+  groupby                         String?
+  integerRounding                 String?                @map("integer_rounding") // closed selection, CHECK in the migration
+  loadMoreLimit                   Int?                   @map("load_more_limit")
+  name                            Json                    // translated
+  onlyTaxExigible                 Boolean?               @map("only_tax_exigible")
+  rootReportId                    BigInt?                @map("root_report_id")
+  rootReport                      AccountReport?         @relation("AccountReport_rootReportId", fields: [rootReportId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  searchBar                       Boolean?               @map("search_bar")
+  sequence                        Int?
+  useFiscalPeriods                Boolean?               @map("use_fiscal_periods")
+  useSections                     Boolean?               @map("use_sections")
+  userGroupby                     String?                @map("user_groupby")
+  createdAt                       DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  accountReportRootReports        AccountReport[]        @relation("AccountReport_rootReportId")
+  accountReportColumns            AccountReportColumn[]
+  accountReportLines              AccountReportLine[]
+  accountReportSectionMainReports AccountReportSection[] @relation("AccountReportSection_mainReportId")
+  accountReportSectionSubReports  AccountReportSection[] @relation("AccountReportSection_subReportId")
+
+  @@index([countryId])
+  @@index([rootReportId])
+}
+
+// `account.report.column` (table `account_report_column`).
+model AccountReportColumn {
+  id                  BigInt        @id @default(autoincrement())
+  blankIfZero         Boolean?      @map("blank_if_zero")
+  customAuditActionId BigInt?       @map("custom_audit_action_id")
+  customAuditAction   ActionWindow? @relation(fields: [customAuditActionId], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  expressionLabel     String        @map("expression_label")
+  figureType          String        @map("figure_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  name                Json           // translated
+  reportId            BigInt        @map("report_id")
+  report              AccountReport @relation(fields: [reportId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence            Int?
+  sortable            Boolean?
+  createdAt           DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([reportId, expressionLabel], map: "account_report_column__expression_label_uniq")
+  @@index([customAuditActionId])
+}
+
+// `account.report.expression` (table `account_report_expression`).
+model AccountReportExpression {
+  id                          BigInt                       @id @default(autoincrement())
+  auditable                   Boolean?
+  blankIfZero                 Boolean?                     @map("blank_if_zero")
+  carryoverTarget             String?                      @map("carryover_target")
+  dateScope                   String                       @map("date_scope") // closed selection, CHECK in the migration
+  engine                      String                        // closed selection, CHECK in the migration
+  figureType                  String?                      @map("figure_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  formula                     String
+  greenOnPositive             Boolean?                     @map("green_on_positive")
+  label                       String
+  reportLineId                BigInt                       @map("report_line_id")
+  reportLine                  AccountReportLine            @relation(fields: [reportLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subformula                  String?
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  accountReportExternalValues AccountReportExternalValue[]
+
+  @@unique([reportLineId, label], map: "account_report_expression__line_label_uniq")
+}
+
+// `account.report.external.value` (table `account_report_external_value`).
+model AccountReportExternalValue {
+  id                             BigInt                  @id @default(autoincrement())
+  carryoverOriginExpressionLabel String?                 @map("carryover_origin_expression_label")
+  carryoverOriginReportLineId    BigInt?                 @map("carryover_origin_report_line_id")
+  carryoverOriginReportLine      AccountReportLine?      @relation(fields: [carryoverOriginReportLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                      BigInt                  @map("company_id")
+  company                        Company                 @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date                           DateTime                @db.Date
+  name                           String
+  targetReportExpressionId       BigInt                  @map("target_report_expression_id")
+  targetReportExpression         AccountReportExpression @relation(fields: [targetReportExpressionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  textValue                      String?                 @map("text_value")
+  value                          Float?
+  createdAt                      DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  @@index([carryoverOriginReportLineId])
+  @@index([companyId])
+  @@index([targetReportExpressionId])
+}
+
+// `account.report.line` (table `account_report_line`).
+model AccountReportLine {
+  id                          BigInt                       @id @default(autoincrement())
+  actionId                    BigInt?                      @map("action_id")
+  action                      Action?                      @relation(fields: [actionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  code                        String?
+  foldability                 String?                       // closed selection, CHECK in the migration
+  groupby                     String?
+  hideIfZero                  Boolean?                     @map("hide_if_zero")
+  hierarchyLevel              Int                          @map("hierarchy_level")
+  horizontalSplitSide         String?                      @map("horizontal_split_side") // closed selection, CHECK in the migration
+  name                        Json                          // translated
+  parentId                    BigInt?                      @map("parent_id")
+  parent                      AccountReportLine?           @relation("AccountReportLine_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  printOnNewPage              Boolean?                     @map("print_on_new_page")
+  reportId                    BigInt                       @map("report_id")
+  report                      AccountReport                @relation(fields: [reportId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                    Int?
+  userGroupby                 String?                      @map("user_groupby")
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  accountReportExpressions    AccountReportExpression[]
+  accountReportExternalValues AccountReportExternalValue[]
+  accountReportLineParents    AccountReportLine[]          @relation("AccountReportLine_parentId")
+
+  @@unique([reportId, code], map: "account_report_line__code_uniq")
+  @@index([actionId])
+  @@index([parentId])
+}
+
+// Odoo relation table `account_account_account_tag` (account_account_id -> account.account, account_account_tag_id -> account.account.tag).
+model AccountAccountTagLink {
+  accountAccountId    BigInt            @map("account_account_id")
+  accountAccount      AccountAccount    @relation(fields: [accountAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountAccountTagId BigInt            @map("account_account_tag_id")
+  accountAccountTag   AccountAccountTag @relation(fields: [accountAccountTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountAccountId, accountAccountTagId])
+  @@index([accountAccountTagId, accountAccountId])
+}
+
+// Odoo relation table `account_account_res_company_rel` (account_account_id -> account.account, res_company_id -> res.company).
+model AccountAccountCompany {
+  accountAccountId BigInt         @map("account_account_id")
+  accountAccount   AccountAccount @relation(fields: [accountAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCompanyId     BigInt         @map("res_company_id")
+  resCompany       Company        @relation(fields: [resCompanyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountAccountId, resCompanyId])
+  @@index([resCompanyId, accountAccountId])
+}
+
+// Odoo relation table `account_account_tag_account_move_line_rel` (account_move_line_id -> account.move.line, account_account_tag_id -> account.account.tag).
+model AccountMoveLineTag {
+  accountMoveLineId   BigInt            @map("account_move_line_id")
+  accountMoveLine     AccountMoveLine   @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountAccountTagId BigInt            @map("account_account_tag_id")
+  accountAccountTag   AccountAccountTag @relation(fields: [accountAccountTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountMoveLineId, accountAccountTagId])
+  @@index([accountAccountTagId, accountMoveLineId])
+}
+
+// Odoo relation table `account_account_tag_product_template_rel` (product_template_id -> product.template, account_account_tag_id -> account.account.tag).
+model ProductTemplateAccountTag {
+  productTemplateId   BigInt            @map("product_template_id")
+  productTemplate     ProductTemplate   @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountAccountTagId BigInt            @map("account_account_tag_id")
+  accountAccountTag   AccountAccountTag @relation(fields: [accountAccountTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productTemplateId, accountAccountTagId])
+  @@index([accountAccountTagId, productTemplateId])
+}
+
+// Odoo relation table `account_bank_statement_ir_attachment_rel` (account_bank_statement_id -> account.bank.statement, ir_attachment_id -> ir.attachment).
+model AccountBankStatementAttachment {
+  accountBankStatementId BigInt               @map("account_bank_statement_id")
+  accountBankStatement   AccountBankStatement @relation(fields: [accountBankStatementId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irAttachmentId         BigInt               @map("ir_attachment_id")
+  irAttachment           Attachment           @relation(fields: [irAttachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountBankStatementId, irAttachmentId])
+  @@index([irAttachmentId, accountBankStatementId])
+}
+
+// Odoo relation table `account_cash_rounding_account_payment_method_line_rel` (account_cash_rounding_id -> account.cash.rounding, account_payment_method_line_id -> account.payment.method.line).
+model AccountCashRoundingPaymentMethodLine {
+  accountCashRoundingId      BigInt                   @map("account_cash_rounding_id")
+  accountCashRounding        AccountCashRounding      @relation(fields: [accountCashRoundingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountPaymentMethodLineId BigInt                   @map("account_payment_method_line_id")
+  accountPaymentMethodLine   AccountPaymentMethodLine @relation(fields: [accountPaymentMethodLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountCashRoundingId, accountPaymentMethodLineId])
+  @@index([accountPaymentMethodLineId, accountCashRoundingId])
+}
+
+// Odoo relation table `account_cash_rounding_res_currency_rel` (account_cash_rounding_id -> account.cash.rounding, res_currency_id -> res.currency).
+model AccountCashRoundingCurrency {
+  accountCashRoundingId BigInt              @map("account_cash_rounding_id")
+  accountCashRounding   AccountCashRounding @relation(fields: [accountCashRoundingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCurrencyId         BigInt              @map("res_currency_id")
+  resCurrency           Currency            @relation(fields: [resCurrencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountCashRoundingId, resCurrencyId])
+  @@index([resCurrencyId, accountCashRoundingId])
+}
+
+// Odoo relation table `account_cash_rounding_res_partner_category_rel` (account_cash_rounding_id -> account.cash.rounding, res_partner_category_id -> res.partner.category).
+model AccountCashRoundingPartnerCategory {
+  accountCashRoundingId BigInt              @map("account_cash_rounding_id")
+  accountCashRounding   AccountCashRounding @relation(fields: [accountCashRoundingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerCategoryId  BigInt              @map("res_partner_category_id")
+  resPartnerCategory    PartnerCategory     @relation(fields: [resPartnerCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountCashRoundingId, resPartnerCategoryId])
+  @@index([resPartnerCategoryId, accountCashRoundingId])
+}
+
+// Odoo relation table `account_journal_account_reconcile_model_rel` (account_reconcile_model_id -> account.reconcile.model, account_journal_id -> account.journal).
+model AccountJournalReconcileModel {
+  accountReconcileModelId BigInt                @map("account_reconcile_model_id")
+  accountReconcileModel   AccountReconcileModel @relation(fields: [accountReconcileModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountJournalId        BigInt                @map("account_journal_id")
+  accountJournal          AccountJournal        @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountReconcileModelId, accountJournalId])
+  @@index([accountJournalId, accountReconcileModelId])
+}
+
+// Odoo relation table `account_move__account_payment` (invoice_id -> account.move, payment_id -> account.payment).
+model AccountMovePaymentLink {
+  invoiceId BigInt         @map("invoice_id")
+  invoice   AccountMove    @relation(fields: [invoiceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  paymentId BigInt         @map("payment_id")
+  payment   AccountPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([invoiceId, paymentId])
+  @@index([paymentId, invoiceId])
+}
+
+// Odoo relation table `account_payment_account_bank_statement_line_rel` (account_bank_statement_line_id -> account.bank.statement.line, account_payment_id -> account.payment).
+model AccountPaymentStatementLine {
+  accountBankStatementLineId BigInt                   @map("account_bank_statement_line_id")
+  accountBankStatementLine   AccountBankStatementLine @relation(fields: [accountBankStatementLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountPaymentId           BigInt                   @map("account_payment_id")
+  accountPayment             AccountPayment           @relation(fields: [accountPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountBankStatementLineId, accountPaymentId])
+  @@index([accountPaymentId, accountBankStatementLineId])
+}
+
+// Odoo relation table `account_reconcile_model_res_partner_rel` (account_reconcile_model_id -> account.reconcile.model, res_partner_id -> res.partner).
+model AccountReconcileModelPartner {
+  accountReconcileModelId BigInt                @map("account_reconcile_model_id")
+  accountReconcileModel   AccountReconcileModel @relation(fields: [accountReconcileModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId            BigInt                @map("res_partner_id")
+  resPartner              Partner               @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountReconcileModelId, resPartnerId])
+  @@index([resPartnerId, accountReconcileModelId])
+}
+
+// Odoo relation table `account_report_section_rel` (main_report_id -> account.report, sub_report_id -> account.report).
+model AccountReportSection {
+  mainReportId BigInt        @map("main_report_id")
+  mainReport   AccountReport @relation("AccountReportSection_mainReportId", fields: [mainReportId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subReportId  BigInt        @map("sub_report_id")
+  subReport    AccountReport @relation("AccountReportSection_subReportId", fields: [subReportId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mainReportId, subReportId])
+  @@index([subReportId, mainReportId])
+}
+
+// Odoo relation table `adjusting_entries__account_move` (move_id -> account.move, adjusting_entry_move_id -> account.move).
+model AccountMoveAdjustingEntry {
+  moveId               BigInt      @map("move_id")
+  move                 AccountMove @relation("AccountMoveAdjustingEntry_moveId", fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  adjustingEntryMoveId BigInt      @map("adjusting_entry_move_id")
+  adjustingEntryMove   AccountMove @relation("AccountMoveAdjustingEntry_adjustingEntryMoveId", fields: [adjustingEntryMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([moveId, adjustingEntryMoveId])
+  @@index([adjustingEntryMoveId, moveId])
+}
+
+// Odoo relation table `res_country_group_res_country_state_rel` (res_country_group_id -> res.country.group, res_country_state_id -> res.country.state).
+model CountryGroupRegion {
+  resCountryGroupId BigInt        @map("res_country_group_id")
+  resCountryGroup   CountryGroup  @relation(fields: [resCountryGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCountryStateId BigInt        @map("res_country_state_id")
+  resCountryState   CountryRegion @relation(fields: [resCountryStateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([resCountryGroupId, resCountryStateId])
+  @@index([resCountryStateId, resCountryGroupId])
+}

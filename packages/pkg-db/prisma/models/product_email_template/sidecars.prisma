@@ -1,0 +1,9 @@
+// Sidecar for `product_template` columns declared by addon `product_email_template` (ADR 0006).
+model ProductTemplateProductEmailTemplate {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  emailTemplateId   BigInt?         @map("email_template_id")
+  emailTemplate     MailTemplate?   @relation(fields: [emailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([emailTemplateId])
+}

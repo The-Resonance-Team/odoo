@@ -39,6 +39,12 @@ model PartnerBankAccount {
   createdAt              DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt              DateTime?      @map("updated_at") @db.Timestamptz(6)
 
+  accountJournals AccountJournal[]
+  accountMoves AccountMove[]
+  accountPaymentPartnerBanks AccountPayment[] @relation("AccountPayment_partnerBankId")
+  accountPaymentReturnPartnerBanks AccountPayment[] @relation("AccountPayment_returnPartnerBankId")
+  partnerBankAccountAccount PartnerBankAccountAccount?
+
   @@unique([sanitizedAccountNumber, partnerId])
   @@index([bankBic])
   @@index([companyId])

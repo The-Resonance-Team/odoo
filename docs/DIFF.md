@@ -526,6 +526,39 @@ Covers `mail`, `mail_activity`, `mail_notification` and `mail_relations` (8 mode
 | `NOT NULL` and invariants | Nullable in Odoo or ORM-only. | Unchanged. Existing CHECKs on `MailNotification` and `MailActivity` stay. | Considered, not applied. |
 | `NULLS NOT DISTINCT` | n/a | `MailFollower` unique `res_model, res_id, partner_id` stays NULLS DISTINCT: Odoo's SQL unique treats NULL `res_id` as distinct and `0` is the valid sentinel. | Considered, not applied. |
 
+### Modern schema rewrite: sales team and UTM (migration `20261128430000_modern_sales_utm`)
+
+Covers `sales_team` and `utm` (8 models with an `id`: `SalesTeam`, `CrmTeamMember`, `CrmTag`, `UtmCampaign`, `UtmStage`, `UtmMedium`, `UtmSource`, `UtmTag`; `TeamFavoriteUser` and `UtmTagRel` keep composite keys). Storage maps: `schema-sales-team-map.md`, `schema-utm-map.md`. Tests: `sales-utm-modern.integration.ts` and `sales-utm-modern-upgrade.integration.ts`; the `sales-team-tag-constraint` tests are unchanged and pass.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for the 8 `id` columns, restart rule as in base core. | Implemented and tested. Prisma drift check clean. |
+| Timestamps | Naive UTC. | `created_at` and `updated_at` are `timestamptz(6)`; values are read as UTC. | Implemented and tested (`sales-utm-modern-upgrade`). |
+| Closed selections | n/a | None: neither addon declares a stored selection column in the mapped models. | Nothing to apply. |
+| Translated JSON shape | Translated fields are jsonb language dictionaries. | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `SalesTeam.name`, `CrmTag.name`, `UtmCampaign.title`, `UtmStage.name`, `UtmTag.name`. | Implemented and tested. Source: `translate=True` in `crm_team.py`, `crm_tag.py`, `utm_campaign.py`, `utm_stage.py`, `utm_tag.py`. |
+| Foreign-key indexes added | n/a | `SalesTeam.user_id`, `UtmCampaign.user_id`, `UtmCampaign.stage_id`. | Implemented. |
+| Redundant indexes dropped | n/a | None found. | Checked by prefix comparison of all indexes and keys. |
+| `NOT NULL` and invariants | Nullable in Odoo or ORM-only (`active`, `sequence`, `color`). | Unchanged. | Considered, not applied: reference profiles show them nullable and upgrade seeds omit them. |
+| `NULLS NOT DISTINCT` | n/a | No unique key changed. | Considered, not applied. |
+
+### Modern schema rewrite: stock (migration `20261128440000_modern_stock`)
+
+Covers `stock`, `stock_warehouse`, `stock_quant` and `stock_movement` (11 models with an `id`: `StockLocation`, `StockLot`, `StockWarehouse`, `StockStorageCategory`, `StockPackageType`, `StockPackage`, `StockQuant`, `StockPickingType`, `StockPicking`, `StockMove`, `StockMoveLine`; the three relation tables keep composite keys). Storage maps: `schema-stock-map.md`. Tests: `stock-modern.integration.ts` and `stock-modern-upgrade.integration.ts`; the move-line consume-direction and uniqueness tests are unchanged in intent and pass.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for the 11 `id` columns, restart rule as in base core. | Implemented and tested. Prisma drift check clean. |
+| Timestamps | Naive UTC. | Every `created_at`, `updated_at`, `StockQuant.in_date`, `StockPicking.scheduled_date`, `.date_deadline`, `.date_done`, `StockMove.date`, `.date_deadline` and `StockMoveLine.date` is `timestamptz(6)`; read as UTC. `date` columns (`StockLocation.last_inventory_date`, `StockPackage.pack_date`, `StockQuant.inventory_date`) are unchanged. | Implemented and tested (`stock-modern-upgrade`). |
+| Closed selections | ORM-only check. | CHECK on `StockLocation.usage`, `StockWarehouse.reception_steps` and `.delivery_steps`, `StockStorageCategory.allow_new_product`, `StockPackageType.package_use`, `StockPickingType.move_type`, `.create_backorder` and `.reservation_method`, `StockPicking.move_type`, `StockMove.procure_method`. | Implemented and tested. None has `selection_add` in `odoo-old/addons` (grep of `selection_add` for these field names). Values copied from `stock/models/*.py`. A future addon that extends one of them must drop its CHECK in its own migration. |
+| Open selections left as strings | `StockPickingType.code` (extended by `mrp`, `repair`, `stock_dropshipping`), `StockPicking.state`, `StockMove.state`, `StockMoveLine.state`, `.priority` on pickings and moves. | No CHECK. | Open by decision for state and priority; `code` has `selection_add` in `odoo-old/addons`. Tested (`open stock selections stay unconstrained`). |
+| Translated JSON shape | Translated fields are jsonb language dictionaries. | CHECK on `StockPickingType.name`. | Implemented and tested. |
+| Quantity and dimension types | `numeric` quantities, `float8` package dimensions. | Unchanged: quantity columns stay unbounded `numeric`, `StockPackageType` dimensions and `StockPackage.shipping_weight` stay `float8`. | Kept as in the base stock migrations; asserted in `stock-modern.integration.ts`. |
+| Redundant indexes dropped | n/a | `stock_location__parent_path_index` (prefix of `stock_location_parent_path_id_idx`), `stock_move__product_id_index` (prefix of `stock_move_product_location_index`). | Implemented; no query-plan measurement. |
+| Foreign-key indexes added | n/a | `StockLocation.warehouse_id`, `StockLot.location_id`, `StockWarehouse` company, partner, stock/input/QC/output/pack location, `StockStorageCategory.company_id`, `StockPackageType.sequence_id`, `StockQuant.user_id`, `StockPickingType` source/destination/allocated location, warehouse, sequence, `StockPicking` source/destination location and user, `StockMove.uom_id`, `.warehouse_id`, `StockMoveLine.uom_id`, `.package_id`. | Implemented. Each speeds the parent-delete FK check (`RESTRICT`/`SET NULL`/`CASCADE`); costs write overhead on those tables. |
+| `NULLS NOT DISTINCT` on quants | Odoo creates no unique key on `stock.quant` (`quant-ref-pg17.txt`): duplicates are allowed and the quant uniqueness is enforced by code. | No unique key added. | Unknown whether a NULLS NOT DISTINCT key would match Odoo's quant merge rules (lot, package and owner NULL handling); not applied. Other unique keys (`barcode, company_id`, `name, company_id`) keep NULLS DISTINCT: unchanged behavior. |
+| `NOT NULL` and invariants | Nullable in Odoo or ORM-only (`active`, `sequence`, `state`). | Unchanged. | Considered, not applied: the reference profile shows them nullable and existing seeds omit them. |
+| Test-only changes | n/a | Tests that created rows with explicit ids through Prisma now relax the identity column inside their own rolled-back transaction (`tests/explicit-ids.ts`); warehouse tests use the valid `ship_only` delivery step; the `stock.integration.ts` catalog test no longer lists the dropped index. | Test-only. |
+
 ## Approved target differences
 
 | Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                        |

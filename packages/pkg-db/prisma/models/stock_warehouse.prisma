@@ -26,11 +26,11 @@ model StockWarehouse {
   outputLocation     StockLocation? @relation("WarehouseOutputLocation", fields: [whOutputStockLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   whPackStockLocId   BigInt?        @map("wh_pack_stock_loc_id")
   packLocation       StockLocation? @relation("WarehousePackLocation", fields: [whPackStockLocId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  receptionSteps     String         @map("reception_steps") // source NOT NULL, extensible selection
-  deliverySteps      String         @map("delivery_steps") // source NOT NULL, extensible selection
+  receptionSteps     String         @map("reception_steps") // source NOT NULL, closed selection, CHECK
+  deliverySteps      String         @map("delivery_steps") // source NOT NULL, closed selection, CHECK
   sequence           Int? // ORM default 10, no source SQL default
-  createdAt          DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt          DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt          DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   warehouseLocations StockLocation[]    @relation("LocationWarehouse")
   pickingTypes       StockPickingType[]
@@ -39,17 +39,26 @@ model StockWarehouse {
   @@unique([name, companyId], map: "stock_warehouse_warehouse_name_uniq")
   @@unique([code, companyId], map: "stock_warehouse_warehouse_code_uniq")
   @@index([viewLocationId], map: "stock_warehouse__view_location_id_index")
+  @@index([companyId])
+  @@index([partnerId])
+  @@index([lotStockId])
+  @@index([whInputStockLocId])
+  @@index([whQcStockLocId])
+  @@index([whOutputStockLocId])
+  @@index([whPackStockLocId])
 }
 
 model StockStorageCategory {
   id              BigInt    @id @default(autoincrement())
   name            String // source NOT NULL, no SQL unique
-  allowNewProduct String    @map("allow_new_product") // source NOT NULL, extensible selection
+  allowNewProduct String    @map("allow_new_product") // source NOT NULL, closed selection, CHECK
   maxWeight       Decimal?  @map("max_weight") @db.Decimal
   companyId       BigInt?   @map("company_id")
   company         Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt       DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt       DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
 
   locations StockLocation[]
+
+  @@index([companyId])
 }

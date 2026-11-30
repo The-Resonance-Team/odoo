@@ -100,3 +100,7 @@ and unresolved paper-format reference. Migration
 constraint from the existing index. Evidence and rollback are covered in
 `tests/sales-team-upgrade.integration.ts` and
 `tests/sales-team-tag-constraint-upgrade.integration.ts`.
+
+## Modern rewrite (migration `20261128430000_modern_sales_utm`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; `created_at` and `updated_at` are `timestamptz(6)`. `SalesTeam.name` and `CrmTag.name` must be JSON objects. `SalesTeam.user_id` gains an index. Details: `docs/DIFF.md`, section "Modern schema rewrite: sales team and UTM".

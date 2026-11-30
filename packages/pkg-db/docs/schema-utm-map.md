@@ -104,3 +104,7 @@ renames only columns/constraints/indexes, preserving all link rows. Evidence
 and rollback are covered in `tests/utm-upgrade.integration.ts` and
 `tests/utm-semantic-join-upgrade.integration.ts`; natural Prisma API usage is
 covered in `tests/utm.integration.ts`.
+
+## Modern rewrite (migration `20261128430000_modern_sales_utm`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. `UtmCampaign.title`, `UtmStage.name` and `UtmTag.name` must be JSON objects. `UtmCampaign.user_id` and `.stage_id` gain indexes. Details: `docs/DIFF.md`, section "Modern schema rewrite: sales team and UTM".

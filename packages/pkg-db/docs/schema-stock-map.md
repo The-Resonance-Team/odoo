@@ -226,3 +226,7 @@ asymmetric link directions, numeric round trips and rollback are in
 `tests/stock-movement-upgrade.integration.ts`. The stock suite also runs
 against a disposable database with `pg_trgm` and an unrelated trigram index;
 the migrations neither require nor remove that extension.
+
+## Modern rewrite (migration `20261128440000_modern_stock`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. CHECKs cover the closed selections `usage`, `reception_steps`, `delivery_steps`, `allow_new_product`, `package_use`, `move_type`, `create_backorder`, `reservation_method` and `procure_method`; `state`, `priority` and `StockPickingType.code` stay open. `StockPickingType.name` must be a JSON object. Quantities stay `numeric` and package dimensions stay `float8`. Two redundant indexes are dropped and 24 foreign-key indexes are added. No quant unique key is added (Odoo has none). Details: `docs/DIFF.md`, section "Modern schema rewrite: stock".

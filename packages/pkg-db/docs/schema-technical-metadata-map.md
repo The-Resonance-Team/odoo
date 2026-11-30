@@ -5,7 +5,7 @@ does not recreate Odoo's Python registry, install addons, create customer-define
 `x_` fields, execute compute code, evaluate domain expressions, or grant access.
 Evidence: `odoo-old/odoo/addons/base/models/ir_model.py`,
 `ir_config_parameter.py`, `ir_access.py`, and
-`schema/snapshots/prisma/schema.prisma` at the recorded source commit.
+`schema/snapshots/prisma/schema.prisma` at the recorded source commit (reported, unverified; not published; reproduce on a fresh isolated profile).
 
 | Odoo model or relation      | Rewrite model            | Mapped fields                                                                                                                                                                                                                                                                                                                   | Deferred                                                                                                                                    |
 | --------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -32,8 +32,8 @@ runtime Odoo addon installation is implied by these tables.
   as `sms`, while `call_history_ids` and `channel_id` come from the `mail`
   addon's own `discuss` models; none is mapped here.
 - Profile size: 227 base tables and 2,180 base-table columns.
-- Sanitized evidence: `mail-reference.sql` and `mail-reference-pg17.txt` in
-  `/tmp/opencode/odoo-community-inventory.7J7Y1m/`. It contains only addon
+- Sanitized evidence: `mail-reference.sql` and `packages/pkg-db/docs/evidence/mail-reference-pg17.txt` in
+  `packages/pkg-db/docs/evidence/`. It contains only addon
   names/versions, registry field metadata, physical column names/types/nullability
   and defaults, constraints, indexes, foreign keys, and aggregate counts. It
   contains no data dump, authentication record, personal data, or credential.
@@ -104,8 +104,8 @@ A second fresh isolated Odoo 20 `mail` profile on Docker PostgreSQL 17.12
 captured the physical evidence for `mail_notification`, `mail_activity`,
 `mail_activity_type`, `res_role`, and their joins. Its exact installed-addon
 list is the same 28 addons recorded above; the sanitized evidence is
-`mail-ref2.sql` and `mail-ref2-pg17.txt` in
-`/tmp/opencode/odoo-community-inventory.7J7Y1m/`. It is not mail-only, and the
+`mail-ref2.sql` and `packages/pkg-db/docs/evidence/mail-ref2-pg17.txt` in
+`packages/pkg-db/docs/evidence/`. It is not mail-only, and the
 `sms`-specific `mail_notification.sms_id_int` and `sms_number` columns are
 profile extensions that are deliberately not mapped.
 

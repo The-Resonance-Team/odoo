@@ -4,14 +4,23 @@
 > and an Odoo database secret. They are not sanitized evidence and the
 > snapshot artifacts are not included in the public PR.
 
-Complete inventory of the **verified temporary Odoo Server 20.0 + PostgreSQL snapshot**, not of the whole
-Odoo product. Every number below was measured from the historical local
-`schema/snapshots/catalog.txt` or another captured artifact. Those artifacts
-are unavailable in the public PR, so these measurements cannot be independently
-reproduced from the PR alone.
+Historical inventory of one **reported temporary Odoo Server 20.0 + PostgreSQL
+snapshot**, not of the whole Odoo product. Every number below was measured from
+the historical local `schema/snapshots/catalog.txt` or another captured
+artifact. Those artifacts are unavailable in the public PR. The measurements
+are therefore **reported and unverified** here, not independently reproduced.
 
-**Status:** snapshot, classification and Prisma-v7 migration path are verified. This is **not** a claim of
-100% Prisma coverage, full no-loss migration, or full coverage of the 674 addons that are not installed in the
+**Reproduction path:** initialize a fresh isolated Odoo 20 profile on Docker
+PostgreSQL 17 with the pinned source commit and module list, then run read-only
+catalog queries and `prisma db pull` into a throwaway database. Never attach to
+an existing database or snapshot. See
+[evidence/README.md](evidence/README.md). The path to complete this inventory
+for all addons and localizations is in
+[schema-inventory-plan.md](schema-inventory-plan.md).
+
+**Status:** snapshot, classification and Prisma-v7 migration path were reported
+by the earlier worker. This is **not** a claim of 100% Prisma coverage, full
+no-loss migration, or full coverage of the addons that are not installed in the
 snapshot. Those stay open for tickets #6, #7, #8 and #9.
 
 ## Evidence and provenance

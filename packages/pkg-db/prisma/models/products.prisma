@@ -143,6 +143,8 @@ model ProductTemplate {
   posProductOptionalDests PosProductOptional[] @relation("PosProductOptional_destId")
   productTemplatePointOfSale ProductTemplatePointOfSale?
 
+  productTemplateHrExpense ProductTemplateHrExpense?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -211,6 +213,9 @@ model ProductVariant {
   loyaltyRewardRewardProducts LoyaltyReward[] @relation("LoyaltyReward_rewardProductId")
   loyaltyRewardProductProducts LoyaltyRewardProductProduct[]
   loyaltyRuleProductProducts LoyaltyRuleProductProduct[]
+
+  hrExpenses HrExpense[]
+  hrExpenseProductJobPositionLimits HrExpenseProductJobPositionLimit[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

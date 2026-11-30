@@ -1,0 +1,80 @@
+// Sidecar for `account_analytic_line` columns declared by addon `hr_timesheet` (ADR 0006).
+model AccountAnalyticLineHrTimesheet {
+  accountAnalyticLineId BigInt              @id @map("account_analytic_line_id")
+  accountAnalyticLine   AccountAnalyticLine @relation(fields: [accountAnalyticLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  departmentId          BigInt?             @map("department_id")
+  department            HrDepartment?       @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  employeeId            BigInt?             @map("employee_id")
+  employee              HrEmployee?         @relation("AccountAnalyticLineHrTimesheet_employeeId", fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  managerId             BigInt?             @map("manager_id")
+  manager               HrEmployee?         @relation("AccountAnalyticLineHrTimesheet_managerId", fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentTaskId          BigInt?             @map("parent_task_id")
+  parentTask            ProjectTask?        @relation("AccountAnalyticLineHrTimesheet_parentTaskId", fields: [parentTaskId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  projectId             BigInt?             @map("project_id")
+  project               ProjectProject?     @relation(fields: [projectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence              Int?
+  taskId                BigInt?             @map("task_id")
+  task                  ProjectTask?        @relation("AccountAnalyticLineHrTimesheet_taskId", fields: [taskId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([departmentId])
+  @@index([employeeId])
+  @@index([managerId])
+  @@index([parentTaskId])
+  @@index([projectId])
+  @@index([taskId])
+}
+
+// Sidecar for `res_company` columns declared by addon `hr_timesheet` (ADR 0006).
+model CompanyHrTimesheet {
+  companyId            BigInt          @id @map("company_id")
+  company              Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  internalProjectId    BigInt?         @map("internal_project_id")
+  internalProject      ProjectProject? @relation(fields: [internalProjectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  projectTimeModeId    BigInt?         @map("project_time_mode_id")
+  projectTimeMode      UnitOfMeasure?  @relation("CompanyHrTimesheet_projectTimeModeId", fields: [projectTimeModeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  timesheetEncodeUomId BigInt?         @map("timesheet_encode_uom_id")
+  timesheetEncodeUom   UnitOfMeasure?  @relation("CompanyHrTimesheet_timesheetEncodeUomId", fields: [timesheetEncodeUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([internalProjectId])
+  @@index([projectTimeModeId])
+  @@index([timesheetEncodeUomId])
+}
+
+// Sidecar for `uom_uom` columns declared by addon `hr_timesheet` (ADR 0006).
+model UnitOfMeasureHrTimesheet {
+  unitOfMeasureId BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  timesheetWidget String?       @map("timesheet_widget")
+}
+
+// Sidecar for `project_project` columns declared by addon `hr_timesheet` (ADR 0006).
+model ProjectProjectHrTimesheet {
+  projectProjectId BigInt         @id @map("project_project_id")
+  projectProject   ProjectProject @relation(fields: [projectProjectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allocatedHours   Float?         @map("allocated_hours")
+  allowTimesheets  Boolean?       @map("allow_timesheets")
+}
+
+// Sidecar for `project_task` columns declared by addon `hr_timesheet` (ADR 0006).
+model ProjectTaskHrTimesheet {
+  projectTaskId         BigInt      @id @map("project_task_id")
+  projectTask           ProjectTask @relation(fields: [projectTaskId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  effectiveHours        Float?      @map("effective_hours")
+  overtime              Float?
+  progress              Float?
+  remainingHours        Float?      @map("remaining_hours")
+  subtaskEffectiveHours Float?      @map("subtask_effective_hours")
+  totalHoursSpent       Float?      @map("total_hours_spent")
+}
+
+// Sidecar for `project_update` columns declared by addon `hr_timesheet` (ADR 0006).
+model ProjectUpdateHrTimesheet {
+  projectUpdateId BigInt         @id @map("project_update_id")
+  projectUpdate   ProjectUpdate  @relation(fields: [projectUpdateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allocatedTime   Int?           @map("allocated_time")
+  timesheetTime   Int?           @map("timesheet_time")
+  uomId           BigInt?        @map("uom_id")
+  uom             UnitOfMeasure? @relation(fields: [uomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([uomId])
+}

@@ -1,0 +1,99 @@
+// `hr.time.rule` (table `hr_time_rule`).
+model HrTimeRule {
+  id                                BigInt                             @id @default(autoincrement())
+  active                            Boolean?
+  amountRate                        Float?                             @map("amount_rate")
+  applyFriday                       Boolean?                           @map("apply_friday")
+  applyMonday                       Boolean?                           @map("apply_monday")
+  applyOnPublicHolidays             Boolean?                           @map("apply_on_public_holidays")
+  applySaturday                     Boolean?                           @map("apply_saturday")
+  applySunday                       Boolean?                           @map("apply_sunday")
+  applyThursday                     Boolean?                           @map("apply_thursday")
+  applyTuesday                      Boolean?                           @map("apply_tuesday")
+  applyWednesday                    Boolean?                           @map("apply_wednesday")
+  calendarSource                    String?                            @map("calendar_source") // closed selection, CHECK in the migration
+  companyId                         BigInt?                            @map("company_id")
+  company                           Company?                           @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId                         BigInt?                            @map("country_id")
+  country                           Country?                           @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                       String?
+  employeeDomain                    String?                            @map("employee_domain")
+  employeeTolerance                 Float?                             @map("employee_tolerance")
+  employerTolerance                 Float?                             @map("employer_tolerance")
+  expectedHours                     Float?                             @map("expected_hours")
+  name                              String
+  quantityPeriod                    String?                            @map("quantity_period") // closed selection, CHECK in the migration
+  resourceCalendarId                BigInt?                            @map("resource_calendar_id")
+  resourceCalendar                  ResourceCalendar?                  @relation(fields: [resourceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                          Int?
+  thresholdOperator                 String                             @map("threshold_operator") // closed selection, CHECK in the migration
+  timingStart                       Float?                             @map("timing_start")
+  timingStop                        Float?                             @map("timing_stop")
+  weekStart                         String?                            @map("week_start") // closed selection, CHECK in the migration
+  workEntryTypeId                   BigInt?                            @map("work_entry_type_id")
+  workEntryType                     HrWorkEntryType?                   @relation(fields: [workEntryTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workingHoursMode                  String                             @map("working_hours_mode") // closed selection, CHECK in the migration
+  createdAt                         DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  hrTimeRuleConditionWorkEntryTypes HrTimeRuleConditionWorkEntryType[]
+
+  @@index([companyId])
+  @@index([countryId])
+  @@index([resourceCalendarId])
+  @@index([workEntryTypeId])
+}
+
+// `hr.user.work.entry.employee` (table `hr_user_work_entry_employee`).
+model HrUserWorkEntryEmployee {
+  id         BigInt     @id @default(autoincrement())
+  active     Boolean?
+  employeeId BigInt     @map("employee_id")
+  employee   HrEmployee @relation(fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isChecked  Boolean?   @map("is_checked")
+  userId     BigInt     @map("user_id")
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt  DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, employeeId], map: "hr_user_work_entry_employee__user_id_employee_id_unique")
+  @@index([employeeId])
+}
+
+// `hr.work.entry.type` (table `hr_work_entry_type`).
+model HrWorkEntryType {
+  id                                      BigInt                                  @id @default(autoincrement())
+  active                                  Boolean?
+  amountRate                              Float?                                  @map("amount_rate")
+  code                                    String
+  color                                   Int?
+  countAs                                 String                                  @map("count_as") // closed selection, CHECK in the migration
+  countryId                               BigInt?                                 @map("country_id")
+  country                                 Country?                                @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                             Json?                                    // translated
+  displayCode                             Json?                                   @map("display_code") // translated
+  externalCode                            String?                                 @map("external_code")
+  name                                    Json                                     // translated
+  resourceCalendarSelectable              Boolean?                                @map("resource_calendar_selectable")
+  sequence                                Int?
+  createdAt                               DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                               DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  hrTimeRules                             HrTimeRule[]
+  hrTimeRuleConditionWorkEntryTypes       HrTimeRuleConditionWorkEntryType[]
+  resourceCalendarAttendanceHrWorkEntries ResourceCalendarAttendanceHrWorkEntry[]
+  resourceCalendarLeavesHrWorkEntries     ResourceCalendarLeavesHrWorkEntry[]
+
+  @@index([countryId])
+}
+
+// Odoo relation table `hr_time_rule_condition_work_entry_type_rel` (hr_time_rule_id -> hr.time.rule, hr_work_entry_type_id -> hr.work.entry.type).
+model HrTimeRuleConditionWorkEntryType {
+  hrTimeRuleId      BigInt          @map("hr_time_rule_id")
+  hrTimeRule        HrTimeRule      @relation(fields: [hrTimeRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrWorkEntryTypeId BigInt          @map("hr_work_entry_type_id")
+  hrWorkEntryType   HrWorkEntryType @relation(fields: [hrWorkEntryTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrTimeRuleId, hrWorkEntryTypeId])
+  @@index([hrWorkEntryTypeId, hrTimeRuleId])
+}

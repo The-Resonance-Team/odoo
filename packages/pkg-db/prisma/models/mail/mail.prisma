@@ -75,6 +75,9 @@ model DiscussChannel {
   discussChannelCrmLivechat DiscussChannelCrmLivechat?
   crmLeadCrmLivechats CrmLeadCrmLivechat[]
 
+  gamificationChallenges GamificationChallenge[]
+  discussChannelHrDepartments DiscussChannelHrDepartment[]
+
   @@unique([fromMessageId], map: "discuss_channel__from_message_id_unique")
   @@unique([memberIndices], where: raw("channel_type = 'chat'"), map: "discuss_channel__member_indices_unique")
   @@unique([uuid], map: "discuss_channel__uuid_unique")
@@ -232,6 +235,8 @@ model MailActivityPlan {
   mailActivities            MailActivity[]
   actionServerMails         ActionServerMail[]
 
+  mailActivityPlanHr MailActivityPlanHr?
+
   @@index([companyId])
   @@index([resModelId])
 }
@@ -291,6 +296,10 @@ model MailAlias {
   maintenanceTeams MaintenanceTeam[]
 
   salesTeamCrms SalesTeamCrm[]
+
+  projectProjects ProjectProject[]
+  hrRecruitmentSources HrRecruitmentSource[]
+  hrJobHrRecruitments HrJobHrRecruitment[]
 
   @@unique([aliasName, aliasDomainId], where: raw("alias_domain_id IS NOT NULL"), map: "mail_alias__name_domain_unique")
   @@unique([aliasName], where: raw("alias_domain_id IS NULL"), map: "mail_alias__name_nodomain_unique")
@@ -653,6 +662,13 @@ model MailTemplate {
   companyStocks CompanyStock[]
 
   loyaltyMails LoyaltyMail[]
+
+  projectProjectStages ProjectProjectStage[]
+  projectTaskTypeMailTemplates ProjectTaskType[] @relation("ProjectTaskType_mailTemplateId")
+  projectTaskTypeRatingTemplates ProjectTaskType[] @relation("ProjectTaskType_ratingTemplateId")
+  gamificationChallenges GamificationChallenge[]
+  hrApplicantRefuseReasons HrApplicantRefuseReason[]
+  hrRecruitmentStages HrRecruitmentStage[]
 
   @@index([mailServerId])
   @@index([model])

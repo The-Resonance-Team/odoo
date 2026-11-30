@@ -27,6 +27,10 @@ model ResourceCalendar {
 
   posPresets PosPreset[]
 
+  hrPayrollStructureTypes HrPayrollStructureType[]
+  hrVersions HrVersion[]
+  hrTimeRules HrTimeRule[]
+
   @@index([companyId])
   @@index([referenceCalendarId])
 }
@@ -54,6 +58,8 @@ model ResourceCalendarAttendance {
   createdAt                    DateTime?        @map("created_at") @db.Timestamptz(6)
   updatedAt                    DateTime?        @map("updated_at") @db.Timestamptz(6)
 
+  resourceCalendarAttendanceHrWorkEntry ResourceCalendarAttendanceHrWorkEntry?
+
   @@index([calendarId])
   @@index([dayofweek])
   @@index([hourFrom])
@@ -76,6 +82,8 @@ model ResourceCalendarLeaves {
   updatedAt  DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   mrpWorkorders MrpWorkorder[]
+
+  resourceCalendarLeavesHrWorkEntry ResourceCalendarLeavesHrWorkEntry?
 
   @@index([calendarId])
   @@index([companyId])
@@ -103,6 +111,8 @@ model ResourceResource {
   resourceCalendarLeaveses ResourceCalendarLeaves[]
 
   mrpWorkcenters MrpWorkcenter[]
+
+  hrEmployees HrEmployee[]
 
   @@index([calendarId])
   @@index([companyId])

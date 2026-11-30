@@ -1,0 +1,388 @@
+// `project.collaborator` (table `project_collaborator`).
+model ProjectCollaborator {
+  id         BigInt         @id @default(autoincrement())
+  accessMode String         @map("access_mode") // closed selection, CHECK in the migration
+  partnerId  BigInt         @map("partner_id")
+  partner    Partner        @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  projectId  BigInt         @map("project_id")
+  project    ProjectProject @relation(fields: [projectId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt  DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([projectId, partnerId], map: "project_collaborator__unique_collaborator")
+  @@index([partnerId])
+}
+
+// `project.milestone` (table `project_milestone`).
+model ProjectMilestone {
+  id           BigInt         @id @default(autoincrement())
+  deadline     DateTime?      @db.Date
+  isReached    Boolean?       @map("is_reached")
+  name         String
+  projectId    BigInt         @map("project_id")
+  project      ProjectProject @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reachedDate  DateTime?      @db.Date @map("reached_date")
+  sequence     Int?
+  createdAt    DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  projectTasks ProjectTask[]
+
+  @@index([projectId])
+}
+
+// `project.project` (table `project_project`).
+model ProjectProject {
+  id                              BigInt                           @id @default(autoincrement())
+  accountId                       BigInt?                          @map("account_id")
+  account                         AccountAnalyticAccount?          @relation(fields: [accountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  active                          Boolean?
+  aliasId                         BigInt                           @map("alias_id")
+  alias                           MailAlias                        @relation(fields: [aliasId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  allowMilestones                 Boolean?                         @map("allow_milestones")
+  allowRecurringTasks             Boolean?                         @map("allow_recurring_tasks")
+  allowTaskDependencies           Boolean?                         @map("allow_task_dependencies")
+  color                           Int?
+  companyId                       BigInt?                          @map("company_id")
+  company                         Company?                         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date                            DateTime?                        @db.Date
+  dateLastStageUpdate             DateTime?                        @db.Timestamptz(6) @map("date_last_stage_update")
+  dateStart                       DateTime?                        @db.Date @map("date_start")
+  description                     String?
+  durationTracking                Json?                            @map("duration_tracking")
+  isTemplate                      Boolean?                         @map("is_template")
+  labelTasks                      Json?                            @map("label_tasks") // translated
+  lastUpdateId                    BigInt?                          @map("last_update_id")
+  lastUpdate                      ProjectUpdate?                   @relation("ProjectProject_lastUpdateId", fields: [lastUpdateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lastUpdateStatus                String                           @map("last_update_status") // closed selection, CHECK in the migration
+  name                            Json                              // translated
+  partnerId                       BigInt?                          @map("partner_id")
+  partner                         Partner?                         @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  privacyVisibility               String                           @map("privacy_visibility") // closed selection, CHECK in the migration
+  sequence                        Int?
+  stageId                         BigInt?                          @map("stage_id")
+  stage                           ProjectProjectStage?             @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  taskPropertiesDefinition        Json?                            @map("task_properties_definition")
+  userId                          BigInt?                          @map("user_id")
+  user                            User?                            @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  projectCollaborators            ProjectCollaborator[]
+  projectMilestones               ProjectMilestone[]
+  projectTasks                    ProjectTask[]
+  projectUpdateProjects           ProjectUpdate[]                  @relation("ProjectUpdate_projectId")
+  projectAllowedInternalUserses   ProjectAllowedInternalUsers[]
+  projectFavoriteUsers            ProjectFavoriteUser[]
+  projectProjectProjectTagses     ProjectProjectProjectTags[]
+  projectTaskTypeLinks            ProjectTaskTypeLink[]
+  accountAnalyticLineHrTimesheets AccountAnalyticLineHrTimesheet[]
+  companyHrTimesheets             CompanyHrTimesheet[]
+  stockPickingProjectStocks       StockPickingProjectStock[]
+  projectProjectHrTimesheet       ProjectProjectHrTimesheet?
+
+  @@index([accountId])
+  @@index([aliasId])
+  @@index([companyId])
+  @@index([date])
+  @@index([dateLastStageUpdate])
+  @@index([lastUpdateId])
+  @@index([partnerId])
+  @@index([stageId])
+  @@index([userId])
+}
+
+// `project.project.stage` (table `project_project_stage`).
+model ProjectProjectStage {
+  id                            BigInt                         @id @default(autoincrement())
+  active                        Boolean?
+  companyId                     BigInt?                        @map("company_id")
+  company                       Company?                       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fold                          Boolean?
+  mailTemplateId                BigInt?                        @map("mail_template_id")
+  mailTemplate                  MailTemplate?                  @relation(fields: [mailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                          Json                            // translated
+  rottingThresholdDays          Int?                           @map("rotting_threshold_days")
+  sequence                      Int?
+  createdAt                     DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                      @map("updated_at") @db.Timestamptz(6)
+
+  projectProjects               ProjectProject[]
+  projectProjectStageProjectSms ProjectProjectStageProjectSms?
+
+  @@index([companyId])
+  @@index([mailTemplateId])
+}
+
+// `project.role` (table `project_role`).
+model ProjectRole {
+  id                      BigInt                   @id @default(autoincrement())
+  active                  Boolean?
+  color                   Int?
+  name                    Json                      // translated
+  sequence                Int?
+  createdAt               DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  projectRoleProjectTasks ProjectRoleProjectTask[]
+  projectRoleResUserses   ProjectRoleResUsers[]
+}
+
+// `project.tags` (table `project_tags`).
+model ProjectTags {
+  id                          BigInt                      @id @default(autoincrement())
+  color                       Int?
+  name                        Json                         // translated
+  createdAt                   DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  projectProjectProjectTagses ProjectProjectProjectTags[]
+  projectTagsProjectTasks     ProjectTagsProjectTask[]
+
+  @@unique([name], map: "project_tags__name_uniq")
+}
+
+// `project.task` (table `project_task`).
+model ProjectTask {
+  id                                        BigInt                           @id @default(autoincrement())
+  active                                    Boolean?
+  allocatedHours                            Float?                           @map("allocated_hours")
+  color                                     Int?
+  companyId                                 BigInt?                          @map("company_id")
+  company                                   Company?                         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateAssign                                DateTime?                        @db.Timestamptz(6) @map("date_assign")
+  dateDeadline                              DateTime?                        @db.Timestamptz(6) @map("date_deadline")
+  dateEnd                                   DateTime?                        @db.Timestamptz(6) @map("date_end")
+  dateLastStageUpdate                       DateTime?                        @db.Timestamptz(6) @map("date_last_stage_update")
+  description                               String?
+  displayInProject                          Boolean?                         @map("display_in_project")
+  displayedImageId                          BigInt?                          @map("displayed_image_id")
+  displayedImage                            Attachment?                      @relation(fields: [displayedImageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  emailFrom                                 String?                          @map("email_from")
+  hasTemplateAncestor                       Boolean?                         @map("has_template_ancestor")
+  isTemplate                                Boolean?                         @map("is_template")
+  milestoneId                               BigInt?                          @map("milestone_id")
+  milestone                                 ProjectMilestone?                @relation(fields: [milestoneId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                      String
+  parentId                                  BigInt?                          @map("parent_id")
+  parent                                    ProjectTask?                     @relation("ProjectTask_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerId                                 BigInt?                          @map("partner_id")
+  partner                                   Partner?                         @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerPhone                              String?                          @map("partner_phone")
+  priority                                  String?                           // closed selection, CHECK in the migration
+  projectId                                 BigInt?                          @map("project_id")
+  project                                   ProjectProject?                  @relation(fields: [projectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  recurrenceId                              BigInt?                          @map("recurrence_id")
+  recurrence                                ProjectTaskRecurrence?           @relation(fields: [recurrenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  recurringTask                             Boolean?                         @map("recurring_task")
+  sequence                                  Int?
+  stageId                                   BigInt?                          @map("stage_id")
+  stage                                     ProjectTaskType?                 @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  state                                     String                            // open selection (extended by selection_add, or values built in code): no CHECK
+  taskProperties                            Json?                            @map("task_properties")
+  workingDaysClose                          Float?                           @map("working_days_close")
+  workingDaysOpen                           Float?                           @map("working_days_open")
+  workingHoursClose                         Decimal?                         @db.Decimal @map("working_hours_close")
+  workingHoursOpen                          Decimal?                         @db.Decimal @map("working_hours_open")
+  createdAt                                 DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                                 DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  projectTaskParents                        ProjectTask[]                    @relation("ProjectTask_parentId")
+  projectTaskStagePersonals                 ProjectTaskStagePersonal[]
+  projectRoleProjectTasks                   ProjectRoleProjectTask[]
+  projectTagsProjectTasks                   ProjectTagsProjectTask[]
+  taskDependenciesTasks                     TaskDependencies[]               @relation("TaskDependencies_taskId")
+  taskDependenciesDependsOns                TaskDependencies[]               @relation("TaskDependencies_dependsOnId")
+  accountAnalyticLineHrTimesheetParentTasks AccountAnalyticLineHrTimesheet[] @relation("AccountAnalyticLineHrTimesheet_parentTaskId")
+  accountAnalyticLineHrTimesheetTasks       AccountAnalyticLineHrTimesheet[] @relation("AccountAnalyticLineHrTimesheet_taskId")
+  projectTaskHrTimesheet                    ProjectTaskHrTimesheet?
+
+  @@index([isTemplate], where: raw("is_template IS TRUE"), map: "project_task__is_template_idx")
+  @@index([companyId])
+  @@index([dateDeadline])
+  @@index([dateEnd])
+  @@index([dateLastStageUpdate])
+  @@index([displayedImageId])
+  @@index([milestoneId])
+  @@index([parentId])
+  @@index([partnerId])
+  @@index([priority])
+  @@index([projectId])
+  @@index([recurrenceId])
+  @@index([stageId])
+  @@index([state])
+}
+
+// `project.task.recurrence` (table `project_task_recurrence`).
+model ProjectTaskRecurrence {
+  id             BigInt        @id @default(autoincrement())
+  repeatInterval Int?          @map("repeat_interval")
+  repeatType     String?       @map("repeat_type") // closed selection, CHECK in the migration
+  repeatUnit     String?       @map("repeat_unit") // closed selection, CHECK in the migration
+  repeatUntil    DateTime?     @db.Date @map("repeat_until")
+  createdAt      DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  projectTasks   ProjectTask[]
+}
+
+// `project.task.type` (table `project_task_type`).
+model ProjectTaskType {
+  id                        BigInt                     @id @default(autoincrement())
+  active                    Boolean?
+  autoValidationState       Boolean?                   @map("auto_validation_state")
+  fold                      Boolean?
+  mailTemplateId            BigInt?                    @map("mail_template_id")
+  mailTemplate              MailTemplate?              @relation("ProjectTaskType_mailTemplateId", fields: [mailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                      Json                        // translated
+  ratingActive              Boolean?                   @map("rating_active")
+  ratingRequestDeadline     DateTime?                  @db.Timestamptz(6) @map("rating_request_deadline")
+  ratingStatus              String                     @map("rating_status") // closed selection, CHECK in the migration
+  ratingStatusPeriod        String                     @map("rating_status_period") // closed selection, CHECK in the migration
+  ratingTemplateId          BigInt?                    @map("rating_template_id")
+  ratingTemplate            MailTemplate?              @relation("ProjectTaskType_ratingTemplateId", fields: [ratingTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rottingThresholdDays      Int?                       @map("rotting_threshold_days")
+  sequence                  Int?
+  userId                    BigInt?                    @map("user_id")
+  user                      User?                      @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  projectTasks              ProjectTask[]
+  projectTaskStagePersonals ProjectTaskStagePersonal[]
+  projectTaskTypeLinks      ProjectTaskTypeLink[]
+  projectTaskTypeProjectSms ProjectTaskTypeProjectSms?
+
+  @@index([mailTemplateId])
+  @@index([ratingTemplateId])
+  @@index([userId])
+}
+
+// `project.task.stage.personal` (table `project_task_user_rel`).
+model ProjectTaskStagePersonal {
+  id        BigInt           @id @default(autoincrement())
+  stageId   BigInt?          @map("stage_id")
+  stage     ProjectTaskType? @relation(fields: [stageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taskId    BigInt           @map("task_id")
+  task      ProjectTask      @relation(fields: [taskId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId    BigInt           @map("user_id")
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([taskId, userId], map: "project_task_user_rel__project_personal_stage_unique")
+  @@index([stageId])
+  @@index([userId])
+}
+
+// `project.update` (table `project_update`).
+model ProjectUpdate {
+  id                        BigInt                    @id @default(autoincrement())
+  closedTaskCount           Int?                      @map("closed_task_count")
+  date                      DateTime?                 @db.Date
+  description               String?
+  name                      String
+  progress                  Int?
+  projectId                 BigInt                    @map("project_id")
+  project                   ProjectProject            @relation("ProjectUpdate_projectId", fields: [projectId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  status                    String                     // closed selection, CHECK in the migration
+  taskCount                 Int?                      @map("task_count")
+  userId                    BigInt                    @map("user_id")
+  user                      User                      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                 DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  projectProjectLastUpdates ProjectProject[]          @relation("ProjectProject_lastUpdateId")
+  projectUpdateHrTimesheet  ProjectUpdateHrTimesheet?
+
+  @@index([projectId])
+  @@index([userId])
+}
+
+// Odoo relation table `project_allowed_internal_users_rel` (project_project_id -> project.project, res_users_id -> res.users).
+model ProjectAllowedInternalUsers {
+  projectProjectId BigInt         @map("project_project_id")
+  projectProject   ProjectProject @relation(fields: [projectProjectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId       BigInt         @map("res_users_id")
+  resUsers         User           @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectProjectId, resUsersId])
+  @@index([resUsersId, projectProjectId])
+}
+
+// Odoo relation table `project_favorite_user_rel` (user_id -> res.users, project_id -> project.project).
+model ProjectFavoriteUser {
+  projectId BigInt         @map("project_id")
+  project   ProjectProject @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId    BigInt         @map("user_id")
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectId, userId])
+  @@index([userId, projectId])
+}
+
+// Odoo relation table `project_project_project_tags_rel` (project_project_id -> project.project, project_tags_id -> project.tags).
+model ProjectProjectProjectTags {
+  projectProjectId BigInt         @map("project_project_id")
+  projectProject   ProjectProject @relation(fields: [projectProjectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  projectTagsId    BigInt         @map("project_tags_id")
+  projectTags      ProjectTags    @relation(fields: [projectTagsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectProjectId, projectTagsId])
+  @@index([projectTagsId, projectProjectId])
+}
+
+// Odoo relation table `project_role_project_task_rel` (project_task_id -> project.task, project_role_id -> project.role).
+model ProjectRoleProjectTask {
+  projectTaskId BigInt      @map("project_task_id")
+  projectTask   ProjectTask @relation(fields: [projectTaskId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  projectRoleId BigInt      @map("project_role_id")
+  projectRole   ProjectRole @relation(fields: [projectRoleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectTaskId, projectRoleId])
+  @@index([projectRoleId, projectTaskId])
+}
+
+// Odoo relation table `project_role_res_users_rel` (res_users_id -> res.users, project_role_id -> project.role).
+model ProjectRoleResUsers {
+  projectRoleId BigInt      @map("project_role_id")
+  projectRole   ProjectRole @relation(fields: [projectRoleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId    BigInt      @map("res_users_id")
+  resUsers      User        @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectRoleId, resUsersId])
+  @@index([resUsersId, projectRoleId])
+}
+
+// Odoo relation table `project_tags_project_task_rel` (project_task_id -> project.task, project_tags_id -> project.tags).
+model ProjectTagsProjectTask {
+  projectTaskId BigInt      @map("project_task_id")
+  projectTask   ProjectTask @relation(fields: [projectTaskId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  projectTagsId BigInt      @map("project_tags_id")
+  projectTags   ProjectTags @relation(fields: [projectTagsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectTaskId, projectTagsId])
+  @@index([projectTagsId, projectTaskId])
+}
+
+// Odoo relation table `project_task_type_rel` (type_id -> project.task.type, project_id -> project.project).
+model ProjectTaskTypeLink {
+  projectId BigInt          @map("project_id")
+  project   ProjectProject  @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  typeId    BigInt          @map("type_id")
+  type      ProjectTaskType @relation(fields: [typeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([projectId, typeId])
+  @@index([typeId, projectId])
+}
+
+// Odoo relation table `task_dependencies_rel` (task_id -> project.task, depends_on_id -> project.task).
+model TaskDependencies {
+  taskId      BigInt      @map("task_id")
+  task        ProjectTask @relation("TaskDependencies_taskId", fields: [taskId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  dependsOnId BigInt      @map("depends_on_id")
+  dependsOn   ProjectTask @relation("TaskDependencies_dependsOnId", fields: [dependsOnId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([taskId, dependsOnId])
+  @@index([dependsOnId, taskId])
+}

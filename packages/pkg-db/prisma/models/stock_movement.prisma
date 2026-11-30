@@ -92,6 +92,9 @@ model StockPickingType {
   stockWarehouseMrpPbmTypes StockWarehouseMrp[] @relation("StockWarehouseMrp_pbmTypeId")
   stockWarehouseMrpSamTypes StockWarehouseMrp[] @relation("StockWarehouseMrp_samTypeId")
 
+  dockLocationStockPickingTypes DockLocationStockPickingType[]
+  stockPickingTypeStockFleet StockPickingTypeStockFleet?
+
   @@index([companyId], map: "stock_picking_type__company_id_index")
   @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
   @@index([defaultLocationSrcId])
@@ -148,6 +151,8 @@ model StockPicking {
   moveLines  StockMoveLine[]
 
   stockPackageHistoryStockPickings StockPackageHistoryStockPicking[]
+
+  stockPickingProjectStock StockPickingProjectStock?
 
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")

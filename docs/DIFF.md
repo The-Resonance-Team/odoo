@@ -696,6 +696,25 @@ Covers the 79 S6 addons; 7 of them get a model folder and migration. 134 tables 
 | ORM-only constraints | `@api.constrains` on lead, program, session and order models. | Not ported. | Not implemented; invalid combinations can be stored. |
 | Behavior | Lead scoring, pipeline, loyalty rules, POS sessions and payments, live chat routing. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 
+### Port stack: slice S7, people, projects, operations (migrations `t5_fleet__*`, `t5_gamification__*`, `t5_lunch__*`, `t8_hr__*`, `t8_project__*`, `t9_hr_*__*` and other `t6` to `t9` sidecar migrations)
+
+Covers the 64 S7 addons; 19 of them get a model folder and migration. 129 tables are reported missing for the slice. Storage map: `schema-people-project-operations-map.md`. Tests: `people-project-operations-s7.integration.ts`, `people-project-operations-s7-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s7/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| New tables | 129 reported missing: 14 `fleet`, 13 `gamification`, 12 `lunch`, 16 `hr`, 19 `project`, 18 `hr_recruitment`, 9 `hr_skills`, 5 `hr_expense`, 4 `hr_work_entry` and others. | 109 ported (71 with an `id`, 38 relation tables), plus 42 sidecars. | Implemented and tested (`people-project-operations-s7.integration.ts`). |
+| Tier 10 and above addons | `hr_holidays`, `hr_attendance`, `pos_hr`, `sale_timesheet`, `hr_recruitment_skills` own 17 tables and 252 report rows in total. | Deferred. | Migration directory names sort as text, and `t10_` sorts before `t1_`. Waiting for the tier-number decision (open since S2). Status: deferred, not rejected. Leave, attendance and timesheet-to-sale storage do not exist until then. |
+| FK-dependent join table | `expense_tax` (`hr_expense`). | Not created. | Its foreign key would point at the blocked `account_tax`. The test asserts it is absent. No S7 table is itself tax-blocked and no S7 column points at a blocked table. |
+| Tables not in the capture | `hr_employee_category_res_users_rel`, `res_partner_bank_res_users_rel` are listed by the report. | Not created. | The live capture (`c2-columns.csv`) has no such table. Unknown whether Odoo creates them; the capture is the ground truth used. |
+| Existing tables | `res_company`, `res_partner`, `res_users`, `account_analytic_line`, `stock_picking_batch` and others receive columns from S7 addons. | No column added in place. Columns go to sidecars (ADR 0006). | Implemented. The 30 `res_users` columns declared by `hr` have no column in the capture (related fields) and are not ported. |
+| Physical names | Odoo snake_case tables. | PascalCase tables from the Prisma model names (as in S1 to S6), snake_case columns. `odoo-name-map.json` maps both. | Implemented. |
+| Selections | Closed selections of the S7 models. | 57 CHECKs on the closed ones. Selections extended with `selection_add` or built in code stay open. | Implemented. The `selection_add` values of later addons are not checked. |
+| Constraints | `models.Constraint` rules on fleet, project, hr, work entry, skills, recruitment and lunch models. | 17 CHECKs and 17 unique keys copied. | Implemented and tested for fleet, project, gamification, hr and skills. Constraint names are not compared with a real Odoo catalog. |
+| Indexes | Trigram indexes on project, task, job and applicant text columns; 3 plain or partial indexes. | The 3 plain or partial indexes ported; trigram not ported. | Prisma cannot enable `pg_trgm`. Search by name or email is unindexed. |
+| Defaults | Column defaults and `required` flags set in Python. | No column defaults; nullability comes from the capture. | Same stance as earlier slices. Rows with `NOT NULL` columns (for example `ProjectProject.alias_id`, `HrEmployee.resource_id`) need a value on insert, so a service must write it. Unknown whether a service-less insert must work. |
+| ORM-only constraints | `@api.constrains` on employee, job, project, task, applicant and lunch models. | Not ported. | Not implemented; invalid combinations can be stored. |
+| Behavior | Payroll data, leave, recruitment pipeline, task recurrence, timesheet validation, challenge scoring, lunch ordering. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

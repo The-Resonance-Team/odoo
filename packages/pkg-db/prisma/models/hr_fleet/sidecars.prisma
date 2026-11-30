@@ -1,0 +1,32 @@
+// Sidecar for `fleet_vehicle` columns declared by addon `hr_fleet` (ADR 0006).
+model FleetVehicleHrFleet {
+  fleetVehicleId         BigInt       @id @map("fleet_vehicle_id")
+  fleetVehicle           FleetVehicle @relation(fields: [fleetVehicleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  driverEmployeeId       BigInt?      @map("driver_employee_id")
+  driverEmployee         HrEmployee?  @relation("FleetVehicleHrFleet_driverEmployeeId", fields: [driverEmployeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  futureDriverEmployeeId BigInt?      @map("future_driver_employee_id")
+  futureDriverEmployee   HrEmployee?  @relation("FleetVehicleHrFleet_futureDriverEmployeeId", fields: [futureDriverEmployeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([driverEmployeeId])
+  @@index([futureDriverEmployeeId])
+}
+
+// Sidecar for `fleet_vehicle_assignation_log` columns declared by addon `hr_fleet` (ADR 0006).
+model FleetVehicleAssignationLogHrFleet {
+  fleetVehicleAssignationLogId BigInt                     @id @map("fleet_vehicle_assignation_log_id")
+  fleetVehicleAssignationLog   FleetVehicleAssignationLog @relation(fields: [fleetVehicleAssignationLogId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  driverEmployeeId             BigInt?                    @map("driver_employee_id")
+  driverEmployee               HrEmployee?                @relation(fields: [driverEmployeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([driverEmployeeId])
+}
+
+// Sidecar for `fleet_vehicle_log_services` columns declared by addon `hr_fleet` (ADR 0006).
+model FleetVehicleLogServicesHrFleet {
+  fleetVehicleLogServicesId BigInt                  @id @map("fleet_vehicle_log_services_id")
+  fleetVehicleLogServices   FleetVehicleLogServices @relation(fields: [fleetVehicleLogServicesId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  purchaserEmployeeId       BigInt?                 @map("purchaser_employee_id")
+  purchaserEmployee         HrEmployee?             @relation(fields: [purchaserEmployeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([purchaserEmployeeId])
+}

@@ -1,0 +1,52 @@
+// Sidecar for `digest_digest` columns declared by addon `hr_recruitment` (ADR 0006).
+model DigestDigestHrRecruitment {
+  digestDigestId                BigInt       @id @map("digest_digest_id")
+  digestDigest                  DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiHrRecruitmentNewColleagues Boolean?     @map("kpi_hr_recruitment_new_colleagues")
+}
+
+// Sidecar for `res_company` columns declared by addon `hr_recruitment` (ADR 0006).
+model CompanyHrRecruitment {
+  companyId                     BigInt  @id @map("company_id")
+  company                       Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  applicantPropertiesDefinition Json?   @map("applicant_properties_definition")
+  jobPropertiesDefinition       Json?   @map("job_properties_definition")
+}
+
+// Sidecar for `calendar_event` columns declared by addon `hr_recruitment` (ADR 0006).
+model CalendarEventHrRecruitment {
+  calendarEventId BigInt        @id @map("calendar_event_id")
+  calendarEvent   CalendarEvent @relation(fields: [calendarEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  applicantId     BigInt?       @map("applicant_id")
+  applicant       HrApplicant?  @relation(fields: [applicantId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([applicantId])
+}
+
+// Sidecar for `hr_job` columns declared by addon `hr_recruitment` (ADR 0006).
+model HrJobHrRecruitment {
+  hrJobId           BigInt               @id @map("hr_job_id")
+  hrJob             HrJob                @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  addressId         BigInt?              @map("address_id")
+  address           Partner?             @relation(fields: [addressId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  aliasId           BigInt               @map("alias_id")
+  alias             MailAlias            @relation(fields: [aliasId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  color             Int?
+  expectedDegree    BigInt?              @map("expected_degree")
+  expectedDegreeRel HrRecruitmentDegree? @relation(fields: [expectedDegree], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  industryId        BigInt?              @map("industry_id")
+  industry          PartnerIndustry?     @relation(fields: [industryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  jobProperties     Json?                @map("job_properties")
+  managerId         BigInt?              @map("manager_id")
+  manager           HrEmployee?          @relation(fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  noOfHiredEmployee Int?                 @map("no_of_hired_employee")
+  paymentInterval   String               @map("payment_interval") // closed selection, CHECK in the migration
+  salaryMax         Decimal?             @db.Decimal @map("salary_max")
+  salaryMin         Decimal?             @db.Decimal @map("salary_min")
+
+  @@index([addressId])
+  @@index([aliasId])
+  @@index([expectedDegree])
+  @@index([industryId])
+  @@index([managerId])
+}

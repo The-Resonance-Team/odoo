@@ -34,3 +34,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [UTM](schema-utm-map.md)
 - [Stock](schema-stock-map.md)
 - [Kernel and platform (slice S1)](schema-kernel-platform-map.md)
+- [Communication platform (slice S2)](schema-communication-platform-map.md)

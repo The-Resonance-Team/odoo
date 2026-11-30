@@ -1,0 +1,102 @@
+// `resource.calendar` (table `resource_calendar`).
+model ResourceCalendar {
+  id                    BigInt            @id @default(autoincrement())
+  active                Boolean?
+  calendarType          String            @map("calendar_type") // closed selection, CHECK in the migration
+  companyId             BigInt?           @map("company_id")
+  company               Company?          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  daysPerWeek           Decimal?          @map("days_per_week") @db.Decimal
+  fullTimeRequiredHours Float?            @map("full_time_required_hours")
+  hoursPerDay           Decimal?          @map("hours_per_day") @db.Decimal
+  hoursPerWeek          Decimal?          @map("hours_per_week") @db.Decimal
+  name                  String
+  referenceCalendarId   BigInt?           @map("reference_calendar_id")
+  referenceCalendar     ResourceCalendar? @relation("ResourceCalendar_referenceCalendarId", fields: [referenceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workTimeRate          Float?            @map("work_time_rate")
+  createdAt             DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  resourceCalendarReferenceCalendars ResourceCalendar[]           @relation("ResourceCalendar_referenceCalendarId")
+  resourceCalendarAttendances        ResourceCalendarAttendance[]
+  resourceCalendarLeaveses           ResourceCalendarLeaves[]
+  resourceResources                  ResourceResource[]
+  baseAutomations                    BaseAutomation[]
+  companyResources                   CompanyResource[]
+
+  @@index([companyId])
+  @@index([referenceCalendarId])
+}
+
+// `resource.calendar.attendance` (table `resource_calendar_attendance`).
+model ResourceCalendarAttendance {
+  id                           BigInt           @id @default(autoincrement())
+  calendarId                   BigInt           @map("calendar_id")
+  calendar                     ResourceCalendar @relation(fields: [calendarId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  date                         DateTime?        @db.Date
+  dayPeriod                    String?          @map("day_period") // closed selection, CHECK in the migration
+  dayofweek                    String // closed selection, CHECK in the migration
+  durationBased                Boolean?         @map("duration_based")
+  durationHours                Float?           @map("duration_hours")
+  hourFrom                     Float            @map("hour_from")
+  hourTo                       Float            @map("hour_to")
+  recurrency                   Boolean?
+  recurrencyCount              Int?             @map("recurrency_count")
+  recurrencyEndType            String?          @map("recurrency_end_type") // closed selection, CHECK in the migration
+  recurrencyExcludedOccurences Json?            @map("recurrency_excluded_occurences")
+  recurrencyInterval           Int?             @map("recurrency_interval")
+  recurrencyType               String?          @map("recurrency_type") // closed selection, CHECK in the migration
+  recurrencyUntil              DateTime?        @map("recurrency_until") @db.Date
+  sequence                     Int?
+  createdAt                    DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  @@index([calendarId])
+  @@index([dayofweek])
+  @@index([hourFrom])
+}
+
+// `resource.calendar.leaves` (table `resource_calendar_leaves`).
+model ResourceCalendarLeaves {
+  id         BigInt            @id @default(autoincrement())
+  calendarId BigInt?           @map("calendar_id")
+  calendar   ResourceCalendar? @relation(fields: [calendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId  BigInt?           @map("company_id")
+  company    Company?          @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countAs    String?           @map("count_as") // closed selection, CHECK in the migration
+  dateFrom   DateTime          @map("date_from") @db.Timestamptz(6)
+  dateTo     DateTime          @map("date_to") @db.Timestamptz(6)
+  name       String?
+  resourceId BigInt?           @map("resource_id")
+  resource   ResourceResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt  DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  @@index([calendarId])
+  @@index([companyId])
+  @@index([resourceId])
+}
+
+// `resource.resource` (table `resource_resource`).
+model ResourceResource {
+  id             BigInt           @id @default(autoincrement())
+  active         Boolean?
+  calendarId     BigInt           @map("calendar_id")
+  calendar       ResourceCalendar @relation(fields: [calendarId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  color          Int?
+  companyId      BigInt?          @map("company_id")
+  company        Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name           String
+  resourceType   String           @map("resource_type") // closed selection, CHECK in the migration
+  timeEfficiency Float            @map("time_efficiency")
+  tz             String // open selection (extended by selection_add, or values built in code): no CHECK
+  userId         BigInt?          @map("user_id")
+  user           User?            @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt      DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  resourceCalendarLeaveses ResourceCalendarLeaves[]
+
+  @@index([calendarId])
+  @@index([companyId])
+  @@index([userId])
+}

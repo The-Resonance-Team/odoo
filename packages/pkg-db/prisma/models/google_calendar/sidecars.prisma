@@ -1,0 +1,54 @@
+// Sidecar for `res_users_settings` columns declared by addon `google_calendar` (ADR 0006).
+model UserSettingsGoogleCalendar {
+  userSettingsId               BigInt       @id @map("user_settings_id")
+  userSettings                 UserSettings @relation(fields: [userSettingsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  googleAccountEmail           String?      @map("google_account_email")
+  googleCalendarRtoken         String?      @map("google_calendar_rtoken")
+  googleCalendarSyncToken      String?      @map("google_calendar_sync_token")
+  googleCalendarToken          String?      @map("google_calendar_token")
+  googleCalendarTokenValidity  DateTime?    @map("google_calendar_token_validity") @db.Timestamptz(6)
+  googleSynchronizationStopped Boolean?     @map("google_synchronization_stopped")
+}
+
+// Sidecar for `calendar_calendar` columns declared by addon `google_calendar` (ADR 0006).
+model CalendarCalendarGoogleCalendar {
+  calendarCalendarId BigInt           @id @map("calendar_calendar_id")
+  calendarCalendar   CalendarCalendar @relation(fields: [calendarCalendarId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isImportPending    Boolean?         @map("is_import_pending")
+  googleId           String?          @map("google_id")
+  needSync           Boolean?         @map("need_sync")
+
+  @@index([googleId])
+}
+
+// Sidecar for `calendar_event` columns declared by addon `google_calendar` (ADR 0006).
+model CalendarEventGoogleCalendar {
+  calendarEventId            BigInt        @id @map("calendar_event_id")
+  calendarEvent              CalendarEvent @relation(fields: [calendarEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  googleId                   String?       @map("google_id")
+  guestsReadonly             Boolean?      @map("guests_readonly")
+  lastGoogleCalendarSyncPath String?       @map("last_google_calendar_sync_path")
+  needSync                   Boolean?      @map("need_sync")
+
+  @@index([googleId])
+}
+
+// Sidecar for `calendar_recurrence` columns declared by addon `google_calendar` (ADR 0006).
+model CalendarRecurrenceGoogleCalendar {
+  calendarRecurrenceId       BigInt             @id @map("calendar_recurrence_id")
+  calendarRecurrence         CalendarRecurrence @relation(fields: [calendarRecurrenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  googleId                   String?            @map("google_id")
+  lastGoogleCalendarSyncPath String?            @map("last_google_calendar_sync_path")
+  needSync                   Boolean?           @map("need_sync")
+  active                     Boolean?
+
+  @@index([googleId])
+}
+
+// Sidecar for `calendar_user` columns declared by addon `google_calendar` (ADR 0006).
+model CalendarUserGoogleCalendar {
+  calendarUserId    BigInt       @id @map("calendar_user_id")
+  calendarUser      CalendarUser @relation(fields: [calendarUserId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  googleSyncEnabled Boolean?     @map("google_sync_enabled")
+  googleSyncToken   String?      @map("google_sync_token")
+}

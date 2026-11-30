@@ -1,0 +1,130 @@
+// `spreadsheet.dashboard` (table `spreadsheet_dashboard`).
+model SpreadsheetDashboard {
+  id                      BigInt                    @id @default(autoincrement())
+  dashboardGroupId        BigInt                    @map("dashboard_group_id")
+  dashboardGroup          SpreadsheetDashboardGroup @relation(fields: [dashboardGroupId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isPublished             Boolean?                  @map("is_published")
+  name                    Json // translated
+  sampleDashboardFilePath String?                   @map("sample_dashboard_file_path")
+  sequence                Int?
+  createdAt               DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  spreadsheetDashboardFavoriteFilterses SpreadsheetDashboardFavoriteFilters[]
+  spreadsheetDashboardShares            SpreadsheetDashboardShare[]
+  spreadsheetDashboardModels            SpreadsheetDashboardModel[]
+  spreadsheetDashboardCompanies         SpreadsheetDashboardCompany[]
+  spreadsheetDashboardRoles             SpreadsheetDashboardRole[]
+  spreadsheetDashboardUsers             SpreadsheetDashboardUser[]
+  spreadsheetDashboardAllowedUsers      SpreadsheetDashboardAllowedUser[]
+
+  @@index([dashboardGroupId])
+}
+
+// `spreadsheet.dashboard.favorite.filters` (table `spreadsheet_dashboard_favorite_filters`).
+model SpreadsheetDashboardFavoriteFilters {
+  id            BigInt               @id @default(autoincrement())
+  active        Boolean?
+  dashboardId   BigInt               @map("dashboard_id")
+  dashboard     SpreadsheetDashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  globalFilters Json?                @map("global_filters")
+  isDefault     Boolean?             @map("is_default")
+  name          String
+  createdAt     DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  spreadsheetDashboardFavoriteFilterUsers SpreadsheetDashboardFavoriteFilterUser[]
+
+  @@index([dashboardId])
+}
+
+// `spreadsheet.dashboard.group` (table `spreadsheet_dashboard_group`).
+model SpreadsheetDashboardGroup {
+  id        BigInt    @id @default(autoincrement())
+  name      Json // translated
+  sequence  Int?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  spreadsheetDashboards SpreadsheetDashboard[]
+}
+
+// `spreadsheet.dashboard.share` (table `spreadsheet_dashboard_share`).
+model SpreadsheetDashboardShare {
+  id          BigInt               @id @default(autoincrement())
+  accessToken String               @map("access_token")
+  active      Boolean?
+  dashboardId BigInt               @map("dashboard_id")
+  dashboard   SpreadsheetDashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name        String
+  createdAt   DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  @@index([dashboardId])
+}
+
+// Odoo relation table `ir_model_spreadsheet_dashboard_rel` (spreadsheet_dashboard_id -> spreadsheet.dashboard, ir_model_id -> ir.model).
+model SpreadsheetDashboardModel {
+  spreadsheetDashboardId BigInt               @map("spreadsheet_dashboard_id")
+  spreadsheetDashboard   SpreadsheetDashboard @relation(fields: [spreadsheetDashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irModelId              BigInt               @map("ir_model_id")
+  irModel                ModelMetadata        @relation(fields: [irModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([spreadsheetDashboardId, irModelId])
+  @@index([irModelId, spreadsheetDashboardId])
+}
+
+// Odoo relation table `res_company_spreadsheet_dashboard_rel` (spreadsheet_dashboard_id -> spreadsheet.dashboard, res_company_id -> res.company).
+model SpreadsheetDashboardCompany {
+  spreadsheetDashboardId BigInt               @map("spreadsheet_dashboard_id")
+  spreadsheetDashboard   SpreadsheetDashboard @relation(fields: [spreadsheetDashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCompanyId           BigInt               @map("res_company_id")
+  resCompany             Company              @relation(fields: [resCompanyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([spreadsheetDashboardId, resCompanyId])
+  @@index([resCompanyId, spreadsheetDashboardId])
+}
+
+// Odoo relation table `res_groups_spreadsheet_dashboard_rel` (spreadsheet_dashboard_id -> spreadsheet.dashboard, res_groups_id -> res.groups).
+model SpreadsheetDashboardRole {
+  spreadsheetDashboardId BigInt               @map("spreadsheet_dashboard_id")
+  spreadsheetDashboard   SpreadsheetDashboard @relation(fields: [spreadsheetDashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resGroupsId            BigInt               @map("res_groups_id")
+  resGroups              Role                 @relation(fields: [resGroupsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([spreadsheetDashboardId, resGroupsId])
+  @@index([resGroupsId, spreadsheetDashboardId])
+}
+
+// Odoo relation table `res_users_spreadsheet_dashboard_favorite_filters_rel` (spreadsheet_dashboard_favorite_filters_id -> spreadsheet.dashboard.favorite.filters, res_users_id -> res.users).
+model SpreadsheetDashboardFavoriteFilterUser {
+  spreadsheetDashboardFavoriteFiltersId BigInt                              @map("spreadsheet_dashboard_favorite_filters_id")
+  spreadsheetDashboardFavoriteFilters   SpreadsheetDashboardFavoriteFilters @relation(fields: [spreadsheetDashboardFavoriteFiltersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId                            BigInt                              @map("res_users_id")
+  resUsers                              User                                @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([spreadsheetDashboardFavoriteFiltersId, resUsersId])
+  @@index([resUsersId, spreadsheetDashboardFavoriteFiltersId])
+}
+
+// Odoo relation table `res_users_spreadsheet_dashboard_rel` (spreadsheet_dashboard_id -> spreadsheet.dashboard, res_users_id -> res.users).
+model SpreadsheetDashboardUser {
+  spreadsheetDashboardId BigInt               @map("spreadsheet_dashboard_id")
+  spreadsheetDashboard   SpreadsheetDashboard @relation(fields: [spreadsheetDashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId             BigInt               @map("res_users_id")
+  resUsers               User                 @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([spreadsheetDashboardId, resUsersId])
+  @@index([resUsersId, spreadsheetDashboardId])
+}
+
+// Odoo relation table `spreadsheet_dashboard_allowed_users_rel` (spreadsheet_dashboard_id -> spreadsheet.dashboard, res_users_id -> res.users).
+model SpreadsheetDashboardAllowedUser {
+  spreadsheetDashboardId BigInt               @map("spreadsheet_dashboard_id")
+  spreadsheetDashboard   SpreadsheetDashboard @relation(fields: [spreadsheetDashboardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId             BigInt               @map("res_users_id")
+  resUsers               User                 @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([spreadsheetDashboardId, resUsersId])
+  @@index([resUsersId, spreadsheetDashboardId])
+}

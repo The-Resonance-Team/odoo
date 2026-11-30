@@ -1,0 +1,98 @@
+// Sidecar for `ir_act_server` columns declared by addon `mail` (ADR 0006).
+model ActionServerMail {
+  actionId                      BigInt            @id @map("action_id")
+  action                        ActionServer      @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  activityDateDeadlineRange     Int?              @map("activity_date_deadline_range")
+  activityDateDeadlineRangeType String?           @map("activity_date_deadline_range_type") // closed selection, CHECK in the migration
+  activityNote                  String?           @map("activity_note")
+  activityPlanId                BigInt?           @map("activity_plan_id")
+  activityPlan                  MailActivityPlan? @relation(fields: [activityPlanId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  activityRoleId                BigInt?           @map("activity_role_id")
+  activityRole                  MailRole?         @relation(fields: [activityRoleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  activitySummary               String?           @map("activity_summary")
+  activityTypeId                BigInt?           @map("activity_type_id")
+  activityType                  MailActivityType? @relation(fields: [activityTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  activityUserFieldName         String?           @map("activity_user_field_name")
+  activityUserId                BigInt?           @map("activity_user_id")
+  activityUser                  User?             @relation(fields: [activityUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  activityUserType              String?           @map("activity_user_type") // closed selection, CHECK in the migration
+  followersPartnerFieldName     String?           @map("followers_partner_field_name")
+  followersType                 String?           @map("followers_type") // closed selection, CHECK in the migration
+  logNoteNote                   Json?             @map("log_note_note") // translated
+  mailPostAutofollow            Boolean?          @map("mail_post_autofollow")
+  templateId                    BigInt?           @map("template_id")
+  template                      MailTemplate?     @relation(fields: [templateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([activityPlanId])
+  @@index([activityRoleId])
+  @@index([activityTypeId])
+  @@index([activityUserId])
+  @@index([templateId])
+}
+
+// Sidecar for `ir_mail_server` columns declared by addon `mail` (ADR 0006).
+model MailServerMail {
+  mailServerId    BigInt     @id @map("mail_server_id")
+  mailServer      MailServer @relation(fields: [mailServerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ownerLimitCount Int?       @map("owner_limit_count")
+  ownerLimitTime  DateTime?  @map("owner_limit_time") @db.Timestamptz(6)
+  ownerUserId     BigInt?    @map("owner_user_id")
+  ownerUser       User?      @relation(fields: [ownerUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([ownerUserId])
+}
+
+// Sidecar for `ir_model` columns declared by addon `mail` (ADR 0006).
+model ModelMetadataMail {
+  modelId         BigInt        @id @map("model_id")
+  model           ModelMetadata @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isMailActivity  Boolean?      @map("is_mail_activity")
+  isMailBlacklist Boolean?      @map("is_mail_blacklist")
+  isMailThread    Boolean?      @map("is_mail_thread")
+}
+
+// Sidecar for `ir_model_fields` columns declared by addon `mail` (ADR 0006).
+model ModelFieldMetadataMail {
+  fieldId  BigInt             @id @map("field_id")
+  field    ModelFieldMetadata @relation(fields: [fieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tracking Int?
+}
+
+// Sidecar for `res_company` columns declared by addon `mail` (ADR 0006).
+model CompanyMail {
+  companyId           BigInt           @id @map("company_id")
+  company             Company          @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  aliasDomainId       BigInt?          @map("alias_domain_id")
+  aliasDomain         MailAliasDomain? @relation(fields: [aliasDomainId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  emailPrimaryColor   String?          @map("email_primary_color")
+  emailSecondaryColor String?          @map("email_secondary_color")
+
+  @@index([aliasDomainId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `mail` (ADR 0006).
+model PartnerMail {
+  partnerId       BigInt  @id @map("partner_id")
+  partner         Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  emailNormalized String? @map("email_normalized")
+
+  @@index([emailNormalized])
+}
+
+// Sidecar for `res_users` columns declared by addon `mail` (ADR 0006).
+model UserMail {
+  userId             BigInt    @id @map("user_id")
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  manualImStatus     String?   @map("manual_im_status") // closed selection, CHECK in the migration
+  notificationType   String    @map("notification_type") // closed selection, CHECK in the migration
+  outOfOfficeFrom    DateTime? @map("out_of_office_from") @db.Timestamptz(6)
+  outOfOfficeMessage String?   @map("out_of_office_message")
+  outOfOfficeTo      DateTime? @map("out_of_office_to") @db.Timestamptz(6)
+}
+
+// Sidecar for `res_users_settings` columns declared by addon `mail` (ADR 0006).
+model UserSettingsMail {
+  userSettingsId       BigInt       @id @map("user_settings_id")
+  userSettings         UserSettings @relation(fields: [userSettingsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  channelNotifications String?      @map("channel_notifications") // closed selection, CHECK in the migration
+}

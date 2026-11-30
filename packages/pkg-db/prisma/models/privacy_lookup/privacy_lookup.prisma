@@ -1,0 +1,16 @@
+// `privacy.log` (table `privacy_log`).
+model PrivacyLog {
+  id                 BigInt    @id @default(autoincrement())
+  additionalNote     String?   @map("additional_note")
+  anonymizedEmail    String    @map("anonymized_email")
+  anonymizedName     String    @map("anonymized_name")
+  date               DateTime  @db.Timestamptz(6)
+  executionDetails   String?   @map("execution_details")
+  recordsDescription String?   @map("records_description")
+  userId             BigInt    @map("user_id")
+  user               User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt          DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([userId])
+}

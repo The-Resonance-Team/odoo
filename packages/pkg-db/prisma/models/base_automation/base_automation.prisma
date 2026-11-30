@@ -1,0 +1,59 @@
+// `base.automation` (table `base_automation`).
+model BaseAutomation {
+  id                  BigInt               @id @default(autoincrement())
+  active              Boolean?
+  description         String?
+  filterDomain        String?              @map("filter_domain")
+  filterPreDomain     String?              @map("filter_pre_domain")
+  lastRun             DateTime?            @map("last_run") @db.Timestamptz(6)
+  logWebhookCalls     Boolean?             @map("log_webhook_calls")
+  modelId             BigInt               @map("model_id")
+  model               ModelMetadata        @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                Json // translated
+  recordGetter        String?              @map("record_getter")
+  trgDateCalendarId   BigInt?              @map("trg_date_calendar_id")
+  trgDateCalendar     ResourceCalendar?    @relation(fields: [trgDateCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  trgDateId           BigInt?              @map("trg_date_id")
+  trgDate             ModelFieldMetadata?  @relation(fields: [trgDateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  trgDateRange        Int?                 @map("trg_date_range")
+  trgDateRangeMode    String?              @map("trg_date_range_mode") // closed selection, CHECK in the migration
+  trgDateRangeType    String?              @map("trg_date_range_type") // closed selection, CHECK in the migration
+  trgFieldRef         BigInt?              @map("trg_field_ref") // polymorphic id, no FK
+  trgSelectionFieldId BigInt?              @map("trg_selection_field_id")
+  trgSelectionField   ModelFieldSelection? @relation(fields: [trgSelectionFieldId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  trigger             String // closed selection, CHECK in the migration
+  webhookUuid         String?              @map("webhook_uuid")
+  createdAt           DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  automationTriggerFields     AutomationTriggerField[]
+  automationOnchangeFields    AutomationOnchangeField[]
+  actionServerBaseAutomations ActionServerBaseAutomation[]
+
+  @@index([modelId])
+  @@index([trgDateCalendarId])
+  @@index([trgDateId])
+  @@index([trgSelectionFieldId])
+}
+
+// Odoo relation table `base_automation_ir_model_fields_rel` (base_automation_id -> base.automation, ir_model_fields_id -> ir.model.fields).
+model AutomationTriggerField {
+  baseAutomationId BigInt             @map("base_automation_id")
+  baseAutomation   BaseAutomation     @relation(fields: [baseAutomationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irModelFieldsId  BigInt             @map("ir_model_fields_id")
+  irModelFields    ModelFieldMetadata @relation(fields: [irModelFieldsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([baseAutomationId, irModelFieldsId])
+  @@index([irModelFieldsId, baseAutomationId])
+}
+
+// Odoo relation table `base_automation_onchange_fields_rel` (base_automation_id -> base.automation, ir_model_fields_id -> ir.model.fields).
+model AutomationOnchangeField {
+  baseAutomationId BigInt             @map("base_automation_id")
+  baseAutomation   BaseAutomation     @relation(fields: [baseAutomationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irModelFieldsId  BigInt             @map("ir_model_fields_id")
+  irModelFields    ModelFieldMetadata @relation(fields: [irModelFieldsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([baseAutomationId, irModelFieldsId])
+  @@index([irModelFieldsId, baseAutomationId])
+}

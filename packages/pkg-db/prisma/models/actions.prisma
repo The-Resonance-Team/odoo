@@ -47,6 +47,9 @@ model ActionWindow {
   roles                       ActionWindowRole[]
   userSettingsEmbeddedActions UserSettingsEmbeddedAction[]
 
+  mailTemplates MailTemplate[]
+  smsTemplates  SmsTemplate[]
+
   @@index([modelName])
   @@index([viewId])
   @@index([searchViewId])
@@ -137,6 +140,12 @@ model ActionServer {
   history              ActionServerHistory[]
   cronJobs             CronJob[]
 
+  actionServerFollowerSubtypes ActionServerFollowerSubtype[]
+  actionServerPartners         ActionServerPartner[]
+  actionServerMail             ActionServerMail?
+  actionServerSms              ActionServerSms?
+  actionServerBaseAutomation   ActionServerBaseAutomation?
+
   @@index([modelId])
   @@index([parentId])
   @@index([crudModelId])
@@ -195,6 +204,9 @@ model ActionReport {
   domain                  String?
   roles                   ActionReportRole[]
   printerReports          PrinterReport[]
+
+  snailmailLetters    SnailmailLetter[]
+  mailTemplateReports MailTemplateReport[]
 
   @@index([paperformatId])
 }

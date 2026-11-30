@@ -46,6 +46,33 @@ model User {
   tourConsumedUsers      TourConsumedUser[]
   userTourSettings       UserTourSetting[]
 
+  discussGifFavorites                     DiscussGifFavorite[]
+  mailActivityPlanTemplates               MailActivityPlanTemplate[]
+  mailCallArtifacts                       MailCallArtifact[]
+  mailPollVotes                           MailPollVote[]
+  mailPresences                           MailPresence[]
+  mailTemplates                           MailTemplate[]
+  resourceResources                       ResourceResource[]
+  calendarEvents                          CalendarEvent[]
+  calendarFilterses                       CalendarFilters[]
+  calendarUsers                           CalendarUser[]
+  mailGroupMessages                       MailGroupMessage[]
+  privacyLogs                             PrivacyLog[]
+  snailmailLetters                        SnailmailLetter[]
+  digestUsers                             DigestUser[]
+  digestTipUsers                          DigestTipUser[]
+  spreadsheetDashboardFavoriteFilterUsers SpreadsheetDashboardFavoriteFilterUser[]
+  spreadsheetDashboardUsers               SpreadsheetDashboardUser[]
+  spreadsheetDashboardAllowedUsers        SpreadsheetDashboardAllowedUser[]
+  dataRecycleModelUsers                   DataRecycleModelUser[]
+  mailGroupModerators                     MailGroupModerator[]
+  actionServerMails                       ActionServerMail[]
+  mailServerMails                         MailServerMail[]
+  userMail                                UserMail?
+  userAuthOauth                           UserAuthOauth?
+  userCalendar                            UserCalendar?
+  userMailBot                             UserMailBot?
+
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])
@@ -85,6 +112,14 @@ model Role {
   views           ViewRole[]
   menus           MenuRole[]
   embeddedActions EmbeddedActionRole[]
+
+  discussChannels           DiscussChannel[]
+  digestTips                DigestTip[]
+  mailGroups                MailGroup[]
+  discussChannelRoles       DiscussChannelRole[]
+  mailCannedResponseRoles   MailCannedResponseRole[]
+  spreadsheetDashboardRoles SpreadsheetDashboardRole[]
+  roleAuthTimeout           RoleAuthTimeout?
 
   @@index([privilegeId])
 }

@@ -66,6 +66,26 @@ model Company {
   onboardingProgresses    OnboardingProgress[]
   onboardingProgressSteps OnboardingProgressStep[]
 
+  mailActivityPlans             MailActivityPlan[]
+  resourceCalendars             ResourceCalendar[]
+  resourceCalendarLeaveses      ResourceCalendarLeaves[]
+  resourceResources             ResourceResource[]
+  digestDigests                 DigestDigest[]
+  paymentProviders              PaymentProvider[]
+  paymentTokens                 PaymentToken[]
+  paymentTransactions           PaymentTransaction[]
+  dataRecycleRecords            DataRecycleRecord[]
+  smsTwilioNumbers              SmsTwilioNumber[]
+  snailmailLetters              SnailmailLetter[]
+  spreadsheetDashboardCompanies SpreadsheetDashboardCompany[]
+  companyMail                   CompanyMail?
+  companyResource               CompanyResource?
+  companyPayment                CompanyPayment?
+  companyPartnerAutocomplete    CompanyPartnerAutocomplete?
+  companySmsTwilio              CompanySmsTwilio?
+  companySnailmail              CompanySnailmail?
+  smsSmsSmsTwilios              SmsSmsSmsTwilio[]
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -145,6 +165,32 @@ model Partner {
   stockMoveLines        StockMoveLine[]
   partnerAddressDetails PartnerAddressDetail[]
   partnerGeolocations   PartnerGeolocation[]
+
+  discussChannelMembers            DiscussChannelMember[]
+  discussChannelRtcSessions        DiscussChannelRtcSession[]
+  mailMessageReactions             MailMessageReaction[]
+  mailPushDevices                  MailPushDevice[]
+  mailScheduledMessages            MailScheduledMessage[]
+  userSettingsVolumeGuests         UserSettingsVolume[]              @relation("UserSettingsVolume_guestId")
+  userSettingsVolumePartners       UserSettingsVolume[]              @relation("UserSettingsVolume_partnerId")
+  paymentTokens                    PaymentToken[]
+  paymentTransactions              PaymentTransaction[]
+  smsSmses                         SmsSms[]
+  calendarAttendees                CalendarAttendee[]
+  calendarFilterses                CalendarFilters[]
+  ratingRatingPartners             RatingRating[]                    @relation("RatingRating_partnerId")
+  ratingRatingRatedPartners        RatingRating[]                    @relation("RatingRating_ratedPartnerId")
+  mailGroupMembers                 MailGroupMember[]
+  snailmailLetters                 SnailmailLetter[]
+  actionServerPartners             ActionServerPartner[]
+  mailMessageBookmarks             MailMessageBookmark[]
+  mailScheduledMessageRecipientCcs MailScheduledMessageRecipientCc[]
+  mailScheduledMessageRecipients   MailScheduledMessageRecipient[]
+  calendarEventPartners            CalendarEventPartner[]
+  partnerMail                      PartnerMail?
+  partnerAuthSignup                PartnerAuthSignup?
+  partnerCalendar                  PartnerCalendar?
+  ratingRatingPortalRatings        RatingRatingPortalRating[]
 
   @@index([companyId])
   @@index([parentId])

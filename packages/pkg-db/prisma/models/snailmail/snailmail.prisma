@@ -1,0 +1,46 @@
+// `snailmail.letter` (table `snailmail_letter`).
+model SnailmailLetter {
+  id                BigInt         @id @default(autoincrement())
+  attachmentId      BigInt?        @map("attachment_id")
+  attachment        Attachment?    @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  city              String?
+  color             Boolean?
+  companyId         BigInt         @map("company_id")
+  company           Company        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  countryId         BigInt?        @map("country_id")
+  country           Country?       @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  cover             Boolean?
+  duplex            Boolean?
+  errorCode         String?        @map("error_code") // open selection (extended by selection_add, or values built in code): no CHECK
+  infoMsg           String?        @map("info_msg")
+  letterUid         String?        @map("letter_uid")
+  messageId         BigInt?        @map("message_id")
+  message           MailMessage?   @relation(fields: [messageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  model             String
+  partnerId         BigInt         @map("partner_id")
+  partner           Partner        @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  reportTemplate    BigInt?        @map("report_template")
+  reportTemplateRel ActionReport?  @relation(fields: [reportTemplate], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+  resId             Int            @map("res_id")
+  state             String // closed selection, CHECK in the migration
+  stateId           BigInt?        @map("state_id")
+  stateRel          CountryRegion? @relation(fields: [stateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  street            String?
+  street2           String?
+  userId            BigInt?        @map("user_id")
+  user              User?          @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  zip               String?
+  createdAt         DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  mailNotificationSnailmails MailNotificationSnailmail[]
+
+  @@index([attachmentId])
+  @@index([companyId])
+  @@index([countryId])
+  @@index([messageId])
+  @@index([partnerId])
+  @@index([reportTemplate])
+  @@index([stateId])
+  @@index([userId])
+}

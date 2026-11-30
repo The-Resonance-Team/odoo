@@ -1,0 +1,94 @@
+// `mail.group` (table `mail_group`).
+model MailGroup {
+  id                      BigInt    @id @default(autoincrement())
+  accessGroupId           BigInt?   @map("access_group_id")
+  accessGroup             Role?     @relation(fields: [accessGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accessMode              String    @map("access_mode") // closed selection, CHECK in the migration
+  active                  Boolean?
+  description             String?
+  isClosed                Boolean?  @map("is_closed")
+  moderation              Boolean?
+  moderationGuidelines    Boolean?  @map("moderation_guidelines")
+  moderationGuidelinesMsg String?   @map("moderation_guidelines_msg")
+  moderationNotify        Boolean?  @map("moderation_notify")
+  moderationNotifyMsg     String?   @map("moderation_notify_msg")
+  name                    Json // translated
+  aliasId                 BigInt    @map("alias_id")
+  alias                   MailAlias @relation(fields: [aliasId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt               DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  mailGroupMembers     MailGroupMember[]
+  mailGroupMessages    MailGroupMessage[]
+  mailGroupModerations MailGroupModeration[]
+  mailGroupModerators  MailGroupModerator[]
+
+  @@index([accessGroupId])
+  @@index([aliasId])
+}
+
+// `mail.group.member` (table `mail_group_member`).
+model MailGroupMember {
+  id              BigInt    @id @default(autoincrement())
+  email           String?
+  emailNormalized String?   @map("email_normalized")
+  mailGroupId     BigInt    @map("mail_group_id")
+  mailGroup       MailGroup @relation(fields: [mailGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId       BigInt?   @map("partner_id")
+  partner         Partner?  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([partnerId, mailGroupId], map: "mail_group_member__unique_partner")
+  @@index([emailNormalized])
+  @@index([mailGroupId])
+}
+
+// `mail.group.message` (table `mail_group_message`).
+model MailGroupMessage {
+  id                   BigInt            @id @default(autoincrement())
+  emailFromNormalized  String?           @map("email_from_normalized")
+  groupMessageParentId BigInt?           @map("group_message_parent_id")
+  groupMessageParent   MailGroupMessage? @relation("MailGroupMessage_groupMessageParentId", fields: [groupMessageParentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mailGroupId          BigInt            @map("mail_group_id")
+  mailGroup            MailGroup         @relation(fields: [mailGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailMessageId        BigInt            @map("mail_message_id")
+  mailMessage          MailMessage       @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moderationStatus     String            @map("moderation_status") // closed selection, CHECK in the migration
+  moderatorId          BigInt?           @map("moderator_id")
+  moderator            User?             @relation(fields: [moderatorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  mailGroupMessageGroupMessageParents MailGroupMessage[] @relation("MailGroupMessage_groupMessageParentId")
+
+  @@index([groupMessageParentId])
+  @@index([mailGroupId])
+  @@index([mailMessageId])
+  @@index([moderationStatus])
+  @@index([moderatorId])
+}
+
+// `mail.group.moderation` (table `mail_group_moderation`).
+model MailGroupModeration {
+  id          BigInt    @id @default(autoincrement())
+  email       String
+  mailGroupId BigInt    @map("mail_group_id")
+  mailGroup   MailGroup @relation(fields: [mailGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  status      String // closed selection, CHECK in the migration
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([mailGroupId, email], map: "mail_group_moderation__mail_group_email_uniq")
+}
+
+// Odoo relation table `mail_group_moderator_rel` (mail_group_id -> mail.group, res_users_id -> res.users).
+model MailGroupModerator {
+  mailGroupId BigInt    @map("mail_group_id")
+  mailGroup   MailGroup @relation(fields: [mailGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId  BigInt    @map("res_users_id")
+  resUsers    User      @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailGroupId, resUsersId])
+  @@index([resUsersId, mailGroupId])
+}

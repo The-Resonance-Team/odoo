@@ -23,33 +23,48 @@ model MailMessageSubtype {
   messages  MailMessage[]
   followers MailFollowerSubtype[]
 
+  actionServerFollowerSubtypes ActionServerFollowerSubtype[]
+
   @@index([parentId])
 }
 
 model MailMessage {
-  id                 BigInt              @id @default(autoincrement())
-  subject            String?
-  body               String? // inert HTML text; no sanitize or rendering
-  date               DateTime?           @db.Timestamptz(6)
-  messageType        String              @map("message_type") // source NOT NULL
-  subtypeId          BigInt?             @map("subtype_id")
-  subtype            MailMessageSubtype? @relation(fields: [subtypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  parentId           BigInt?             @map("parent_id")
-  parent             MailMessage?        @relation("MessageHierarchy", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  model              String? // source model discriminator, never a FK
-  resId              BigInt?             @map("res_id") // widened int4 polymorphic target
-  authorId           BigInt?             @map("author_id")
-  author             Partner?            @relation(fields: [authorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  emailFrom          String?             @map("email_from")
-  isInternal         Boolean?            @map("is_internal")
-  messageId          String?             @map("message_id") // RFC Message-Id, not identity
-  replyTo            String?             @map("reply_to")
-  recordCompanyId    BigInt?             @map("record_company_id")
-  recordCompany      Company?            @relation(fields: [recordCompanyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  mailActivityTypeId BigInt?             @map("mail_activity_type_id")
-  mailActivityType   MailActivityType?   @relation(fields: [mailActivityTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+  id                  BigInt              @id @default(autoincrement())
+  subject             String?
+  body                String? // inert HTML text; no sanitize or rendering
+  date                DateTime?           @db.Timestamptz(6)
+  messageType         String              @map("message_type") // source NOT NULL
+  subtypeId           BigInt?             @map("subtype_id")
+  subtype             MailMessageSubtype? @relation(fields: [subtypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentId            BigInt?             @map("parent_id")
+  parent              MailMessage?        @relation("MessageHierarchy", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  model               String? // source model discriminator, never a FK
+  resId               BigInt?             @map("res_id") // widened int4 polymorphic target
+  authorId            BigInt?             @map("author_id")
+  author              Partner?            @relation(fields: [authorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  emailFrom           String?             @map("email_from")
+  isInternal          Boolean?            @map("is_internal")
+  messageId           String?             @map("message_id") // RFC Message-Id, not identity
+  replyTo             String?             @map("reply_to")
+  recordCompanyId     BigInt?             @map("record_company_id")
+  recordCompany       Company?            @relation(fields: [recordCompanyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mailActivityTypeId  BigInt?             @map("mail_activity_type_id")
+  mailActivityType    MailActivityType?   @relation(fields: [mailActivityTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  authorGuestId       BigInt?             @map("author_guest_id")
+  authorGuest         MailGuest?          @relation(fields: [authorGuestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  emailAddSignature   Boolean?            @map("email_add_signature")
+  emailLayoutXmlid    String?             @map("email_layout_xmlid")
+  incomingEmailCc     String?             @map("incoming_email_cc")
+  incomingEmailTo     String?             @map("incoming_email_to")
+  mailServerId        BigInt?             @map("mail_server_id")
+  mailServer          MailServer?         @relation(fields: [mailServerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  outgoingEmailTo     String?             @map("outgoing_email_to")
+  pinnedAt            DateTime?           @map("pinned_at") @db.Timestamptz(6)
+  recordAliasDomainId BigInt?             @map("record_alias_domain_id")
+  recordAliasDomain   MailAliasDomain?    @relation(fields: [recordAliasDomainId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  replyToForceNew     Boolean?            @map("reply_to_force_new")
+  createdAt           DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?           @map("updated_at") @db.Timestamptz(6)
 
   children      MailMessage[]            @relation("MessageHierarchy")
   mails         MailMail[]
@@ -58,6 +73,24 @@ model MailMessage {
   recipientsCc  MailMessageRecipientCc[]
   notifications MailNotification[]
 
+  discussCallHistories       DiscussCallHistory[]
+  discussChannels            DiscussChannel[]
+  discussChannelMembers      DiscussChannelMember[]
+  mailMessageLinkPreviews    MailMessageLinkPreview[]
+  mailMessageReactions       MailMessageReaction[]
+  mailMessageSchedules       MailMessageSchedule[]
+  mailMessageTranslations    MailMessageTranslation[]
+  mailPollEndMessages        MailPoll[]                  @relation("MailPoll_endMessageId")
+  mailPollStartMessages      MailPoll[]                  @relation("MailPoll_startMessageId")
+  smsSmses                   SmsSms[]
+  ratingRatings              RatingRating[]
+  mailGroupMessages          MailGroupMessage[]
+  mailTrackingValues         MailTrackingValue[]
+  snailmailLetters           SnailmailLetter[]
+  mailMessageBookmarks       MailMessageBookmark[]
+  mailMessageMailTracking    MailMessageMailTracking?
+  mailMessageMailTrackingSms MailMessageMailTrackingSms?
+
   @@index([authorId], map: "mail_message__author_id_index")
   @@index([subtypeId], map: "mail_message__subtype_id_index")
   @@index([messageId], map: "mail_message__message_id_index")
@@ -65,6 +98,9 @@ model MailMessage {
   @@index([parentId], where: raw("parent_id IS NOT NULL"), map: "mail_message__parent_id_index")
   @@index([recordCompanyId])
   @@index([model, resId, id], map: "mail_message_model_res_id_id_idx")
+  @@index([authorGuestId])
+  @@index([mailServerId])
+  @@index([recordAliasDomainId])
 }
 
 model MailFollower {
@@ -86,26 +122,29 @@ model MailFollower {
 // mail.mail delegates to one canonical MailMessage via a required FK rather
 // than duplicating message fields or creating a second message identity.
 model MailMail {
-  id             BigInt      @id @default(autoincrement())
-  mailMessageId  BigInt      @map("mail_message_id")
-  mailMessage    MailMessage @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  bodyHtml       String?     @map("body_html")
-  references     String?
-  headers        String?
-  isNotification Boolean?    @map("is_notification")
-  emailTo        String?     @map("email_to")
-  emailCc        String?     @map("email_cc")
-  state          String? // source selection, addon-extendable
-  failureType    String?     @map("failure_type")
-  failureReason  String?     @map("failure_reason")
-  autoDelete     Boolean?    @map("auto_delete")
-  scheduledDate  DateTime?   @map("scheduled_date") @db.Timestamptz(6)
-  createdAt      DateTime?   @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime?   @map("updated_at") @db.Timestamptz(6)
+  id                BigInt           @id @default(autoincrement())
+  mailMessageId     BigInt           @map("mail_message_id")
+  mailMessage       MailMessage      @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  bodyHtml          String?          @map("body_html")
+  references        String?
+  headers           String?
+  isNotification    Boolean?         @map("is_notification")
+  emailTo           String?          @map("email_to")
+  emailCc           String?          @map("email_cc")
+  state             String? // source selection, addon-extendable
+  failureType       String?          @map("failure_type")
+  failureReason     String?          @map("failure_reason")
+  autoDelete        Boolean?         @map("auto_delete")
+  scheduledDate     DateTime?        @map("scheduled_date") @db.Timestamptz(6)
+  fetchmailServerId BigInt?          @map("fetchmail_server_id")
+  fetchmailServer   FetchmailServer? @relation(fields: [fetchmailServerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt         DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?        @map("updated_at") @db.Timestamptz(6)
 
   recipients    MailMailRecipient[]
   recipientsCc  MailMailRecipientCc[]
   notifications MailNotification[]
 
   @@index([mailMessageId], map: "mail_mail__mail_message_id_index")
+  @@index([fetchmailServerId])
 }

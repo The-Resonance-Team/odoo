@@ -61,3 +61,7 @@ parent-ID references. Tests verify canonical identity, facet relations, optional
 window links, lossless BigInt record IDs, inert code, and cascade behavior; they
 do not test an importer or prove Odoo UI, authorization, or business parity. See
 `docs/adr/0002-canonical-action-identity.md`.
+
+## Modern rewrite (migration `20261128410000_modern_ui_actions`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps (including `CronJob.next_call`/`last_call` and `CronTrigger.call_at`) are `timestamptz(6)`. Closed selections have CHECKs; translated JSON columns must be objects or NULL; `ActionWindowView_action_id_idx` is dropped and `SavedFilter.action_id` and `ViewCustom.view_id` are indexed. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: UI and actions (migration `20261128410000_modern_ui_actions`)".

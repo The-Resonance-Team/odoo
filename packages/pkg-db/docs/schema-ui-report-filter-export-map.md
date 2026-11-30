@@ -83,3 +83,7 @@ and check constraints. Tests use disposable PostgreSQL 19 only.
   IDs (including values above `Number.MAX_SAFE_INTEGER`), no false target
   resolution, canonical FK/check enforcement, set-null deletion, row preservation,
   and the two-client write-lock race.
+
+## Modern rewrite (migration `20261128410000_modern_ui_actions`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps (including `CronJob.next_call`/`last_call` and `CronTrigger.call_at`) are `timestamptz(6)`. Closed selections have CHECKs; translated JSON columns must be objects or NULL; `ActionWindowView_action_id_idx` is dropped and `SavedFilter.action_id` and `ViewCustom.view_id` are indexed. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: UI and actions (migration `20261128410000_modern_ui_actions`)".

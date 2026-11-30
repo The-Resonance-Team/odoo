@@ -171,3 +171,7 @@ changing any row. Evidence and rollback behavior are covered in
 `tests/mail-foundation-upgrade.integration.ts`,
 `tests/mail-notification-activity-upgrade.integration.ts`, and
 `tests/mail-activity-repair-upgrade.integration.ts`.
+
+## Modern rewrite (migration `20261128420000_modern_mail`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. CHECKs cover `MailActivityType` delay/decoration/kpi selections, `MailMail.failure_type` and `MailNotification.notification_status`; `state`, `message_type`, `notification_type`, `category` and every `res_model` stay open. Translated JSON columns must be objects or NULL. `Role` and `MailRole` stay separate. Dropped redundant indexes and added FK indexes are listed in `docs/DIFF.md`, section "Modern schema rewrite: mail (migration `20261128420000_modern_mail`)".

@@ -34,6 +34,8 @@ export const EXPECTED_MIGRATIONS = [
   '20261128380000_base_stock_movement',
   '20261128390000_modern_base_core',
   '20261128400000_modern_technical_product',
+  '20261128410000_modern_ui_actions',
+  '20261128420000_modern_mail',
 ] as const;
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);

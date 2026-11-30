@@ -3,7 +3,12 @@
 This file answers GitHub issue #1: which externally observable boundaries must
 the rewrite preserve, and what is the complete `CONTRACT-MAP`. It is an
 inventory of boundaries. It is not proof that a boundary is ported, tested, or
-implemented.
+implemented, and it is not proof of a complete per-addon contract.
+
+The phased handoff contract is in [PHASED-HANDOFF.md](PHASED-HANDOFF.md). The
+open analytic-plan and tax decisions are in
+[DECISIONS-PENDING.md](DECISIONS-PENDING.md). Neither document changes a
+classification in this inventory.
 
 ## Scope and evidence rules
 

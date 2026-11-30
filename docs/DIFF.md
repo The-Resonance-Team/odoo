@@ -4,10 +4,26 @@ This is the living ledger of known and intended differences between the rewrite 
 
 The physical schema and behavior inventory is **not yet complete**. The source manifest classification and remaining base tables are in `packages/pkg-db/docs/community-schema-scope.md`. The original snapshot covers a base installation; the separate profile in `packages/pkg-db/docs/odoo-reference-core.md` covers selected accounting, sales, and stock addons. Neither covers all Community addons or customer customizations. `packages/pkg-db/docs/SCHEMA-INVENTORY.md` describes the original snapshot at capture time; its notes about the rewrite's setup and CI may be stale. The source checkout referred to below is `odoo-old/`, a sibling of this repository.
 
-The historical snapshot artifacts contain sensitive data and are not included
-in the public PR. Claims based on them cannot be independently reproduced from
-the PR alone. The [contract map](CONTRACT-MAP.md) lists external boundaries and
-their current disposition; it does not establish behavioral parity.
+The historical `schema/snapshots/**` artifacts contain sensitive data and are
+not included in the public PR. Claims based only on them stay **reported and
+unverified**. Their reproduction path is a fresh isolated Odoo 20 profile on
+PostgreSQL 17 with the pinned source commit, followed by read-only catalog
+queries and, if needed, introspection into a disposable project. No existing
+database or snapshot may be used. See
+`packages/pkg-db/docs/evidence/README.md`.
+
+Sanitized metadata captures and synthetic oracle output are published in
+`packages/pkg-db/docs/evidence/`. Their checksums and reproduction results are
+in that directory. The [contract map](CONTRACT-MAP.md) lists external
+boundaries and their current disposition; it does not establish behavioral
+parity. Test-pass counts cited in this ledger are reports from earlier workers,
+not independently re-run here.
+
+The plan and handoff contract for issue #23 is in
+[PHASED-HANDOFF.md](PHASED-HANDOFF.md). Open decisions for analytic plans and
+editable tax configuration are in
+[DECISIONS-PENDING.md](DECISIONS-PENDING.md). Neither document implements the
+behavior it describes.
 
 ## Implemented or current
 
@@ -21,6 +37,35 @@ their current disposition; it does not establish behavioral parity.
 | File storage           | Attachments can use Odoo's filestore or database.                                                              | The API configures a private R2 storage disk. Attachment migration and behavior are not implemented.                                              | `odoo-old/odoo/addons/base/models/ir_attachment.py`; `apps/api/src/storage/storage.config.ts`.                                                                                                               |
 | Email                  | Odoo has transactional mail features.                                                                          | The current API writes mail to files for development. Sending email is not yet wired.                                                             | `apps/api/src/mail/mail.config.ts`. This is a current gap, not a decision to remove email from v1.                                                                                                           |
 | Authentication         | Odoo has users and authentication providers.                                                                   | The current API has authentication wiring but no credential provider or sign-in route.                                                            | `apps/api/src/app.module.ts`. This is a current gap.                                                                                                                                                         |
+
+### Database client initialization
+
+Odoo uses its Python ORM. The rewrite constructs a Prisma client when its
+provider needs one, rather than reading `DATABASE_URL` at module import. Each
+caller owns and disconnects its client; a missing or blank URL fails closed.
+Evidence: `packages/pkg-db/src/client.ts`,
+`packages/pkg-db/src/prisma.service.ts`, and
+`packages/pkg-db/tests/client.test.ts`. Status: infrastructure lifecycle
+difference; Odoo behavioral parity is not established.
+
+### Reference schema comparison
+
+The comparison tool reads catalog metadata from an explicitly selected Odoo
+reference profile and rewrite database. It maps twelve documented concepts
+between Odoo's `public` schema and the rewrite; unmapped relations remain
+unknown, even when their names match. It compares relation kind, column
+name/type/nullability and primary, unique and foreign-key definitions.
+Defaults, indexes, checks, triggers and other properties remain unexamined.
+
+Odoo uses standard `int4` record IDs; the rewrite uses generated `BigInt`
+identities with legacy resolution still unimplemented. Renamed fields and
+inheritance facets are documented physical differences, not parity claims.
+Evidence: `packages/pkg-db/comparison/`,
+`packages/pkg-db/docs/comparison/MAPPING-EVIDENCE.md`, and the focused
+synthetic fixture tests. Status: structural comparison only; import,
+authorization, business behavior and performance parity are not established.
+One isolated stock-profile comparison is summarized in
+`packages/pkg-db/docs/comparison/README.md`.
 
 ### Scheduled-action storage
 
@@ -183,7 +228,7 @@ Legacy `sale_team_id` resolution and import are not implemented and must fail
 closed. No team selection, membership synchronization, favorites UI,
 mail/chatter, access control, multi-company rule, or Sales behavior is
 implemented. Evidence: `odoo-old/addons/sales_team/models/`, isolated PG17
-`salesteam-ref-pg17.txt` and `utm-ref-pg17.txt`, migrations
+`packages/pkg-db/docs/evidence/salesteam-ref-pg17.txt` and `packages/pkg-db/docs/evidence/utm-ref-pg17.txt`, migrations
 `20261128310000_base_sales_team` and
 `20261128320000_sales_team_tag_unique_constraint`, and
 `tests/sales-team-upgrade.integration.ts` and
@@ -214,7 +259,7 @@ delete rules, nullability, and omission of SQL defaults are preserved;
 Python-only defaults and unique-name generation are not implemented. No
 tracking cookies, HTTP endpoints, marketing actions, legacy resolution,
 permissions, or Sales behavior is implemented. Evidence:
-`odoo-old/addons/utm/models/`, isolated PG17 `utm-ref-pg17.txt` (30 installed
+`odoo-old/addons/utm/models/`, isolated PG17 `packages/pkg-db/docs/evidence/utm-ref-pg17.txt` (30 installed
 addons), migrations `20261128330000_base_utm` and
 `20261128340000_utm_semantic_join_columns`, and
 `tests/utm-upgrade.integration.ts` plus
@@ -279,8 +324,8 @@ reservations, moves, pickings, valuation, authorization, and import remain
 deferred. Evidence: `odoo-old/addons/stock/models/{stock_location,stock_lot,
 stock_warehouse,stock_storage_category,stock_package,stock_package_type,
 stock_quant}.py`, three isolated PG17 `stock` profiles with 43 recorded
-installed addons each (not stock-only), `stock-ref-pg17.txt`,
-`wh-ref-pg17.txt`, `quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
+installed addons each (not stock-only), `packages/pkg-db/docs/evidence/stock-ref-pg17.txt`,
+`packages/pkg-db/docs/evidence/wh-ref-pg17.txt`, `packages/pkg-db/docs/evidence/quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
 `20261128360000_base_stock_warehouse`, and `20261128370000_base_stock_package_quant`,
 plus the stock/warehouse/package-quant upgrade tests; see
 `packages/pkg-db/docs/schema-stock-map.md`.
@@ -302,7 +347,7 @@ physical row. Odoo's `Many2many` column1 refers to the current record, so
 physical `consume_line_id` holds the produced/finished line and
 `produce_line_id` holds the consumed/raw line (`stock_move_line.py:87-88`,
 `fields_relational.py:1247-1251`, `mrp/tests/test_traceability.py:290-303`). A
-fresh isolated PG17 capture (`direction-synthetic-results.txt`) confirmed row
+fresh isolated PG17 capture (`packages/pkg-db/docs/evidence/direction-synthetic-results.txt`) confirmed row
 `consume_line_id=2, produce_line_id=1` for raw line 1 and finished line 2. The
 target API now maps semantic `produced` to `consume_line_id` and `consumed`
 to `produce_line_id`, with `producedLinks`/`consumedLinks` traversal; PK and
@@ -313,13 +358,20 @@ pre-existing rewrite rows are ambiguous: **no persistent database was read or
 mutated in this correction**, and an explicit fail-closed audit/reconciliation
 is required before interpreting old links. Numeric ID equality must never be
 used to guess direction. A reproducible synthetic Odoo oracle
-(`oracle-synthetic.py`, `oracle-synthetic-results.txt`) observed a 5-unit
+(`packages/pkg-db/docs/evidence/oracle-synthetic.py`, `packages/pkg-db/docs/evidence/oracle-synthetic-results.txt`) observed a 5-unit
 receipt creating a 5.0 quant and a 2-unit delivery leaving 3.0; this is a
-future comparison target, not an implemented rewrite behavior. No balance,
-reservation, valuation, transfer execution, hierarchy maintenance,
-authorization, import, or addon installation is implemented. Evidence:
+future comparison target, not an implemented rewrite behavior. The cited
+results file was empty at capture time. Its exact output was recovered from the
+recorded run log in the same directory and re-verified in a fresh, uniquely
+named disposable PG17 container; see
+`packages/pkg-db/docs/evidence/README.md` and
+`packages/pkg-db/docs/evidence/REPRODUCTION.md`. The
+red-then-green test result is a report from an earlier worker and was not
+re-run here. No balance, reservation, valuation, transfer execution, hierarchy
+maintenance, authorization, import, or addon installation is implemented.
+Evidence:
 `odoo-old/addons/stock/models/{stock_picking_type,stock_picking,stock_move,
-stock_move_line}.py` and one combined PG17 capture `move-ref-pg17.txt` (43
+stock_move_line}.py` and one combined PG17 capture `packages/pkg-db/docs/evidence/move-ref-pg17.txt` (43
 installed addons, not stock-only); see `packages/pkg-db/docs/schema-stock-map.md`. This is
 partial storage, not addon parity.
 
@@ -354,7 +406,7 @@ execute Python compute or domain expressions, install addons, create runtime
 custom fields, resolve legacy IDs, or grant permissions. Evidence:
 `odoo-old/odoo/addons/base/models/ir_model.py`,
 `ir_config_parameter.py`, `ir_access.py`, and
-`schema/snapshots/prisma/schema.prisma`; see
+`schema/snapshots/prisma/schema.prisma` (reported, unverified; not published); see
 `packages/pkg-db/docs/schema-technical-metadata-map.md`. Registry reflection, migration,
 access, and behavioral parity are not implemented.
 
@@ -427,7 +479,7 @@ Import and behavioral parity are not implemented. Sources:
 
 ### SQL naming and country-code check
 
-- **Implemented naming difference:** Odoo uses tables such as `res_partner` and columns such as `create_date`, `write_date`, `vat`, `zip`, and `company_id` on `res_users`. The rewrite keeps its existing quoted PascalCase table names and maps camelCase Prisma scalar fields to snake_case SQL columns, for example `created_at`, `updated_at`, `tax_identifier`, `postal_code`, and `default_company_id`. Other renamed concepts follow the rewrite field name, not necessarily the Odoo column name. Relation fields are not SQL columns. Evidence: `schema/snapshots/prisma/schema.prisma` and `packages/pkg-db/prisma/models/`; the snake_case and corrective migrations rename or relax columns in place without changing the public Prisma field names.
+- **Implemented naming difference:** Odoo uses tables such as `res_partner` and columns such as `create_date`, `write_date`, `vat`, `zip`, and `company_id` on `res_users`. The rewrite keeps its existing quoted PascalCase table names and maps camelCase Prisma scalar fields to snake_case SQL columns, for example `created_at`, `updated_at`, `tax_identifier`, `postal_code`, and `default_company_id`. Other renamed concepts follow the rewrite field name, not necessarily the Odoo column name. Relation fields are not SQL columns. Evidence: `schema/snapshots/prisma/schema.prisma` (reported, unverified; not published) and `packages/pkg-db/prisma/models/`; the snake_case and corrective migrations rename or relax columns in place without changing the public Prisma field names.
 - **Implemented database check, validation pending:** Odoo's `res_country.py` declares `CHECK (length(code) = 2 and upper(code) = code)`. The rewrite adds the same expression to `Country.code` as `NOT VALID`. New or updated rows must pass; pre-existing rows remain until reviewed and repaired. An update to any pre-existing invalid row can fail even if the update does not change its code. Validate the check only after that review. This expression does not restrict codes to alphabetic characters. Odoo's ORM also uppercases country codes on create and write; the rewrite does not implement that normalization, so lowercase Prisma writes fail instead. Prisma migration drift checks do not verify PostgreSQL CHECK expressions.
 - **Corrected access-note mapping:** Odoo's `ir.access.note` is non-translated
   `fields.Html` stored as text in the base snapshot. The rewrite now uses
@@ -450,7 +502,7 @@ Import and behavioral parity are not implemented. Sources:
 | Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                    |
 | Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Storage, import, and behavioral equivalence are not designed or tested. See `packages/pkg-db/docs/odoo-reference-core.md`.                    |
 | Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.       |
-| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are the selected direction. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors require a separate tracked decision.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                            |
+| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are selected. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors are deferred pending inventory and contract tests.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                            |
 | Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                        |
 | Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete. |
 
@@ -458,7 +510,7 @@ Import and behavioral parity are not implemented. Sources:
 
 - V1 targets all discoverable Community addons, including country localizations, in verified slices. The approximately 670 discovered addons are a scope inventory, **not** a claim that they are implemented or can all be installed together.
 - Enterprise capabilities are planned for v2 as an independent implementation. Their full inventory and requirements are not verified from the Community checkout.
-- Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` conflicts with that requirement. A proposed exception was rejected for lack of `rules:write`; no approval or pull request exists. Tax configuration remains blocked.
+- Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` conflicts with that requirement. Submission of the selected exception proposal was blocked by the missing `rules:write` scope; no approval or pull request exists. Tax configuration remains blocked.
 - Existing Odoo deployments may contain custom addons, fields, data, and PostgreSQL objects not represented by the base snapshot. Their compatibility is unknown until inventoried.
 
 ## Compatibility decisions to verify

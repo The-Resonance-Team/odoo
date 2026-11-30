@@ -1,6 +1,6 @@
 # Foundation schema coverage
 
-This map covers the first schema slice only. The source is the base-only Odoo 20 snapshot in `schema/snapshots/prisma/schema.prisma`; it does not cover the accounting, sales, inventory, localization, or other optional addon schemas. A mapped column means that the target can represent its stored value, not that its computation, authorization, import, or API behavior has been implemented.
+This map covers the first schema slice only. The source is the base-only Odoo 20 snapshot in `schema/snapshots/prisma/schema.prisma` (reported, unverified; not published; reproduce on a fresh isolated profile); it does not cover the accounting, sales, inventory, localization, or other optional addon schemas. A mapped column means that the target can represent its stored value, not that its computation, authorization, import, or API behavior has been implemented.
 
 `packages/pkg-db/docs/odoo-reference-core.md` records a separate accounting, sales, and stock reference profile. Its addon extensions are not part of this foundation map.
 

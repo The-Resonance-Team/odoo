@@ -20,8 +20,8 @@ Stored names and titles are inert.
   and `utm` (with their dependencies auto-installed). This is **not a
   utm-only profile** and is distinct from the 29-addon sales-team profile;
   profile extensions are not attributed to `utm`.
-- Sanitized evidence: `utm-ref.sql` and `utm-ref-pg17.txt` in
-  `/tmp/opencode/odoo-community-inventory.7J7Y1m/` — addon list, registry
+- Sanitized evidence: `utm-ref.sql` and `packages/pkg-db/docs/evidence/utm-ref-pg17.txt` in
+  `packages/pkg-db/docs/evidence/` — addon list, registry
   fields, physical columns, named constraints, indexes, foreign keys, counts,
   and the `res_users.sale_team_id` FK. No data dump, authentication record,
   personal data, or credential.

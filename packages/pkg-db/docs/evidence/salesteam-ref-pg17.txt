@@ -1,0 +1,212 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+         name          | latest_version 
+-----------------------+----------------
+ api_doc               | 20.0.1.0
+ auth_passkey          | 20.0.1.1
+ auth_signup           | 20.0.1.0
+ auth_totp             | 20.0.1.0
+ auth_totp_mail        | 20.0.1.0
+ base                  | 20.0.1.3
+ base_import           | 20.0.2.0
+ base_import_module    | 20.0.1.0
+ base_install_request  | 20.0.1.0
+ base_report_wkhtmltox | 20.0.1.0
+ base_setup            | 20.0.1.0
+ bus                   | 20.0.1.0
+ google_gmail          | 20.0.1.2
+ html_editor           | 20.0.1.0
+ iap                   | 20.0.1.1
+ iap_mail              | 20.0.1.0
+ mail                  | 20.0.1.19
+ mail_bot              | 20.0.1.2
+ microsoft_outlook     | 20.0.1.1
+ mysubscription        | 20.0.1.0
+ partner_autocomplete  | 20.0.1.1
+ phone_validation      | 20.0.2.1
+ privacy_lookup        | 20.0.1.0
+ rpc                   | 20.0.1.0
+ sales_team            | 20.0.1.1
+ sms                   | 20.0.3.0
+ web                   | 20.0.1.0
+ web_tour              | 20.0.1.0
+ web_unsplash          | 20.0.1.1
+(29 rows)
+
+=== REGISTRY FIELDS ===
+      model      |            name            |   ttype   |    relation     | store | required | readonly | company_dependent 
+-----------------+----------------------------+-----------+-----------------+-------+----------+----------+-------------------
+ crm.tag         | color                      | integer   |                 | t     | f        | f        | f
+ crm.tag         | create_date                | datetime  |                 | t     | f        | t        | f
+ crm.tag         | create_uid                 | many2one  | res.users       | t     | f        | t        | f
+ crm.tag         | display_name               | char      |                 | f     | f        | t        | f
+ crm.tag         | id                         | integer   |                 | t     | f        | t        | f
+ crm.tag         | name                       | char      |                 | t     | t        | f        | f
+ crm.tag         | write_date                 | datetime  |                 | t     | f        | t        | f
+ crm.tag         | write_uid                  | many2one  | res.users       | t     | f        | t        | f
+ crm.team        | active                     | boolean   |                 | t     | f        | f        | f
+ crm.team        | color                      | integer   |                 | t     | f        | f        | f
+ crm.team        | company_id                 | many2one  | res.company     | t     | f        | f        | f
+ crm.team        | create_date                | datetime  |                 | t     | f        | t        | f
+ crm.team        | create_uid                 | many2one  | res.users       | t     | f        | t        | f
+ crm.team        | crm_team_member_all_ids    | one2many  | crm.team.member | t     | f        | f        | f
+ crm.team        | crm_team_member_ids        | one2many  | crm.team.member | t     | f        | f        | f
+ crm.team        | currency_id                | many2one  | res.currency    | f     | f        | t        | f
+ crm.team        | dashboard_button_name      | char      |                 | f     | f        | t        | f
+ crm.team        | display_name               | char      |                 | f     | f        | t        | f
+ crm.team        | favorite_user_ids          | many2many | res.users       | t     | f        | f        | f
+ crm.team        | has_message                | boolean   |                 | f     | f        | t        | f
+ crm.team        | id                         | integer   |                 | t     | f        | t        | f
+ crm.team        | is_favorite                | boolean   |                 | f     | f        | f        | f
+ crm.team        | is_membership_multi        | boolean   |                 | f     | f        | t        | f
+ crm.team        | member_company_ids         | many2many | res.company     | f     | f        | t        | f
+ crm.team        | member_ids                 | many2many | res.users       | f     | f        | f        | f
+ crm.team        | member_warning             | text      |                 | f     | f        | t        | f
+ crm.team        | message_attachment_count   | integer   |                 | f     | f        | t        | f
+ crm.team        | message_follower_ids       | one2many  | mail.followers  | t     | f        | f        | f
+ crm.team        | message_has_error          | boolean   |                 | f     | f        | t        | f
+ crm.team        | message_has_error_counter  | integer   |                 | f     | f        | t        | f
+ crm.team        | message_has_sms_error      | boolean   |                 | f     | f        | t        | f
+ crm.team        | message_ids                | one2many  | mail.message    | t     | f        | f        | f
+ crm.team        | message_is_follower        | boolean   |                 | f     | f        | t        | f
+ crm.team        | message_needaction         | boolean   |                 | f     | f        | t        | f
+ crm.team        | message_needaction_counter | integer   |                 | f     | f        | t        | f
+ crm.team        | message_partner_ids        | many2many | res.partner     | f     | f        | f        | f
+ crm.team        | name                       | char      |                 | t     | t        | f        | f
+ crm.team        | sequence                   | integer   |                 | t     | f        | f        | f
+ crm.team        | user_id                    | many2one  | res.users       | t     | f        | f        | f
+ crm.team        | write_date                 | datetime  |                 | t     | f        | t        | f
+ crm.team        | write_uid                  | many2one  | res.users       | t     | f        | t        | f
+ crm.team.member | active                     | boolean   |                 | t     | f        | f        | f
+ crm.team.member | company_id                 | many2one  | res.company     | f     | f        | t        | f
+ crm.team.member | create_date                | datetime  |                 | t     | f        | t        | f
+ crm.team.member | create_uid                 | many2one  | res.users       | t     | f        | t        | f
+ crm.team.member | crm_team_id                | many2one  | crm.team        | t     | t        | f        | f
+ crm.team.member | display_name               | char      |                 | f     | f        | t        | f
+ crm.team.member | email                      | char      |                 | f     | f        | t        | f
+ crm.team.member | has_message                | boolean   |                 | f     | f        | t        | f
+ crm.team.member | id                         | integer   |                 | t     | f        | t        | f
+ crm.team.member | image_128                  | binary    |                 | f     | f        | t        | f
+ crm.team.member | image_1920                 | binary    |                 | f     | f        | t        | f
+ crm.team.member | is_membership_multi        | boolean   |                 | f     | f        | t        | f
+ crm.team.member | member_warning             | text      |                 | f     | f        | t        | f
+ crm.team.member | message_attachment_count   | integer   |                 | f     | f        | t        | f
+ crm.team.member | message_follower_ids       | one2many  | mail.followers  | t     | f        | f        | f
+ crm.team.member | message_has_error          | boolean   |                 | f     | f        | t        | f
+ crm.team.member | message_has_error_counter  | integer   |                 | f     | f        | t        | f
+ crm.team.member | message_has_sms_error      | boolean   |                 | f     | f        | t        | f
+ crm.team.member | message_ids                | one2many  | mail.message    | t     | f        | f        | f
+ crm.team.member | message_is_follower        | boolean   |                 | f     | f        | t        | f
+ crm.team.member | message_needaction         | boolean   |                 | f     | f        | t        | f
+ crm.team.member | message_needaction_counter | integer   |                 | f     | f        | t        | f
+ crm.team.member | message_partner_ids        | many2many | res.partner     | f     | f        | f        | f
+ crm.team.member | name                       | char      |                 | f     | f        | f        | f
+ crm.team.member | phone                      | char      |                 | f     | f        | t        | f
+ crm.team.member | user_company_ids           | many2many | res.company     | f     | f        | t        | f
+ crm.team.member | user_id                    | many2one  | res.users       | t     | t        | f        | f
+ crm.team.member | user_in_teams_ids          | many2many | res.users       | f     | f        | t        | f
+ crm.team.member | write_date                 | datetime  |                 | t     | f        | t        | f
+ crm.team.member | write_uid                  | many2one  | res.users       | t     | f        | t        | f
+ res.users       | crm_team_ids               | many2many | crm.team        | f     | f        | t        | f
+ res.users       | crm_team_member_ids        | one2many  | crm.team.member | t     | f        | f        | f
+ res.users       | sale_team_id               | many2one  | crm.team        | t     | f        | t        | f
+(74 rows)
+
+=== COLUMNS ===
+       table_name       | column_name  |          data_type          | is_nullable |               column_default                
+------------------------+--------------+-----------------------------+-------------+---------------------------------------------
+ crm_tag                | id           | integer                     | NO          | nextval('crm_tag_id_seq'::regclass)
+ crm_tag                | color        | integer                     | YES         | 
+ crm_tag                | create_uid   | integer                     | YES         | 
+ crm_tag                | write_uid    | integer                     | YES         | 
+ crm_tag                | name         | jsonb                       | NO          | 
+ crm_tag                | create_date  | timestamp without time zone | YES         | 
+ crm_tag                | write_date   | timestamp without time zone | YES         | 
+ crm_team               | id           | integer                     | NO          | nextval('crm_team_id_seq'::regclass)
+ crm_team               | sequence     | integer                     | YES         | 
+ crm_team               | company_id   | integer                     | YES         | 
+ crm_team               | user_id      | integer                     | YES         | 
+ crm_team               | color        | integer                     | YES         | 
+ crm_team               | create_uid   | integer                     | YES         | 
+ crm_team               | write_uid    | integer                     | YES         | 
+ crm_team               | name         | jsonb                       | NO          | 
+ crm_team               | active       | boolean                     | YES         | 
+ crm_team               | create_date  | timestamp without time zone | YES         | 
+ crm_team               | write_date   | timestamp without time zone | YES         | 
+ crm_team_member        | id           | integer                     | NO          | nextval('crm_team_member_id_seq'::regclass)
+ crm_team_member        | crm_team_id  | integer                     | NO          | 
+ crm_team_member        | user_id      | integer                     | NO          | 
+ crm_team_member        | create_uid   | integer                     | YES         | 
+ crm_team_member        | write_uid    | integer                     | YES         | 
+ crm_team_member        | active       | boolean                     | YES         | 
+ crm_team_member        | create_date  | timestamp without time zone | YES         | 
+ crm_team_member        | write_date   | timestamp without time zone | YES         | 
+ res_users              | sale_team_id | integer                     | YES         | 
+ team_favorite_user_rel | team_id      | integer                     | NO          | 
+ team_favorite_user_rel | user_id      | integer                     | NO          | 
+(29 rows)
+
+=== CONSTRAINTS ===
+       table_name       |               conname               |                               definition                               
+------------------------+-------------------------------------+------------------------------------------------------------------------
+ crm_team_member        | crm_team_member_create_uid_fkey     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ crm_team_member        | crm_team_member_crm_team_id_fkey    | FOREIGN KEY (crm_team_id) REFERENCES crm_team(id) ON DELETE CASCADE
+ crm_team_member        | crm_team_member_pkey                | PRIMARY KEY (id)
+ crm_team_member        | crm_team_member_user_id_fkey        | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE CASCADE
+ crm_team_member        | crm_team_member_write_uid_fkey      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ crm_team               | crm_team_company_id_fkey            | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ crm_team               | crm_team_create_uid_fkey            | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ crm_team               | crm_team_pkey                       | PRIMARY KEY (id)
+ crm_team               | crm_team_user_id_fkey               | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE SET NULL
+ crm_team               | crm_team_write_uid_fkey             | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ team_favorite_user_rel | team_favorite_user_rel_pkey         | PRIMARY KEY (team_id, user_id)
+ team_favorite_user_rel | team_favorite_user_rel_team_id_fkey | FOREIGN KEY (team_id) REFERENCES crm_team(id) ON DELETE CASCADE
+ team_favorite_user_rel | team_favorite_user_rel_user_id_fkey | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE CASCADE
+ crm_tag                | crm_tag_create_uid_fkey             | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ crm_tag                | crm_tag_name_uniq                   | UNIQUE (name)
+ crm_tag                | crm_tag_pkey                        | PRIMARY KEY (id)
+ crm_tag                | crm_tag_write_uid_fkey              | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+(17 rows)
+
+=== INDEXES ===
+       tablename        |                 indexname                  |                                                        indexdef                                                         
+------------------------+--------------------------------------------+-------------------------------------------------------------------------------------------------------------------------
+ crm_tag                | crm_tag_name_uniq                          | CREATE UNIQUE INDEX crm_tag_name_uniq ON public.crm_tag USING btree (name)
+ crm_tag                | crm_tag_pkey                               | CREATE UNIQUE INDEX crm_tag_pkey ON public.crm_tag USING btree (id)
+ crm_team               | crm_team__company_id_index                 | CREATE INDEX crm_team__company_id_index ON public.crm_team USING btree (company_id)
+ crm_team               | crm_team_pkey                              | CREATE UNIQUE INDEX crm_team_pkey ON public.crm_team USING btree (id)
+ crm_team_member        | crm_team_member__crm_team_id_index         | CREATE INDEX crm_team_member__crm_team_id_index ON public.crm_team_member USING btree (crm_team_id)
+ crm_team_member        | crm_team_member__user_id_index             | CREATE INDEX crm_team_member__user_id_index ON public.crm_team_member USING btree (user_id)
+ crm_team_member        | crm_team_member_pkey                       | CREATE UNIQUE INDEX crm_team_member_pkey ON public.crm_team_member USING btree (id)
+ team_favorite_user_rel | team_favorite_user_rel_pkey                | CREATE UNIQUE INDEX team_favorite_user_rel_pkey ON public.team_favorite_user_rel USING btree (team_id, user_id)
+ team_favorite_user_rel | team_favorite_user_rel_user_id_team_id_idx | CREATE INDEX team_favorite_user_rel_user_id_team_id_idx ON public.team_favorite_user_rel USING btree (user_id, team_id)
+(9 rows)
+
+=== FOREIGN KEYS ===
+       table_name       | column_name | foreign_table_name | foreign_column_name | delete_rule 
+------------------------+-------------+--------------------+---------------------+-------------
+ crm_tag                | create_uid  | res_users          | id                  | SET NULL
+ crm_tag                | write_uid   | res_users          | id                  | SET NULL
+ crm_team               | company_id  | res_company        | id                  | SET NULL
+ crm_team               | create_uid  | res_users          | id                  | SET NULL
+ crm_team               | user_id     | res_users          | id                  | SET NULL
+ crm_team               | write_uid   | res_users          | id                  | SET NULL
+ crm_team_member        | create_uid  | res_users          | id                  | SET NULL
+ crm_team_member        | crm_team_id | crm_team           | id                  | CASCADE
+ crm_team_member        | user_id     | res_users          | id                  | CASCADE
+ crm_team_member        | write_uid   | res_users          | id                  | SET NULL
+ team_favorite_user_rel | team_id     | crm_team           | id                  | CASCADE
+ team_favorite_user_rel | user_id     | res_users          | id                  | CASCADE
+(12 rows)
+
+=== COUNTS ===
+ count 
+-------
+   231
+(1 row)
+
+ count 
+-------
+  2209
+(1 row)
+

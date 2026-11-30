@@ -33,3 +33,15 @@ gets a `CHECK (col IN (...))` constraint.
 **Open selection**:
 A selection column that an addon may extend, or that is open by decision (for
 example `state` and `priority`). It stays a plain string with no `CHECK`.
+
+**Core table**:
+A table defined by the base schema rather than by an addon.
+
+**Sidecar table**:
+A table owned by an addon that adds fields to one record of a core table, with at
+most one sidecar row per core row.
+
+**Addon tier**:
+A declared integer rank of an addon. An addon's tier is higher than the tier of
+every addon it depends on, and it sets the order in which addon schema changes
+apply.

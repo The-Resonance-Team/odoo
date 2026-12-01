@@ -119,7 +119,7 @@ test('snake_case upgrade retains populated columns, objects, relations and const
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     const history = await Promise.all(
       migrations.slice(0, -1).map((migration) => {
         const path = new URL(`../prisma/migrations/${migration}/migration.sql`, import.meta.url);

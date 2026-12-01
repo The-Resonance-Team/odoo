@@ -341,6 +341,7 @@ model MailBlacklist {
   mailBlacklistMassMailing MailBlacklistMassMailing?
 
   @@unique([email], map: "mail_blacklist__unique_email")
+  @@index([email(ops: raw("gin_trgm_ops"))], type: Gin, map: "mail_blacklist_email_index")
 }
 
 // `mail.call.artifact` (table `mail_call_artifact`).
@@ -371,6 +372,7 @@ model MailCannedResponse {
   updatedAt    DateTime? @map("updated_at") @db.Timestamptz(6)
 
   mailCannedResponseRoles MailCannedResponseRole[]
+  @@index([source(ops: raw("gin_trgm_ops"))], type: Gin, map: "mail_canned_response_source_index")
 }
 
 // `mail.gateway.allowed` (table `mail_gateway_allowed`).

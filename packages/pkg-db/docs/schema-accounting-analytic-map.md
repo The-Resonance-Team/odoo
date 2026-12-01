@@ -142,3 +142,5 @@ before its dependencies. They wait for the tier-number decision (S2 decision 2, 
 - 12 unique keys (two are partial) and 19 explicit indexes copied from `models.Constraint`, `models.Index` and `models.UniqueIndex`.
 - `@api.constrains` rules are not ported.
 - Constraints that later slices' addons declare on S4 tables (`l10n_*`, `project_timesheet_holidays`) arrive with that slice.
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

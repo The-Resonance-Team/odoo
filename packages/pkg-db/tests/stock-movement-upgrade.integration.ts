@@ -20,7 +20,7 @@ async function withSchema(prefix: string, run: (client: Client) => Promise<void>
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     const names = historyThrough(cutoff);
     const scripts = await Promise.all(names.map((name) => migrationSql(name)));
     await scripts.reduce(async (prior, sql) => {

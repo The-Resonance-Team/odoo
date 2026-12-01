@@ -7,7 +7,7 @@ import type { VectorFile } from './vector-compare';
 
 export const vectorsDir = join(import.meta.dir, 'vectors');
 // Version 3 files hold whole documents and are read by document-compare.ts, not by the compute_all loop.
-export const documentFiles = ['round-globally.json'];
+export const documentFiles = ['round-globally.json', 'multi-currency.json'];
 export const files = readdirSync(vectorsDir)
   .filter((name) => name.endsWith('.json') && !documentFiles.includes(name))
   .sort();

@@ -1,0 +1,47 @@
+// `hr.attendance` (table `hr_attendance`).
+model HrAttendance {
+  id                            BigInt                   @id @default(autoincrement())
+  breakDuration                 Float?                   @map("break_duration")
+  checkIn                       DateTime                 @db.Timestamptz(6) @map("check_in")
+  checkOut                      DateTime?                @db.Timestamptz(6) @map("check_out")
+  date                          DateTime                 @db.Date
+  dayOfDate                     String?                  @map("day_of_date") // closed selection, CHECK in the migration
+  employeeId                    BigInt                   @map("employee_id")
+  employee                      HrEmployee               @relation(fields: [employeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  inBrowser                     String?                  @map("in_browser")
+  inIpAddress                   String?                  @map("in_ip_address")
+  inLatitude                    Decimal?                 @db.Decimal @map("in_latitude")
+  inLocation                    String?                  @map("in_location")
+  inLongitude                   Decimal?                 @db.Decimal @map("in_longitude")
+  inMode                        String?                  @map("in_mode") // closed selection, CHECK in the migration
+  outBrowser                    String?                  @map("out_browser")
+  outIpAddress                  String?                  @map("out_ip_address")
+  outLatitude                   Decimal?                 @db.Decimal @map("out_latitude")
+  outLocation                   String?                  @map("out_location")
+  outLongitude                  Decimal?                 @db.Decimal @map("out_longitude")
+  outMode                       String?                  @map("out_mode") // closed selection, CHECK in the migration
+  sourceAttendanceId            BigInt?                  @map("source_attendance_id")
+  sourceAttendance              HrAttendance?            @relation("HrAttendance_sourceAttendanceId", fields: [sourceAttendanceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sourceStale                   Boolean?                 @map("source_stale")
+  state                         String                    // closed selection, CHECK in the migration
+  timeRuleId                    BigInt?                  @map("time_rule_id")
+  timeRule                      HrTimeRule?              @relation(fields: [timeRuleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workEntryTypeId               BigInt                   @map("work_entry_type_id")
+  workEntryType                 HrWorkEntryType          @relation(fields: [workEntryTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  workedHours                   Float?                   @map("worked_hours")
+  createdAt                     DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  hrAttendanceSourceAttendances HrAttendance[]           @relation("HrAttendance_sourceAttendanceId")
+  hrEmployeeHrAttendances       HrEmployeeHrAttendance[]
+
+  @@index([checkIn])
+  @@index([date])
+  @@index([dayOfDate])
+  @@index([employeeId])
+  @@index([sourceAttendanceId])
+  @@index([state])
+  @@index([timeRuleId])
+  @@index([workEntryTypeId])
+  @@map("hr_attendance")
+}

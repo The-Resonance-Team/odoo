@@ -135,6 +135,10 @@ model SurveySurvey {
   gamificationBadgeSurveys    GamificationBadgeSurvey[]
   surveySurveySurveyCrm       SurveySurveySurveyCrm?
 
+  hrJobHrRecruitmentSurveys HrJobHrRecruitmentSurvey[]
+  surveySurveyHrSkillsSurvey SurveySurveyHrSkillsSurvey?
+  hrResumeLineHrSkillsSurveys HrResumeLineHrSkillsSurvey[]
+
   @@unique([accessToken], map: "survey_survey__access_token_unique")
   @@unique([sessionCode], map: "survey_survey__session_code_unique")
   @@unique([certificationBadgeId], map: "survey_survey__badge_uniq")
@@ -174,6 +178,8 @@ model SurveyUserInput {
   surveyUserInputLines           SurveyUserInputLine[]
   surveyQuestionSurveyUserInputs SurveyQuestionSurveyUserInput[]
   surveyUserInputSurveyCrm       SurveyUserInputSurveyCrm?
+
+  surveyUserInputHrRecruitmentSurvey SurveyUserInputHrRecruitmentSurvey?
 
   @@unique([accessToken], map: "survey_user_input__unique_token")
   @@index([langId])

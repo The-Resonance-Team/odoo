@@ -1,0 +1,49 @@
+// Sidecar for `hr_employee` columns declared by addon `hr_attendance` (ADR 0006).
+model HrEmployeeHrAttendance {
+  hrEmployeeId        BigInt        @id @map("hr_employee_id")
+  hrEmployee          HrEmployee    @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attendanceManagerId BigInt?       @map("attendance_manager_id")
+  attendanceManager   User?         @relation(fields: [attendanceManagerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lastAttendanceId    BigInt?       @map("last_attendance_id")
+  lastAttendance      HrAttendance? @relation(fields: [lastAttendanceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lastCheckIn         DateTime?     @db.Timestamptz(6) @map("last_check_in")
+  lastCheckOut        DateTime?     @db.Timestamptz(6) @map("last_check_out")
+
+  @@index([attendanceManagerId])
+  @@index([lastAttendanceId])
+}
+
+// Sidecar for `hr_version` columns declared by addon `hr_attendance` (ADR 0006).
+model HrVersionHrAttendance {
+  hrVersionId     BigInt    @id @map("hr_version_id")
+  hrVersion       HrVersion @relation(fields: [hrVersionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attendanceBased Boolean?  @map("attendance_based")
+}
+
+// Sidecar for `res_company` columns declared by addon `hr_attendance` (ADR 0006).
+model CompanyHrAttendance {
+  companyId                     BigInt           @id @map("company_id")
+  company                       Company          @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  absenceManagement             Boolean?         @map("absence_management")
+  attendanceBarcodeSource       String?          @map("attendance_barcode_source") // closed selection, CHECK in the migration
+  attendanceBased               Boolean?         @map("attendance_based")
+  attendanceBreakManagement     Boolean?         @map("attendance_break_management")
+  attendanceCaptureCheckIn      Boolean?         @map("attendance_capture_check_in")
+  attendanceDeviceTracking      Boolean?         @map("attendance_device_tracking")
+  attendanceFromSystray         Boolean?         @map("attendance_from_systray")
+  attendanceKioskDelay          Int?             @map("attendance_kiosk_delay")
+  attendanceKioskKey            String?          @map("attendance_kiosk_key")
+  attendanceKioskMode           String?          @map("attendance_kiosk_mode") // closed selection, CHECK in the migration
+  attendanceKioskUsePin         Boolean?         @map("attendance_kiosk_use_pin")
+  attendanceValidation          String?          @map("attendance_validation") // closed selection, CHECK in the migration
+  attendanceValidationTolerance Float?           @map("attendance_validation_tolerance")
+  attendanceWorkEntryTypeId     BigInt?          @map("attendance_work_entry_type_id")
+  attendanceWorkEntryType       HrWorkEntryType? @relation(fields: [attendanceWorkEntryTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  autoCheckOut                  Boolean?         @map("auto_check_out")
+  autoCheckOutMode              String?          @map("auto_check_out_mode") // closed selection, CHECK in the migration
+  autoCheckOutSpecificTime      Float?           @map("auto_check_out_specific_time")
+  autoCheckOutTolerance         Float?           @map("auto_check_out_tolerance")
+  singleCheckIn                 Boolean?         @map("single_check_in")
+
+  @@index([attendanceWorkEntryTypeId])
+}

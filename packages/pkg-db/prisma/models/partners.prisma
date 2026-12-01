@@ -220,6 +220,16 @@ model Company {
   repairOrders RepairOrder[]
   companySaleGelato CompanySaleGelato?
 
+  hrLeaveCompanies HrLeave[] @relation("HrLeave_companyId")
+  hrLeaveEmployeeCompanies HrLeave[] @relation("HrLeave_employeeCompanyId")
+  hrLeaveAccrualPlans HrLeaveAccrualPlan[]
+  hrLeaveAllocations HrLeaveAllocation[]
+  hrLeaveMandatoryDays HrLeaveMandatoryDay[]
+  companyHrAttendance CompanyHrAttendance?
+  companyHrHolidaysAttendance CompanyHrHolidaysAttendance?
+  companyHrPresence CompanyHrPresence?
+  companyProjectTimesheetHolidays CompanyProjectTimesheetHolidays?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])

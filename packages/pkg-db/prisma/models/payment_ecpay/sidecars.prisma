@@ -2,7 +2,7 @@
 model PaymentProviderPaymentEcpay {
   paymentProviderId BigInt          @id @map("payment_provider_id")
   paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  ecpayHashIv       String?         @map("ecpay_hash_iv")
-  ecpayHashKey      String?         @map("ecpay_hash_key")
+  ecpayHashIv       String?         @map("ecpay_hash_iv") // ciphertext (ADR 0009)
+  ecpayHashKey      String?         @map("ecpay_hash_key") // ciphertext (ADR 0009)
   ecpayMerchantId   String?         @map("ecpay_merchant_id")
 }

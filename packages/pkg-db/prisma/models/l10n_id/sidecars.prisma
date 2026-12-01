@@ -2,6 +2,6 @@
 model PartnerBankAccountL10nId {
   partnerBankAccountId BigInt             @id @map("partner_bank_account_id")
   partnerBankAccount   PartnerBankAccount @relation(fields: [partnerBankAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  l10n_id_qris_api_key     String?            @map("l10n_id_qris_api_key")
+  l10n_id_qris_api_key     String?            @map("l10n_id_qris_api_key") // ciphertext (ADR 0009)
   l10n_id_qris_mid        String?            @map("l10n_id_qris_mid")
 }

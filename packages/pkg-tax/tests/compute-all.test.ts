@@ -257,11 +257,6 @@ describe('floating point through the new paths (Object.is)', () => {
 
 describe('unsupported scope throws clear errors', () => {
   const base = { priceUnit: 100, quantity: 1 };
-  test('round_globally (#69)', () => {
-    expect(() =>
-      computeAll({ ...base, taxes: [tax(1, 'percent', 10)], roundingMethod: 'round_globally' }),
-    ).toThrow(/round_globally.*#69/);
-  });
   test('a reverse-charge tax (#70)', () => {
     expect(() =>
       computeAll({ ...base, taxes: [tax(1, 'percent', 10, { hasNegativeFactor: true })] }),

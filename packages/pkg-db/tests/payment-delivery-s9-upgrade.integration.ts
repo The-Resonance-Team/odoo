@@ -5,32 +5,34 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 // Slice S9 migrations replay on top of the pinned history and the earlier slices, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
-const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d+_/.test(name));
+const addonMigrations = EXPECTED_MIGRATIONS.filter(
+  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+);
 const s9Migrations = [
-  't8_payment_adyen__sidecars',
-  't8_payment_aps__sidecars',
-  't8_payment_asiapay__sidecars',
-  't8_payment_authorize__sidecars',
-  't8_payment_buckaroo__sidecars',
-  't8_payment_demo__sidecars',
-  't8_payment_dpo__sidecars',
-  't8_payment_ecpay__sidecars',
-  't8_payment_flutterwave__sidecars',
-  't8_payment_iyzico__sidecars',
-  't8_payment_mercado_pago__sidecars',
-  't8_payment_mollie__sidecars',
-  't8_payment_nuvei__sidecars',
-  't8_payment_paymob__sidecars',
-  't8_payment_paypal__sidecars',
-  't8_payment_payu__sidecars',
-  't8_payment_qfpay__sidecars',
-  't8_payment_razorpay__sidecars',
-  't8_payment_redsys__sidecars',
-  't8_payment_stripe__sidecars',
-  't8_payment_toss_payments__sidecars',
-  't8_payment_worldline__sidecars',
-  't8_payment_xendit__sidecars',
-  't9_account_qr_code_emv__sidecars',
+  't08_payment_adyen__sidecars',
+  't08_payment_aps__sidecars',
+  't08_payment_asiapay__sidecars',
+  't08_payment_authorize__sidecars',
+  't08_payment_buckaroo__sidecars',
+  't08_payment_demo__sidecars',
+  't08_payment_dpo__sidecars',
+  't08_payment_ecpay__sidecars',
+  't08_payment_flutterwave__sidecars',
+  't08_payment_iyzico__sidecars',
+  't08_payment_mercado_pago__sidecars',
+  't08_payment_mollie__sidecars',
+  't08_payment_nuvei__sidecars',
+  't08_payment_paymob__sidecars',
+  't08_payment_paypal__sidecars',
+  't08_payment_payu__sidecars',
+  't08_payment_qfpay__sidecars',
+  't08_payment_razorpay__sidecars',
+  't08_payment_redsys__sidecars',
+  't08_payment_stripe__sidecars',
+  't08_payment_toss_payments__sidecars',
+  't08_payment_worldline__sidecars',
+  't08_payment_xendit__sidecars',
+  't09_account_qr_code_emv__sidecars',
 ];
 
 async function applyAll(client: Client, names: readonly string[]) {
@@ -60,7 +62,7 @@ test('slice S9 migrations are pinned and ordered by tier', () => {
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   // Text order is tier order, so no tier above 9 is used (open decision, see s9/decisions.md).
-  expect(s9Migrations.every((name) => /^t\d_/.test(name))).toBe(true);
+  expect(s9Migrations.every((name) => /^t\d{2}_/.test(name))).toBe(true);
 });
 
 test('slice S9 migrations leave existing rows untouched and start empty', async () => {

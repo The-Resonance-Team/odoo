@@ -120,6 +120,8 @@ capture has none of them, so they are not ported for that reason too.
 
 ### Deferred: tier 10 addons
 
+Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred.
+
 `account_peppol` (2 tables, 22 columns on existing tables) and `account_payment_interco` (3 columns on
 `res_company`) sit at tier 10. A directory `t10_...` sorts before `t1_...`, so Prisma would apply it
 before its dependencies. They wait for the tier-number decision (S2 decision 2, S4 decision 1).
@@ -129,7 +131,7 @@ before its dependencies. They wait for the tier-number decision (S2 decision 2, 
 - `res_company` (15), `res_partner` (2), `res_partner_bank` (1): declared by `account` but absent from the live capture.
 - `account_journal.alias_name`: not a stored column.
 - `res_partner_bank.allow_out_payment`: already stored as `PartnerBankAccount.allow_outgoing_payment`.
-- `account_report.filter_hide_0_lines` is stored as `filter_hide0_lines`: `tests/prisma-mapping.test.ts` derives the physical name from the Prisma field and does not split a digit that follows a letter and precedes an uppercase letter.
+- `account_report.filter_hide_0_lines` is stored under its Odoo name (S11 restored it; S4 had stored `filter_hide0_lines` because the naming guard required it).
 - Trigram indexes (7 columns) and the `regexp_replace` expression index on `account_move`: `pg_trgm` is not enabled and Prisma cannot declare an expression index.
 - Company-dependent selections (`account_report.active_selection`, `account_analytic_plan.default_applicability`,
   `product_category.property_valuation`, `res_partner.trust`) are stored as `jsonb` keyed by company id, so they carry no value CHECK.

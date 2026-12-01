@@ -29,7 +29,7 @@ does not establish import support or Odoo behavior parity.
 | `barcode.rule` | `BarcodeRule` | barcodes (2) | `barcode_nomenclature_id` (set null), `sequence`, `name`, `encoding`, `type`, `pattern`, `alias`. |
 | `product_attribute_product_template_rel` | `ProductAttributeTemplate` | product (5) | Odoo stores `product.attribute.product_tmpl_ids` (a stored compute). Both ends cascade. |
 | `product_product_uom_uom_rel` | `ProductVariantUnit` | product (5) | `product.product.extra_uom_ids`. Both ends cascade. |
-| `barcode_nomenclature@barcodes_gs1_nomenclature` | `BarcodeNomenclatureGs1` | barcodes_gs1_nomenclature (3) | `gs1_separator_fnc_1` (Odoo `gs1_separator_fnc1`, renamed for the scalar naming guard), `is_gs1_nomenclature`. |
+| `barcode_nomenclature@barcodes_gs1_nomenclature` | `BarcodeNomenclatureGs1` | barcodes_gs1_nomenclature (3) | `gs1_separator_fnc1` (Odoo name, restored in S11), `is_gs1_nomenclature`. |
 | `barcode_rule@barcodes_gs1_nomenclature` | `BarcodeRuleGs1` | barcodes_gs1_nomenclature (3) | `associated_uom_id` (set null), `gs1_content_type` (CHECK), `gs1_decimal_usage`. |
 | `res_company@barcodes` | `CompanyBarcodes` | barcodes (2) | `nomenclature_id` (set null). Core `Company` stays unchanged (ADR 0006). |
 

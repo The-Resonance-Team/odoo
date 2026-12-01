@@ -140,6 +140,7 @@ doc = {
         'demoData': False,
         'database': 'empty database, account installed, rolled back after capture',
         'dockerImageId': meta['imageId'],
+        'imageInputsSha256': meta['imageInputsSha256'],
         'pythonBaseImageDigest': meta['pythonBaseDigest'],
         'postgresImage': meta['postgresImage'],
         'call': 'account.tax.compute_all(price_unit, currency=currency, quantity=quantity)',

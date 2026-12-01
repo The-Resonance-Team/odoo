@@ -42,6 +42,7 @@ export interface VectorFile {
     modules: string[];
     demoData: boolean;
     dockerImageId: string;
+    imageInputsSha256: string;
     pythonBaseImageDigest: string;
     postgresImage: string;
   };
@@ -108,8 +109,14 @@ export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): s
     );
     num(`taxes[${i}].base`, want.base, got.baseAmount);
     num(`taxes[${i}].amount`, want.amount, got.taxAmount);
-    if (want.priceInclude !== false)
-      diffs.push(`${vectorCase.name} taxes[${i}].priceInclude: expected false`);
+    // pkg-tax does not return priceInclude; computeAll accepts only price-excluded taxes, so the
+    // value it used is the input tax's flag. Compared in both directions, `false` included.
+    const gotPriceInclude = input.taxes.find((t) => t.id === got.taxId)?.priceInclude;
+    if (!Object.is(want.priceInclude, gotPriceInclude)) {
+      diffs.push(
+        `${vectorCase.name} taxes[${i}].priceInclude: expected ${String(want.priceInclude)}, got ${String(gotPriceInclude)}`,
+      );
+    }
     totalVoid += got.taxAmount;
   });
   num('totalVoid (derived)', output.totalVoid, totalVoid);

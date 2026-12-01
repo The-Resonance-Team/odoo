@@ -3,6 +3,7 @@ export const MIGRATIONS_TIER_10_UP = [
   // S14 purchase-mrp-stock-accounting
   't10_account_payment_interco__company_sidecar',
   't10_account_peppol__peppol',
+  't10_account_peppol__z_secret_ciphertext',
   't10_mrp_account__wip_analytic',
   't10_mrp_subcontracting__subcontracting',
   't10_project_mrp__project_sidecars',

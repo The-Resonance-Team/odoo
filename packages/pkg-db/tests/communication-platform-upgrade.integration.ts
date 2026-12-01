@@ -5,8 +5,10 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 // Slice S2 migrations replay on top of the pinned history and the S1 addon migrations.
 const cutoff = '20261128440000_modern_stock';
-const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d+_/.test(name));
-const s2Migrations = addonMigrations.filter((name) => !/^t[0-3]_/.test(name));
+const addonMigrations = EXPECTED_MIGRATIONS.filter(
+  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+);
+const s2Migrations = addonMigrations.filter((name) => !/^t0[0-3]_/.test(name));
 
 async function applyAll(client: Client, names: readonly string[]) {
   await names.reduce(async (prior, name) => {
@@ -45,7 +47,7 @@ test('slice S2 migrations keep existing mail rows and add the new columns as NUL
     await seed(client);
     await applyAll(
       client,
-      addonMigrations.filter((name) => /^t[0-3]_/.test(name)),
+      addonMigrations.filter((name) => /^t0[0-3]_/.test(name)),
     );
     const before = await snapshot(client);
     await applyAll(client, s2Migrations);

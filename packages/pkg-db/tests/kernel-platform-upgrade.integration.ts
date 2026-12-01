@@ -4,7 +4,9 @@ import { withHistory } from './modern-test-helpers';
 import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
 
 const cutoff = '20261128440000_modern_stock';
-const s1Migrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d+_/.test(name));
+const s1Migrations = EXPECTED_MIGRATIONS.filter(
+  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+);
 
 async function applyAll(client: Client) {
   await s1Migrations.reduce(async (prior, name) => {

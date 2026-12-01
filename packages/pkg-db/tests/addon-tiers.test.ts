@@ -22,9 +22,9 @@ test('every addon model folder is declared in the tier registry', () => {
   expect(folders.filter((folder) => !(folder in registry.addons))).toEqual([]);
 });
 
-test('every addon migration is named t<tier>_<addon>__<name> with the declared tier', () => {
+test('every addon migration is named t<two-digit tier>_<addon>__<name> with the declared tier', () => {
   const malformed = dirs(new URL('migrations/', prisma)).filter(
-    (name) => name.startsWith('t') && !/^t\d+_.+?__.+$/.test(name),
+    (name) => name.startsWith('t') && !/^t\d{2}_.+?__.+$/.test(name),
   );
   expect(malformed).toEqual([]);
   expect(addonMigrations.filter((m) => !(m.addon in registry.addons))).toEqual([]);
@@ -50,5 +50,6 @@ test('migrations sort in tier order within the addon series', () => {
   const sorted = [...addonMigrations].sort((a, b) => (a.name < b.name ? -1 : 1));
   const tiers = sorted.map((m) => m.tier);
   expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
-  expect(Math.max(...tiers)).toBeLessThan(10); // single-digit tiers sort correctly as text
+  // Two digits keep text order equal to numeric order up to tier 99.
+  expect(Math.max(...tiers)).toBeLessThan(100);
 });

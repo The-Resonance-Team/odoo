@@ -6,9 +6,9 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 // Slice S3 migrations replay on top of the pinned history and keep existing product rows unchanged.
 const cutoff = '20261128440000_modern_stock';
 const s3Migrations = [
-  't2_barcodes__barcode_rules',
-  't3_barcodes_gs1_nomenclature__gs1_rules_sidecar',
-  't5_product__variant_links',
+  't02_barcodes__barcode_rules',
+  't03_barcodes_gs1_nomenclature__gs1_rules_sidecar',
+  't05_product__variant_links',
 ];
 
 async function applyAll(client: Client, names: readonly string[]) {

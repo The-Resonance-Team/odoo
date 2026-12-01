@@ -113,6 +113,8 @@ model MailActivity {
 
   mailActivityCalendar MailActivityCalendar?
 
+  mailActivityWebsiteSlides MailActivityWebsiteSlides?
+
   @@index([activityTypeId], where: raw("activity_type_id IS NOT NULL"), map: "mail_activity__activity_type_id_index")
   @@index([dateDeadline], map: "mail_activity__date_deadline_index")
   @@index([resId], map: "mail_activity__res_id_index")

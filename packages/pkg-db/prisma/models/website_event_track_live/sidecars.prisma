@@ -1,0 +1,7 @@
+// Sidecar for `event_track` columns declared by addon `website_event_track_live` (ADR 0006).
+model EventTrackWebsiteEventTrackLive {
+  eventTrackId    BigInt     @id @map("event_track_id")
+  eventTrack      EventTrack @relation(fields: [eventTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isYoutubeReplay Boolean?   @map("is_youtube_replay")
+  youtubeVideoUrl String?    @map("youtube_video_url")
+}

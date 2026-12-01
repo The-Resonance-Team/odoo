@@ -27,6 +27,12 @@ const forbidden: [label: string, pattern: RegExp][] = [
   ['new Date', /\bnew\s+Date\b/],
   ['process', /\bprocess\./],
   ['Bun global', /\bBun\./],
+  // Rounding must only go through floatRound from @odoo/pkg-currency/float-round.
+  ['toFixed', /\.toFixed\s*\(/],
+  ['Math.round', /\bMath\.round\b/],
+  ['Number.EPSILON', /\bNumber\.EPSILON\b/],
+  ['parseFloat', /\bparseFloat\s*\(/],
+  ['Number() string round-trip', /\bNumber\s*\(/],
 ];
 
 describe('pkg-tax has no I/O', () => {

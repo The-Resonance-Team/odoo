@@ -17,6 +17,10 @@ model EventBooth {
   createdAt       DateTime?          @map("created_at") @db.Timestamptz(6)
   updatedAt       DateTime?          @map("updated_at") @db.Timestamptz(6)
 
+  eventBoothRegistrations EventBoothRegistration[]
+  eventBoothEventBoothSale EventBoothEventBoothSale?
+  eventBoothWebsiteEventBoothExhibitor EventBoothWebsiteEventBoothExhibitor?
+
   @@index([eventId])
   @@index([eventTypeId])
   @@index([partnerId])
@@ -35,6 +39,10 @@ model EventBoothCategory {
 
   eventBooths     EventBooth[]
   eventTypeBooths EventTypeBooth[]
+
+  saleOrderLineEventBoothSales SaleOrderLineEventBoothSale[]
+  eventBoothCategoryEventBoothSale EventBoothCategoryEventBoothSale?
+  eventBoothCategoryWebsiteEventBoothExhibitor EventBoothCategoryWebsiteEventBoothExhibitor?
 }
 
 // `event.type.booth` (table `event_type_booth`).
@@ -47,6 +55,8 @@ model EventTypeBooth {
   name            Json                // translated
   createdAt       DateTime?          @map("created_at") @db.Timestamptz(6)
   updatedAt       DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  eventTypeBoothEventBoothSale EventTypeBoothEventBoothSale?
 
   @@index([boothCategoryId])
   @@index([eventTypeId])

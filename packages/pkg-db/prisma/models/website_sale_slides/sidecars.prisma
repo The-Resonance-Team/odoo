@@ -1,0 +1,9 @@
+// Sidecar for `slide_channel` columns declared by addon `website_sale_slides` (ADR 0006).
+model SlideChannelWebsiteSaleSlides {
+  slideChannelId BigInt          @id @map("slide_channel_id")
+  slideChannel   SlideChannel    @relation(fields: [slideChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId      BigInt?         @map("product_id")
+  product        ProductVariant? @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([productId])
+}

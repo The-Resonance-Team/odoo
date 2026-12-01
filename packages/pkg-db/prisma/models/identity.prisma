@@ -159,6 +159,16 @@ model User {
   crmRevealRules CrmRevealRule[]
   websiteWebsiteSales WebsiteWebsiteSale[]
 
+  slideChannels SlideChannel[]
+  slideSlides SlideSlide[]
+  eventTracks EventTrack[]
+  forumPostClosedUidRels ForumPost[] @relation("ForumPost_closedUid")
+  forumPostFlagUsers ForumPost[] @relation("ForumPost_flagUserId")
+  forumPostModerators ForumPost[] @relation("ForumPost_moderatorId")
+  forumPostVoteRecipients ForumPostVote[] @relation("ForumPostVote_recipientId")
+  forumPostVoteUsers ForumPostVote[] @relation("ForumPostVote_userId")
+  forumPostResUserses ForumPostResUsers[]
+
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])
@@ -211,6 +221,10 @@ model Role {
   posConfigGroupPosUsers PosConfig[] @relation("PosConfig_groupPosUserId")
 
   resGroupsWebsiteMenus ResGroupsWebsiteMenu[]
+
+  forumForums ForumForum[]
+  relUploadGroupses RelUploadGroups[]
+  resGroupsSlideChannels ResGroupsSlideChannel[]
 
   @@index([privilegeId])
 }

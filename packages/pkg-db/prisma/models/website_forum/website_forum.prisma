@@ -1,0 +1,249 @@
+// `forum.forum` (table `forum_forum`).
+model ForumForum {
+  id                              BigInt                           @id @default(autoincrement())
+  active                          Boolean?
+  allowShare                      Boolean?                         @map("allow_share")
+  authorizedGroupId               BigInt?                          @map("authorized_group_id")
+  authorizedGroup                 Role?                            @relation(fields: [authorizedGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultOrder                    String                           @map("default_order") // closed selection, CHECK in the migration
+  description                     Json?                             // translated
+  faq                             Json?                             // translated
+  karmaAnswer                     Int?                             @map("karma_answer")
+  karmaAnswerAcceptAll            Int?                             @map("karma_answer_accept_all")
+  karmaAnswerAcceptOwn            Int?                             @map("karma_answer_accept_own")
+  karmaAsk                        Int?                             @map("karma_ask")
+  karmaCloseAll                   Int?                             @map("karma_close_all")
+  karmaCloseOwn                   Int?                             @map("karma_close_own")
+  karmaCommentAll                 Int?                             @map("karma_comment_all")
+  karmaCommentConvertAll          Int?                             @map("karma_comment_convert_all")
+  karmaCommentConvertOwn          Int?                             @map("karma_comment_convert_own")
+  karmaCommentOwn                 Int?                             @map("karma_comment_own")
+  karmaCommentUnlinkAll           Int?                             @map("karma_comment_unlink_all")
+  karmaCommentUnlinkOwn           Int?                             @map("karma_comment_unlink_own")
+  karmaDofollow                   Int?                             @map("karma_dofollow")
+  karmaDownvote                   Int?                             @map("karma_downvote")
+  karmaEditAll                    Int?                             @map("karma_edit_all")
+  karmaEditOwn                    Int?                             @map("karma_edit_own")
+  karmaEditRetag                  Int?                             @map("karma_edit_retag")
+  karmaEditor                     Int?                             @map("karma_editor")
+  karmaFlag                       Int?                             @map("karma_flag")
+  karmaGenAnswerAccept            Int?                             @map("karma_gen_answer_accept")
+  karmaGenAnswerAccepted          Int?                             @map("karma_gen_answer_accepted")
+  karmaGenAnswerDownvote          Int?                             @map("karma_gen_answer_downvote")
+  karmaGenAnswerFlagged           Int?                             @map("karma_gen_answer_flagged")
+  karmaGenAnswerUpvote            Int?                             @map("karma_gen_answer_upvote")
+  karmaGenQuestionDownvote        Int?                             @map("karma_gen_question_downvote")
+  karmaGenQuestionNew             Int?                             @map("karma_gen_question_new")
+  karmaGenQuestionUpvote          Int?                             @map("karma_gen_question_upvote")
+  karmaModerate                   Int?                             @map("karma_moderate")
+  karmaPost                       Int?                             @map("karma_post")
+  karmaTagCreate                  Int?                             @map("karma_tag_create")
+  karmaUnlinkAll                  Int?                             @map("karma_unlink_all")
+  karmaUnlinkOwn                  Int?                             @map("karma_unlink_own")
+  karmaUpvote                     Int?                             @map("karma_upvote")
+  karmaUserBio                    Int?                             @map("karma_user_bio")
+  mode                            String                            // closed selection, CHECK in the migration
+  name                            Json                              // translated
+  privacy                         String?                           // closed selection, CHECK in the migration
+  relevancyPostVote               Float?                           @map("relevancy_post_vote")
+  relevancyTimeDecay              Float?                           @map("relevancy_time_decay")
+  sequence                        Int?
+  welcomeMessage                  Json?                            @map("welcome_message") // translated
+  websiteId                       BigInt?                          @map("website_id")
+  website                         Website?                         @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  websiteMetaOgImg                String?                          @map("website_meta_og_img")
+  websiteMetaTitle                Json?                            @map("website_meta_title") // translated
+  websiteMetaDescription          Json?                            @map("website_meta_description") // translated
+  websiteMetaKeywords             Json?                            @map("website_meta_keywords") // translated
+  seoName                         Json?                            @map("seo_name") // translated
+  isSeoOptimized                  Boolean?                         @map("is_seo_optimized")
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  forumPosts                      ForumPost[]
+  forumPostVotes                  ForumPostVote[]
+  forumTags                       ForumTag[]
+  slideChannelWebsiteSlidesForums SlideChannelWebsiteSlidesForum[]
+  forumForumWebsiteSlidesForum    ForumForumWebsiteSlidesForum?
+
+  @@index([authorizedGroupId])
+  @@index([websiteId])
+  @@map("forum_forum")
+}
+
+// `forum.post` (table `forum_post`).
+model ForumPost {
+  id                     BigInt              @id @default(autoincrement())
+  active                 Boolean?
+  childCount             Int?                @map("child_count")
+  closedDate             DateTime?           @db.Timestamptz(6) @map("closed_date")
+  closedReasonId         BigInt?             @map("closed_reason_id")
+  closedReason           ForumPostReason?    @relation(fields: [closedReasonId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  closedUid              BigInt?             @map("closed_uid")
+  closedUidRel           User?               @relation("ForumPost_closedUid", fields: [closedUid], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  content                String?
+  favouriteCount         Int?                @map("favourite_count")
+  flagUserId             BigInt?             @map("flag_user_id")
+  flagUser               User?               @relation("ForumPost_flagUserId", fields: [flagUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  forumId                BigInt              @map("forum_id")
+  forum                  ForumForum          @relation(fields: [forumId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  hasValidatedAnswer     Boolean?            @map("has_validated_answer")
+  isCorrect              Boolean?            @map("is_correct")
+  lastActivityDate       DateTime            @db.Timestamptz(6) @map("last_activity_date")
+  moderatorId            BigInt?             @map("moderator_id")
+  moderator              User?               @relation("ForumPost_moderatorId", fields: [moderatorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                   String?
+  parentId               BigInt?             @map("parent_id")
+  parent                 ForumPost?          @relation("ForumPost_parentId", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  plainContent           String?             @map("plain_content")
+  relevancy              Float?
+  selfReply              Boolean?            @map("self_reply")
+  state                  String?              // closed selection, CHECK in the migration
+  views                  Int?
+  voteCount              Int?                @map("vote_count")
+  writeDateContent       DateTime?           @db.Timestamptz(6) @map("write_date_content")
+  websiteMetaOgImg       String?             @map("website_meta_og_img")
+  websiteMetaTitle       Json?               @map("website_meta_title") // translated
+  websiteMetaDescription Json?               @map("website_meta_description") // translated
+  websiteMetaKeywords    Json?               @map("website_meta_keywords") // translated
+  seoName                Json?               @map("seo_name") // translated
+  isSeoOptimized         Boolean?            @map("is_seo_optimized")
+  createdAt              DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  forumPostParents       ForumPost[]         @relation("ForumPost_parentId")
+  forumPostComments      ForumPostComment[]
+  forumPostVotes         ForumPostVote[]
+  forumPostFollowers     ForumPostFollower[]
+  forumPostResUserses    ForumPostResUsers[]
+  forumPostTags          ForumPostTag[]
+
+  @@index([closedReasonId])
+  @@index([closedUid])
+  @@index([flagUserId])
+  @@index([forumId])
+  @@index([moderatorId])
+  @@index([parentId])
+  @@map("forum_post")
+}
+
+// `forum.post.comment` (table `forum_post_comment`).
+model ForumPostComment {
+  id        BigInt    @id @default(autoincrement())
+  body      String?
+  postId    BigInt    @map("post_id")
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([postId])
+  @@map("forum_post_comment")
+}
+
+// `forum.post.reason` (table `forum_post_reason`).
+model ForumPostReason {
+  id         BigInt      @id @default(autoincrement())
+  name       Json         // translated
+  reasonType String?     @map("reason_type") // closed selection, CHECK in the migration
+  createdAt  DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  forumPosts ForumPost[]
+
+  @@map("forum_post_reason")
+}
+
+// `forum.post.vote` (table `forum_post_vote`).
+model ForumPostVote {
+  id          BigInt      @id @default(autoincrement())
+  forumId     BigInt?     @map("forum_id")
+  forum       ForumForum? @relation(fields: [forumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  postId      BigInt      @map("post_id")
+  post        ForumPost   @relation(fields: [postId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  recipientId BigInt?     @map("recipient_id")
+  recipient   User?       @relation("ForumPostVote_recipientId", fields: [recipientId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId      BigInt      @map("user_id")
+  user        User        @relation("ForumPostVote_userId", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  vote        String       // closed selection, CHECK in the migration
+  createdAt   DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([postId, userId], map: "forum_post_vote__vote_uniq")
+  @@index([forumId])
+  @@index([recipientId])
+  @@index([userId])
+  @@map("forum_post_vote")
+}
+
+// `forum.tag` (table `forum_tag`).
+model ForumTag {
+  id                     BigInt             @id @default(autoincrement())
+  color                  Int?
+  forumId                BigInt             @map("forum_id")
+  forum                  ForumForum         @relation(fields: [forumId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                   String
+  postsCount             Int?               @map("posts_count")
+  websiteMetaOgImg       String?            @map("website_meta_og_img")
+  websiteMetaTitle       Json?              @map("website_meta_title") // translated
+  websiteMetaDescription Json?              @map("website_meta_description") // translated
+  websiteMetaKeywords    Json?              @map("website_meta_keywords") // translated
+  seoName                Json?              @map("seo_name") // translated
+  isSeoOptimized         Boolean?           @map("is_seo_optimized")
+  createdAt              DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  forumTagFollowers      ForumTagFollower[]
+  forumPostTags          ForumPostTag[]
+
+  @@unique([name, forumId], map: "forum_tag__name_uniq")
+  @@index([forumId, postsCount(sort: Desc)], map: "forum_tag__forum_id_posts_count_idx")
+  @@map("forum_tag")
+}
+
+// Odoo relation table `forum_post_follower_rel` (forum_post_id -> forum.post, res_partner_id -> res.partner).
+model ForumPostFollower {
+  forumPostId  BigInt    @map("forum_post_id")
+  forumPost    ForumPost @relation(fields: [forumPostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId BigInt    @map("res_partner_id")
+  resPartner   Partner   @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([forumPostId, resPartnerId])
+  @@index([resPartnerId, forumPostId])
+  @@map("forum_post_follower_rel")
+}
+
+// Odoo relation table `forum_post_res_users_rel` (forum_post_id -> forum.post, res_users_id -> res.users).
+model ForumPostResUsers {
+  forumPostId BigInt    @map("forum_post_id")
+  forumPost   ForumPost @relation(fields: [forumPostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resUsersId  BigInt    @map("res_users_id")
+  resUsers    User      @relation(fields: [resUsersId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([forumPostId, resUsersId])
+  @@index([resUsersId, forumPostId])
+  @@map("forum_post_res_users_rel")
+}
+
+// Odoo relation table `forum_tag_follower_rel` (forum_tag_id -> forum.tag, res_partner_id -> res.partner).
+model ForumTagFollower {
+  forumTagId   BigInt   @map("forum_tag_id")
+  forumTag     ForumTag @relation(fields: [forumTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId BigInt   @map("res_partner_id")
+  resPartner   Partner  @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([forumTagId, resPartnerId])
+  @@index([resPartnerId, forumTagId])
+  @@map("forum_tag_follower_rel")
+}
+
+// Odoo relation table `forum_tag_rel` (forum_tag_id -> forum.tag, forum_post_id -> forum.post).
+model ForumPostTag {
+  forumPostId BigInt    @map("forum_post_id")
+  forumPost   ForumPost @relation(fields: [forumPostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  forumTagId  BigInt    @map("forum_tag_id")
+  forumTag    ForumTag  @relation(fields: [forumTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([forumPostId, forumTagId])
+  @@index([forumTagId, forumPostId])
+  @@map("forum_tag_rel")
+}

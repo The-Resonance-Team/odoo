@@ -5,7 +5,8 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 // Slice S19 migrations (tiers 10 to 14) replay on top of the pinned history, every tier 0 to 9 migration and the earlier tier 10+ migrations (S14 to S18), and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
-const s19Pattern = /^t1\d_(crm_iap_|mass_mailing_crm_sms__|website_)/;
+const s19Pattern =
+  /^t1\d_(crm_iap_|mass_mailing_crm_sms__|website_(?!blog|event|forum|slides|sale_slides))/; // website_blog to website_sale_slides belong to S20
 const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
     /^t0\d_/.test(name) &&

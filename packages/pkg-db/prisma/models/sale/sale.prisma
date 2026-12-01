@@ -96,6 +96,9 @@ model SaleOrder {
   saleOrderDisabledAutoRewardses SaleOrderDisabledAutoRewards[]
   saleOrderWebsiteSale SaleOrderWebsiteSale?
 
+  eventRegistrationEventSales EventRegistrationEventSale[]
+  eventBoothEventBoothSales EventBoothEventBoothSale[]
+
   @@index([dateOrder(sort: Desc), id(sort: Desc)], map: "sale_order__date_order_id_idx")
   @@index([analyticAccountId])
   @@index([campaignId])
@@ -208,6 +211,12 @@ model SaleOrderLine {
   saleOrderLineSaleTimesheet SaleOrderLineSaleTimesheet?
 
   posOrderLinePosSales PosOrderLinePosSale[]
+
+  eventBoothRegistrations EventBoothRegistration[]
+  eventRegistrationEventSales EventRegistrationEventSale[]
+  saleOrderLineEventSale SaleOrderLineEventSale?
+  saleOrderLineEventBoothSale SaleOrderLineEventBoothSale?
+  eventBoothEventBoothSales EventBoothEventBoothSale[]
 
   @@index([comboItemId])
   @@index([companyId])

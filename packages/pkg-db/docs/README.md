@@ -49,3 +49,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [HR time, attendance and skills (slice S17)](schema-hr-time-skills-map.md)
 - [Point of sale (slice S18)](schema-pos-map.md)
 - [Website commerce (slice S19)](schema-website-commerce-map.md)
+- [Website community and events (slice S20)](schema-website-community-events-map.md)

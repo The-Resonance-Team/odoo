@@ -50,6 +50,7 @@ item 2). This ADR closes it for the schema. It decides column shapes only; the e
 - `google_calendar`: `UserSettingsGoogleCalendar.google_calendar_token`, `google_calendar_rtoken`
 - `sms_twilio`: `CompanySmsTwilio.sms_twilio_auth_token`
 - `website`: `ViewWebsite.visibility_password`, `WebsiteWebsite.google_maps_api_key`, `plausible_shared_key`
+- `website_slides`: `WebsiteWebsiteSlides.website_slide_google_app_key` (sent as the `key` parameter of server-side Google Drive and YouTube API requests, `slide_slide.py:1037-1046`, read with `groups="base.group_system"`)
 - `website_address_autocomplete`: `google_places_api_key`
 - `account_edi_proxy_client`: `AccountEdiProxyClientUser.refresh_token`
 - `account_peppol`: `CompanyAccountPeppol.account_peppol_migration_key` (sent to the Peppol proxy, read with `sudo()`, cleared after use)
@@ -59,7 +60,7 @@ item 2). This ADR closes it for the schema. It decides column shapes only; the e
 - 22 payment provider addons (`payment_adyen` to `payment_xendit`): API keys, secret keys, HMAC keys, webhook secrets, access and refresh tokens,
   hash keys and salts on the provider sidecars, plus `payment_toss_payments_payment_secret` on the transaction sidecar.
 
-The authoritative list is the 88 `ciphertext (ADR 0009)` comments in `packages/pkg-db/prisma/models/` and the 53 `*__z_secret_ciphertext` migrations
+The authoritative list is the 89 `ciphertext (ADR 0009)` comments in `packages/pkg-db/prisma/models/` and the 54 `*__z_secret_ciphertext` migrations
 (`z_` makes each sort after the other migrations of its addon, which create the tables).
 
 ## Considered options

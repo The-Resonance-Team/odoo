@@ -8,9 +8,9 @@ POS session or post an order. A mapped field does not establish import support o
 
 - Source: `odoo-old` (Odoo 20, commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`), read with the Python AST:
   `addons/crm`, `im_livechat`, `loyalty`, `point_of_sale`, `crm_livechat`, `iap_crm`, `payment_custom`, `utm`, `sales_team`.
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`. Column set, nullability and storage type of every
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it.
-- Scope: S6 rows of `.agents/tasks/db-design/05-addon-order.csv`. Addons at tier 10 and above are deferred (below).
+- Scope: S6 rows of `05-addon-order.csv` (local workflow notes, not committed). Addons at tier 10 and above are deferred (below).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog.
 

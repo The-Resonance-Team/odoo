@@ -10,10 +10,10 @@ e-invoices. A mapped field does not establish import support or Odoo behavior pa
   AST: `addons/analytic`, `addons/account`, `account_edi`, `account_edi_proxy_client`, `account_payment`,
   `account_test`, `account_check_printing`, `account_debit_note`, `account_edi_ubl_cii`,
   `snailmail_account`, `product_email_template`.
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`. Column set, nullability and storage
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage
   type of every ported column come from it. A column that an S4 addon declares but the capture lacks is
-  not ported (18 rows, listed in `.agents/tasks/port-stack/s4/counts.md`).
-- Scope: S4 rows of `.agents/tasks/db-design/05-addon-order.csv`.
+  not ported (18 rows, listed in `s4/counts.md` (local workflow notes, not committed)).
+- Scope: S4 rows of `05-addon-order.csv` (local workflow notes, not committed).
 - Not verified: no reference database was built for this slice, so constraint and index names are not
   compared with a real Odoo catalog.
 

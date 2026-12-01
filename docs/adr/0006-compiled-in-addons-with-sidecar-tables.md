@@ -54,7 +54,7 @@ The ledger check and the tier validation are proposals and are not built.
 Runtime installation, per-tenant addon sets and runtime `x_` models stay outside
 the design, consistent with the "Addon schema" row in `docs/DIFF.md`. Evidence for
 all timings and Prisma limits: experiments E1 to E14 in the design exploration
-(`.agents/tasks/db-design/README.md`, section 3).
+(design exploration, local workflow notes, not committed, section 3).
 
 ## DIFF.md entries
 

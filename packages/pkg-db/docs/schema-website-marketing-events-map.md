@@ -10,9 +10,9 @@ support or Odoo behavior parity.
 - Source: `odoo-old` (Odoo 20, commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`), read with the Python AST:
   `addons/link_tracker`, `event`, `mass_mailing`, `survey`, `website`, `event_booth`, `event_crm`, `event_product`,
   `marketing_card` and the sidecar addons listed below.
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`. Column set, nullability and storage type of every
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it.
-- Scope: S8 rows of `.agents/tasks/db-design/05-addon-order.csv`. Addons at tier 10 and above are deferred (below).
+- Scope: S8 rows of `05-addon-order.csv` (local workflow notes, not committed). Addons at tier 10 and above are deferred (below).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog.
 
@@ -202,7 +202,7 @@ None.
 ## Constraints
 
 - 116 new CHECKs: closed selections, `jsonb` object checks on translated columns, and 22 copied from
-  `models.Constraint` (see `.agents/tasks/port-stack/s8/overrides.py`, `CHECK_SQL`).
+  `models.Constraint` (see `s8/overrides.py` (local workflow notes, not committed), `CHECK_SQL`).
 - 12 unique keys copied from `models.Constraint` (`event_registration.barcode`, `link_tracker_code.code`,
   `mailing_subscription (contact_id, list_id)`, three on `survey_survey`, `survey_user_input.access_token`,
   `website_controller_page.name_slugified`, `website_visitor.access_token`, `event_lead_request.event_id`,

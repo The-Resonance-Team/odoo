@@ -8,9 +8,9 @@ inventory or post purchase accruals. A mapped field does not establish import su
 
 - Source: `odoo-old` (Odoo 20, commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`), read with the Python AST:
   `addons/maintenance`, `stock`, `mrp`, `purchase`, `stock_account`, `stock_maintenance`, `stock_sms`, `product_expiry`.
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`. Column set, nullability and storage type of every
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it. A column that an S5 addon declares but the capture lacks is not ported (see below).
-- Scope: S5 rows of `.agents/tasks/db-design/05-addon-order.csv`.
+- Scope: S5 rows of `05-addon-order.csv` (local workflow notes, not committed).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog. `docs/odoo-reference-core.md` covers only 4 S5 addons.
 

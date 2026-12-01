@@ -12,11 +12,11 @@ behavior parity.
 
 - Source: `odoo-old` (Odoo 20, commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`), read with the Python
   AST (fields, `_sql_constraints`, `models.Constraint`, `Index`, `UniqueIndex`, `@api.constrains`).
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`, an empty Odoo 20 database with all 632
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`, an empty Odoo 20 database with all 632
   production addons installed on a disposable `postgres:19`. Nullability, column set and storage type of
   every ported column come from it. The 7 S2 columns the report lists but the capture does not contain
   are not ported (see below).
-- Scope: S2 rows of `.agents/tasks/db-design/05-addon-order.csv` (43 addons). Tier numbers in
+- Scope: S2 rows of `05-addon-order.csv` (local workflow notes, not committed) (43 addons). Tier numbers in
   `prisma/addons.json` are the `level` column of that file (2 to 8, all below 10).
 - Not verified: no reference database was built for this slice other than the shared capture, so there
   is no catalog diff of constraint names or index definitions beyond the source reading.

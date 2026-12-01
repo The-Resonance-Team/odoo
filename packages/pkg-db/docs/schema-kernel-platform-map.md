@@ -10,11 +10,11 @@ data. A mapped field does not establish import support or Odoo behavior parity.
 - Source: `odoo-old` (Odoo 20, commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`), read with the
   Python AST (fields, `_sql_constraints`, `models.Constraint`, `Index`, `UniqueIndex`, `init()` DDL)
   and `scripts/scan-odoo-addons.py --all --production` for selections and `selection_add`.
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`, an empty Odoo 20 database with
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`, an empty Odoo 20 database with
   all 632 production addons installed on a disposable `postgres:19`. All 378 S1 columns in the
   missing-column report exist there; none of the 116 non-existent columns is in S1. Nullability of
   new columns follows the live `is_nullable`; ORM-only `required` stays nullable.
-- Scope: addons from `.agents/tasks/db-design/05-addon-order.csv` slice S1. Tier numbers in
+- Scope: addons from `05-addon-order.csv` (local workflow notes, not committed) slice S1. Tier numbers in
   `prisma/addons.json` are the `level` column of that file.
 - Not verified: no reference database was built for this slice other than the shared capture, so
   there is no catalog diff of constraint names or index definitions beyond the source reading.

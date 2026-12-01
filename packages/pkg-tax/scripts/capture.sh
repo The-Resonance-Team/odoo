@@ -4,7 +4,8 @@
 #   packages/pkg-tax/scripts/capture.sh            # writes packages/pkg-tax/tests/vectors/tracer.json; then run `bun fmt`
 #
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository or its worktree parent).
-# Deterministic inputs: Odoo commit, PostgreSQL image digest and Python base digest are pinned below.
+# Deterministic inputs: Odoo commit, PostgreSQL image digest and Python base digest are pinned below; the
+# Dockerfile pins apt (dated snapshot plus versions) and pip (pip-constraints.txt). See scripts/README.md for limits.
 # Only module `account`, empty database, no demo data. Refuses to run if the checkout is not at the
 # recorded commit. The database password is random per run and never written anywhere.
 set -euo pipefail
@@ -47,14 +48,16 @@ cleanup() {
 BUILD_DIR=$(mktemp -d)
 trap cleanup EXIT
 
-cp "$HERE/Dockerfile" "$BUILD_DIR/Dockerfile"
+cp "$HERE/Dockerfile" "$HERE/pip-constraints.txt" "$BUILD_DIR/"
 cp "$ODOO_OLD/requirements.txt" "$BUILD_DIR/requirements.txt"
-# A rebuild yields a new image ID (apt and pip layers are not bit-reproducible), so an existing local
-# image is reused; set REBUILD=1 to build again. The image ID is recorded in the vector header.
-if [ "${REBUILD:-0}" = 1 ] || ! docker image inspect pkg-tax-capture:local >/dev/null 2>&1; then
-  docker build -q -t pkg-tax-capture:local "$BUILD_DIR" >/dev/null
+# The image is identified by the digest of its build inputs (Dockerfile, pip constraints, Odoo
+# requirements.txt), which is reproducible; the local image ID is not and is recorded for information only.
+INPUTS_SHA=$(cat "$BUILD_DIR/Dockerfile" "$BUILD_DIR/pip-constraints.txt" "$BUILD_DIR/requirements.txt" | sha256sum | cut -d' ' -f1)
+IMAGE_TAG=pkg-tax-capture:$INPUTS_SHA
+if [ "${REBUILD:-0}" = 1 ] || ! docker image inspect "$IMAGE_TAG" >/dev/null 2>&1; then
+  docker build -q -t "$IMAGE_TAG" "$BUILD_DIR" >/dev/null
 fi
-IMAGE_ID=$(docker image inspect pkg-tax-capture:local --format '{{.Id}}')
+IMAGE_ID=$(docker image inspect "$IMAGE_TAG" --format '{{.Id}}')
 
 PGPW=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d " \n")
 docker network create "$NET" >/dev/null
@@ -69,16 +72,16 @@ ODOO_RUN=(docker run --rm -i --network "$NET" -v "$ODOO_OLD":/odoo:ro
 ODOO_ARGS=(--db_host="$PG" --db_user=odoo --db_password="$PGPW" -d "$DB" --data-dir=/tmp/odoo-data)
 
 # 1. Install `account` in an empty database, no demo data.
-"${ODOO_RUN[@]}" pkg-tax-capture:local python /odoo/odoo-bin "${ODOO_ARGS[@]}" \
+"${ODOO_RUN[@]}" "$IMAGE_TAG" python /odoo/odoo-bin "${ODOO_ARGS[@]}" \
   --without-demo=True --stop-after-init --log-level=warn -i account
 
 # 2. Run the capture inside `odoo-bin shell`; the JSON document goes to stdout, logs to stderr.
 mkdir -p "$OUT_DIR"
 {
-  printf 'CAPTURE_META = %s\n' "$(printf '{"odooCommit":"%s","imageId":"%s","pythonBaseDigest":"%s","postgresImage":"%s","seed":%s,"cases":%s}' \
-    "$ODOO_COMMIT" "$IMAGE_ID" "$PY_BASE_DIGEST" "${PG_IMAGE#postgres@}" "$SEED" "$CASES")"
+  printf 'CAPTURE_META = %s\n' "$(printf '{"odooCommit":"%s","imageId":"%s","imageInputsSha256":"%s","pythonBaseDigest":"%s","postgresImage":"%s","seed":%s,"cases":%s}' \
+    "$ODOO_COMMIT" "$IMAGE_ID" "$INPUTS_SHA" "$PY_BASE_DIGEST" "${PG_IMAGE#postgres@}" "$SEED" "$CASES")"
   cat "$HERE/capture.py"
-} | "${ODOO_RUN[@]}" pkg-tax-capture:local \
+} | "${ODOO_RUN[@]}" "$IMAGE_TAG" \
   python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" --log-level=warn > "$OUT_DIR/tracer.json.tmp"
 mv "$OUT_DIR/tracer.json.tmp" "$OUT_DIR/tracer.json"
-echo "wrote $OUT_DIR/tracer.json (image $IMAGE_ID)"
+echo "wrote $OUT_DIR/tracer.json (image inputs $INPUTS_SHA)"

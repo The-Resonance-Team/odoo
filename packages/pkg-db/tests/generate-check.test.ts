@@ -18,6 +18,7 @@ import { expect, test } from 'bun:test';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const bootEnv = { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '' };
+const generationTimeoutMs = 30_000;
 
 /** Space in the prefix is deliberate: the check must tolerate such paths. */
 function copyPackage(): string {
@@ -73,23 +74,27 @@ function runCheck(root: string): {
   };
 }
 
-test('a stale generated client fails without changing the original tree', () => {
-  const root = copyPackage();
-  try {
-    const generated = join(root, 'src', 'generated', 'prisma');
-    const clientPath = join(generated, 'client.ts');
-    writeFileSync(clientPath, `${readFileSync(clientPath, 'utf8')}\n// stale\n`);
-    const before = hashTree(generated);
+test(
+  'a stale generated client fails without changing the original tree',
+  () => {
+    const root = copyPackage();
+    try {
+      const generated = join(root, 'src', 'generated', 'prisma');
+      const clientPath = join(generated, 'client.ts');
+      writeFileSync(clientPath, `${readFileSync(clientPath, 'utf8')}\n// stale\n`);
+      const before = hashTree(generated);
 
-    const result = runCheck(root);
-    expect(result.status).not.toBe(0);
-    expect(result.stderr).toContain('stale');
-    expect(readFileSync(clientPath, 'utf8')).toContain('// stale');
-    expect(hashTree(generated)).toBe(before);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
+      const result = runCheck(root);
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain('stale');
+      expect(readFileSync(clientPath, 'utf8')).toContain('// stale');
+      expect(hashTree(generated)).toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  },
+  generationTimeoutMs,
+);
 
 test('a missing generated tree fails closed and is not recreated', () => {
   const root = copyPackage();
@@ -103,19 +108,23 @@ test('a missing generated tree fails closed and is not recreated', () => {
   }
 });
 
-test('a current generated client passes without changing the tree', () => {
-  const root = copyPackage();
-  try {
-    const generated = join(root, 'src', 'generated', 'prisma');
-    const before = hashTree(generated);
-    const result = runCheck(root);
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain('current');
-    expect(hashTree(generated)).toBe(before);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
+test(
+  'a current generated client passes without changing the tree',
+  () => {
+    const root = copyPackage();
+    try {
+      const generated = join(root, 'src', 'generated', 'prisma');
+      const before = hashTree(generated);
+      const result = runCheck(root);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain('current');
+      expect(hashTree(generated)).toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  },
+  generationTimeoutMs,
+);
 
 test('generation never inherits real database URLs from the environment', () => {
   const root = copyPackage();

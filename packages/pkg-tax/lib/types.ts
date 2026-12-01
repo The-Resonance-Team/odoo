@@ -18,6 +18,25 @@ export interface TaxGroupInput {
   readonly posReceiptLabel: string | null;
 }
 
+/** An account or tag id supplied by the caller. pkg-tax never looks it up and only compares it for equality. */
+export type OpaqueId = number | string;
+
+/** `account.tax.repartition.line`. */
+export interface RepartitionLineInput {
+  readonly id: number;
+  /** `factor_percent`; the factor is `factorPercent / 100.0`. */
+  readonly factorPercent: number;
+  readonly repartitionType: 'base' | 'tax';
+  readonly documentType: 'invoice' | 'refund';
+  /** `account_id`. Null or absent means no account. */
+  readonly accountId?: OpaqueId | null;
+  /** `tag_ids`, in the order Odoo reads them (by tag id). */
+  readonly tagIds?: readonly OpaqueId[];
+  readonly useInTaxClosing?: boolean;
+  /** Odoo's default is 1. Lines are ordered by `(sequence, id)` within a type, like `_order`. */
+  readonly sequence?: number;
+}
+
 export interface TaxInput {
   readonly id: number;
   readonly sequence: number;
@@ -34,8 +53,12 @@ export interface TaxInput {
   readonly taxGroup?: TaxGroupInput;
   /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
-  /** Reverse-charge taxes (#70). Such a tax is never price included; computing with one throws. */
-  readonly hasNegativeFactor?: boolean;
+  /**
+   * `invoice_repartition_line_ids` and `refund_repartition_line_ids`. Absent means Odoo's default: a base and
+   * a tax line of 100%, per document type, with no account and no tags. `has_negative_factor` is derived
+   * from these lines (an invoice tax line with a negative factor), as in Odoo.
+   */
+  readonly repartitionLines?: readonly RepartitionLineInput[];
 }
 
 /**
@@ -68,8 +91,18 @@ export interface ComputeAllInput {
   readonly specialMode?: SpecialMode;
   /** The tax mode of the document (`document_tax_mode`). */
   readonly documentTaxMode?: TaxMode | false | null;
+  /** `is_refund`: selects the refund repartition lines and tags. Amounts are not negated. */
+  readonly isRefund?: boolean;
+  /** `product.account_tag_ids`, added to the base tags and to the tags of every tax line. */
+  readonly productTagIds?: readonly OpaqueId[];
+  /**
+   * `rounding` of the company currency. In `compute_all` it only rounds the company-currency amounts of the
+   * repartition lines, which break sort ties. Defaults to `precisionRounding` (the line currency).
+   */
+  readonly companyPrecisionRounding?: number;
 }
 
+/** One repartition line of one tax: an entry of `compute_all`'s `taxes`. */
 export interface TaxData {
   readonly taxId: number;
   readonly baseAmount: number;
@@ -78,10 +111,24 @@ export interface TaxData {
   readonly priceInclude: boolean;
   /** The group this tax came from (`group_per_tax`), or null. A child in two groups reports the last one in sort order. */
   readonly groupTaxId: number | null;
+  /** `account_id` of the repartition line (an account is never replaced by a default in `compute_all`'s output). */
+  readonly accountId: OpaqueId | null;
+  /** The repartition line id, or null for the default lines of a tax without `repartitionLines`. */
+  readonly taxRepartitionLineId: number | null;
+  readonly useInTaxClosing: boolean;
+  readonly isReverseCharge: boolean;
+  /** `tag_ids`: product tags, the line's tags and the base tags of the taxes that include the base amount. */
+  readonly tagIds: readonly OpaqueId[];
+  /** `tax_ids`: the taxes whose base this tax's amount joins. */
+  readonly taxIds: readonly number[];
 }
 
 export interface ComputeAllResult {
   readonly totalExcluded: number;
   readonly totalIncluded: number;
+  /** `total_void`: the untaxed total plus the amounts of the repartition lines that have no account. */
+  readonly totalVoid: number;
+  /** `base_tags`: product tags, then the base-line tags of each tax. */
+  readonly baseTags: readonly OpaqueId[];
   readonly taxesData: readonly TaxData[];
 }

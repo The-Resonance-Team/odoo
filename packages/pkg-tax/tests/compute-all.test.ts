@@ -11,6 +11,8 @@ import {
   type TaxInput,
 } from '@odoo/pkg-tax';
 
+import { REVERSE_CHARGE } from './repartition-fixtures';
+
 // The rounding method is required (#70). These tests exercise `round_per_line` unless they say otherwise.
 const computeAll = (input: Omit<ComputeAllInput, 'roundingMethod'>) =>
   computeAllWith({ roundingMethod: 'round_per_line', ...input });
@@ -30,7 +32,11 @@ describe('isPriceIncluded', () => {
 
   test('a negative factor wins over a special mode and the override', () => {
     expect(
-      isPriceIncluded(t({ hasNegativeFactor: true, ...INC }), 'tax_included', 'total_included'),
+      isPriceIncluded(
+        t({ repartitionLines: REVERSE_CHARGE, ...INC }),
+        'tax_included',
+        'total_included',
+      ),
     ).toBe(false);
   });
   test('a special mode wins over the override', () => {
@@ -267,11 +273,6 @@ describe('floating point through the new paths (Object.is)', () => {
 
 describe('unsupported scope throws clear errors', () => {
   const base = { priceUnit: 100, quantity: 1 };
-  test('a reverse-charge tax (#70)', () => {
-    expect(() =>
-      computeAll({ ...base, taxes: [tax(1, 'percent', 10, { hasNegativeFactor: true })] }),
-    ).toThrow(/reverse-charge.*#70/);
-  });
   test('a group inside a group', () => {
     const inner = { id: 2, sequence: 1, amountType: 'group', children: [] };
     const outer = { id: 1, sequence: 1, amountType: 'group', children: [inner] };

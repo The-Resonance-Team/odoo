@@ -15,6 +15,7 @@ import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { isPriceIncluded } from './is-price-included';
 import { batchTaxes, flattenTaxesAndSort } from './flatten-and-batch';
+import { hasNegativeFactor } from './repartition-lines';
 import { pythonSum } from './python-sum';
 
 import type { TaxDetails, TaxDetailsTaxData } from './document-types';
@@ -27,6 +28,10 @@ interface WorkingTax {
   readonly batch: readonly TaxInput[];
   readonly priceInclude: boolean;
   readonly originalPriceInclude: boolean;
+  /** `tax.has_negative_factor`: the tax also has a reverse-charge entry. */
+  readonly hasNegativeFactor: boolean;
+  /** `reverse_charge_taxes_data[tax.id]['tax_amount']`. */
+  reverseTaxAmount?: number;
   extraBaseForTax: number;
   extraBaseForBase: number;
   taxAmount?: number;
@@ -52,6 +57,7 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
       batch: batchPerTax.get(tax.id)!,
       priceInclude: isPriceIncluded(tax, documentTaxMode, specialMode),
       originalPriceInclude: isPriceIncluded(tax, documentTaxMode),
+      hasNegativeFactor: hasNegativeFactor(tax),
       extraBaseForTax: 0.0,
       extraBaseForBase: 0.0,
     });
@@ -113,6 +119,8 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
     const amount = amountOf(current, rawBase + current.extraBaseForTax);
     if (amount === undefined) return;
     current.taxAmount = roundPerLine ? floatRound(amount, { precisionRounding }) : amount;
+    // The reverse-charge entry takes the negated amount after `round_per_line` rounding: 0.0 becomes -0.0.
+    if (current.hasNegativeFactor) current.reverseTaxAmount = -current.taxAmount;
     propagate(tax);
   };
 
@@ -163,8 +171,13 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
     const current = data(tax);
     if (current.taxAmount === undefined) continue;
     let totalTaxAmount = pythonSum(current.batch.map((member) => data(member).taxAmount!));
-    // `total_tax_amount += sum(<reverse-charge amounts>)`: an empty sum is the int 0, which turns -0 into +0.
-    totalTaxAmount += 0;
+    // `total_tax_amount += sum(<reverse-charge amounts of the batch>)`: an empty sum is the int 0, which
+    // turns -0 into +0.
+    totalTaxAmount += pythonSum(
+      current.batch
+        .filter((member) => data(member).hasNegativeFactor)
+        .map((m) => data(m).reverseTaxAmount!),
+    );
     let base = rawBase + current.extraBaseForBase;
     if (current.priceInclude && specialMode !== 'total_excluded') base -= totalTaxAmount;
     current.base = base;
@@ -172,9 +185,11 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
     if (tax.isBaseAffected ?? true) subsequentTaxes.push(tax);
   }
 
-  const results: TaxDetailsTaxData[] = sortedTaxes.map((tax) => {
+  // `taxes_data_list`: the entry of each tax, followed by its reverse-charge entry. The reverse entry is a
+  // copy of the tax data taken before any amount exists, with the negated amount and the same base.
+  const results: TaxDetailsTaxData[] = sortedTaxes.flatMap((tax) => {
     const current = data(tax);
-    return {
+    const entry: TaxDetailsTaxData = {
       tax,
       taxes: current.taxes!,
       groupTaxId: groupPerTax.get(tax.id) ?? null,
@@ -185,12 +200,15 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
       originalPriceInclude: current.originalPriceInclude,
       isReverseCharge: false,
     };
+    return current.hasNegativeFactor
+      ? [entry, { ...entry, taxAmount: current.reverseTaxAmount!, isReverseCharge: true }]
+      : [entry];
   });
 
   const first = results[0];
   if (!first) return { totalExcluded: rawBase, totalIncluded: rawBase, taxesData: results };
   const totalExcluded = first.baseAmount;
-  // `sum(tax_data['tax_amount'] ...)` in tax order, then added to the base.
+  // `sum(tax_data['tax_amount'] ...)` over every entry, reverse charge included, then added to the base.
   const totalIncluded = totalExcluded + pythonSum(results.map((r) => r.taxAmount));
   return { totalExcluded, totalIncluded, taxesData: results };
 }

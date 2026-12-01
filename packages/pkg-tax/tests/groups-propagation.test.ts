@@ -27,7 +27,7 @@ const taxGroup = (id: number, sequence: number, children: TaxInput[]): GroupTaxI
 });
 const INC = { priceIncludeOverride: 'tax_included' } as const;
 const EXC = { priceIncludeOverride: 'tax_excluded' } as const;
-const at100 = { priceUnit: 100, quantity: 1 };
+const at100 = { priceUnit: 100, quantity: 1, roundingMethod: 'round_per_line' as const };
 // [taxId, base, amount, groupTaxId] in result order. No expected value is a zero, so toEqual is exact.
 type Row = [number, number, number, number | null];
 const rows = (input: Parameters<typeof computeAll>[0]): Row[] =>
@@ -76,7 +76,12 @@ describe('include_base_amount and is_base_affected', () => {
       percent(1, 10, 1, { ...INC, includeBaseAmount: true }),
       percent(2, 20, 2, { ...INC, includeBaseAmount: true, isBaseAffected: false }),
     ];
-    const result = computeAll({ priceUnit: 132, quantity: 1, taxes });
+    const result = computeAll({
+      roundingMethod: 'round_per_line',
+      priceUnit: 132,
+      quantity: 1,
+      taxes,
+    });
     expect(result.totalExcluded).toBe(101.54);
     expect(result.taxesData.map((d) => d.baseAmount)).toEqual([
       101.53999999999999, 101.53999999999999,
@@ -94,6 +99,7 @@ describe('repartition: the one 100% line rounds again and adds back the delta', 
       ]),
     ];
     const result = computeAll({
+      roundingMethod: 'round_per_line',
       priceUnit: 69190374734.65,
       quantity: 20,
       taxes,

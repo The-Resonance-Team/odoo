@@ -20,6 +20,7 @@ describe('float vectors from Odoo Python', () => {
         includeBaseAmount: false,
       }));
       const result = computeAll({
+        roundingMethod: 'round_per_line',
         priceUnit: v.priceUnit,
         quantity: v.quantity,
         taxes,
@@ -50,28 +51,53 @@ describe('floating-point pitfalls', () => {
   });
 
   test('1.005 rounds half up to 1.01 (toFixed and Math.round give 1.00)', () => {
-    const r = computeAll({ priceUnit: 1.005, quantity: 1, taxes: [] });
+    const r = computeAll({
+      roundingMethod: 'round_per_line',
+      priceUnit: 1.005,
+      quantity: 1,
+      taxes: [],
+    });
     expect(r.totalExcluded).toBe(1.01);
   });
 
   test('2.675 rounds half up to 2.68 (toFixed gives 2.67)', () => {
-    const r = computeAll({ priceUnit: 2.675, quantity: 1, taxes: [] });
+    const r = computeAll({
+      roundingMethod: 'round_per_line',
+      priceUnit: 2.675,
+      quantity: 1,
+      taxes: [],
+    });
     expect(r.totalExcluded).toBe(2.68);
   });
 
   test('0.1 + 0.2 as price stays on the cent grid', () => {
-    const r = computeAll({ priceUnit: 0.1 + 0.2, quantity: 1, taxes: [tax(10)] });
+    const r = computeAll({
+      roundingMethod: 'round_per_line',
+      priceUnit: 0.1 + 0.2,
+      quantity: 1,
+      taxes: [tax(10)],
+    });
     expect(r.totalExcluded).toBe(0.3);
     expect(r.totalIncluded).toBe(0.33);
   });
 
   test('a base that rounds to zero from below is not -0 as the total', () => {
-    const r = computeAll({ priceUnit: -0.004, quantity: 1, taxes: [] });
+    const r = computeAll({
+      roundingMethod: 'round_per_line',
+      priceUnit: -0.004,
+      quantity: 1,
+      taxes: [],
+    });
     expect(Object.is(r.totalExcluded, 0)).toBe(true);
   });
 
   test('negative amounts round half away from zero', () => {
-    const r = computeAll({ priceUnit: -2.675, quantity: 1, taxes: [] });
+    const r = computeAll({
+      roundingMethod: 'round_per_line',
+      priceUnit: -2.675,
+      quantity: 1,
+      taxes: [],
+    });
     expect(r.totalExcluded).toBe(-2.68);
   });
 });

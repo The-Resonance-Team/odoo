@@ -3,7 +3,17 @@
 // computed by hand.
 import { describe, expect, test } from 'bun:test';
 
-import { computeAll, isPriceIncluded, type GroupTaxInput, type TaxInput } from '@odoo/pkg-tax';
+import {
+  computeAll as computeAllWith,
+  isPriceIncluded,
+  type ComputeAllInput,
+  type GroupTaxInput,
+  type TaxInput,
+} from '@odoo/pkg-tax';
+
+// The rounding method is required (#70). These tests exercise `round_per_line` unless they say otherwise.
+const computeAll = (input: Omit<ComputeAllInput, 'roundingMethod'>) =>
+  computeAllWith({ roundingMethod: 'round_per_line', ...input });
 
 const tax = (
   id: number,

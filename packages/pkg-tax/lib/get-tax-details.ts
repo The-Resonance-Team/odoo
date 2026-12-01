@@ -39,7 +39,7 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
   const specialMode: SpecialMode = input.specialMode ?? false;
   const documentTaxMode = input.documentTaxMode;
   const excluded = new Set(input.excludedTaxIds ?? []);
-  const roundPerLine = (input.roundingMethod ?? 'round_per_line') === 'round_per_line';
+  const roundPerLine = input.roundingMethod === 'round_per_line';
 
   const { sorted, groupPerTax } = flattenTaxesAndSort(input.taxes);
   const sortedTaxes = sorted.filter((tax) => !excluded.has(tax.id));

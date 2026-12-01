@@ -89,6 +89,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_website_event_track__tracks', // S20
   't11_website_forum__forum', // S20
   't11_website_slides__slides', // S20
+  't11_website_slides__z_secret_ciphertext', // S20
   't12_event_sale__sidecars', // S20
   't12_hr_skills_slides__sidecars', // S20
   't12_mass_mailing_sale_sms__sms_sidecars', // S15

@@ -1,0 +1,191 @@
+// `event.track` (table `event_track`).
+model EventTrack {
+  id                              BigInt                           @id @default(autoincrement())
+  active                          Boolean?
+  color                           Int?
+  contactEmail                    String?                          @map("contact_email")
+  contactPhone                    String?                          @map("contact_phone")
+  date                            DateTime?                        @db.Timestamptz(6)
+  dateEnd                         DateTime?                        @db.Timestamptz(6) @map("date_end")
+  description                     Json?                             // translated
+  duration                        Float?
+  eventId                         BigInt                           @map("event_id")
+  event                           EventEvent                       @relation(fields: [eventId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  kanbanState                     String                           @map("kanban_state") // closed selection, CHECK in the migration
+  kanbanStateLabel                String?                          @map("kanban_state_label")
+  locationId                      BigInt?                          @map("location_id")
+  location                        EventTrackLocation?              @relation(fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                            Json                              // translated
+  partnerBiography                String?                          @map("partner_biography")
+  partnerCompanyName              String?                          @map("partner_company_name")
+  partnerEmail                    String?                          @map("partner_email")
+  partnerFunction                 String?                          @map("partner_function")
+  partnerId                       BigInt?                          @map("partner_id")
+  partner                         Partner?                         @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerName                     String?                          @map("partner_name")
+  partnerPhone                    String?                          @map("partner_phone")
+  priority                        String                            // closed selection, CHECK in the migration
+  stageId                         BigInt                           @map("stage_id")
+  stage                           EventTrackStage                  @relation(fields: [stageId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  userId                          BigInt?                          @map("user_id")
+  user                            User?                            @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteCta                      Boolean?                         @map("website_cta")
+  websiteCtaDelay                 Int?                             @map("website_cta_delay")
+  websiteCtaTitle                 String?                          @map("website_cta_title")
+  websiteCtaUrl                   String?                          @map("website_cta_url")
+  wishlistedByDefault             Boolean?                         @map("wishlisted_by_default")
+  websiteMetaOgImg                String?                          @map("website_meta_og_img")
+  websiteMetaTitle                Json?                            @map("website_meta_title") // translated
+  websiteMetaDescription          Json?                            @map("website_meta_description") // translated
+  websiteMetaKeywords             Json?                            @map("website_meta_keywords") // translated
+  seoName                         Json?                            @map("seo_name") // translated
+  isPublished                     Boolean?                         @map("is_published")
+  isSeoOptimized                  Boolean?                         @map("is_seo_optimized")
+  publishOn                       DateTime?                        @db.Timestamptz(6) @map("publish_on")
+  publishedDate                   DateTime?                        @db.Timestamptz(6) @map("published_date")
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  eventTrackVisitors              EventTrackVisitor[]
+  eventQuizs                      EventQuiz[]
+  eventTrackEventTrackTags        EventTrackEventTrackTag[]
+  eventTrackWebsiteEventTrackLive EventTrackWebsiteEventTrackLive?
+  eventTrackWebsiteEventTrackQuiz EventTrackWebsiteEventTrackQuiz?
+
+  @@index([eventId])
+  @@index([locationId])
+  @@index([partnerId])
+  @@index([stageId])
+  @@index([userId])
+  @@index([isPublished])
+  @@map("event_track")
+}
+
+// `event.track.location` (table `event_track_location`).
+model EventTrackLocation {
+  id          BigInt       @id @default(autoincrement())
+  name        String
+  sequence    Int?
+  createdAt   DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  eventTracks EventTrack[]
+
+  @@map("event_track_location")
+}
+
+// `event.track.stage` (table `event_track_stage`).
+model EventTrackStage {
+  id                BigInt        @id @default(autoincrement())
+  color             Int?
+  description       Json?          // translated
+  fold              Boolean?
+  isCancel          Boolean?      @map("is_cancel")
+  isFullyAccessible Boolean?      @map("is_fully_accessible")
+  isVisibleInAgenda Boolean?      @map("is_visible_in_agenda")
+  legendBlocked     Json?         @map("legend_blocked") // translated
+  legendDone        Json?         @map("legend_done") // translated
+  legendNormal      Json?         @map("legend_normal") // translated
+  mailTemplateId    BigInt?       @map("mail_template_id")
+  mailTemplate      MailTemplate? @relation(fields: [mailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name              Json           // translated
+  sequence          Int?
+  createdAt         DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  eventTracks       EventTrack[]
+
+  @@index([mailTemplateId])
+  @@map("event_track_stage")
+}
+
+// `event.track.tag` (table `event_track_tag`).
+model EventTrackTag {
+  id                       BigInt                    @id @default(autoincrement())
+  categoryId               BigInt?                   @map("category_id")
+  category                 EventTrackTagCategory?    @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color                    Int?
+  name                     String
+  sequence                 Int?
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  eventAllowedTrackTagses  EventAllowedTrackTags[]
+  eventTrackEventTrackTags EventTrackEventTrackTag[]
+  eventTrackTagses         EventTrackTags[]
+
+  @@unique([name], map: "event_track_tag__name_uniq")
+  @@index([categoryId])
+  @@map("event_track_tag")
+}
+
+// `event.track.tag.category` (table `event_track_tag_category`).
+model EventTrackTagCategory {
+  id             BigInt          @id @default(autoincrement())
+  name           Json             // translated
+  sequence       Int?
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  eventTrackTags EventTrackTag[]
+
+  @@map("event_track_tag_category")
+}
+
+// `event.track.visitor` (table `event_track_visitor`).
+model EventTrackVisitor {
+  id                                     BigInt                                  @id @default(autoincrement())
+  isBlacklisted                          Boolean?                                @map("is_blacklisted")
+  isWishlisted                           Boolean?                                @map("is_wishlisted")
+  partnerId                              BigInt?                                 @map("partner_id")
+  partner                                Partner?                                @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  trackId                                BigInt                                  @map("track_id")
+  track                                  EventTrack                              @relation(fields: [trackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  visitorId                              BigInt?                                 @map("visitor_id")
+  visitor                                WebsiteVisitor?                         @relation(fields: [visitorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt                              DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                              DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  eventTrackVisitorWebsiteEventTrackQuiz EventTrackVisitorWebsiteEventTrackQuiz?
+
+  @@index([partnerId])
+  @@index([trackId])
+  @@index([visitorId])
+  @@map("event_track_visitor")
+}
+
+// Odoo relation table `event_allowed_track_tags_rel` (event_event_id -> event.event, event_track_tag_id -> event.track.tag).
+model EventAllowedTrackTags {
+  eventEventId    BigInt        @map("event_event_id")
+  eventEvent      EventEvent    @relation(fields: [eventEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTrackTagId BigInt        @map("event_track_tag_id")
+  eventTrackTag   EventTrackTag @relation(fields: [eventTrackTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventEventId, eventTrackTagId])
+  @@index([eventTrackTagId, eventEventId])
+  @@map("event_allowed_track_tags_rel")
+}
+
+// Odoo relation table `event_track_event_track_tag_rel` (event_track_id -> event.track, event_track_tag_id -> event.track.tag).
+model EventTrackEventTrackTag {
+  eventTrackId    BigInt        @map("event_track_id")
+  eventTrack      EventTrack    @relation(fields: [eventTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTrackTagId BigInt        @map("event_track_tag_id")
+  eventTrackTag   EventTrackTag @relation(fields: [eventTrackTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventTrackId, eventTrackTagId])
+  @@index([eventTrackTagId, eventTrackId])
+  @@map("event_track_event_track_tag_rel")
+}
+
+// Odoo relation table `event_track_tags_rel` (event_event_id -> event.event, event_track_tag_id -> event.track.tag).
+model EventTrackTags {
+  eventEventId    BigInt        @map("event_event_id")
+  eventEvent      EventEvent    @relation(fields: [eventEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventTrackTagId BigInt        @map("event_track_tag_id")
+  eventTrackTag   EventTrackTag @relation(fields: [eventTrackTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventEventId, eventTrackTagId])
+  @@index([eventTrackTagId, eventEventId])
+  @@map("event_track_tags_rel")
+}

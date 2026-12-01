@@ -48,6 +48,19 @@ model EventEvent {
 
   hrResumeLineHrSkillsEvents HrResumeLineHrSkillsEvent[]
 
+  websiteEventMenus WebsiteEventMenu[]
+  eventTracks EventTrack[]
+  eventSponsors EventSponsor[]
+  eventQuizs EventQuiz[]
+  eventAllowedTrackTagses EventAllowedTrackTags[]
+  eventTrackTagses EventTrackTags[]
+  saleOrderLineEventSales SaleOrderLineEventSale[]
+  websiteTrackWebsiteEvents WebsiteTrackWebsiteEvent[]
+  eventEventWebsiteEvent EventEventWebsiteEvent?
+  eventEventWebsiteEventTrack EventEventWebsiteEventTrack?
+  eventEventWebsiteEventExhibitor EventEventWebsiteEventExhibitor?
+  eventEventWebsiteEventBooth EventEventWebsiteEventBooth?
+
   @@index([addressId])
   @@index([companyId])
   @@index([countryId])
@@ -82,6 +95,8 @@ model EventEventTicket {
   eventEventTicketEventProduct    EventEventTicketEventProduct?
 
   posOrderLinePosEvents PosOrderLinePosEvent[]
+
+  saleOrderLineEventSales SaleOrderLineEventSale[]
 
   @@index([eventId])
   @@index([eventTypeId])
@@ -228,6 +243,9 @@ model EventRegistration {
 
   eventRegistrationPosEvent EventRegistrationPosEvent?
 
+  eventRegistrationEventSale EventRegistrationEventSale?
+  eventRegistrationWebsiteEvent EventRegistrationWebsiteEvent?
+
   @@unique([barcode], map: "event_registration__barcode_event_uniq")
   @@index([companyId])
   @@index([eventId])
@@ -277,6 +295,8 @@ model EventSlot {
 
   eventMailSlots     EventMailSlot[]
   eventRegistrations EventRegistration[]
+
+  saleOrderLineEventSales SaleOrderLineEventSale[]
 
   @@index([eventId])
 }
@@ -348,6 +368,11 @@ model EventType {
   eventQuestionEventTypes EventQuestionEventType[]
   eventTagEventTypes      EventTagEventType[]
   eventLeadRuleEventTypes EventLeadRuleEventType[]
+
+  eventTypeWebsiteEvent EventTypeWebsiteEvent?
+  eventTypeWebsiteEventTrack EventTypeWebsiteEventTrack?
+  eventTypeWebsiteEventExhibitor EventTypeWebsiteEventExhibitor?
+  eventTypeWebsiteEventBooth EventTypeWebsiteEventBooth?
 }
 
 // `event.type.mail` (table `event_type_mail`).

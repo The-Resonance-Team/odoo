@@ -1,0 +1,9 @@
+// Sidecar for `website_track` columns declared by addon `website_blog` (ADR 0006).
+model WebsiteTrackWebsiteBlog {
+  websiteTrackId BigInt       @id @map("website_track_id")
+  websiteTrack   WebsiteTrack @relation(fields: [websiteTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  blogPostId     BigInt?      @map("blog_post_id")
+  blogPost       BlogPost?    @relation(fields: [blogPostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([blogPostId])
+}

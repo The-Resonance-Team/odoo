@@ -111,7 +111,7 @@ cleanup() {
   trap - EXIT
   local failure=0
   if verify_owner; then
-    if ! dc rm -f "$cid" >/dev/null; then
+    if ! dc rm -f -v "$cid" >/dev/null; then
       printf 'Fixture cleanup failed; container %s, label %s, previous status %s.\n' "$cid" "$label" "$previous" >&2
       failure=1
     fi

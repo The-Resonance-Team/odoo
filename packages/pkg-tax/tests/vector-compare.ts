@@ -4,6 +4,7 @@ import {
   computeAll,
   isPriceIncluded,
   type ComputeAllResult,
+  type GroupTaxInput,
   type SpecialMode,
   type TaxInput,
   type TaxMode,
@@ -13,7 +14,9 @@ export interface VectorTax {
   id: number;
   sequence: number;
   amount: number;
-  amountType: 'percent' | 'division' | 'fixed';
+  amountType: 'percent' | 'division' | 'fixed' | 'group';
+  /** A group carries its children in full. */
+  children?: VectorTax[];
   /** Version 1 only: always false, which `capture.py` set as `price_include_override = 'tax_excluded'`. */
   priceInclude?: false;
   /** Version 2: the override, and the derived `price_include` field read back from the record. */
@@ -75,12 +78,17 @@ export function show(value: number): string {
   return Object.is(value, -0) ? '-0' : String(value);
 }
 
+/** Every leaf tax of the input: standalone taxes and the children of groups. */
+function allTaxes(taxes: readonly VectorTax[]): VectorTax[] {
+  return taxes.flatMap((t) => (t.amountType === 'group' ? (t.children ?? []) : [t]));
+}
+
 function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput {
   return {
     id: tax.id,
     sequence: tax.sequence,
     amount: tax.amount,
-    amountType: tax.amountType,
+    amountType: tax.amountType as TaxInput['amountType'],
     priceIncludeOverride:
       tax.priceIncludeOverride ?? (tax.priceInclude === false ? 'tax_excluded' : null),
     companyPriceInclude,
@@ -89,12 +97,22 @@ function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput {
   };
 }
 
+function toInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput | GroupTaxInput {
+  if (tax.amountType !== 'group') return toTaxInput(tax, companyPriceInclude);
+  return {
+    id: tax.id,
+    sequence: tax.sequence,
+    amountType: 'group',
+    children: (tax.children ?? []).map((child) => toTaxInput(child, companyPriceInclude)),
+  };
+}
+
 export function runCase(
   vectorCase: VectorCase,
   overrides: { precisionRounding?: number } = {},
 ): ComputeAllResult {
   const { input } = vectorCase;
-  const taxes: TaxInput[] = input.taxes.map((t) => toTaxInput(t, input.companyPriceInclude));
+  const taxes = input.taxes.map((t) => toInput(t, input.companyPriceInclude));
   return computeAll({
     priceUnit: input.baseLine.priceUnit,
     quantity: input.baseLine.quantity,
@@ -116,6 +134,7 @@ export function runCase(
 export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): string[] {
   const diffs: string[] = [];
   const { output, input } = vectorCase;
+  const leaves = allTaxes(input.taxes);
   const num = (path: string, expected: number, got: number): void => {
     if (!Object.is(expected, got)) {
       diffs.push(`${vectorCase.name} ${path}: expected ${show(expected)}, got ${show(got)}`);
@@ -138,7 +157,7 @@ export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): s
     num(
       `taxes[${i}].sequence`,
       want.sequence,
-      input.taxes.find((t) => t.id === got.taxId)?.sequence ?? Number.NaN,
+      leaves.find((t) => t.id === got.taxId)?.sequence ?? Number.NaN,
     );
     num(`taxes[${i}].base`, want.base, got.baseAmount);
     num(`taxes[${i}].amount`, want.amount, got.taxAmount);
@@ -147,10 +166,9 @@ export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): s
         `${vectorCase.name} taxes[${i}].priceInclude: expected ${String(want.priceInclude)}, got ${String(got.priceInclude)}`,
       );
     }
-    // No group taxes in this scope: Odoo reports no parent group.
-    num(`taxes[${i}].group`, want.group ?? 0, 0);
+    num(`taxes[${i}].group`, want.group ?? 0, got.groupTaxId ?? 0);
     // The derived `price_include` field read from the record must agree with `isPriceIncluded`.
-    const inputTax = input.taxes.find((t) => t.id === got.taxId);
+    const inputTax = leaves.find((t) => t.id === got.taxId);
     if (inputTax?.priceIncludeField !== undefined) {
       const derived = isPriceIncluded(toTaxInput(inputTax, input.companyPriceInclude));
       if (derived !== inputTax.priceIncludeField) {

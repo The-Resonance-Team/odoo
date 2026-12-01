@@ -1,36 +1,13 @@
 // Differential test: pkg-tax against vectors captured from a real Odoo 20 (scripts/capture.sh).
 // CI only runs this comparison; it never starts Odoo.
 import { describe, expect, test } from 'bun:test';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { compareCase, runCase, SUPPORTED_VERSIONS, type VectorFile } from './vector-compare';
-
-const vectorsDir = join(import.meta.dir, 'vectors');
-const files = readdirSync(vectorsDir)
-  .filter((name) => name.endsWith('.json'))
-  .sort();
-
-const f64 = new Float64Array(1);
-const i64 = new BigInt64Array(f64.buffer);
-
-/** The raw bit pattern of a double as a signed 64-bit integer. */
-function bitsOf(value: number): bigint {
-  f64[0] = value;
-  return i64[0]!;
-}
-
-/** The next representable double in magnitude: always exactly one ulp from `value` (finite, not the largest). */
-function nextAwayFromZero(value: number): number {
-  i64[0] = bitsOf(value) + 1n;
-  return f64[0]!;
-}
+import { compareCase, runCase, SUPPORTED_VERSIONS } from './vector-compare';
+import { bitsOf, files, load, nextAwayFromZero, vectorsDir } from './vector-files';
 
 const ORACLE_COMMIT = '67611077d3eee3553491e6e6a8afe5d538dbeb7b';
-
-function load(name: string): VectorFile {
-  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as VectorFile;
-}
 
 describe('vector files', () => {
   test('at least the tracer file exists', () => {
@@ -151,62 +128,44 @@ describe('the comparator detects a changed rounding', () => {
   });
 });
 
-describe('price-included.json covers each bucket of the generator', () => {
-  const file = load('price-included.json');
-  const count = (predicate: (c: VectorFile['cases'][number]) => boolean): number =>
-    file.cases.filter(predicate).length;
-  const hasType = (type: string) => (c: VectorFile['cases'][number]) =>
-    c.input.taxes.some((t) => t.amountType === type);
+describe('the comparator detects group and order changes', () => {
+  const groups = load('groups.json');
+  const grouped = groups.cases.find(
+    (c) => c.output.taxes.length >= 2 && c.output.taxes.some((t) => t.group === 0),
+  )!;
 
-  test('scope, generator and size', () => {
-    expect(file.scope).toBe('price-included');
-    expect(file.generator.name).toBe('price-included-random-v1');
-    expect(file.generator.seed).toBe(20260168);
-    expect(file.cases.length).toBe(200);
+  test('a wrong group is reported in both directions', () => {
+    const result = runCase(grouped);
+    expect(compareCase(grouped, result)).toEqual([]);
+    const i = grouped.output.taxes.findIndex((t) => t.group === 0);
+    const expectedGroup = structuredClone(grouped);
+    expectedGroup.output.taxes[i]!.group = 99;
+    expect(compareCase(expectedGroup, result).some((d) => d.includes('group'))).toBe(true);
+    const gotGroup = {
+      ...result,
+      taxesData: result.taxesData.map((d, j) => (j === i ? { ...d, groupTaxId: 99 } : d)),
+    };
+    expect(compareCase(grouped, gotGroup).some((d) => d.includes('group'))).toBe(true);
   });
 
-  test('tax kinds, tax counts, modes and currencies', () => {
-    for (const type of ['percent', 'division', 'fixed'])
-      expect(count(hasType(type))).toBeGreaterThan(20);
-    for (const n of [1, 2, 3]) expect(count((c) => c.input.taxes.length === n)).toBeGreaterThan(10);
-    for (const mode of [false, 'total_excluded', 'total_included']) {
-      expect(count((c) => c.input.specialMode === mode)).toBeGreaterThan(20);
-    }
-    for (const mode of [null, 'tax_included', 'tax_excluded']) {
-      expect(count((c) => c.input.documentTaxMode === mode)).toBeGreaterThan(20);
-    }
-    for (const currency of ['USD', 'JPY', 'KWD']) {
-      expect(count((c) => c.input.currency.name === currency)).toBeGreaterThan(10);
-    }
-    expect(count((c) => c.input.companyPriceInclude === 'tax_included')).toBeGreaterThan(20);
-    expect(
-      count((c) => c.input.taxes.some((t) => t.priceIncludeOverride === 'tax_included')),
-    ).toBeGreaterThan(20);
-    expect(count((c) => c.output.taxes.some((t) => t.priceInclude))).toBeGreaterThan(20);
+  test('a swapped pair of expected taxes is reported', () => {
+    const swapped = structuredClone(grouped);
+    const [a, b] = swapped.output.taxes;
+    swapped.output.taxes[0] = b!;
+    swapped.output.taxes[1] = a!;
+    expect(compareCase(swapped, runCase(swapped)).some((d) => d.includes('taxes[0].id'))).toBe(
+      true,
+    );
   });
 
-  test('floating-point buckets', () => {
-    const price = (c: VectorFile['cases'][number]): number => c.input.baseLine.priceUnit;
-    expect(count((c) => Object.is(price(c), -0))).toBeGreaterThan(0);
-    expect(count((c) => price(c) === 1.005)).toBeGreaterThan(0);
-    expect(count((c) => price(c) === 2.675)).toBeGreaterThan(0);
-    expect(count((c) => price(c) === 0.1 + 0.2)).toBeGreaterThan(0);
-    expect(count((c) => price(c) < 0)).toBeGreaterThan(0);
-    expect(count((c) => Math.abs(price(c)) >= 1e8)).toBeGreaterThan(0);
-    expect(count((c) => c.input.baseLine.quantity < 0)).toBeGreaterThan(0);
-    expect(
-      count((c) => c.input.taxes.some((t) => t.amountType === 'division' && t.amount === 100)),
-    ).toBeGreaterThan(0);
-    expect(
-      count(
-        (c) =>
-          c.input.taxes
-            .filter((t) => t.amountType === 'percent' && t.priceIncludeOverride === 'tax_included')
-            .reduce((s, t) => s + t.amount, 0) === -100,
-      ),
-    ).toBeGreaterThan(0);
-    expect(
-      count((c) => new Set(c.input.taxes.map((t) => t.sequence)).size < c.input.taxes.length),
-    ).toBeGreaterThan(5);
+  test('a one-bit change in a base of base-propagation.json is reported', () => {
+    const original = load('base-propagation.json').cases.find(
+      (c) => c.output.taxes.length >= 2 && c.output.taxes[1]!.base !== 0,
+    )!;
+    const changed = structuredClone(original);
+    changed.output.taxes[1]!.base = nextAwayFromZero(original.output.taxes[1]!.base);
+    expect(compareCase(changed, runCase(changed)).filter((d) => d.includes('base'))).toHaveLength(
+      1,
+    );
   });
 });

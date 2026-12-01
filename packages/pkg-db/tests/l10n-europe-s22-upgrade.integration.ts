@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
+import { migrationsBeforeSlice } from './migration-slice-membership';
 
-// Slice S22 migrations (tiers 10 to 13) replay on top of the pinned history, every tier 0 to 9 migration and the earlier tier 10+ migrations (S14 to S21), and keep existing rows unchanged.
+// Slice S22 migrations (tiers 10 to 13) replay on top of the pinned history, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
 const s22Pattern =
   /^t1\d_(l10n_(be|bg_ledger|ch|cz|de|dk|dk_fik|ee|es|es_\w+|fi|fr_\w+|gr_edi\w*|hr_edi|hu_edi|it_edi\w*|it_stock_ddt|lt|nl|no|pl|pl_edi\w*|pt|ro|ro_edi\w*|rs_edi|se|si))__/;
@@ -16,18 +17,8 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
 const s22Migrations = EXPECTED_MIGRATIONS.filter(
   (name) => s22Pattern.test(name) && !name.endsWith('__z_secret_ciphertext'),
 );
-// Migrations of tier 10 and above that other slices pinned before this one (S14 to S21). They are tables this slice's sidecars point at.
-const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) =>
-    /^t1\d_/.test(name) && !s22Pattern.test(name) && !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
-);
-
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
+// Only completed slices before S22 are predecessors of this replay.
+const earlier = migrationsBeforeSlice('S22');
 
 async function snapshot(client: Client) {
   return (
@@ -62,10 +53,10 @@ test('slice S22 migrations leave existing rows untouched and start empty', async
       INSERT INTO "Currency" (id, code, symbol) OVERRIDING SYSTEM VALUE VALUES (1, 'USD', '$');
       INSERT INTO "Company" (id, name, partner_id, currency_id) OVERRIDING SYSTEM VALUE VALUES (1, 'Company', 2, 1);
     `);
-    await applyAll(client, addonMigrations);
-    await applyAll(client, earlier);
+    await applyMigrations(client, addonMigrations);
+    await applyMigrations(client, earlier);
     const before = await snapshot(client);
-    await applyAll(client, s22Migrations);
+    await applyMigrations(client, s22Migrations);
     expect(await snapshot(client)).toEqual(before);
     const counts = await Promise.all(
       [

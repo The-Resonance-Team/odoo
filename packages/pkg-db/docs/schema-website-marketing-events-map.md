@@ -147,17 +147,17 @@ was added in place to an existing table: columns that S8 addons declare on exist
 | `res_partner` | `PartnerWebsitePartner` | website_partner (9) | Sidecar, 3 columns |
 | `project_task` | `ProjectTaskWebsiteProject` | website_project (9) | Sidecar, 2 columns |
 
-## Not ported
+## Historical scope and current omissions
 
-### Deferred: tier 10 and above addons (84 tables)
+### Historical tier-10+ deferral inventory (84 tables)
 
-Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred until they are ported.
+Update (S11): migration tiers are zero-padded (`t01_`, `t10_`), resolving the ordering problem. Later-family maps and `docs/DIFF.md` record which items were ported and which remain deferred.
 
-Migration directory names sort as text, so `t10_...` sorts before `t1_...` and Prisma would apply it before its
-dependencies (S2 decision 2, S4 decision 1, S5 decision 1, S6 decision 1, S7 decision 1, still open). These addons wait
-for the tier-number decision, with their tables and their columns on other tables (656 report rows). `website_sale`,
-`website_slides`, `website_forum`, `website_blog`, `website_event_track`, `event_sale` and `pos_self_order` are among them,
-so there is no shop, e-learning, forum, blog, track or ticket-sale storage yet.
+Historical deferral from S8: migration ordering was resolved in S11 with zero-padded directories. Later families ported
+some of this scope; this inventory records the original 656 report rows. `website_sale`,
+`website_slides`, `website_forum`, `website_blog`, `website_event_track`, `event_sale` and `pos_self_order` are part of this
+historical S8 inventory. S19-S20 document later schema ports; remaining omissions are tracked in `docs/DIFF.md` and are
+not waiting on tier-ordering work.
 
 | Addon (tier) | Tables |
 | --- | --- |
@@ -177,7 +177,7 @@ so there is no shop, e-learning, forum, blog, track or ticket-sale storage yet.
 | website_customer (14) | `res_partner_res_partner_tag_rel`, `res_partner_tag` |
 | website_sale_collect (14) | `delivery_carrier_stock_warehouse_rel` |
 
-Addons at tier 10 and above that own no table are deferred with them: `event_crm_sale`, `event_sale`, `hr_recruitment_survey`, `hr_skills_event`, `hr_skills_slides`, `hr_skills_survey`, `marketing_card_event`, `mass_mailing_crm_sms`, `mass_mailing_event_sms`, `mass_mailing_event_track`, `mass_mailing_event_track_sms`, `mass_mailing_sale`, `mass_mailing_sale_sms`, `mass_mailing_slides`, `pos_event`, `pos_event_sale`, `pos_online_payment_self_order`, `pos_self_order_bancontact_pay`, `pos_self_order_event`, `pos_self_order_pine_labs`, `pos_self_order_qfpay`, `pos_self_order_razorpay`, `pos_self_order_sale`, `pos_self_order_sms`, `spreadsheet_dashboard_event_sale`, `spreadsheet_dashboard_website_sale`, `spreadsheet_dashboard_website_sale_slides`, `website_crm_livechat`, `website_crm_sms`, `website_event_booth`, `website_event_booth_exhibitor`, `website_event_booth_sale`, `website_event_booth_sale_exhibitor`, `website_event_crm`, `website_event_sale`, `website_event_track_live`, `website_event_track_live_quiz`, `website_google_map`, `website_hr_recruitment`, `website_hr_recruitment_livechat`, `website_mass_mailing_event`, `website_mass_mailing_sms`, `website_partnership`, `website_payment`, `website_profile`, `website_sale_gelato`, `website_sale_mass_mailing`, `website_sale_mrp`, `website_sale_project`, `website_sale_slides`, `website_sale_stock`, `website_slides_forum`, `website_slides_survey`, `website_timesheet`.
+Tableless addons also appeared in this S8 deferral inventory; later-family maps and `docs/DIFF.md` record current port status: `event_crm_sale`, `event_sale`, `hr_recruitment_survey`, `hr_skills_event`, `hr_skills_slides`, `hr_skills_survey`, `marketing_card_event`, `mass_mailing_crm_sms`, `mass_mailing_event_sms`, `mass_mailing_event_track`, `mass_mailing_event_track_sms`, `mass_mailing_sale`, `mass_mailing_sale_sms`, `mass_mailing_slides`, `pos_event`, `pos_event_sale`, `pos_online_payment_self_order`, `pos_self_order_bancontact_pay`, `pos_self_order_event`, `pos_self_order_pine_labs`, `pos_self_order_qfpay`, `pos_self_order_razorpay`, `pos_self_order_sale`, `pos_self_order_sms`, `spreadsheet_dashboard_event_sale`, `spreadsheet_dashboard_website_sale`, `spreadsheet_dashboard_website_sale_slides`, `website_crm_livechat`, `website_crm_sms`, `website_event_booth`, `website_event_booth_exhibitor`, `website_event_booth_sale`, `website_event_booth_sale_exhibitor`, `website_event_crm`, `website_event_sale`, `website_event_track_live`, `website_event_track_live_quiz`, `website_google_map`, `website_hr_recruitment`, `website_hr_recruitment_livechat`, `website_mass_mailing_event`, `website_mass_mailing_sms`, `website_partnership`, `website_payment`, `website_profile`, `website_sale_gelato`, `website_sale_mass_mailing`, `website_sale_mrp`, `website_sale_project`, `website_sale_slides`, `website_sale_stock`, `website_slides_forum`, `website_slides_survey`, `website_timesheet`.
 
 ### Tax-blocked tables and FK-dependent join tables (0)
 
@@ -191,8 +191,8 @@ None.
 
 ### Other columns not ported or stored under another name
 
-- Columns of S8 tables declared by addons of tier 10 and above (`website_sale`, `website_slides`, `event_sale` and
-  others): not ported. They arrive with the tier decision.
+- Columns of S8 tables declared by addons outside the original S8 scope (`website_sale`, `website_slides`, `event_sale`
+  and others): later families ported some; current omissions are listed in `docs/DIFF.md`. Tier ordering is resolved.
 - Columns that are not stored (computed, related or mixin bookkeeping such as `activity_*`, `message_*`,
   `display_name`) have no column in the capture and are not ported.
 - `create_uid` of `survey_user_input` ("Created by") and `mailing_filter` ("Saved by"): not stored, as in earlier slices

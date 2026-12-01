@@ -104,6 +104,7 @@ jobs:
           SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
         run: |
           docker exec ${{ job.services.postgres.id }} createdb -U odoo odoo_shadow
+          docker exec ${{ job.services.postgres.id }} createdb -U odoo odoo_test_replay
           bunx --bun prisma migrate deploy
           bunx --bun prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code
       - name: Test (worker cap on self-hosted runner)
@@ -111,6 +112,7 @@ jobs:
       - name: Test database constraints
         env:
           SCHEMA_TEST_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
+          SCHEMA_REPLAY_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test_replay
         run: bun --filter @odoo/pkg-db test:integration
       - name: Rust format
         if: hashFiles('workers/**/Cargo.toml') != ''

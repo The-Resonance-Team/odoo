@@ -29,6 +29,7 @@ in_root() { (cd "$ROOT" && "$@"); }
 
 export DATABASE_URL="$BASE/odoo_test_gate"
 export SCHEMA_TEST_DATABASE_URL="$BASE/odoo_test_gate"
+export SCHEMA_REPLAY_DATABASE_URL="$BASE/odoo_test_replay"
 export SHADOW_DATABASE_URL="$BASE/odoo_shadow"
 
 step generate in_root bun --filter @odoo/pkg-db generate
@@ -59,6 +60,7 @@ if [ "$ready" != 1 ]; then echo "FAIL postgres-ready"; exit 1; fi
 docker exec "$NAME" psql -U odoo -d postgres -tAc 'show server_version' | sed 's/^/postgres server_version: /'
 docker exec "$NAME" createdb -U odoo odoo_test_gate
 docker exec "$NAME" createdb -U odoo odoo_shadow
+docker exec "$NAME" createdb -U odoo odoo_test_replay
 
 step migrate-deploy in_pkg bunx --bun prisma migrate deploy
 step migrate-diff in_pkg bunx --bun prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code

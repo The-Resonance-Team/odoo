@@ -117,16 +117,17 @@ and `utm` declare, so the `crm` columns on them are sidecars.
 | `res_company` | `CompanyPointOfSale` | point_of_sale (9) | Sidecar, 3 columns |
 | `uom_uom` | `UnitOfMeasurePointOfSale` | point_of_sale (9) | Sidecar, 1 columns |
 
-## Not ported
+## Historical scope and current omissions
 
-### Deferred: tier 10 and above addons (63 tables)
+### Historical tier-10+ deferral inventory (63 tables)
 
-Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred until they are ported.
+Update (S11): migration tiers are zero-padded (`t01_`, `t10_`), resolving the ordering problem. Later-family maps and `docs/DIFF.md` record which items were ported and which remain deferred.
 
-Migration directory names sort as text, so `t10_...` sorts before `t1_...` and Prisma would apply it before its
-dependencies (S2 decision 2, S4 decision 1, S5 decision 1, still open). These addons wait for the tier-number decision,
-with their tables and their columns on other tables (505 report rows). `sale`, `sale_management`, `delivery`, `repair`,
-`pos_restaurant` and `sale_loyalty` are among them, so there is no sales order, quotation template or carrier storage yet.
+Historical deferral from S6: migration ordering was resolved in S11 with zero-padded directories. The listed addons
+were ported across S14-S20; this section records the original S6 scope boundary (505 report rows). `sale`, `sale_management`, `delivery`, `repair`,
+`pos_restaurant` and `sale_loyalty` are included in this historical S6 inventory; sales, delivery, POS, and website
+ports in S14-S20 document the later schema. Current unported tax references and remaining addon scope are tracked in
+`docs/DIFF.md` and the corresponding later-family maps; they are not waiting on tier-ordering work.
 
 | Addon (tier) | Tables |
 | --- | --- |
@@ -147,7 +148,7 @@ with their tables and their columns on other tables (505 report rows). `sale`, `
 | sale_pdf_quote_builder (12) | `header_footer_quotation_template_rel`, `product_document_sale_pdf_form_field_rel`, `quotation_document`, `quotation_document_sale_order_rel`, `quotation_document_sale_pdf_form_field_rel`, `sale_order_line_product_document_rel`, `sale_pdf_form_field` |
 | stock_delivery (12) | `stock_route_shipping` |
 
-Addons at tier 10 and above that own no table are deferred with them: `crm_iap_enrich`, `mrp_delivery`, `mrp_repair`, `mrp_subcontracting_dropshipping`, `pos_account_tax_python`, `pos_bancontact_pay`, `pos_cashdro`, `pos_cashmatic`, `pos_discount`, `pos_dpopay`, `pos_edi_ubl`, `pos_glory_cash`, `pos_imin`, `pos_mercado_pago`, `pos_mrp`, `pos_partner_autocomplete`, `pos_pine_labs`, `pos_qfpay`, `pos_razorpay`, `pos_repair`, `pos_restaurant_loyalty`, `pos_sale`, `pos_sale_delivery`, `pos_sale_loyalty`, `pos_sale_margin`, `pos_sale_stock`, `pos_sms`, `pos_sumup`, `pos_viva_com`, `pos_worldline`, `purchase_alternative_sale`, `purchase_repair`, `sale_crm`, `sale_gelato`, `sale_gelato_stock`, `sale_loyalty_delivery`, `sale_margin`, `sale_mrp`, `sale_mrp_margin`, `sale_product_matrix`, `sale_purchase`, `sale_purchase_stock`, `sale_service`, `sale_sms`, `sale_stock_margin`, `sale_stock_product_expiry`, `spreadsheet_dashboard_sale`, `stock_dropshipping`.
+Tableless addons also appeared in this S6 deferral inventory; later-family maps and `docs/DIFF.md` record current port status: `crm_iap_enrich`, `mrp_delivery`, `mrp_repair`, `mrp_subcontracting_dropshipping`, `pos_account_tax_python`, `pos_bancontact_pay`, `pos_cashdro`, `pos_cashmatic`, `pos_discount`, `pos_dpopay`, `pos_edi_ubl`, `pos_glory_cash`, `pos_imin`, `pos_mercado_pago`, `pos_mrp`, `pos_partner_autocomplete`, `pos_pine_labs`, `pos_qfpay`, `pos_razorpay`, `pos_repair`, `pos_restaurant_loyalty`, `pos_sale`, `pos_sale_delivery`, `pos_sale_loyalty`, `pos_sale_margin`, `pos_sale_stock`, `pos_sms`, `pos_sumup`, `pos_viva_com`, `pos_worldline`, `purchase_alternative_sale`, `purchase_repair`, `sale_crm`, `sale_gelato`, `sale_gelato_stock`, `sale_loyalty_delivery`, `sale_margin`, `sale_mrp`, `sale_mrp_margin`, `sale_product_matrix`, `sale_purchase`, `sale_purchase_stock`, `sale_service`, `sale_sms`, `sale_stock_margin`, `sale_stock_product_expiry`, `spreadsheet_dashboard_sale`, `stock_dropshipping`.
 
 ### Tax-blocked: join table (1), FK-dependent join table (1) and columns (3)
 
@@ -160,8 +161,9 @@ The tax-configuration rule text was not found, so the rule is not guessed.
 
 ### Other columns not ported or stored under another name
 
-- Columns of S6 tables declared by addons of tier 10 and above (`sale_*`, `pos_*`, `delivery`, `repair`, `crm_iap_*`):
-  not ported (252 columns of the ported tables). They arrive with the tier decision.
+- Columns of S6 tables declared by addons outside the original S6 scope (`sale_*`, `pos_*`, `delivery`, `repair`,
+  `crm_iap_*`): historical count 252. Later families ported some; current omissions and tax dependencies are listed
+  in `docs/DIFF.md` and the S14-S20 maps. Tier ordering is resolved.
 - `utm_reference` of `crm_lead` (declared through `utm.mixin`) is stored inline on `CrmLead`, not as a tier 2 sidecar,
   because a tier 2 migration cannot reference a tier 8 table (S2 decision 3).
 - Foreign keys of the ported tables that point at a deferred table are not created. The column is not ported either.

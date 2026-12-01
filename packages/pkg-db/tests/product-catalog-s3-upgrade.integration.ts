@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
 // Slice S3 migrations replay on top of the pinned history and keep existing product rows unchanged.
 const cutoff = '20261128440000_modern_stock';
@@ -10,13 +10,6 @@ const s3Migrations = [
   't03_barcodes_gs1_nomenclature__gs1_rules_sidecar',
   't05_product__variant_links',
 ];
-
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
 
 async function snapshot(client: Client) {
   return (
@@ -53,7 +46,7 @@ test('slice S3 migrations leave existing product rows untouched and start empty'
         VALUES (1, '{"en_US":"Size"}', 'always', 'radio');
     `);
     const before = await snapshot(client);
-    await applyAll(client, s3Migrations);
+    await applyMigrations(client, s3Migrations);
     expect(await snapshot(client)).toEqual(before);
     const counts = await Promise.all(
       [

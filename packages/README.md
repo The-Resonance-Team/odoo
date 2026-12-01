@@ -39,5 +39,5 @@ on any package. Rust workers under `workers/` depend on shared contracts only,
 never on apps or addons. Addon tier order is declared when real addons land.
 If a case needs a bypass, ask — do not add an inline suppression.
 
-Run `bun run lint:boundaries` (`depcruise packages`) to enforce all four rules.
+Run `bun run lint:boundaries` (`depcruise apps packages`) to enforce all four rules, including app consumers.
 The config lives at `.dependency-cruiser.cjs`; no per-package config is needed.

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
 // Slice S7 migrations replay on top of the pinned history and the earlier slices, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
@@ -85,13 +85,6 @@ const s9Migrations = [
   't09_account_qr_code_emv__sidecars',
 ];
 
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
-
 async function snapshot(client: Client) {
   return (
     await client.query(
@@ -125,7 +118,7 @@ test('slice S7 migrations leave existing rows untouched and start empty', async 
       INSERT INTO "ProductTemplate" (id, name, type, service_tracking, uom_id, base_unit_count) OVERRIDING SYSTEM VALUE
         VALUES (1, '{"en_US":"Product"}', 'consu', 'no', 1, 1);
     `);
-    await applyAll(
+    await applyMigrations(
       client,
       addonMigrations.filter(
         (name) =>
@@ -135,7 +128,7 @@ test('slice S7 migrations leave existing rows untouched and start empty', async 
       ),
     );
     const before = await snapshot(client);
-    await applyAll(client, s7Migrations);
+    await applyMigrations(client, s7Migrations);
     expect(await snapshot(client)).toEqual(before);
     const counts = await Promise.all(
       ['HrEmployee', 'HrJob', 'ProjectProject', 'ProjectTask', 'FleetVehicle', 'LunchOrder'].map(

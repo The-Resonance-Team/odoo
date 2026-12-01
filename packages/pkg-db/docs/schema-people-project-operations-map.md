@@ -178,17 +178,17 @@ was added in place to an existing table: columns that S7 addons declare on exist
 | `stock_picking_batch` | `StockPickingBatchStockFleet` | stock_fleet (9) | Sidecar, 5 columns |
 | `stock_picking_type` | `StockPickingTypeStockFleet` | stock_fleet (9) | Sidecar, 2 columns |
 
-## Not ported
+## Historical scope and current omissions
 
-### Deferred: tier 10 and above addons (17 tables)
+### Historical tier-10+ deferral inventory (17 tables)
 
-Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred until they are ported.
+Update (S11): migration tiers are zero-padded (`t01_`, `t10_`), resolving the ordering problem. Later-family maps and `docs/DIFF.md` record which items were ported and which remain deferred.
 
-Migration directory names sort as text, so `t10_...` sorts before `t1_...` and Prisma would apply it before its
-dependencies (S2 decision 2, S4 decision 1, S5 decision 1, S6 decision 1, still open). These addons wait for the
-tier-number decision, with their tables and their columns on other tables (252 report rows). `hr_holidays`,
-`hr_attendance`, `pos_hr`, `sale_timesheet` and the `project_*` bridges are among them, so there is no leave, attendance
-or timesheet-sale storage yet.
+Historical deferral from S7: migration ordering was resolved in S11 with zero-padded directories. Later families
+port some listed addons, including S17; this section records the original S7 scope boundary (252 report rows). `hr_holidays`,
+`hr_attendance`, `pos_hr`, `sale_timesheet` and the `project_*` bridges are part of this historical S7 inventory.
+S17 and other later family maps record the subsequent schema; remaining omissions are tracked in `docs/DIFF.md` and
+are not waiting on tier-ordering work.
 
 | Addon (tier) | Tables |
 | --- | --- |
@@ -198,7 +198,7 @@ or timesheet-sale storage yet.
 | pos_hr (10) | `hr_employee_pos_session_rel`, `pos_hr_cashier_employee_hr_employee`, `pos_hr_manager_employee_hr_employee`, `pos_hr_restrictive_employee_hr_employee`, `pos_hr_supervised_employee_hr_employee` |
 | sale_timesheet (14) | `project_sale_line_employee_map` |
 
-Addons at tier 10 and above that own no table are deferred with them: `crm_sale_project`, `gamification_sale_crm`, `hr_calendar_google`, `hr_holidays_attendance`, `hr_presence`, `hr_recruitment_sms`, `hr_timesheet_attendance`, `pos_hr_restaurant`, `project_hr_expense`, `project_hr_skills`, `project_mrp`, `project_mrp_account`, `project_mrp_sale`, `project_mrp_stock_landed_costs`, `project_purchase`, `project_purchase_stock`, `project_sale_expense`, `project_stock_account`, `project_stock_landed_costs`, `project_timesheet_holidays`, `sale_expense`, `sale_expense_margin`, `sale_project`, `sale_project_margin`, `sale_project_stock`, `sale_project_stock_account`, `sale_purchase_project`, `sale_timesheet_margin`, `spreadsheet_dashboard_hr_expense`, `spreadsheet_dashboard_hr_timesheet`, `spreadsheet_dashboard_pos_hr`, `spreadsheet_dashboard_pos_restaurant`, `spreadsheet_dashboard_sale_timesheet`.
+Tableless addons also appeared in this S7 deferral inventory; later-family maps and `docs/DIFF.md` record current port status: `crm_sale_project`, `gamification_sale_crm`, `hr_calendar_google`, `hr_holidays_attendance`, `hr_presence`, `hr_recruitment_sms`, `hr_timesheet_attendance`, `pos_hr_restaurant`, `project_hr_expense`, `project_hr_skills`, `project_mrp`, `project_mrp_account`, `project_mrp_sale`, `project_mrp_stock_landed_costs`, `project_purchase`, `project_purchase_stock`, `project_sale_expense`, `project_stock_account`, `project_stock_landed_costs`, `project_timesheet_holidays`, `sale_expense`, `sale_expense_margin`, `sale_project`, `sale_project_margin`, `sale_project_stock`, `sale_project_stock_account`, `sale_purchase_project`, `sale_timesheet_margin`, `spreadsheet_dashboard_hr_expense`, `spreadsheet_dashboard_hr_timesheet`, `spreadsheet_dashboard_pos_hr`, `spreadsheet_dashboard_pos_restaurant`, `spreadsheet_dashboard_sale_timesheet`.
 
 ### Tax-blocked: FK-dependent join table (1)
 
@@ -216,8 +216,9 @@ No S7 column points at a blocked table.
 
 ### Other columns not ported or stored under another name
 
-- Columns of S7 tables declared by addons of tier 10 and above (`hr_holidays`, `hr_attendance`, `sale_project`,
-  `project_mrp` and others): not ported. They arrive with the tier decision.
+- Columns of S7 tables declared by addons outside the original S7 scope (`hr_holidays`, `hr_attendance`,
+  `sale_project`, `project_mrp` and others): later families ported some; current omissions are listed in `docs/DIFF.md`.
+  Tier ordering is resolved.
 - Columns that are not stored (computed, related or mixin bookkeeping such as `activity_*`, `message_*`, `display_name`)
   have no column in the capture and are not ported. The 30 `res_users` columns that `hr` declares as related fields to
   the employee are not stored on `res_users`.

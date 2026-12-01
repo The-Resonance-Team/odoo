@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
+import { migrationsBeforeSlice } from './migration-slice-membership';
 
-// Slice S15 migrations (tiers 10 to 14) replay on top of the pinned history, every tier 0 to 9 migration and the earlier tier 10+ migrations (S14), and keep existing rows unchanged.
+// Slice S15 migrations (tiers 10 to 14) replay on top of the pinned history, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
@@ -33,19 +34,8 @@ const s15Migrations = [
   't13_sale_project__project_sidecars',
   't14_crm_sale_project__crm_project_sidecars',
 ];
-// Migrations of tier 10 and above that other slices pinned before this one (S14). They are tables this slice's sidecars point at.
-const laterSlices =
-  /^t1\d_(delivery|repair|sale_gelato|stock_delivery|hr_attendance|hr_holidays|hr_holidays_attendance|hr_presence|hr_recruitment_skills|hr_recruitment_survey|hr_skills_event|hr_skills_survey|project_timesheet_holidays|sale_timesheet)__/; // S16 and S17 sidecars point at S15 tables, so they replay after this slice
-const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t1\d_/.test(name) && !s15Migrations.includes(name) && !laterSlices.test(name),
-);
-
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
+// Only S14 is a predecessor of S15; future slices must not be present in this replay.
+const earlier = migrationsBeforeSlice('S15');
 
 async function snapshot(client: Client) {
   return (
@@ -84,10 +74,10 @@ test('slice S15 migrations leave existing rows untouched and start empty', async
       INSERT INTO "ProductTemplate" (id, name, type, service_tracking, uom_id, base_unit_count) OVERRIDING SYSTEM VALUE
         VALUES (1, '{"en_US":"Product"}', 'consu', 'no', 1, 1);
     `);
-    await applyAll(client, addonMigrations);
-    await applyAll(client, earlier);
+    await applyMigrations(client, addonMigrations);
+    await applyMigrations(client, earlier);
     const before = await snapshot(client);
-    await applyAll(client, s15Migrations);
+    await applyMigrations(client, s15Migrations);
     expect(await snapshot(client)).toEqual(before);
     const counts = await Promise.all(
       [

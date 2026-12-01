@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
+import { migrationsBeforeSlice } from './migration-slice-membership';
 
-// Slice S24 migrations (tiers 10 to 13) replay on top of the pinned history, every tier 0 to 9 migration and the earlier tier 10+ migrations (S14 to S23), and keep existing rows unchanged.
+// Slice S24 migrations (tiers 10 to 13) replay on top of the pinned history, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
 const s24Pattern =
   /^t1\d_(l10n_(anz_ubl_pint|eg|eg_edi_eta|eg_edi_pos|gcc_pos|hk|id_efaktur_coretax|id_pos|in|in_\w+|jo_edi|jo_edi_pos|jp_ubl_pint|ke_edi_tremol|kh|kr_sale|lk|mm|my|my_edi|my_edi_pos|my_ubl_pint|ph|ph_invoice|ph_sale|pk|pk_edi|pk_edi_pos|sa|sa_edi|sa_pos|sg|sg_ubl_pint|th|tw_edi_ecpay|tw_edi_ecpay_\w+|ae_ubl_pint))__/;
@@ -16,18 +17,8 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
 const s24Migrations = EXPECTED_MIGRATIONS.filter(
   (name) => s24Pattern.test(name) && !name.endsWith('__z_secret_ciphertext'),
 );
-// Migrations of tier 10 and above that other slices pinned before this one (S14 to S23). They are tables this slice's sidecars point at.
-const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) =>
-    /^t1\d_/.test(name) && !s24Pattern.test(name) && !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
-);
-
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
+// Only completed slices before S24 are predecessors of this replay.
+const earlier = migrationsBeforeSlice('S24');
 
 async function snapshot(client: Client) {
   return (
@@ -62,10 +53,10 @@ test('slice S24 migrations leave existing rows untouched and start empty', async
       INSERT INTO "Currency" (id, code, symbol) OVERRIDING SYSTEM VALUE VALUES (1, 'USD', '$');
       INSERT INTO "Company" (id, name, partner_id, currency_id) OVERRIDING SYSTEM VALUE VALUES (1, 'Company', 2, 1);
     `);
-    await applyAll(client, addonMigrations);
-    await applyAll(client, earlier);
+    await applyMigrations(client, addonMigrations);
+    await applyMigrations(client, earlier);
     const before = await snapshot(client);
-    await applyAll(client, s24Migrations);
+    await applyMigrations(client, s24Migrations);
     expect(await snapshot(client)).toEqual(before);
     const counts = await Promise.all(
       [

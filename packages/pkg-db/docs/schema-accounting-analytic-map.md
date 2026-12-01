@@ -120,13 +120,13 @@ declares `res_company.account_sale_tax_id`, `.account_purchase_tax_id`, `.domest
 `.account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id`; the live
 capture has none of them, so they are not ported for that reason too.
 
-### Deferred: tier 10 addons
+### Historical tier-10 deferral inventory
 
-Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred.
+Update (S11): migration tiers are zero-padded (`t01_`, `t10_`), resolving the ordering problem. These addons were ported in S14.
 
 `account_peppol` (2 tables, 22 columns on existing tables) and `account_payment_interco` (3 columns on
-`res_company`) sit at tier 10. A directory `t10_...` sorts before `t1_...`, so Prisma would apply it
-before its dependencies. They wait for the tier-number decision (S2 decision 2, S4 decision 1).
+`res_company`) sit at tier 10. This is a historical S4 deferral: S11 resolved migration ordering with
+zero-padded directories. These addons are outside this map's scope and were ported in S14.
 
 ### Other columns not ported or stored under another name
 

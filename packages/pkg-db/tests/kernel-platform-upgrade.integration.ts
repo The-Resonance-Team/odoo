@@ -1,19 +1,12 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
 const cutoff = '20261128440000_modern_stock';
 const s1Migrations = EXPECTED_MIGRATIONS.filter(
   (name) => /^t0\d_/.test(name) && !name.endsWith('__odoo_column_names'),
 );
-
-async function applyAll(client: Client) {
-  await s1Migrations.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
 
 async function seed(client: Client) {
   await client.query(`
@@ -43,7 +36,7 @@ test('slice S1 migrations keep existing rows and add the new columns as NULL', a
   await withHistory('kernel_platform_upgrade', cutoff, async (client) => {
     await seed(client);
     const before = await snapshot(client);
-    await applyAll(client);
+    await applyMigrations(client, s1Migrations);
     expect(await snapshot(client)).toEqual(before);
     const added = (
       await client.query(
@@ -68,7 +61,7 @@ test('slice S1 migrations keep existing rows and add the new columns as NULL', a
 test('slice S1 migrations replay in pinned tier order and create every table', async () => {
   await withHistory('kernel_platform_order', cutoff, async (client) => {
     await seed(client);
-    await applyAll(client);
+    await applyMigrations(client, s1Migrations);
     const tables = (
       await client.query<{ n: string }>(
         `SELECT count(*)::text AS n FROM information_schema.tables

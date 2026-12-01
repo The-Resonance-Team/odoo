@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
 // Slice S11: columns the old naming guard forced to a different spelling get their Odoo names back.
 const cutoff = '20261128440000_modern_stock';
@@ -34,11 +34,6 @@ test('column rename migrations are pinned and each sorts after the migration tha
 
 test('renames give the Odoo spelling and keep CHECK constraints bound to the renamed column', async () => {
   await withHistory('odoo_column_names_upgrade', cutoff, async (client) => {
-    const applyAll = (names: readonly string[]) =>
-      names.reduce(async (prior, name) => {
-        await prior;
-        await client.query(await migrationSql(name));
-      }, Promise.resolve());
     const columns = async () =>
       new Set(
         (
@@ -48,13 +43,13 @@ test('renames give the Odoo spelling and keep CHECK constraints bound to the ren
           )
         ).rows.map((row) => row.k),
       );
-    await applyAll(priorMigrations);
+    await applyMigrations(client, priorMigrations);
     const before = await columns();
     for (const [table, from, to] of renamed) {
       expect(before.has(`${table}.${from}`)).toBe(true);
       expect(before.has(`${table}.${to}`)).toBe(false);
     }
-    await applyAll(renameMigrations);
+    await applyMigrations(client, renameMigrations);
     const after = await columns();
     for (const [table, from, to] of renamed) {
       expect(after.has(`${table}.${from}`)).toBe(false);

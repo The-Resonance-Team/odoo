@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
 // Slice S2 migrations replay on top of the pinned history and the S1 addon migrations.
 const cutoff = '20261128440000_modern_stock';
@@ -9,13 +9,6 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) => /^t0\d_/.test(name) && !name.endsWith('__odoo_column_names'),
 );
 const s2Migrations = addonMigrations.filter((name) => !/^t0[0-3]_/.test(name));
-
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
 
 async function seed(client: Client) {
   await client.query(`
@@ -45,12 +38,12 @@ test('slice S2 migrations keep existing mail rows and add the new columns as NUL
   assertMigrationInventory();
   await withHistory('communication_platform_upgrade', cutoff, async (client) => {
     await seed(client);
-    await applyAll(
+    await applyMigrations(
       client,
       addonMigrations.filter((name) => /^t0[0-3]_/.test(name)),
     );
     const before = await snapshot(client);
-    await applyAll(client, s2Migrations);
+    await applyMigrations(client, s2Migrations);
     expect(await snapshot(client)).toEqual(before);
     const added = (
       await client.query(
@@ -80,7 +73,7 @@ test('slice S2 migrations keep existing mail rows and add the new columns as NUL
 test('slice S2 migrations replay in pinned tier order and create every table', async () => {
   await withHistory('communication_platform_order', cutoff, async (client) => {
     await seed(client);
-    await applyAll(client, addonMigrations);
+    await applyMigrations(client, addonMigrations);
     const tables = (
       await client.query<{ n: string }>(
         `SELECT count(*)::text AS n FROM information_schema.tables

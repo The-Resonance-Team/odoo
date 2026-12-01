@@ -138,13 +138,12 @@ rewrite did not store yet are added in place; columns of other addons go to side
 
 ## Not ported
 
-### Deferred: tier 10 and above addons (20 tables)
+### Historical tier-10+ deferral inventory (20 tables)
 
-Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred until they are ported.
+Update (S11): migration tiers are zero-padded (`t01_`, `t10_`), resolving the ordering problem. Later-family maps and `docs/DIFF.md` record which items were ported and which remain deferred.
 
-Migration directory names sort as text, so `t10_...` sorts before `t1_...` and Prisma would apply it before its
-dependencies (S2 decision 2, S4 decision 1, still open). These addons wait for the tier-number decision, with their
-tables and their columns on other tables (103 report rows):
+Historical deferral from S5: migration ordering was resolved in S11 with zero-padded directories. The addons listed
+below were ported in S14; this section records their original S5 scope boundary (103 report rows):
 
 | Addon (tier) | Tables |
 | --- | --- |
@@ -156,9 +155,10 @@ tables and their columns on other tables (103 report rows):
 | stock_landed_costs (11) | `stock_landed_cost`, `stock_landed_cost_lines`, `stock_valuation_adjustment_lines`, `stock_landed_cost_stock_picking_rel`, `product_product_product_template_rel`, `product_product_stock_landed_cost_lines_rel` |
 | mrp_landed_costs (12) | `mrp_production_stock_landed_cost_rel` |
 
-Addons at tier 10 and above that own no table (`mrp_product_expiry`, `purchase_edi_ubl_bis3`, `purchase_product_matrix`,
-`mrp_subcontracting_account`, `purchase_alternative_stock`, `purchase_mrp`, `purchase_requisition_stock`,
-`mrp_subcontracting_purchase`, `mrp_subcontracting_landed_costs`) are deferred with them.
+This historical S5 inventory also listed tableless tier-10+ addons (`mrp_product_expiry`, `purchase_edi_ubl_bis3`,
+`purchase_product_matrix`, `mrp_subcontracting_account`, `purchase_alternative_stock`, `purchase_mrp`,
+`purchase_requisition_stock`, `mrp_subcontracting_purchase`, `mrp_subcontracting_landed_costs`). Check current port status
+in the S14 map and `docs/DIFF.md`; any remaining deferral is not caused by tier ordering.
 
 ### Tax-blocked: FK-dependent join table (1) and column (1)
 

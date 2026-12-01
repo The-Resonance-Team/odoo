@@ -24,14 +24,20 @@ from 10% to 8% for stated windows).
 
 - **Rate versions per tax (selected):** one tax row keeps its identity for
   document lines and reports, and history is queryable.
-- **Copy the tax with a new rate when it changes (Odoo practice):** no new
-  schema, but history is spread over unrelated rows, drafts keep the old rate
-  until someone swaps taxes by hand, and reports cannot see one tax over time.
+- **Chart-template recreation on a material change (verified Odoo path):**
+  Odoo's chart-template reload path can retain the old tax row and recreate a
+  new one when the template changes materially. The comparison is in
+  `odoo-old/addons/account/models/chart_template.py:362-369,401-410`, and the
+  regression test is `odoo-old/addons/account/tests/test_chart_template.py:568-587`.
+  This is evidence for chart-template reloads only; it is not evidence that
+  every manual rate edit uses `.copy()` or that draft behavior is universal.
 - **Ledger in code:** rejected with ADR 0010.
 
 ## Consequences
 
 This is new behavior, not parity. Odoo has no effective dates on a tax. The
+verified Odoo evidence above is limited to chart-template reload/recreation;
+the effect of a manual rate edit on existing drafts remains Unknown. The
 `WITHOUT OVERLAPS` constraint needs PostgreSQL 18 or later and a hand-written
 migration, because Prisma does not model it. Whether the Prisma version in use
 tolerates the constraint under the drift gate is not verified. The computation core

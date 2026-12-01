@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test';
 import type { Client } from 'pg';
-import { withHistory } from './modern-test-helpers';
-import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './migration-history';
+import { applyMigrations, withHistory } from './modern-test-helpers';
+import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
+import { migrationsBeforeSlice } from './migration-slice-membership';
 
-// Slice S17 migrations (tiers 10, 11 and 14) replay on top of the pinned history, every tier 0 to 9 migration and the earlier tier 10+ migrations (S14, S15, S16), and keep existing rows unchanged.
+// Slice S17 migrations (tiers 10, 11 and 14) replay on top of the pinned history, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
@@ -23,17 +24,8 @@ const s17Migrations = [
   't11_project_timesheet_holidays__timesheet_sidecars',
   't14_sale_timesheet__timesheet_billing',
 ];
-// Migrations of tier 10 and above that other slices pinned before this one (S14, S15, S16). They are tables this slice's sidecars point at.
-const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t1\d_/.test(name) && !s17Migrations.includes(name),
-);
-
-async function applyAll(client: Client, names: readonly string[]) {
-  await names.reduce(async (prior, name) => {
-    await prior;
-    await client.query(await migrationSql(name));
-  }, Promise.resolve());
-}
+// Only completed slices before S17 are predecessors of this replay.
+const earlier = migrationsBeforeSlice('S17');
 
 async function snapshot(client: Client) {
   return (
@@ -72,10 +64,10 @@ test('slice S17 migrations leave existing rows untouched and start empty', async
       INSERT INTO "ProductTemplate" (id, name, type, service_tracking, uom_id, base_unit_count) OVERRIDING SYSTEM VALUE
         VALUES (1, '{"en_US":"Product"}', 'consu', 'no', 1, 1);
     `);
-    await applyAll(client, addonMigrations);
-    await applyAll(client, earlier);
+    await applyMigrations(client, addonMigrations);
+    await applyMigrations(client, earlier);
     const before = await snapshot(client);
-    await applyAll(client, s17Migrations);
+    await applyMigrations(client, s17Migrations);
     expect(await snapshot(client)).toEqual(before);
     const counts = await Promise.all(
       [

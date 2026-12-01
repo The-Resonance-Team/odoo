@@ -1,9 +1,10 @@
 # Localization storage map (slice S10)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). The entries below preserve the historical S10 scope; later-family status is recorded in `docs/DIFF.md` and S21-S24 maps.
 
 Slice S10 of the port stack covers the 237 localization addons (`l10n_*` and a few helpers). Only the 58 addons at tier 9 and below
-are mapped here. The other 179 sit at tier 10 and above and are deferred (S2 decision 2, resolved in S11 by zero-padded tiers).
+are mapped here. The other 179 sit at tier 10 and above and were deferred from S10. S11 resolved migration ordering with zero-padded
+tiers; later families ported some of these addons and others remain deferred.
 The slice stores data only. It does not compute taxes, load charts of accounts, build e-invoice documents, call government
 services or validate national identifiers. A mapped field does not establish import support or Odoo behavior parity.
 
@@ -12,9 +13,9 @@ every addon column on a core table lives in that addon's sidecar (ADR 0006); eac
 `prisma/models/<addon>/`; charts of accounts, tax templates and fiscal positions are deployment data, not schema. The four priority
 countries are Vietnam (`l10n_vn`), China (`l10n_cn`), United Kingdom (`l10n_uk`) and United States (`l10n_us`). In this slice they
 resolve as follows: `l10n_cn` (balance deduction table plus sidecars) and `l10n_us` (county table plus sidecars) are mapped;
-`l10n_uk` (tier 9) owns no stored column, so it needs no schema. `l10n_vn` (tier 10) adds two columns (`account_move.l10n_vn_e_invoice_number`,
-`res_partner_bank.proxy_type`) and `l10n_vn_edi_viettel` (tier 11) adds more: both are deferred with the other tier 10 and above addons.
-Vietnam therefore has no stored data in this slice, which is an open decision (see `s10/decisions.md`).
+`l10n_uk` (tier 9) owns no stored column, so it needs no schema in S10. `l10n_vn` (tier 10) and `l10n_vn_edi_viettel`
+(tier 11) were outside S10; their schema was ported in S21 and is documented in `schema-l10n-vietnam-map.md`.
+Vietnam localization behavior and deployment data remain separate, unimplemented work.
 
 ## Evidence profile
 

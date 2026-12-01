@@ -4,7 +4,12 @@
 // the vectors (tests/vectors/repartition.json, reverse-charge.json, tags.json).
 import { describe, expect, test } from 'bun:test';
 
-import { computeAll, computeBaseLinesTaxDetails, type TaxInput } from '@odoo/pkg-tax';
+import {
+  computeAll,
+  computeBaseLinesTaxDetails,
+  distributeDeltaAmountSmoothly,
+  type TaxInput,
+} from '@odoo/pkg-tax';
 
 import { company, USD } from './document-helpers';
 import { forDocument, REVERSE_CHARGE } from './repartition-fixtures';
@@ -81,6 +86,10 @@ describe('repartition line selection', () => {
       taxIds: [],
     });
     expect(result.baseTags).toEqual([]);
+  });
+
+  test('test_distribute_delta_amount_smoothly_empty_target_factors (test_account_tax.py:622)', () => {
+    expect(distributeDeltaAmountSmoothly(2, 0.03, [])).toEqual([]);
   });
 
   test('a tax with no tax line of a positive factor has no entry', () => {

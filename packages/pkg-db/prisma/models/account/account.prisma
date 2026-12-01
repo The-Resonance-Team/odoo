@@ -77,6 +77,8 @@ model AccountAccount {
   companyAccountPaymentIntercoAccountIntercoReceivables CompanyAccountPaymentInterco[] @relation("CompanyAccountPaymentInterco_accountIntercoReceivableId")
   mrpWorkcenterMrpAccounts MrpWorkcenterMrpAccount[]
 
+  companySales CompanySale[]
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -240,6 +242,9 @@ model AccountIncoterms {
 
   purchaseOrders PurchaseOrder[]
   partnerPurchases PartnerPurchase[]
+
+  saleOrders SaleOrder[]
+  partnerSales PartnerSale[]
 }
 
 // `account.journal` (table `account_journal`).
@@ -316,6 +321,8 @@ model AccountJournal {
   companyAccountPeppols CompanyAccountPeppol[]
   companyStockLandedCostses CompanyStockLandedCosts[]
   accountJournalAccountPeppol AccountJournalAccountPeppol?
+
+  saleOrders SaleOrder[]
 
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
@@ -499,6 +506,10 @@ model AccountMove {
   accountMoveAccountPeppol AccountMoveAccountPeppol?
   mrpProductionMrpSubcontractingPurchases MrpProductionMrpSubcontractingPurchase[]
 
+  saleOrderLineAccrualMoves SaleOrderLineAccrualMove[]
+  accountAnalyticLineSales AccountAnalyticLineSale[]
+  accountMoveSale AccountMoveSale?
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -626,6 +637,9 @@ model AccountMoveLine {
 
   accountMoveLineStockLandedCosts AccountMoveLineStockLandedCosts?
   mrpWorkcenterProductivityMrpAccounts MrpWorkcenterProductivityMrpAccount[]
+
+  saleOrderLineInvoices SaleOrderLineInvoice[]
+  accountMoveLineSale AccountMoveLineSale?
 
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
@@ -803,6 +817,8 @@ model AccountPaymentMethodLine {
 
   l10nLatamChecks L10nLatamCheck[]
 
+  saleOrders SaleOrder[]
+
   @@index([journalId])
   @@index([paymentAccountId])
   @@index([paymentMethodId])
@@ -829,6 +845,8 @@ model AccountPaymentTerm {
   accountPaymentTermLines     AccountPaymentTermLine[]
 
   purchaseOrders PurchaseOrder[]
+
+  saleOrders SaleOrder[]
 
   @@index([companyId])
 }

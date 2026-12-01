@@ -15,6 +15,11 @@ model LoyaltyCard {
 
   loyaltyHistories LoyaltyHistory[]
 
+  saleOrderCouponPointses SaleOrderCouponPoints[]
+  loyaltyCardSaleOrders LoyaltyCardSaleOrder[]
+  loyaltyCardSaleLoyalty LoyaltyCardSaleLoyalty?
+  saleOrderLineSaleLoyalties SaleOrderLineSaleLoyalty[]
+
   @@unique([code], map: "loyalty_card__card_code_unique")
   @@index([companyId])
   @@index([partnerId])
@@ -93,6 +98,8 @@ model LoyaltyProgram {
   loyaltyProgramProductPricelists LoyaltyProgramProductPricelist[]
   loyaltyProgramResPartners       LoyaltyProgramResPartner[]
 
+  loyaltyProgramSaleLoyalty LoyaltyProgramSaleLoyalty?
+
   @@index([companyId])
   @@index([currencyId])
 }
@@ -130,6 +137,8 @@ model LoyaltyReward {
 
   loyaltyRewardProductProducts LoyaltyRewardProductProduct[]
 
+  saleOrderLineSaleLoyalties SaleOrderLineSaleLoyalty[]
+
   @@index([companyId])
   @@index([discountLineProductId])
   @@index([discountProductCategoryId])
@@ -164,6 +173,8 @@ model LoyaltyRule {
   updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
 
   loyaltyRuleProductProducts LoyaltyRuleProductProduct[]
+
+  loyaltyRuleSaleOrders LoyaltyRuleSaleOrder[]
 
   @@index([companyId])
   @@index([productCategoryId])

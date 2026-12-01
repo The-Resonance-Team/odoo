@@ -81,6 +81,9 @@ model CrmLead {
   crmLeadEventCrm CrmLeadEventCrm?
   surveyUserInputSurveyCrms SurveyUserInputSurveyCrm[]
 
+  projectProjectCrmSaleProjects ProjectProjectCrmSaleProject[]
+  saleOrderSaleCrms SaleOrderSaleCrm[]
+
   @@index([userId, teamId, type])
   @@index([createdAt, teamId])
   @@index([priority(sort: Desc), id(sort: Desc)], where: raw("active IS TRUE"), map: "crm_lead__default_order_idx")

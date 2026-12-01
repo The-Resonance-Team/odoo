@@ -117,6 +117,8 @@ model StockReference {
   stockReferenceProductions StockReferenceProduction[]
 
   stockReferencePurchases StockReferencePurchase[]
+
+  stockReferenceSales StockReferenceSale[]
 }
 
 // `stock.route` (table `stock_route`).
@@ -150,6 +152,9 @@ model StockRoute {
   stockWarehouseMrps            StockWarehouseMrp[]
 
   stockWarehouseMrpSubcontractings StockWarehouseMrpSubcontracting[]
+
+  saleOrderLineStockRoutes SaleOrderLineStockRoute[]
+  stockRouteSaleStock StockRouteSaleStock?
 
   @@index([companyId])
   @@index([suppliedWhId])

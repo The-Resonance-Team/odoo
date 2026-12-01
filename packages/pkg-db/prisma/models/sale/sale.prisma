@@ -1,0 +1,277 @@
+// `sale.order` (table `sale_order`).
+model SaleOrder {
+  id                           BigInt                        @id @default(autoincrement())
+  amountTax                    Decimal?                      @db.Decimal @map("amount_tax")
+  amountTotal                  Decimal?                      @db.Decimal @map("amount_total")
+  amountUnpaid                 Decimal?                      @db.Decimal @map("amount_unpaid")
+  amountUntaxed                Decimal?                      @db.Decimal @map("amount_untaxed")
+  analyticAccountId            BigInt?                       @map("analytic_account_id")
+  analyticAccount              AccountAnalyticAccount?       @relation(fields: [analyticAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  campaignId                   BigInt?                       @map("campaign_id")
+  campaign                     UtmCampaign?                  @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  clientOrderRef               String?                       @map("client_order_ref")
+  commitmentDate               DateTime?                     @db.Timestamptz(6) @map("commitment_date")
+  companyId                    BigInt                        @map("company_id")
+  company                      Company                       @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                   BigInt?                       @map("currency_id")
+  currency                     Currency?                     @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyRate                 Decimal?                      @db.Decimal @map("currency_rate")
+  dateOrder                    DateTime                      @db.Timestamptz(6) @map("date_order")
+  deliveryStatus               String?                       @map("delivery_status") // closed selection, CHECK in the migration
+  documentTaxMode              String                        @map("document_tax_mode") // closed selection, CHECK in the migration
+  incoterm                     BigInt?
+  incotermRel                  AccountIncoterms?             @relation(fields: [incoterm], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  incotermLocation             String?                       @map("incoterm_location")
+  invoiceOverages              Boolean?                      @map("invoice_overages")
+  invoiceStatus                String?                       @map("invoice_status") // closed selection (module constant), CHECK in the migration
+  invoicingClosed              Boolean?                      @map("invoicing_closed")
+  journalId                    BigInt?                       @map("journal_id")
+  journal                      AccountJournal?               @relation(fields: [journalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  locked                       Boolean?
+  mediumId                     BigInt?                       @map("medium_id")
+  medium                       UtmMedium?                    @relation(fields: [mediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                         String
+  note                         String?
+  origin                       String?
+  partnerId                    BigInt                        @map("partner_id")
+  partner                      Partner                       @relation("SaleOrder_partnerId", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerInvoiceId             BigInt                        @map("partner_invoice_id")
+  partnerInvoice               Partner                       @relation("SaleOrder_partnerInvoiceId", fields: [partnerInvoiceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerShippingId            BigInt                        @map("partner_shipping_id")
+  partnerShipping              Partner                       @relation("SaleOrder_partnerShippingId", fields: [partnerShippingId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  paymentTermId                BigInt?                       @map("payment_term_id")
+  paymentTerm                  AccountPaymentTerm?           @relation(fields: [paymentTermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pendingEmailTemplateId       BigInt?                       @map("pending_email_template_id")
+  pendingEmailTemplate         MailTemplate?                 @relation(fields: [pendingEmailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  preferredPaymentMethodLineId BigInt?                       @map("preferred_payment_method_line_id")
+  preferredPaymentMethodLine   AccountPaymentMethodLine?     @relation(fields: [preferredPaymentMethodLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  prepaymentPercent            Float?                        @map("prepayment_percent")
+  pricelistId                  BigInt?                       @map("pricelist_id")
+  pricelist                    ProductPricelist?             @relation(fields: [pricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reference                    String?
+  requireSignature             Boolean?                      @map("require_signature")
+  signedBy                     String?                       @map("signed_by")
+  signedOn                     DateTime?                     @db.Timestamptz(6) @map("signed_on")
+  sourceId                     BigInt?                       @map("source_id")
+  source                       UtmSource?                    @relation(fields: [sourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state                        String?                        // closed selection (module constant), CHECK in the migration
+  teamId                       BigInt?                       @map("team_id")
+  team                         SalesTeam?                    @relation(fields: [teamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                       BigInt?                       @map("user_id")
+  user                         User?                         @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  validityDate                 DateTime?                     @db.Date @map("validity_date")
+  utmReference                 String?                       @map("utm_reference")
+  accessToken                  String?                       @map("access_token")
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  saleOrderLines               SaleOrderLine[]
+  saleOrderCouponPointses      SaleOrderCouponPoints[]
+  saleOrderTags                SaleOrderTag[]
+  saleOrderTransactions        SaleOrderTransaction[]
+  stockReferenceSales          StockReferenceSale[]
+  loyaltyCardSaleOrders        LoyaltyCardSaleOrder[]
+  loyaltyRuleSaleOrders        LoyaltyRuleSaleOrder[]
+  quotationDocumentSaleOrders  QuotationDocumentSaleOrder[]
+  accountAnalyticLineSales     AccountAnalyticLineSale[]
+  projectProjectSaleProjects   ProjectProjectSaleProject[]
+  projectTaskSaleProjects      ProjectTaskSaleProject[]
+  stockPickingSaleStocks       StockPickingSaleStock[]
+  hrExpenseSaleExpenses        HrExpenseSaleExpense[]
+  loyaltyCardSaleLoyalties     LoyaltyCardSaleLoyalty[]
+  saleOrderSaleManagement      SaleOrderSaleManagement?
+  saleOrderSaleProject         SaleOrderSaleProject?
+  saleOrderSaleCrm             SaleOrderSaleCrm?
+  saleOrderSaleStock           SaleOrderSaleStock?
+  saleOrderSaleMargin          SaleOrderSaleMargin?
+  saleOrderSalePdfQuoteBuilder SaleOrderSalePdfQuoteBuilder?
+  saleOrderSaleProductMatrix   SaleOrderSaleProductMatrix?
+
+  @@index([dateOrder(sort: Desc), id(sort: Desc)], map: "sale_order__date_order_id_idx")
+  @@index([analyticAccountId])
+  @@index([campaignId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([incoterm])
+  @@index([journalId])
+  @@index([mediumId])
+  @@index([partnerId])
+  @@index([partnerInvoiceId])
+  @@index([partnerShippingId])
+  @@index([paymentTermId])
+  @@index([pendingEmailTemplateId])
+  @@index([preferredPaymentMethodLineId])
+  @@index([pricelistId])
+  @@index([sourceId])
+  @@index([state])
+  @@index([teamId])
+  @@index([userId])
+  @@index([utmReference])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "sale_order_name_index")
+  @@map("sale_order")
+}
+
+// `sale.order.line` (table `sale_order_line`).
+model SaleOrderLine {
+  id                                          BigInt                                       @id @default(autoincrement())
+  analyticDistribution                        Json?                                        @map("analytic_distribution")
+  collapseComposition                         Boolean?                                     @map("collapse_composition")
+  collapsePrices                              Boolean?                                     @map("collapse_prices")
+  comboItemId                                 BigInt?                                      @map("combo_item_id")
+  comboItem                                   ProductComboItem?                            @relation(fields: [comboItemId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                                   BigInt?                                      @map("company_id")
+  company                                     Company?                                     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId                                  BigInt?                                      @map("currency_id")
+  currency                                    Currency?                                    @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  customerLead                                Int                                          @map("customer_lead")
+  discount                                    Decimal?                                     @db.Decimal
+  displayType                                 String?                                      @map("display_type") // closed selection, CHECK in the migration
+  extraTaxData                                Json?                                        @map("extra_tax_data")
+  invoiceStatus                               String?                                      @map("invoice_status") // closed selection, CHECK in the migration
+  isDownpayment                               Boolean?                                     @map("is_downpayment")
+  isExpense                                   Boolean?                                     @map("is_expense")
+  linkedLineId                                BigInt?                                      @map("linked_line_id")
+  linkedLine                                  SaleOrderLine?                               @relation("SaleOrderLine_linkedLineId", fields: [linkedLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  linkedVirtualId                             String?                                      @map("linked_virtual_id")
+  name                                        String?
+  orderId                                     BigInt                                       @map("order_id")
+  order                                       SaleOrder                                    @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  orderPartnerId                              BigInt?                                      @map("order_partner_id")
+  orderPartner                                Partner?                                     @relation(fields: [orderPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priceReduceTaxexcl                          Decimal?                                     @db.Decimal @map("price_reduce_taxexcl")
+  priceReduceTaxinc                           Decimal?                                     @db.Decimal @map("price_reduce_taxinc")
+  priceSubtotal                               Decimal?                                     @db.Decimal @map("price_subtotal")
+  priceTax                                    Float?                                       @map("price_tax")
+  priceTotal                                  Decimal?                                     @db.Decimal @map("price_total")
+  priceUnit                                   Decimal                                      @db.Decimal @map("price_unit")
+  productId                                   BigInt?                                      @map("product_id")
+  product                                     ProductVariant?                              @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productUomId                                BigInt?                                      @map("product_uom_id")
+  productUom                                  UnitOfMeasure?                               @relation("SaleOrderLine_productUomId", fields: [productUomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productUomQty                               Decimal                                      @db.Decimal @map("product_uom_qty")
+  qtyDelivered                                Decimal?                                     @db.Decimal @map("qty_delivered")
+  qtyDeliveredMethod                          String?                                      @map("qty_delivered_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  qtyInvoiced                                 Decimal?                                     @db.Decimal @map("qty_invoiced")
+  qtyToInvoice                                Decimal?                                     @db.Decimal @map("qty_to_invoice")
+  salesmanId                                  BigInt?                                      @map("salesman_id")
+  salesman                                    User?                                        @relation(fields: [salesmanId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sectionQty                                  Decimal?                                     @db.Decimal @map("section_qty")
+  sectionUomId                                BigInt?                                      @map("section_uom_id")
+  sectionUom                                  UnitOfMeasure?                               @relation("SaleOrderLine_sectionUomId", fields: [sectionUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                                    Int?
+  state                                       String?                                       // closed selection (module constant), CHECK in the migration
+  technicalPriceUnit                          Float?                                       @map("technical_price_unit")
+  untaxedAmountInvoiced                       Decimal?                                     @db.Decimal @map("untaxed_amount_invoiced")
+  untaxedAmountToInvoice                      Decimal?                                     @db.Decimal @map("untaxed_amount_to_invoice")
+  virtualId                                   String?                                      @map("virtual_id")
+  createdAt                                   DateTime?                                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                                   DateTime?                                    @map("updated_at") @db.Timestamptz(6)
+
+  saleOrderLineLinkedLines                    SaleOrderLine[]                              @relation("SaleOrderLine_linkedLineId")
+  productTemplateAttributeValueSaleOrderLines ProductTemplateAttributeValueSaleOrderLine[]
+  saleOrderLineAccrualMoves                   SaleOrderLineAccrualMove[]
+  saleOrderLineInvoices                       SaleOrderLineInvoice[]
+  saleOrderLineStockRoutes                    SaleOrderLineStockRoute[]
+  saleOrderLineProductDocuments               SaleOrderLineProductDocument[]
+  accountAnalyticLineSales                    AccountAnalyticLineSale[]
+  productAttributeCustomValueSales            ProductAttributeCustomValueSale[]
+  projectMilestoneSaleProjects                ProjectMilestoneSaleProject[]
+  projectProjectSaleProjects                  ProjectProjectSaleProject[]
+  projectTaskSaleProjects                     ProjectTaskSaleProject[]
+  stockMoveSaleStocks                         StockMoveSaleStock[]
+  purchaseOrderLineSalePurchases              PurchaseOrderLineSalePurchase[]
+  mrpProductionSaleMrps                       MrpProductionSaleMrp[]
+  hrExpenseSaleExpenses                       HrExpenseSaleExpense[]
+  saleOrderLineSaleManagement                 SaleOrderLineSaleManagement?
+  saleOrderLineSaleService                    SaleOrderLineSaleService?
+  saleOrderLineSaleProject                    SaleOrderLineSaleProject?
+  saleOrderLineSaleStock                      SaleOrderLineSaleStock?
+  saleOrderLineSaleMargin                     SaleOrderLineSaleMargin?
+  saleOrderLineSaleEdiUbl                     SaleOrderLineSaleEdiUbl?
+  saleOrderLineSaleExpenseMargin              SaleOrderLineSaleExpenseMargin?
+  saleOrderLineSaleLoyalty                    SaleOrderLineSaleLoyalty?
+
+  @@index([comboItemId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([linkedLineId])
+  @@index([orderId])
+  @@index([orderPartnerId])
+  @@index([productId])
+  @@index([productUomId])
+  @@index([salesmanId])
+  @@index([sectionUomId])
+  @@map("sale_order_line")
+}
+
+// Odoo relation table `product_optional_rel` (src_id -> product.template, dest_id -> product.template).
+model ProductOptional {
+  srcId  BigInt          @map("src_id")
+  src    ProductTemplate @relation("ProductOptional_srcId", fields: [srcId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  destId BigInt          @map("dest_id")
+  dest   ProductTemplate @relation("ProductOptional_destId", fields: [destId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([srcId, destId])
+  @@index([destId, srcId])
+  @@map("product_optional_rel")
+}
+
+// Odoo relation table `product_template_attribute_value_sale_order_line_rel` (sale_order_line_id -> sale.order.line, product_template_attribute_value_id -> product.template.attribute.value).
+model ProductTemplateAttributeValueSaleOrderLine {
+  saleOrderLineId                 BigInt                        @map("sale_order_line_id")
+  saleOrderLine                   SaleOrderLine                 @relation(map: "product_template_attribute_value_sale_order_line_rel__1b44b45ec", fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(map: "product_template_attribute_value_sale_order_line_rel__2f8eba7e4", fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([saleOrderLineId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, saleOrderLineId])
+  @@map("product_template_attribute_value_sale_order_line_rel")
+}
+
+// Odoo relation table `sale_order_line_accrual_move_rel` (order_line_id -> sale.order.line, move_id -> account.move).
+model SaleOrderLineAccrualMove {
+  orderLineId BigInt        @map("order_line_id")
+  orderLine   SaleOrderLine @relation(fields: [orderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moveId      BigInt        @map("move_id")
+  move        AccountMove   @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([orderLineId, moveId])
+  @@index([moveId, orderLineId])
+  @@map("sale_order_line_accrual_move_rel")
+}
+
+// Odoo relation table `sale_order_line_invoice_rel` (invoice_line_id -> account.move.line, order_line_id -> sale.order.line).
+model SaleOrderLineInvoice {
+  invoiceLineId BigInt          @map("invoice_line_id")
+  invoiceLine   AccountMoveLine @relation(fields: [invoiceLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  orderLineId   BigInt          @map("order_line_id")
+  orderLine     SaleOrderLine   @relation(fields: [orderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([invoiceLineId, orderLineId])
+  @@index([orderLineId, invoiceLineId])
+  @@map("sale_order_line_invoice_rel")
+}
+
+// Odoo relation table `sale_order_tag_rel` (order_id -> sale.order, tag_id -> crm.tag).
+model SaleOrderTag {
+  orderId BigInt    @map("order_id")
+  order   SaleOrder @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId   BigInt    @map("tag_id")
+  tag     CrmTag    @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([orderId, tagId])
+  @@index([tagId, orderId])
+  @@map("sale_order_tag_rel")
+}
+
+// Odoo relation table `sale_order_transaction_rel` (sale_order_id -> sale.order, transaction_id -> payment.transaction).
+model SaleOrderTransaction {
+  transactionId BigInt             @map("transaction_id")
+  transaction   PaymentTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderId   BigInt             @map("sale_order_id")
+  saleOrder     SaleOrder          @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([transactionId, saleOrderId])
+  @@index([saleOrderId, transactionId])
+  @@map("sale_order_transaction_rel")
+}

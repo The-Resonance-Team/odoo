@@ -1,0 +1,13 @@
+// Sidecar for `hr_expense` columns declared by addon `sale_expense` (ADR 0006).
+model HrExpenseSaleExpense {
+  hrExpenseId             BigInt         @id @map("hr_expense_id")
+  hrExpense               HrExpense      @relation(fields: [hrExpenseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachReceiptsToInvoice Boolean?       @map("attach_receipts_to_invoice")
+  saleOrderId             BigInt?        @map("sale_order_id")
+  saleOrder               SaleOrder?     @relation(fields: [saleOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  saleOrderLineId         BigInt?        @map("sale_order_line_id")
+  saleOrderLine           SaleOrderLine? @relation(fields: [saleOrderLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([saleOrderId])
+  @@index([saleOrderLineId])
+}

@@ -1,21 +1,41 @@
-// Per-addon migrations of tier 10 and above, in text order (S11 zero-padded tiers). One block per stack part 2 slice.
+// Per-addon migrations of tier 10 and above, in text order (S11 zero-padded tiers), which is also the order `prisma migrate deploy` applies them.
+// Slices of stack part 2 interleave by tier, so the list is one sorted block; the trailing comment names the slice that added each migration.
 export const MIGRATIONS_TIER_10_UP = [
-  // S14 purchase-mrp-stock-accounting
-  't10_account_payment_interco__company_sidecar',
-  't10_account_peppol__peppol',
-  't10_account_peppol__z_secret_ciphertext',
-  't10_mrp_account__wip_analytic',
-  't10_mrp_subcontracting__subcontracting',
-  't10_project_mrp__project_sidecars',
-  't10_project_purchase__order_sidecar',
-  't10_project_stock_account__picking_type_sidecar',
-  't10_purchase_alternative__order_groups',
-  't10_purchase_requisition__requisitions',
-  't10_purchase_stock__purchase_receipts',
-  't11_purchase_mrp__bom_line_sidecar',
-  't11_purchase_requisition_stock__requisition_sidecars',
-  't11_stock_landed_costs__landed_costs',
-  't12_mrp_landed_costs__production_links',
-  't12_mrp_subcontracting_purchase__production_sidecar',
-  't14_mrp_subcontracting_dropshipping__dropshipping_sidecars',
+  't10_account_payment_interco__company_sidecar', // S14
+  't10_account_peppol__peppol', // S14
+  't10_account_peppol__z_secret_ciphertext', // S14
+  't10_mrp_account__wip_analytic', // S14
+  't10_mrp_subcontracting__subcontracting', // S14
+  't10_project_mrp__project_sidecars', // S14
+  't10_project_purchase__order_sidecar', // S14
+  't10_project_stock_account__picking_type_sidecar', // S14
+  't10_purchase_alternative__order_groups', // S14
+  't10_purchase_requisition__requisitions', // S14
+  't10_purchase_stock__purchase_receipts', // S14
+  't10_sale__sales_orders', // S15
+  't10_sale__trigram_indexes', // S15
+  't11_mass_mailing_sale__mailing_sidecars', // S15
+  't11_partnership__partner_grades', // S15
+  't11_purchase_mrp__bom_line_sidecar', // S14
+  't11_purchase_requisition_stock__requisition_sidecars', // S14
+  't11_sale_crm__lead_sidecars', // S15
+  't11_sale_edi_ubl__customer_references', // S15
+  't11_sale_loyalty__order_loyalty', // S15
+  't11_sale_management__order_templates', // S15
+  't11_sale_product_matrix__matrix_sidecars', // S15
+  't11_sale_purchase__purchase_sidecars', // S15
+  't11_sale_stock__stock_sidecars', // S15
+  't11_stock_landed_costs__landed_costs', // S14
+  't12_mass_mailing_sale_sms__sms_sidecars', // S15
+  't12_mrp_landed_costs__production_links', // S14
+  't12_mrp_subcontracting_purchase__production_sidecar', // S14
+  't12_sale_expense__expense_sidecars', // S15
+  't12_sale_margin__margin_sidecars', // S15
+  't12_sale_mrp__mrp_sidecars', // S15
+  't12_sale_pdf_quote_builder__quote_builder', // S15
+  't12_sale_service__service_sidecars', // S15
+  't13_sale_expense_margin__expense_margin_sidecars', // S15
+  't13_sale_project__project_sidecars', // S15
+  't14_crm_sale_project__crm_project_sidecars', // S15
+  't14_mrp_subcontracting_dropshipping__dropshipping_sidecars', // S14
 ] as const;

@@ -51,6 +51,9 @@ model HrExpense {
   hrExpenseSplitExpenseOrigins HrExpense[]                @relation("HrExpense_splitExpenseOriginId")
   accountMoveLineHrExpenses    AccountMoveLineHrExpense[]
 
+  hrExpenseSaleExpense HrExpenseSaleExpense?
+  saleOrderLineSaleExpenseMargins SaleOrderLineSaleExpenseMargin[]
+
   @@index([accountId])
   @@index([accountMoveId])
   @@index([companyId])

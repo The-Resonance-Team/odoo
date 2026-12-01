@@ -44,3 +44,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [Payment and delivery integrations (slice S9)](schema-payment-delivery-integrations-map.md)
 - [Localization (slice S10)](schema-localization-map.md)
 - [Purchase, MRP and stock accounting (slice S14)](schema-purchase-mrp-stock-accounting-map.md)
+- [Sales (slice S15)](schema-sales-map.md)

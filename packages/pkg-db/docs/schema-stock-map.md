@@ -151,7 +151,7 @@ container; see [`evidence/README.md`](evidence/README.md) and
 
 Migration `20261128380000_base_stock_movement` is a new additive migration
 covering the six movement tables in dependency order; no prior migration was
-squashed or changed. `tests/migration-history.ts` pins the exact migration set
+squashed or changed. `migration/inventory.ts` pins the exact migration set
 and cutoffs and fails closed on missing or unexpected migration files.
 
 ## Constraints, defaults, and indexes

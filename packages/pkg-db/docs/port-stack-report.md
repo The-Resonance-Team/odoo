@@ -107,8 +107,7 @@ leave or attendance storage yet, and Vietnam localization (`l10n_vn`, tier 10) i
 
 Carried forward from `s1/decisions.md`:
 1. **Test fixture models** (`html_editor.converter.test`, `.sub`, 11 + 1 columns). Skipped. Port them only if parity of the full table set matters more than keeping fixtures out of production.
-2. **Secret storage (K05, K15).** Stored as plain columns, as in Odoo (SMTP password and key, LDAP password, certificate passwords, IAP `account_token`, Microsoft tokens).
-   API-key and TOTP `key` hold a hash. Policy still open. Extended by S2 (OAuth tokens, fetchmail password, `access_token`s), S4 (`refresh_token`) and S9 (provider API keys, HMAC keys, OAuth tokens).
+2. **Secret storage (K05, K15).** Resolved by Q2 (ADR 0009): 66 secret columns hold application-layer ciphertext, guarded by a CHECK. Lookup tokens (`access_token`, `invite_token`) stay plain and remain open. The encryption code is not written yet.
 3. **Tier numbers above 9.** Resolved in S11: tiers are zero-padded (`t02_`) and the undeployed directories were renamed.
 4. **Sidecar cascade semantics.** `AttachmentOriginal` and `ModelFieldSerialization` cascade only the sidecar row; Odoo's `ondelete=cascade` also deletes the dependent
    row. A service must delete it, or the column moves into the core table (forbidden for addon columns by ADR 0006). Deleting only a sidecar row leaves the owner with unset addon columns (S2 decision 5).

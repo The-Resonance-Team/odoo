@@ -6,7 +6,10 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 // Slice S10 migrations replay on top of the pinned history and the earlier slices, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+  (name) =>
+    /^t\d+_/.test(name) &&
+    !name.endsWith('__odoo_column_names') &&
+    !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
 );
 const s10Migrations = [
   't01_l10n_fr__sidecars',

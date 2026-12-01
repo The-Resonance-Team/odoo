@@ -1,11 +1,11 @@
 // Slice S1, addon `microsoft_account`: sidecar for the Microsoft calendar tokens on res_users (ADR 0006).
-// Source: odoo-old/addons/microsoft_account/models/res_users.py. Tokens are credentials stored in clear
-// text as in Odoo (open secret-storage decision).
+// Source: odoo-old/addons/microsoft_account/models/res_users.py. Tokens are credentials stored as
+// application-layer ciphertext (ADR 0009).
 
 model UserMicrosoftToken {
   userId                BigInt    @id @map("user_id")
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  calendarRefreshToken  String?   @map("calendar_refresh_token")
-  calendarToken         String?   @map("calendar_token")
+  calendarRefreshToken  String?   @map("calendar_refresh_token") // ciphertext (ADR 0009)
+  calendarToken         String?   @map("calendar_token") // ciphertext (ADR 0009)
   calendarTokenValidity DateTime? @map("calendar_token_validity") @db.Timestamptz(6)
 }

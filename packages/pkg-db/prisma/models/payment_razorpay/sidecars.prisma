@@ -2,12 +2,12 @@
 model PaymentProviderPaymentRazorpay {
   paymentProviderId         BigInt          @id @map("payment_provider_id")
   paymentProvider           PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  razorpayAccessToken       String?         @map("razorpay_access_token")
+  razorpayAccessToken       String?         @map("razorpay_access_token") // ciphertext (ADR 0009)
   razorpayAccessTokenExpiry DateTime?       @db.Timestamptz(6) @map("razorpay_access_token_expiry")
   razorpayAccountId         String?         @map("razorpay_account_id")
   razorpayKeyId             String?         @map("razorpay_key_id")
-  razorpayKeySecret         String?         @map("razorpay_key_secret")
+  razorpayKeySecret         String?         @map("razorpay_key_secret") // ciphertext (ADR 0009)
   razorpayPublicToken       String?         @map("razorpay_public_token")
-  razorpayRefreshToken      String?         @map("razorpay_refresh_token")
-  razorpayWebhookSecret     String?         @map("razorpay_webhook_secret")
+  razorpayRefreshToken      String?         @map("razorpay_refresh_token") // ciphertext (ADR 0009)
+  razorpayWebhookSecret     String?         @map("razorpay_webhook_secret") // ciphertext (ADR 0009)
 }

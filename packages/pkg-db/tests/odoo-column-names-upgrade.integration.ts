@@ -7,7 +7,10 @@ const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d{2}_/.test(name));
 const renameMigrations = addonMigrations.filter((name) => name.endsWith('__odoo_column_names'));
 const priorMigrations = addonMigrations.filter(
-  (name) => !renameMigrations.includes(name) && !name.endsWith('__trigram_indexes'),
+  (name) =>
+    !renameMigrations.includes(name) &&
+    !name.endsWith('__trigram_indexes') &&
+    !name.endsWith('__z_secret_ciphertext'),
 );
 const renamed = [
   ['PartnerAddressDetail', 'street_number_2', 'street_number2'],

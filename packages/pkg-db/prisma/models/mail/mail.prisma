@@ -200,7 +200,7 @@ model FetchmailServer {
   objectId      BigInt?        @map("object_id")
   object        ModelMetadata? @relation(fields: [objectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   original      Boolean?
-  password      String?
+  password      String? // ciphertext (ADR 0009)
   port          Int?
   priority      Int?
   script        String?
@@ -413,7 +413,7 @@ model MailGuest {
 // `mail.ice.server` (table `mail_ice_server`).
 model MailIceServer {
   id         BigInt    @id @default(autoincrement())
-  credential String?
+  credential String? // ciphertext (ADR 0009)
   serverType String    @map("server_type") // closed selection, CHECK in the migration
   uri        String
   username   String?
@@ -585,7 +585,7 @@ model MailPushDevice {
   id             BigInt    @id @default(autoincrement())
   endpoint       String
   expirationTime DateTime? @map("expiration_time") @db.Timestamptz(6)
-  keys           String
+  keys           String // ciphertext (ADR 0009)
   partnerId      BigInt    @map("partner_id")
   partner        Partner   @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   createdAt      DateTime? @map("created_at") @db.Timestamptz(6)

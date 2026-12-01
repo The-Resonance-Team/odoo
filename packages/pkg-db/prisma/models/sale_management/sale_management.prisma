@@ -1,0 +1,94 @@
+// `sale.order.template` (table `sale_order_template`).
+model SaleOrderTemplate {
+  id                             BigInt                          @id @default(autoincrement())
+  active                         Boolean?
+  companyId                      BigInt?                         @map("company_id")
+  company                        Company?                        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId                     BigInt?                         @map("currency_id")
+  currency                       Currency?                       @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  journalId                      Json?                           @map("journal_id")
+  mailTemplateId                 BigInt?                         @map("mail_template_id")
+  mailTemplate                   MailTemplate?                   @relation(fields: [mailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                           Json                             // translated
+  note                           Json?                            // translated
+  numberOfDays                   Int?                            @map("number_of_days")
+  prepaymentPercent              Float?                          @map("prepayment_percent")
+  requireSignature               Boolean?                        @map("require_signature")
+  sequence                       Int?
+  shareTemplate                  Boolean?                        @map("share_template")
+  templateType                   String                          @map("template_type") // closed selection, CHECK in the migration
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  saleOrderTemplateLines         SaleOrderTemplateLine[]
+  crmTeamSaleOrderTemplates      CrmTeamSaleOrderTemplate[]
+  headerFooterQuotationTemplates HeaderFooterQuotationTemplate[]
+  saleOrderSaleManagements       SaleOrderSaleManagement[]
+
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([mailTemplateId])
+  @@map("sale_order_template")
+}
+
+// `sale.order.template.line` (table `sale_order_template_line`).
+model SaleOrderTemplateLine {
+  id                                                  BigInt                                               @id @default(autoincrement())
+  collapseComposition                                 Boolean?                                             @map("collapse_composition")
+  collapsePrices                                      Boolean?                                             @map("collapse_prices")
+  companyId                                           BigInt?                                              @map("company_id")
+  company                                             Company?                                             @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  discount                                            Decimal?                                             @db.Decimal
+  displayType                                         String?                                              @map("display_type") // closed selection, CHECK in the migration
+  isOptional                                          Boolean?                                             @map("is_optional")
+  name                                                Json?                                                 // translated
+  priceUnit                                           Decimal?                                             @db.Decimal @map("price_unit")
+  productId                                           BigInt?                                              @map("product_id")
+  product                                             ProductVariant?                                      @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productUomId                                        BigInt?                                              @map("product_uom_id")
+  productUom                                          UnitOfMeasure?                                       @relation("SaleOrderTemplateLine_productUomId", fields: [productUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productUomQty                                       Decimal                                              @db.Decimal @map("product_uom_qty")
+  saleOrderTemplateId                                 BigInt                                               @map("sale_order_template_id")
+  saleOrderTemplate                                   SaleOrderTemplate                                    @relation(fields: [saleOrderTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sectionQty                                          Decimal?                                             @db.Decimal @map("section_qty")
+  sectionUomId                                        BigInt?                                              @map("section_uom_id")
+  sectionUom                                          UnitOfMeasure?                                       @relation("SaleOrderTemplateLine_sectionUomId", fields: [sectionUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                                            Int?
+  createdAt                                           DateTime?                                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                                           DateTime?                                            @map("updated_at") @db.Timestamptz(6)
+
+  productTemplateAttributeValueSaleOrderTemplateLines ProductTemplateAttributeValueSaleOrderTemplateLine[]
+  productAttributeCustomValueSaleManagements          ProductAttributeCustomValueSaleManagement[]
+  saleOrderTemplateLineSaleMargin                     SaleOrderTemplateLineSaleMargin?
+
+  @@index([companyId])
+  @@index([productId])
+  @@index([productUomId])
+  @@index([saleOrderTemplateId])
+  @@index([sectionUomId])
+  @@map("sale_order_template_line")
+}
+
+// Odoo relation table `crm_team_sale_order_template_rel` (sale_order_template_id -> sale.order.template, crm_team_id -> crm.team).
+model CrmTeamSaleOrderTemplate {
+  saleOrderTemplateId BigInt            @map("sale_order_template_id")
+  saleOrderTemplate   SaleOrderTemplate @relation(fields: [saleOrderTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTeamId           BigInt            @map("crm_team_id")
+  crmTeam             SalesTeam         @relation(fields: [crmTeamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([saleOrderTemplateId, crmTeamId])
+  @@index([crmTeamId, saleOrderTemplateId])
+  @@map("crm_team_sale_order_template_rel")
+}
+
+// Odoo relation table `product_template_attribute_value_sale_order_template_line_rel` (sale_order_template_line_id -> sale.order.template.line, product_template_attribute_value_id -> product.template.attribute.value).
+model ProductTemplateAttributeValueSaleOrderTemplateLine {
+  saleOrderTemplateLineId         BigInt                        @map("sale_order_template_line_id")
+  saleOrderTemplateLine           SaleOrderTemplateLine         @relation(map: "product_template_attribute_value_sale_order_template__41160f5a8", fields: [saleOrderTemplateLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(map: "product_template_attribute_value_sale_order_template__589222d4e", fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([saleOrderTemplateLineId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, saleOrderTemplateLineId])
+  @@map("product_template_attribute_value_sale_order_template_line_rel")
+}

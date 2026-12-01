@@ -32,6 +32,10 @@ model SalesTeam {
   websiteWebsiteCrms WebsiteWebsiteCrm[]
   surveySurveySurveyCrms SurveySurveySurveyCrm[]
 
+  saleOrders SaleOrder[]
+  crmTeamSaleOrderTemplates CrmTeamSaleOrderTemplate[]
+  accountMoveSales AccountMoveSale[]
+
   @@index([companyId], map: "crm_team__company_id_index")
   @@index([userId])
 }
@@ -62,6 +66,8 @@ model CrmTag {
   crmLeadTags CrmLeadTag[]
 
   crmTagEventLeadRules CrmTagEventLeadRule[]
+
+  saleOrderTags SaleOrderTag[]
 }
 
 model TeamFavoriteUser {

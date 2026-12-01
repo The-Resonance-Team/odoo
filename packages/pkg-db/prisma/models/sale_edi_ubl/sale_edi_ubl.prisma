@@ -1,0 +1,15 @@
+// `customer.product.reference` (table `customer_product_reference`).
+model CustomerProductReference {
+  id                       BigInt         @id @default(autoincrement())
+  customerProductReference String         @map("customer_product_reference")
+  partnerId                BigInt         @map("partner_id")
+  partner                  Partner        @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId                BigInt         @map("product_id")
+  product                  ProductVariant @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt                DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([productId, partnerId], map: "customer_product_reference__product_partner_unique")
+  @@index([partnerId])
+  @@map("customer_product_reference")
+}

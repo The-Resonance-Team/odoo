@@ -1,0 +1,63 @@
+// `pos_self_order.custom_link` (table `pos_self_order_custom_link`).
+model PosSelfOrderCustomLink {
+  id                               BigInt                            @id @default(autoincrement())
+  linkHtml                         String?                           @map("link_html")
+  name                             Json                               // translated
+  sequence                         Int?
+  style                            String                             // closed selection, CHECK in the migration
+  url                              String
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  posConfigPosSelfOrderCustomLinks PosConfigPosSelfOrderCustomLink[]
+
+  @@map("pos_self_order_custom_link")
+}
+
+// Odoo relation table `ir_attachment_pos_config_rel` (pos_config_id -> pos.config, ir_attachment_id -> ir.attachment).
+model IrAttachmentPosConfig {
+  posConfigId    BigInt     @map("pos_config_id")
+  posConfig      PosConfig  @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irAttachmentId BigInt     @map("ir_attachment_id")
+  irAttachment   Attachment @relation(fields: [irAttachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, irAttachmentId])
+  @@index([irAttachmentId, posConfigId])
+  @@map("ir_attachment_pos_config_rel")
+}
+
+// Odoo relation table `pos_config_pos_self_order_custom_link_rel` (pos_self_order_custom_link_id -> pos_self_order.custom_link, pos_config_id -> pos.config).
+model PosConfigPosSelfOrderCustomLink {
+  posSelfOrderCustomLinkId BigInt                 @map("pos_self_order_custom_link_id")
+  posSelfOrderCustomLink   PosSelfOrderCustomLink @relation(map: "pos_config_pos_self_order_custom_link_rel_pos_self_or_054d53548", fields: [posSelfOrderCustomLinkId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posConfigId              BigInt                 @map("pos_config_id")
+  posConfig                PosConfig              @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posSelfOrderCustomLinkId, posConfigId])
+  @@index([posConfigId, posSelfOrderCustomLinkId])
+  @@map("pos_config_pos_self_order_custom_link_rel")
+}
+
+// Odoo relation table `pos_config_res_lang_rel` (pos_config_id -> pos.config, res_lang_id -> res.lang).
+model PosConfigResLang {
+  posConfigId BigInt    @map("pos_config_id")
+  posConfig   PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resLangId   BigInt    @map("res_lang_id")
+  resLang     Language  @relation(fields: [resLangId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, resLangId])
+  @@index([resLangId, posConfigId])
+  @@map("pos_config_res_lang_rel")
+}
+
+// Odoo relation table `pos_self_order_background_rels` (pos_config_id -> pos.config, ir_attachment_id -> ir.attachment).
+model PosSelfOrderBackgroundRels {
+  posConfigId    BigInt     @map("pos_config_id")
+  posConfig      PosConfig  @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irAttachmentId BigInt     @map("ir_attachment_id")
+  irAttachment   Attachment @relation(fields: [irAttachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, irAttachmentId])
+  @@index([irAttachmentId, posConfigId])
+  @@map("pos_self_order_background_rels")
+}

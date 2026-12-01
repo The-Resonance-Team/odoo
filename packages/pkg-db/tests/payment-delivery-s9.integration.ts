@@ -12,7 +12,7 @@ const s9 = Object.values(nameMap.models).filter(
   (entry) => entry.sourceMap === 'schema-payment-delivery-integrations-map.md',
 );
 
-// Columns of tier 10 and above addons (`pos_adyen`, `pos_mollie`, `pos_stripe`) are deferred and must be absent.
+// The tier 10 columns of `pos_adyen`, `pos_mollie` and `pos_stripe` live in S18 sidecars, so the base `PosConfig` and `PosPaymentMethod` models must not have them.
 const deferred = [
   ['PosConfig', 'adyen_ask_customer_for_tip'],
   ['PosPaymentMethod', 'adyen_terminal_identifier'],

@@ -20,6 +20,9 @@ model LoyaltyCard {
   loyaltyCardSaleLoyalty LoyaltyCardSaleLoyalty?
   saleOrderLineSaleLoyalties SaleOrderLineSaleLoyalty[]
 
+  posOrderLinePosLoyalties PosOrderLinePosLoyalty[]
+  loyaltyCardPosLoyalty LoyaltyCardPosLoyalty?
+
   @@unique([code], map: "loyalty_card__card_code_unique")
   @@index([companyId])
   @@index([partnerId])
@@ -63,6 +66,8 @@ model LoyaltyMail {
   createdAt      DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime?      @map("updated_at") @db.Timestamptz(6)
 
+  loyaltyMailPosLoyalty LoyaltyMailPosLoyalty?
+
   @@index([mailTemplateId])
   @@index([programId])
 }
@@ -99,6 +104,9 @@ model LoyaltyProgram {
   loyaltyProgramResPartners       LoyaltyProgramResPartner[]
 
   loyaltyProgramSaleLoyalty LoyaltyProgramSaleLoyalty?
+
+  loyaltyProgramPosConfigs LoyaltyProgramPosConfig[]
+  loyaltyProgramPosLoyalty LoyaltyProgramPosLoyalty?
 
   @@index([companyId])
   @@index([currencyId])
@@ -139,6 +147,8 @@ model LoyaltyReward {
 
   saleOrderLineSaleLoyalties SaleOrderLineSaleLoyalty[]
 
+  posOrderLinePosLoyalties PosOrderLinePosLoyalty[]
+
   @@index([companyId])
   @@index([discountLineProductId])
   @@index([discountProductCategoryId])
@@ -175,6 +185,8 @@ model LoyaltyRule {
   loyaltyRuleProductProducts LoyaltyRuleProductProduct[]
 
   loyaltyRuleSaleOrders LoyaltyRuleSaleOrder[]
+
+  loyaltyRulePosLoyalty LoyaltyRulePosLoyalty?
 
   @@index([companyId])
   @@index([productCategoryId])

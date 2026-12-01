@@ -1,0 +1,47 @@
+// Sidecar for `pos_category` columns declared by addon `pos_restaurant` (ADR 0006).
+model PosCategoryPosRestaurant {
+  posCategoryId BigInt      @id @map("pos_category_id")
+  posCategory   PosCategory @relation(fields: [posCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  courseId      BigInt?     @map("course_id")
+  course        PosCourse?  @relation(fields: [courseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([courseId])
+}
+
+// Sidecar for `pos_config` columns declared by addon `pos_restaurant` (ADR 0006).
+model PosConfigPosRestaurant {
+  posConfigId                BigInt    @id @map("pos_config_id")
+  posConfig                  PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  defaultScreen              String?   @map("default_screen") // closed selection, CHECK in the migration
+  floorPlanSettings          Json?     @map("floor_plan_settings")
+  useCourseAllocation        Boolean?  @map("use_course_allocation")
+  useShowItemsOnCourseTicket Boolean?  @map("use_show_items_on_course_ticket")
+}
+
+// Sidecar for `pos_order` columns declared by addon `pos_restaurant` (ADR 0006).
+model PosOrderPosRestaurant {
+  posOrderId    BigInt           @id @map("pos_order_id")
+  posOrder      PosOrder         @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  customerCount Int?             @map("customer_count")
+  tableId       BigInt?          @map("table_id")
+  table         RestaurantTable? @relation(fields: [tableId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([tableId])
+}
+
+// Sidecar for `pos_order_line` columns declared by addon `pos_restaurant` (ADR 0006).
+model PosOrderLinePosRestaurant {
+  posOrderLineId BigInt                 @id @map("pos_order_line_id")
+  posOrderLine   PosOrderLine           @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  courseId       BigInt?                @map("course_id")
+  course         RestaurantOrderCourse? @relation(fields: [courseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([courseId])
+}
+
+// Sidecar for `pos_preset` columns declared by addon `pos_restaurant` (ADR 0006).
+model PosPresetPosRestaurant {
+  posPresetId BigInt    @id @map("pos_preset_id")
+  posPreset   PosPreset @relation(fields: [posPresetId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  useGuest    Boolean?  @map("use_guest")
+}

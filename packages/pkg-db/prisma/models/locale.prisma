@@ -58,6 +58,8 @@ model Country {
   deliveryCarrierCountries DeliveryCarrierCountry[]
   productVariantStockDeliveries ProductVariantStockDelivery[]
 
+  posPresetPosSelfOrders PosPresetPosSelfOrder[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -87,6 +89,8 @@ model CountryRegion {
   l10nUsResCounties L10nUsResCounty[]
 
   deliveryCarrierStates DeliveryCarrierState[]
+
+  posPresetPosSelfOrders PosPresetPosSelfOrder[]
 
   @@unique([countryId, code])
 }
@@ -194,6 +198,9 @@ model Language {
   resLangSurveySurveys ResLangSurveySurvey[]
   websiteLangs WebsiteLang[]
   websiteWebsites WebsiteWebsite[]
+
+  posConfigResLangs PosConfigResLang[]
+  posConfigPosSelfOrders PosConfigPosSelfOrder[]
 }
 
 model CountryGroup {

@@ -1,0 +1,61 @@
+// Sidecar for `pos_config` columns declared by addon `pos_stock` (ADR 0006).
+model PosConfigPosStock {
+  posConfigId   BigInt           @id @map("pos_config_id")
+  posConfig     PosConfig        @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pickingPolicy String           @map("picking_policy") // closed selection, CHECK in the migration
+  pickingTypeId BigInt           @map("picking_type_id")
+  pickingType   StockPickingType @relation(fields: [pickingTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  routeId       BigInt?          @map("route_id")
+  route         StockRoute?      @relation(fields: [routeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  shipLater     Boolean?         @map("ship_later")
+  warehouseId   BigInt?          @map("warehouse_id")
+  warehouse     StockWarehouse?  @relation(fields: [warehouseId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([pickingTypeId])
+  @@index([routeId])
+  @@index([warehouseId])
+}
+
+// Sidecar for `pos_order` columns declared by addon `pos_stock` (ADR 0006).
+model PosOrderPosStock {
+  posOrderId   BigInt    @id @map("pos_order_id")
+  posOrder     PosOrder  @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  shippingDate DateTime? @db.Date @map("shipping_date")
+}
+
+// Sidecar for `pos_session` columns declared by addon `pos_stock` (ADR 0006).
+model PosSessionPosStock {
+  posSessionId         BigInt     @id @map("pos_session_id")
+  posSession           PosSession @relation(fields: [posSessionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  updateStockAtClosing Boolean?   @map("update_stock_at_closing")
+}
+
+// Sidecar for `res_company` columns declared by addon `pos_stock` (ADR 0006).
+model CompanyPosStock {
+  companyId                        BigInt  @id @map("company_id")
+  company                          Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pointOfSaleUpdateStockQuantities String? @map("point_of_sale_update_stock_quantities") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `stock_picking` columns declared by addon `pos_stock` (ADR 0006).
+model StockPickingPosStock {
+  stockPickingId BigInt       @id @map("stock_picking_id")
+  stockPicking   StockPicking @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posOrderId     BigInt?      @map("pos_order_id")
+  posOrder       PosOrder?    @relation(fields: [posOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  posSessionId   BigInt?      @map("pos_session_id")
+  posSession     PosSession?  @relation(fields: [posSessionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posOrderId])
+  @@index([posSessionId])
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `pos_stock` (ADR 0006).
+model StockWarehousePosStock {
+  stockWarehouseId BigInt            @id @map("stock_warehouse_id")
+  stockWarehouse   StockWarehouse    @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posTypeId        BigInt?           @map("pos_type_id")
+  posType          StockPickingType? @relation(fields: [posTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posTypeId])
+}

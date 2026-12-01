@@ -1,4 +1,4 @@
-// Comparator for the accounting vectors (version 4: repartition, reverse-charge, tags), captured from Odoo 20
+// Comparator for the accounting vectors (version 4: repartition, reverse-charge, tags, cash-basis), captured from Odoo 20
 // by scripts/capture.sh. Every number is compared with Object.is and every id list as an ordered array.
 import {
   computeAll,
@@ -6,6 +6,7 @@ import {
   type GroupTaxInput,
   type OpaqueId,
   type RepartitionLineInput,
+  type TaxExigibility,
   type TaxInput,
 } from '@odoo/pkg-tax';
 
@@ -20,6 +21,10 @@ import {
 export interface AccountingTax extends VectorTax {
   repartitionLines?: RepartitionLineInput[];
   children?: AccountingTax[];
+  /** Cash-basis and aggregate vectors only. */
+  analytic?: boolean;
+  taxExigibility?: TaxExigibility;
+  cashBasisTransitionAccountId?: OpaqueId | null;
 }
 
 export interface AccountingOutputTax {
@@ -35,6 +40,8 @@ export interface AccountingOutputTax {
   isReverseCharge: boolean;
   tagIds: OpaqueId[];
   taxIds: number[];
+  /** Cash-basis vectors only. */
+  taxExigibility?: TaxExigibility;
 }
 
 export interface AccountingCase {
@@ -44,6 +51,8 @@ export interface AccountingCase {
     companyCurrency: { name: string; rounding: number };
     isRefund: boolean;
     productTagIds: OpaqueId[];
+    /** Cash-basis vectors only. */
+    includeCabaTags?: boolean;
   };
   output: {
     totalExcluded: number;
@@ -67,21 +76,33 @@ const leafOf = (
 ): TaxInput => ({
   ...toTaxInput(tax, mode),
   repartitionLines: tax.repartitionLines,
+  ...(tax.taxExigibility === undefined
+    ? {}
+    : {
+        analytic: tax.analytic,
+        taxExigibility: tax.taxExigibility,
+        cashBasisTransitionAccountId: tax.cashBasisTransitionAccountId,
+      }),
 });
+
+/** A tax of an accounting or aggregate vector as the input of pkg-tax. */
+export const toAccountingTax = (
+  tax: AccountingTax,
+  mode: AccountingCase['input']['companyPriceInclude'],
+): TaxInput | GroupTaxInput =>
+  tax.amountType === 'group'
+    ? {
+        id: tax.id,
+        sequence: tax.sequence,
+        amountType: 'group',
+        children: (tax.children ?? []).map((child) => leafOf(child, mode)),
+      }
+    : leafOf(tax, mode);
 
 export function runAccountingCase(vectorCase: AccountingCase): ComputeAllResult {
   const { input } = vectorCase;
   const mode = input.companyPriceInclude;
-  const taxes = input.taxes.map((tax): TaxInput | GroupTaxInput =>
-    tax.amountType === 'group'
-      ? {
-          id: tax.id,
-          sequence: tax.sequence,
-          amountType: 'group',
-          children: (tax.children ?? []).map((child) => leafOf(child, mode)),
-        }
-      : leafOf(tax, mode),
-  );
+  const taxes = input.taxes.map((tax) => toAccountingTax(tax, mode));
   return computeAll({
     priceUnit: input.baseLine.priceUnit,
     quantity: input.baseLine.quantity,
@@ -93,6 +114,7 @@ export function runAccountingCase(vectorCase: AccountingCase): ComputeAllResult 
     documentTaxMode: input.documentTaxMode,
     isRefund: input.isRefund,
     productTagIds: input.productTagIds,
+    includeCabaTags: input.includeCabaTags,
   });
 }
 
@@ -139,6 +161,8 @@ export function compareAccountingCase(
     same(`${at}.isReverseCharge`, want.isReverseCharge, got.isReverseCharge);
     same(`${at}.tagIds`, want.tagIds, got.tagIds);
     same(`${at}.taxIds`, want.taxIds, got.taxIds);
+    if (want.taxExigibility !== undefined)
+      same(`${at}.taxExigibility`, want.taxExigibility, got.taxExigibility);
   });
   return diffs;
 }

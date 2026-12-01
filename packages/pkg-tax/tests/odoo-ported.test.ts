@@ -5,7 +5,7 @@
 // Deferred, see docs/DIFF.md "Tax package tracer":
 //   test_taxes_ordering (:11) first case uses division, fixed and group taxes (#68); second case is
 //     price included (#68).
-//   test_random_case_1 (:66) is price included and also runs round_globally (#68, #69).
+//   test_random_case_1 (:66) is price included (#68) and also runs round_globally (#69).
 import { describe, expect, test } from 'bun:test';
 
 import { computeAll, type PercentTax } from '@odoo/pkg-tax';

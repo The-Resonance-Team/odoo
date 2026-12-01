@@ -82,7 +82,7 @@ model ViewWebsite {
   themeTemplate      ThemeIrUiView? @relation(fields: [themeTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   track              Boolean?
   visibility         String          // closed selection, CHECK in the migration
-  visibilityPassword String?        @map("visibility_password")
+  visibilityPassword String?        @map("visibility_password") // ciphertext (ADR 0009)
   websiteId          BigInt?        @map("website_id")
   website            Website?       @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
@@ -120,7 +120,7 @@ model WebsiteWebsite {
   defaultLangId                  BigInt       @map("default_lang_id")
   defaultLang                    Language     @relation(fields: [defaultLangId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   googleAnalyticsKey             String?      @map("google_analytics_key")
-  googleMapsApiKey               String?      @map("google_maps_api_key")
+  googleMapsApiKey               String?      @map("google_maps_api_key") // ciphertext (ADR 0009)
   googleSearchConsole            String?      @map("google_search_console")
   hasSocialDefaultImage          Boolean?     @map("has_social_default_image")
   headerSearchLimit              Int?         @map("header_search_limit")
@@ -128,7 +128,7 @@ model WebsiteWebsite {
   headerSearchType               String       @map("header_search_type")
   homepageUrl                    String?      @map("homepage_url")
   llmsTxt                        String?      @map("llms_txt")
-  plausibleSharedKey             String?      @map("plausible_shared_key")
+  plausibleSharedKey             String?      @map("plausible_shared_key") // ciphertext (ADR 0009)
   plausibleSite                  String?      @map("plausible_site")
   robotsTxt                      String?      @map("robots_txt")
   specificUserAccount            Boolean?     @map("specific_user_account")

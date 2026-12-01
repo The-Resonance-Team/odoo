@@ -9,7 +9,8 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
     /^t\d+_/.test(name) &&
     !name.endsWith('__odoo_column_names') &&
-    !name.endsWith('__trigram_indexes'), // Q4 indexes replay in pg-trgm.integration.ts
+    !name.endsWith('__trigram_indexes') && // Q4 indexes replay in pg-trgm.integration.ts
+    !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
 );
 const s5Migrations = [
   't05_maintenance__maintenance',

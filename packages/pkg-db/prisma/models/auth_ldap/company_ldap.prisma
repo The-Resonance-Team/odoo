@@ -1,6 +1,6 @@
 // Slice S1, addon `auth_ldap`: LDAP servers per company.
 // Source: odoo-old/addons/auth_ldap/models/res_company_ldap.py.
-// ldap_password is stored in clear text as in Odoo (open secret-storage decision).
+// ldap_password holds application-layer ciphertext (ADR 0009).
 
 model CompanyLdap {
   id             BigInt    @id @default(autoincrement())
@@ -12,7 +12,7 @@ model CompanyLdap {
   ldapServer     String    @map("ldap_server")
   ldapServerPort Int       @map("ldap_server_port")
   ldapBinddn     String?   @map("ldap_binddn")
-  ldapPassword   String?   @map("ldap_password")
+  ldapPassword   String?   @map("ldap_password") // ciphertext (ADR 0009)
   ldapFilter     String    @map("ldap_filter")
   ldapBase       String    @map("ldap_base")
   createUser     Boolean?  @map("create_user")

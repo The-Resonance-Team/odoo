@@ -3,8 +3,8 @@ model PaymentProviderPaymentFlutterwave {
   paymentProviderId        BigInt          @id @map("payment_provider_id")
   paymentProvider          PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   flutterwavePublicKey     String?         @map("flutterwave_public_key")
-  flutterwaveSecretKey     String?         @map("flutterwave_secret_key")
-  flutterwaveWebhookSecret String?         @map("flutterwave_webhook_secret")
+  flutterwaveSecretKey     String?         @map("flutterwave_secret_key") // ciphertext (ADR 0009)
+  flutterwaveWebhookSecret String?         @map("flutterwave_webhook_secret") // ciphertext (ADR 0009)
 }
 
 // Sidecar for `payment_token` columns declared by addon `payment_flutterwave` (ADR 0006).

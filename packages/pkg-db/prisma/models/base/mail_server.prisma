@@ -1,8 +1,7 @@
 // Slice S1, addon `base`: outgoing mail servers.
 // Source: odoo-old/odoo/addons/base/models/ir_mail_server.py.
 // Columns owner_*, google_gmail_* and microsoft_outlook_* are declared by later slices.
-// Secrets (smtp_pass, smtp_ssl_private_key) are stored as in Odoo: plain text, no encryption
-// (secret storage policy is an open decision, see port-stack decisions).
+// Secrets (smtp_pass, smtp_ssl_private_key) hold application-layer ciphertext (ADR 0009).
 
 model MailServer {
   id                 BigInt    @id @default(autoincrement())
@@ -12,13 +11,13 @@ model MailServer {
   smtpPort           Int?      @map("smtp_port")
   smtpAuthentication String    @map("smtp_authentication") // open selection (selection_add by google_gmail, microsoft_outlook): no CHECK
   smtpUser           String?   @map("smtp_user")
-  smtpPass           String?   @map("smtp_pass")
+  smtpPass           String?   @map("smtp_pass") // ciphertext (ADR 0009)
   smtpEncryption     String    @map("smtp_encryption") // closed selection, CHECK in the migration
   smtpDebug          Boolean?  @map("smtp_debug")
   sequence           Int?
   active             Boolean?
   smtpSslCertificate Bytes?    @map("smtp_ssl_certificate")
-  smtpSslPrivateKey  Bytes?    @map("smtp_ssl_private_key")
+  smtpSslPrivateKey  Bytes?    @map("smtp_ssl_private_key") // ciphertext (ADR 0009)
   createdAt          DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime? @map("updated_at") @db.Timestamptz(6)
 

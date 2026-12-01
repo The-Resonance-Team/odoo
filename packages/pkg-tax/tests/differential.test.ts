@@ -4,7 +4,7 @@ import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { compareCase, runCase, SUPPORTED_VERSION, type VectorFile } from './vector-compare';
+import { compareCase, runCase, SUPPORTED_VERSIONS, type VectorFile } from './vector-compare';
 
 const vectorsDir = join(import.meta.dir, 'vectors');
 const files = readdirSync(vectorsDir)
@@ -42,7 +42,7 @@ describe('vector files', () => {
 
     describe(name, () => {
       test('header records the oracle and the generator', () => {
-        expect(file.version).toBe(SUPPORTED_VERSION);
+        expect(SUPPORTED_VERSIONS).toContain(file.version);
         expect(file.oracle.odoo).toBe('20');
         expect(file.oracle.commit).toBe(ORACLE_COMMIT);
         expect(file.oracle.modules).toEqual(['account']);
@@ -126,8 +126,87 @@ describe('the comparator detects a changed rounding', () => {
     expectedTrue.output.taxes[0]!.priceInclude = true;
     expect(compareCase(expectedTrue, result).some((d) => d.includes('priceInclude'))).toBe(true);
 
-    const gotTrue = structuredClone(original);
-    (gotTrue.input.taxes[0]! as { priceInclude: boolean }).priceInclude = true;
-    expect(compareCase(gotTrue, result).some((d) => d.includes('priceInclude'))).toBe(true);
+    const gotTrue = {
+      ...result,
+      taxesData: result.taxesData.map((d, i) => (i === 0 ? { ...d, priceInclude: true } : d)),
+    };
+    expect(compareCase(original, gotTrue).some((d) => d.includes('priceInclude'))).toBe(true);
+  });
+
+  test('a one-bit change in a base and in a tax amount is a diff', () => {
+    const priceIncluded = load('price-included.json');
+    const original = priceIncluded.cases.find(
+      (c) => c.output.taxes.length > 0 && Number.isFinite(c.output.taxes[0]!.base),
+    )!;
+    const baseChanged = structuredClone(original);
+    baseChanged.output.taxes[0]!.base = nextAwayFromZero(original.output.taxes[0]!.base);
+    expect(
+      compareCase(baseChanged, runCase(baseChanged)).filter((d) => d.includes('base')),
+    ).toHaveLength(1);
+    const amountChanged = structuredClone(original);
+    amountChanged.output.taxes[0]!.amount = nextAwayFromZero(original.output.taxes[0]!.amount);
+    expect(
+      compareCase(amountChanged, runCase(amountChanged)).filter((d) => d.includes('amount')),
+    ).toHaveLength(1);
+  });
+});
+
+describe('price-included.json covers each bucket of the generator', () => {
+  const file = load('price-included.json');
+  const count = (predicate: (c: VectorFile['cases'][number]) => boolean): number =>
+    file.cases.filter(predicate).length;
+  const hasType = (type: string) => (c: VectorFile['cases'][number]) =>
+    c.input.taxes.some((t) => t.amountType === type);
+
+  test('scope, generator and size', () => {
+    expect(file.scope).toBe('price-included');
+    expect(file.generator.name).toBe('price-included-random-v1');
+    expect(file.generator.seed).toBe(20260168);
+    expect(file.cases.length).toBe(200);
+  });
+
+  test('tax kinds, tax counts, modes and currencies', () => {
+    for (const type of ['percent', 'division', 'fixed'])
+      expect(count(hasType(type))).toBeGreaterThan(20);
+    for (const n of [1, 2, 3]) expect(count((c) => c.input.taxes.length === n)).toBeGreaterThan(10);
+    for (const mode of [false, 'total_excluded', 'total_included']) {
+      expect(count((c) => c.input.specialMode === mode)).toBeGreaterThan(20);
+    }
+    for (const mode of [null, 'tax_included', 'tax_excluded']) {
+      expect(count((c) => c.input.documentTaxMode === mode)).toBeGreaterThan(20);
+    }
+    for (const currency of ['USD', 'JPY', 'KWD']) {
+      expect(count((c) => c.input.currency.name === currency)).toBeGreaterThan(10);
+    }
+    expect(count((c) => c.input.companyPriceInclude === 'tax_included')).toBeGreaterThan(20);
+    expect(
+      count((c) => c.input.taxes.some((t) => t.priceIncludeOverride === 'tax_included')),
+    ).toBeGreaterThan(20);
+    expect(count((c) => c.output.taxes.some((t) => t.priceInclude))).toBeGreaterThan(20);
+  });
+
+  test('floating-point buckets', () => {
+    const price = (c: VectorFile['cases'][number]): number => c.input.baseLine.priceUnit;
+    expect(count((c) => Object.is(price(c), -0))).toBeGreaterThan(0);
+    expect(count((c) => price(c) === 1.005)).toBeGreaterThan(0);
+    expect(count((c) => price(c) === 2.675)).toBeGreaterThan(0);
+    expect(count((c) => price(c) === 0.1 + 0.2)).toBeGreaterThan(0);
+    expect(count((c) => price(c) < 0)).toBeGreaterThan(0);
+    expect(count((c) => Math.abs(price(c)) >= 1e8)).toBeGreaterThan(0);
+    expect(count((c) => c.input.baseLine.quantity < 0)).toBeGreaterThan(0);
+    expect(
+      count((c) => c.input.taxes.some((t) => t.amountType === 'division' && t.amount === 100)),
+    ).toBeGreaterThan(0);
+    expect(
+      count(
+        (c) =>
+          c.input.taxes
+            .filter((t) => t.amountType === 'percent' && t.priceIncludeOverride === 'tax_included')
+            .reduce((s, t) => s + t.amount, 0) === -100,
+      ),
+    ).toBeGreaterThan(0);
+    expect(
+      count((c) => new Set(c.input.taxes.map((t) => t.sequence)).size < c.input.taxes.length),
+    ).toBeGreaterThan(5);
   });
 });

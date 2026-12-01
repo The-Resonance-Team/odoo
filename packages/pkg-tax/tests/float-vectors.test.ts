@@ -3,7 +3,7 @@
 // fixtures/generate-float-vectors.py). Equality is bit-exact, including the sign of zero.
 import { describe, expect, test } from 'bun:test';
 
-import { computeAll, type PercentTax } from '@odoo/pkg-tax';
+import { computeAll, type TaxInput } from '@odoo/pkg-tax';
 
 import vectors from './fixtures/float-vectors.json';
 
@@ -14,10 +14,9 @@ describe('float vectors from Odoo Python', () => {
 
   for (const v of vectors) {
     test(v.name, () => {
-      const taxes: PercentTax[] = v.taxes.map((t) => ({
+      const taxes: TaxInput[] = v.taxes.map((t) => ({
         ...t,
         amountType: 'percent',
-        priceInclude: false,
         includeBaseAmount: false,
       }));
       const result = computeAll({
@@ -42,12 +41,11 @@ describe('float vectors from Odoo Python', () => {
 
 // Named pitfalls with their expected value spelled out, so a reader sees the point without the JSON.
 describe('floating-point pitfalls', () => {
-  const tax = (amount: number): PercentTax => ({
+  const tax = (amount: number): TaxInput => ({
     id: 1,
     sequence: 1,
     amount,
     amountType: 'percent',
-    priceInclude: false,
     includeBaseAmount: false,
   });
 

@@ -1,5 +1,7 @@
 # Sales storage map (slice S15)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S15 is the second family of the stack part 2. It ports the 20 addons that slices S6 to S8 deferred because their tier is 10 or higher
 (`sale` at tier 10, then 11 to 14). The slice stores data only. It does not compute prices, taxes, margins, invoicing status, loyalty
 rewards, delivery quantities, templates or PDF forms, and a mapped field does not establish import support or Odoo behavior parity.

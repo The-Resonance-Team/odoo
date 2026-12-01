@@ -1,5 +1,7 @@
 # Website community and events storage map (slice S20)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S20 is the seventh family of the stack part 2. It ports the 17 addons of the website community and events family (blog, event website, event
 tracks and booths, forum, e-learning slides and their sale, survey and forum bridges) that slices S6 to S8 deferred because their tier is 10 or above
 (`website_blog` and `website_event` at 10, `website_event_booth`, `website_event_exhibitor`, `website_event_track`, `website_forum` and `website_slides` at 11,

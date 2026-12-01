@@ -1,5 +1,7 @@
 # Americas localization storage map (slice S23)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S23 is the tenth family of the stack part 2. It ports the deferred tier 10 to 13 schema of 14 Latin American localization addons that slice S10 deferred:
 `l10n_co` and `l10n_latam_invoice_document` (tier 10), `l10n_ar`, `l10n_br`, `l10n_cl`, `l10n_do`, `l10n_ec`, `l10n_pa`, `l10n_pe` and `l10n_uy` (11), `l10n_ar_stock`, `l10n_ar_withholding` and `l10n_ec_sale` (12), `l10n_ar_website_sale` (13).
 The slice stores data only. It does not build a chart of accounts, call AFIP/ARCA, SRI, SII or SUNAT, issue or cancel a fiscal document, or compute a tax, and a mapped field does not establish import support or Odoo behavior parity.

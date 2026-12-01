@@ -1,5 +1,7 @@
 # Website commerce storage map (slice S19)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S19 is the sixth family of the stack part 2. It ports the 15 addons of the website and commerce family that slices S6 to S8 deferred because their tier is
 10 or above (six addons at tier 10, `website_crm_iap_reveal` at 11, `website_sale` at 12, five at 13, `website_customer` and `website_sale_collect` at 14).
 The slice stores data only. It does not render a shop, price a cart, call the IAP lead services or assign partners, and a mapped field does not establish

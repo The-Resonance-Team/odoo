@@ -302,8 +302,8 @@ secondary classes. The primary class is the disposition of the whole surface.
   drive result ordering (`odoo/orm/models.py:88,470,4741-4784`).
 - Decision: preserve Odoo monetary results, rounding and exchange-rate fallback
   as compatibility goals. No parity claim without oracle tests. The review
-  spec leaves static analytic-plan fields and statutory tax configuration
-  unresolved.
+  spec leaves static analytic-plan fields unresolved. Tax storage is decided
+  in `docs/adr/0010-odoo-shaped-tax-storage.md` and is not built.
 - Current: `docs/DIFF.md:343-354` stores selection and translated values as
   metadata. `docs/adr/0001-odoo-money-compatibility.md` records the money goal.
 - Status: `unknown`. Ordering, collation, locale activation and rate fallback

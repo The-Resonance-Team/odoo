@@ -1,5 +1,7 @@
 # Payment and delivery integrations storage map (slice S9)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S9 of the port stack: the 23 payment provider addons (`payment_adyen` to `payment_xendit`, tier 8) and
 `account_qr_code_emv` (tier 9). It stores data only. It does not talk to any provider, sign requests, process
 webhooks or render QR codes. A mapped field does not establish import support or Odoo behavior parity. No table is

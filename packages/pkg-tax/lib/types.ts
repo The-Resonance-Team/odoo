@@ -3,6 +3,8 @@
 
 export type TaxMode = 'tax_included' | 'tax_excluded';
 
+export type TaxExigibility = 'on_invoice' | 'on_payment';
+
 export type RoundingMethodInput = 'round_per_line' | 'round_globally';
 
 export type SpecialMode = false | 'total_excluded' | 'total_included';
@@ -55,6 +57,10 @@ export interface TaxInput {
   readonly isBaseAffected?: boolean;
   /** `analytic`: the tax line keeps the analytic distribution of the base line. Odoo's default is false. */
   readonly analytic?: boolean;
+  /** `tax_exigibility`. `on_payment` is cash basis. Odoo's default is `on_invoice`. */
+  readonly taxExigibility?: TaxExigibility;
+  /** `cash_basis_transition_account_id`: the account of the tax lines of a cash-basis tax until it is paid. */
+  readonly cashBasisTransitionAccountId?: OpaqueId | null;
   /**
    * `invoice_repartition_line_ids` and `refund_repartition_line_ids`. Absent means Odoo's default: a base and
    * a tax line of 100%, per document type, with no account and no tags. `has_negative_factor` is derived
@@ -97,6 +103,8 @@ export interface ComputeAllInput {
   readonly isRefund?: boolean;
   /** `product.account_tag_ids`, added to the base tags and to the tags of every tax line. */
   readonly productTagIds?: readonly OpaqueId[];
+  /** `include_caba_tags`: the tags and the own account of cash-basis taxes count as for `on_invoice` taxes. */
+  readonly includeCabaTags?: boolean;
   /**
    * `rounding` of the company currency. In `compute_all` it only rounds the company-currency amounts of the
    * repartition lines, which break sort ties. Defaults to `precisionRounding` (the line currency).
@@ -113,12 +121,14 @@ export interface TaxData {
   readonly priceInclude: boolean;
   /** The group this tax came from (`group_per_tax`), or null. A child in two groups reports the last one in sort order. */
   readonly groupTaxId: number | null;
-  /** `account_id` of the repartition line (an account is never replaced by a default in `compute_all`'s output). */
+  /** The account of the line, or the transition account of a cash-basis tax (`_get_aml_target_tax_account`). Null when there is none. */
   readonly accountId: OpaqueId | null;
   /** The repartition line id, or null for the default lines of a tax without `repartitionLines`. */
   readonly taxRepartitionLineId: number | null;
   readonly useInTaxClosing: boolean;
   readonly isReverseCharge: boolean;
+  /** `tax_exigibility` of the tax. */
+  readonly taxExigibility: TaxExigibility;
   /** `tag_ids`: product tags, the line's tags and the base tags of the taxes that include the base amount. */
   readonly tagIds: readonly OpaqueId[];
   /** `tax_ids`: the taxes whose base this tax's amount joins. */

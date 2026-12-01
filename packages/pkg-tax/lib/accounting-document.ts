@@ -39,6 +39,7 @@ export function addAccountingDataWith(
       })),
       {
         isRefund: baseLine.isRefund ?? false,
+        includeCabaTags: options.includeCabaTags ?? false,
         productTagIds: baseLine.productTagIds ?? [],
         currencyRounding: baseLine.currency.rounding,
         companyRounding: company.currency.rounding,

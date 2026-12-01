@@ -1,0 +1,91 @@
+// Sidecar for `account_journal` columns declared by addon `l10n_ar` (ADR 0006).
+model AccountJournalL10nAr {
+  accountJournalId       BigInt         @id @map("account_journal_id")
+  accountJournal         AccountJournal @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_pos_number    Int?           @map("l10n_ar_afip_pos_number")
+  l10n_ar_afip_pos_partner_id BigInt?        @map("l10n_ar_afip_pos_partner_id")
+  l10nArAfipPosPartner   Partner?       @relation(fields: [l10n_ar_afip_pos_partner_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_ar_afip_pos_system    String?        @map("l10n_ar_afip_pos_system") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ar_is_pos            Boolean?       @map("l10n_ar_is_pos")
+
+  @@index([l10n_ar_afip_pos_partner_id])
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_ar` (ADR 0006).
+model AccountMoveL10nAr {
+  accountMoveId                  BigInt                        @id @map("account_move_id")
+  accountMove                    AccountMove                   @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_responsibility_type_id BigInt?                       @map("l10n_ar_afip_responsibility_type_id")
+  l10nArAfipResponsibilityType   L10nArAfipResponsibilityType? @relation(fields: [l10n_ar_afip_responsibility_type_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_ar_afip_service_end           DateTime?                     @db.Date @map("l10n_ar_afip_service_end")
+  l10n_ar_afip_service_start         DateTime?                     @db.Date @map("l10n_ar_afip_service_start")
+
+  @@index([l10n_ar_afip_responsibility_type_id])
+}
+
+// Sidecar for `account_account` columns declared by addon `l10n_ar` (ADR 0006).
+model AccountAccountL10nAr {
+  accountAccountId     BigInt              @id @map("account_account_id")
+  accountAccount       AccountAccount      @relation(fields: [accountAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_arca_activity_id BigInt?             @map("l10n_ar_arca_activity_id")
+  l10nArArcaActivity   L10nArArcaActivity? @relation(fields: [l10n_ar_arca_activity_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_ar_arca_activity_id])
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_ar` (ADR 0006).
+model CompanyL10nAr {
+  companyId            BigInt              @id @map("company_id")
+  company              Company             @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_start_date  DateTime?           @db.Date @map("l10n_ar_afip_start_date")
+  l10n_ar_arca_activity_id BigInt?             @map("l10n_ar_arca_activity_id")
+  l10nArArcaActivity   L10nArArcaActivity? @relation(fields: [l10n_ar_arca_activity_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_ar_arca_activity_id])
+}
+
+// Sidecar for `res_country` columns declared by addon `l10n_ar` (ADR 0006).
+model CountryL10nAr {
+  countryId            BigInt  @id @map("country_id")
+  country              Country @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_code       String? @map("l10n_ar_afip_code")
+  l10n_ar_legal_entity_vat String? @map("l10n_ar_legal_entity_vat")
+  l10n_ar_natural_vat     String? @map("l10n_ar_natural_vat")
+  l10n_ar_other_vat       String? @map("l10n_ar_other_vat")
+}
+
+// Sidecar for `res_currency` columns declared by addon `l10n_ar` (ADR 0006).
+model CurrencyL10nAr {
+  currencyId     BigInt   @id @map("currency_id")
+  currency       Currency @relation(fields: [currencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_code String?  @map("l10n_ar_afip_code")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_ar` (ADR 0006).
+model PartnerL10nAr {
+  partnerId                      BigInt                        @id @map("partner_id")
+  partner                        Partner                       @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_code                 String?                       @map("l10n_ar_afip_code")
+  l10n_ar_afip_id_value              String?                       @map("l10n_ar_afip_id_value")
+  l10n_ar_afip_responsibility_type_id BigInt?                       @map("l10n_ar_afip_responsibility_type_id")
+  l10nArAfipResponsibilityType   L10nArAfipResponsibilityType? @relation(fields: [l10n_ar_afip_responsibility_type_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_ar_gross_income_number        String?                       @map("l10n_ar_gross_income_number")
+  l10n_ar_gross_income_type          String?                       @map("l10n_ar_gross_income_type") // closed selection, CHECK in the migration
+
+  @@index([l10n_ar_afip_responsibility_type_id])
+}
+
+// Sidecar for `uom_uom` columns declared by addon `l10n_ar` (ADR 0006).
+model UnitOfMeasureL10nAr {
+  unitOfMeasureId BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_afip_code  String?       @map("l10n_ar_afip_code")
+}
+
+// Sidecar for `l10n_latam_document_type` columns declared by addon `l10n_ar` (ADR 0006).
+model L10nLatamDocumentTypeL10nAr {
+  l10n_latam_document_type_id BigInt                @id @map("l10n_latam_document_type_id")
+  l10nLatamDocumentType   L10nLatamDocumentType @relation(fields: [l10n_latam_document_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ar_letter            String?               @map("l10n_ar_letter") // open selection (extended by selection_add, or values built in code): no CHECK
+  purchaseAliquots        String?               @map("purchase_aliquots") // closed selection, CHECK in the migration
+}

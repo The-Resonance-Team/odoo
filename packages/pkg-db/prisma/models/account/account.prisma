@@ -87,6 +87,8 @@ model AccountAccount {
   companyL10nEeL10nEeRoundingDifferenceProfitAccounts CompanyL10nEe[] @relation("CompanyL10nEe_l10nEeRoundingDifferenceProfitAccountId")
   accountAccountL10nPt AccountAccountL10nPt?
 
+  accountAccountL10nAr AccountAccountL10nAr?
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -350,6 +352,11 @@ model AccountJournal {
   posConfigL10nEsPoses PosConfigL10nEsPos[]
   websiteL10nEsWebsiteSales WebsiteL10nEsWebsiteSale[]
 
+  accountJournalL10nLatamInvoiceDocument AccountJournalL10nLatamInvoiceDocument?
+  accountJournalL10nAr AccountJournalL10nAr?
+  accountJournalL10nBr AccountJournalL10nBr?
+  accountJournalL10nEc AccountJournalL10nEc?
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -577,6 +584,11 @@ model AccountMove {
   accountMoveL10nRoEdi AccountMoveL10nRoEdi?
   accountMoveL10nRsEdi AccountMoveL10nRsEdi?
 
+  accountMoveL10nLatamInvoiceDocument AccountMoveL10nLatamInvoiceDocument?
+  accountMoveL10nAr AccountMoveL10nAr?
+  accountMoveL10nDo AccountMoveL10nDo?
+  accountMoveL10nEc AccountMoveL10nEc?
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -712,6 +724,8 @@ model AccountMoveLine {
 
   accountMoveLineL10nGrEdi AccountMoveLineL10nGrEdi?
   accountMoveLineL10nHrEdi AccountMoveLineL10nHrEdi?
+
+  accountMoveLineL10nLatamInvoiceDocument AccountMoveLineL10nLatamInvoiceDocument?
 
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")

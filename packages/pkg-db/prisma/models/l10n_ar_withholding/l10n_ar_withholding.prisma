@@ -1,0 +1,25 @@
+// `l10n_ar.earnings.scale` (table `l10n_ar_earnings_scale`).
+model L10nArEarningsScale {
+  id                       BigInt                    @id @default(autoincrement())
+  name                     Json                       // translated
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  l10nArEarningsScaleLines L10nArEarningsScaleLine[]
+
+  @@map("l10n_ar_earnings_scale")
+}
+
+// `l10n_ar.earnings.scale.line` (table `l10n_ar_earnings_scale_line`).
+model L10nArEarningsScaleLine {
+  id         BigInt              @id @default(autoincrement())
+  percentage Float?
+  scaleId    BigInt              @map("scale_id")
+  scale      L10nArEarningsScale @relation(fields: [scaleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  toAmount   Decimal?            @db.Decimal @map("to_amount")
+  createdAt  DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  @@index([scaleId])
+  @@map("l10n_ar_earnings_scale_line")
+}

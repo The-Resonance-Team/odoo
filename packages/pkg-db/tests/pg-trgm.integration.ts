@@ -3,7 +3,7 @@ import { Client } from 'pg';
 import { testDatabaseUrl } from './test-database';
 import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
-// Q4: pg_trgm is enabled by a base migration and the trigram indexes skipped in S2 to S8 are ported (S15 adds sale_order.name and S16 adds repair_order.name, S19 adds five product_template columns of website_sale, S22 adds account_move.l10n_hu_edi_transaction_code of l10n_hu_edi; tables with their exact Odoo names, the website_sale columns in the ProductTemplateWebsiteSale sidecar).
+// Q4: pg_trgm is enabled by a base migration and the trigram indexes skipped in S2 to S8 are ported (S15 adds sale_order.name and S16 adds repair_order.name, S19 adds five product_template columns of website_sale, S22 adds account_move.l10n_hu_edi_transaction_code of l10n_hu_edi, S23 adds l10n_ar_afip_responsibility_type.name of l10n_ar; tables with their exact Odoo names, the website_sale columns in the ProductTemplateWebsiteSale sidecar).
 const pgTrgmMigrations = [
   't00_base__pg_trgm',
   't04_mail__trigram_indexes',
@@ -17,6 +17,7 @@ const pgTrgmMigrations = [
   't09_purchase__trigram_indexes',
   't10_l10n_hu_edi__trigram_indexes',
   't10_sale__trigram_indexes',
+  't11_l10n_ar__trigram_indexes',
   't12_repair__trigram_indexes',
   't12_website_sale__trigram_indexes',
 ];
@@ -74,6 +75,7 @@ const expected: Array<[string, string, string]> = [
     'account_move_l10n_hu_edi_transaction_code_index',
     'l10n_hu_edi_transaction_code',
   ],
+  ['l10n_ar_afip_responsibility_type', 'l10n_ar_afip_responsibility_type_name_index', 'name'],
 ];
 
 async function indexes(client: Client) {
@@ -105,7 +107,7 @@ test('pg_trgm migrations are pinned and ordered', () => {
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
 });
 
-test('the migrated database has 35 trigram indexes and the extension', async () => {
+test('the migrated database has 36 trigram indexes and the extension', async () => {
   const client = new Client({
     connectionString: testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL),
   });
@@ -113,7 +115,7 @@ test('the migrated database has 35 trigram indexes and the extension', async () 
   try {
     const extension = await client.query(`SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm'`);
     expect(extension.rowCount).toBe(1);
-    expect(expected).toHaveLength(35);
+    expect(expected).toHaveLength(36);
     expectAllIndexes(await indexes(client));
   } finally {
     await client.end();

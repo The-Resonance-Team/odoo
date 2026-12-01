@@ -1,0 +1,9 @@
+// Sidecar for `sale_order_line` columns declared by addon `sale_expense_margin` (ADR 0006).
+model SaleOrderLineSaleExpenseMargin {
+  saleOrderLineId BigInt        @id @map("sale_order_line_id")
+  saleOrderLine   SaleOrderLine @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  expenseId       BigInt?       @map("expense_id")
+  expense         HrExpense?    @relation(fields: [expenseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([expenseId])
+}

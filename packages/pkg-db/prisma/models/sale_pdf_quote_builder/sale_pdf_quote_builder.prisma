@@ -1,0 +1,95 @@
+// `quotation.document` (table `quotation_document`).
+model QuotationDocument {
+  id                                 BigInt                              @id @default(autoincrement())
+  active                             Boolean?
+  addByDefault                       Boolean?                            @map("add_by_default")
+  documentType                       String                              @map("document_type") // closed selection, CHECK in the migration
+  irAttachmentId                     BigInt                              @map("ir_attachment_id")
+  irAttachment                       Attachment                          @relation(fields: [irAttachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                           Int?
+  createdAt                          DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  headerFooterQuotationTemplates     HeaderFooterQuotationTemplate[]
+  quotationDocumentSaleOrders        QuotationDocumentSaleOrder[]
+  quotationDocumentSalePdfFormFields QuotationDocumentSalePdfFormField[]
+
+  @@index([irAttachmentId])
+  @@map("quotation_document")
+}
+
+// `sale.pdf.form.field` (table `sale_pdf_form_field`).
+model SalePdfFormField {
+  id                                 BigInt                              @id @default(autoincrement())
+  documentType                       String                              @map("document_type") // closed selection, CHECK in the migration
+  name                               String
+  path                               String?
+  createdAt                          DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  productDocumentSalePdfFormFields   ProductDocumentSalePdfFormField[]
+  quotationDocumentSalePdfFormFields QuotationDocumentSalePdfFormField[]
+
+  @@unique([name, documentType], map: "sale_pdf_form_field__unique_name_per_doc_type")
+  @@map("sale_pdf_form_field")
+}
+
+// Odoo relation table `header_footer_quotation_template_rel` (quotation_document_id -> quotation.document, sale_order_template_id -> sale.order.template).
+model HeaderFooterQuotationTemplate {
+  quotationDocumentId BigInt            @map("quotation_document_id")
+  quotationDocument   QuotationDocument @relation(fields: [quotationDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderTemplateId BigInt            @map("sale_order_template_id")
+  saleOrderTemplate   SaleOrderTemplate @relation(map: "header_footer_quotation_template_rel_sale_order_templ_545a91574", fields: [saleOrderTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([quotationDocumentId, saleOrderTemplateId])
+  @@index([saleOrderTemplateId, quotationDocumentId])
+  @@map("header_footer_quotation_template_rel")
+}
+
+// Odoo relation table `product_document_sale_pdf_form_field_rel` (product_document_id -> product.document, sale_pdf_form_field_id -> sale.pdf.form.field).
+model ProductDocumentSalePdfFormField {
+  productDocumentId  BigInt           @map("product_document_id")
+  productDocument    ProductDocument  @relation(map: "product_document_sale_pdf_form_field_rel_product_docu_2f0d4ef3f", fields: [productDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  salePdfFormFieldId BigInt           @map("sale_pdf_form_field_id")
+  salePdfFormField   SalePdfFormField @relation(map: "product_document_sale_pdf_form_field_rel_sale_pdf_for_655596e38", fields: [salePdfFormFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productDocumentId, salePdfFormFieldId])
+  @@index([salePdfFormFieldId, productDocumentId])
+  @@map("product_document_sale_pdf_form_field_rel")
+}
+
+// Odoo relation table `quotation_document_sale_order_rel` (sale_order_id -> sale.order, quotation_document_id -> quotation.document).
+model QuotationDocumentSaleOrder {
+  saleOrderId         BigInt            @map("sale_order_id")
+  saleOrder           SaleOrder         @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quotationDocumentId BigInt            @map("quotation_document_id")
+  quotationDocument   QuotationDocument @relation(fields: [quotationDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([saleOrderId, quotationDocumentId])
+  @@index([quotationDocumentId, saleOrderId])
+  @@map("quotation_document_sale_order_rel")
+}
+
+// Odoo relation table `quotation_document_sale_pdf_form_field_rel` (quotation_document_id -> quotation.document, sale_pdf_form_field_id -> sale.pdf.form.field).
+model QuotationDocumentSalePdfFormField {
+  quotationDocumentId BigInt            @map("quotation_document_id")
+  quotationDocument   QuotationDocument @relation(map: "quotation_document_sale_pdf_form_field_rel_quotation__cc519f946", fields: [quotationDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  salePdfFormFieldId  BigInt            @map("sale_pdf_form_field_id")
+  salePdfFormField    SalePdfFormField  @relation(map: "quotation_document_sale_pdf_form_field_rel_sale_pdf_f_55ff595d4", fields: [salePdfFormFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([quotationDocumentId, salePdfFormFieldId])
+  @@index([salePdfFormFieldId, quotationDocumentId])
+  @@map("quotation_document_sale_pdf_form_field_rel")
+}
+
+// Odoo relation table `sale_order_line_product_document_rel` (sale_order_line_id -> sale.order.line, product_document_id -> product.document).
+model SaleOrderLineProductDocument {
+  saleOrderLineId   BigInt          @map("sale_order_line_id")
+  saleOrderLine     SaleOrderLine   @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productDocumentId BigInt          @map("product_document_id")
+  productDocument   ProductDocument @relation(fields: [productDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([saleOrderLineId, productDocumentId])
+  @@index([productDocumentId, saleOrderLineId])
+  @@map("sale_order_line_product_document_rel")
+}

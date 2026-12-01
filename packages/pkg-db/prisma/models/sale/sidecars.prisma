@@ -1,0 +1,118 @@
+// Sidecar for `account_analytic_line` columns declared by addon `sale` (ADR 0006).
+model AccountAnalyticLineSale {
+  accountAnalyticLineId BigInt              @id @map("account_analytic_line_id")
+  accountAnalyticLine   AccountAnalyticLine @relation(fields: [accountAnalyticLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  orderId               BigInt?             @map("order_id")
+  order                 SaleOrder?          @relation(fields: [orderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reinvoiceMoveId       BigInt?             @map("reinvoice_move_id")
+  reinvoiceMove         AccountMove?        @relation(fields: [reinvoiceMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  soLine                BigInt?             @map("so_line")
+  soLineRel             SaleOrderLine?      @relation(fields: [soLine], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([orderId])
+  @@index([reinvoiceMoveId])
+  @@index([soLine])
+}
+
+// Sidecar for `account_move` columns declared by addon `sale` (ADR 0006).
+model AccountMoveSale {
+  accountMoveId BigInt       @id @map("account_move_id")
+  accountMove   AccountMove  @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  campaignId    BigInt?      @map("campaign_id")
+  campaign      UtmCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mediumId      BigInt?      @map("medium_id")
+  medium        UtmMedium?   @relation(fields: [mediumId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sourceId      BigInt?      @map("source_id")
+  source        UtmSource?   @relation(fields: [sourceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  teamId        BigInt?      @map("team_id")
+  team          SalesTeam?   @relation(fields: [teamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([campaignId])
+  @@index([mediumId])
+  @@index([sourceId])
+  @@index([teamId])
+}
+
+// Sidecar for `account_move_line` columns declared by addon `sale` (ADR 0006).
+model AccountMoveLineSale {
+  accountMoveLineId BigInt          @id @map("account_move_line_id")
+  accountMoveLine   AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isDownpayment     Boolean?        @map("is_downpayment")
+}
+
+// Sidecar for `payment_provider` columns declared by addon `sale` (ADR 0006).
+model PaymentProviderSale {
+  paymentProviderId BigInt          @id @map("payment_provider_id")
+  paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  soReferenceType   String?         @map("so_reference_type") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `product_attribute_custom_value` columns declared by addon `sale` (ADR 0006).
+model ProductAttributeCustomValueSale {
+  productAttributeCustomValueId BigInt                      @id @map("product_attribute_custom_value_id")
+  productAttributeCustomValue   ProductAttributeCustomValue @relation(fields: [productAttributeCustomValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderLineId               BigInt?                     @map("sale_order_line_id")
+  saleOrderLine                 SaleOrderLine?              @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([saleOrderLineId])
+}
+
+// Sidecar for `product_category` columns declared by addon `sale` (ADR 0006).
+model ProductCategorySale {
+  productCategoryId                     BigInt          @id @map("product_category_id")
+  productCategory                       ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyAccountInvoicedNotDeliveredId Json?           @map("property_account_invoiced_not_delivered_id")
+  propertyAccountInvoicesToIssueId      Json?           @map("property_account_invoices_to_issue_id")
+}
+
+// Sidecar for `product_document` columns declared by addon `sale` (ADR 0006).
+model ProductDocumentSale {
+  productDocumentId BigInt          @id @map("product_document_id")
+  productDocument   ProductDocument @relation(fields: [productDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachedOnSale    String          @map("attached_on_sale") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `product_template` columns declared by addon `sale` (ADR 0006).
+model ProductTemplateSale {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  invoicePolicy     String          @map("invoice_policy") // open selection (extended by selection_add, or values built in code): no CHECK
+  reinvoicePolicy   String?         @map("reinvoice_policy") // closed selection, CHECK in the migration
+  saleDelay         Json?           @map("sale_delay")
+  saleLineWarnMsg   String?         @map("sale_line_warn_msg")
+  serviceType       String?         @map("service_type") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `res_company` columns declared by addon `sale` (ADR 0006).
+model CompanySale {
+  companyId                   BigInt          @id @map("company_id")
+  company                     Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  displayProductImagesOnSo    Boolean?        @map("display_product_images_on_so")
+  downpaymentAccountId        BigInt?         @map("downpayment_account_id")
+  downpaymentAccount          AccountAccount? @relation(fields: [downpaymentAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  portalConfirmationPay       Boolean?        @map("portal_confirmation_pay")
+  portalConfirmationSign      Boolean?        @map("portal_confirmation_sign")
+  prepaymentPercent           Float?          @map("prepayment_percent")
+  quotationValidityDays       Int?            @map("quotation_validity_days")
+  saleAutomaticInvoice        Boolean?        @map("sale_automatic_invoice")
+  saleDiscountProductId       BigInt?         @map("sale_discount_product_id")
+  saleDiscountProduct         ProductVariant? @relation(fields: [saleDiscountProductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  saleInvoicePolicy           String          @map("sale_invoice_policy") // open selection (extended by selection_add, or values built in code): no CHECK
+  saleOnboardingPaymentMethod String?         @map("sale_onboarding_payment_method") // closed selection, CHECK in the migration
+  showSolNumbers              Boolean?        @map("show_sol_numbers")
+
+  @@index([downpaymentAccountId])
+  @@index([saleDiscountProductId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `sale` (ADR 0006).
+model PartnerSale {
+  partnerId        BigInt            @id @map("partner_id")
+  partner          Partner           @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  incotermId       BigInt?           @map("incoterm_id")
+  incoterm         AccountIncoterms? @relation(fields: [incotermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  incotermLocation String?           @map("incoterm_location")
+  saleWarnMsg      String?           @map("sale_warn_msg")
+
+  @@index([incotermId])
+}

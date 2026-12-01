@@ -28,6 +28,8 @@ model ProjectMilestone {
 
   projectTasks ProjectTask[]
 
+  projectMilestoneSaleProject ProjectMilestoneSaleProject?
+
   @@index([projectId])
 }
 
@@ -84,6 +86,11 @@ model ProjectProject {
   purchaseOrderProjectPurchases PurchaseOrderProjectPurchase[]
   mrpBomProjectMrps MrpBomProjectMrp[]
   mrpProductionProjectMrps MrpProductionProjectMrp[]
+
+  projectProjectSaleProject ProjectProjectSaleProject?
+  projectProjectCrmSaleProject ProjectProjectCrmSaleProject?
+  saleOrderSaleProjects SaleOrderSaleProject[]
+  saleOrderLineSaleProjects SaleOrderLineSaleProject[]
 
   @@index([accountId])
   @@index([aliasId])
@@ -202,6 +209,9 @@ model ProjectTask {
   projectTaskHrTimesheet                    ProjectTaskHrTimesheet?
 
   projectTaskWebsiteProject ProjectTaskWebsiteProject?
+
+  projectTaskSaleProject ProjectTaskSaleProject?
+  saleOrderLineSaleProjects SaleOrderLineSaleProject[]
 
   @@index([isTemplate], where: raw("is_template IS TRUE"), map: "project_task__is_template_idx")
   @@index([companyId])

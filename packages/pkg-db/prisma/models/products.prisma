@@ -29,6 +29,8 @@ model ProductCategory {
 
   productCategoryMrpAccount ProductCategoryMrpAccount?
 
+  productCategorySale ProductCategorySale?
+
   @@index([parentId])
   @@index([parentPath])
   @@index([companyId])
@@ -152,6 +154,13 @@ model ProductTemplate {
   productProductProductTemplates ProductProductProductTemplate[]
   productTemplateStockLandedCosts ProductTemplateStockLandedCosts?
 
+  productOptionalSrcs ProductOptional[] @relation("ProductOptional_srcId")
+  productOptionalDests ProductOptional[] @relation("ProductOptional_destId")
+  productTemplateSale ProductTemplateSale?
+  productTemplateSaleProject ProductTemplateSaleProject?
+  productTemplatePartnership ProductTemplatePartnership?
+  productTemplateSaleProductMatrix ProductTemplateSaleProductMatrix?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -234,6 +243,11 @@ model ProductVariant {
   purchaseRequisitionLines PurchaseRequisitionLine[]
   productProductProductTemplates ProductProductProductTemplate[]
   productProductStockLandedCostLineses ProductProductStockLandedCostLines[]
+
+  saleOrderLines SaleOrderLine[]
+  saleOrderTemplateLines SaleOrderTemplateLine[]
+  customerProductReferences CustomerProductReference[]
+  companySales CompanySale[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])
@@ -371,6 +385,9 @@ model ProductTemplateAttributeValue {
   posOrderLineProductTemplateAttributeValues PosOrderLineProductTemplateAttributeValue[]
   posPrepLineProductTemplateAttributeValues PosPrepLineProductTemplateAttributeValue[]
 
+  productTemplateAttributeValueSaleOrderLines ProductTemplateAttributeValueSaleOrderLine[]
+  productTemplateAttributeValueSaleOrderTemplateLines ProductTemplateAttributeValueSaleOrderTemplateLine[]
+
   @@unique([lineId, valueId])
   @@index([valueId])
   @@index([templateId])
@@ -406,6 +423,9 @@ model ProductAttributeCustomValue {
   updatedAt        DateTime?                     @map("updated_at") @db.Timestamptz(6)
 
   productAttributeCustomValuePointOfSale ProductAttributeCustomValuePointOfSale?
+
+  productAttributeCustomValueSale ProductAttributeCustomValueSale?
+  productAttributeCustomValueSaleManagement ProductAttributeCustomValueSaleManagement?
 
   @@index([attributeValueId])
 }

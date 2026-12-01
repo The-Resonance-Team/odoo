@@ -3,7 +3,7 @@ import { Client } from 'pg';
 import { testDatabaseUrl } from './test-database';
 import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
-// Q4: pg_trgm is enabled by a base migration and the trigram indexes skipped in S2 to S8 are ported.
+// Q4: pg_trgm is enabled by a base migration and the trigram indexes skipped in S2 to S8 are ported (S15 adds sale_order.name, a table with its exact Odoo name).
 const pgTrgmMigrations = [
   't00_base__pg_trgm',
   't04_mail__trigram_indexes',
@@ -15,6 +15,7 @@ const pgTrgmMigrations = [
   't08_project__trigram_indexes',
   't09_hr_recruitment__trigram_indexes',
   't09_purchase__trigram_indexes',
+  't10_sale__trigram_indexes',
 ];
 // [table, index name, indexed expression]
 const json = (column: string) => `(jsonb_path_query_array(${column}, '$.*')::text)`;
@@ -46,6 +47,7 @@ const expected: Array<[string, string, string]> = [
   ['HrApplicant', 'hr_applicant_email_from_index', 'email_from'],
   ['HrApplicant', 'hr_applicant_email_normalized_index', 'email_normalized'],
   ['PurchaseOrder', 'purchase_order_name_index', 'name'],
+  ['sale_order', 'sale_order_name_index', 'name'],
 ];
 
 async function indexes(client: Client) {
@@ -77,7 +79,7 @@ test('pg_trgm migrations are pinned and ordered', () => {
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
 });
 
-test('the migrated database has 27 trigram indexes and the extension', async () => {
+test('the migrated database has 28 trigram indexes and the extension', async () => {
   const client = new Client({
     connectionString: testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL),
   });
@@ -85,7 +87,7 @@ test('the migrated database has 27 trigram indexes and the extension', async () 
   try {
     const extension = await client.query(`SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm'`);
     expect(extension.rowCount).toBe(1);
-    expect(expected).toHaveLength(27);
+    expect(expected).toHaveLength(28);
     expectAllIndexes(await indexes(client));
   } finally {
     await client.end();

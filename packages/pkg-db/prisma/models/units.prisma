@@ -47,6 +47,11 @@ model UnitOfMeasure {
 
   purchaseRequisitionLines PurchaseRequisitionLine[]
 
+  saleOrderLineProductUoms SaleOrderLine[] @relation("SaleOrderLine_productUomId")
+  saleOrderLineSectionUoms SaleOrderLine[] @relation("SaleOrderLine_sectionUomId")
+  saleOrderTemplateLineProductUoms SaleOrderTemplateLine[] @relation("SaleOrderTemplateLine_productUomId")
+  saleOrderTemplateLineSectionUoms SaleOrderTemplateLine[] @relation("SaleOrderTemplateLine_sectionUomId")
+
   @@index([relativeUnitId])
   @@index([parentPath])
 }

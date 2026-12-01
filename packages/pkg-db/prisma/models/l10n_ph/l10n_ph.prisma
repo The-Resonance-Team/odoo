@@ -1,0 +1,33 @@
+// `l10n_ph.discount.privilege` (table `l10n_ph_discount_privilege`). The Odoo column `fiscal_position_id` is not ported: it waits for the tax schema ticket.
+model L10nPhDiscountPrivilege {
+  id                 BigInt                                   @id @default(autoincrement())
+  accountId          BigInt                                   @map("account_id")
+  account            AccountAccount                           @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  active             Boolean?
+  companyId          BigInt                                   @map("company_id")
+  company            Company                                  @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  discountAmount     Decimal                                  @db.Decimal @map("discount_amount")
+  discountType       String                                   @map("discount_type") // closed selection, CHECK in the migration
+  name               String
+  createdAt          DateTime?                                @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?                                @map("updated_at") @db.Timestamptz(6)
+
+  appliedToCategorys L10nPhDiscountPrivilegeProductCategory[]
+
+  @@unique([name, companyId], map: "l10n_ph_discount_privilege__name_company_uniq")
+  @@index([accountId])
+  @@index([companyId])
+  @@map("l10n_ph_discount_privilege")
+}
+
+// Odoo relation table `l10n_ph_discount_privilege_product_category_rel` (l10n_ph_discount_privilege_id -> l10n_ph.discount.privilege, product_category_id -> product.category).
+model L10nPhDiscountPrivilegeProductCategory {
+  l10n_ph_discount_privilege_id BigInt    @map("l10n_ph_discount_privilege_id")
+  privilege       L10nPhDiscountPrivilege @relation(map: "l10n_ph_discount_privilege_categ_rel_privilege_fkey", fields: [l10n_ph_discount_privilege_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productCategoryId BigInt                @map("product_category_id")
+  productCategory ProductCategory         @relation(map: "l10n_ph_discount_privilege_categ_rel_categ_fkey", fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([l10n_ph_discount_privilege_id, productCategoryId])
+  @@index([productCategoryId, l10n_ph_discount_privilege_id], map: "l10n_ph_discount_privilege_product_category_rel_product_cat_idx")
+  @@map("l10n_ph_discount_privilege_product_category_rel")
+}

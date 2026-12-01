@@ -1,0 +1,34 @@
+// `l10n_in.pan.entity` (table `l10n_in_pan_entity`).
+model L10nInPanEntity {
+  id             BigInt          @id @default(autoincrement())
+  msmeNumber     String?         @map("msme_number")
+  msmeType       String?         @map("msme_type") // closed selection, CHECK in the migration
+  name           String
+  tdsDeduction   String?         @map("tds_deduction") // closed selection, CHECK in the migration
+  type           String?          // closed selection, CHECK in the migration
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  partnerL10nIns PartnerL10nIn[]
+  companyL10nIns CompanyL10nIn[]
+
+  @@unique([name], map: "l10n_in_pan_entity__name_uniq")
+  @@map("l10n_in_pan_entity")
+}
+
+// `l10n_in.port.code` (table `l10n_in_port_code`).
+model L10nInPortCode {
+  id                 BigInt              @id @default(autoincrement())
+  code               String
+  name               String
+  stateId            BigInt?             @map("state_id")
+  state              CountryRegion?      @relation(fields: [stateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveL10nIns AccountMoveL10nIn[]
+
+  @@unique([code], map: "l10n_in_port_code__code_uniq")
+  @@index([stateId])
+  @@map("l10n_in_port_code")
+}

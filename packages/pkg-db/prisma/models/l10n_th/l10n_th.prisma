@@ -1,0 +1,28 @@
+// `l10n_th.tax.invoice` (table `l10n_th_tax_invoice`).
+model L10nThTaxInvoice {
+  id                   BigInt       @id @default(autoincrement())
+  amountResidual       Decimal?     @db.Decimal @map("amount_residual")
+  companyId            BigInt?      @map("company_id")
+  company              Company?     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date                 DateTime?    @db.Date
+  invoiceMoveId        BigInt       @map("invoice_move_id")
+  invoiceMove          AccountMove  @relation("L10nThTaxInvoice_invoiceMoveId", fields: [invoiceMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isPartiallyPaid      Boolean?     @map("is_partially_paid")
+  paymentMoveId        BigInt?      @map("payment_move_id")
+  paymentMove          AccountMove? @relation("L10nThTaxInvoice_paymentMoveId", fields: [paymentMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  reference            String?
+  state                String        // closed selection, CHECK in the migration
+  taxGroupAmounts      Json?        @map("tax_group_amounts")
+  taxInvoiceLines      Json?        @map("tax_invoice_lines")
+  taxInvoiceNumber     String?      @map("tax_invoice_number")
+  totalAmount          Decimal?     @db.Decimal @map("total_amount")
+  totalOnPaymentAmount Decimal?     @db.Decimal @map("total_on_payment_amount")
+  vatAmount            Decimal?     @db.Decimal @map("vat_amount")
+  createdAt            DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@index([companyId])
+  @@index([invoiceMoveId])
+  @@index([paymentMoveId])
+  @@map("l10n_th_tax_invoice")
+}

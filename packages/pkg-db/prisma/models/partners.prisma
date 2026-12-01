@@ -275,6 +275,27 @@ model Company {
   companyL10nAr CompanyL10nAr?
   companyL10nBr CompanyL10nBr?
 
+  l10nEgEdiThumbDrives L10nEgEdiThumbDrive[]
+  l10nIdEfakturCoretaxDocuments L10nIdEfakturCoretaxDocument[]
+  l10nInEwaybills L10nInEwaybill[]
+  l10nInHrLeaveOptionalHolidays L10nInHrLeaveOptionalHoliday[]
+  myinvoisDocuments MyinvoisDocument[]
+  l10nSaEdiDocuments L10nSaEdiDocument[]
+  l10nThTaxInvoices L10nThTaxInvoice[]
+  companyL10nEgEdiEta CompanyL10nEgEdiEta?
+  companyL10nIn CompanyL10nIn?
+  companyL10nInEdi CompanyL10nInEdi?
+  companyL10nInEwaybill CompanyL10nInEwaybill?
+  companyL10nJoEdi CompanyL10nJoEdi?
+  companyL10nJoEdiPos CompanyL10nJoEdiPos?
+  companyL10nKeEdiTremol CompanyL10nKeEdiTremol?
+  companyL10nMyEdi CompanyL10nMyEdi?
+  companyL10nPh CompanyL10nPh?
+  companyL10nPkEdi CompanyL10nPkEdi?
+  companyL10nSaEdi CompanyL10nSaEdi?
+  companyL10nTh CompanyL10nTh?
+  companyL10nTwEdiEcpay CompanyL10nTwEdiEcpay?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -523,6 +544,28 @@ model Partner {
   partnerL10nCo PartnerL10nCo?
   partnerL10nPa PartnerL10nPa?
   partnerL10nPe PartnerL10nPe?
+
+  l10nInEwaybillPartnerBillFroms L10nInEwaybill[] @relation("L10nInEwaybill_partnerBillFromId")
+  l10nInEwaybillPartnerBillTos L10nInEwaybill[] @relation("L10nInEwaybill_partnerBillToId")
+  l10nInEwaybillPartnerShipFroms L10nInEwaybill[] @relation("L10nInEwaybill_partnerShipFromId")
+  l10nInEwaybillPartnerShipTos L10nInEwaybill[] @relation("L10nInEwaybill_partnerShipToId")
+  l10nInEwaybillTransporters L10nInEwaybill[] @relation("L10nInEwaybill_transporterId")
+  accountMoveL10nIns AccountMoveL10nIn[]
+  partnerL10nAeUblPint PartnerL10nAeUblPint?
+  partnerL10nEgEdiEta PartnerL10nEgEdiEta?
+  partnerL10nIdEfakturCoretax PartnerL10nIdEfakturCoretax?
+  partnerL10nIn PartnerL10nIn?
+  partnerL10nKeEdiTremol PartnerL10nKeEdiTremol?
+  partnerL10nLk PartnerL10nLk?
+  partnerL10nMyUblPint PartnerL10nMyUblPint?
+  partnerL10nMyEdi PartnerL10nMyEdi?
+  partnerL10nPh PartnerL10nPh?
+  partnerL10nPkEdi PartnerL10nPkEdi?
+  partnerL10nSaEdi PartnerL10nSaEdi?
+  partnerL10nTh PartnerL10nTh?
+  partnerL10nTwEdiEcpayWebsiteSale PartnerL10nTwEdiEcpayWebsiteSale?
+  accountJournalL10nEgEdiEtas AccountJournalL10nEgEdiEta[]
+  saleOrderL10nInSales SaleOrderL10nInSale[]
 
   @@index([companyId])
   @@index([parentId])

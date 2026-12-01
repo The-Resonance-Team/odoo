@@ -196,6 +196,8 @@ model StockPicking {
 
   stockPickingL10nArStock StockPickingL10nArStock?
 
+  l10nInEwaybillL10nInEwaybillStocks L10nInEwaybillL10nInEwaybillStock[]
+
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
   @@index([companyId], map: "stock_picking__company_id_index")
@@ -304,6 +306,8 @@ model StockMove {
   stockMoveL10nVnEdiViettelStock StockMoveL10nVnEdiViettelStock?
 
   stockMoveL10nGrEdiDeliveryNote StockMoveL10nGrEdiDeliveryNote?
+
+  stockMoveL10nInEwaybillStock StockMoveL10nInEwaybillStock?
 
   @@index([companyId], map: "stock_move__company_id_index")
   @@index([date], map: "stock_move__date_index")

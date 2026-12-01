@@ -1,0 +1,15 @@
+// Sidecar for `hr_leave` columns declared by addon `l10n_in_hr_holidays` (ADR 0006).
+model HrLeaveL10nInHrHolidays {
+  hrLeaveId                    BigInt   @id @map("hr_leave_id")
+  hrLeave                      HrLeave  @relation(fields: [hrLeaveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_contains_sandwich_leaves Boolean? @map("l10n_in_contains_sandwich_leaves")
+}
+
+// Sidecar for `hr_work_entry_type` columns declared by addon `l10n_in_hr_holidays` (ADR 0006).
+model HrWorkEntryTypeL10nInHrHolidays {
+  hrWorkEntryTypeId             BigInt          @id @map("hr_work_entry_type_id")
+  hrWorkEntryType               HrWorkEntryType @relation(fields: [hrWorkEntryTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_is_limited_to_optional_days Boolean?        @map("l10n_in_is_limited_to_optional_days")
+  l10n_in_is_sandwich_leave         Boolean?        @map("l10n_in_is_sandwich_leave")
+  l10n_in_sandwich_policy          String?         @map("l10n_in_sandwich_policy") // closed selection, CHECK in the migration
+}

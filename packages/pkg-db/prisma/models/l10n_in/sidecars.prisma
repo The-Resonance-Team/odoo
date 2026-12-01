@@ -1,0 +1,102 @@
+// Sidecar for `account_move` columns declared by addon `l10n_in` (ADR 0006).
+model AccountMoveL10nIn {
+  accountMoveId            BigInt          @id @map("account_move_id")
+  accountMove              AccountMove     @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_adjustment_type     String?         @map("l10n_in_adjustment_type") // closed selection, CHECK in the migration
+  l10n_in_gst_treatment       String?         @map("l10n_in_gst_treatment") // closed selection, CHECK in the migration
+  l10n_in_gstin              String?         @map("l10n_in_gstin")
+  l10n_in_reseller_partner_id  BigInt?         @map("l10n_in_reseller_partner_id")
+  l10nInResellerPartner    Partner?        @relation(fields: [l10n_in_reseller_partner_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_in_shipping_bill_date   DateTime?       @db.Date @map("l10n_in_shipping_bill_date")
+  l10n_in_shipping_bill_number String?         @map("l10n_in_shipping_bill_number")
+  l10n_in_shipping_port_code_id BigInt?         @map("l10n_in_shipping_port_code_id")
+  l10nInShippingPortCode   L10nInPortCode? @relation(fields: [l10n_in_shipping_port_code_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_in_state_id            BigInt?         @map("l10n_in_state_id")
+  l10nInState              CountryRegion?  @relation(fields: [l10n_in_state_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_in_reseller_partner_id])
+  @@index([l10n_in_shipping_port_code_id])
+  @@index([l10n_in_state_id])
+}
+
+// Sidecar for `account_move_line` columns declared by addon `l10n_in` (ADR 0006).
+model AccountMoveLineL10nIn {
+  accountMoveLineId BigInt          @id @map("account_move_line_id")
+  accountMoveLine   AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_gstr_section String?         @map("l10n_in_gstr_section") // closed selection, CHECK in the migration
+  l10n_in_hsn_code     String?         @map("l10n_in_hsn_code")
+
+  @@index([l10n_in_gstr_section])
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_in` (ADR 0006).
+model ProductTemplateL10nIn {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_hsn_code     String?         @map("l10n_in_hsn_code")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_in` (ADR 0006).
+model PartnerL10nIn {
+  partnerId                 BigInt           @id @map("partner_id")
+  partner                   Partner          @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_gst_treatment        String?          @map("l10n_in_gst_treatment") // closed selection, CHECK in the migration
+  l10n_in_gstin_verified_date   DateTime?        @db.Date @map("l10n_in_gstin_verified_date")
+  l10n_in_gstin_verified_status Boolean?         @map("l10n_in_gstin_verified_status")
+  l10n_in_pan_entity_id         BigInt?          @map("l10n_in_pan_entity_id")
+  l10nInPanEntity           L10nInPanEntity? @relation(fields: [l10n_in_pan_entity_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  l10n_in_tan                 String?          @map("l10n_in_tan")
+
+  @@index([l10n_in_pan_entity_id])
+}
+
+// Sidecar for `account_journal` columns declared by addon `l10n_in` (ADR 0006).
+model AccountJournalL10nIn {
+  accountJournalId  BigInt         @id @map("account_journal_id")
+  accountJournal    AccountJournal @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_self_invoice Boolean?       @map("l10n_in_self_invoice")
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_in` (ADR 0006).
+model CompanyL10nIn {
+  companyId                    BigInt           @id @map("company_id")
+  company                      Company          @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_composition_tax_rate     String?          @map("l10n_in_composition_tax_rate") // closed selection, CHECK in the migration
+  l10n_in_disable_b2c_hsn_reporting Boolean?         @map("l10n_in_disable_b2c_hsn_reporting")
+  l10n_in_edi_production_env       Boolean?         @map("l10n_in_edi_production_env")
+  l10n_in_gst_registration_type    String?          @map("l10n_in_gst_registration_type") // closed selection, CHECK in the migration
+  l10n_in_gstin_status_feature     Boolean?         @map("l10n_in_gstin_status_feature")
+  l10n_in_hsn_code_digit           String?          @map("l10n_in_hsn_code_digit") // closed selection, CHECK in the migration
+  l10n_in_pan_entity_id            BigInt?          @map("l10n_in_pan_entity_id")
+  l10nInPanEntity              L10nInPanEntity? @relation(fields: [l10n_in_pan_entity_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_in_tcs_feature             Boolean?         @map("l10n_in_tcs_feature")
+  l10n_in_tds_feature             Boolean?         @map("l10n_in_tds_feature")
+  l10n_in_upi_id                  String?          @map("l10n_in_upi_id")
+  l10n_in_withholding_journal_id   BigInt?          @map("l10n_in_withholding_journal_id")
+  l10nInWithholdingJournal     AccountJournal?  @relation(fields: [l10n_in_withholding_journal_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_in_pan_entity_id])
+  @@index([l10n_in_withholding_journal_id])
+}
+
+// Sidecar for `uom_uom` columns declared by addon `l10n_in` (ADR 0006).
+model UnitOfMeasureL10nIn {
+  unitOfMeasureId BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_code      String?       @map("l10n_in_code")
+}
+
+// Sidecar for `account_account` columns declared by addon `l10n_in` (ADR 0006).
+model AccountAccountL10nIn {
+  accountAccountId        BigInt         @id @map("account_account_id")
+  accountAccount          AccountAccount @relation(fields: [accountAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_tcs_feature_enabled Boolean?       @map("l10n_in_tcs_feature_enabled")
+  l10n_in_tds_feature_enabled Boolean?       @map("l10n_in_tds_feature_enabled")
+}
+
+// Sidecar for `res_country_state` columns declared by addon `l10n_in` (ADR 0006).
+model CountryRegionL10nIn {
+  countryRegionId BigInt        @id @map("country_region_id")
+  countryRegion   CountryRegion @relation(fields: [countryRegionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_tin       String?       @map("l10n_in_tin")
+}

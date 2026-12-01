@@ -1,0 +1,21 @@
+// Sidecar for `account_move` columns declared by addon `l10n_jo_edi` (ADR 0006).
+model AccountMoveL10nJoEdi {
+  accountMoveId        BigInt      @id @map("account_move_id")
+  accountMove          AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_jo_edi_error       String?     @map("l10n_jo_edi_error")
+  l10n_jo_edi_invoice_type String?     @map("l10n_jo_edi_invoice_type") // closed selection, CHECK in the migration
+  l10n_jo_edi_qr          String?     @map("l10n_jo_edi_qr")
+  l10n_jo_edi_state       String?     @map("l10n_jo_edi_state") // closed selection, CHECK in the migration
+  l10n_jo_edi_uuid        String?     @map("l10n_jo_edi_uuid")
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_jo_edi` (ADR 0006).
+model CompanyL10nJoEdi {
+  companyId                     BigInt   @id @map("company_id")
+  company                       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_jo_edi_client_identifier     String?  @map("l10n_jo_edi_client_identifier")
+  l10n_jo_edi_demo_mode             Boolean? @map("l10n_jo_edi_demo_mode")
+  l10n_jo_edi_secret_key            String?  @map("l10n_jo_edi_secret_key") // ciphertext (ADR 0009)
+  l10n_jo_edi_sequence_income_source String?  @map("l10n_jo_edi_sequence_income_source")
+  l10n_jo_edi_taxpayer_type         String?  @map("l10n_jo_edi_taxpayer_type") // closed selection, CHECK in the migration
+}

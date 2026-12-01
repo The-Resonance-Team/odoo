@@ -1,0 +1,59 @@
+// Sidecar for `account_move` columns declared by addon `l10n_pk_edi` (ADR 0006).
+model AccountMoveL10nPkEdi {
+  accountMoveId         BigInt      @id @map("account_move_id")
+  accountMove           AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_reference    String?     @map("l10n_pk_edi_reference")
+  l10n_pk_edi_refund_reason String?     @map("l10n_pk_edi_refund_reason")
+  l10n_pk_edi_status       String?     @map("l10n_pk_edi_status") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `account_move_line` columns declared by addon `l10n_pk_edi` (ADR 0006).
+model AccountMoveLineL10nPkEdi {
+  accountMoveLineId  BigInt            @id @map("account_move_line_id")
+  accountMoveLine    AccountMoveLine   @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_sale_type  String?           @map("l10n_pk_edi_sale_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_pk_edi_sro_id     BigInt?           @map("l10n_pk_edi_sro_id")
+  l10nPkEdiSro       L10nPkEdiSro?     @relation(fields: [l10n_pk_edi_sro_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_pk_edi_sro_item_id BigInt?           @map("l10n_pk_edi_sro_item_id")
+  l10nPkEdiSroItem   L10nPkEdiSroItem? @relation(fields: [l10n_pk_edi_sro_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_pk_edi_sro_id])
+  @@index([l10n_pk_edi_sro_item_id])
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_pk_edi` (ADR 0006).
+model ProductTemplateL10nPkEdi {
+  productTemplateId  BigInt            @id @map("product_template_id")
+  productTemplate    ProductTemplate   @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_sale_type  String            @map("l10n_pk_edi_sale_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_pk_edi_sro_id     BigInt?           @map("l10n_pk_edi_sro_id")
+  l10nPkEdiSro       L10nPkEdiSro?     @relation(fields: [l10n_pk_edi_sro_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_pk_edi_sro_item_id BigInt?           @map("l10n_pk_edi_sro_item_id")
+  l10nPkEdiSroItem   L10nPkEdiSroItem? @relation(fields: [l10n_pk_edi_sro_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_pk_edi_sro_id])
+  @@index([l10n_pk_edi_sro_item_id])
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_pk_edi` (ADR 0006).
+model PartnerL10nPkEdi {
+  partnerId                  BigInt  @id @map("partner_id")
+  partner                    Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_fbr_customer_status String? @map("l10n_pk_edi_fbr_customer_status") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_pk_edi` (ADR 0006).
+model CompanyL10nPkEdi {
+  companyId                    BigInt   @id @map("company_id")
+  company                      Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_enable              Boolean? @map("l10n_pk_edi_enable")
+  l10n_pk_edi_production_auth_token String?  @map("l10n_pk_edi_production_auth_token") // ciphertext (ADR 0009)
+  l10n_pk_edi_whitelisted         Boolean? @map("l10n_pk_edi_whitelisted")
+}
+
+// Sidecar for `uom_uom` columns declared by addon `l10n_pk_edi` (ADR 0006).
+model UnitOfMeasureL10nPkEdi {
+  unitOfMeasureId  BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure    UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_uom_code String?       @map("l10n_pk_edi_uom_code") // closed selection, CHECK in the migration
+}

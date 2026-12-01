@@ -1,0 +1,66 @@
+// `l10n_sa_edi.document` (table `l10n_sa_edi_document`).
+model L10nSaEdiDocument {
+  id               BigInt         @id @default(autoincrement())
+  attachmentId     BigInt?        @map("attachment_id")
+  attachment       Attachment?    @relation(fields: [attachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId        BigInt         @map("company_id")
+  company          Company        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  journalId        BigInt         @map("journal_id")
+  journal          AccountJournal @relation(fields: [journalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  l10n_sa_chain_index Int?           @map("l10n_sa_chain_index")
+  message          Json?           // translated
+  resId            BigInt         @map("res_id") // polymorphic id, no FK
+  resModel         String         @map("res_model") // closed selection, CHECK in the migration
+  state            String?         // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt        DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  l10nSaEdiLogs    L10nSaEdiLog[]
+
+  @@unique([resModel, resId], map: "l10n_sa_edi_document__unique_record")
+  @@index([attachmentId])
+  @@index([companyId])
+  @@index([journalId])
+  @@map("l10n_sa_edi_document")
+}
+
+// `l10n_sa_edi.log` (table `l10n_sa_edi_log`).
+model L10nSaEdiLog {
+  id                  BigInt             @id @default(autoincrement())
+  attachmentName      String?            @map("attachment_name")
+  isTest              Boolean?           @map("is_test")
+  l10n_sa_edi_document_id BigInt?            @map("l10n_sa_edi_document_id")
+  l10nSaEdiDocument   L10nSaEdiDocument? @relation(fields: [l10n_sa_edi_document_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  message             Json?               // translated
+  state               String?             // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt           DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([l10n_sa_edi_document_id])
+  @@map("l10n_sa_edi_log")
+}
+
+// `l10n_sa_edi.transaction.type` (table `l10n_sa_edi_transaction_type`).
+model L10nSaEdiTransactionType {
+  id                                   BigInt                                @id @default(autoincrement())
+  code                                 String                                 // closed selection, CHECK in the migration
+  name                                 Json                                   // translated
+  createdAt                            DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveL10nSaEdiTransactionTypes AccountMoveL10nSaEdiTransactionType[]
+
+  @@map("l10n_sa_edi_transaction_type")
+}
+
+// Odoo relation table `account_move_l10n_sa_edi_transaction_type_rel` (account_move_id -> account.move, l10n_sa_edi_transaction_type_id -> l10n_sa_edi.transaction.type).
+model AccountMoveL10nSaEdiTransactionType {
+  accountMoveId              BigInt                   @map("account_move_id")
+  accountMove                AccountMove              @relation(map: "account_move_l10n_sa_edi_transaction_type_rel_account_8953a8750", fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_sa_edi_transaction_type_id BigInt                   @map("l10n_sa_edi_transaction_type_id")
+  l10nSaEdiTransactionType   L10nSaEdiTransactionType @relation(map: "account_move_l10n_sa_edi_transaction_type_rel_l10n_sa_9a32bc028", fields: [l10n_sa_edi_transaction_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountMoveId, l10n_sa_edi_transaction_type_id])
+  @@index([l10n_sa_edi_transaction_type_id, accountMoveId])
+  @@map("account_move_l10n_sa_edi_transaction_type_rel")
+}

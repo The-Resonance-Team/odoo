@@ -1,0 +1,23 @@
+// Sidecar for `account_move` columns declared by addon `l10n_ke_edi_tremol` (ADR 0006).
+model AccountMoveL10nKeEdiTremol {
+  accountMoveId         BigInt      @id @map("account_move_id")
+  accountMove           AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ke_cu_datetime      DateTime?   @db.Timestamptz(6) @map("l10n_ke_cu_datetime")
+  l10n_ke_cu_invoice_number String?     @map("l10n_ke_cu_invoice_number")
+  l10n_ke_cu_qrcode        String?     @map("l10n_ke_cu_qrcode")
+  l10n_ke_cu_serial_number  String?     @map("l10n_ke_cu_serial_number")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_ke_edi_tremol` (ADR 0006).
+model PartnerL10nKeEdiTremol {
+  partnerId             BigInt  @id @map("partner_id")
+  partner               Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ke_exemption_number String? @map("l10n_ke_exemption_number")
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_ke_edi_tremol` (ADR 0006).
+model CompanyL10nKeEdiTremol {
+  companyId            BigInt  @id @map("company_id")
+  company              Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ke_cu_proxy_address String? @map("l10n_ke_cu_proxy_address")
+}

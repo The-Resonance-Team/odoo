@@ -1,0 +1,44 @@
+// `l10n_id_efaktur_coretax.document` (table `l10n_id_efaktur_coretax_document`).
+model L10nIdEfakturCoretaxDocument {
+  id                                BigInt                            @id @default(autoincrement())
+  active                            Boolean?
+  attachmentId                      BigInt?                           @map("attachment_id")
+  attachment                        Attachment?                       @relation(fields: [attachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                         BigInt                            @map("company_id")
+  company                           Company                           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                              String?
+  createdAt                         DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveL10nIdEfakturCoretaxes AccountMoveL10nIdEfakturCoretax[]
+
+  @@index([attachmentId])
+  @@index([companyId])
+  @@map("l10n_id_efaktur_coretax_document")
+}
+
+// `l10n_id_efaktur_coretax.product.code` (table `l10n_id_efaktur_coretax_product_code`).
+model L10nIdEfakturCoretaxProductCode {
+  id                                    BigInt                                @id @default(autoincrement())
+  code                                  String?
+  description                           String?
+  createdAt                             DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  productTemplateL10nIdEfakturCoretaxes ProductTemplateL10nIdEfakturCoretax[]
+
+  @@map("l10n_id_efaktur_coretax_product_code")
+}
+
+// `l10n_id_efaktur_coretax.uom.code` (table `l10n_id_efaktur_coretax_uom_code`).
+model L10nIdEfakturCoretaxUomCode {
+  id                                  BigInt                              @id @default(autoincrement())
+  code                                String?
+  name                                String?
+  createdAt                           DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  unitOfMeasureL10nIdEfakturCoretaxes UnitOfMeasureL10nIdEfakturCoretax[]
+
+  @@map("l10n_id_efaktur_coretax_uom_code")
+}

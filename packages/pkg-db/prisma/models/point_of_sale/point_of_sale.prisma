@@ -168,6 +168,11 @@ model PosConfig {
 
   posConfigL10nEsPos PosConfigL10nEsPos?
 
+  posConfigL10nGccPos PosConfigL10nGccPos?
+  posConfigL10nEgEdiPos PosConfigL10nEgEdiPos?
+  posConfigL10nPkEdiPos PosConfigL10nPkEdiPos?
+  myinvoisDocumentL10nMyEdiPoses MyinvoisDocumentL10nMyEdiPos[]
+
   @@index([closingJournalId])
   @@index([companyId])
   @@index([currencyId])
@@ -284,6 +289,15 @@ model PosOrder {
   posOrderL10nFrPosCert PosOrderL10nFrPosCert? @relation("PosOrderL10nFrPosCert_posOrderId")
   l10nEsEdiVerifactuDocumentL10nEsEdiVerifactuPoses L10nEsEdiVerifactuDocumentL10nEsEdiVerifactuPos[]
 
+  l10nIdQrisTransactionPosOrders L10nIdQrisTransactionPosOrder[]
+  myinvoisDocumentPosOrders MyinvoisDocumentPosOrder[]
+  posOrderL10nEgEdiPos PosOrderL10nEgEdiPos?
+  posOrderL10nJoEdiPos PosOrderL10nJoEdiPos?
+  posOrderL10nMyEdiPos PosOrderL10nMyEdiPos?
+  posOrderL10nPkEdiPos PosOrderL10nPkEdiPos?
+  posOrderL10nSaPos PosOrderL10nSaPos?
+  posOrderL10nTwEdiEcpayPos PosOrderL10nTwEdiEcpayPos?
+
   @@unique([uuid], map: "pos_order__unique_uuid")
   @@index([accountMove])
   @@index([companyId])
@@ -349,6 +363,8 @@ model PosOrderLine {
   posOrderLinePosEvent PosOrderLinePosEvent?
   posOrderLinePosLoyalty PosOrderLinePosLoyalty?
   eventRegistrationPosEvents EventRegistrationPosEvent[]
+
+  posOrderLineL10nInPos PosOrderLineL10nInPos?
 
   @@unique([uuid], map: "pos_order_line__unique_uuid")
   @@index([comboItemId])
@@ -461,6 +477,12 @@ model PosPaymentMethod {
   posPaymentMethodPosSumup PosPaymentMethodPosSumup?
   posPaymentMethodPosVivaCom PosPaymentMethodPosVivaCom?
   posPaymentMethodPosWorldline PosPaymentMethodPosWorldline?
+
+  irAttachmentPosPaymentMethods IrAttachmentPosPaymentMethod[]
+  posPaymentMethodL10nEgEdiPos PosPaymentMethodL10nEgEdiPos?
+  posPaymentMethodL10nInPos PosPaymentMethodL10nInPos?
+  posPaymentMethodL10nJoEdiPos PosPaymentMethodL10nJoEdiPos?
+  posPaymentMethodL10nPkEdiPos PosPaymentMethodL10nPkEdiPos?
 
   @@index([accountBankStatementId])
   @@index([companyId])

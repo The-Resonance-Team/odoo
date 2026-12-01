@@ -7,8 +7,8 @@ reported missing for S9 (and `delivery` addons are not in this slice): the slice
 
 ## Evidence profile
 
-- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`.
-- Scope: S9 rows of `.agents/tasks/db-design/05-addon-order.csv` (29 addons).
+- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
+- Scope: S9 rows of `05-addon-order.csv` (local workflow notes, not committed) (29 addons).
 - Not verified: no reference database was built, so constraint names are not compared with a real Odoo catalog.
 
 ## Ported (32 sidecars, 97 columns)

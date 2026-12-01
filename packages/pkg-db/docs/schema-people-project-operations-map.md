@@ -10,9 +10,9 @@ establish import support or Odoo behavior parity.
 - Source: `odoo-old` (Odoo 20, commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`), read with the Python AST:
   `addons/fleet`, `gamification`, `lunch`, `hr`, `project`, `hr_expense`, `hr_recruitment`, `hr_skills`, `hr_work_entry`,
   `hr_timesheet` and the sidecar addons listed below.
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`. Column set, nullability and storage type of every
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it.
-- Scope: S7 rows of `.agents/tasks/db-design/05-addon-order.csv`. Addons at tier 10 and above are deferred (below).
+- Scope: S7 rows of `05-addon-order.csv` (local workflow notes, not committed). Addons at tier 10 and above are deferred (below).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog.
 
@@ -225,7 +225,7 @@ No S7 column points at a blocked table.
 ## Constraints
 
 - 115 new CHECKs: closed selections, `jsonb` object checks on translated columns, and 17 copied from
-  `models.Constraint` (see `.agents/tasks/port-stack/s7/overrides.py`, `CHECK_SQL`).
+  `models.Constraint` (see `s7/overrides.py` (local workflow notes, not committed), `CHECK_SQL`).
 - 17 unique keys copied from `models.Constraint`, `models.UniqueIndex` (`fleet_vehicle.license_plate`, tag and state names,
   `project_collaborator`, `hr_employee.barcode` and `(user_id, company_id)`, `hr_job (name, company_id, department_id)`,
   `hr_version (employee_id, date_version) WHERE active`, among others).

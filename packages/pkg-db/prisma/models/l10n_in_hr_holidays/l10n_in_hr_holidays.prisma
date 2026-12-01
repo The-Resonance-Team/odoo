@@ -1,0 +1,13 @@
+// `l10n.in.hr.leave.optional.holiday` (table `l10n_in_hr_leave_optional_holiday`).
+model L10nInHrLeaveOptionalHoliday {
+  id        BigInt    @id @default(autoincrement())
+  companyId BigInt    @map("company_id")
+  company   Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date      DateTime  @db.Date
+  name      String
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([companyId])
+  @@map("l10n_in_hr_leave_optional_holiday")
+}

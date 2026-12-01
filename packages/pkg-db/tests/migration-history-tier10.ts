@@ -21,19 +21,37 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_l10n_ee__sidecars', // S22
   't10_l10n_es__sidecars', // S22
   't10_l10n_fr_account__sidecars', // S22
+  't10_l10n_gcc_pos__sidecars', // S24
+  't10_l10n_hk__sidecars', // S24
   't10_l10n_hr_edi__tables', // S22
   't10_l10n_hr_edi__z_secret_ciphertext', // S22
   't10_l10n_hu_edi__sidecars', // S22
   't10_l10n_hu_edi__trigram_indexes', // S22
   't10_l10n_hu_edi__z_secret_ciphertext', // S22
+  't10_l10n_id_efaktur_coretax__tables', // S24
+  't10_l10n_id_pos__tables', // S24
+  't10_l10n_in__tables', // S24
+  't10_l10n_jo_edi__sidecars', // S24
+  't10_l10n_jo_edi__z_secret_ciphertext', // S24
+  't10_l10n_ke_edi_tremol__sidecars', // S24
+  't10_l10n_kh__sidecars', // S24
   't10_l10n_latam_invoice_document__tables', // S23
+  't10_l10n_lk__sidecars', // S24
+  't10_l10n_mm__sidecars', // S24
+  't10_l10n_my__sidecars', // S24
+  't10_l10n_my_ubl_pint__sidecars', // S24
   't10_l10n_nl__sidecars', // S22
+  't10_l10n_ph__sidecars', // S24
   't10_l10n_pl__tables', // S22
   't10_l10n_pt__sidecars', // S22
   't10_l10n_ro__sidecars', // S22
   't10_l10n_rs_edi__sidecars', // S22
   't10_l10n_rs_edi__z_secret_ciphertext', // S22
+  't10_l10n_sa__sidecars', // S24
   't10_l10n_se__sidecars', // S22
+  't10_l10n_th__tables', // S24
+  't10_l10n_tw_edi_ecpay__sidecars', // S24
+  't10_l10n_tw_edi_ecpay__z_secret_ciphertext', // S24
   't10_l10n_vn__sidecars', // S21
   't10_mass_mailing_crm_sms__sidecars', // S19
   't10_mrp_account__wip_analytic', // S14
@@ -92,6 +110,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_delivery__carriers', // S16
   't11_hr_holidays_attendance__attendance_sidecars', // S17
   't11_hr_presence__presence_sidecars', // S17
+  't11_l10n_ae_ubl_pint__tables', // S24
   't11_l10n_ar__tables', // S23
   't11_l10n_ar__trigram_indexes', // S23
   't11_l10n_br__tables', // S23
@@ -99,6 +118,8 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_l10n_dk_fik__sidecars', // S22
   't11_l10n_do__sidecars', // S23
   't11_l10n_ec__tables', // S23
+  't11_l10n_eg_edi_eta__tables', // S24
+  't11_l10n_eg_edi_eta__z_secret_ciphertext', // S24
   't11_l10n_es_edi_facturae__tables', // S22
   't11_l10n_es_edi_sii__tables', // S22
   't11_l10n_es_edi_tbai__tables', // S22
@@ -111,13 +132,30 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_l10n_fr_pos_cert__tables', // S22
   't11_l10n_gr_edi__tables', // S22
   't11_l10n_gr_edi__z_secret_ciphertext', // S22
+  't11_l10n_in_edi__sidecars', // S24
+  't11_l10n_in_edi__z_secret_ciphertext', // S24
+  't11_l10n_in_ewaybill__tables', // S24
+  't11_l10n_in_ewaybill__z_secret_ciphertext', // S24
+  't11_l10n_in_hr_holidays__tables', // S24
+  't11_l10n_in_pos__tables', // S24
+  't11_l10n_in_sale__sidecars', // S24
   't11_l10n_it_edi__tables', // S22
+  't11_l10n_jo_edi_pos__sidecars', // S24
+  't11_l10n_kr_sale__sidecars', // S24
+  't11_l10n_my_edi__tables', // S24
+  't11_l10n_my_edi__trigram_indexes', // S24
   't11_l10n_pa__tables', // S23
   't11_l10n_pe__tables', // S23
   't11_l10n_pl_edi__sidecars', // S22
   't11_l10n_pl_edi__z_secret_ciphertext', // S22
   't11_l10n_ro_edi__tables', // S22
   't11_l10n_ro_edi__z_secret_ciphertext', // S22
+  't11_l10n_sa_edi__tables', // S24
+  't11_l10n_sa_edi__z_secret_ciphertext', // S24
+  't11_l10n_sa_pos__sidecars', // S24
+  't11_l10n_sg__sidecars', // S24
+  't11_l10n_tw_edi_ecpay_pos__sidecars', // S24
+  't11_l10n_tw_edi_ecpay_sale__sidecars', // S24
   't11_l10n_vn_edi_viettel__sinvoice', // S21
   't11_l10n_vn_edi_viettel__z_secret_ciphertext', // S21
   't11_mass_mailing_sale__mailing_sidecars', // S15
@@ -146,13 +184,18 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_l10n_ar_stock__sidecars', // S23
   't12_l10n_ar_withholding__tables', // S23
   't12_l10n_ec_sale__sidecars', // S23
+  't12_l10n_eg_edi_pos__sidecars', // S24
+  't12_l10n_eg_edi_pos__z_secret_ciphertext', // S24
   't12_l10n_es_edi_tbai_pos__sidecars', // S22
   't12_l10n_es_edi_verifactu_pos__sidecars', // S22
   't12_l10n_fr_pdp_penalty_rate__tables', // S22
   't12_l10n_gr_edi_delivery_note__sidecars', // S22
   't12_l10n_gr_edi_e_invoo__sidecars', // S22
+  't12_l10n_in_ewaybill_irn__sidecars', // S24
+  't12_l10n_in_ewaybill_stock__sidecars', // S24
   't12_l10n_it_edi_doi__tables', // S22
   't12_l10n_it_edi_sale__sidecars', // S22
+  't12_l10n_my_edi_pos__tables', // S24
   't12_l10n_pl_edi_batch__tables', // S22
   't12_l10n_pl_edi_jst__sidecars', // S22
   't12_l10n_pl_edi_offline__sidecars', // S22
@@ -187,7 +230,12 @@ export const MIGRATIONS_TIER_10_UP = [
   't13_l10n_gr_edi_e_invoo_bridge__sidecars', // S22
   't13_l10n_gr_edi_e_invoo_bridge__z_secret_ciphertext', // S22
   't13_l10n_it_stock_ddt__sidecars', // S22
+  't13_l10n_pk_edi__tables', // S24
+  't13_l10n_pk_edi__z_secret_ciphertext', // S24
+  't13_l10n_pk_edi_pos__sidecars', // S24
+  't13_l10n_pk_edi_pos__z_secret_ciphertext', // S24
   't13_l10n_ro_edi_stock__sidecars', // S22
+  't13_l10n_tw_edi_ecpay_website_sale__sidecars', // S24
   't13_sale_expense_margin__expense_margin_sidecars', // S15
   't13_sale_project__project_sidecars', // S15
   't13_website_crm_partner_assign__partner_assign', // S19

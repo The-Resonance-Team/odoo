@@ -1,0 +1,5 @@
+-- Q2, l10n_in_ewaybill: secret columns hold only application-layer ciphertext (ADR 0009).
+-- Envelope: enc:v1:<key id>:<base64url(nonce || ciphertext || tag)>. Plaintext rows are rejected.
+-- Not NOT VALID: the stack is undeployed, so a database with plaintext secrets must be encrypted before this runs.
+
+ALTER TABLE "CompanyL10nInEwaybill" ADD CONSTRAINT "l10n_in_ewaybill_password_ciphertext_check" CHECK (l10n_in_ewaybill_password IS NULL OR l10n_in_ewaybill_password ~ '^enc:v1:[A-Za-z0-9_-]{1,32}:[A-Za-z0-9_-]{38,}$');

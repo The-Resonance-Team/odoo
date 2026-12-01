@@ -1,0 +1,66 @@
+// `l10n.in.ewaybill` (table `l10n_in_ewaybill`).
+model L10nInEwaybill {
+  id                                BigInt                             @id @default(autoincrement())
+  accountMoveId                     BigInt?                            @map("account_move_id")
+  accountMove                       AccountMove?                       @relation(fields: [accountMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  blockingLevel                     String?                            @map("blocking_level") // closed selection, CHECK in the migration
+  cancelReason                      String?                            @map("cancel_reason") // closed selection, CHECK in the migration
+  cancelRemarks                     String?                            @map("cancel_remarks")
+  companyId                         BigInt?                            @map("company_id")
+  company                           Company?                           @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  distance                          Int?
+  errorMessage                      String?                            @map("error_message")
+  ewaybillDate                      DateTime?                          @db.Date @map("ewaybill_date")
+  ewaybillExpiryDate                DateTime?                          @db.Date @map("ewaybill_expiry_date")
+  mode                              String?                             // closed selection, CHECK in the migration
+  name                              String?
+  partnerBillFromId                 BigInt?                            @map("partner_bill_from_id")
+  partnerBillFrom                   Partner?                           @relation("L10nInEwaybill_partnerBillFromId", fields: [partnerBillFromId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerBillToId                   BigInt?                            @map("partner_bill_to_id")
+  partnerBillTo                     Partner?                           @relation("L10nInEwaybill_partnerBillToId", fields: [partnerBillToId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerShipFromId                 BigInt?                            @map("partner_ship_from_id")
+  partnerShipFrom                   Partner?                           @relation("L10nInEwaybill_partnerShipFromId", fields: [partnerShipFromId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerShipToId                   BigInt?                            @map("partner_ship_to_id")
+  partnerShipTo                     Partner?                           @relation("L10nInEwaybill_partnerShipToId", fields: [partnerShipToId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state                             String                              // open selection (extended by selection_add, or values built in code): no CHECK
+  transportationDocDate             DateTime?                          @db.Date @map("transportation_doc_date")
+  transportationDocNo               String?                            @map("transportation_doc_no")
+  transporterId                     BigInt?                            @map("transporter_id")
+  transporter                       Partner?                           @relation("L10nInEwaybill_transporterId", fields: [transporterId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  typeId                            BigInt?                            @map("type_id")
+  type                              L10nInEwaybillType?                @relation(fields: [typeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  vehicleNo                         String?                            @map("vehicle_no")
+  vehicleType                       String?                            @map("vehicle_type") // closed selection, CHECK in the migration
+  createdAt                         DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  l10nInEwaybillL10nInEwaybillIrn   L10nInEwaybillL10nInEwaybillIrn?
+  l10nInEwaybillL10nInEwaybillStock L10nInEwaybillL10nInEwaybillStock?
+
+  @@index([accountMoveId])
+  @@index([companyId])
+  @@index([partnerBillFromId])
+  @@index([partnerBillToId])
+  @@index([partnerShipFromId])
+  @@index([partnerShipToId])
+  @@index([transporterId])
+  @@index([typeId])
+  @@map("l10n_in_ewaybill")
+}
+
+// `l10n.in.ewaybill.type` (table `l10n_in_ewaybill_type`).
+model L10nInEwaybillType {
+  id                BigInt           @id @default(autoincrement())
+  active            Boolean?
+  allowedSupplyType String?          @map("allowed_supply_type") // closed selection, CHECK in the migration
+  code              String?
+  name              String?
+  subType           String?          @map("sub_type")
+  subTypeCode       String?          @map("sub_type_code")
+  createdAt         DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  l10nInEwaybills   L10nInEwaybill[]
+
+  @@map("l10n_in_ewaybill_type")
+}

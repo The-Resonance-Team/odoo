@@ -21,6 +21,8 @@ model CertificateKey {
 
   accountEdiProxyClientUsers AccountEdiProxyClientUser[]
 
+  companyL10nSaEdis CompanyL10nSaEdi[]
+
   @@index([companyId])
 }
 
@@ -49,6 +51,9 @@ model Certificate {
   companyL10nEsEdiTbais CompanyL10nEsEdiTbai[]
   companyL10nPlEdis CompanyL10nPlEdi[]
   companyL10nPlEdiOfflines CompanyL10nPlEdiOffline[]
+
+  accountJournalL10nSaEdiL10nSaComplianceCsidCertificates AccountJournalL10nSaEdi[] @relation("AccountJournalL10nSaEdi_l10nSaComplianceCsidCertificateId")
+  accountJournalL10nSaEdiL10nSaProductionCsidCertificates AccountJournalL10nSaEdi[] @relation("AccountJournalL10nSaEdi_l10nSaProductionCsidCertificateId")
 
   @@index([companyId])
   @@index([privateKeyId])

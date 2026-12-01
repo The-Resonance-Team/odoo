@@ -1,0 +1,21 @@
+// Sidecar for `pos_order` columns declared by addon `l10n_tw_edi_ecpay_pos` (ADR 0006).
+model PosOrderL10nTwEdiEcpayPos {
+  posOrderId                     BigInt    @id @map("pos_order_id")
+  posOrder                       PosOrder  @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ecpayError                     Boolean?  @map("ecpay_error")
+  iisCreateDate                  DateTime? @db.Timestamptz(6) @map("iis_create_date")
+  iisNumber                      String?   @map("iis_number")
+  iisRandomNumber                String?   @map("iis_random_number")
+  iisTaxAmount                   Float?    @map("iis_tax_amount")
+  invoiceMonth                   String?   @map("invoice_month")
+  l10n_tw_edi_carrier_number         String?   @map("l10n_tw_edi_carrier_number")
+  l10n_tw_edi_carrier_number_2        String?   @map("l10n_tw_edi_carrier_number_2")
+  l10n_tw_edi_carrier_type           String?   @map("l10n_tw_edi_carrier_type") // closed selection, CHECK in the migration
+  l10n_tw_edi_ecpay_seller_identifier String?   @map("l10n_tw_edi_ecpay_seller_identifier")
+  l10n_tw_edi_invoice_amount         Float?    @map("l10n_tw_edi_invoice_amount")
+  l10n_tw_edi_is_print               Boolean?  @map("l10n_tw_edi_is_print")
+  l10n_tw_edi_love_code              String?   @map("l10n_tw_edi_love_code")
+  posBarcode                     String?   @map("pos_barcode")
+  qrcodeLeft                     String?   @map("qrcode_left")
+  qrcodeRight                    String?   @map("qrcode_right")
+}

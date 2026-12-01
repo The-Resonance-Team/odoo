@@ -1,0 +1,50 @@
+// Sidecar for `account_move` columns declared by addon `l10n_ae_ubl_pint` (ADR 0006).
+model AccountMoveL10nAeUblPint {
+  accountMoveId          BigInt      @id @map("account_move_id")
+  accountMove            AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ae_beneficiary_id    String?     @map("l10n_ae_beneficiary_id")
+  l10n_ae_credit_note_reason String?     @map("l10n_ae_credit_note_reason") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ae_invoice_type      String?     @map("l10n_ae_invoice_type") // closed selection, CHECK in the migration
+  l10n_ae_principal_id      String?     @map("l10n_ae_principal_id")
+  l10n_ae_uuid             String?     @map("l10n_ae_uuid")
+}
+
+// Sidecar for `account_move_line` columns declared by addon `l10n_ae_ubl_pint` (ADR 0006).
+model AccountMoveLineL10nAeUblPint {
+  accountMoveLineId           BigInt          @id @map("account_move_line_id")
+  accountMoveLine             AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ae_goods_service_type      String?         @map("l10n_ae_goods_service_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ae_hs_code                String?         @map("l10n_ae_hs_code")
+  l10n_ae_item_type              String?         @map("l10n_ae_item_type") // closed selection, CHECK in the migration
+  l10n_ae_service_accounting_code String?         @map("l10n_ae_service_accounting_code")
+}
+
+// Sidecar for `account_payment_term` columns declared by addon `l10n_ae_ubl_pint` (ADR 0006).
+model AccountPaymentTermL10nAeUblPint {
+  accountPaymentTermId   BigInt             @id @map("account_payment_term_id")
+  accountPaymentTerm     AccountPaymentTerm @relation(fields: [accountPaymentTermId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ae_billing_frequency String?            @map("l10n_ae_billing_frequency") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_ae_ubl_pint` (ADR 0006).
+model ProductTemplateL10nAeUblPint {
+  productTemplateId           BigInt          @id @map("product_template_id")
+  productTemplate             ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ae_goods_service_type      String?         @map("l10n_ae_goods_service_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ae_hs_code                String?         @map("l10n_ae_hs_code")
+  l10n_ae_is_good_and_service      Boolean?        @map("l10n_ae_is_good_and_service")
+  l10n_ae_service_accounting_code String?         @map("l10n_ae_service_accounting_code")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_ae_ubl_pint` (ADR 0006).
+model PartnerL10nAeUblPint {
+  partnerId                        BigInt   @id @map("partner_id")
+  partner                          Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ae_authority_name              String?  @map("l10n_ae_authority_name")
+  l10n_ae_passport_issuing_country_id   BigInt?  @map("l10n_ae_passport_issuing_country_id")
+  l10nAePassportIssuingCountry     Country? @relation(fields: [l10n_ae_passport_issuing_country_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_ae_registration_identifier     String?  @map("l10n_ae_registration_identifier")
+  l10n_ae_registration_identifier_type String?  @map("l10n_ae_registration_identifier_type") // closed selection, CHECK in the migration
+
+  @@index([l10n_ae_passport_issuing_country_id])
+}

@@ -1,0 +1,39 @@
+// Sidecar for `pos_config` columns declared by addon `l10n_pk_edi_pos` (ADR 0006).
+model PosConfigL10nPkEdiPos {
+  posConfigId                     BigInt          @id @map("pos_config_id")
+  posConfig                       PosConfig       @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_pos_charge_service_fee    Boolean?        @map("l10n_pk_edi_pos_charge_service_fee")
+  l10n_pk_edi_pos_enabled             Boolean?        @map("l10n_pk_edi_pos_enabled")
+  l10n_pk_edi_pos_identifier          Int?            @map("l10n_pk_edi_pos_identifier")
+  l10n_pk_edi_pos_sandbox             Boolean?        @map("l10n_pk_edi_pos_sandbox")
+  l10n_pk_edi_pos_service_fee_product_id BigInt?         @map("l10n_pk_edi_pos_service_fee_product_id")
+  l10nPkEdiPosServiceFeeProduct   ProductVariant? @relation(fields: [l10n_pk_edi_pos_service_fee_product_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_pk_edi_pos_test_identifier      Int?            @map("l10n_pk_edi_pos_test_identifier")
+  l10n_pk_edi_pos_token               String?         @map("l10n_pk_edi_pos_token") // ciphertext (ADR 0009)
+
+  @@index([l10n_pk_edi_pos_service_fee_product_id])
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_pk_edi_pos` (ADR 0006).
+model ProductTemplateL10nPkEdiPos {
+  productTemplateId      BigInt          @id @map("product_template_id")
+  productTemplate        ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_is_fbr_3rd_schedule Boolean?        @map("l10n_pk_is_fbr_3rd_schedule")
+}
+
+// Sidecar for `pos_order` columns declared by addon `l10n_pk_edi_pos` (ADR 0006).
+model PosOrderL10nPkEdiPos {
+  posOrderId                BigInt   @id @map("pos_order_id")
+  posOrder                  PosOrder @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_pos_error         String?  @map("l10n_pk_edi_pos_error")
+  l10n_pk_edi_pos_invoice_number String?  @map("l10n_pk_edi_pos_invoice_number")
+  l10n_pk_edi_pos_qr            String?  @map("l10n_pk_edi_pos_qr")
+  l10n_pk_edi_pos_state         String?  @map("l10n_pk_edi_pos_state") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `pos_payment_method` columns declared by addon `l10n_pk_edi_pos` (ADR 0006).
+model PosPaymentMethodL10nPkEdiPos {
+  posPaymentMethodId         BigInt           @id @map("pos_payment_method_id")
+  posPaymentMethod           PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pk_edi_pos_fbr_payment_code String?          @map("l10n_pk_edi_pos_fbr_payment_code") // closed selection, CHECK in the migration
+}

@@ -59,6 +59,14 @@ describe('the aggregate comparator detects changes', () => {
     expect(compareAggregateCase(changed)).toHaveLength(2);
   });
 
+  test('the aggregated amounts are compared by key, not by key order', () => {
+    const reordered = structuredClone(sample);
+    for (const values of reordered.output.aggregated!.first) {
+      values.amounts = Object.fromEntries(Object.entries(values.amounts).reverse());
+    }
+    expect(compareAggregateCase(reordered)).toEqual([]);
+  });
+
   test('a changed grouping key, base tag or account is a diff', () => {
     const changed = structuredClone(sample);
     const rep = changed.output.lines![0]!.taxesData[0]!.taxRepsData[0]!;

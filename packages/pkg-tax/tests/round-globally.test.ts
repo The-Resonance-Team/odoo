@@ -41,7 +41,12 @@ describe('round_globally', () => {
 
   test('getTaxDetails reports the subsequent taxes of an include_base_amount tax', () => {
     const first = { ...percent(1, 20), sequence: -1, includeBaseAmount: true };
-    const details = getTaxDetails({ priceUnit: 100, quantity: 1, taxes: [first, percent(2, 18)] });
+    const details = getTaxDetails({
+      priceUnit: 100,
+      quantity: 1,
+      roundingMethod: 'round_per_line',
+      taxes: [first, percent(2, 18)],
+    });
     expect(details.taxesData.map((d) => d.taxes.map((t) => t.id))).toEqual([[2], []]);
     expect(details.taxesData.map((d) => d.baseAmount)).toEqual([100, 120]);
   });

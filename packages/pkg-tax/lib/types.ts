@@ -57,11 +57,11 @@ export interface ComputeAllInput {
   /** Currency rounding, `res.currency.rounding`. Defaults to 0.01 like `_get_tax_details`. */
   readonly precisionRounding?: number;
   /**
-   * `round_per_line` rounds the base and every tax amount of the line; `round_globally` leaves them raw
-   * (the document rounding of `computeBaseLinesTaxDetails` does the rest). Defaults to `round_per_line`,
-   * the default of `_get_tax_details`. `compute_all` itself follows the company's method.
+   * Required. `round_per_line` rounds the base and every tax amount of the line; `round_globally` leaves them raw
+   * (the document rounding of `computeBaseLinesTaxDetails` does the rest). `compute_all` itself follows the
+   * company's method, so the caller passes `company.tax_calculation_rounding_method`.
    */
-  readonly roundingMethod?: RoundingMethodInput;
+  readonly roundingMethod: RoundingMethodInput;
   /** Taxes dropped from the computation, like `filter_tax_function`. */
   readonly excludedTaxIds?: readonly number[];
   /** `compute_all`'s `force_price_include` context (true: `total_included`, false: `total_excluded`) and `handle_price_include=False` (`total_excluded`). */

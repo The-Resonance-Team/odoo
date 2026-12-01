@@ -1,0 +1,56 @@
+// Sidecar for `account_move` columns declared by addon `l10n_eg_edi_eta` (ADR 0006).
+model AccountMoveL10nEgEdiEta {
+  accountMoveId            BigInt      @id @map("account_move_id")
+  accountMove              AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_eg_edi_submission_state String?     @map("l10n_eg_edi_submission_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_eg_is_signed           Boolean?    @map("l10n_eg_is_signed")
+  l10n_eg_signing_time        DateTime?   @db.Timestamptz(6) @map("l10n_eg_signing_time")
+  l10n_eg_uuid               String?     @map("l10n_eg_uuid")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_eg_edi_eta` (ADR 0006).
+model PartnerL10nEgEdiEta {
+  partnerId        BigInt  @id @map("partner_id")
+  partner          Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_eg_building_no String? @map("l10n_eg_building_no")
+}
+
+// Sidecar for `account_journal` columns declared by addon `l10n_eg_edi_eta` (ADR 0006).
+model AccountJournalL10nEgEdiEta {
+  accountJournalId       BigInt                 @id @map("account_journal_id")
+  accountJournal         AccountJournal         @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_eg_activity_type_id   BigInt?                @map("l10n_eg_activity_type_id")
+  l10nEgActivityType     L10nEgEdiActivityType? @relation(fields: [l10n_eg_activity_type_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_eg_branch_id         BigInt?                @map("l10n_eg_branch_id")
+  l10nEgBranch           Partner?               @relation(fields: [l10n_eg_branch_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_eg_branch_identifier String?                @map("l10n_eg_branch_identifier")
+
+  @@index([l10n_eg_activity_type_id])
+  @@index([l10n_eg_branch_id])
+}
+
+// Sidecar for `product_product` columns declared by addon `l10n_eg_edi_eta` (ADR 0006).
+model ProductVariantL10nEgEdiEta {
+  productVariantId BigInt         @id @map("product_variant_id")
+  productVariant   ProductVariant @relation(fields: [productVariantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_eg_eta_code    Json?          @map("l10n_eg_eta_code")
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_eg_edi_eta` (ADR 0006).
+model CompanyL10nEgEdiEta {
+  companyId              BigInt  @id @map("company_id")
+  company                Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_eg_client_identifier String? @map("l10n_eg_client_identifier")
+  l10n_eg_client_secret     String? @map("l10n_eg_client_secret") // ciphertext (ADR 0009)
+  l10n_eg_edi_api_mode       String? @map("l10n_eg_edi_api_mode") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `uom_uom` columns declared by addon `l10n_eg_edi_eta` (ADR 0006).
+model UnitOfMeasureL10nEgEdiEta {
+  unitOfMeasureId  BigInt            @id @map("unit_of_measure_id")
+  unitOfMeasure    UnitOfMeasure     @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_eg_unit_code_id BigInt?           @map("l10n_eg_unit_code_id")
+  l10nEgUnitCode   L10nEgEdiUomCode? @relation(fields: [l10n_eg_unit_code_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_eg_unit_code_id])
+}

@@ -1,0 +1,17 @@
+// Sidecar for `stock_move` columns declared by addon `l10n_in_ewaybill_stock` (ADR 0006).
+model StockMoveL10nInEwaybillStock {
+  stockMoveId       BigInt    @id @map("stock_move_id")
+  stockMove         StockMove @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ewaybillPriceUnit Decimal?  @db.Decimal @map("ewaybill_price_unit")
+}
+
+// Sidecar for `l10n_in_ewaybill` columns declared by addon `l10n_in_ewaybill_stock` (ADR 0006).
+model L10nInEwaybillL10nInEwaybillStock {
+  l10n_in_ewaybill_id BigInt         @id @map("l10n_in_ewaybill_id")
+  l10nInEwaybill   L10nInEwaybill @relation(fields: [l10n_in_ewaybill_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pickingId        BigInt?        @map("picking_id")
+  picking          StockPicking?  @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  typeDescription  String?        @map("type_description")
+
+  @@index([pickingId])
+}

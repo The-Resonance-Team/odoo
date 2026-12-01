@@ -1,0 +1,22 @@
+// Sidecar for `account_move` columns declared by addon `l10n_in_edi` (ADR 0006).
+model AccountMoveL10nInEdi {
+  accountMoveId          BigInt      @id @map("account_move_id")
+  accountMove            AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_edi_cancel_reason  String?     @map("l10n_in_edi_cancel_reason") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_in_edi_cancel_remarks String?     @map("l10n_in_edi_cancel_remarks")
+  l10n_in_edi_error         String?     @map("l10n_in_edi_error")
+  l10n_in_edi_status        String?     @map("l10n_in_edi_status") // closed selection, CHECK in the migration
+
+  @@index([l10n_in_edi_status])
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_in_edi` (ADR 0006).
+model CompanyL10nInEdi {
+  companyId              BigInt    @id @map("company_id")
+  company                Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_in_edi_feature       Boolean?  @map("l10n_in_edi_feature")
+  l10n_in_edi_password      String?   @map("l10n_in_edi_password") // ciphertext (ADR 0009)
+  l10n_in_edi_token         String?   @map("l10n_in_edi_token") // ciphertext (ADR 0009)
+  l10n_in_edi_token_validity DateTime? @db.Timestamptz(6) @map("l10n_in_edi_token_validity")
+  l10n_in_edi_username      String?   @map("l10n_in_edi_username")
+}

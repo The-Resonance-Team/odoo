@@ -1,0 +1,11 @@
+// Odoo relation table `ir_attachment_pos_payment_method_rel` (pos_payment_method_id -> pos.payment.method, ir_attachment_id -> ir.attachment).
+model IrAttachmentPosPaymentMethod {
+  posPaymentMethodId BigInt           @map("pos_payment_method_id")
+  posPaymentMethod   PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  irAttachmentId     BigInt           @map("ir_attachment_id")
+  irAttachment       Attachment       @relation(fields: [irAttachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posPaymentMethodId, irAttachmentId])
+  @@index([irAttachmentId, posPaymentMethodId])
+  @@map("ir_attachment_pos_payment_method_rel")
+}

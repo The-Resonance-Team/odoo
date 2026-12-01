@@ -1,0 +1,25 @@
+// `l10n_ae.transaction.type` (table `l10n_ae_transaction_type`).
+model L10nAeTransactionType {
+  id                                BigInt                             @id @default(autoincrement())
+  code                              String                              // closed selection, CHECK in the migration
+  name                              Json                                // translated
+  createdAt                         DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveL10nAeTransactionTypes AccountMoveL10nAeTransactionType[]
+
+  @@unique([code], map: "l10n_ae_transaction_type__code_uniq")
+  @@map("l10n_ae_transaction_type")
+}
+
+// Odoo relation table `account_move_l10n_ae_transaction_type_rel` (account_move_id -> account.move, l10n_ae_transaction_type_id -> l10n_ae.transaction.type).
+model AccountMoveL10nAeTransactionType {
+  accountMoveId           BigInt                @map("account_move_id")
+  accountMove             AccountMove           @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ae_transaction_type_id BigInt                @map("l10n_ae_transaction_type_id")
+  l10nAeTransactionType   L10nAeTransactionType @relation(map: "account_move_l10n_ae_transaction_type_rel_l10n_ae_tra_3f2d2ef5d", fields: [l10n_ae_transaction_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountMoveId, l10n_ae_transaction_type_id])
+  @@index([l10n_ae_transaction_type_id, accountMoveId])
+  @@map("account_move_l10n_ae_transaction_type_rel")
+}

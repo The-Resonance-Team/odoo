@@ -67,6 +67,8 @@ model Country {
   countryL10nAr CountryL10nAr?
   countryL10nCl CountryL10nCl?
 
+  partnerL10nAeUblPints PartnerL10nAeUblPint[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -103,6 +105,10 @@ model CountryRegion {
   crmRevealRuleResCountryStates CrmRevealRuleResCountryState[]
 
   companyL10nItEdis CompanyL10nItEdi[]
+
+  l10nInPortCodes L10nInPortCode[]
+  accountMoveL10nIns AccountMoveL10nIn[]
+  countryRegionL10nIn CountryRegionL10nIn?
 
   @@unique([countryId, code])
 }
@@ -173,6 +179,8 @@ model Currency {
 
   currencyL10nAr CurrencyL10nAr?
   currencyL10nCl CurrencyL10nCl?
+
+  myinvoisDocuments MyinvoisDocument[]
 }
 
 model CurrencyRate {

@@ -15,8 +15,10 @@ bun fmt
 | ---------------- | ------------------------------------------ | ---------------------- | -------- | -------------------------------- |
 | `tracer`         | `capture.py`                               | `tracer-random-v1`     | 20260101 | `tests/vectors/tracer.json`      |
 | `price-included` | `capture-common.py`, `capture-price-included.py` | `price-included-random-v1` | 20260168 | `tests/vectors/price-included.json` |
+| `groups`         | `capture-common.py`, `capture-groups.py`   | `groups-random-v1`     | 20260169 | `tests/vectors/groups.json`      |
+| `base-propagation` | `capture-common.py`, `capture-base-propagation.py` | `base-propagation-random-v1` | 20260170 | `tests/vectors/base-propagation.json` |
 
-`tracer` is version 1; later scopes are version 2. Each seed is fixed once and recorded in the header. `SEED` overrides it for a one-off experiment, not for committed vectors. In the later scopes the company's `account_price_include` is set before each case's taxes are created, because the `price_include` field is a non-stored compute that does not depend on the company.
+`tracer` is version 1; later scopes are version 2. A group in `input.taxes` carries its `children` in full, and the list keeps the duplicates that were passed to `compute_all` (a tax passed twice, or a child also passed on its own). Each seed is fixed once and recorded in the header. `SEED` overrides it for a one-off experiment, not for committed vectors. In the later scopes the company's `account_price_include` is set before each case's taxes are created, because the `price_include` field is a non-stored compute that does not depend on the company.
 
 ## What is pinned
 

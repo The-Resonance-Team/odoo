@@ -1,17 +1,22 @@
 // Port of Odoo 20 `account.tax.compute_all` for percent, division and fixed taxes, price included
-// or excluded, with `round_per_line` in one currency. Flat tax lists; no `include_base_amount`.
+// or excluded, with `round_per_line` in one currency. Groups, `include_base_amount` and
+// `is_base_affected` are supported.
 // Source: odoo-old/addons/account/models/account_tax.py
 //   compute_all :4872-4989, _get_tax_details :1142-1340, _flatten_taxes_and_sort_them :877,
-//   _batch_for_taxes_computation :927, _propagate_extra_taxes_base :981 (branches that do not
-//   depend on include_base_amount), _eval_tax_amount_* :1089-1140.
+//   _batch_for_taxes_computation :927, _propagate_extra_taxes_base :981, _eval_tax_amount_* :1089-1140,
+//   and of _add_accounting_data_to_base_line_tax_details :2470-2515 the single 100% repartition line.
 //
 // Floating point: the operation order below is Odoo's, so doubles are bit-identical.
-// Every rounding goes through floatRound. Do not reorder sums or products, and keep the
-// `+ 0` terms: in IEEE, -0 + 0 is +0, exactly as in Python.
+// Every rounding goes through floatRound and every Python `sum()` through pythonSum (compensated
+// since Python 3.12). Do not reorder sums or products, and keep the `+ 0` terms: in IEEE, -0 + 0 is
+// +0, exactly as in Python.
 
 import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { isPriceIncluded } from './is-price-included';
+import { batchTaxes, flattenTaxesAndSort } from './flatten-and-batch';
+import { pythonSum } from './python-sum';
+import { repartitionAmount } from './repartition';
 
 import type { ComputeAllInput, ComputeAllResult, SpecialMode, TaxData, TaxInput } from './types';
 
@@ -28,61 +33,6 @@ interface WorkingTax {
   base?: number;
 }
 
-function assertSupported(tax: TaxInput): void {
-  // `amountType` is checked at run time as well: JS callers can pass a group.
-  const amountType: string = tax.amountType;
-  if (amountType === 'group') {
-    throw new Error(`pkg-tax does not support group taxes yet (tax ${tax.id}, #68)`);
-  }
-  if (amountType !== 'percent' && amountType !== 'division' && amountType !== 'fixed') {
-    throw new Error(`pkg-tax does not support amount type ${amountType} (tax ${tax.id})`);
-  }
-  if (tax.includeBaseAmount) {
-    throw new Error(`pkg-tax does not support include_base_amount yet (tax ${tax.id}, #68)`);
-  }
-  if (tax.hasNegativeFactor) {
-    throw new Error(`pkg-tax does not support reverse-charge taxes yet (tax ${tax.id}, #70)`);
-  }
-}
-
-// sort_key in `_flatten_taxes_and_sort_them`: (sequence, id).
-function bySequenceThenId(a: TaxInput, b: TaxInput): number {
-  return a.sequence - b.sequence || a.id - b.id;
-}
-
-// `_batch_for_taxes_computation`: walks the sorted taxes in reverse and groups neighbours of the same
-// amount type (and the same price-included mode, unless a special mode is set). The batch lists its
-// taxes in that reverse order, which is the order Odoo sums their percentages in.
-function batchTaxes(
-  sortedTaxes: readonly TaxInput[],
-  specialMode: SpecialMode,
-  input: ComputeAllInput,
-): Map<number, readonly TaxInput[]> {
-  const batchPerTax = new Map<number, readonly TaxInput[]>();
-  let batch: TaxInput[] = [];
-  const flush = (): void => {
-    for (const batchTax of batch) batchPerTax.set(batchTax.id, batch);
-  };
-  for (const tax of [...sortedTaxes].reverse()) {
-    const first = batch[0];
-    if (first) {
-      // The include_base_amount terms of `same_batch` are all true while no tax has it.
-      const sameBatch =
-        tax.amountType === first.amountType &&
-        (specialMode !== false ||
-          isPriceIncluded(tax, input.documentTaxMode) ===
-            isPriceIncluded(first, input.documentTaxMode));
-      if (!sameBatch) {
-        flush();
-        batch = [];
-      }
-    }
-    batch.push(tax);
-  }
-  flush();
-  return batchPerTax;
-}
-
 export function computeAll(input: ComputeAllInput): ComputeAllResult {
   const precisionRounding = input.precisionRounding ?? DEFAULT_PRECISION_ROUNDING;
   const specialMode: SpecialMode = input.specialMode ?? false;
@@ -91,11 +41,9 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
   if (input.roundingMethod !== undefined && input.roundingMethod !== 'round_per_line') {
     throw new Error(`pkg-tax supports only round_per_line, not ${input.roundingMethod} (#69)`);
   }
-  for (const tax of input.taxes) assertSupported(tax);
 
-  const sortedTaxes = [...input.taxes]
-    .sort(bySequenceThenId)
-    .filter((tax) => !excluded.has(tax.id));
+  const { sorted, groupPerTax } = flattenTaxesAndSort(input.taxes);
+  const sortedTaxes = sorted.filter((tax) => !excluded.has(tax.id));
   const batchPerTax = batchTaxes(sortedTaxes, specialMode, input);
 
   const taxesData = new Map<number, WorkingTax>();
@@ -115,30 +63,44 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
   // `1 - 0 / 100.0` is exactly 1.0, so the price unit is not multiplied by it.
   const rawBase = floatRound(input.quantity * input.priceUnit, { precisionRounding });
 
-  // `_propagate_extra_taxes_base` for taxes without include_base_amount. `before` and `after` are
-  // the taxes outside the batch of `tax`, on each side of it in evaluation order.
+  // `_propagate_extra_taxes_base`. `before` and `after` are the taxes outside the batch of `tax`, on
+  // each side of it in evaluation order. Propagation only changes `extraBase*`, never the batches.
   const propagate = (tax: TaxInput): void => {
     const current = data(tax);
     const batch = new Set(current.batch);
+    const after: TaxInput[] = [];
+    for (const other of [...sortedTaxes].reverse()) {
+      if (batch.has(other)) break;
+      after.push(other);
+    }
+    const before: TaxInput[] = [];
+    for (const other of sortedTaxes) {
+      if (batch.has(other)) break;
+      before.push(other);
+    }
+    const affected = (other: TaxInput): boolean => other.isBaseAffected ?? true;
     const addExtraBase = (other: TaxInput, sign: number): void => {
       const otherData = data(other);
       const taxAmount = current.taxAmount!;
       if (otherData.taxAmount === undefined) otherData.extraBaseForTax += sign * taxAmount;
       otherData.extraBaseForBase += sign * taxAmount;
     };
-    const subtractsFromOthers = current.originalPriceInclude
-      ? specialMode !== 'total_excluded'
-      : specialMode === 'total_included';
-    if (!subtractsFromOthers) return;
-    // get_tax_after: the sorted list in reverse, up to the first tax of the batch.
-    for (const other of [...sortedTaxes].reverse()) {
-      if (batch.has(other)) break;
-      addExtraBase(other, -1);
-    }
-    // get_tax_before: the sorted list, up to the first tax of the batch.
-    for (const other of sortedTaxes) {
-      if (batch.has(other)) break;
-      addExtraBase(other, -1);
+    if (current.originalPriceInclude) {
+      if (specialMode === false || specialMode === 'total_included') {
+        for (const other of after) {
+          if (!tax.includeBaseAmount || !affected(other)) addExtraBase(other, -1);
+        }
+        for (const other of before) addExtraBase(other, -1);
+      } else if (tax.includeBaseAmount) {
+        for (const other of after) if (affected(other)) addExtraBase(other, 1);
+      }
+    } else if (specialMode === false || specialMode === 'total_excluded') {
+      if (tax.includeBaseAmount) {
+        for (const other of after) if (affected(other)) addExtraBase(other, 1);
+      }
+    } else {
+      if (!tax.includeBaseAmount) for (const other of after) addExtraBase(other, -1);
+      for (const other of before) addExtraBase(other, -1);
     }
   };
 
@@ -156,8 +118,8 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
   };
 
   const batchPercentage = (current: WorkingTax): number =>
-    // Python `sum` from int 0 in batch order, then `/ 100.0`.
-    current.batch.reduce((sum, member) => sum + member.amount, 0) / 100.0;
+    // Python `sum` in batch order, then `/ 100.0`.
+    pythonSum(current.batch.map((member) => member.amount)) / 100.0;
 
   // Fixed taxes first, in reverse order: `sign * quantity * amount`, left to right.
   for (const tax of [...sortedTaxes].reverse()) {
@@ -200,7 +162,7 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
   for (const tax of [...sortedTaxes].reverse()) {
     const current = data(tax);
     if (current.taxAmount === undefined) continue;
-    let totalTaxAmount = current.batch.reduce((sum, member) => sum + data(member).taxAmount!, 0);
+    let totalTaxAmount = pythonSum(current.batch.map((member) => data(member).taxAmount!));
     // `total_tax_amount += sum(<reverse-charge amounts>)`: an empty sum is the int 0, which turns -0 into +0.
     totalTaxAmount += 0;
     let base = rawBase + current.extraBaseForBase;
@@ -212,10 +174,9 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
     const current = data(tax);
     return {
       taxId: tax.id,
+      groupTaxId: groupPerTax.get(tax.id) ?? null,
       baseAmount: current.base!,
-      // The trailing `+ 0` is Odoo's `tax_rep_data[...] += amounts_to_distribute`
-      // (account_tax.py:2490-2510), which turns -0 into +0 in the amount compute_all returns.
-      taxAmount: current.taxAmount! + 0,
+      taxAmount: repartitionAmount(current.taxAmount!, precisionRounding),
       priceInclude: current.originalPriceInclude,
     };
   });
@@ -225,8 +186,8 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
   const first = results[0];
   if (first) {
     totalExcluded = first.baseAmount;
-    // Python sum() starts from the int 0 and adds left to right.
-    totalIncluded = totalExcluded + results.reduce((sum, item) => sum + item.taxAmount, 0);
+    // `_get_tax_details` sums the tax amounts before repartition.
+    totalIncluded = totalExcluded + pythonSum(sortedTaxes.map((tax) => data(tax).taxAmount!));
   } else {
     totalExcluded = totalIncluded = rawBase;
   }

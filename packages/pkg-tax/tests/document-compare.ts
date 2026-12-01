@@ -4,7 +4,9 @@ import {
   computeAll,
   computeBaseLinesTaxDetails,
   getTaxDetails,
+  getTaxTotalsSummary,
   type BaseLineInput,
+  type CashRoundingInput,
   type BaseLineTaxData,
   type BaseLineWithDetails,
   type CompanyInput,
@@ -13,6 +15,7 @@ import {
   type TaxMode,
 } from '@odoo/pkg-tax';
 
+import { compareSummary } from './summary-compare';
 import {
   compareCase,
   show,
@@ -28,6 +31,8 @@ export interface DocumentLineInput {
   quantity: number;
   discount: number;
   isRefund: boolean;
+  /** Tax totals vectors only. */
+  specialType?: 'cash_rounding' | false;
   taxes: VectorTax[];
 }
 
@@ -76,9 +81,17 @@ export interface DocumentCase {
     specialMode: SpecialMode;
     rate: number;
     computeAll: boolean;
+    /** Present (null or a record) in the tax totals vectors: the summary is computed and compared. */
+    cashRounding?: CashRoundingInput | null;
     lines: DocumentLineInput[];
   };
-  output: { error?: string; lines?: LineOutput[]; computeAll?: VectorCase['output'] };
+  output: {
+    error?: string;
+    lines?: LineOutput[];
+    computeAll?: VectorCase['output'];
+    /** `_get_tax_totals_summary`'s result with Odoo's keys; see summary-compare.ts. */
+    summary?: Record<string, unknown>;
+  };
 }
 
 export interface DocumentVectorFile extends Omit<VectorFile, 'cases' | 'company'> {
@@ -101,6 +114,7 @@ export function toBaseLines(input: DocumentCase['input']): BaseLineInput[] {
     currency: input.currency,
     rate: input.rate,
     isRefund: line.isRefund,
+    specialType: line.specialType ?? false,
     specialMode: input.specialMode,
     documentTaxMode: input.documentTaxMode,
   }));
@@ -108,6 +122,12 @@ export function toBaseLines(input: DocumentCase['input']): BaseLineInput[] {
 
 export function runDocument(documentCase: DocumentCase): BaseLineWithDetails[] {
   return computeBaseLinesTaxDetails(toBaseLines(documentCase.input), toCompany(documentCase.input));
+}
+
+/** `_get_tax_totals_summary` on the rounded lines. */
+export function runSummary(documentCase: DocumentCase, lines: BaseLineWithDetails[]) {
+  const { input } = documentCase;
+  return getTaxTotalsSummary(lines, input.currency, toCompany(input), input.cashRounding);
 }
 
 const ids = (taxes: readonly { id: number }[]): number[] => taxes.map((t) => t.id);
@@ -137,8 +157,10 @@ export function compareDocument(documentCase: DocumentCase): string[] {
   const name = documentCase.name;
   const { input, output } = documentCase;
   let result: BaseLineWithDetails[];
+  let summary: ReturnType<typeof runSummary> | undefined;
   try {
     result = runDocument(documentCase);
+    if (input.cashRounding !== undefined) summary = runSummary(documentCase, result);
   } catch (error) {
     if (output.error !== undefined) return [];
     return [`${name}: pkg-tax threw "${(error as Error).message}", Odoo returned values`];
@@ -185,6 +207,7 @@ export function compareDocument(documentCase: DocumentCase): string[] {
       }
     });
   });
+  if (summary && output.summary) diffs.push(...compareSummary(name, output.summary, summary));
   if (input.computeAll) {
     const vectorCase = computeAllCase(documentCase);
     const line = vectorCase.input.baseLine;

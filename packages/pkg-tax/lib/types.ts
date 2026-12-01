@@ -7,6 +7,17 @@ export type RoundingMethodInput = 'round_per_line' | 'round_globally';
 
 export type SpecialMode = false | 'total_excluded' | 'total_included';
 
+/** `account.tax.group` fields that `_get_tax_totals_summary` reads. */
+export interface TaxGroupInput {
+  readonly id: number;
+  readonly name: string;
+  readonly sequence: number;
+  /** `preceding_subtotal`: the label of the subtotal the group's tax amount is added after. Null (Odoo's False) or empty means "Untaxed Amount". */
+  readonly precedingSubtotal: string | null;
+  /** `pos_receipt_label`: Odoo's False (empty) is null. */
+  readonly posReceiptLabel: string | null;
+}
+
 export interface TaxInput {
   readonly id: number;
   readonly sequence: number;
@@ -19,6 +30,8 @@ export interface TaxInput {
   readonly companyPriceInclude?: TaxMode;
   /** `include_base_amount`: the tax amount joins the base of the taxes that follow. */
   readonly includeBaseAmount: boolean;
+  /** `tax_group_id`. Only the tax totals summary reads it, and it throws when a taxed line has no group. */
+  readonly taxGroup?: TaxGroupInput;
   /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
   /** Reverse-charge taxes (#70). Such a tax is never price included; computing with one throws. */

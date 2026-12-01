@@ -2,7 +2,7 @@
  * Pure tax computation, usable from the API and the browser: no I/O, no clock.
  * The only public entry point of this package (see packages/README.md).
  *
- * Scope: percent, division and fixed taxes, price included or excluded, special modes,
+ * Scope: tax totals summary with cash rounding, percent, division and fixed taxes, price included or excluded, special modes,
  * groups, `include_base_amount`, `is_base_affected`, `round_per_line` and `round_globally` (document
  * tax details with the delta distribution), in the document and company currencies. Reverse charge
  * throws a clear error until its ticket lands.
@@ -17,20 +17,26 @@ import {
   type LineAggregate,
 } from './lib/aggregate';
 import { computeAll } from './lib/compute-all';
+import { floatRepr } from './lib/float-repr';
 import { distributeDeltaAmountSmoothly } from './lib/distribute-delta';
 import { getTaxDetails } from './lib/get-tax-details';
 import { isPriceIncluded } from './lib/is-price-included';
 import { computeBaseLinesTaxDetails } from './lib/round-base-lines';
+import { getTaxTotalsSummary } from './lib/tax-totals-summary';
 
 import type {
   BaseLineInput,
   BaseLineTaxData,
   BaseLineTaxDetails,
   BaseLineWithDetails,
+  CashRoundingInput,
   CompanyInput,
   CurrencyInput,
   TaxDetails,
   TaxDetailsTaxData,
+  TaxTotalsSubtotal,
+  TaxTotalsSummary,
+  TaxTotalsTaxGroup,
 } from './lib/document-types';
 
 import type {
@@ -40,6 +46,7 @@ import type {
   RoundingMethodInput,
   SpecialMode,
   TaxData,
+  TaxGroupInput,
   TaxInput,
   TaxMode,
 } from './lib/types';
@@ -51,6 +58,7 @@ export type {
   BaseLineTaxData,
   BaseLineTaxDetails,
   BaseLineWithDetails,
+  CashRoundingInput,
   CompanyInput,
   CurrencyInput,
   GroupingFunction,
@@ -59,6 +67,10 @@ export type {
   RoundingMethodInput,
   TaxDetails,
   TaxDetailsTaxData,
+  TaxGroupInput,
+  TaxTotalsSubtotal,
+  TaxTotalsSummary,
+  TaxTotalsTaxGroup,
   ComputeAllInput,
   ComputeAllResult,
   GroupTaxInput,
@@ -72,6 +84,8 @@ export {
   computeAll,
   computeBaseLinesTaxDetails,
   distributeDeltaAmountSmoothly,
+  floatRepr,
   getTaxDetails,
+  getTaxTotalsSummary,
   isPriceIncluded,
 };

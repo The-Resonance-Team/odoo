@@ -4,52 +4,14 @@
 # (`res.currency._compute_current_rate`: the document currency's rate over the company currency's rate)
 # as the `rate` of every base line. Taxes, lines, rounding methods and modes are generated as in the
 # `round-globally` scope; there is no `compute_all` view (it has no rate).
-# Used after capture-common.py, capture-document-common.py and capture-document-generators.py.
+# Used after capture-common.py, capture-document-common.py and capture-document-generators.py, which has the
+# currency helpers (`setup_currencies`).
 GENERATOR = 'multi-currency-random-v1'
 CALL = ('account.tax._add_tax_details_in_base_lines + _round_base_lines_tax_details with the company rounding method; '
         'rate = res.currency.rate of the document currency read after the company currency is set')
 
-ROUNDINGS = [1.0, 0.1, 0.01, 0.05, 0.001, 0.0001]
-BUILTIN = ['USD', 'JPY', 'KWD']
-RATES = [0.5, 2.0, 1.1, 0.9, 1.17, 0.0067, 145.2, 1234.5678, 3.14159, 0.01, 7.5, 0.25, 4.0, 1.0, 1 / 3, 0.8571428571,
-         1.23456789012, 0.001, 91.4857, 0.1 + 0.2, 1.0005, 0.7312]
-RATE_DATE = '2000-01-01'
-next_currency = 0
-
-
-def new_currency(rounding, rate):
-    """A fresh currency with a rate row (None: no row, the rate is 1.0)."""
-    global next_currency
-    while True:
-        name = 'Q' + chr(65 + next_currency // 26 % 26) + chr(65 + next_currency % 26)
-        next_currency += 1
-        if not env['res.currency'].with_context(active_test=False).search_count([('name', '=', name)]):  # noqa: F821
-            break
-    currency = env['res.currency'].create({'name': name, 'symbol': name, 'rounding': rounding})  # noqa: F821
-    if rate is not None:
-        env['res.currency.rate'].create({'currency_id': currency.id, 'name': RATE_DATE, 'rate': rate})  # noqa: F821
-    CURRENCIES[name] = currency
-    return currency
-
-
-def gen_rate():
-    return rng.choice(RATES) if rng.random() < 0.8 else round(rng.uniform(0.001, 500.0), rng.choice([2, 4, 6]))
-
-
 def run_multi(name, specs, lines, document_rounding, company_kind, document_rate, company_rate, **kwargs):
-    """`company_kind`: 'same' (the document currency is the company currency), a built-in currency name, or a
-    rounding for a created company currency (with `company_rate`)."""
-    document = new_currency(document_rounding, document_rate)
-    if company_kind == 'same':
-        company_currency = document
-    elif isinstance(company_kind, str):
-        company_currency = CURRENCIES[company_kind]
-    else:
-        company_currency = new_currency(company_kind, company_rate)
-    CURRENCY_LOCAL_ID.clear()
-    CURRENCY_LOCAL_ID[document.name] = 1
-    if company_currency != document:
-        CURRENCY_LOCAL_ID[company_currency.name] = 2
+    document, company_currency = setup_currencies(document_rounding, company_kind, document_rate, company_rate)
     return run_document(name, specs, lines, currency_name=document.name, company_currency_name=company_currency.name,
                         read_rate=True, **kwargs)
 

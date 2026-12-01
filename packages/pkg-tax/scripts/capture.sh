@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Recapture the pkg-tax differential vectors from a disposable Odoo 20 (not run in CI).
 #
-#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, repartition, reverse-charge, tags, cash-basis, aggregate, fpos-mapping, or all;
+#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, repartition, reverse-charge, tags, cash-basis, aggregate, fpos-mapping, fpos-matching, or all;
 #                                                   # writes packages/pkg-tax/tests/vectors/<scope>.json; then run `bun fmt`
 #
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository or its worktree parent).
@@ -18,7 +18,7 @@ CASES=${CASES:-200}
 
 # Scope -> default seed (SEED overrides it) and the scripts piped to `odoo-bin shell`.
 # Each seed is fixed once and written to the vector header; do not change it to make a result pass.
-SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding repartition reverse-charge tags cash-basis aggregate fpos-mapping)
+SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding repartition reverse-charge tags cash-basis aggregate fpos-mapping fpos-matching)
 scope_seed() {
   case "$1" in
     tracer) echo 20260101 ;;
@@ -35,6 +35,7 @@ scope_seed() {
     cash-basis) echo 20260178 ;;
     aggregate) echo 20260179 ;;
     fpos-mapping) echo 20260180 ;;
+    fpos-matching) echo 20260181 ;;
   esac
 }
 scope_scripts() {
@@ -44,6 +45,7 @@ scope_scripts() {
     tax-totals | cash-rounding) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-totals-common.py capture-$1.py" ;;
     aggregate) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-accounting-common.py capture-aggregate.py" ;;
     fpos-mapping) echo "capture-fpos-common.py capture-fpos-mapping.py" ;;
+    fpos-matching) echo "capture-fpos-common.py capture-fpos-matching-base.py capture-fpos-matching.py" ;;
     repartition | reverse-charge | tags | cash-basis) echo "capture-common.py capture-accounting-common.py capture-$1.py" ;;
     *) echo "capture-common.py capture-$1.py" ;;
   esac

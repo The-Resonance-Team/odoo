@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import type { AccountingFile } from './accounting-compare';
 import type { AggregateFile } from './aggregate-compare';
 import type { FposMappingFile } from './fpos-mapping-compare';
+import type { FposMatchingFile } from './fpos-matching-compare';
 import type { DocumentVectorFile } from './document-compare';
 import type { VectorFile } from './vector-compare';
 
@@ -25,8 +26,8 @@ export const accountingFiles = [
 ];
 // Version 5 files hold documents with accounting data and aggregates, read by aggregate-compare.ts.
 export const aggregateFiles = ['aggregate.json'];
-// Version 6 files hold fiscal position cases, read by fpos-mapping-compare.ts.
-export const fposFiles = ['fpos-mapping.json'];
+// Version 6 files hold fiscal position cases, read by fpos-mapping-compare.ts and fpos-matching-compare.ts.
+export const fposFiles = ['fpos-mapping.json', 'fpos-matching.json'];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>
@@ -75,4 +76,8 @@ export function loadAggregate(name: string): AggregateFile {
 
 export function loadFposMapping(name: string): FposMappingFile {
   return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as FposMappingFile;
+}
+
+export function loadFposMatching(name: string): FposMatchingFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as FposMatchingFile;
 }

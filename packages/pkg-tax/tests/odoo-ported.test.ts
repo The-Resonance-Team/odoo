@@ -1,23 +1,31 @@
 // Cases ported from odoo-old/addons/account/tests/test_taxes_computation.py (Odoo 20, 67611077d3ee).
 // Tables keep Odoo's field names and shapes; `taxes_data` tuples are (base, tax_amount).
+// Like `compare_taxes_computation_values`, every number is compared after `float_round` at 0.01.
 //
-// Ported: test_taxes_filtering (:49).
-// Deferred, see docs/DIFF.md "Tax package tracer":
-//   test_taxes_ordering (:11) first case uses division, fixed and group taxes (#68); second case is
-//     price included (#68).
-//   test_random_case_1 (:66) is price included (#68) and also runs round_globally (#69).
+// Ported (`round_per_line` sub-cases only): test_taxes_filtering (:49), test_random_case_1 to _7
+//   (:66-:459) and test_random_case_9 (:480).
+// Deferred, see docs/DIFF.md "Tax package computation graph (#68)":
+//   test_taxes_ordering (:11), test_random_case_8 (:459) and
+//     test_fixed_tax_price_included_affect_base_on_0 (:530): group taxes or include_base_amount,
+//     not built yet in #68.
+//   every `round_globally` sub-case and the special-mode symmetry checks, which Odoo runs only for
+//     round_globally (#69).
+//   test_random_case_10_reverse_charge (:496, #70); the l10n tests (:545-:1092, round_globally, #69);
+//     test_adapt_price_unit_to_another_taxes (:1092, product and fiscal position, #71).
+//   `_run_js_tests()`: the JS mirror is not executed.
 import { describe, expect, test } from 'bun:test';
 
-import { computeAll, type PercentTax } from '@odoo/pkg-tax';
+import { floatRound } from '@odoo/pkg-currency/float-round';
+import { computeAll, type TaxInput } from '@odoo/pkg-tax';
 
 interface OdooCase {
   name: string;
-  // percent_tax(amount, sequence=...) helpers: [id, amount]. Odoo gives every new tax a sequence of 1.
-  taxes: [id: number, amount: number][];
+  // percent_tax / division_tax helpers: [id, amount, price_include_override]. Odoo gives every new tax a sequence of 1.
+  taxes: [id: number, amount: number, price_include_override?: 'tax_included'][];
+  amount_type?: 'division';
   price_unit: number;
   quantity?: number;
   precision_rounding?: number;
-  rounding_method?: 'round_per_line';
   excluded_tax_ids?: number[];
   expected: {
     total_included: number;
@@ -26,14 +34,24 @@ interface OdooCase {
   };
 }
 
-const percentTax = (id: number, amount: number): PercentTax => ({
+const percentTax = (
+  id: number,
+  amount: number,
+  priceIncludeOverride?: 'tax_included',
+): TaxInput => ({
   id,
   sequence: 1,
   amount,
   amountType: 'percent',
-  priceInclude: false,
+  priceIncludeOverride,
   includeBaseAmount: false,
 });
+
+const divisionTax = (
+  id: number,
+  amount: number,
+  priceIncludeOverride?: 'tax_included',
+): TaxInput => ({ ...percentTax(id, amount, priceIncludeOverride), amountType: 'division' });
 
 const cases: OdooCase[] = [
   {
@@ -50,6 +68,129 @@ const cases: OdooCase[] = [
       taxes_data: [[100.0, 10.0]],
     },
   },
+  {
+    name: 'test_random_case_1',
+    taxes: [
+      [1, 8.0, 'tax_included'],
+      [2, 0.0, 'tax_included'],
+    ],
+    price_unit: 124.4,
+    expected: {
+      total_included: 124.4,
+      total_excluded: 115.19,
+      taxes_data: [
+        [115.19, 9.21],
+        [115.19, 0.0],
+      ],
+    },
+  },
+  ...[
+    [5.0, 4.75, 0.25],
+    [10.0, 9.5, 0.5],
+    [50.0, 47.6, 2.4],
+  ].map(([price, excluded, tax], i): OdooCase => ({
+    name: `test_random_case_2 (per line ${i + 1})`,
+    taxes: [[1, 5.0, 'tax_included']],
+    price_unit: price!,
+    precision_rounding: 0.05,
+    expected: {
+      total_included: price!,
+      total_excluded: excluded!,
+      taxes_data: [[excluded!, tax!]],
+    },
+  })),
+  {
+    name: 'test_random_case_3',
+    taxes: [
+      [1, 15.0],
+      [2, 5.5, 'tax_included'],
+    ],
+    price_unit: 2300.0,
+    expected: {
+      total_included: 2627.01,
+      total_excluded: 2180.09,
+      taxes_data: [
+        [2180.09, 327.01],
+        [2180.09, 119.91],
+      ],
+    },
+  },
+  {
+    name: 'test_random_case_4',
+    taxes: [[1, 12.0, 'tax_included']],
+    price_unit: 52.5,
+    expected: { total_included: 52.5, total_excluded: 46.87, taxes_data: [[46.87, 5.63]] },
+  },
+  {
+    name: 'test_random_case_5 (19% excluded, 22689)',
+    taxes: [[1, 19.0]],
+    price_unit: 22689.0,
+    precision_rounding: 1.0,
+    expected: { total_included: 27000.0, total_excluded: 22689.0, taxes_data: [[22689, 4311]] },
+  },
+  {
+    name: 'test_random_case_5 (19% excluded, 9176)',
+    taxes: [[1, 19.0]],
+    price_unit: 9176.0,
+    precision_rounding: 1.0,
+    expected: { total_included: 10919.0, total_excluded: 9176.0, taxes_data: [[9176, 1743]] },
+  },
+  {
+    name: 'test_random_case_5 (19% included, 27000)',
+    taxes: [[1, 19.0, 'tax_included']],
+    price_unit: 27000.0,
+    precision_rounding: 1.0,
+    expected: { total_included: 27000.0, total_excluded: 22689.0, taxes_data: [[22689.0, 4311.0]] },
+  },
+  {
+    name: 'test_random_case_5 (19% included, 10920)',
+    taxes: [[1, 19.0, 'tax_included']],
+    price_unit: 10920.0,
+    precision_rounding: 1.0,
+    expected: { total_included: 10920.0, total_excluded: 9176.0, taxes_data: [[9176.0, 1744.0]] },
+  },
+  {
+    name: 'test_random_case_6 (per line)',
+    taxes: [[1, 20.0, 'tax_included']],
+    price_unit: 399.999999,
+    precision_rounding: 0.000001,
+    expected: {
+      total_included: 399.999999,
+      total_excluded: 333.333332,
+      // 399.999999 / 1.20 * 0.20 ~= 66.666667; 399.999999 - 66.666667 = 333.333332
+      taxes_data: [[333.333332, 66.666667]],
+    },
+  },
+  {
+    name: 'test_random_case_7 (11.90)',
+    taxes: [[1, 21.0, 'tax_included']],
+    price_unit: 11.9,
+    expected: { total_included: 11.9, total_excluded: 9.83, taxes_data: [[9.83, 2.07]] },
+  },
+  {
+    name: 'test_random_case_7 (2.80)',
+    taxes: [[1, 21.0, 'tax_included']],
+    price_unit: 2.8,
+    expected: { total_included: 2.8, total_excluded: 2.31, taxes_data: [[2.31, 0.49]] },
+  },
+  {
+    name: 'test_random_case_7 (7.0, 6 decimals)',
+    taxes: [[1, 21.0, 'tax_included']],
+    price_unit: 7.0,
+    precision_rounding: 0.000001,
+    expected: {
+      total_included: 7.0,
+      total_excluded: 5.785124,
+      taxes_data: [[5.785124, 1.214876]],
+    },
+  },
+  {
+    name: 'test_random_case_9',
+    amount_type: 'division',
+    taxes: [[1, 100.0, 'tax_included']],
+    price_unit: 100.0,
+    expected: { total_included: 100.0, total_excluded: 0.0, taxes_data: [[0.0, 100.0]] },
+  },
 ];
 
 describe('ported from account/tests/test_taxes_computation.py', () => {
@@ -58,15 +199,20 @@ describe('ported from account/tests/test_taxes_computation.py', () => {
       const result = computeAll({
         priceUnit: c.price_unit,
         quantity: c.quantity ?? 1,
-        taxes: c.taxes.map(([id, amount]) => percentTax(id, amount)),
+        taxes: c.taxes.map(([id, amount, override]) =>
+          c.amount_type === 'division'
+            ? divisionTax(id, amount, override)
+            : percentTax(id, amount, override),
+        ),
         precisionRounding: c.precision_rounding,
-        roundingMethod: c.rounding_method ?? 'round_per_line',
+        roundingMethod: 'round_per_line',
         excludedTaxIds: c.excluded_tax_ids,
       });
-      expect(result.totalIncluded).toBe(c.expected.total_included);
-      expect(result.totalExcluded).toBe(c.expected.total_excluded);
-      expect(result.taxesData.map((d) => [d.baseAmount, d.taxAmount])).toEqual(
-        c.expected.taxes_data,
+      const r = (value: number): number => floatRound(value, { precisionRounding: 0.01 });
+      expect(r(result.totalIncluded)).toBe(r(c.expected.total_included));
+      expect(r(result.totalExcluded)).toBe(r(c.expected.total_excluded));
+      expect(result.taxesData.map((d) => [r(d.baseAmount), r(d.taxAmount)])).toEqual(
+        c.expected.taxes_data.map(([base, taxAmount]) => [r(base), r(taxAmount)]),
       );
     });
   }

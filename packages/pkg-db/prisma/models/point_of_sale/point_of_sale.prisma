@@ -164,6 +164,8 @@ model PosConfig {
   posConfigPosOnlinePaymentSelfOrder PosConfigPosOnlinePaymentSelfOrder?
   posConfigPosSms PosConfigPosSms?
 
+  posConfigL10nVnEdiViettelPos PosConfigL10nVnEdiViettelPos?
+
   @@index([closingJournalId])
   @@index([companyId])
   @@index([currencyId])
@@ -269,6 +271,8 @@ model PosOrder {
   stockPickingPosStocks StockPickingPosStock[]
   accountPaymentPosOnlinePayments AccountPaymentPosOnlinePayment[]
   paymentTransactionPosOnlinePayments PaymentTransactionPosOnlinePayment[]
+
+  posOrderL10nVnEdiViettelPos PosOrderL10nVnEdiViettelPos?
 
   @@unique([uuid], map: "pos_order__unique_uuid")
   @@index([accountMove])

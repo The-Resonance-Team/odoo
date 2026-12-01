@@ -12,6 +12,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_hr_recruitment_survey__survey_sidecars', // S17
   't10_hr_skills_event__event_sidecars', // S17
   't10_hr_skills_survey__survey_sidecars', // S17
+  't10_l10n_vn__sidecars', // S21
   't10_mass_mailing_crm_sms__sidecars', // S19
   't10_mrp_account__wip_analytic', // S14
   't10_mrp_subcontracting__subcontracting', // S14
@@ -69,6 +70,8 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_delivery__carriers', // S16
   't11_hr_holidays_attendance__attendance_sidecars', // S17
   't11_hr_presence__presence_sidecars', // S17
+  't11_l10n_vn_edi_viettel__sinvoice', // S21
+  't11_l10n_vn_edi_viettel__z_secret_ciphertext', // S21
   't11_mass_mailing_sale__mailing_sidecars', // S15
   't11_partnership__partner_grades', // S15
   't11_pos_self_order__self_order', // S18
@@ -92,6 +95,8 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_website_slides__z_secret_ciphertext', // S20
   't12_event_sale__sidecars', // S20
   't12_hr_skills_slides__sidecars', // S20
+  't12_l10n_vn_edi_viettel_pos__sidecars', // S21
+  't12_l10n_vn_edi_viettel_stock__sidecars', // S21
   't12_mass_mailing_sale_sms__sms_sidecars', // S15
   't12_mrp_landed_costs__production_links', // S14
   't12_mrp_subcontracting_purchase__production_sidecar', // S14

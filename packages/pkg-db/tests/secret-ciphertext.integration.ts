@@ -5,7 +5,7 @@ import { testDatabaseUrl } from './test-database';
 import { EXPECTED_MIGRATIONS, assertMigrationInventory } from './migration-history';
 
 // Q2 (ADR 0009): every secret column carries a CHECK that accepts only an `enc:v1:` envelope.
-const SECRET_COLUMNS = 88;
+const SECRET_COLUMNS = 89;
 const envelope = `enc:v1:k1:${'A'.repeat(38)}`;
 
 function markedColumns(): number {
@@ -31,7 +31,7 @@ function markedColumns(): number {
 test('secret migrations are pinned and the schema marks 88 columns', () => {
   assertMigrationInventory();
   const pinned = EXPECTED_MIGRATIONS.filter((name) => name.endsWith('__z_secret_ciphertext'));
-  expect(pinned).toHaveLength(53);
+  expect(pinned).toHaveLength(54);
   expect(markedColumns()).toBe(SECRET_COLUMNS);
 });
 

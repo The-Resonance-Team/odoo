@@ -95,6 +95,8 @@ model ProjectProject {
   projectSaleLineEmployeeMaps ProjectSaleLineEmployeeMap[]
   projectProjectSaleTimesheet ProjectProjectSaleTimesheet?
 
+  withdrawalRequestWebsiteSaleProjects WithdrawalRequestWebsiteSaleProject[]
+
   @@index([accountId])
   @@index([aliasId])
   @@index([companyId])
@@ -217,6 +219,8 @@ model ProjectTask {
   saleOrderLineSaleProjects SaleOrderLineSaleProject[]
 
   companyProjectTimesheetHolidayses CompanyProjectTimesheetHolidays[]
+
+  withdrawalRequestWebsiteSaleProjects WithdrawalRequestWebsiteSaleProject[]
 
   @@index([isTemplate], where: raw("is_template IS TRUE"), map: "project_task__is_template_idx")
   @@index([companyId])

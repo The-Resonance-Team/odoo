@@ -1105,6 +1105,103 @@
     "pos_worldline": {
       "tier": 10,
       "depends": ["point_of_sale"]
+    },
+    "crm_iap_enrich": {
+      "tier": 10,
+      "depends": ["iap_crm", "iap_mail"]
+    },
+    "crm_iap_mine": {
+      "tier": 10,
+      "depends": ["iap_crm", "iap_mail"]
+    },
+    "mass_mailing_crm_sms": {
+      "tier": 10,
+      "depends": ["mass_mailing_crm", "mass_mailing_sms"]
+    },
+    "website_crm_iap_reveal": {
+      "tier": 11,
+      "depends": ["iap_crm", "iap_mail", "crm_iap_mine", "website_crm"]
+    },
+    "website_crm_partner_assign": {
+      "tier": 13,
+      "depends": [
+        "base_geolocalize",
+        "crm",
+        "account",
+        "website_partnership",
+        "website_partner",
+        "website_google_map",
+        "portal"
+      ]
+    },
+    "website_partnership": {
+      "tier": 12,
+      "depends": ["partnership", "website_partner"]
+    },
+    "website_google_map": {
+      "tier": 10,
+      "depends": ["base_geolocalize", "website_partner"]
+    },
+    "website_customer": {
+      "tier": 14,
+      "depends": ["website_crm_partner_assign", "website_partner", "website_google_map"]
+    },
+    "website_hr_recruitment": {
+      "tier": 10,
+      "depends": ["hr_recruitment", "website_mail"]
+    },
+    "website_mail": {
+      "tier": 9,
+      "depends": ["website", "mail"]
+    },
+    "website_payment": {
+      "tier": 10,
+      "depends": ["website", "account_payment", "portal"]
+    },
+    "website_profile": {
+      "tier": 10,
+      "depends": ["html_editor", "website_partner", "gamification"]
+    },
+    "website_sale": {
+      "tier": 12,
+      "depends": [
+        "website",
+        "sale",
+        "website_payment",
+        "website_mail",
+        "portal_rating",
+        "digest",
+        "delivery",
+        "html_builder"
+      ]
+    },
+    "website_sale_collect": {
+      "tier": 14,
+      "depends": ["base_geolocalize", "payment_custom", "website_sale_stock"]
+    },
+    "website_sale_stock": {
+      "tier": 13,
+      "depends": ["website_sale", "sale_stock", "stock_delivery"]
+    },
+    "website_sale_loyalty": {
+      "tier": 13,
+      "depends": ["website_sale", "website_links", "sale_loyalty"]
+    },
+    "website_links": {
+      "tier": 9,
+      "depends": ["website", "link_tracker"]
+    },
+    "website_sale_mass_mailing": {
+      "tier": 13,
+      "depends": ["website_sale", "website_mass_mailing", "mass_mailing_sale"]
+    },
+    "website_mass_mailing": {
+      "tier": 9,
+      "depends": ["website", "mass_mailing", "google_recaptcha"]
+    },
+    "website_sale_project": {
+      "tier": 13,
+      "depends": ["website_sale", "project"]
     }
   }
 }

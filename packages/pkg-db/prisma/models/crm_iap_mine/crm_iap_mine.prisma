@@ -1,0 +1,150 @@
+// `crm.iap.lead.helpers` (table `crm_iap_lead_helpers`).
+model CrmIapLeadHelpers {
+  id        BigInt    @id @default(autoincrement())
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@map("crm_iap_lead_helpers")
+}
+
+// `crm.iap.lead.industry` (table `crm_iap_lead_industry`).
+model CrmIapLeadIndustry {
+  id                                         BigInt                                      @id @default(autoincrement())
+  color                                      Int?
+  divisionId                                 BigInt                                      @map("division_id")
+  division                                   CrmIapLeadIndustryDivision                  @relation(fields: [divisionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                                       Json                                         // translated
+  sequence                                   Int?
+  sicGroup                                   Int                                         @map("sic_group")
+  createdAt                                  DateTime?                                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                                  DateTime?                                   @map("updated_at") @db.Timestamptz(6)
+
+  crmIapLeadIndustryCrmIapLeadMiningRequests CrmIapLeadIndustryCrmIapLeadMiningRequest[]
+  crmIapLeadIndustryCrmRevealRules           CrmIapLeadIndustryCrmRevealRule[]
+
+  @@unique([name], map: "crm_iap_lead_industry__name_uniq")
+  @@index([divisionId])
+  @@map("crm_iap_lead_industry")
+}
+
+// `crm.iap.lead.industry.division` (table `crm_iap_lead_industry_division`).
+model CrmIapLeadIndustryDivision {
+  id                   BigInt               @id @default(autoincrement())
+  code                 String
+  name                 Json                  // translated
+  sequence             Int?
+  createdAt            DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  crmIapLeadIndustries CrmIapLeadIndustry[]
+
+  @@unique([name], map: "crm_iap_lead_industry_division__name_uniq")
+  @@map("crm_iap_lead_industry_division")
+}
+
+// `crm.iap.lead.mining.request` (table `crm_iap_lead_mining_request`).
+model CrmIapLeadMiningRequest {
+  id                                         BigInt                                      @id @default(autoincrement())
+  companySizeMax                             Int?                                        @map("company_size_max")
+  companySizeMin                             Int?                                        @map("company_size_min")
+  errorType                                  String?                                     @map("error_type") // closed selection, CHECK in the migration
+  filterOnSize                               Boolean?                                    @map("filter_on_size")
+  leadNumber                                 Int                                         @map("lead_number")
+  leadType                                   String                                      @map("lead_type") // closed selection, CHECK in the migration
+  name                                       String
+  state                                      String                                       // closed selection, CHECK in the migration
+  teamId                                     BigInt?                                     @map("team_id")
+  team                                       SalesTeam?                                  @relation(fields: [teamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                                     BigInt?                                     @map("user_id")
+  user                                       User?                                       @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                                  DateTime?                                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                                  DateTime?                                   @map("updated_at") @db.Timestamptz(6)
+
+  crmIapLeadIndustryCrmIapLeadMiningRequests CrmIapLeadIndustryCrmIapLeadMiningRequest[]
+  crmIapLeadMiningRequestCrmTags             CrmIapLeadMiningRequestCrmTag[]
+  crmIapLeadMiningRequestResCountries        CrmIapLeadMiningRequestResCountry[]
+  crmIapLeadMiningRequestResCountryStates    CrmIapLeadMiningRequestResCountryState[]
+  crmLeadCrmIapMines                         CrmLeadCrmIapMine[]
+
+  @@index([teamId])
+  @@index([userId])
+  @@map("crm_iap_lead_mining_request")
+}
+
+// `crm.iap.lead.role` (table `crm_iap_lead_role`).
+model CrmIapLeadRole {
+  id                           BigInt                        @id @default(autoincrement())
+  color                        Int?
+  name                         Json                           // translated
+  revealId                     String                        @map("reveal_id")
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  crmRevealRules               CrmRevealRule[]
+  crmIapLeadRoleCrmRevealRules CrmIapLeadRoleCrmRevealRule[]
+
+  @@unique([name], map: "crm_iap_lead_role__name_uniq")
+  @@map("crm_iap_lead_role")
+}
+
+// `crm.iap.lead.seniority` (table `crm_iap_lead_seniority`).
+model CrmIapLeadSeniority {
+  id             BigInt          @id @default(autoincrement())
+  name           Json             // translated
+  revealId       String          @map("reveal_id")
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  crmRevealRules CrmRevealRule[]
+
+  @@unique([name], map: "crm_iap_lead_seniority__name_uniq")
+  @@map("crm_iap_lead_seniority")
+}
+
+// Odoo relation table `crm_iap_lead_industry_crm_iap_lead_mining_request_rel` (crm_iap_lead_mining_request_id -> crm.iap.lead.mining.request, crm_iap_lead_industry_id -> crm.iap.lead.industry).
+model CrmIapLeadIndustryCrmIapLeadMiningRequest {
+  crmIapLeadMiningRequestId BigInt                  @map("crm_iap_lead_mining_request_id")
+  crmIapLeadMiningRequest   CrmIapLeadMiningRequest @relation(map: "crm_iap_lead_industry_crm_iap_lead_mining_request_rel_068607a97", fields: [crmIapLeadMiningRequestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmIapLeadIndustryId      BigInt                  @map("crm_iap_lead_industry_id")
+  crmIapLeadIndustry        CrmIapLeadIndustry      @relation(map: "crm_iap_lead_industry_crm_iap_lead_mining_request_rel_557331aec", fields: [crmIapLeadIndustryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmIapLeadMiningRequestId, crmIapLeadIndustryId])
+  @@index([crmIapLeadIndustryId, crmIapLeadMiningRequestId])
+  @@map("crm_iap_lead_industry_crm_iap_lead_mining_request_rel")
+}
+
+// Odoo relation table `crm_iap_lead_mining_request_crm_tag_rel` (crm_iap_lead_mining_request_id -> crm.iap.lead.mining.request, crm_tag_id -> crm.tag).
+model CrmIapLeadMiningRequestCrmTag {
+  crmIapLeadMiningRequestId BigInt                  @map("crm_iap_lead_mining_request_id")
+  crmIapLeadMiningRequest   CrmIapLeadMiningRequest @relation(map: "crm_iap_lead_mining_request_crm_tag_rel_crm_iap_lead__3b1ab045d", fields: [crmIapLeadMiningRequestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTagId                  BigInt                  @map("crm_tag_id")
+  crmTag                    CrmTag                  @relation(fields: [crmTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmIapLeadMiningRequestId, crmTagId])
+  @@index([crmTagId, crmIapLeadMiningRequestId])
+  @@map("crm_iap_lead_mining_request_crm_tag_rel")
+}
+
+// Odoo relation table `crm_iap_lead_mining_request_res_country_rel` (crm_iap_lead_mining_request_id -> crm.iap.lead.mining.request, res_country_id -> res.country).
+model CrmIapLeadMiningRequestResCountry {
+  crmIapLeadMiningRequestId BigInt                  @map("crm_iap_lead_mining_request_id")
+  crmIapLeadMiningRequest   CrmIapLeadMiningRequest @relation(map: "crm_iap_lead_mining_request_res_country_rel_crm_iap_l_c0b6defef", fields: [crmIapLeadMiningRequestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCountryId              BigInt                  @map("res_country_id")
+  resCountry                Country                 @relation(fields: [resCountryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmIapLeadMiningRequestId, resCountryId])
+  @@index([resCountryId, crmIapLeadMiningRequestId])
+  @@map("crm_iap_lead_mining_request_res_country_rel")
+}
+
+// Odoo relation table `crm_iap_lead_mining_request_res_country_state_rel` (crm_iap_lead_mining_request_id -> crm.iap.lead.mining.request, res_country_state_id -> res.country.state).
+model CrmIapLeadMiningRequestResCountryState {
+  crmIapLeadMiningRequestId BigInt                  @map("crm_iap_lead_mining_request_id")
+  crmIapLeadMiningRequest   CrmIapLeadMiningRequest @relation(map: "crm_iap_lead_mining_request_res_country_state_rel_crm_7854157c4", fields: [crmIapLeadMiningRequestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCountryStateId         BigInt                  @map("res_country_state_id")
+  resCountryState           CountryRegion           @relation(map: "crm_iap_lead_mining_request_res_country_state_rel_res_4acee3ee6", fields: [resCountryStateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmIapLeadMiningRequestId, resCountryStateId])
+  @@index([resCountryStateId, crmIapLeadMiningRequestId])
+  @@map("crm_iap_lead_mining_request_res_country_state_rel")
+}

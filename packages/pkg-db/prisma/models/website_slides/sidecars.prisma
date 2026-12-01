@@ -20,7 +20,7 @@ model MailActivityWebsiteSlides {
 model WebsiteWebsiteSlides {
   websiteId                BigInt  @id @map("website_id")
   website                  Website @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  websiteSlideGoogleAppKey String? @map("website_slide_google_app_key")
+  websiteSlideGoogleAppKey String? @map("website_slide_google_app_key") // ciphertext (ADR 0009)
 }
 
 // Sidecar for `website_track` columns declared by addon `website_slides` (ADR 0006).

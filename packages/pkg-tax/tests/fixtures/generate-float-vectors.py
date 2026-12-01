@@ -34,7 +34,8 @@ def compute_all(price_unit, quantity, taxes, rounding, excluded=()):
         base = raw_base + extra_base_for_base
         total_excluded = base
         total_included = total_excluded + sum(a for _, a in data)
-        taxes_data = [{'taxId': i, 'baseAmount': base, 'taxAmount': a} for i, a in data]
+        # compute_all adds a 0.0 delta to each tax amount (account_tax.py:2490-2510): -0.0 becomes 0.0.
+        taxes_data = [{'taxId': i, 'baseAmount': base, 'taxAmount': a + 0.0} for i, a in data]
     else:
         total_included = total_excluded = raw_base
         taxes_data = []

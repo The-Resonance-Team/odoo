@@ -1,7 +1,7 @@
 // Slice S1, addon `iap`: in-app purchase services, packs and accounts.
 // Source: odoo-old/addons/iap/models/{iap_service,iap_service_pack,iap_account}.py.
-// iap_account.sender_name is declared by `sms` (sidecar IapAccountSms, slice S2). account_token is a credential stored in
-// clear text as in Odoo (open secret-storage decision).
+// iap_account.sender_name is declared by `sms` (sidecar IapAccountSms, slice S2). account_token is a credential held as
+// application-layer ciphertext (ADR 0009).
 
 model IapService {
   id               BigInt    @id @default(autoincrement())
@@ -37,7 +37,7 @@ model IapAccount {
   serviceId        BigInt     @map("service_id")
   service          IapService @relation(fields: [serviceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   name             String?
-  accountToken     String?    @map("account_token") @db.VarChar(43)
+  accountToken     String?    @map("account_token") // ciphertext (ADR 0009)
   state            String? // closed selection, CHECK in the migration
   serviceLocked    Boolean?   @map("service_locked")
   balanceAmount    Float?     @map("balance_amount")

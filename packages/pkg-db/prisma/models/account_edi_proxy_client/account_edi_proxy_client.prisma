@@ -11,7 +11,7 @@ model AccountEdiProxyClientUser {
   privateKeyId      BigInt         @map("private_key_id")
   privateKey        CertificateKey @relation(fields: [privateKeyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   proxyType         String         @map("proxy_type") // open selection (extended by selection_add, or values built in code): no CHECK
-  refreshToken      String?        @map("refresh_token")
+  refreshToken      String?        @map("refresh_token") // ciphertext (ADR 0009)
   tokenSyncVersion  Int?           @map("token_sync_version")
   createdAt         DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime?      @map("updated_at") @db.Timestamptz(6)

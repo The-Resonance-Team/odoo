@@ -2,14 +2,14 @@
 // Source: odoo-old/addons/certificate/models/{certificate,key}.py.
 // `content` and `pem_*` are Binary fields (attachment=True by default in Odoo), so Odoo keeps them in
 // ir_attachment rows (res_field), not in these tables; Attachment already models that storage.
-// Secrets (pkcs12_password, key password) are plain text as in Odoo (open secret-storage decision).
+// Secrets (pkcs12_password, key password) hold application-layer ciphertext (ADR 0009).
 
 model CertificateKey {
   id           BigInt    @id @default(autoincrement())
   companyId    BigInt    @map("company_id")
   company      Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   name         String?
-  password     String?
+  password     String? // ciphertext (ADR 0009)
   loadingError String?   @map("loading_error")
   public       Boolean?
   active       Boolean?
@@ -33,7 +33,7 @@ model Certificate {
   publicKeyId       BigInt?         @map("public_key_id")
   publicKey         CertificateKey? @relation("CertificatePublicKey", fields: [publicKeyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   name              String?
-  pkcsPassword      String?         @map("pkcs_password") // Odoo pkcs12_password
+  pkcsPassword      String?         @map("pkcs_password") // Odoo pkcs12_password ciphertext (ADR 0009)
   scope             String? // open selection (selection_add by l10n_es_edi_*): no CHECK
   contentFormat     String?         @map("content_format") // stored computed, closed selection, CHECK in the migration
   subjectCommonName String?         @map("subject_common_name")

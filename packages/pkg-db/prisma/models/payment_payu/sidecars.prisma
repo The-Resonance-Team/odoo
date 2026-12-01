@@ -3,5 +3,5 @@ model PaymentProviderPaymentPayu {
   paymentProviderId BigInt          @id @map("payment_provider_id")
   paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   payuKeyId         String?         @map("payu_key_id")
-  payuMerchantSalt  String?         @map("payu_merchant_salt")
+  payuMerchantSalt  String?         @map("payu_merchant_salt") // ciphertext (ADR 0009)
 }

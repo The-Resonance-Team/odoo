@@ -9,10 +9,13 @@
 #   ticket-driver.sh check <issue>             refuse unless labels and blockers allow work; prints tip
 #   ticket-driver.sh record <issue> <pr>... --tip <branch>   mark ported (all PR checks green), then STOP
 # Env: DRIVER_REPO (default The-Resonance-Team/odoo)
+#      DRIVER_STATE (default: state.json in the primary checkout, shared by all worktrees)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE="$ROOT/.agents/tasks/ticket-driver/state.json"
+# The git common dir is the primary checkout's .git for every worktree, so state is shared.
+COMMON="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)"
+STATE="${DRIVER_STATE:-$(dirname "$COMMON")/.agents/tasks/ticket-driver/state.json}"
 REPO="${DRIVER_REPO:-The-Resonance-Team/odoo}"
 
 die() { echo "REFUSE: $*" >&2; exit 1; }

@@ -1,5 +1,7 @@
 # European localization storage map (slice S22)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S22 is the ninth family of the stack part 2. It ports the deferred tier 10 to 13 schema of 51 European localization addons that slice S10 deferred
 (`l10n_be` to `l10n_si` at tier 10, the Spanish, French, Greek, Italian, Polish and Romanian e-invoice addons at tiers 11 to 13).
 The slice stores data only. It does not build a chart of accounts, call any tax authority API (SII, TicketBAI, Veri*factu, myDATA, KSeF, e-Fatture, MER, NAV, SEF, ANAF),

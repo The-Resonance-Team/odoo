@@ -191,7 +191,8 @@ line identity. Schema storage does not grant permissions.
 Odoo creates standard analytic-plan fields dynamically for both analytic lines
 and projects. A static representation, migration of generated values,
 hierarchy changes, and equivalence tests remain open; these fields are not
-customer customizations. Editable statutory tax configuration remains blocked
-by `rule:prisma:no-runtime-statutory-config` until an exception is approved.
+customer customizations. Editable tax configuration is no longer blocked: the
+rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository
+(ADR 0010). The tax tables are not yet ported.
 Neither runtime addon installation nor customer-defined `x_` models or fields
 are part of the selected static-first design.

@@ -1,5 +1,7 @@
 # Point of sale storage map (slice S18)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S18 is the fifth family of the stack part 2. It ports the 29 `pos_*` addons that slices S6 to S9 deferred because their tier is 10 or above
 (25 addons at tier 10, `pos_self_order` at tier 11, `pos_online_payment_self_order`, `pos_sale` and `pos_self_order_sms` at tier 12). The slice stores data
 only. It does not run payment terminals, loyalty rules, kitchen courses, self-order flows or stock moves of POS orders, and a mapped field does not

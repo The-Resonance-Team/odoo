@@ -58,3 +58,15 @@ A particular version of a product, such as a size and color, that can have its o
 
 **Stock reservation**:
 Stock allocated to a demand but not yet moved.
+
+**Fiscal position**:
+A named set of rules that replaces the taxes and accounts a document would normally use, chosen for a business partner or situation such as a sale to another country. It can be selected manually or applied automatically when the partner's country, region or tax status matches.
+
+**Tax rate version**:
+The rate or amount of a tax during a stated period. A tax can have several versions in succession, and a document uses the one in effect on its relevant date.
+
+**Tax option**:
+A named variation in how a company's taxes are calculated or reported, such as withholding tax handling, that the company can turn on or off. Some options cannot be used together.
+
+**Tax formula**:
+A restricted arithmetic expression, written by an accountant, that gives the amount of a tax from the line's price, quantity, base amount, product and unit of measure.

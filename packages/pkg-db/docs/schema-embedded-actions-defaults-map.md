@@ -51,8 +51,8 @@ User and company scopes are nullable and all three scope links cascade on delete
 No unique constraint is added: Odoo's `set()` method performs scope replacement in
 application code, while the physical table permits duplicates.
 
-This generic metadata must not be used to implement editable statutory tax
-configuration. That remains blocked by the unapproved team-rule exception.
+This generic metadata must not be used to implement tax configuration. Taxes
+use their own tables (ADR 0010).
 
 ## Migration and tests
 

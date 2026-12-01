@@ -182,6 +182,7 @@ model AccountBankStatementLine {
   @@index([partnerId])
   @@index([partnerName])
   @@index([statementId])
+  @@index([paymentRef(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_bank_statement_line_payment_ref_index")
 }
 
 // `account.cash.rounding` (table `account_cash_rounding`).
@@ -511,6 +512,9 @@ model AccountMove {
   @@index([statementLineId])
   @@index([taxCashBasisOriginMoveId])
   @@index([taxCashBasisRecId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_move_name_index")
+  @@index([ref(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_move_ref_index")
+  @@index([paymentReference(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_move_payment_reference_index")
 }
 
 // `account.move.line` (table `account_move_line`).
@@ -622,6 +626,7 @@ model AccountMoveLine {
   @@index([reconcileModelId])
   @@index([statementId])
   @@index([statementLineId])
+  @@index([ref(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_move_line_ref_index")
 }
 
 // `account.partial.reconcile` (table `account_partial_reconcile`).

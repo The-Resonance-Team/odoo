@@ -232,6 +232,7 @@ model EventRegistration {
   @@index([utmCampaignId])
   @@index([utmMediumId])
   @@index([utmSourceId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "event_registration_name_index")
 }
 
 // `event.registration.answer` (table `event_registration_answer`).

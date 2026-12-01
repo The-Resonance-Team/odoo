@@ -209,3 +209,5 @@ None.
   `card_card (campaign_id, lang, res_id)`, `card_campaign_tag.name`).
 - No explicit index beyond foreign key indexes.
 - `@api.constrains` rules are not ported.
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

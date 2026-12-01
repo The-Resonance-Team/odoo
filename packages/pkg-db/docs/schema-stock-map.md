@@ -230,3 +230,5 @@ the migrations neither require nor remove that extension.
 ## Modern rewrite (migration `20261128440000_modern_stock`)
 
 Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. CHECKs cover the closed selections `usage`, `reception_steps`, `delivery_steps`, `allow_new_product`, `package_use`, `move_type`, `create_backorder`, `reservation_method` and `procure_method`; `state`, `priority` and `StockPickingType.code` stay open. `StockPickingType.name` must be a JSON object. Quantities stay `numeric` and package dimensions stay `float8`. Two redundant indexes are dropped and 24 foreign-key indexes are added. No quant unique key is added (Odoo has none). Details: `docs/DIFF.md`, section "Modern schema rewrite: stock".
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

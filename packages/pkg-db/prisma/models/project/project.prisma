@@ -213,6 +213,7 @@ model ProjectTask {
   @@index([recurrenceId])
   @@index([stageId])
   @@index([state])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "project_task_name_index")
 }
 
 // `project.task.recurrence` (table `project_task_recurrence`).

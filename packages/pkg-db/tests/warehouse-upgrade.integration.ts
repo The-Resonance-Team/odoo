@@ -52,7 +52,7 @@ async function withSchema(prefix: string, run: (client: Client) => Promise<void>
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     await applyHistory(client);
     await run(client);
   } finally {

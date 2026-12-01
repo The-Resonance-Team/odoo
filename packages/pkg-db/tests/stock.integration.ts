@@ -212,12 +212,11 @@ test('stock catalog has named constraints, semantic FKs and source-backed indexe
     ORDER BY indexname
   `;
   expect(indexes).toHaveLength(7);
-  // Scoped to the lot name only: other tables and extensions may legitimately
-  // need pg_trgm, and the migration neither requires nor removes that extension.
-  const lotNameTrigrams = await prisma.$queryRaw<Array<{ count: bigint }>>`
-    SELECT count(*)::bigint AS count FROM pg_indexes
+  // Q4: the lot name carries Odoo's trigram index (pg_trgm is enabled by t00_base__pg_trgm).
+  const lotNameTrigrams = await prisma.$queryRaw<Array<{ indexname: string }>>`
+    SELECT indexname FROM pg_indexes
     WHERE schemaname = current_schema() AND tablename = 'StockLot'
-      AND indexdef ILIKE '%trgm%'
+      AND indexdef ILIKE '%gin%gin_trgm_ops%'
   `;
-  expect(lotNameTrigrams[0]?.count).toBe(0n);
+  expect(lotNameTrigrams).toEqual([{ indexname: 'stock_lot_name_index' }]);
 });

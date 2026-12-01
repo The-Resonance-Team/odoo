@@ -178,3 +178,5 @@ The tax-configuration rule text was not found, so the rule is not guessed.
   `crm_lead (priority DESC, id DESC) WHERE active IS TRUE` and `chatbot_message (discuss_channel_id, user_raw_script_answer_id) WHERE user_raw_script_answer_id IS NOT NULL`.
 - `l10n_in_pos` `pos_payment_method.upi_identifier` unique key: not ported (country addon, outside S6).
 - `@api.constrains` rules are not ported.
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

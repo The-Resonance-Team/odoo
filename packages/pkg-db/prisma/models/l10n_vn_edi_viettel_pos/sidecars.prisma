@@ -1,0 +1,27 @@
+// Sidecar for `res_company` columns declared by addon `l10n_vn_edi_viettel_pos` (ADR 0006).
+model CompanyL10nVnEdiViettelPos {
+  companyId                 BigInt                          @id @map("company_id")
+  company                   Company                         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_pos_default_symbol    BigInt?                         @map("l10n_vn_pos_default_symbol")
+  l10nVnPosDefaultSymbolRel L10nVnEdiViettelSinvoiceSymbol? @relation(fields: [l10n_vn_pos_default_symbol], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_vn_pos_default_symbol])
+}
+
+// Sidecar for `pos_config` columns declared by addon `l10n_vn_edi_viettel_pos` (ADR 0006).
+model PosConfigL10nVnEdiViettelPos {
+  posConfigId              BigInt                          @id @map("pos_config_id")
+  posConfig                PosConfig                       @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_auto_send_to_sinvoice Boolean?                        @map("l10n_vn_auto_send_to_sinvoice")
+  l10n_vn_pos_symbol          BigInt?                         @map("l10n_vn_pos_symbol")
+  l10nVnPosSymbolRel       L10nVnEdiViettelSinvoiceSymbol? @relation(fields: [l10n_vn_pos_symbol], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_vn_pos_symbol])
+}
+
+// Sidecar for `pos_order` columns declared by addon `l10n_vn_edi_viettel_pos` (ADR 0006).
+model PosOrderL10nVnEdiViettelPos {
+  posOrderId             BigInt   @id @map("pos_order_id")
+  posOrder               PosOrder @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_credit_note_reason String?  @map("l10n_vn_credit_note_reason")
+}

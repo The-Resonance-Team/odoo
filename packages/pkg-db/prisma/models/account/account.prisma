@@ -328,6 +328,8 @@ model AccountJournal {
 
   websiteWebsiteSales WebsiteWebsiteSale[]
 
+  accountJournalL10nVnEdiViettel AccountJournalL10nVnEdiViettel?
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -517,6 +519,10 @@ model AccountMove {
   accountMoveRepair AccountMoveRepair?
 
   accountMoveWebsiteSale AccountMoveWebsiteSale?
+
+  accountMoveL10nVn AccountMoveL10nVn?
+  accountMoveL10nVnEdiViettelL10nVnEdiReplacementOrigins AccountMoveL10nVnEdiViettel[] @relation("AccountMoveL10nVnEdiViettel_l10nVnEdiReplacementOriginId")
+  accountMoveL10nVnEdiViettel AccountMoveL10nVnEdiViettel? @relation("AccountMoveL10nVnEdiViettel_accountMoveId")
 
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")

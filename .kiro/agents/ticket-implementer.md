@@ -14,7 +14,7 @@ Read first: `AGENTS.md`, `docs/DIFF.md`, `packages/README.md`, `docs/adr/`, the 
 - Any schema change: run `bash scripts/pkg-db-gate.sh` (postgres:19) until green. Migration dirs are `t<NN>_<addon>__<name>`; never edit existing migrations; physical names use `@map`/`@@map`; secrets follow ADR 0009 ciphertext columns.
 - Package boundaries (`packages/README.md`): if there is no clean solution, stop and ask. Never add an inline suppression.
 - Out-of-scope needs (other package, other ticket, new ADR) or discoveries: stop and ask the user via the orchestrator. Never create tickets.
-- Never merge, never close issues, never force-push a branch you did not create, never use a github-pr watch or anything that waits on merge, close or review.
+- Never merge, never close issues, never force-push a branch you did not create, never call the merge API (`gh api .../merge`), never use a github-pr watch or anything that waits on merge, close or review.
 - `.agents/tasks` is local-only: never commit it and never cite it in commits, PR bodies or docs.
 
 ## Review loop (max 2 passes)
@@ -23,7 +23,9 @@ After the gate, an independent `semantic_reviewer` checks this fixed list: ADR 0
 ## Publish
 - Push only your own branches. Open each PR with base = previous branch of the stack (the tip for the first). Body in English, links the issue with `Refs #<N>`, never `Closes`.
 - Wait with `gh pr checks <n> --watch --interval 30` under a ~30 min timeout. All required checks passing means done; ignore `Devin Review`. Max 3 fix attempts per PR (diagnose the failing check, fix, push, watch again).
-- When every PR is green: comment on the issue (English) listing all PRs, and tick the ticket's checkbox in the body of epic #64 (`gh issue edit 64 --body-file`; change only that line). Then run `scripts/ticket-driver.sh record <N> <pr...> --tip <branch>` and stop.
+- When every PR is green: comment on the issue (English) listing all PRs, and tick the ticket's checkbox in the body of epic #64 (`gh issue edit 64 --body-file`; change only that line; if the ticket has no checkbox, e.g. #91 and #92, skip the tick). Then run `scripts/ticket-driver.sh record <N> <pr...> --tip <branch>` and stop.
 - After the limits are exhausted: label the issue `needs-info`, comment the reason, stop.
 
 Reports to the orchestrator are for the user, who reads Vietnamese: write them in Vietnamese. GitHub comments and PR bodies are English.
+
+When asked only to plan, stay read-only: do not edit, create or push anything.

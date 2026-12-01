@@ -8,6 +8,7 @@
 #   ticket-driver.sh status
 #   ticket-driver.sh check <issue>             refuse unless labels and blockers allow work; prints tip
 #   ticket-driver.sh record <issue> <pr>... --tip <branch>   mark ported (all PR checks green), then STOP
+# Green = every `gh pr checks <n>` row is pass/skipping (Devin Review ignored, no rows = not green).
 # Env: DRIVER_REPO (default The-Resonance-Team/odoo)
 #      DRIVER_STATE (default: state.json in the primary checkout, shared by all worktrees)
 set -euo pipefail
@@ -22,10 +23,27 @@ die() { echo "REFUSE: $*" >&2; exit 1; }
 need_state() { [ -f "$STATE" ] || die "no state file; run: ticket-driver.sh init <tip-branch>"; }
 
 # A PR is green when it has checks and every one except "Devin Review" is pass/skipping.
+# gh 2.45 has no `pr checks --json`, so parse the tab-separated rows: name, state, elapsed, url.
+# gh exits non-zero for failing (1) or pending (8) checks and still prints the rows, so judge the
+# rows. Any other failure (auth, unknown PR, network) is reported with gh's own message.
 pr_green() {
-  local out
-  out="$(gh pr checks "$1" --repo "$REPO" --json name,bucket 2>/dev/null)" || return 1
-  echo "$out" | jq -e '[.[] | select(.name != "Devin Review")] | length > 0 and all(.bucket == "pass" or .bucket == "skipping")' >/dev/null
+  local out err rc=0 errfile
+  errfile="$(mktemp)"
+  out="$(gh pr checks "$1" --repo "$REPO" 2>"$errfile")" || rc=$?
+  err="$(cat "$errfile")"
+  rm -f "$errfile"
+  if [ -z "$out" ]; then
+    if [ "$rc" -ne 0 ] && ! grep -qi 'no checks reported' <<<"$err"; then
+      die "gh pr checks $1 failed (exit $rc): $err"
+    fi
+    return 1
+  fi
+  awk -F'\t' '
+    $1 == "Devin Review" { next }
+    { n++ }
+    $2 != "pass" && $2 != "skipping" { bad = 1 }
+    END { exit !(n > 0 && !bad) }
+  ' <<<"$out"
 }
 
 cmd="${1:-}"

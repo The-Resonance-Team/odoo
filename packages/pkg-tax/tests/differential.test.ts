@@ -11,6 +11,21 @@ const files = readdirSync(vectorsDir)
   .filter((name) => name.endsWith('.json'))
   .sort();
 
+const f64 = new Float64Array(1);
+const i64 = new BigInt64Array(f64.buffer);
+
+/** The raw bit pattern of a double as a signed 64-bit integer. */
+function bitsOf(value: number): bigint {
+  f64[0] = value;
+  return i64[0]!;
+}
+
+/** The next representable double in magnitude: always exactly one ulp from `value` (finite, not the largest). */
+function nextAwayFromZero(value: number): number {
+  i64[0] = bitsOf(value) + 1n;
+  return f64[0]!;
+}
+
 const ORACLE_COMMIT = '67611077d3eee3553491e6e6a8afe5d538dbeb7b';
 
 function load(name: string): VectorFile {
@@ -33,6 +48,7 @@ describe('vector files', () => {
         expect(file.oracle.modules).toEqual(['account']);
         expect(file.oracle.demoData).toBe(false);
         expect(file.oracle.dockerImageId).toMatch(/^sha256:[0-9a-f]{64}$/);
+        expect(file.oracle.imageInputsSha256).toMatch(/^[0-9a-f]{64}$/);
         expect(file.oracle.pythonBaseImageDigest).toMatch(/^sha256:[0-9a-f]{64}$/);
         expect(file.oracle.postgresImage).toMatch(/^sha256:[0-9a-f]{64}$/);
         expect(Number.isInteger(file.generator.seed)).toBe(true);
@@ -86,10 +102,32 @@ describe('the comparator detects a changed rounding', () => {
     expect(diffs.some((d) => d.includes('totalExcluded'))).toBe(true);
   });
 
-  test('a one-bit change in an expected number is a diff', () => {
-    const vectorCase = structuredClone(sample[0]!);
-    vectorCase.output.totalIncluded =
-      vectorCase.output.totalIncluded + Number.EPSILON * 0 + 2 ** -40;
-    expect(compareCase(vectorCase, runCase(vectorCase)).length).toBeGreaterThan(0);
+  test('a one-bit change in an expected number is a diff, also for totals of 4096 or more', () => {
+    const cases = tracer.cases.filter((c) => Number.isFinite(c.output.totalIncluded));
+    expect(cases.some((c) => Math.abs(c.output.totalIncluded) >= 4096)).toBe(true);
+    for (const original of cases) {
+      const vectorCase = structuredClone(original);
+      vectorCase.output.totalIncluded = nextAwayFromZero(original.output.totalIncluded);
+      expect(Object.is(vectorCase.output.totalIncluded, original.output.totalIncluded)).toBe(false);
+      expect(bitsOf(vectorCase.output.totalIncluded) - bitsOf(original.output.totalIncluded)).toBe(
+        1n,
+      );
+      const diffs = compareCase(vectorCase, runCase(vectorCase));
+      expect(diffs.filter((d) => d.includes('totalIncluded')).length).toBe(1);
+    }
+  });
+
+  test('priceInclude is compared in both directions', () => {
+    const original = sample.find((c) => c.output.taxes.length > 0)!;
+    const result = runCase(original);
+    expect(compareCase(original, result)).toEqual([]);
+
+    const expectedTrue = structuredClone(original);
+    expectedTrue.output.taxes[0]!.priceInclude = true;
+    expect(compareCase(expectedTrue, result).some((d) => d.includes('priceInclude'))).toBe(true);
+
+    const gotTrue = structuredClone(original);
+    (gotTrue.input.taxes[0]! as { priceInclude: boolean }).priceInclude = true;
+    expect(compareCase(gotTrue, result).some((d) => d.includes('priceInclude'))).toBe(true);
   });
 });

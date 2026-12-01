@@ -1,0 +1,22 @@
+// Sidecar for `res_company` columns declared by addon `l10n_fr_pos_cert` (ADR 0006).
+model CompanyL10nFrPosCert {
+  companyId               BigInt          @id @map("company_id")
+  company                 Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_fr_pos_cert_sequence_id BigInt?         @map("l10n_fr_pos_cert_sequence_id")
+  l10nFrPosCertSequence   RecordSequence? @relation(fields: [l10n_fr_pos_cert_sequence_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_fr_pos_cert_sequence_id])
+}
+
+// Sidecar for `pos_order` columns declared by addon `l10n_fr_pos_cert` (ADR 0006).
+model PosOrderL10nFrPosCert {
+  posOrderId                 BigInt    @id @map("pos_order_id")
+  posOrder                   PosOrder  @relation("PosOrderL10nFrPosCert_posOrderId", fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_fr_hash                 String?   @map("l10n_fr_hash")
+  l10n_fr_secure_sequence_number Int?      @map("l10n_fr_secure_sequence_number")
+  posVersion                 String?   @map("pos_version")
+  previousOrderId            BigInt?   @map("previous_order_id")
+  previousOrder              PosOrder? @relation("PosOrderL10nFrPosCert_previousOrderId", fields: [previousOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([previousOrderId])
+}

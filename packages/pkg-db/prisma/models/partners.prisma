@@ -240,6 +240,39 @@ model Company {
   companyL10nVnEdiViettelPos CompanyL10nVnEdiViettelPos?
   companyL10nVnEdiViettelStock CompanyL10nVnEdiViettelStock?
 
+  l10nEsEdiTbaiDocuments L10nEsEdiTbaiDocument[]
+  l10nEsEdiVerifactuDocuments L10nEsEdiVerifactuDocument[]
+  l10nEsEdiVerifactuIssuers L10nEsEdiVerifactuIssuer[]
+  l10nFrPdpReportsFlows L10nFrPdpReportsFlow[]
+  accountSaleClosings AccountSaleClosing[]
+  l10nItEdiDoiDeclarationOfIntents L10nItEdiDoiDeclarationOfIntent[]
+  l10nPlEdiBatchDownloads L10nPlEdiBatchDownload[]
+  companyL10nFrAccount CompanyL10nFrAccount?
+  companyL10nDe CompanyL10nDe?
+  companyL10nNl CompanyL10nNl?
+  companyL10nCz CompanyL10nCz?
+  companyL10nDk CompanyL10nDk?
+  companyL10nEe CompanyL10nEe?
+  companyL10nEs CompanyL10nEs?
+  companyL10nEsEdiSii CompanyL10nEsEdiSii?
+  companyL10nEsEdiTbai CompanyL10nEsEdiTbai?
+  companyL10nEsEdiVerifactu CompanyL10nEsEdiVerifactu?
+  companyL10nFrHrHolidays CompanyL10nFrHrHolidays?
+  companyL10nFrPdp CompanyL10nFrPdp?
+  companyL10nFrPdpPenaltyRate CompanyL10nFrPdpPenaltyRate?
+  companyL10nFrPosCert CompanyL10nFrPosCert?
+  companyL10nGrEdi CompanyL10nGrEdi?
+  companyL10nGrEdiEInvooBridge CompanyL10nGrEdiEInvooBridge?
+  companyL10nHrEdi CompanyL10nHrEdi?
+  companyL10nHuEdi CompanyL10nHuEdi?
+  companyL10nItEdi CompanyL10nItEdi?
+  companyL10nPl CompanyL10nPl?
+  companyL10nPlEdi CompanyL10nPlEdi?
+  companyL10nPlEdiBatch CompanyL10nPlEdiBatch?
+  companyL10nPlEdiOffline CompanyL10nPlEdiOffline?
+  companyL10nRoEdi CompanyL10nRoEdi?
+  companyL10nRsEdi CompanyL10nRsEdi?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -458,6 +491,28 @@ model Partner {
   forumPostFollowers ForumPostFollower[]
   forumTagFollowers ForumTagFollower[]
   mailActivityWebsiteSlideses MailActivityWebsiteSlides[]
+
+  l10nEsEdiVerifactuDocuments L10nEsEdiVerifactuDocument[]
+  l10nEsEdiVerifactuIssuers L10nEsEdiVerifactuIssuer[]
+  l10nItEdiDoiDeclarationOfIntents L10nItEdiDoiDeclarationOfIntent[]
+  l10nPlBankAccountVerifications L10nPlBankAccountVerification[]
+  l10nEsEdiFacturaeAcRoleTypeResPartners L10nEsEdiFacturaeAcRoleTypeResPartner[]
+  companyL10nCzs CompanyL10nCz[]
+  companyL10nItEdis CompanyL10nItEdi[]
+  accountMoveL10nHrEdis AccountMoveL10nHrEdi[]
+  partnerL10nDk PartnerL10nDk?
+  partnerL10nEsEdiFacturae PartnerL10nEsEdiFacturae?
+  partnerL10nGrEdi PartnerL10nGrEdi?
+  partnerL10nHrEdi PartnerL10nHrEdi?
+  partnerL10nHuEdi PartnerL10nHuEdi?
+  partnerL10nItEdi PartnerL10nItEdi?
+  partnerL10nPl PartnerL10nPl?
+  partnerL10nPlEdiJstL10nPlParentLguRels PartnerL10nPlEdiJst[] @relation("PartnerL10nPlEdiJst_l10nPlParentLgu")
+  partnerL10nPlEdiJst PartnerL10nPlEdiJst? @relation("PartnerL10nPlEdiJst_partnerId")
+  partnerL10nRo PartnerL10nRo?
+  partnerL10nRsEdi PartnerL10nRsEdi?
+  partnerL10nSe PartnerL10nSe?
+  deliveryCarrierL10nRoEdiStocks DeliveryCarrierL10nRoEdiStock[]
 
   @@index([companyId])
   @@index([parentId])

@@ -1,0 +1,18 @@
+// Sidecar for `res_company` columns declared by addon `l10n_es_edi_verifactu` (ADR 0006).
+model CompanyL10nEsEdiVerifactu {
+  companyId                         BigInt   @id @map("company_id")
+  company                           Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_es_edi_verifactu_required        Boolean? @map("l10n_es_edi_verifactu_required")
+  l10n_es_edi_verifactu_test_environment Boolean? @map("l10n_es_edi_verifactu_test_environment")
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_es_edi_verifactu` (ADR 0006).
+model AccountMoveL10nEsEdiVerifactu {
+  accountMoveId                        BigInt       @id @map("account_move_id")
+  accountMove                          AccountMove  @relation("AccountMoveL10nEsEdiVerifactu_accountMoveId", fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_es_edi_verifactu_state              String?      @map("l10n_es_edi_verifactu_state") // closed selection, CHECK in the migration
+  l10n_es_edi_verifactu_substituted_entry_id BigInt?      @map("l10n_es_edi_verifactu_substituted_entry_id")
+  l10nEsEdiVerifactuSubstitutedEntry   AccountMove? @relation("AccountMoveL10nEsEdiVerifactu_l10nEsEdiVerifactuSubstitutedEntryId", fields: [l10n_es_edi_verifactu_substituted_entry_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_es_edi_verifactu_substituted_entry_id])
+}

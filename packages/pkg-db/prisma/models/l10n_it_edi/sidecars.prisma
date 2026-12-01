@@ -1,0 +1,65 @@
+// Sidecar for `res_company` columns declared by addon `l10n_it_edi` (ADR 0006).
+model CompanyL10nItEdi {
+  companyId                        BigInt          @id @map("company_id")
+  company                          Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_it_codice_fiscale              String?         @map("l10n_it_codice_fiscale")
+  l10n_it_eco_index_liquidation_state   String?         @map("l10n_it_eco_index_liquidation_state") // closed selection, CHECK in the migration
+  l10n_it_eco_index_number             String?         @map("l10n_it_eco_index_number")
+  l10n_it_eco_index_office             BigInt?         @map("l10n_it_eco_index_office")
+  l10nItEcoIndexOfficeRel          CountryRegion?  @relation(fields: [l10n_it_eco_index_office], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_it_eco_index_share_capital       Float?          @map("l10n_it_eco_index_share_capital")
+  l10n_it_eco_index_sole_shareholder    String?         @map("l10n_it_eco_index_sole_shareholder") // closed selection, CHECK in the migration
+  l10n_it_edi_purchase_journal_id       BigInt?         @map("l10n_it_edi_purchase_journal_id")
+  l10nItEdiPurchaseJournal         AccountJournal? @relation(fields: [l10n_it_edi_purchase_journal_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_it_edi_register                Boolean?        @map("l10n_it_edi_register")
+  l10n_it_has_eco_index                Boolean?        @map("l10n_it_has_eco_index")
+  l10n_it_has_tax_representative       Boolean?        @map("l10n_it_has_tax_representative")
+  l10n_it_tax_representative_partner_id BigInt?         @map("l10n_it_tax_representative_partner_id")
+  l10nItTaxRepresentativePartner   Partner?        @relation(fields: [l10n_it_tax_representative_partner_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_it_tax_system                  String?         @map("l10n_it_tax_system") // open selection (extended by selection_add, or values built in code): no CHECK
+
+  @@index([l10n_it_eco_index_office])
+  @@index([l10n_it_edi_purchase_journal_id])
+  @@index([l10n_it_tax_representative_partner_id])
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_it_edi` (ADR 0006).
+model AccountMoveL10nItEdi {
+  accountMoveId            BigInt              @id @map("account_move_id")
+  accountMove              AccountMove         @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_it_cig                String?             @map("l10n_it_cig")
+  l10n_it_convention_code     String?             @map("l10n_it_convention_code")
+  l10n_it_cup                String?             @map("l10n_it_cup")
+  l10n_it_ddt_id              BigInt?             @map("l10n_it_ddt_id")
+  l10nItDdt                L10nItDdt?          @relation(fields: [l10n_it_ddt_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_it_document_type       BigInt?             @map("l10n_it_document_type")
+  l10nItDocumentTypeRel    L10nItDocumentType? @relation(fields: [l10n_it_document_type], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_it_edi_attachment_name  String?             @map("l10n_it_edi_attachment_name")
+  l10n_it_edi_state           String?             @map("l10n_it_edi_state") // closed selection, CHECK in the migration
+  l10n_it_edi_transaction     String?             @map("l10n_it_edi_transaction")
+  l10n_it_invoice_cause       String?             @map("l10n_it_invoice_cause")
+  l10n_it_origin_document_date DateTime?           @db.Date @map("l10n_it_origin_document_date")
+  l10n_it_origin_document_name String?             @map("l10n_it_origin_document_name")
+  l10n_it_origin_document_type String?             @map("l10n_it_origin_document_type") // closed selection, CHECK in the migration
+  l10n_it_payment_method      String?             @map("l10n_it_payment_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_it_stamp_duty          Float?              @map("l10n_it_stamp_duty")
+
+  @@index([l10n_it_ddt_id])
+  @@index([l10n_it_document_type])
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_it_edi` (ADR 0006).
+model PartnerL10nItEdi {
+  partnerId           BigInt  @id @map("partner_id")
+  partner             Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_it_codice_fiscale String? @map("l10n_it_codice_fiscale")
+  l10n_it_pa_index       String? @map("l10n_it_pa_index")
+  l10n_it_pec_email      String? @map("l10n_it_pec_email")
+}
+
+// Sidecar for `account_payment_method_line` columns declared by addon `l10n_it_edi` (ADR 0006).
+model AccountPaymentMethodLineL10nItEdi {
+  accountPaymentMethodLineId BigInt                   @id @map("account_payment_method_line_id")
+  accountPaymentMethodLine   AccountPaymentMethodLine @relation(fields: [accountPaymentMethodLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_it_payment_method        String?                  @map("l10n_it_payment_method") // open selection (extended by selection_add, or values built in code): no CHECK
+}

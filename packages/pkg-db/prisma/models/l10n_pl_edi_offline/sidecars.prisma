@@ -1,0 +1,21 @@
+// Sidecar for `res_company` columns declared by addon `l10n_pl_edi_offline` (ADR 0006).
+model CompanyL10nPlEdiOffline {
+  companyId                      BigInt       @id @map("company_id")
+  company                        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_edi_offline_certificate    BigInt?      @map("l10n_pl_edi_offline_certificate")
+  l10nPlEdiOfflineCertificateRel Certificate? @relation(fields: [l10n_pl_edi_offline_certificate], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_pl_edi_offline_next_send       DateTime?    @db.Timestamptz(6) @map("l10n_pl_edi_offline_next_send")
+
+  @@index([l10n_pl_edi_offline_certificate])
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_pl_edi_offline` (ADR 0006).
+model AccountMoveL10nPlEdiOffline {
+  accountMoveId               BigInt      @id @map("account_move_id")
+  accountMove                 AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_edi_offline_deadline    DateTime?   @db.Date @map("l10n_pl_edi_offline_deadline")
+  l10n_pl_edi_offline_error       String?     @map("l10n_pl_edi_offline_error")
+  l10n_pl_edi_offline_next_attempt DateTime?   @db.Timestamptz(6) @map("l10n_pl_edi_offline_next_attempt")
+  l10n_pl_edi_offline_prepared_at  DateTime?   @db.Timestamptz(6) @map("l10n_pl_edi_offline_prepared_at")
+  l10n_pl_edi_status             String?     @map("l10n_pl_edi_status") // open selection (extended by selection_add, or values built in code): no CHECK
+}

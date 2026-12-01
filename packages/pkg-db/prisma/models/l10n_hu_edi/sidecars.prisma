@@ -1,0 +1,52 @@
+// Sidecar for `res_company` columns declared by addon `l10n_hu_edi` (ADR 0006).
+model CompanyL10nHuEdi {
+  companyId                        BigInt    @id @map("company_id")
+  company                          Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_hu_edi_last_transaction_recovery DateTime? @db.Timestamptz(6) @map("l10n_hu_edi_last_transaction_recovery")
+  l10n_hu_edi_password                String?   @map("l10n_hu_edi_password") // ciphertext (ADR 0009)
+  l10n_hu_edi_replacement_key          String?   @map("l10n_hu_edi_replacement_key") // ciphertext (ADR 0009)
+  l10n_hu_edi_server_mode              String?   @map("l10n_hu_edi_server_mode") // closed selection, CHECK in the migration
+  l10n_hu_edi_signature_key            String?   @map("l10n_hu_edi_signature_key") // ciphertext (ADR 0009)
+  l10n_hu_edi_username                String?   @map("l10n_hu_edi_username")
+  l10n_hu_tax_regime                  String?   @map("l10n_hu_tax_regime") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_hu_edi` (ADR 0006).
+model AccountMoveL10nHuEdi {
+  accountMoveId             BigInt      @id @map("account_move_id")
+  accountMove               AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_hu_edi_batch_upload_index Int?        @map("l10n_hu_edi_batch_upload_index")
+  l10n_hu_edi_messages         Json?       @map("l10n_hu_edi_messages")
+  l10n_hu_edi_send_time         DateTime?   @db.Timestamptz(6) @map("l10n_hu_edi_send_time")
+  l10n_hu_edi_state            String?     @map("l10n_hu_edi_state") // closed selection, CHECK in the migration
+  l10n_hu_edi_transaction_code  String?     @map("l10n_hu_edi_transaction_code")
+  l10n_hu_invoice_chain_index   Int?        @map("l10n_hu_invoice_chain_index")
+  l10n_hu_payment_mode         String?     @map("l10n_hu_payment_mode") // closed selection, CHECK in the migration
+
+  @@index([l10n_hu_edi_state])
+  @@index([l10n_hu_edi_transaction_code(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_move_l10n_hu_edi_transaction_code_index")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_hu_edi` (ADR 0006).
+model PartnerL10nHuEdi {
+  partnerId      BigInt  @id @map("partner_id")
+  partner        Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_hu_group_vat String? @map("l10n_hu_group_vat")
+
+  @@index([l10n_hu_group_vat])
+}
+
+// Sidecar for `uom_uom` columns declared by addon `l10n_hu_edi` (ADR 0006).
+model UnitOfMeasureL10nHuEdi {
+  unitOfMeasureId BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_hu_edi_code   String?       @map("l10n_hu_edi_code") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_hu_edi` (ADR 0006).
+model ProductTemplateL10nHuEdi {
+  productTemplateId     BigInt          @id @map("product_template_id")
+  productTemplate       ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_hu_product_code     String?         @map("l10n_hu_product_code")
+  l10n_hu_product_code_type String?         @map("l10n_hu_product_code_type") // closed selection, CHECK in the migration
+}

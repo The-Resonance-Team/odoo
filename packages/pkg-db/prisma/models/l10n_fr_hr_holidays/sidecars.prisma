@@ -1,0 +1,16 @@
+// Sidecar for `res_company` columns declared by addon `l10n_fr_hr_holidays` (ADR 0006).
+model CompanyL10nFrHrHolidays {
+  companyId                       BigInt           @id @map("company_id")
+  company                         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_fr_reference_work_entry_type    BigInt?          @map("l10n_fr_reference_work_entry_type")
+  l10nFrReferenceWorkEntryTypeRel HrWorkEntryType? @relation(fields: [l10n_fr_reference_work_entry_type], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_fr_reference_work_entry_type])
+}
+
+// Sidecar for `hr_leave` columns declared by addon `l10n_fr_hr_holidays` (ADR 0006).
+model HrLeaveL10nFrHrHolidays {
+  hrLeaveId           BigInt   @id @map("hr_leave_id")
+  hrLeave             HrLeave  @relation(fields: [hrLeaveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_fr_date_to_changed Boolean? @map("l10n_fr_date_to_changed")
+}

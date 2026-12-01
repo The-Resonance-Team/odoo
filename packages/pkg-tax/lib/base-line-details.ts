@@ -43,6 +43,10 @@ export function addTaxDetailsInBaseLine(
   const companyAmount = (amount: number): number =>
     roundPerLine ? roundWith(company.currency, toCompany(amount)) : toCompany(amount);
 
+  if (computation.taxesData.some((taxData) => taxData.isReverseCharge)) {
+    // The document path has no real-Odoo vectors for reverse charge yet.
+    throw new Error('pkg-tax does not support reverse-charge taxes in documents yet (#70, PR-B)');
+  }
   const taxesData: WorkTaxData[] = computation.taxesData.map((taxData) => ({
     tax: taxData.tax,
     taxes: taxData.taxes,

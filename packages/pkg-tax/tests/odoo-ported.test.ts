@@ -6,8 +6,8 @@
 //   test_random_case_1 to _9 (:66-:480) and test_fixed_tax_price_included_affect_base_on_0 (:530).
 // Ported in odoo-ported-round-globally.test.ts (#69): every `round_globally` sub-case of test_random_case_1
 //   to _9 and of the l10n tests (:545-:1092: l10n_in, l10n_br, l10n_be), with the special-mode symmetry checks.
-// Deferred: test_random_case_10_reverse_charge (:496, #70); test_adapt_price_unit_to_another_taxes
-//   (:1092, product and fiscal position, #71). `_run_js_tests()`: the JS mirror is not executed.
+// Ported in repartition.test.ts (#70): test_random_case_10_reverse_charge (:496).
+// Deferred: test_adapt_price_unit_to_another_taxes (:1092, product and fiscal position, #71). `_run_js_tests()`: the JS mirror is not executed.
 import { describe, expect, test } from 'bun:test';
 
 import { floatRound } from '@odoo/pkg-currency/float-round';

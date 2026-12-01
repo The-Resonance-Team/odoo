@@ -1,0 +1,14 @@
+// Sidecar for `account_journal` columns declared by addon `l10n_se` (ADR 0006).
+model AccountJournalL10nSe {
+  accountJournalId       BigInt         @id @map("account_journal_id")
+  accountJournal         AccountJournal @relation(fields: [accountJournalId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_se_invoice_ocr_length Int?           @map("l10n_se_invoice_ocr_length")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_se` (ADR 0006).
+model PartnerL10nSe {
+  partnerId                     BigInt   @id @map("partner_id")
+  partner                       Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_se_check_vendor_ocr          Boolean? @map("l10n_se_check_vendor_ocr")
+  l10n_se_default_vendor_payment_ref String?  @map("l10n_se_default_vendor_payment_ref")
+}

@@ -1,0 +1,43 @@
+// Sidecar for `res_company` columns declared by addon `l10n_fr_pdp` (ADR 0006).
+model CompanyL10nFrPdp {
+  companyId                  BigInt    @id @map("company_id")
+  company                    Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_fr_f10_enable_reporting   Boolean?  @map("l10n_fr_f10_enable_reporting")
+  l10n_fr_pdp_annuaire_start_date DateTime? @db.Date @map("l10n_fr_pdp_annuaire_start_date")
+  l10n_fr_pdp_periodicity       String    @map("l10n_fr_pdp_periodicity") // closed selection, CHECK in the migration
+  l10n_fr_pdp_pilot_phase        Boolean?  @map("l10n_fr_pdp_pilot_phase")
+  l10n_fr_pdp_send_to_ppf         Boolean?  @map("l10n_fr_pdp_send_to_ppf")
+  pdpAuthenticationUuid      String?   @map("pdp_authentication_uuid")
+  pdpKycStatus               String?   @map("pdp_kyc_status") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_fr_pdp` (ADR 0006).
+model AccountMoveL10nFrPdp {
+  accountMoveId                BigInt                @id @map("account_move_id")
+  accountMove                  AccountMove           @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_fr_pdp_flow_10_operation_type String?               @map("l10n_fr_pdp_flow_10_operation_type") // closed selection, CHECK in the migration
+  l10n_fr_pdp_flow_10_report_type    String?               @map("l10n_fr_pdp_flow_10_report_type") // closed selection, CHECK in the migration
+  l10n_fr_pdp_has_error            Boolean?              @map("l10n_fr_pdp_has_error")
+  l10n_fr_pdp_last_flow_id          BigInt?               @map("l10n_fr_pdp_last_flow_id")
+  l10nFrPdpLastFlow            L10nFrPdpReportsFlow? @relation(fields: [l10n_fr_pdp_last_flow_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_fr_pdp_status              String?               @map("l10n_fr_pdp_status") // open selection (extended by selection_add, or values built in code): no CHECK
+  pdpLifecycleResidual         Decimal?              @db.Decimal @map("pdp_lifecycle_residual")
+  pdpPpfLifecycleState         String?               @map("pdp_ppf_lifecycle_state") // closed selection, CHECK in the migration
+  pdpPpfMoveState              String?               @map("pdp_ppf_move_state") // closed selection, CHECK in the migration
+  peppolMoveState              String?               @map("peppol_move_state") // open selection (extended by selection_add, or values built in code): no CHECK
+
+  @@index([l10n_fr_pdp_last_flow_id])
+}
+
+// Sidecar for `account_peppol_response` columns declared by addon `l10n_fr_pdp` (ADR 0006).
+model AccountPeppolResponseL10nFrPdp {
+  accountPeppolResponseId BigInt                @id @map("account_peppol_response_id")
+  accountPeppolResponse   AccountPeppolResponse @relation(fields: [accountPeppolResponseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pdpFlowNumber           String?               @map("pdp_flow_number") // closed selection, CHECK in the migration
+  pdpIssueDate            DateTime?             @db.Timestamptz(6) @map("pdp_issue_date")
+  pdpPaymentInfo          Json?                 @map("pdp_payment_info")
+  pdpPpfState             String?               @map("pdp_ppf_state") // closed selection, CHECK in the migration
+  pdpRefResponseCode      String?               @map("pdp_ref_response_code") // open selection (extended by selection_add, or values built in code): no CHECK
+  pdpRefUuid              String?               @map("pdp_ref_uuid")
+  pdpStatusInfo           String?               @map("pdp_status_info")
+}

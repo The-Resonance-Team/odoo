@@ -1,0 +1,62 @@
+// Sidecar for `stock_picking` columns declared by addon `l10n_ro_edi_stock` (ADR 0006).
+model StockPickingL10nRoEdiStock {
+  stockPickingId                   BigInt       @id @map("stock_picking_id")
+  stockPicking                     StockPicking @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ro_edi_stock_end_bcp             String?      @map("l10n_ro_edi_stock_end_bcp") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_end_customs_office   String?      @map("l10n_ro_edi_stock_end_customs_office") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_end_loc_type         String?      @map("l10n_ro_edi_stock_end_loc_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_operation_scope     String?      @map("l10n_ro_edi_stock_operation_scope") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_operation_type      String?      @map("l10n_ro_edi_stock_operation_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_remarks            String?      @map("l10n_ro_edi_stock_remarks")
+  l10n_ro_edi_stock_start_bcp           String?      @map("l10n_ro_edi_stock_start_bcp") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_start_customs_office String?      @map("l10n_ro_edi_stock_start_customs_office") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_start_loc_type       String?      @map("l10n_ro_edi_stock_start_loc_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_state              String?      @map("l10n_ro_edi_stock_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_trailer_1_number     String?      @map("l10n_ro_edi_stock_trailer_1_number")
+  l10n_ro_edi_stock_trailer_2_number     String?      @map("l10n_ro_edi_stock_trailer_2_number")
+  l10n_ro_edi_stock_vehicle_number      String?      @map("l10n_ro_edi_stock_vehicle_number")
+}
+
+// Sidecar for `delivery_carrier` columns declared by addon `l10n_ro_edi_stock` (ADR 0006).
+model DeliveryCarrierL10nRoEdiStock {
+  deliveryCarrierId       BigInt          @id @map("delivery_carrier_id")
+  deliveryCarrier         DeliveryCarrier @relation(fields: [deliveryCarrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ro_edi_stock_partner_id BigInt?         @map("l10n_ro_edi_stock_partner_id")
+  l10nRoEdiStockPartner   Partner?        @relation(fields: [l10n_ro_edi_stock_partner_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_ro_edi_stock_partner_id])
+}
+
+// Sidecar for `stock_picking_batch` columns declared by addon `l10n_ro_edi_stock` (ADR 0006).
+model StockPickingBatchL10nRoEdiStock {
+  stockPickingBatchId              BigInt            @id @map("stock_picking_batch_id")
+  stockPickingBatch                StockPickingBatch @relation(fields: [stockPickingBatchId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ro_edi_stock_end_bcp             String?           @map("l10n_ro_edi_stock_end_bcp") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_end_customs_office   String?           @map("l10n_ro_edi_stock_end_customs_office") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_end_loc_type         String?           @map("l10n_ro_edi_stock_end_loc_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_operation_scope     String?           @map("l10n_ro_edi_stock_operation_scope") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_operation_type      String?           @map("l10n_ro_edi_stock_operation_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_remarks            String?           @map("l10n_ro_edi_stock_remarks")
+  l10n_ro_edi_stock_start_bcp           String?           @map("l10n_ro_edi_stock_start_bcp") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_start_customs_office String?           @map("l10n_ro_edi_stock_start_customs_office") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_start_loc_type       String?           @map("l10n_ro_edi_stock_start_loc_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_state              String?           @map("l10n_ro_edi_stock_state") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_ro_edi_stock_trailer_1_number     String?           @map("l10n_ro_edi_stock_trailer_1_number")
+  l10n_ro_edi_stock_trailer_2_number     String?           @map("l10n_ro_edi_stock_trailer_2_number")
+  l10n_ro_edi_stock_vehicle_number      String?           @map("l10n_ro_edi_stock_vehicle_number")
+}
+
+// Sidecar for `l10n_ro_edi_document` columns declared by addon `l10n_ro_edi_stock` (ADR 0006).
+model L10nRoEdiDocumentL10nRoEdiStock {
+  l10n_ro_edi_document_id  BigInt             @id @map("l10n_ro_edi_document_id")
+  l10nRoEdiDocument    L10nRoEdiDocument  @relation(fields: [l10n_ro_edi_document_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  batchId              BigInt?            @map("batch_id")
+  batch                StockPickingBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_ro_edi_stock_load_id String?            @map("l10n_ro_edi_stock_load_id")
+  l10n_ro_edi_stock_uit    String?            @map("l10n_ro_edi_stock_uit")
+  pickingId            BigInt?            @map("picking_id")
+  picking              StockPicking?      @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([batchId])
+  @@index([pickingId])
+}

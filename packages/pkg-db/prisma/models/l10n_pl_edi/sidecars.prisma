@@ -1,0 +1,25 @@
+// Sidecar for `res_company` columns declared by addon `l10n_pl_edi` (ADR 0006).
+model CompanyL10nPlEdi {
+  companyId               BigInt       @id @map("company_id")
+  company                 Company      @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_edi_access_token    String?      @map("l10n_pl_edi_access_token") // ciphertext (ADR 0009)
+  l10n_pl_edi_certificate    BigInt?      @map("l10n_pl_edi_certificate")
+  l10nPlEdiCertificateRel Certificate? @relation(fields: [l10n_pl_edi_certificate], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_pl_edi_refresh_token   String?      @map("l10n_pl_edi_refresh_token") // ciphertext (ADR 0009)
+  l10n_pl_edi_session_id      String?      @map("l10n_pl_edi_session_id")
+
+  @@index([l10n_pl_edi_certificate])
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_pl_edi` (ADR 0006).
+model AccountMoveL10nPlEdi {
+  accountMoveId      BigInt      @id @map("account_move_id")
+  accountMove        AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_edi_header    String?     @map("l10n_pl_edi_header")
+  l10n_pl_edi_number    String?     @map("l10n_pl_edi_number")
+  l10n_pl_edi_ref       String?     @map("l10n_pl_edi_ref")
+  l10n_pl_edi_session_id String?     @map("l10n_pl_edi_session_id")
+  l10n_pl_edi_status    String?     @map("l10n_pl_edi_status") // open selection (extended by selection_add, or values built in code): no CHECK
+
+  @@index([l10n_pl_edi_number])
+}

@@ -1,0 +1,15 @@
+// `l10n_cz.tax_office` (table `l10n_cz_tax_office`).
+model L10nCzTaxOffice {
+  id             BigInt          @id @default(autoincrement())
+  code           Int
+  name           Json?            // translated
+  region         Json             // translated
+  workplaceCode  Int             @map("workplace_code")
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  companyL10nCzs CompanyL10nCz[]
+
+  @@unique([workplaceCode], map: "l10n_cz_tax_office__workplace_code_unique")
+  @@map("l10n_cz_tax_office")
+}

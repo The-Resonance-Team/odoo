@@ -1,5 +1,7 @@
 # People, projects and operations storage map (slice S7)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S7 of the port stack: `fleet`, `gamification`, `lunch`, `hr`, `project`, `hr_expense`, `hr_recruitment`, `hr_skills`,
 `hr_work_entry`, `hr_timesheet` and the small addons that extend them, up to tier 9. It stores data only. It does not
 compute payroll or leave, rank candidates, schedule tasks, track time or run a challenge. A mapped field does not

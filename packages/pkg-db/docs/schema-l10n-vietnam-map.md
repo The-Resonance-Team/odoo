@@ -1,5 +1,7 @@
 # Vietnam localization storage map (slice S21)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S21 is the eighth family of the stack part 2. It ports the 4 Vietnam addons that slice S10 deferred because their tier is 10 or above:
 `l10n_vn` (tier 10), `l10n_vn_edi_viettel` (11), `l10n_vn_edi_viettel_pos` and `l10n_vn_edi_viettel_stock` (12). Vietnam is a priority country (user decision).
 The slice stores data only. It does not build a chart of accounts, call the Viettel SInvoice API, issue or cancel an e-invoice, or generate a VietQR code, and a mapped field

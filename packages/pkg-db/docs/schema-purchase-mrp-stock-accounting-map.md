@@ -1,5 +1,7 @@
 # Purchase, MRP and stock accounting storage map (slice S14)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S14 is the first of the stack part 2 families. It ports the 16 addons that slices S4 to S7 deferred because their tier is 10 or higher
 (S11 zero-padded the tier in migration names, so `t10_` now sorts after `t09_`). The slice stores data only. It does not compute landed cost
 splits, valuation, purchase alternatives, requisitions, subcontracting or WIP entries, and it does not call Peppol. A mapped field does not

@@ -1,5 +1,7 @@
 # Localization storage map (slice S10)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S10 of the port stack covers the 237 localization addons (`l10n_*` and a few helpers). Only the 58 addons at tier 9 and below
 are mapped here. The other 179 sit at tier 10 and above and are deferred (S2 decision 2, resolved in S11 by zero-padded tiers).
 The slice stores data only. It does not compute taxes, load charts of accounts, build e-invoice documents, call government

@@ -2,14 +2,12 @@
 // Tables keep Odoo's field names and shapes; `taxes_data` tuples are (base, tax_amount).
 // Like `compare_taxes_computation_values`, every number is compared after `float_round` at 0.01.
 //
-// Ported (`round_per_line` sub-cases only): test_taxes_filtering (:49), test_taxes_ordering (:11),
+// Ported here (`round_per_line` sub-cases only): test_taxes_filtering (:49), test_taxes_ordering (:11),
 //   test_random_case_1 to _9 (:66-:480) and test_fixed_tax_price_included_affect_base_on_0 (:530).
-// Deferred, see docs/DIFF.md "Tax package groups and base propagation (#68, second slice)":
-//   every `round_globally` sub-case and the special-mode symmetry checks, which Odoo runs only for
-//   round_globally (#69, next slice).
-//   test_random_case_10_reverse_charge (:496, #70); the l10n tests (:545-:1092, round_globally, #69);
-//     test_adapt_price_unit_to_another_taxes (:1092, product and fiscal position, #71).
-//   `_run_js_tests()`: the JS mirror is not executed.
+// Ported in odoo-ported-round-globally.test.ts (#69): every `round_globally` sub-case of test_random_case_1
+//   to _9 and of the l10n tests (:545-:1092: l10n_in, l10n_br, l10n_be), with the special-mode symmetry checks.
+// Deferred: test_random_case_10_reverse_charge (:496, #70); test_adapt_price_unit_to_another_taxes
+//   (:1092, product and fiscal position, #71). `_run_js_tests()`: the JS mirror is not executed.
 import { describe, expect, test } from 'bun:test';
 
 import { floatRound } from '@odoo/pkg-currency/float-round';

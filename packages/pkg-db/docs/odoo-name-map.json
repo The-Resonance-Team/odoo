@@ -19804,6 +19804,534 @@
         "ab_testing_sms_winner_selection": "ab_testing_sms_winner_selection"
       },
       "columns": ["ab_testing_sms_winner_selection", "utm_campaign_id"]
+    },
+    "account_move@repair": {
+      "prismaModel": "AccountMoveRepair",
+      "prismaFile": "repair/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "account_move",
+      "fields": {
+        "repair_order_id": "repair_order_id"
+      },
+      "columns": ["account_move_id", "repair_order_id"]
+    },
+    "account_move_line@repair": {
+      "prismaModel": "AccountMoveLineRepair",
+      "prismaFile": "repair/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "account_move_line",
+      "fields": {
+        "repair_service_line_id": "repair_service_line_id"
+      },
+      "columns": ["account_move_line_id", "repair_service_line_id"]
+    },
+    "delivery.carrier": {
+      "prismaModel": "DeliveryCarrier",
+      "table": "delivery_carrier",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {
+        "active": "active",
+        "allow_cash_on_delivery": "allow_cash_on_delivery",
+        "amount": "amount",
+        "carrier_description": "carrier_description",
+        "company_id": "company_id",
+        "debug_logging": "debug_logging",
+        "delivery_type": "delivery_type",
+        "fixed_margin": "fixed_margin",
+        "fixed_price": "fixed_price",
+        "free_over": "free_over",
+        "get_return_label_from_portal": "get_return_label_from_portal",
+        "integration_level": "integration_level",
+        "invoice_policy": "invoice_policy",
+        "margin": "margin",
+        "max_volume": "max_volume",
+        "max_weight": "max_weight",
+        "name": "name",
+        "prod_environment": "prod_environment",
+        "product_id": "product_id",
+        "return_label_on_delivery": "return_label_on_delivery",
+        "sequence": "sequence",
+        "shipping_insurance": "shipping_insurance",
+        "tracking_url": "tracking_url"
+      },
+      "columns": [
+        "active",
+        "allow_cash_on_delivery",
+        "amount",
+        "carrier_description",
+        "company_id",
+        "created_at",
+        "debug_logging",
+        "delivery_type",
+        "fixed_margin",
+        "fixed_price",
+        "free_over",
+        "get_return_label_from_portal",
+        "id",
+        "integration_level",
+        "invoice_policy",
+        "margin",
+        "max_volume",
+        "max_weight",
+        "name",
+        "prod_environment",
+        "product_id",
+        "return_label_on_delivery",
+        "sequence",
+        "shipping_insurance",
+        "tracking_url",
+        "updated_at"
+      ]
+    },
+    "delivery.price.rule": {
+      "prismaModel": "DeliveryPriceRule",
+      "table": "delivery_price_rule",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {
+        "carrier_id": "carrier_id",
+        "list_base_price": "list_base_price",
+        "list_price": "list_price",
+        "max_value": "max_value",
+        "operator": "operator",
+        "sequence": "sequence",
+        "variable": "variable",
+        "variable_factor": "variable_factor"
+      },
+      "columns": [
+        "carrier_id",
+        "created_at",
+        "id",
+        "list_base_price",
+        "list_price",
+        "max_value",
+        "operator",
+        "sequence",
+        "updated_at",
+        "variable",
+        "variable_factor"
+      ]
+    },
+    "delivery.zip.prefix": {
+      "prismaModel": "DeliveryZipPrefix",
+      "table": "delivery_zip_prefix",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {
+        "name": "name"
+      },
+      "columns": ["created_at", "id", "name", "updated_at"]
+    },
+    "delivery_carrier@sale_gelato": {
+      "prismaModel": "DeliveryCarrierSaleGelato",
+      "prismaFile": "sale_gelato/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "delivery_carrier",
+      "fields": {
+        "gelato_shipping_service_type": "gelato_shipping_service_type"
+      },
+      "columns": ["delivery_carrier_id", "gelato_shipping_service_type"]
+    },
+    "delivery_carrier_country_rel": {
+      "prismaModel": "DeliveryCarrierCountry",
+      "table": "delivery_carrier_country_rel",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["carrier_id", "country_id"]
+    },
+    "delivery_carrier_state_rel": {
+      "prismaModel": "DeliveryCarrierState",
+      "table": "delivery_carrier_state_rel",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["carrier_id", "state_id"]
+    },
+    "delivery_zip_prefix_rel": {
+      "prismaModel": "DeliveryCarrierZipPrefix",
+      "table": "delivery_zip_prefix_rel",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["carrier_id", "zip_prefix_id"]
+    },
+    "payment_provider@delivery": {
+      "prismaModel": "PaymentProviderDelivery",
+      "prismaFile": "delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "payment_provider",
+      "fields": {
+        "custom_mode": "custom_mode"
+      },
+      "columns": ["custom_mode", "payment_provider_id"]
+    },
+    "product_document@sale_gelato": {
+      "prismaModel": "ProductDocumentSaleGelato",
+      "prismaFile": "sale_gelato/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "product_document",
+      "fields": {
+        "is_gelato": "is_gelato"
+      },
+      "columns": ["is_gelato", "product_document_id"]
+    },
+    "product_product@sale_gelato": {
+      "prismaModel": "ProductVariantSaleGelato",
+      "prismaFile": "sale_gelato/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "product_product",
+      "fields": {
+        "gelato_product_uid": "gelato_product_uid"
+      },
+      "columns": ["gelato_product_uid", "product_variant_id"]
+    },
+    "product_product@stock_delivery": {
+      "prismaModel": "ProductVariantStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "product_product",
+      "fields": {
+        "country_of_origin": "country_of_origin",
+        "hs_code": "hs_code"
+      },
+      "columns": ["country_of_origin", "hs_code", "product_variant_id"]
+    },
+    "product_tag_delivery_carrier_excluded_rel": {
+      "prismaModel": "ProductTagDeliveryCarrierExcluded",
+      "table": "product_tag_delivery_carrier_excluded_rel",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["delivery_carrier_id", "product_tag_id"]
+    },
+    "product_tag_delivery_carrier_must_have_rel": {
+      "prismaModel": "ProductTagDeliveryCarrierMustHave",
+      "table": "product_tag_delivery_carrier_must_have_rel",
+      "prismaFile": "delivery/delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["delivery_carrier_id", "product_tag_id"]
+    },
+    "product_template@sale_gelato": {
+      "prismaModel": "ProductTemplateSaleGelato",
+      "prismaFile": "sale_gelato/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "gelato_template_ref": "gelato_template_ref"
+      },
+      "columns": ["gelato_template_ref", "product_template_id"]
+    },
+    "repair.order": {
+      "prismaModel": "RepairOrder",
+      "table": "repair_order",
+      "prismaFile": "repair/repair.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "internal_notes": "internal_notes",
+        "is_parts_available": "is_parts_available",
+        "is_parts_late": "is_parts_late",
+        "location_dest_id": "location_dest_id",
+        "location_id": "location_id",
+        "lot_id": "lot_id",
+        "move_id": "move_id",
+        "name": "name",
+        "partner_id": "partner_id",
+        "parts_location_id": "parts_location_id",
+        "picking_id": "picking_id",
+        "picking_type_id": "picking_type_id",
+        "priority": "priority",
+        "product_id": "product_id",
+        "product_location_dest_id": "product_location_dest_id",
+        "product_location_src_id": "product_location_src_id",
+        "product_qty": "product_qty",
+        "recycle_location_id": "recycle_location_id",
+        "repair_properties": "repair_properties",
+        "sale_order_id": "sale_order_id",
+        "sale_order_line_id": "sale_order_line_id",
+        "schedule_date": "schedule_date",
+        "state": "state",
+        "under_warranty": "under_warranty",
+        "uom_id": "uom_id",
+        "user_id": "user_id"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "id",
+        "internal_notes",
+        "is_parts_available",
+        "is_parts_late",
+        "location_dest_id",
+        "location_id",
+        "lot_id",
+        "move_id",
+        "name",
+        "partner_id",
+        "parts_location_id",
+        "picking_id",
+        "picking_type_id",
+        "priority",
+        "product_id",
+        "product_location_dest_id",
+        "product_location_src_id",
+        "product_qty",
+        "recycle_location_id",
+        "repair_properties",
+        "sale_order_id",
+        "sale_order_line_id",
+        "schedule_date",
+        "state",
+        "under_warranty",
+        "uom_id",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "repair.service.line": {
+      "prismaModel": "RepairServiceLine",
+      "table": "repair_service_line",
+      "prismaFile": "repair/repair.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {
+        "description": "description",
+        "product_id": "product_id",
+        "quantity": "quantity",
+        "repair_id": "repair_id",
+        "sequence": "sequence",
+        "uom_id": "uom_id"
+      },
+      "columns": [
+        "created_at",
+        "description",
+        "id",
+        "product_id",
+        "quantity",
+        "repair_id",
+        "sequence",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "repair.tags": {
+      "prismaModel": "RepairTags",
+      "table": "repair_tags",
+      "prismaFile": "repair/repair.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {
+        "color": "color",
+        "name": "name"
+      },
+      "columns": ["color", "created_at", "id", "name", "updated_at"]
+    },
+    "repair_order_repair_tags_rel": {
+      "prismaModel": "RepairOrderRepairTags",
+      "table": "repair_order_repair_tags_rel",
+      "prismaFile": "repair/repair.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["repair_order_id", "repair_tags_id"]
+    },
+    "res_company@sale_gelato": {
+      "prismaModel": "CompanySaleGelato",
+      "prismaFile": "sale_gelato/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "gelato_api_key": "gelato_api_key",
+        "gelato_webhook_secret": "gelato_webhook_secret"
+      },
+      "columns": ["company_id", "gelato_api_key", "gelato_webhook_secret"]
+    },
+    "res_partner@delivery": {
+      "prismaModel": "PartnerDelivery",
+      "prismaFile": "delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "property_delivery_carrier_id": "property_delivery_carrier_id"
+      },
+      "columns": ["partner_id", "property_delivery_carrier_id"]
+    },
+    "res_partner@stock_delivery": {
+      "prismaModel": "PartnerStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "pickup_location_data": "pickup_location_data"
+      },
+      "columns": ["partner_id", "pickup_location_data"]
+    },
+    "sale_order@delivery": {
+      "prismaModel": "SaleOrderDelivery",
+      "prismaFile": "delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "carrier_id": "carrier_id",
+        "delivery_message": "delivery_message",
+        "recompute_delivery_price": "recompute_delivery_price",
+        "shipping_weight": "shipping_weight"
+      },
+      "columns": [
+        "carrier_id",
+        "delivery_message",
+        "recompute_delivery_price",
+        "sale_order_id",
+        "shipping_weight"
+      ]
+    },
+    "sale_order_line@delivery": {
+      "prismaModel": "SaleOrderLineDelivery",
+      "prismaFile": "delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "is_delivery": "is_delivery"
+      },
+      "columns": ["is_delivery", "sale_order_line_id"]
+    },
+    "sale_order_line@repair": {
+      "prismaModel": "SaleOrderLineRepair",
+      "prismaFile": "repair/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "repair_service_line_id": "repair_service_line_id"
+      },
+      "columns": ["repair_service_line_id", "sale_order_line_id"]
+    },
+    "stock_move@repair": {
+      "prismaModel": "StockMoveRepair",
+      "prismaFile": "repair/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "repair_id": "repair_id",
+        "repair_line_type": "repair_line_type"
+      },
+      "columns": ["repair_id", "repair_line_type", "stock_move_id"]
+    },
+    "stock_move@stock_delivery": {
+      "prismaModel": "StockMoveStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "weight": "weight"
+      },
+      "columns": ["stock_move_id", "weight"]
+    },
+    "stock_package_type@stock_delivery": {
+      "prismaModel": "StockPackageTypeStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_package_type",
+      "fields": {
+        "package_carrier_type": "package_carrier_type",
+        "shipper_package_code": "shipper_package_code"
+      },
+      "columns": ["package_carrier_type", "shipper_package_code", "stock_package_type_id"]
+    },
+    "stock_picking@stock_delivery": {
+      "prismaModel": "StockPickingStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_picking",
+      "fields": {
+        "carrier_id": "carrier_id",
+        "carrier_price": "carrier_price",
+        "carrier_tracking_ref": "carrier_tracking_ref",
+        "weight": "weight"
+      },
+      "columns": [
+        "carrier_id",
+        "carrier_price",
+        "carrier_tracking_ref",
+        "stock_picking_id",
+        "weight"
+      ]
+    },
+    "stock_picking_type@repair": {
+      "prismaModel": "StockPickingTypeRepair",
+      "prismaFile": "repair/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_picking_type",
+      "fields": {
+        "default_product_location_dest_id": "default_product_location_dest_id",
+        "default_product_location_src_id": "default_product_location_src_id",
+        "default_recycle_location_dest_id": "default_recycle_location_dest_id",
+        "default_remove_location_dest_id": "default_remove_location_dest_id",
+        "repair_properties_definition": "repair_properties_definition"
+      },
+      "columns": [
+        "default_product_location_dest_id",
+        "default_product_location_src_id",
+        "default_recycle_location_dest_id",
+        "default_remove_location_dest_id",
+        "repair_properties_definition",
+        "stock_picking_type_id"
+      ]
+    },
+    "stock_picking_type@stock_delivery": {
+      "prismaModel": "StockPickingTypeStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_picking_type",
+      "fields": {
+        "auto_print_carrier_labels": "auto_print_carrier_labels",
+        "auto_print_export_documents": "auto_print_export_documents",
+        "batch_group_by_carrier": "batch_group_by_carrier",
+        "batch_max_weight": "batch_max_weight"
+      },
+      "columns": [
+        "auto_print_carrier_labels",
+        "auto_print_export_documents",
+        "batch_group_by_carrier",
+        "batch_max_weight",
+        "stock_picking_type_id"
+      ]
+    },
+    "stock_reference_repair_rel": {
+      "prismaModel": "StockReferenceRepair",
+      "table": "stock_reference_repair_rel",
+      "prismaFile": "repair/repair.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["reference_id", "repair_id"]
+    },
+    "stock_route@stock_delivery": {
+      "prismaModel": "StockRouteStockDelivery",
+      "prismaFile": "stock_delivery/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_route",
+      "fields": {
+        "shipping_selectable": "shipping_selectable"
+      },
+      "columns": ["shipping_selectable", "stock_route_id"]
+    },
+    "stock_route_shipping": {
+      "prismaModel": "StockRouteShipping",
+      "table": "stock_route_shipping",
+      "prismaFile": "stock_delivery/stock_delivery.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "fields": {},
+      "columns": ["route_id", "shipping_id"]
+    },
+    "stock_warehouse@repair": {
+      "prismaModel": "StockWarehouseRepair",
+      "prismaFile": "repair/sidecars.prisma",
+      "sourceMap": "schema-delivery-repair-map.md",
+      "sidecarOf": "stock_warehouse",
+      "fields": {
+        "repair_mto_pull_id": "repair_mto_pull_id",
+        "repair_type_id": "repair_type_id"
+      },
+      "columns": ["repair_mto_pull_id", "repair_type_id", "stock_warehouse_id"]
     }
   }
 }

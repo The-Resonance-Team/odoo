@@ -1,0 +1,138 @@
+// `delivery.carrier` (table `delivery_carrier`).
+model DeliveryCarrier {
+  id                                 BigInt                              @id @default(autoincrement())
+  active                             Boolean?
+  allowCashOnDelivery                Boolean?                            @map("allow_cash_on_delivery")
+  amount                             Float?
+  carrierDescription                 Json?                               @map("carrier_description") // translated
+  companyId                          BigInt?                             @map("company_id")
+  company                            Company?                            @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  debugLogging                       Boolean?                            @map("debug_logging")
+  deliveryType                       String                              @map("delivery_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  fixedMargin                        Float?                              @map("fixed_margin")
+  fixedPrice                         Float?                              @map("fixed_price")
+  freeOver                           Boolean?                            @map("free_over")
+  getReturnLabelFromPortal           Boolean?                            @map("get_return_label_from_portal")
+  integrationLevel                   String?                             @map("integration_level") // closed selection, CHECK in the migration
+  invoicePolicy                      String                              @map("invoice_policy") // open selection (extended by selection_add, or values built in code): no CHECK
+  margin                             Float?
+  maxVolume                          Float?                              @map("max_volume")
+  maxWeight                          Float?                              @map("max_weight")
+  name                               Json                                 // translated
+  prodEnvironment                    Boolean?                            @map("prod_environment")
+  productId                          BigInt                              @map("product_id")
+  product                            ProductVariant                      @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  returnLabelOnDelivery              Boolean?                            @map("return_label_on_delivery")
+  sequence                           Int?
+  shippingInsurance                  Int?                                @map("shipping_insurance")
+  trackingUrl                        String?                             @map("tracking_url")
+  createdAt                          DateTime?                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                           @map("updated_at") @db.Timestamptz(6)
+
+  deliveryPriceRules                 DeliveryPriceRule[]
+  deliveryCarrierCountries           DeliveryCarrierCountry[]
+  deliveryCarrierStates              DeliveryCarrierState[]
+  deliveryCarrierZipPrefixes         DeliveryCarrierZipPrefix[]
+  productTagDeliveryCarrierExcludeds ProductTagDeliveryCarrierExcluded[]
+  productTagDeliveryCarrierMustHaves ProductTagDeliveryCarrierMustHave[]
+  stockRouteShippings                StockRouteShipping[]
+  saleOrderDeliveries                SaleOrderDelivery[]
+  stockPickingStockDeliveries        StockPickingStockDelivery[]
+  deliveryCarrierSaleGelato          DeliveryCarrierSaleGelato?
+
+  @@index([companyId])
+  @@index([productId])
+  @@map("delivery_carrier")
+}
+
+// `delivery.price.rule` (table `delivery_price_rule`).
+model DeliveryPriceRule {
+  id             BigInt          @id @default(autoincrement())
+  carrierId      BigInt          @map("carrier_id")
+  carrier        DeliveryCarrier @relation(fields: [carrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  listBasePrice  Decimal         @db.Decimal @map("list_base_price")
+  listPrice      Decimal         @db.Decimal @map("list_price")
+  maxValue       Float           @map("max_value")
+  operator       String           // closed selection, CHECK in the migration
+  sequence       Int
+  variable       String           // open selection (extended by selection_add, or values built in code): no CHECK
+  variableFactor String          @map("variable_factor") // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@index([carrierId])
+  @@map("delivery_price_rule")
+}
+
+// `delivery.zip.prefix` (table `delivery_zip_prefix`).
+model DeliveryZipPrefix {
+  id                         BigInt                     @id @default(autoincrement())
+  name                       String
+  createdAt                  DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  deliveryCarrierZipPrefixes DeliveryCarrierZipPrefix[]
+
+  @@unique([name], map: "delivery_zip_prefix__name_uniq")
+  @@map("delivery_zip_prefix")
+}
+
+// Odoo relation table `delivery_carrier_country_rel` (carrier_id -> delivery.carrier, country_id -> res.country).
+model DeliveryCarrierCountry {
+  carrierId BigInt          @map("carrier_id")
+  carrier   DeliveryCarrier @relation(fields: [carrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  countryId BigInt          @map("country_id")
+  country   Country         @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([carrierId, countryId])
+  @@index([countryId, carrierId])
+  @@map("delivery_carrier_country_rel")
+}
+
+// Odoo relation table `delivery_carrier_state_rel` (carrier_id -> delivery.carrier, state_id -> res.country.state).
+model DeliveryCarrierState {
+  carrierId BigInt          @map("carrier_id")
+  carrier   DeliveryCarrier @relation(fields: [carrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stateId   BigInt          @map("state_id")
+  state     CountryRegion   @relation(fields: [stateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([carrierId, stateId])
+  @@index([stateId, carrierId])
+  @@map("delivery_carrier_state_rel")
+}
+
+// Odoo relation table `delivery_zip_prefix_rel` (carrier_id -> delivery.carrier, zip_prefix_id -> delivery.zip.prefix).
+model DeliveryCarrierZipPrefix {
+  carrierId   BigInt            @map("carrier_id")
+  carrier     DeliveryCarrier   @relation(fields: [carrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  zipPrefixId BigInt            @map("zip_prefix_id")
+  zipPrefix   DeliveryZipPrefix @relation(fields: [zipPrefixId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([carrierId, zipPrefixId])
+  @@index([zipPrefixId, carrierId])
+  @@map("delivery_zip_prefix_rel")
+}
+
+// Odoo relation table `product_tag_delivery_carrier_excluded_rel` (delivery_carrier_id -> delivery.carrier, product_tag_id -> product.tag).
+model ProductTagDeliveryCarrierExcluded {
+  deliveryCarrierId BigInt          @map("delivery_carrier_id")
+  deliveryCarrier   DeliveryCarrier @relation(map: "product_tag_delivery_carrier_excluded_rel_delivery_ca_a010a5a08", fields: [deliveryCarrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTagId      BigInt          @map("product_tag_id")
+  productTag        ProductTag      @relation(fields: [productTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([deliveryCarrierId, productTagId])
+  @@index([productTagId, deliveryCarrierId])
+  @@map("product_tag_delivery_carrier_excluded_rel")
+}
+
+// Odoo relation table `product_tag_delivery_carrier_must_have_rel` (delivery_carrier_id -> delivery.carrier, product_tag_id -> product.tag).
+model ProductTagDeliveryCarrierMustHave {
+  deliveryCarrierId BigInt          @map("delivery_carrier_id")
+  deliveryCarrier   DeliveryCarrier @relation(map: "product_tag_delivery_carrier_must_have_rel_delivery_c_a8064d91a", fields: [deliveryCarrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTagId      BigInt          @map("product_tag_id")
+  productTag        ProductTag      @relation(fields: [productTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([deliveryCarrierId, productTagId])
+  @@index([productTagId, deliveryCarrierId])
+  @@map("product_tag_delivery_carrier_must_have_rel")
+}

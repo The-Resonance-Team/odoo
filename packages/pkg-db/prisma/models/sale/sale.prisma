@@ -87,6 +87,9 @@ model SaleOrder {
   saleOrderSalePdfQuoteBuilder SaleOrderSalePdfQuoteBuilder?
   saleOrderSaleProductMatrix   SaleOrderSaleProductMatrix?
 
+  repairOrders RepairOrder[]
+  saleOrderDelivery SaleOrderDelivery?
+
   @@index([dateOrder(sort: Desc), id(sort: Desc)], map: "sale_order__date_order_id_idx")
   @@index([analyticAccountId])
   @@index([campaignId])
@@ -190,6 +193,10 @@ model SaleOrderLine {
   saleOrderLineSaleEdiUbl                     SaleOrderLineSaleEdiUbl?
   saleOrderLineSaleExpenseMargin              SaleOrderLineSaleExpenseMargin?
   saleOrderLineSaleLoyalty                    SaleOrderLineSaleLoyalty?
+
+  repairOrders RepairOrder[]
+  saleOrderLineDelivery SaleOrderLineDelivery?
+  saleOrderLineRepair SaleOrderLineRepair?
 
   @@index([comboItemId])
   @@index([companyId])

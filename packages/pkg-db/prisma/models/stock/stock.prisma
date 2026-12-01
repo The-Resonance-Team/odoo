@@ -119,6 +119,8 @@ model StockReference {
   stockReferencePurchases StockReferencePurchase[]
 
   stockReferenceSales StockReferenceSale[]
+
+  stockReferenceRepairs StockReferenceRepair[]
 }
 
 // `stock.route` (table `stock_route`).
@@ -155,6 +157,9 @@ model StockRoute {
 
   saleOrderLineStockRoutes SaleOrderLineStockRoute[]
   stockRouteSaleStock StockRouteSaleStock?
+
+  stockRouteShippings StockRouteShipping[]
+  stockRouteStockDelivery StockRouteStockDelivery?
 
   @@index([companyId])
   @@index([suppliedWhId])
@@ -204,6 +209,8 @@ model StockRule {
   stockWarehouseMrpSubcontractingSubcontractingMtoPulls StockWarehouseMrpSubcontracting[] @relation("StockWarehouseMrpSubcontracting_subcontractingMtoPullId")
   stockWarehouseMrpSubcontractingSubcontractingPulls StockWarehouseMrpSubcontracting[] @relation("StockWarehouseMrpSubcontracting_subcontractingPullId")
   stockWarehouseMrpSubcontractingDropshippings StockWarehouseMrpSubcontractingDropshipping[]
+
+  stockWarehouseRepairs StockWarehouseRepair[]
 
   @@index([action])
   @@index([companyId])

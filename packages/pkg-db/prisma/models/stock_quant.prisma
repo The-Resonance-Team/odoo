@@ -33,6 +33,8 @@ model StockPackageType {
   stockPackageTypeStockRoutes StockPackageTypeStockRoute[]
   unitOfMeasureStocks UnitOfMeasureStock[]
 
+  stockPackageTypeStockDelivery StockPackageTypeStockDelivery?
+
   @@unique([barcode], map: "stock_package_type_barcode_uniq")
   @@index([companyId], map: "stock_package_type__company_id_index")
   @@index([sequenceId])

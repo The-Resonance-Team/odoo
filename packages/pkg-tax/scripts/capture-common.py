@@ -111,17 +111,12 @@ def gen_quantity():
     return 0.0
 
 
-def run_case(name, specs, price_unit, quantity, currency_name='USD', company_price_include='tax_excluded',
-             document_tax_mode=None, special_mode=False, passed=None, extra_passed=()):
-    """Create one tax per spec (database ids increase in creation order, so local id i + 1 is the
-    (sequence, id) tie-break order of `_flatten_taxes_and_sort_them`), pass them to compute_all in a
-    shuffled order and return the case document. A group spec lists the indices of its children. The
-    taxes passed are the specs that are not a child of a group, plus `extra_passed` (indices passed a
-    second time: a duplicate, or a child also passed on its own). `passed` fixes the list and skips the
-    shuffle (`passed=[...]` in the order given)."""
-    currency = CURRENCIES[currency_name]
-    # `price_include` is a non-stored compute that does not depend on the company, so the company value is
-    # set BEFORE the taxes are created and read back from the records, never from an earlier case.
+def create_taxes(name, specs, company_price_include):
+    """Create one tax per spec and return the records. Database ids increase in creation order, so local
+    id i + 1 is the (sequence, id) tie-break order of `_flatten_taxes_and_sort_them`. A group spec lists
+    the indices of its children. `price_include` is a non-stored compute that does not depend on the
+    company, so the company value is set BEFORE the taxes are created and read back from the records,
+    never from an earlier case."""
     company.account_price_include = company_price_include
     created = []
     for i, spec in enumerate(specs):
@@ -141,6 +136,43 @@ def run_case(name, specs, price_unit, quantity, currency_name='USD', company_pri
                 'is_base_affected': spec['isBaseAffected'],
             })
         created.append(Tax.create(values))
+    return created
+
+
+def leaf_input(tax, local):
+    # Read back what Odoo stored: `amount` is a Float(digits=(16, 4)) field and rounds on write.
+    return {
+        'id': local[tax.id],
+        'sequence': tax.sequence,
+        'amount': tax.amount,
+        'amountType': tax.amount_type,
+        'priceIncludeOverride': tax.price_include_override or None,
+        'priceIncludeField': bool(tax.price_include),
+        'includeBaseAmount': bool(tax.include_base_amount),
+        'isBaseAffected': bool(tax.is_base_affected),
+    }
+
+
+def tax_input(tax, local):
+    """The input entry of a tax passed to `compute_all`: a group carries its children in full."""
+    entry = leaf_input(tax, local)
+    if tax.amount_type == 'group':
+        entry = {k: entry[k] for k in ('id', 'sequence', 'amount', 'amountType', 'includeBaseAmount', 'isBaseAffected')}
+        entry['priceIncludeOverride'] = None
+        entry['children'] = [leaf_input(child, local) for child in tax.children_tax_ids]
+    return entry
+
+
+def run_case(name, specs, price_unit, quantity, currency_name='USD', company_price_include='tax_excluded',
+             document_tax_mode=None, special_mode=False, passed=None, extra_passed=()):
+    """Create one tax per spec (database ids increase in creation order, so local id i + 1 is the
+    (sequence, id) tie-break order of `_flatten_taxes_and_sort_them`), pass them to compute_all in a
+    shuffled order and return the case document. A group spec lists the indices of its children. The
+    taxes passed are the specs that are not a child of a group, plus `extra_passed` (indices passed a
+    second time: a duplicate, or a child also passed on its own). `passed` fixes the list and skips the
+    shuffle (`passed=[...]` in the order given)."""
+    currency = CURRENCIES[currency_name]
+    created = create_taxes(name, specs, company_price_include)
     local = {tax.id: i + 1 for i, tax in enumerate(created)}
     children = {j for spec in specs for j in spec.get('children', [])}
     if passed is None:
@@ -149,28 +181,7 @@ def run_case(name, specs, price_unit, quantity, currency_name='USD', company_pri
         rng.shuffle(order)
         passed = [passed[i] for i in order]
 
-    def leaf_input(tax):
-        # Read back what Odoo stored: `amount` is a Float(digits=(16, 4)) field and rounds on write.
-        return {
-            'id': local[tax.id],
-            'sequence': tax.sequence,
-            'amount': tax.amount,
-            'amountType': tax.amount_type,
-            'priceIncludeOverride': tax.price_include_override or None,
-            'priceIncludeField': bool(tax.price_include),
-            'includeBaseAmount': bool(tax.include_base_amount),
-            'isBaseAffected': bool(tax.is_base_affected),
-        }
-
-    inputs = []
-    for i in passed:
-        tax = created[i]
-        entry = leaf_input(tax)
-        if tax.amount_type == 'group':
-            entry = {k: entry[k] for k in ('id', 'sequence', 'amount', 'amountType', 'includeBaseAmount', 'isBaseAffected')}
-            entry['priceIncludeOverride'] = None
-            entry['children'] = [leaf_input(child) for child in tax.children_tax_ids]
-        inputs.append(entry)
+    inputs = [tax_input(created[i], local) for i in passed]
     # Pass the taxes in the order recorded in the input; duplicates stay in the recordset.
     taxes = Tax.browse([created[i].id for i in passed])
     ctx = {}

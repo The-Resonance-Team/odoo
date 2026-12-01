@@ -4,14 +4,7 @@
 import { floatIsZero, floatRound } from '@odoo/pkg-currency/float-round';
 
 import { pythonSum } from './python-sum';
-
-// Python `round(x)` for a float: the nearest integer, ties to even.
-function pyRound(value: number): number {
-  const floor = Math.floor(value);
-  const fraction = value - floor;
-  if (fraction !== 0.5) return fraction < 0.5 ? floor : floor + 1;
-  return floor % 2 === 0 ? floor : floor + 1;
-}
+import { pyRound } from './py-round';
 
 // `_add_accounting_data_to_base_line_tax_details` (account_tax.py:2470-2515) for the one tax
 // repartition line of factor 1.0 that every tax without repartition data has: the amount is rounded

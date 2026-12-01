@@ -3,6 +3,8 @@
 
 export type TaxMode = 'tax_included' | 'tax_excluded';
 
+export type RoundingMethodInput = 'round_per_line' | 'round_globally';
+
 export type SpecialMode = false | 'total_excluded' | 'total_included';
 
 export interface TaxInput {
@@ -41,8 +43,12 @@ export interface ComputeAllInput {
   readonly taxes: readonly (TaxInput | GroupTaxInput)[];
   /** Currency rounding, `res.currency.rounding`. Defaults to 0.01 like `_get_tax_details`. */
   readonly precisionRounding?: number;
-  /** Only `round_per_line` is supported; `round_globally` throws (#69). */
-  readonly roundingMethod?: 'round_per_line' | 'round_globally';
+  /**
+   * `round_per_line` rounds the base and every tax amount of the line; `round_globally` leaves them raw
+   * (the document rounding of `computeBaseLinesTaxDetails` does the rest). Defaults to `round_per_line`,
+   * the default of `_get_tax_details`. `compute_all` itself follows the company's method.
+   */
+  readonly roundingMethod?: RoundingMethodInput;
   /** Taxes dropped from the computation, like `filter_tax_function`. */
   readonly excludedTaxIds?: readonly number[];
   /** `compute_all`'s `force_price_include` context (true: `total_included`, false: `total_excluded`) and `handle_price_include=False` (`total_excluded`). */

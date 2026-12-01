@@ -32,7 +32,7 @@ export interface VectorCase {
     taxes: VectorTax[];
     baseLine: { priceUnit: number; quantity: number };
     currency: { name: string; rounding: number };
-    roundingMethod: 'round_per_line';
+    roundingMethod: 'round_per_line' | 'round_globally';
     companyPriceInclude?: TaxMode;
     documentTaxMode?: TaxMode | null;
     specialMode?: SpecialMode;
@@ -83,7 +83,7 @@ function allTaxes(taxes: readonly VectorTax[]): VectorTax[] {
   return taxes.flatMap((t) => (t.amountType === 'group' ? (t.children ?? []) : [t]));
 }
 
-function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput {
+export function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput {
   return {
     id: tax.id,
     sequence: tax.sequence,
@@ -97,7 +97,7 @@ function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput {
   };
 }
 
-function toInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput | GroupTaxInput {
+export function toInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput | GroupTaxInput {
   if (tax.amountType !== 'group') return toTaxInput(tax, companyPriceInclude);
   return {
     id: tax.id,
@@ -131,7 +131,11 @@ export function runCase(
  * repartition line has an account (empty database): total_excluded before rounding, then each tax
  * amount added in order.
  */
-export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): string[] {
+export function compareCase(
+  vectorCase: VectorCase,
+  result: ComputeAllResult,
+  rawTotalExcluded: number = result.totalExcluded,
+): string[] {
   const diffs: string[] = [];
   const { output, input } = vectorCase;
   const leaves = allTaxes(input.taxes);
@@ -150,7 +154,7 @@ export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): s
     );
     return diffs;
   }
-  let totalVoid = result.taxesData[0]?.baseAmount ?? result.totalExcluded;
+  let totalVoid = result.taxesData[0]?.baseAmount ?? rawTotalExcluded;
   output.taxes.forEach((want, i) => {
     const got = result.taxesData[i]!;
     num(`taxes[${i}].id`, want.id, got.taxId);

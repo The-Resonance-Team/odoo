@@ -6,7 +6,7 @@
 //   test_random_case_1 to _9 (:66-:480) and test_fixed_tax_price_included_affect_base_on_0 (:530).
 // Deferred, see docs/DIFF.md "Tax package groups and base propagation (#68, second slice)":
 //   every `round_globally` sub-case and the special-mode symmetry checks, which Odoo runs only for
-//   round_globally (#69).
+//   round_globally (#69, next slice).
 //   test_random_case_10_reverse_charge (:496, #70); the l10n tests (:545-:1092, round_globally, #69);
 //     test_adapt_price_unit_to_another_taxes (:1092, product and fiscal position, #71).
 //   `_run_js_tests()`: the JS mirror is not executed.

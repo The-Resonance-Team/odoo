@@ -8,6 +8,9 @@
 # identical whatever the database ids are. Tax, repartition line and tax group ids are local integers
 # (creation order). Nothing is committed: the transaction is rolled back.
 ACCOUNTING_VERSION = 4
+# The cash-basis and aggregate scopes set it: the taxes then record `analytic`, `taxExigibility` and
+# `cashBasisTransitionAccountId`, and the cases record `includeCabaTags`. Off, the other scopes' files stay as they are.
+EXTRA_TAX_FIELDS = False
 
 company_currency = company.currency_id  # noqa: F821
 if company_currency.name != 'USD' or company_currency.rounding != 0.01:
@@ -58,6 +61,11 @@ def create_taxes_with_lines(name, specs, company_price_include):
                 'price_include_override': spec_['priceIncludeOverride'] or False,
                 'is_base_affected': spec_['isBaseAffected'],
             })
+            if 'exigibility' in spec_:
+                values['tax_exigibility'] = spec_['exigibility']
+                values['cash_basis_transition_account_id'] = ACCOUNTS[spec_['transition']].id if spec_['transition'] else False
+            if spec_.get('analytic'):
+                values['analytic'] = True
             for document_type in ('invoice', 'refund'):
                 values[f'{document_type}_repartition_line_ids'] = [Command.create({
                     'document_type': document_type,
@@ -88,6 +96,10 @@ def leaf_with_lines(tax, local, line_local):
         'useInTaxClosing': bool(line.use_in_tax_closing),
         'sequence': line.sequence,
     } for line in tax.invoice_repartition_line_ids + tax.refund_repartition_line_ids]
+    if EXTRA_TAX_FIELDS:
+        entry['analytic'] = bool(tax.analytic)
+        entry['taxExigibility'] = tax.tax_exigibility
+        entry['cashBasisTransitionAccountId'] = tax.cash_basis_transition_account_id.name or None
     return entry
 
 
@@ -101,7 +113,7 @@ def tax_with_lines(tax, local, line_local):
 
 def run_accounting_case(name, specs, price_unit, quantity, currency_name='USD', rounding_method='round_per_line',
                         is_refund=False, product_index=0, company_price_include='tax_excluded',
-                        document_tax_mode=None, special_mode=False, extra_passed=()):
+                        document_tax_mode=None, special_mode=False, extra_passed=(), include_caba_tags=False):
     currency = CURRENCIES[currency_name]  # noqa: F821
     company.tax_calculation_rounding_method = rounding_method  # noqa: F821
     created = create_taxes_with_lines(name, specs, company_price_include)
@@ -123,8 +135,8 @@ def run_accounting_case(name, specs, price_unit, quantity, currency_name='USD', 
         ctx['force_price_include'] = False
     result = taxes.with_context(**ctx).compute_all(
         price_unit, currency=currency, quantity=quantity, product=product, is_refund=is_refund,
-        rounding_method=rounding_method, document_tax_mode=document_tax_mode)
-    return {
+        rounding_method=rounding_method, document_tax_mode=document_tax_mode, include_caba_tags=include_caba_tags)
+    case = {
         'name': name,
         'input': {
             'taxes': [tax_with_lines(created[i], local, line_local) for i in passed],
@@ -155,9 +167,13 @@ def run_accounting_case(name, specs, price_unit, quantity, currency_name='USD', 
                 'isReverseCharge': t['is_reverse_charge'],
                 'tagIds': [TAG_SYMBOL[i] for i in t['tag_ids']],
                 'taxIds': [local[i] for i in t['tax_ids']],
+                **({'taxExigibility': t['tax_exigibility']} if EXTRA_TAX_FIELDS else {}),
             } for t in result['taxes']],
         },
     }
+    if EXTRA_TAX_FIELDS:
+        case['input']['includeCabaTags'] = include_caba_tags
+    return case
 
 
 # --- generators -------------------------------------------------------------------------------------------
@@ -189,7 +205,7 @@ def gen_side(shape, tag_rate, account_rate):
     return lines
 
 
-def gen_accounting_case(n, prefix, max_taxes, p_split, p_reverse, p_include_base, p_group, tag_rate, account_rate):
+def gen_specs_with_lines(max_taxes, p_split, p_reverse, p_include_base, p_group, tag_rate, account_rate, p_caba=0.0):
     specs = []
     for _ in range(rng.randint(1, max_taxes)):  # noqa: F821
         amount_type = rng.choice(['percent', 'percent', 'percent', 'division', 'fixed'])  # noqa: F821
@@ -197,9 +213,18 @@ def gen_accounting_case(n, prefix, max_taxes, p_split, p_reverse, p_include_base
                     rng.choice([None, None, INC, EXC]), rng.choice([True, True, False]), rng.random() < p_include_base)  # noqa: F821
         shape = gen_shape(p_split, p_reverse)
         leaf['reps'] = {'invoice': gen_side(shape, tag_rate, account_rate), 'refund': gen_side(shape, tag_rate, account_rate)}
+        if p_caba:
+            leaf['exigibility'] = 'on_payment' if rng.random() < p_caba else 'on_invoice'  # noqa: F821
+            leaf['transition'] = rng.choice([None, 'acc_tax_payable', 'acc_tax_receivable', 'acc_tax_payable'])  # noqa: F821
+            leaf['analytic'] = rng.random() < 0.3  # noqa: F821
         specs.append(leaf)
     if len(specs) >= 2 and rng.random() < p_group:  # noqa: F821
         specs.append(group([0, 1], rng.choice([1, 2, 5])))  # noqa: F821
+    return specs
+
+
+def gen_accounting_case(n, prefix, max_taxes, p_split, p_reverse, p_include_base, p_group, tag_rate, account_rate, p_caba=0.0):
+    specs = gen_specs_with_lines(max_taxes, p_split, p_reverse, p_include_base, p_group, tag_rate, account_rate, p_caba)
     kwargs = {
         'currency_name': rng.choice(['USD', 'USD', 'USD', 'JPY', 'KWD']),  # noqa: F821
         'rounding_method': rng.choice(['round_per_line', 'round_globally']),  # noqa: F821
@@ -209,6 +234,8 @@ def gen_accounting_case(n, prefix, max_taxes, p_split, p_reverse, p_include_base
         'document_tax_mode': rng.choice([None, None, INC, EXC]),  # noqa: F821
         'special_mode': rng.choice([False, False, False, 'total_excluded', 'total_included']),  # noqa: F821
     }
+    if p_caba:
+        kwargs['include_caba_tags'] = rng.random() < 0.4  # noqa: F821
     return run_accounting_case(f'{prefix}-{n:03d}', specs, gen_price(), gen_quantity(), **kwargs)  # noqa: F821
 
 
@@ -230,7 +257,8 @@ def write_accounting_doc(scope, generator, cases):
             'postgresImage': meta['postgresImage'],  # noqa: F821
             'call': 'account.tax.compute_all(price_unit, currency=currency, quantity=quantity, product=product, '
                     'is_refund=is_refund, rounding_method=rounding_method, document_tax_mode=document_tax_mode), '
-                    'with_context(force_price_include=...) for the special modes, on taxes with repartition lines',
+                    'with_context(force_price_include=...) for the special modes, on taxes with repartition lines'
+                    + (' (the cash-basis scope also passes include_caba_tags)' if EXTRA_TAX_FIELDS else ''),
         },
         'generator': {'name': generator, 'seed': meta['seed'], 'cases': meta['cases'], 'pythonRandom': 'random.Random(seed)'},  # noqa: F821
         'cases': cases,

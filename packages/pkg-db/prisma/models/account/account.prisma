@@ -326,6 +326,8 @@ model AccountJournal {
 
   saleOrders SaleOrder[]
 
+  websiteWebsiteSales WebsiteWebsiteSale[]
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -513,6 +515,8 @@ model AccountMove {
   accountMoveSale AccountMoveSale?
 
   accountMoveRepair AccountMoveRepair?
+
+  accountMoveWebsiteSale AccountMoveWebsiteSale?
 
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")

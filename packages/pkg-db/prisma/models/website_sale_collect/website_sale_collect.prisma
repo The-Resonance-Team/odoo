@@ -1,0 +1,11 @@
+// Odoo relation table `delivery_carrier_stock_warehouse_rel` (delivery_carrier_id -> delivery.carrier, stock_warehouse_id -> stock.warehouse).
+model DeliveryCarrierStockWarehouse {
+  deliveryCarrierId BigInt          @map("delivery_carrier_id")
+  deliveryCarrier   DeliveryCarrier @relation(fields: [deliveryCarrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockWarehouseId  BigInt          @map("stock_warehouse_id")
+  stockWarehouse    StockWarehouse  @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([deliveryCarrierId, stockWarehouseId])
+  @@index([stockWarehouseId, deliveryCarrierId])
+  @@map("delivery_carrier_stock_warehouse_rel")
+}

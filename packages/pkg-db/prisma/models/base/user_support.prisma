@@ -117,6 +117,27 @@ model Website {
   eventTagWebsites EventTagWebsite[]
   eventTagCategoryWebsites EventTagCategoryWebsite[]
 
+  productFeeds ProductFeed[]
+  productStockNotifications ProductStockNotification[]
+  productWishlists ProductWishlist[]
+  websiteCheckoutSteps WebsiteCheckoutStep[]
+  websiteSaleExtraFields WebsiteSaleExtraField[]
+  crmRevealRules CrmRevealRule[]
+  productPublicCategoryWebsites ProductPublicCategoryWebsite[]
+  uomUomWebsites UomUomWebsite[]
+  websiteExtraStepCategories WebsiteExtraStepCategory[]
+  websiteWebsiteProfile WebsiteWebsiteProfile?
+  websiteWebsiteSale WebsiteWebsiteSale?
+  websiteWebsiteSaleStock WebsiteWebsiteSaleStock?
+  websiteWebsiteSaleMassMailing WebsiteWebsiteSaleMassMailing?
+  paymentProviderWebsitePayments PaymentProviderWebsitePayment[]
+  accountMoveWebsiteSales AccountMoveWebsiteSale[]
+  productPricelistWebsiteSales ProductPricelistWebsiteSale[]
+  saleOrderWebsiteSaleAssignedWebsites SaleOrderWebsiteSale[] @relation("SaleOrderWebsiteSale_assignedWebsiteId")
+  saleOrderWebsiteSaleWebsites SaleOrderWebsiteSale[] @relation("SaleOrderWebsiteSale_websiteId")
+  stockPickingWebsiteSaleStocks StockPickingWebsiteSaleStock[]
+  loyaltyRuleWebsiteSaleLoyalties LoyaltyRuleWebsiteSaleLoyalty[]
+
   @@index([userId])
   @@index([companyId])
 }

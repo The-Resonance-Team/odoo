@@ -1,0 +1,119 @@
+// `crm.reveal.rule` (table `crm_reveal_rule`).
+model CrmRevealRule {
+  id                               BigInt                            @id @default(autoincrement())
+  active                           Boolean?
+  companySizeMax                   Int?                              @map("company_size_max")
+  companySizeMin                   Int?                              @map("company_size_min")
+  contactFilterType                String                            @map("contact_filter_type") // closed selection, CHECK in the migration
+  extraContacts                    Int?                              @map("extra_contacts")
+  filterOnSize                     Boolean?                          @map("filter_on_size")
+  leadFor                          String                            @map("lead_for") // closed selection, CHECK in the migration
+  leadType                         String                            @map("lead_type") // closed selection, CHECK in the migration
+  name                             String
+  preferredRoleId                  BigInt?                           @map("preferred_role_id")
+  preferredRole                    CrmIapLeadRole?                   @relation(fields: [preferredRoleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priority                         String?                            // open selection (extended by selection_add, or values built in code): no CHECK
+  regexUrl                         String?                           @map("regex_url")
+  seniorityId                      BigInt?                           @map("seniority_id")
+  seniority                        CrmIapLeadSeniority?              @relation(fields: [seniorityId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                         Int?
+  suffix                           String?
+  teamId                           BigInt?                           @map("team_id")
+  team                             SalesTeam?                        @relation(fields: [teamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                           BigInt?                           @map("user_id")
+  user                             User?                             @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteId                        BigInt?                           @map("website_id")
+  website                          Website?                          @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  crmRevealViews                   CrmRevealView[]
+  crmIapLeadIndustryCrmRevealRules CrmIapLeadIndustryCrmRevealRule[]
+  crmIapLeadRoleCrmRevealRules     CrmIapLeadRoleCrmRevealRule[]
+  crmRevealRuleCrmTags             CrmRevealRuleCrmTag[]
+  crmRevealRuleResCountries        CrmRevealRuleResCountry[]
+  crmRevealRuleResCountryStates    CrmRevealRuleResCountryState[]
+  crmLeadWebsiteCrmIapReveals      CrmLeadWebsiteCrmIapReveal[]
+
+  @@index([preferredRoleId])
+  @@index([seniorityId])
+  @@index([teamId])
+  @@index([userId])
+  @@index([websiteId])
+  @@map("crm_reveal_rule")
+}
+
+// `crm.reveal.view` (table `crm_reveal_view`).
+model CrmRevealView {
+  id           BigInt         @id @default(autoincrement())
+  revealIp     String?        @map("reveal_ip")
+  revealRuleId BigInt?        @map("reveal_rule_id")
+  revealRule   CrmRevealRule? @relation(fields: [revealRuleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  revealState  String?        @map("reveal_state") // closed selection, CHECK in the migration
+  createdAt    DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([revealRuleId, revealIp], map: "crm_reveal_view__ip_rule_id")
+  @@index([revealState, createdAt], map: "crm_reveal_view__state_create_date")
+  @@map("crm_reveal_view")
+}
+
+// Odoo relation table `crm_iap_lead_industry_crm_reveal_rule_rel` (crm_reveal_rule_id -> crm.reveal.rule, crm_iap_lead_industry_id -> crm.iap.lead.industry).
+model CrmIapLeadIndustryCrmRevealRule {
+  crmRevealRuleId      BigInt             @map("crm_reveal_rule_id")
+  crmRevealRule        CrmRevealRule      @relation(map: "crm_iap_lead_industry_crm_reveal_rule_rel_crm_reveal__438ec5c63", fields: [crmRevealRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmIapLeadIndustryId BigInt             @map("crm_iap_lead_industry_id")
+  crmIapLeadIndustry   CrmIapLeadIndustry @relation(map: "crm_iap_lead_industry_crm_reveal_rule_rel_crm_iap_lea_ea0d57839", fields: [crmIapLeadIndustryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmRevealRuleId, crmIapLeadIndustryId])
+  @@index([crmIapLeadIndustryId, crmRevealRuleId])
+  @@map("crm_iap_lead_industry_crm_reveal_rule_rel")
+}
+
+// Odoo relation table `crm_iap_lead_role_crm_reveal_rule_rel` (crm_reveal_rule_id -> crm.reveal.rule, crm_iap_lead_role_id -> crm.iap.lead.role).
+model CrmIapLeadRoleCrmRevealRule {
+  crmRevealRuleId  BigInt         @map("crm_reveal_rule_id")
+  crmRevealRule    CrmRevealRule  @relation(fields: [crmRevealRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmIapLeadRoleId BigInt         @map("crm_iap_lead_role_id")
+  crmIapLeadRole   CrmIapLeadRole @relation(fields: [crmIapLeadRoleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmRevealRuleId, crmIapLeadRoleId])
+  @@index([crmIapLeadRoleId, crmRevealRuleId])
+  @@map("crm_iap_lead_role_crm_reveal_rule_rel")
+}
+
+// Odoo relation table `crm_reveal_rule_crm_tag_rel` (crm_reveal_rule_id -> crm.reveal.rule, crm_tag_id -> crm.tag).
+model CrmRevealRuleCrmTag {
+  crmRevealRuleId BigInt        @map("crm_reveal_rule_id")
+  crmRevealRule   CrmRevealRule @relation(fields: [crmRevealRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTagId        BigInt        @map("crm_tag_id")
+  crmTag          CrmTag        @relation(fields: [crmTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmRevealRuleId, crmTagId])
+  @@index([crmTagId, crmRevealRuleId])
+  @@map("crm_reveal_rule_crm_tag_rel")
+}
+
+// Odoo relation table `crm_reveal_rule_res_country_rel` (crm_reveal_rule_id -> crm.reveal.rule, res_country_id -> res.country).
+model CrmRevealRuleResCountry {
+  crmRevealRuleId BigInt        @map("crm_reveal_rule_id")
+  crmRevealRule   CrmRevealRule @relation(fields: [crmRevealRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCountryId    BigInt        @map("res_country_id")
+  resCountry      Country       @relation(fields: [resCountryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmRevealRuleId, resCountryId])
+  @@index([resCountryId, crmRevealRuleId])
+  @@map("crm_reveal_rule_res_country_rel")
+}
+
+// Odoo relation table `crm_reveal_rule_res_country_state_rel` (crm_reveal_rule_id -> crm.reveal.rule, res_country_state_id -> res.country.state).
+model CrmRevealRuleResCountryState {
+  crmRevealRuleId   BigInt        @map("crm_reveal_rule_id")
+  crmRevealRule     CrmRevealRule @relation(fields: [crmRevealRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resCountryStateId BigInt        @map("res_country_state_id")
+  resCountryState   CountryRegion @relation(fields: [resCountryStateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([crmRevealRuleId, resCountryStateId])
+  @@index([resCountryStateId, crmRevealRuleId])
+  @@map("crm_reveal_rule_res_country_state_rel")
+}

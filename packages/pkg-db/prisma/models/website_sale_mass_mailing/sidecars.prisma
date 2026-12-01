@@ -1,0 +1,9 @@
+// Sidecar for `website` columns declared by addon `website_sale_mass_mailing` (ADR 0006).
+model WebsiteWebsiteSaleMassMailing {
+  websiteId    BigInt       @id @map("website_id")
+  website      Website      @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  newsletterId BigInt?      @map("newsletter_id")
+  newsletter   MailingList? @relation(fields: [newsletterId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([newsletterId])
+}

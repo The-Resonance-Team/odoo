@@ -170,6 +170,13 @@ model ProductTemplate {
 
   productTemplatePosSelfOrder ProductTemplatePosSelfOrder?
 
+  productImages ProductImage[]
+  productAccessories ProductAccessory[]
+  productAlternativeSrcs ProductAlternative[] @relation("ProductAlternative_srcId")
+  productAlternativeDests ProductAlternative[] @relation("ProductAlternative_destId")
+  productPublicCategoryProductTemplates ProductPublicCategoryProductTemplate[]
+  productTemplateWebsiteSale ProductTemplateWebsiteSale?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -272,6 +279,13 @@ model ProductVariant {
   posConfigPosDiscounts PosConfigPosDiscount[]
   posPresetPosSelfOrders PosPresetPosSelfOrder[]
 
+  productStockNotifications ProductStockNotification[]
+  productWishlists ProductWishlist[]
+  productAccessories ProductAccessory[]
+  productProductImages ProductProductImage[]
+  productVariantWebsiteSale ProductVariantWebsiteSale?
+  websiteTrackWebsiteSales WebsiteTrackWebsiteSale[]
+
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])
   @@index([baseUnitId])
@@ -324,6 +338,8 @@ model ProductAttribute {
   templateValues ProductTemplateAttributeValue[]
 
   productAttributeTemplates ProductAttributeTemplate[]
+
+  productAttributeWebsiteSale ProductAttributeWebsiteSale?
 
   @@index([sequence])
 }
@@ -410,6 +426,8 @@ model ProductTemplateAttributeValue {
 
   productTemplateAttributeValueSaleOrderLines ProductTemplateAttributeValueSaleOrderLine[]
   productTemplateAttributeValueSaleOrderTemplateLines ProductTemplateAttributeValueSaleOrderTemplateLine[]
+
+  productImageAttributeValues ProductImageAttributeValue[]
 
   @@unique([lineId, valueId])
   @@index([valueId])

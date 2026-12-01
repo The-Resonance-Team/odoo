@@ -683,6 +683,10 @@ model MailTemplate {
 
   posPresetPosSelfOrders PosPresetPosSelfOrder[]
 
+  websiteWebsiteSaleCartRecoveryMailTemplates WebsiteWebsiteSale[] @relation("WebsiteWebsiteSale_cartRecoveryMailTemplateId")
+  websiteWebsiteSaleConfirmationEmailTemplates WebsiteWebsiteSale[] @relation("WebsiteWebsiteSale_confirmationEmailTemplateId")
+  websiteWebsiteSaleRatingEmailTemplates WebsiteWebsiteSale[] @relation("WebsiteWebsiteSale_ratingEmailTemplateId")
+
   @@index([mailServerId])
   @@index([model])
   @@index([modelId])

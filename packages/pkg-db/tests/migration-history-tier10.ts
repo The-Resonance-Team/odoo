@@ -4,12 +4,15 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_account_payment_interco__company_sidecar', // S14
   't10_account_peppol__peppol', // S14
   't10_account_peppol__z_secret_ciphertext', // S14
+  't10_crm_iap_enrich__sidecars', // S19
+  't10_crm_iap_mine__lead_mining', // S19
   't10_hr_attendance__attendance', // S17
   't10_hr_holidays__time_off', // S17
   't10_hr_recruitment_skills__applicant_skills', // S17
   't10_hr_recruitment_survey__survey_sidecars', // S17
   't10_hr_skills_event__event_sidecars', // S17
   't10_hr_skills_survey__survey_sidecars', // S17
+  't10_mass_mailing_crm_sms__sidecars', // S19
   't10_mrp_account__wip_analytic', // S14
   't10_mrp_subcontracting__subcontracting', // S14
   't10_pos_adyen__sidecars', // S18
@@ -58,6 +61,9 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_purchase_stock__purchase_receipts', // S14
   't10_sale__sales_orders', // S15
   't10_sale__trigram_indexes', // S15
+  't10_website_hr_recruitment__sidecars', // S19
+  't10_website_payment__sidecars', // S19
+  't10_website_profile__sidecars', // S19
   't11_delivery__carriers', // S16
   't11_hr_holidays_attendance__attendance_sidecars', // S17
   't11_hr_presence__presence_sidecars', // S17
@@ -75,6 +81,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_sale_purchase__purchase_sidecars', // S15
   't11_sale_stock__stock_sidecars', // S15
   't11_stock_landed_costs__landed_costs', // S14
+  't11_website_crm_iap_reveal__reveal', // S19
   't12_mass_mailing_sale_sms__sms_sidecars', // S15
   't12_mrp_landed_costs__production_links', // S14
   't12_mrp_subcontracting_purchase__production_sidecar', // S14
@@ -91,9 +98,18 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_sale_pdf_quote_builder__quote_builder', // S15
   't12_sale_service__service_sidecars', // S15
   't12_stock_delivery__shipping_routes', // S16
+  't12_website_sale__commerce', // S19
+  't12_website_sale__trigram_indexes', // S19
   't13_sale_expense_margin__expense_margin_sidecars', // S15
   't13_sale_project__project_sidecars', // S15
+  't13_website_crm_partner_assign__partner_assign', // S19
+  't13_website_sale_loyalty__sidecars', // S19
+  't13_website_sale_mass_mailing__sidecars', // S19
+  't13_website_sale_project__sidecars', // S19
+  't13_website_sale_stock__sidecars', // S19
   't14_crm_sale_project__crm_project_sidecars', // S15
   't14_mrp_subcontracting_dropshipping__dropshipping_sidecars', // S14
   't14_sale_timesheet__timesheet_billing', // S17
+  't14_website_customer__partner_tags', // S19
+  't14_website_sale_collect__sidecars', // S19
 ] as const;

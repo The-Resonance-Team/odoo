@@ -17,7 +17,7 @@
       "id": "plan",
       "type": "agent",
       "agent": "ticket-implementer",
-      "prompt": "Read issue #${inputs.issue} and propose the PR split grouped by domain, minimizing PR count, each PR human-reviewable. Stack tip: ${steps.preflight.gate.tip}. Do not edit files.",
+      "prompt": "Read issue #${inputs.issue} and propose the PR split grouped by domain, minimizing PR count, each PR human-reviewable. Stack tip: ${steps.preflight.gate.tip}. Read-only: do not edit, create or push anything.",
       "output": "split"
     },
     {
@@ -38,7 +38,7 @@
       "id": "publish",
       "type": "agent",
       "agent": "ticket-implementer",
-      "prompt": "Push own branches, open stacked PRs with 'Refs #${inputs.issue}' (English, never Closes), run 'gh pr checks <n> --watch --interval 30' (~30 min timeout, ignore Devin Review, max 3 fix attempts), comment on the issue listing all PRs, tick the checkbox in epic #64, then run 'bash scripts/ticket-driver.sh record ${inputs.issue} <prs> --tip <branch>'. Never merge.",
+      "prompt": "Push own branches, open stacked PRs with 'Refs #${inputs.issue}' (English, never Closes), run 'gh pr checks <n> --watch --interval 30' (~30 min timeout, ignore Devin Review, max 3 fix attempts), comment on the issue listing all PRs, tick the checkbox in epic #64 (skip the tick when the ticket has no checkbox there, e.g. #91 and #92), then run 'bash scripts/ticket-driver.sh record ${inputs.issue} <prs> --tip <branch>'. Never merge.",
       "output": "prs"
     }
   ],

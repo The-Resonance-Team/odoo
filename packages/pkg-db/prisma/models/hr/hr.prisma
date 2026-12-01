@@ -29,6 +29,10 @@ model HrDepartment {
   maintenanceEquipmentHrMaintenances MaintenanceEquipmentHrMaintenance[]
   mailActivityPlanHrs                MailActivityPlanHr[]
 
+  hrLeaves HrLeave[]
+  hrLeaveAllocations HrLeaveAllocation[]
+  hrDepartmentHrLeaveMandatoryDays HrDepartmentHrLeaveMandatoryDay[]
+
   @@index([companyId])
   @@index([managerId])
   @@index([masterDepartmentId])
@@ -156,6 +160,19 @@ model HrEmployee {
   hrEmployeeHrExpense                      HrEmployeeHrExpense?
   hrJobHrRecruitments                      HrJobHrRecruitment[]
 
+  hrAttendances HrAttendance[]
+  hrLeaveEmployees HrLeave[] @relation("HrLeave_employeeId")
+  hrLeaveFirstApprovers HrLeave[] @relation("HrLeave_firstApproverId")
+  hrLeaveSecondApprovers HrLeave[] @relation("HrLeave_secondApproverId")
+  hrLeaveAllocationApprovers HrLeaveAllocation[] @relation("HrLeaveAllocation_approverId")
+  hrLeaveAllocationEmployees HrLeaveAllocation[] @relation("HrLeaveAllocation_employeeId")
+  hrLeaveAllocationManagers HrLeaveAllocation[] @relation("HrLeaveAllocation_managerId")
+  hrLeaveAllocationSecondApprovers HrLeaveAllocation[] @relation("HrLeaveAllocation_secondApproverId")
+  projectSaleLineEmployeeMaps ProjectSaleLineEmployeeMap[]
+  hrEmployeeHrAttendance HrEmployeeHrAttendance?
+  hrEmployeeHrHolidays HrEmployeeHrHolidays?
+  hrEmployeeHrPresence HrEmployeeHrPresence?
+
   @@unique([barcode], map: "hr_employee__barcode_uniq")
   @@unique([userId, companyId], map: "hr_employee__user_uniq")
   @@index([coachId])
@@ -279,6 +296,9 @@ model HrJob {
   hrJobHrSkills                          HrJobHrSkill[]
   hrJobHrRecruitment                     HrJobHrRecruitment?
 
+  hrJobHrLeaveMandatoryDays HrJobHrLeaveMandatoryDay[]
+  hrJobHrRecruitmentSurvey HrJobHrRecruitmentSurvey?
+
   @@unique([name, companyId, departmentId], map: "hr_job__name_company_uniq")
   @@index([companyId])
   @@index([departmentId])
@@ -372,6 +392,9 @@ model HrVersion {
   hrEmployeeCurrentVersions   HrEmployee[]                @relation("HrEmployee_currentVersionId")
   hrVersionContractTemplates  HrVersion[]                 @relation("HrVersion_contractTemplateId")
   hrVersionHrAddressExtended  HrVersionHrAddressExtended?
+
+  hrVersionHrAttendance HrVersionHrAttendance?
+  hrVersionHrHolidays HrVersionHrHolidays?
 
   @@unique([employeeId, dateVersion], where: raw("active = TRUE AND employee_id IS NOT NULL"), map: "hr_version__check_unique_date_version")
   @@index([addressId])

@@ -1,0 +1,81 @@
+// Sidecar for `hr_employee` columns declared by addon `hr_holidays` (ADR 0006).
+model HrEmployeeHrHolidays {
+  hrEmployeeId   BigInt     @id @map("hr_employee_id")
+  hrEmployee     HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  leaveManagerId BigInt?    @map("leave_manager_id")
+  leaveManager   User?      @relation(fields: [leaveManagerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([leaveManagerId])
+}
+
+// Sidecar for `hr_version` columns declared by addon `hr_holidays` (ADR 0006).
+model HrVersionHrHolidays {
+  hrVersionId                     BigInt             @id @map("hr_version_id")
+  hrVersion                       HrVersion          @relation(fields: [hrVersionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allocationFromWorkingScheduleId BigInt?            @map("allocation_from_working_schedule_id")
+  allocationFromWorkingSchedule   HrLeaveAllocation? @relation(fields: [allocationFromWorkingScheduleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([allocationFromWorkingScheduleId])
+}
+
+// Sidecar for `hr_time_rule` columns declared by addon `hr_holidays` (ADR 0006).
+model HrTimeRuleHrHolidays {
+  hrTimeRuleId          BigInt           @id @map("hr_time_rule_id")
+  hrTimeRule            HrTimeRule       @relation(fields: [hrTimeRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allocationTypeId      BigInt?          @map("allocation_type_id")
+  allocationType        HrWorkEntryType? @relation(fields: [allocationTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  leaveCompensationRate Float?           @map("leave_compensation_rate")
+
+  @@index([allocationTypeId])
+}
+
+// Sidecar for `hr_work_entry_type` columns declared by addon `hr_holidays` (ADR 0006).
+model HrWorkEntryTypeHrHolidays {
+  hrWorkEntryTypeId               BigInt              @id @map("hr_work_entry_type_id")
+  hrWorkEntryType                 HrWorkEntryType     @relation(fields: [hrWorkEntryTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allocationNotifSubtypeId        BigInt?             @map("allocation_notif_subtype_id")
+  allocationNotifSubtype          MailMessageSubtype? @relation("HrWorkEntryTypeHrHolidays_allocationNotifSubtypeId", fields: [allocationNotifSubtypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  allocationValidationType        String?             @map("allocation_validation_type") // closed selection, CHECK in the migration
+  allowRequestOnTop               Boolean?            @map("allow_request_on_top")
+  allowsNegative                  Boolean?            @map("allows_negative")
+  countDaysAs                     String?             @map("count_days_as") // closed selection, CHECK in the migration
+  createCalendarMeeting           Boolean?            @map("create_calendar_meeting")
+  elligibleForAccrualRate         Boolean?            @map("elligible_for_accrual_rate")
+  employeeRequests                Boolean             @map("employee_requests")
+  hideOnDashboard                 Boolean?            @map("hide_on_dashboard")
+  includePublicHolidaysInDuration Boolean?            @map("include_public_holidays_in_duration")
+  leaveNotifSubtypeId             BigInt?             @map("leave_notif_subtype_id")
+  leaveNotifSubtype               MailMessageSubtype? @relation("HrWorkEntryTypeHrHolidays_leaveNotifSubtypeId", fields: [leaveNotifSubtypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  leaveValidationType             String?             @map("leave_validation_type") // closed selection, CHECK in the migration
+  maxAllowedNegative              Int?                @map("max_allowed_negative")
+  requestUnit                     String              @map("request_unit") // closed selection, CHECK in the migration
+  requiresAllocation              Boolean             @map("requires_allocation")
+  supportDocument                 Boolean?            @map("support_document")
+  timeOffSelectable               Boolean?            @map("time_off_selectable")
+  unitOfMeasure                   String              @map("unit_of_measure") // closed selection, CHECK in the migration
+  unpaid                          Boolean?
+
+  @@index([allocationNotifSubtypeId])
+  @@index([leaveNotifSubtypeId])
+}
+
+// Sidecar for `resource_calendar` columns declared by addon `hr_holidays` (ADR 0006).
+model ResourceCalendarHrHolidays {
+  resourceCalendarId BigInt              @id @map("resource_calendar_id")
+  resourceCalendar   ResourceCalendar    @relation(fields: [resourceCalendarId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  leaveAccrualPlanId BigInt?             @map("leave_accrual_plan_id")
+  leaveAccrualPlan   HrLeaveAccrualPlan? @relation(fields: [leaveAccrualPlanId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([leaveAccrualPlanId])
+}
+
+// Sidecar for `resource_calendar_leaves` columns declared by addon `hr_holidays` (ADR 0006).
+model ResourceCalendarLeavesHrHolidays {
+  resourceCalendarLeavesId BigInt                 @id @map("resource_calendar_leaves_id")
+  resourceCalendarLeaves   ResourceCalendarLeaves @relation(fields: [resourceCalendarLeavesId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  elligibleForAccrualRate  Boolean?               @map("elligible_for_accrual_rate")
+  holidayId                BigInt?                @map("holiday_id")
+  holiday                  HrLeave?               @relation(fields: [holidayId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([holidayId])
+}

@@ -31,6 +31,10 @@ model ResourceCalendar {
   hrVersions HrVersion[]
   hrTimeRules HrTimeRule[]
 
+  hrLeaves HrLeave[]
+  hrLeaveMandatoryDays HrLeaveMandatoryDay[]
+  resourceCalendarHrHolidays ResourceCalendarHrHolidays?
+
   @@index([companyId])
   @@index([referenceCalendarId])
 }
@@ -84,6 +88,9 @@ model ResourceCalendarLeaves {
   mrpWorkorders MrpWorkorder[]
 
   resourceCalendarLeavesHrWorkEntry ResourceCalendarLeavesHrWorkEntry?
+
+  resourceCalendarLeavesHrHolidays ResourceCalendarLeavesHrHolidays?
+  accountAnalyticLineProjectTimesheetHolidayses AccountAnalyticLineProjectTimesheetHolidays[]
 
   @@index([calendarId])
   @@index([companyId])

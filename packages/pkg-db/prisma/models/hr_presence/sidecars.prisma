@@ -1,0 +1,23 @@
+// Sidecar for `hr_employee` columns declared by addon `hr_presence` (ADR 0006).
+model HrEmployeeHrPresence {
+  hrEmployeeId        BigInt     @id @map("hr_employee_id")
+  hrEmployee          HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  emailSent           Boolean?   @map("email_sent")
+  ipConnected         Boolean?   @map("ip_connected")
+  manuallySetPresence Boolean?   @map("manually_set_presence")
+  manuallySetPresent  Boolean?   @map("manually_set_present")
+}
+
+// Sidecar for `res_company` columns declared by addon `hr_presence` (ADR 0006).
+model CompanyHrPresence {
+  companyId                 BigInt    @id @map("company_id")
+  company                   Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrPresenceLastComputeDate DateTime? @db.Timestamptz(6) @map("hr_presence_last_compute_date")
+}
+
+// Sidecar for `res_users_log` columns declared by addon `hr_presence` (ADR 0006).
+model UserLogHrPresence {
+  userLogId BigInt  @id @map("user_log_id")
+  userLog   UserLog @relation(fields: [userLogId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ip        String?
+}

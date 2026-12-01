@@ -1,0 +1,248 @@
+// `hr.leave` (table `hr_leave`).
+model HrLeave {
+  id                                            BigInt                                        @id @default(autoincrement())
+  companyId                                     BigInt?                                       @map("company_id")
+  company                                       Company?                                      @relation("HrLeave_companyId", fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  dateFrom                                      DateTime?                                     @db.Timestamptz(6) @map("date_from")
+  dateTo                                        DateTime?                                     @db.Timestamptz(6) @map("date_to")
+  departmentId                                  BigInt?                                       @map("department_id")
+  department                                    HrDepartment?                                 @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  employeeCompanyId                             BigInt?                                       @map("employee_company_id")
+  employeeCompany                               Company?                                      @relation("HrLeave_employeeCompanyId", fields: [employeeCompanyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  employeeId                                    BigInt                                        @map("employee_id")
+  employee                                      HrEmployee                                    @relation("HrLeave_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  firstApproverId                               BigInt?                                       @map("first_approver_id")
+  firstApprover                                 HrEmployee?                                   @relation("HrLeave_firstApproverId", fields: [firstApproverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isTimeRuleTrimmed                             Boolean?                                      @map("is_time_rule_trimmed")
+  meetingId                                     BigInt?                                       @map("meeting_id")
+  meeting                                       CalendarEvent?                                @relation(fields: [meetingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  notes                                         String?
+  numberOfDays                                  Float?                                        @map("number_of_days")
+  numberOfHours                                 Float?                                        @map("number_of_hours")
+  privateName                                   String?                                       @map("private_name")
+  requestDateFrom                               DateTime?                                     @db.Date @map("request_date_from")
+  requestDateFromPeriod                         String?                                       @map("request_date_from_period") // closed selection, CHECK in the migration
+  requestDateTo                                 DateTime?                                     @db.Date @map("request_date_to")
+  requestDateToPeriod                           String?                                       @map("request_date_to_period") // closed selection, CHECK in the migration
+  requestDuration                               String?                                       @map("request_duration") // closed selection, CHECK in the migration
+  requestHourFrom                               Float?                                        @map("request_hour_from")
+  requestHourTo                                 Float?                                        @map("request_hour_to")
+  resourceCalendarId                            BigInt?                                       @map("resource_calendar_id")
+  resourceCalendar                              ResourceCalendar?                             @relation(fields: [resourceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  secondApproverId                              BigInt?                                       @map("second_approver_id")
+  secondApprover                                HrEmployee?                                   @relation("HrLeave_secondApproverId", fields: [secondApproverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sourceLeaveId                                 BigInt?                                       @map("source_leave_id")
+  sourceLeave                                   HrLeave?                                      @relation("HrLeave_sourceLeaveId", fields: [sourceLeaveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state                                         String?                                        // closed selection, CHECK in the migration
+  timeRuleId                                    BigInt?                                       @map("time_rule_id")
+  timeRule                                      HrTimeRule?                                   @relation(fields: [timeRuleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                                        BigInt?                                       @map("user_id")
+  user                                          User?                                         @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workEntryTypeId                               BigInt                                        @map("work_entry_type_id")
+  workEntryType                                 HrWorkEntryType                               @relation(fields: [workEntryTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  messageMainAttachmentId                       BigInt?                                       @map("message_main_attachment_id")
+  messageMainAttachment                         Attachment?                                   @relation(fields: [messageMainAttachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                                     DateTime?                                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                                     DateTime?                                     @map("updated_at") @db.Timestamptz(6)
+
+  hrLeaveSourceLeaves                           HrLeave[]                                     @relation("HrLeave_sourceLeaveId")
+  resourceCalendarLeavesHrHolidayses            ResourceCalendarLeavesHrHolidays[]
+  accountAnalyticLineProjectTimesheetHolidayses AccountAnalyticLineProjectTimesheetHolidays[]
+
+  @@index([dateTo, dateFrom], map: "hr_leave__date_to_date_from_index")
+  @@index([companyId])
+  @@index([dateFrom])
+  @@index([departmentId])
+  @@index([employeeCompanyId])
+  @@index([employeeId])
+  @@index([firstApproverId])
+  @@index([meetingId])
+  @@index([resourceCalendarId])
+  @@index([secondApproverId])
+  @@index([sourceLeaveId])
+  @@index([timeRuleId])
+  @@index([userId])
+  @@index([workEntryTypeId])
+  @@index([messageMainAttachmentId])
+  @@map("hr_leave")
+}
+
+// `hr.leave.accrual.level` (table `hr_leave_accrual_level`).
+model HrLeaveAccrualLevel {
+  id                       BigInt             @id @default(autoincrement())
+  accrualPlanId            BigInt             @map("accrual_plan_id")
+  accrualPlan              HrLeaveAccrualPlan @relation(fields: [accrualPlanId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accrualValidity          Boolean?           @map("accrual_validity")
+  accrualValidityCount     Int?               @map("accrual_validity_count")
+  accrualValidityType      String             @map("accrual_validity_type") // closed selection, CHECK in the migration
+  actionWithUnusedAccruals String             @map("action_with_unused_accruals") // closed selection, CHECK in the migration
+  addedValue               Decimal            @db.Decimal @map("added_value")
+  addedValueType           String             @map("added_value_type") // closed selection, CHECK in the migration
+  capAccruedTime           Boolean?           @map("cap_accrued_time")
+  capAccruedTimeYearly     Boolean?           @map("cap_accrued_time_yearly")
+  carryoverOptions         String             @map("carryover_options") // closed selection, CHECK in the migration
+  firstDay                 String?            @map("first_day") // open selection (extended by selection_add, or values built in code): no CHECK
+  firstMonth               String?            @map("first_month") // closed selection, CHECK in the migration
+  firstMonthDay            String?            @map("first_month_day") // open selection (extended by selection_add, or values built in code): no CHECK
+  frequency                String              // open selection (extended by selection_add, or values built in code): no CHECK
+  maxCarriedoverDuration   Int?               @map("max_carriedover_duration")
+  maximumLeave             Decimal?           @db.Decimal @map("maximum_leave")
+  maximumLeaveYearly       Decimal?           @db.Decimal @map("maximum_leave_yearly")
+  milestoneDate            String             @map("milestone_date") // closed selection, CHECK in the migration
+  secondDay                String?            @map("second_day") // open selection (extended by selection_add, or values built in code): no CHECK
+  secondMonth              String?            @map("second_month") // closed selection, CHECK in the migration
+  secondMonthDay           String?            @map("second_month_day") // open selection (extended by selection_add, or values built in code): no CHECK
+  sequence                 Int?
+  startCount               Int?               @map("start_count")
+  startType                String             @map("start_type") // closed selection, CHECK in the migration
+  weekDay                  String             @map("week_day") // closed selection, CHECK in the migration
+  yearlyDay                String?            @map("yearly_day") // open selection (extended by selection_add, or values built in code): no CHECK
+  yearlyMonth              String?            @map("yearly_month") // closed selection, CHECK in the migration
+  createdAt                DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([accrualPlanId])
+  @@map("hr_leave_accrual_level")
+}
+
+// `hr.leave.accrual.plan` (table `hr_leave_accrual_plan`).
+model HrLeaveAccrualPlan {
+  id                           BigInt                       @id @default(autoincrement())
+  accruedGainTime              String                       @map("accrued_gain_time") // closed selection, CHECK in the migration
+  active                       Boolean?
+  addedValueType               String?                      @map("added_value_type") // closed selection, CHECK in the migration
+  canBeCarryover               Boolean?                     @map("can_be_carryover")
+  carryoverDate                String                       @map("carryover_date") // closed selection, CHECK in the migration
+  carryoverDay                 String?                      @map("carryover_day") // open selection (extended by selection_add, or values built in code): no CHECK
+  carryoverMonth               String?                      @map("carryover_month") // closed selection, CHECK in the migration
+  companyId                    BigInt?                      @map("company_id")
+  company                      Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isBasedOnWorkedTime          Boolean?                     @map("is_based_on_worked_time")
+  name                         String
+  transitionMode               String                       @map("transition_mode") // closed selection, CHECK in the migration
+  workEntryTypeId              BigInt?                      @map("work_entry_type_id")
+  workEntryType                HrWorkEntryType?             @relation(fields: [workEntryTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                    DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  hrLeaveAccrualLevels         HrLeaveAccrualLevel[]
+  hrLeaveAllocations           HrLeaveAllocation[]
+  resourceCalendarHrHolidayses ResourceCalendarHrHolidays[]
+
+  @@index([companyId])
+  @@index([workEntryTypeId])
+  @@map("hr_leave_accrual_plan")
+}
+
+// `hr.leave.allocation` (table `hr_leave_allocation`).
+model HrLeaveAllocation {
+  id                            BigInt                    @id @default(autoincrement())
+  accrualPlanId                 BigInt?                   @map("accrual_plan_id")
+  accrualPlan                   HrLeaveAccrualPlan?       @relation(fields: [accrualPlanId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  approverId                    BigInt?                   @map("approver_id")
+  approver                      HrEmployee?               @relation("HrLeaveAllocation_approverId", fields: [approverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  carriedOverDaysExpirationDate DateTime?                 @db.Date @map("carried_over_days_expiration_date")
+  dateFrom                      DateTime                  @db.Date @map("date_from")
+  dateTo                        DateTime?                 @db.Date @map("date_to")
+  departmentId                  BigInt?                   @map("department_id")
+  department                    HrDepartment?             @relation(fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  employeeCompanyId             BigInt?                   @map("employee_company_id")
+  employeeCompany               Company?                  @relation(fields: [employeeCompanyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  employeeId                    BigInt                    @map("employee_id")
+  employee                      HrEmployee                @relation("HrLeaveAllocation_employeeId", fields: [employeeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lastAccrual                   DateTime?                 @db.Date @map("last_accrual")
+  lastcall                      DateTime?                 @db.Date
+  managerId                     BigInt?                   @map("manager_id")
+  manager                       HrEmployee?               @relation("HrLeaveAllocation_managerId", fields: [managerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                          String?
+  nextcall                      DateTime?                 @db.Date
+  notes                         String?
+  numberOfDays                  Float?                    @map("number_of_days")
+  numberOfHours                 Float?                    @map("number_of_hours")
+  previousCarryoverNumberOfDays Float?                    @map("previous_carryover_number_of_days")
+  secondApproverId              BigInt?                   @map("second_approver_id")
+  secondApprover                HrEmployee?               @relation("HrLeaveAllocation_secondApproverId", fields: [secondApproverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state                         String?                    // closed selection, CHECK in the migration
+  workEntryTypeId               BigInt                    @map("work_entry_type_id")
+  workEntryType                 HrWorkEntryType           @relation(fields: [workEntryTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  yearlyAccruedDays             Float?                    @map("yearly_accrued_days")
+  createdAt                     DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  hrTimeRuleAllocationLogs      HrTimeRuleAllocationLog[]
+  hrVersionHrHolidayses         HrVersionHrHolidays[]
+
+  @@index([accrualPlanId])
+  @@index([approverId])
+  @@index([dateFrom])
+  @@index([departmentId])
+  @@index([employeeCompanyId])
+  @@index([employeeId])
+  @@index([managerId])
+  @@index([secondApproverId])
+  @@index([workEntryTypeId])
+  @@map("hr_leave_allocation")
+}
+
+// `hr.leave.mandatory.day` (table `hr_leave_mandatory_day`).
+model HrLeaveMandatoryDay {
+  id                               BigInt                            @id @default(autoincrement())
+  color                            Int?
+  companyId                        BigInt                            @map("company_id")
+  company                          Company                           @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  endDate                          DateTime                          @db.Date @map("end_date")
+  name                             String
+  resourceCalendarId               BigInt?                           @map("resource_calendar_id")
+  resourceCalendar                 ResourceCalendar?                 @relation(fields: [resourceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  startDate                        DateTime                          @db.Date @map("start_date")
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  hrDepartmentHrLeaveMandatoryDays HrDepartmentHrLeaveMandatoryDay[]
+  hrJobHrLeaveMandatoryDays        HrJobHrLeaveMandatoryDay[]
+
+  @@index([companyId])
+  @@index([resourceCalendarId])
+  @@map("hr_leave_mandatory_day")
+}
+
+// `hr.time.rule.allocation.log` (table `hr_time_rule_allocation_log`).
+model HrTimeRuleAllocationLog {
+  id           BigInt            @id @default(autoincrement())
+  allocationId BigInt            @map("allocation_id")
+  allocation   HrLeaveAllocation @relation(fields: [allocationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  days         Float
+  resId        BigInt            @map("res_id") // polymorphic id, no FK
+  resModel     String            @map("res_model")
+  createdAt    DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  @@index([allocationId])
+  @@index([resId])
+  @@index([resModel])
+  @@map("hr_time_rule_allocation_log")
+}
+
+// Odoo relation table `hr_department_hr_leave_mandatory_day_rel` (hr_leave_mandatory_day_id -> hr.leave.mandatory.day, hr_department_id -> hr.department).
+model HrDepartmentHrLeaveMandatoryDay {
+  hrLeaveMandatoryDayId BigInt              @map("hr_leave_mandatory_day_id")
+  hrLeaveMandatoryDay   HrLeaveMandatoryDay @relation(map: "hr_department_hr_leave_mandatory_day_rel_hr_leave_man_7b7de2196", fields: [hrLeaveMandatoryDayId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrDepartmentId        BigInt              @map("hr_department_id")
+  hrDepartment          HrDepartment        @relation(fields: [hrDepartmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrLeaveMandatoryDayId, hrDepartmentId])
+  @@index([hrDepartmentId, hrLeaveMandatoryDayId])
+  @@map("hr_department_hr_leave_mandatory_day_rel")
+}
+
+// Odoo relation table `hr_job_hr_leave_mandatory_day_rel` (hr_leave_mandatory_day_id -> hr.leave.mandatory.day, hr_job_id -> hr.job).
+model HrJobHrLeaveMandatoryDay {
+  hrLeaveMandatoryDayId BigInt              @map("hr_leave_mandatory_day_id")
+  hrLeaveMandatoryDay   HrLeaveMandatoryDay @relation(map: "hr_job_hr_leave_mandatory_day_rel_hr_leave_mandatory__872575079", fields: [hrLeaveMandatoryDayId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrJobId               BigInt              @map("hr_job_id")
+  hrJob                 HrJob               @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([hrLeaveMandatoryDayId, hrJobId])
+  @@index([hrJobId, hrLeaveMandatoryDayId])
+  @@map("hr_job_hr_leave_mandatory_day_rel")
+}

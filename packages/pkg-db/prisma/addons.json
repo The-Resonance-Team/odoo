@@ -943,6 +943,50 @@
     "stock_delivery": {
       "tier": 12,
       "depends": ["printer", "sale_stock", "delivery"]
+    },
+    "hr_attendance": {
+      "tier": 10,
+      "depends": ["hr", "hr_work_entry", "barcodes", "base_geolocalize"]
+    },
+    "hr_holidays": {
+      "tier": 10,
+      "depends": ["hr_work_entry", "hr_calendar", "resource"]
+    },
+    "hr_calendar": {
+      "tier": 9,
+      "depends": ["hr", "calendar"]
+    },
+    "hr_holidays_attendance": {
+      "tier": 11,
+      "depends": ["hr_attendance", "hr_holidays"]
+    },
+    "hr_presence": {
+      "tier": 11,
+      "depends": ["hr", "hr_holidays", "sms"]
+    },
+    "hr_recruitment_skills": {
+      "tier": 10,
+      "depends": ["hr_skills", "hr_recruitment"]
+    },
+    "hr_recruitment_survey": {
+      "tier": 10,
+      "depends": ["survey", "hr_recruitment"]
+    },
+    "hr_skills_event": {
+      "tier": 10,
+      "depends": ["hr_skills", "event"]
+    },
+    "hr_skills_survey": {
+      "tier": 10,
+      "depends": ["hr_skills", "survey"]
+    },
+    "project_timesheet_holidays": {
+      "tier": 11,
+      "depends": ["hr_timesheet", "hr_holidays"]
+    },
+    "sale_timesheet": {
+      "tier": 14,
+      "depends": ["sale_project", "hr_timesheet"]
     }
   }
 }

@@ -4,6 +4,12 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_account_payment_interco__company_sidecar', // S14
   't10_account_peppol__peppol', // S14
   't10_account_peppol__z_secret_ciphertext', // S14
+  't10_hr_attendance__attendance', // S17
+  't10_hr_holidays__time_off', // S17
+  't10_hr_recruitment_skills__applicant_skills', // S17
+  't10_hr_recruitment_survey__survey_sidecars', // S17
+  't10_hr_skills_event__event_sidecars', // S17
+  't10_hr_skills_survey__survey_sidecars', // S17
   't10_mrp_account__wip_analytic', // S14
   't10_mrp_subcontracting__subcontracting', // S14
   't10_project_mrp__project_sidecars', // S14
@@ -15,8 +21,11 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_sale__sales_orders', // S15
   't10_sale__trigram_indexes', // S15
   't11_delivery__carriers', // S16
+  't11_hr_holidays_attendance__attendance_sidecars', // S17
+  't11_hr_presence__presence_sidecars', // S17
   't11_mass_mailing_sale__mailing_sidecars', // S15
   't11_partnership__partner_grades', // S15
+  't11_project_timesheet_holidays__timesheet_sidecars', // S17
   't11_purchase_mrp__bom_line_sidecar', // S14
   't11_purchase_requisition_stock__requisition_sidecars', // S14
   't11_sale_crm__lead_sidecars', // S15
@@ -44,4 +53,5 @@ export const MIGRATIONS_TIER_10_UP = [
   't13_sale_project__project_sidecars', // S15
   't14_crm_sale_project__crm_project_sidecars', // S15
   't14_mrp_subcontracting_dropshipping__dropshipping_sidecars', // S14
+  't14_sale_timesheet__timesheet_billing', // S17
 ] as const;

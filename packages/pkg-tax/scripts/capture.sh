@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Recapture the pkg-tax differential vectors from a disposable Odoo 20 (not run in CI).
 #
-#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, or all;
+#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, or all;
 #                                                   # writes packages/pkg-tax/tests/vectors/<scope>.json; then run `bun fmt`
 #
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository or its worktree parent).
@@ -18,7 +18,7 @@ CASES=${CASES:-200}
 
 # Scope -> default seed (SEED overrides it) and the scripts piped to `odoo-bin shell`.
 # Each seed is fixed once and written to the vector header; do not change it to make a result pass.
-SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency)
+SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding)
 scope_seed() {
   case "$1" in
     tracer) echo 20260101 ;;
@@ -27,12 +27,15 @@ scope_seed() {
     base-propagation) echo 20260170 ;;
     round-globally) echo 20260171 ;;
     multi-currency) echo 20260172 ;;
+    tax-totals) echo 20260173 ;;
+    cash-rounding) echo 20260174 ;;
   esac
 }
 scope_scripts() {
   case "$1" in
     tracer) echo "capture.py" ;;
     round-globally | multi-currency) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-$1.py" ;;
+    tax-totals | cash-rounding) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-totals-common.py capture-$1.py" ;;
     *) echo "capture-common.py capture-$1.py" ;;
   esac
 }

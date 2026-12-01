@@ -17905,6 +17905,798 @@
         "intermediary_bank_bic": "intermediary_bank_bic"
       },
       "columns": ["intermediary_bank_bic", "partner_bank_account_id"]
+    },
+    "account.peppol.clarification": {
+      "prismaModel": "AccountPeppolClarification",
+      "table": "account_peppol_clarification",
+      "prismaFile": "account_peppol/account_peppol.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "code": "code",
+        "description": "description",
+        "list_identifier": "list_identifier",
+        "name": "name"
+      },
+      "columns": [
+        "code",
+        "created_at",
+        "description",
+        "id",
+        "list_identifier",
+        "name",
+        "updated_at"
+      ]
+    },
+    "account.peppol.response": {
+      "prismaModel": "AccountPeppolResponse",
+      "table": "account_peppol_response",
+      "prismaFile": "account_peppol/account_peppol.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "move_id": "move_id",
+        "peppol_message_uuid": "peppol_message_uuid",
+        "peppol_state": "peppol_state",
+        "response_code": "response_code"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "move_id",
+        "peppol_message_uuid",
+        "peppol_state",
+        "response_code",
+        "updated_at"
+      ]
+    },
+    "account_analytic_account_mrp_bom_rel": {
+      "prismaModel": "AccountAnalyticAccountMrpBom",
+      "table": "account_analytic_account_mrp_bom_rel",
+      "prismaFile": "mrp_account/mrp_account.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["account_analytic_account_id", "mrp_bom_id"]
+    },
+    "account_analytic_account_mrp_production_rel": {
+      "prismaModel": "AccountAnalyticAccountMrpProduction",
+      "table": "account_analytic_account_mrp_production_rel",
+      "prismaFile": "mrp_account/mrp_account.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["account_analytic_account_id", "mrp_production_id"]
+    },
+    "account_analytic_account_mrp_workcenter_rel": {
+      "prismaModel": "AccountAnalyticAccountMrpWorkcenter",
+      "table": "account_analytic_account_mrp_workcenter_rel",
+      "prismaFile": "mrp_account/mrp_account.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["account_analytic_account_id", "mrp_workcenter_id"]
+    },
+    "account_journal@account_peppol": {
+      "prismaModel": "AccountJournalAccountPeppol",
+      "prismaFile": "account_peppol/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "account_journal",
+      "fields": {
+        "is_peppol_journal": "is_peppol_journal"
+      },
+      "columns": ["account_journal_id", "is_peppol_journal"]
+    },
+    "account_move@account_peppol": {
+      "prismaModel": "AccountMoveAccountPeppol",
+      "prismaFile": "account_peppol/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "account_move",
+      "fields": {
+        "peppol_message_uuid": "peppol_message_uuid",
+        "peppol_move_state": "peppol_move_state"
+      },
+      "columns": ["account_move_id", "peppol_message_uuid", "peppol_move_state"]
+    },
+    "account_move_line@stock_landed_costs": {
+      "prismaModel": "AccountMoveLineStockLandedCosts",
+      "prismaFile": "stock_landed_costs/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "account_move_line",
+      "fields": {
+        "is_landed_costs_line": "is_landed_costs_line"
+      },
+      "columns": ["account_move_line_id", "is_landed_costs_line"]
+    },
+    "mrp_bom@mrp_account": {
+      "prismaModel": "MrpBomMrpAccount",
+      "prismaFile": "mrp_account/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_bom",
+      "fields": {
+        "extra_cost": "extra_cost"
+      },
+      "columns": ["extra_cost", "mrp_bom_id"]
+    },
+    "mrp_bom@project_mrp": {
+      "prismaModel": "MrpBomProjectMrp",
+      "prismaFile": "project_mrp/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_bom",
+      "fields": {
+        "project_id": "project_id"
+      },
+      "columns": ["mrp_bom_id", "project_id"]
+    },
+    "mrp_bom_line@purchase_mrp": {
+      "prismaModel": "MrpBomLinePurchaseMrp",
+      "prismaFile": "purchase_mrp/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_bom_line",
+      "fields": {
+        "cost_share": "cost_share"
+      },
+      "columns": ["cost_share", "mrp_bom_line_id"]
+    },
+    "mrp_bom_subcontractor": {
+      "prismaModel": "MrpBomSubcontractor",
+      "table": "mrp_bom_subcontractor",
+      "prismaFile": "mrp_subcontracting/mrp_subcontracting.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["mrp_bom_id", "res_partner_id"]
+    },
+    "mrp_production@mrp_account": {
+      "prismaModel": "MrpProductionMrpAccount",
+      "prismaFile": "mrp_account/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_production",
+      "fields": {
+        "extra_cost": "extra_cost"
+      },
+      "columns": ["extra_cost", "mrp_production_id"]
+    },
+    "mrp_production@mrp_subcontracting": {
+      "prismaModel": "MrpProductionMrpSubcontracting",
+      "prismaFile": "mrp_subcontracting/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_production",
+      "fields": {
+        "subcontractor_id": "subcontractor_id"
+      },
+      "columns": ["mrp_production_id", "subcontractor_id"]
+    },
+    "mrp_production@mrp_subcontracting_purchase": {
+      "prismaModel": "MrpProductionMrpSubcontractingPurchase",
+      "prismaFile": "mrp_subcontracting_purchase/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_production",
+      "fields": {
+        "subcontract_extra_move_id": "subcontract_extra_move_id"
+      },
+      "columns": ["mrp_production_id", "subcontract_extra_move_id"]
+    },
+    "mrp_production@project_mrp": {
+      "prismaModel": "MrpProductionProjectMrp",
+      "prismaFile": "project_mrp/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_production",
+      "fields": {
+        "project_id": "project_id"
+      },
+      "columns": ["mrp_production_id", "project_id"]
+    },
+    "mrp_production_stock_landed_cost_rel": {
+      "prismaModel": "MrpProductionStockLandedCost",
+      "table": "mrp_production_stock_landed_cost_rel",
+      "prismaFile": "mrp_landed_costs/mrp_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["mrp_production_id", "stock_landed_cost_id"]
+    },
+    "mrp_workcenter@mrp_account": {
+      "prismaModel": "MrpWorkcenterMrpAccount",
+      "prismaFile": "mrp_account/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_workcenter",
+      "fields": {
+        "expense_account_id": "expense_account_id"
+      },
+      "columns": ["expense_account_id", "mrp_workcenter_id"]
+    },
+    "mrp_workcenter_productivity@mrp_account": {
+      "prismaModel": "MrpWorkcenterProductivityMrpAccount",
+      "prismaFile": "mrp_account/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "mrp_workcenter_productivity",
+      "fields": {
+        "account_move_line_id": "account_move_line_id"
+      },
+      "columns": ["account_move_line_id", "mrp_workcenter_productivity_id"]
+    },
+    "mrp_workorder_mo_analytic_rel": {
+      "prismaModel": "MrpWorkorderMoAnalytic",
+      "table": "mrp_workorder_mo_analytic_rel",
+      "prismaFile": "mrp_account/mrp_account.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["account_analytic_line_id", "mrp_workorder_id"]
+    },
+    "mrp_workorder_wc_analytic_rel": {
+      "prismaModel": "MrpWorkorderWcAnalytic",
+      "table": "mrp_workorder_wc_analytic_rel",
+      "prismaFile": "mrp_account/mrp_account.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["account_analytic_line_id", "mrp_workorder_id"]
+    },
+    "product_category@mrp_account": {
+      "prismaModel": "ProductCategoryMrpAccount",
+      "prismaFile": "mrp_account/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "product_category",
+      "fields": {
+        "property_stock_account_production_cost_id": "property_stock_account_production_cost_id"
+      },
+      "columns": ["product_category_id", "property_stock_account_production_cost_id"]
+    },
+    "product_product_product_template_rel": {
+      "prismaModel": "ProductProductProductTemplate",
+      "table": "product_product_product_template_rel",
+      "prismaFile": "stock_landed_costs/stock_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["product_product_id", "product_template_id"]
+    },
+    "product_product_stock_landed_cost_lines_rel": {
+      "prismaModel": "ProductProductStockLandedCostLines",
+      "table": "product_product_stock_landed_cost_lines_rel",
+      "prismaFile": "stock_landed_costs/stock_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["product_product_id", "stock_landed_cost_lines_id"]
+    },
+    "product_supplierinfo@purchase_requisition": {
+      "prismaModel": "ProductSupplierInfoPurchaseRequisition",
+      "prismaFile": "purchase_requisition/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "product_supplierinfo",
+      "fields": {
+        "purchase_requisition_line_id": "purchase_requisition_line_id"
+      },
+      "columns": ["product_supplier_info_id", "purchase_requisition_line_id"]
+    },
+    "product_template@stock_landed_costs": {
+      "prismaModel": "ProductTemplateStockLandedCosts",
+      "prismaFile": "stock_landed_costs/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "landed_cost_ok": "landed_cost_ok",
+        "split_method_landed_cost": "split_method_landed_cost"
+      },
+      "columns": ["landed_cost_ok", "product_template_id", "split_method_landed_cost"]
+    },
+    "purchase.order.group": {
+      "prismaModel": "PurchaseOrderGroup",
+      "table": "purchase_order_group",
+      "prismaFile": "purchase_alternative/purchase_alternative.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["created_at", "id", "updated_at"]
+    },
+    "purchase.requisition": {
+      "prismaModel": "PurchaseRequisition",
+      "table": "purchase_requisition",
+      "prismaFile": "purchase_requisition/purchase_requisition.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "date_end": "date_end",
+        "date_start": "date_start",
+        "description": "description",
+        "name": "name",
+        "reference": "reference",
+        "requisition_type": "requisition_type",
+        "state": "state",
+        "user_id": "user_id",
+        "vendor_id": "vendor_id"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "date_end",
+        "date_start",
+        "description",
+        "id",
+        "name",
+        "reference",
+        "requisition_type",
+        "state",
+        "updated_at",
+        "user_id",
+        "vendor_id"
+      ]
+    },
+    "purchase.requisition.line": {
+      "prismaModel": "PurchaseRequisitionLine",
+      "table": "purchase_requisition_line",
+      "prismaFile": "purchase_requisition/purchase_requisition.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "display_type": "display_type",
+        "name": "name",
+        "price_subtotal": "price_subtotal",
+        "price_unit": "price_unit",
+        "product_description_variants": "product_description_variants",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "requisition_id": "requisition_id",
+        "sequence": "sequence",
+        "uom_id": "uom_id",
+        "analytic_distribution": "analytic_distribution"
+      },
+      "columns": [
+        "analytic_distribution",
+        "company_id",
+        "created_at",
+        "display_type",
+        "id",
+        "name",
+        "price_subtotal",
+        "price_unit",
+        "product_description_variants",
+        "product_id",
+        "product_qty",
+        "requisition_id",
+        "sequence",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "purchase_order@project_purchase": {
+      "prismaModel": "PurchaseOrderProjectPurchase",
+      "prismaFile": "project_purchase/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_order",
+      "fields": {
+        "project_id": "project_id"
+      },
+      "columns": ["project_id", "purchase_order_id"]
+    },
+    "purchase_order@purchase_alternative": {
+      "prismaModel": "PurchaseOrderPurchaseAlternative",
+      "prismaFile": "purchase_alternative/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_order",
+      "fields": {
+        "purchase_group_id": "purchase_group_id"
+      },
+      "columns": ["purchase_group_id", "purchase_order_id"]
+    },
+    "purchase_order@purchase_requisition": {
+      "prismaModel": "PurchaseOrderPurchaseRequisition",
+      "prismaFile": "purchase_requisition/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_order",
+      "fields": {
+        "requisition_id": "requisition_id"
+      },
+      "columns": ["purchase_order_id", "requisition_id"]
+    },
+    "purchase_order@purchase_stock": {
+      "prismaModel": "PurchaseOrderPurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_order",
+      "fields": {
+        "date_promised": "date_promised",
+        "effective_date": "effective_date",
+        "picking_type_id": "picking_type_id"
+      },
+      "columns": ["date_promised", "effective_date", "picking_type_id", "purchase_order_id"]
+    },
+    "purchase_order_line@purchase_alternative": {
+      "prismaModel": "PurchaseOrderLinePurchaseAlternative",
+      "prismaFile": "purchase_alternative/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_order_line",
+      "fields": {
+        "price_total_cc": "price_total_cc"
+      },
+      "columns": ["price_total_cc", "purchase_order_line_id"]
+    },
+    "purchase_order_line@purchase_stock": {
+      "prismaModel": "PurchaseOrderLinePurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_order_line",
+      "fields": {
+        "date_promised": "date_promised",
+        "forecasted_location_id": "forecasted_location_id",
+        "orderpoint_id": "orderpoint_id",
+        "product_description_variants": "product_description_variants",
+        "propagate_cancel": "propagate_cancel"
+      },
+      "columns": [
+        "date_promised",
+        "forecasted_location_id",
+        "orderpoint_id",
+        "product_description_variants",
+        "propagate_cancel",
+        "purchase_order_line_id"
+      ]
+    },
+    "purchase_order_stock_picking_rel": {
+      "prismaModel": "PurchaseOrderStockPicking",
+      "table": "purchase_order_stock_picking_rel",
+      "prismaFile": "purchase_stock/purchase_stock.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["purchase_order_id", "stock_picking_id"]
+    },
+    "purchase_requisition@purchase_requisition_stock": {
+      "prismaModel": "PurchaseRequisitionPurchaseRequisitionStock",
+      "prismaFile": "purchase_requisition_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_requisition",
+      "fields": {
+        "picking_type_id": "picking_type_id",
+        "warehouse_id": "warehouse_id"
+      },
+      "columns": ["picking_type_id", "purchase_requisition_id", "warehouse_id"]
+    },
+    "purchase_requisition_line@purchase_requisition_stock": {
+      "prismaModel": "PurchaseRequisitionLinePurchaseRequisitionStock",
+      "prismaFile": "purchase_requisition_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "purchase_requisition_line",
+      "fields": {
+        "move_dest_id": "move_dest_id"
+      },
+      "columns": ["move_dest_id", "purchase_requisition_line_id"]
+    },
+    "res_company@account_payment_interco": {
+      "prismaModel": "CompanyAccountPaymentInterco",
+      "prismaFile": "account_payment_interco/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "account_interco_clearing_journal_id": "account_interco_clearing_journal_id",
+        "account_interco_payable_id": "account_interco_payable_id",
+        "account_interco_receivable_id": "account_interco_receivable_id"
+      },
+      "columns": [
+        "account_interco_clearing_journal_id",
+        "account_interco_payable_id",
+        "account_interco_receivable_id",
+        "company_id"
+      ]
+    },
+    "res_company@account_peppol": {
+      "prismaModel": "CompanyAccountPeppol",
+      "prismaFile": "account_peppol/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "account_peppol_contact_email": "account_peppol_contact_email",
+        "account_peppol_migration_key": "account_peppol_migration_key",
+        "account_peppol_phone_number": "account_peppol_phone_number",
+        "account_peppol_proxy_state": "account_peppol_proxy_state",
+        "peppol_external_provider": "peppol_external_provider",
+        "peppol_metadata": "peppol_metadata",
+        "peppol_metadata_updated_at": "peppol_metadata_updated_at",
+        "peppol_purchase_journal_id": "peppol_purchase_journal_id"
+      },
+      "columns": [
+        "account_peppol_contact_email",
+        "account_peppol_migration_key",
+        "account_peppol_phone_number",
+        "account_peppol_proxy_state",
+        "company_id",
+        "peppol_external_provider",
+        "peppol_metadata",
+        "peppol_metadata_updated_at",
+        "peppol_purchase_journal_id"
+      ]
+    },
+    "res_company@mrp_subcontracting": {
+      "prismaModel": "CompanyMrpSubcontracting",
+      "prismaFile": "mrp_subcontracting/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "subcontracting_location_id": "subcontracting_location_id"
+      },
+      "columns": ["company_id", "subcontracting_location_id"]
+    },
+    "res_company@mrp_subcontracting_dropshipping": {
+      "prismaModel": "CompanyMrpSubcontractingDropshipping",
+      "prismaFile": "mrp_subcontracting_dropshipping/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "dropship_subcontractor_pick_type_id": "dropship_subcontractor_pick_type_id"
+      },
+      "columns": ["company_id", "dropship_subcontractor_pick_type_id"]
+    },
+    "res_company@purchase_stock": {
+      "prismaModel": "CompanyPurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "days_to_purchase": "days_to_purchase"
+      },
+      "columns": ["company_id", "days_to_purchase"]
+    },
+    "res_company@stock_landed_costs": {
+      "prismaModel": "CompanyStockLandedCosts",
+      "prismaFile": "stock_landed_costs/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "lc_journal_id": "lc_journal_id"
+      },
+      "columns": ["company_id", "lc_journal_id"]
+    },
+    "res_partner@account_peppol": {
+      "prismaModel": "PartnerAccountPeppol",
+      "prismaFile": "account_peppol/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "invoice_sending_method": "invoice_sending_method",
+        "peppol_supported_documents": "peppol_supported_documents",
+        "peppol_verification_state": "peppol_verification_state",
+        "routing_scheme": "routing_scheme"
+      },
+      "columns": [
+        "invoice_sending_method",
+        "partner_id",
+        "peppol_supported_documents",
+        "peppol_verification_state",
+        "routing_scheme"
+      ]
+    },
+    "res_partner@mrp_subcontracting": {
+      "prismaModel": "PartnerMrpSubcontracting",
+      "prismaFile": "mrp_subcontracting/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "property_stock_subcontractor": "property_stock_subcontractor"
+      },
+      "columns": ["partner_id", "property_stock_subcontractor"]
+    },
+    "res_partner@purchase_stock": {
+      "prismaModel": "PartnerPurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "group_on": "group_on",
+        "group_rfq": "group_rfq",
+        "suggest_based_on": "suggest_based_on",
+        "suggest_days": "suggest_days",
+        "suggest_percent": "suggest_percent"
+      },
+      "columns": [
+        "group_on",
+        "group_rfq",
+        "partner_id",
+        "suggest_based_on",
+        "suggest_days",
+        "suggest_percent"
+      ]
+    },
+    "stock.landed.cost": {
+      "prismaModel": "StockLandedCost",
+      "table": "stock_landed_cost",
+      "prismaFile": "stock_landed_costs/stock_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "account_journal_id": "account_journal_id",
+        "account_move_id": "account_move_id",
+        "amount_total": "amount_total",
+        "company_id": "company_id",
+        "date": "date",
+        "description": "description",
+        "name": "name",
+        "state": "state",
+        "target_model": "target_model",
+        "vendor_bill_id": "vendor_bill_id"
+      },
+      "columns": [
+        "account_journal_id",
+        "account_move_id",
+        "amount_total",
+        "company_id",
+        "created_at",
+        "date",
+        "description",
+        "id",
+        "name",
+        "state",
+        "target_model",
+        "updated_at",
+        "vendor_bill_id"
+      ]
+    },
+    "stock.landed.cost.lines": {
+      "prismaModel": "StockLandedCostLines",
+      "table": "stock_landed_cost_lines",
+      "prismaFile": "stock_landed_costs/stock_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "account_id": "account_id",
+        "cost_id": "cost_id",
+        "name": "name",
+        "price_unit": "price_unit",
+        "product_id": "product_id",
+        "split_method": "split_method"
+      },
+      "columns": [
+        "account_id",
+        "cost_id",
+        "created_at",
+        "id",
+        "name",
+        "price_unit",
+        "product_id",
+        "split_method",
+        "updated_at"
+      ]
+    },
+    "stock.valuation.adjustment.lines": {
+      "prismaModel": "StockValuationAdjustmentLines",
+      "table": "stock_valuation_adjustment_lines",
+      "prismaFile": "stock_landed_costs/stock_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {
+        "additional_landed_cost": "additional_landed_cost",
+        "cost_id": "cost_id",
+        "cost_line_id": "cost_line_id",
+        "final_cost": "final_cost",
+        "former_cost": "former_cost",
+        "move_id": "move_id",
+        "name": "name",
+        "product_id": "product_id",
+        "quantity": "quantity",
+        "volume": "volume",
+        "weight": "weight"
+      },
+      "columns": [
+        "additional_landed_cost",
+        "cost_id",
+        "cost_line_id",
+        "created_at",
+        "final_cost",
+        "former_cost",
+        "id",
+        "move_id",
+        "name",
+        "product_id",
+        "quantity",
+        "updated_at",
+        "volume",
+        "weight"
+      ]
+    },
+    "stock_landed_cost_stock_picking_rel": {
+      "prismaModel": "StockLandedCostStockPicking",
+      "table": "stock_landed_cost_stock_picking_rel",
+      "prismaFile": "stock_landed_costs/stock_landed_costs.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["stock_landed_cost_id", "stock_picking_id"]
+    },
+    "stock_move@mrp_subcontracting": {
+      "prismaModel": "StockMoveMrpSubcontracting",
+      "prismaFile": "mrp_subcontracting/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "is_subcontract": "is_subcontract"
+      },
+      "columns": ["is_subcontract", "stock_move_id"]
+    },
+    "stock_move@purchase_stock": {
+      "prismaModel": "StockMovePurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "purchase_line_id": "purchase_line_id"
+      },
+      "columns": ["purchase_line_id", "stock_move_id"]
+    },
+    "stock_move_created_purchase_line_rel": {
+      "prismaModel": "StockMoveCreatedPurchaseLine",
+      "table": "stock_move_created_purchase_line_rel",
+      "prismaFile": "purchase_stock/purchase_stock.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["created_purchase_line_id", "move_id"]
+    },
+    "stock_picking_type@project_stock_account": {
+      "prismaModel": "StockPickingTypeProjectStockAccount",
+      "prismaFile": "project_stock_account/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_picking_type",
+      "fields": {
+        "analytic_costs": "analytic_costs"
+      },
+      "columns": ["analytic_costs", "stock_picking_type_id"]
+    },
+    "stock_reference_purchase_rel": {
+      "prismaModel": "StockReferencePurchase",
+      "table": "stock_reference_purchase_rel",
+      "prismaFile": "purchase_stock/purchase_stock.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["purchase_id", "reference_id"]
+    },
+    "stock_warehouse@mrp_subcontracting": {
+      "prismaModel": "StockWarehouseMrpSubcontracting",
+      "prismaFile": "mrp_subcontracting/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_warehouse",
+      "fields": {
+        "subcontracting_mto_pull_id": "subcontracting_mto_pull_id",
+        "subcontracting_pull_id": "subcontracting_pull_id",
+        "subcontracting_resupply_type_id": "subcontracting_resupply_type_id",
+        "subcontracting_route_id": "subcontracting_route_id",
+        "subcontracting_to_resupply": "subcontracting_to_resupply",
+        "subcontracting_type_id": "subcontracting_type_id"
+      },
+      "columns": [
+        "stock_warehouse_id",
+        "subcontracting_mto_pull_id",
+        "subcontracting_pull_id",
+        "subcontracting_resupply_type_id",
+        "subcontracting_route_id",
+        "subcontracting_to_resupply",
+        "subcontracting_type_id"
+      ]
+    },
+    "stock_warehouse@mrp_subcontracting_dropshipping": {
+      "prismaModel": "StockWarehouseMrpSubcontractingDropshipping",
+      "prismaFile": "mrp_subcontracting_dropshipping/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_warehouse",
+      "fields": {
+        "subcontracting_dropshipping_pull_id": "subcontracting_dropshipping_pull_id"
+      },
+      "columns": ["stock_warehouse_id", "subcontracting_dropshipping_pull_id"]
+    },
+    "stock_warehouse@purchase_stock": {
+      "prismaModel": "StockWarehousePurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_warehouse",
+      "fields": {
+        "buy_pull_id": "buy_pull_id"
+      },
+      "columns": ["buy_pull_id", "stock_warehouse_id"]
+    },
+    "stock_warehouse_orderpoint@purchase_stock": {
+      "prismaModel": "StockWarehouseOrderpointPurchaseStock",
+      "prismaFile": "purchase_stock/sidecars.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "sidecarOf": "stock_warehouse_orderpoint",
+      "fields": {
+        "supplier_id": "supplier_id"
+      },
+      "columns": ["stock_warehouse_orderpoint_id", "supplier_id"]
+    },
+    "wip_move_production_rel": {
+      "prismaModel": "WipMoveProduction",
+      "table": "wip_move_production_rel",
+      "prismaFile": "mrp_account/mrp_account.prisma",
+      "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
+      "fields": {},
+      "columns": ["move_id", "production_id"]
     }
   }
 }

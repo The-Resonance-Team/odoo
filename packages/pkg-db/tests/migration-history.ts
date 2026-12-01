@@ -1,8 +1,9 @@
 import { expect } from 'bun:test';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { MIGRATIONS_TIER_10_UP } from './migration-history-tier10';
 
-export const EXPECTED_MIGRATIONS = [
+const MIGRATIONS_TIER_0_TO_9 = [
   '20261128063000_init',
   '20261128070000_foundation',
   '20261128120000_partner_classification',
@@ -248,6 +249,9 @@ export const EXPECTED_MIGRATIONS = [
   't09_website_partner__partner_sidecars',
   't09_website_project__project_sidecars',
 ] as const;
+
+// Tier 10 and above (stack part 2, slices S14 and later) is pinned in its own file to stay under the line limit.
+export const EXPECTED_MIGRATIONS = [...MIGRATIONS_TIER_0_TO_9, ...MIGRATIONS_TIER_10_UP] as const;
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 

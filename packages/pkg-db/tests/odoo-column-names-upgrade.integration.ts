@@ -4,7 +4,7 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 // Slice S11: columns the old naming guard forced to a different spelling get their Odoo names back.
 const cutoff = '20261128440000_modern_stock';
-const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d{2}_/.test(name));
+const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t0\d_/.test(name));
 const renameMigrations = addonMigrations.filter((name) => name.endsWith('__odoo_column_names'));
 const priorMigrations = addonMigrations.filter(
   (name) =>

@@ -1,0 +1,9 @@
+// Sidecar for `mrp_production` columns declared by addon `mrp_subcontracting_purchase` (ADR 0006).
+model MrpProductionMrpSubcontractingPurchase {
+  mrpProductionId        BigInt        @id @map("mrp_production_id")
+  mrpProduction          MrpProduction @relation(fields: [mrpProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subcontractExtraMoveId BigInt?       @map("subcontract_extra_move_id")
+  subcontractExtraMove   AccountMove?  @relation(fields: [subcontractExtraMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([subcontractExtraMoveId])
+}

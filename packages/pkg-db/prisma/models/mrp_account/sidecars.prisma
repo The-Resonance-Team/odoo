@@ -1,0 +1,40 @@
+// Sidecar for `mrp_bom` columns declared by addon `mrp_account` (ADR 0006).
+model MrpBomMrpAccount {
+  mrpBomId  BigInt   @id @map("mrp_bom_id")
+  mrpBom    MrpBom   @relation(fields: [mrpBomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  extraCost Decimal? @db.Decimal @map("extra_cost")
+}
+
+// Sidecar for `mrp_production` columns declared by addon `mrp_account` (ADR 0006).
+model MrpProductionMrpAccount {
+  mrpProductionId BigInt        @id @map("mrp_production_id")
+  mrpProduction   MrpProduction @relation(fields: [mrpProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  extraCost       Float?        @map("extra_cost")
+}
+
+// Sidecar for `mrp_workcenter` columns declared by addon `mrp_account` (ADR 0006).
+model MrpWorkcenterMrpAccount {
+  mrpWorkcenterId  BigInt          @id @map("mrp_workcenter_id")
+  mrpWorkcenter    MrpWorkcenter   @relation(fields: [mrpWorkcenterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  expenseAccountId BigInt?         @map("expense_account_id")
+  expenseAccount   AccountAccount? @relation(fields: [expenseAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([expenseAccountId])
+}
+
+// Sidecar for `mrp_workcenter_productivity` columns declared by addon `mrp_account` (ADR 0006).
+model MrpWorkcenterProductivityMrpAccount {
+  mrpWorkcenterProductivityId BigInt                    @id @map("mrp_workcenter_productivity_id")
+  mrpWorkcenterProductivity   MrpWorkcenterProductivity @relation(fields: [mrpWorkcenterProductivityId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountMoveLineId           BigInt?                   @map("account_move_line_id")
+  accountMoveLine             AccountMoveLine?          @relation(fields: [accountMoveLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([accountMoveLineId])
+}
+
+// Sidecar for `product_category` columns declared by addon `mrp_account` (ADR 0006).
+model ProductCategoryMrpAccount {
+  productCategoryId                    BigInt          @id @map("product_category_id")
+  productCategory                      ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyStockAccountProductionCostId Json?           @map("property_stock_account_production_cost_id")
+}

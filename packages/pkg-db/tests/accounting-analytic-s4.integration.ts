@@ -43,7 +43,8 @@ const fkDependents = [
   'product_taxes_rel',
   'product_supplier_taxes_rel',
 ];
-const deferred = ['account_peppol_clarification', 'account_peppol_response'];
+// The tier 10 `account_peppol` tables are ported by slice S14 (purchase-mrp-stock-accounting-s14.integration.ts).
+const deferred: string[] = [];
 
 test('slice S4 table counts match the storage map', () => {
   expect(idTables.length).toBe(34);

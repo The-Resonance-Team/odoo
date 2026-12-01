@@ -1,0 +1,35 @@
+// Odoo relation table `purchase_order_stock_picking_rel` (purchase_order_id -> purchase.order, stock_picking_id -> stock.picking).
+model PurchaseOrderStockPicking {
+  purchaseOrderId BigInt        @map("purchase_order_id")
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockPickingId  BigInt        @map("stock_picking_id")
+  stockPicking    StockPicking  @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([purchaseOrderId, stockPickingId])
+  @@index([stockPickingId, purchaseOrderId])
+  @@map("purchase_order_stock_picking_rel")
+}
+
+// Odoo relation table `stock_move_created_purchase_line_rel` (move_id -> stock.move, created_purchase_line_id -> purchase.order.line).
+model StockMoveCreatedPurchaseLine {
+  createdPurchaseLineId BigInt            @map("created_purchase_line_id")
+  createdPurchaseLine   PurchaseOrderLine @relation(fields: [createdPurchaseLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moveId                BigInt            @map("move_id")
+  move                  StockMove         @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([createdPurchaseLineId, moveId])
+  @@index([moveId, createdPurchaseLineId])
+  @@map("stock_move_created_purchase_line_rel")
+}
+
+// Odoo relation table `stock_reference_purchase_rel` (reference_id -> stock.reference, purchase_id -> purchase.order).
+model StockReferencePurchase {
+  purchaseId  BigInt         @map("purchase_id")
+  purchase    PurchaseOrder  @relation(fields: [purchaseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  referenceId BigInt         @map("reference_id")
+  reference   StockReference @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([purchaseId, referenceId])
+  @@index([referenceId, purchaseId])
+  @@map("stock_reference_purchase_rel")
+}

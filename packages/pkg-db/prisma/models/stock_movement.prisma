@@ -95,6 +95,13 @@ model StockPickingType {
   dockLocationStockPickingTypes DockLocationStockPickingType[]
   stockPickingTypeStockFleet StockPickingTypeStockFleet?
 
+  companyMrpSubcontractingDropshippings CompanyMrpSubcontractingDropshipping[]
+  purchaseOrderPurchaseStocks PurchaseOrderPurchaseStock[]
+  stockWarehouseMrpSubcontractingSubcontractingResupplyTypes StockWarehouseMrpSubcontracting[] @relation("StockWarehouseMrpSubcontracting_subcontractingResupplyTypeId")
+  stockWarehouseMrpSubcontractingSubcontractingTypes StockWarehouseMrpSubcontracting[] @relation("StockWarehouseMrpSubcontracting_subcontractingTypeId")
+  stockPickingTypeProjectStockAccount StockPickingTypeProjectStockAccount?
+  purchaseRequisitionPurchaseRequisitionStocks PurchaseRequisitionPurchaseRequisitionStock[]
+
   @@index([companyId], map: "stock_picking_type__company_id_index")
   @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
   @@index([defaultLocationSrcId])
@@ -153,6 +160,9 @@ model StockPicking {
   stockPackageHistoryStockPickings StockPackageHistoryStockPicking[]
 
   stockPickingProjectStock StockPickingProjectStock?
+
+  purchaseOrderStockPickings PurchaseOrderStockPicking[]
+  stockLandedCostStockPickings StockLandedCostStockPicking[]
 
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
@@ -246,6 +256,12 @@ model StockMove {
   accountMoveLineStockAccounts AccountMoveLineStockAccount[]
   stockMoveStockAccount StockMoveStockAccount?
   stockMoveMrp StockMoveMrp?
+
+  stockValuationAdjustmentLineses StockValuationAdjustmentLines[]
+  stockMoveCreatedPurchaseLines StockMoveCreatedPurchaseLine[]
+  stockMovePurchaseStock StockMovePurchaseStock?
+  stockMoveMrpSubcontracting StockMoveMrpSubcontracting?
+  purchaseRequisitionLinePurchaseRequisitionStocks PurchaseRequisitionLinePurchaseRequisitionStock[]
 
   @@index([companyId], map: "stock_move__company_id_index")
   @@index([date], map: "stock_move__date_index")

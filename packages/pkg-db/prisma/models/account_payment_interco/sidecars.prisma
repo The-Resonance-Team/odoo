@@ -1,0 +1,15 @@
+// Sidecar for `res_company` columns declared by addon `account_payment_interco` (ADR 0006).
+model CompanyAccountPaymentInterco {
+  companyId                       BigInt          @id @map("company_id")
+  company                         Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountIntercoClearingJournalId BigInt?         @map("account_interco_clearing_journal_id")
+  accountIntercoClearingJournal   AccountJournal? @relation(fields: [accountIntercoClearingJournalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountIntercoPayableId         BigInt?         @map("account_interco_payable_id")
+  accountIntercoPayable           AccountAccount? @relation("CompanyAccountPaymentInterco_accountIntercoPayableId", fields: [accountIntercoPayableId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountIntercoReceivableId      BigInt?         @map("account_interco_receivable_id")
+  accountIntercoReceivable        AccountAccount? @relation("CompanyAccountPaymentInterco_accountIntercoReceivableId", fields: [accountIntercoReceivableId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([accountIntercoClearingJournalId])
+  @@index([accountIntercoPayableId])
+  @@index([accountIntercoReceivableId])
+}

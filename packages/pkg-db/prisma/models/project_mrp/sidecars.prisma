@@ -1,0 +1,19 @@
+// Sidecar for `mrp_bom` columns declared by addon `project_mrp` (ADR 0006).
+model MrpBomProjectMrp {
+  mrpBomId  BigInt          @id @map("mrp_bom_id")
+  mrpBom    MrpBom          @relation(fields: [mrpBomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  projectId BigInt?         @map("project_id")
+  project   ProjectProject? @relation(fields: [projectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([projectId])
+}
+
+// Sidecar for `mrp_production` columns declared by addon `project_mrp` (ADR 0006).
+model MrpProductionProjectMrp {
+  mrpProductionId BigInt          @id @map("mrp_production_id")
+  mrpProduction   MrpProduction   @relation(fields: [mrpProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  projectId       BigInt?         @map("project_id")
+  project         ProjectProject? @relation(fields: [projectId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([projectId])
+}

@@ -1,0 +1,76 @@
+// Sidecar for `res_company` columns declared by addon `purchase_stock` (ADR 0006).
+model CompanyPurchaseStock {
+  companyId      BigInt  @id @map("company_id")
+  company        Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  daysToPurchase Int?    @map("days_to_purchase")
+}
+
+// Sidecar for `res_partner` columns declared by addon `purchase_stock` (ADR 0006).
+model PartnerPurchaseStock {
+  partnerId      BigInt  @id @map("partner_id")
+  partner        Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  groupOn        String  @map("group_on") // closed selection, CHECK in the migration
+  groupRfq       String  @map("group_rfq") // closed selection, CHECK in the migration
+  suggestBasedOn String? @map("suggest_based_on")
+  suggestDays    Int?    @map("suggest_days")
+  suggestPercent Int?    @map("suggest_percent")
+}
+
+// Sidecar for `purchase_order` columns declared by addon `purchase_stock` (ADR 0006).
+model PurchaseOrderPurchaseStock {
+  purchaseOrderId BigInt           @id @map("purchase_order_id")
+  purchaseOrder   PurchaseOrder    @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  datePromised    DateTime?        @db.Timestamptz(6) @map("date_promised")
+  effectiveDate   DateTime?        @db.Timestamptz(6) @map("effective_date")
+  pickingTypeId   BigInt           @map("picking_type_id")
+  pickingType     StockPickingType @relation(fields: [pickingTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([datePromised])
+  @@index([pickingTypeId])
+}
+
+// Sidecar for `purchase_order_line` columns declared by addon `purchase_stock` (ADR 0006).
+model PurchaseOrderLinePurchaseStock {
+  purchaseOrderLineId        BigInt                    @id @map("purchase_order_line_id")
+  purchaseOrderLine          PurchaseOrderLine         @relation(fields: [purchaseOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  datePromised               DateTime?                 @db.Timestamptz(6) @map("date_promised")
+  forecastedLocationId       BigInt?                   @map("forecasted_location_id")
+  forecastedLocation         StockLocation?            @relation(fields: [forecastedLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderpointId               BigInt?                   @map("orderpoint_id")
+  orderpoint                 StockWarehouseOrderpoint? @relation(fields: [orderpointId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productDescriptionVariants String?                   @map("product_description_variants")
+  propagateCancel            Boolean?                  @map("propagate_cancel")
+
+  @@index([forecastedLocationId])
+  @@index([orderpointId])
+}
+
+// Sidecar for `stock_move` columns declared by addon `purchase_stock` (ADR 0006).
+model StockMovePurchaseStock {
+  stockMoveId    BigInt             @id @map("stock_move_id")
+  stockMove      StockMove          @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  purchaseLineId BigInt?            @map("purchase_line_id")
+  purchaseLine   PurchaseOrderLine? @relation(fields: [purchaseLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([purchaseLineId])
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `purchase_stock` (ADR 0006).
+model StockWarehousePurchaseStock {
+  stockWarehouseId BigInt         @id @map("stock_warehouse_id")
+  stockWarehouse   StockWarehouse @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  buyPullId        BigInt?        @map("buy_pull_id")
+  buyPull          StockRule?     @relation(fields: [buyPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([buyPullId])
+}
+
+// Sidecar for `stock_warehouse_orderpoint` columns declared by addon `purchase_stock` (ADR 0006).
+model StockWarehouseOrderpointPurchaseStock {
+  stockWarehouseOrderpointId BigInt                   @id @map("stock_warehouse_orderpoint_id")
+  stockWarehouseOrderpoint   StockWarehouseOrderpoint @relation(fields: [stockWarehouseOrderpointId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  supplierId                 BigInt?                  @map("supplier_id")
+  supplier                   ProductSupplierInfo?     @relation(fields: [supplierId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([supplierId])
+}

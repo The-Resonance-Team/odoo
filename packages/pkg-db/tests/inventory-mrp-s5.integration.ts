@@ -24,35 +24,15 @@ const pascal = (name: string) =>
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
-const deferred = [
-  'account_analytic_account_mrp_bom_rel',
-  'account_analytic_account_mrp_production_rel',
-  'account_analytic_account_mrp_workcenter_rel',
-  'mrp_bom_subcontractor',
-  'mrp_production_stock_landed_cost_rel',
-  'mrp_workorder_mo_analytic_rel',
-  'mrp_workorder_wc_analytic_rel',
-  'product_product_product_template_rel',
-  'product_product_stock_landed_cost_lines_rel',
-  'purchase_order_group',
-  'purchase_order_stock_picking_rel',
-  'purchase_requisition',
-  'purchase_requisition_line',
-  'stock_landed_cost',
-  'stock_landed_cost_lines',
-  'stock_landed_cost_stock_picking_rel',
-  'stock_move_created_purchase_line_rel',
-  'stock_reference_purchase_rel',
-  'stock_valuation_adjustment_lines',
-  'wip_move_production_rel',
-];
+// The 20 tier 10 and above tables that S5 deferred are ported by slice S14 (purchase-mrp-stock-accounting-s14.integration.ts).
+const deferred: string[] = [];
 const fkDependents = ['account_tax_purchase_order_line_rel'];
 
 test('slice S5 table counts match the storage map', () => {
   expect(idTables.length).toBe(32);
   expect(linkTables.length).toBe(33);
   expect(sidecars.length).toBe(33);
-  expect(deferred.length + fkDependents.length).toBe(21);
+  expect(deferred.length + fkDependents.length).toBe(1);
 });
 
 test('slice S5 tables exist, ids are identity and no timestamp is naive', async () => {

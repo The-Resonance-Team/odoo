@@ -64,6 +64,9 @@ model HrResumeLine {
   createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
   updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
 
+  hrResumeLineHrSkillsEvent HrResumeLineHrSkillsEvent?
+  hrResumeLineHrSkillsSurvey HrResumeLineHrSkillsSurvey?
+
   @@index([employeeId])
   @@index([lineTypeId])
   @@index([departmentId])
@@ -97,6 +100,9 @@ model HrSkill {
   hrEmployeeHrSkills HrEmployeeHrSkill[]
   hrJobHrSkills      HrJobHrSkill[]
 
+  hrApplicantSkills HrApplicantSkill[]
+  hrApplicantHrSkills HrApplicantHrSkill[]
+
   @@index([skillTypeId])
 }
 
@@ -113,6 +119,8 @@ model HrSkillLevel {
 
   hrEmployeeSkills HrEmployeeSkill[]
   hrJobSkills      HrJobSkill[]
+
+  hrApplicantSkills HrApplicantSkill[]
 
   @@index([skillTypeId])
 }
@@ -133,6 +141,8 @@ model HrSkillType {
   hrJobSkills      HrJobSkill[]
   hrSkills         HrSkill[]
   hrSkillLevels    HrSkillLevel[]
+
+  hrApplicantSkills HrApplicantSkill[]
 }
 
 // Odoo relation table `hr_employee_hr_skill_rel` (hr_employee_id -> hr.employee, hr_skill_id -> hr.skill).

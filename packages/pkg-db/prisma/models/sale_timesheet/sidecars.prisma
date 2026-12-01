@@ -1,0 +1,40 @@
+// Sidecar for `account_analytic_line` columns declared by addon `sale_timesheet` (ADR 0006).
+model AccountAnalyticLineSaleTimesheet {
+  accountAnalyticLineId BigInt              @id @map("account_analytic_line_id")
+  accountAnalyticLine   AccountAnalyticLine @relation(fields: [accountAnalyticLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isSoLineEdited        Boolean?            @map("is_so_line_edited")
+  productId             BigInt?             @map("product_id")
+  product               ProductVariant?     @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([productId])
+}
+
+// Sidecar for `product_template` columns declared by addon `sale_timesheet` (ADR 0006).
+model ProductTemplateSaleTimesheet {
+  productTemplateId      BigInt          @id @map("product_template_id")
+  productTemplate        ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  projectId              Json?           @map("project_id")
+  projectTemplateId      Json?           @map("project_template_id")
+  serviceType            String?         @map("service_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  serviceUpsellThreshold Float?          @map("service_upsell_threshold")
+}
+
+// Sidecar for `project_project` columns declared by addon `sale_timesheet` (ADR 0006).
+model ProjectProjectSaleTimesheet {
+  projectProjectId   BigInt          @id @map("project_project_id")
+  projectProject     ProjectProject  @relation(fields: [projectProjectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allocatedHours     Float?          @map("allocated_hours")
+  billingType        String          @map("billing_type") // closed selection, CHECK in the migration
+  timesheetProductId BigInt?         @map("timesheet_product_id")
+  timesheetProduct   ProductVariant? @relation(fields: [timesheetProductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([timesheetProductId])
+}
+
+// Sidecar for `sale_order_line` columns declared by addon `sale_timesheet` (ADR 0006).
+model SaleOrderLineSaleTimesheet {
+  saleOrderLineId           BigInt        @id @map("sale_order_line_id")
+  saleOrderLine             SaleOrderLine @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hasDisplayedWarningUpsell Boolean?      @map("has_displayed_warning_upsell")
+  remainingHours            Float?        @map("remaining_hours")
+}

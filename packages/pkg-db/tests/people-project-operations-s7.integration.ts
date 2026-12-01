@@ -26,23 +26,11 @@ const pascal = (name: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 const deferred = [
-  'hr_applicant_hr_skill_rel',
-  'hr_applicant_skill',
-  'hr_attendance',
-  'hr_department_hr_leave_mandatory_day_rel',
   'hr_employee_pos_session_rel',
-  'hr_job_hr_leave_mandatory_day_rel',
-  'hr_leave',
-  'hr_leave_accrual_level',
-  'hr_leave_accrual_plan',
-  'hr_leave_allocation',
-  'hr_leave_mandatory_day',
-  'hr_time_rule_allocation_log',
   'pos_hr_cashier_employee_hr_employee',
   'pos_hr_manager_employee_hr_employee',
   'pos_hr_restrictive_employee_hr_employee',
   'pos_hr_supervised_employee_hr_employee',
-  'project_sale_line_employee_map',
 ];
 const fkDependents = ['expense_tax'];
 const notInCapture = ['hr_employee_category_res_users_rel', 'res_partner_bank_res_users_rel'];
@@ -51,7 +39,7 @@ test('slice S7 table counts match the storage map', () => {
   expect(idTables.length).toBe(71);
   expect(linkTables.length).toBe(38);
   expect(sidecars.length).toBe(42);
-  expect(deferred.length + fkDependents.length + notInCapture.length).toBe(20);
+  expect(deferred.length + fkDependents.length + notInCapture.length).toBe(8);
 });
 
 test('slice S7 tables exist, ids are identity and no timestamp is naive', async () => {

@@ -166,6 +166,8 @@ model ProductTemplate {
 
   productTemplateSaleGelato ProductTemplateSaleGelato?
 
+  productTemplateSaleTimesheet ProductTemplateSaleTimesheet?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -259,6 +261,9 @@ model ProductVariant {
   repairServiceLines RepairServiceLine[]
   productVariantStockDelivery ProductVariantStockDelivery?
   productVariantSaleGelato ProductVariantSaleGelato?
+
+  accountAnalyticLineSaleTimesheets AccountAnalyticLineSaleTimesheet[]
+  projectProjectSaleTimesheets ProjectProjectSaleTimesheet[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

@@ -19,6 +19,10 @@ model AccountAnalyticAccount {
 
   projectProjects ProjectProject[]
 
+  accountAnalyticAccountMrpBoms AccountAnalyticAccountMrpBom[]
+  accountAnalyticAccountMrpProductions AccountAnalyticAccountMrpProduction[]
+  accountAnalyticAccountMrpWorkcenters AccountAnalyticAccountMrpWorkcenter[]
+
   @@index([code])
   @@index([companyId])
   @@index([partnerId])
@@ -93,6 +97,9 @@ model AccountAnalyticLine {
   accountAnalyticLineStockMoves AccountAnalyticLineStockMove[]
 
   accountAnalyticLineHrTimesheet AccountAnalyticLineHrTimesheet?
+
+  mrpWorkorderMoAnalytics MrpWorkorderMoAnalytic[]
+  mrpWorkorderWcAnalytics MrpWorkorderWcAnalytic[]
 
   @@index([companyId])
   @@index([currencyId])

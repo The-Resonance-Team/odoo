@@ -1,0 +1,24 @@
+// Sidecar for `res_company` columns declared by addon `stock_landed_costs` (ADR 0006).
+model CompanyStockLandedCosts {
+  companyId   BigInt          @id @map("company_id")
+  company     Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lcJournalId BigInt?         @map("lc_journal_id")
+  lcJournal   AccountJournal? @relation(fields: [lcJournalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([lcJournalId])
+}
+
+// Sidecar for `account_move_line` columns declared by addon `stock_landed_costs` (ADR 0006).
+model AccountMoveLineStockLandedCosts {
+  accountMoveLineId BigInt          @id @map("account_move_line_id")
+  accountMoveLine   AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isLandedCostsLine Boolean?        @map("is_landed_costs_line")
+}
+
+// Sidecar for `product_template` columns declared by addon `stock_landed_costs` (ADR 0006).
+model ProductTemplateStockLandedCosts {
+  productTemplateId     BigInt          @id @map("product_template_id")
+  productTemplate       ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  landedCostOk          Boolean?        @map("landed_cost_ok")
+  splitMethodLandedCost String?         @map("split_method_landed_cost") // open selection (extended by selection_add, or values built in code): no CHECK
+}

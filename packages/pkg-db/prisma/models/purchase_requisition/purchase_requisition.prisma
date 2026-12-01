@@ -1,0 +1,64 @@
+// `purchase.requisition` (table `purchase_requisition`).
+model PurchaseRequisition {
+  id                                          BigInt                                       @id @default(autoincrement())
+  active                                      Boolean?
+  companyId                                   BigInt                                       @map("company_id")
+  company                                     Company                                      @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                                  BigInt                                       @map("currency_id")
+  currency                                    Currency                                     @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  dateEnd                                     DateTime?                                    @db.Date @map("date_end")
+  dateStart                                   DateTime?                                    @db.Date @map("date_start")
+  description                                 String?
+  name                                        String
+  reference                                   String?
+  requisitionType                             String                                       @map("requisition_type") // closed selection, CHECK in the migration
+  state                                       String                                        // closed selection, CHECK in the migration
+  userId                                      BigInt?                                      @map("user_id")
+  user                                        User?                                        @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  vendorId                                    BigInt?                                      @map("vendor_id")
+  vendor                                      Partner?                                     @relation(fields: [vendorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                                   DateTime?                                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                                   DateTime?                                    @map("updated_at") @db.Timestamptz(6)
+
+  purchaseRequisitionLines                    PurchaseRequisitionLine[]
+  purchaseOrderPurchaseRequisitions           PurchaseOrderPurchaseRequisition[]
+  purchaseRequisitionPurchaseRequisitionStock PurchaseRequisitionPurchaseRequisitionStock?
+
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([userId])
+  @@index([vendorId])
+  @@map("purchase_requisition")
+}
+
+// `purchase.requisition.line` (table `purchase_requisition_line`).
+model PurchaseRequisitionLine {
+  id                                              BigInt                                           @id @default(autoincrement())
+  companyId                                       BigInt?                                          @map("company_id")
+  company                                         Company?                                         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  displayType                                     String?                                          @map("display_type") // closed selection, CHECK in the migration
+  name                                            String?
+  priceSubtotal                                   Decimal?                                         @db.Decimal @map("price_subtotal")
+  priceUnit                                       Decimal?                                         @db.Decimal @map("price_unit")
+  productDescriptionVariants                      String?                                          @map("product_description_variants")
+  productId                                       BigInt?                                          @map("product_id")
+  product                                         ProductVariant?                                  @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productQty                                      Decimal?                                         @db.Decimal @map("product_qty")
+  requisitionId                                   BigInt                                           @map("requisition_id")
+  requisition                                     PurchaseRequisition                              @relation(fields: [requisitionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                                        Int?
+  uomId                                           BigInt?                                          @map("uom_id")
+  uom                                             UnitOfMeasure?                                   @relation(fields: [uomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  analyticDistribution                            Json?                                            @map("analytic_distribution")
+  createdAt                                       DateTime?                                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                                       DateTime?                                        @map("updated_at") @db.Timestamptz(6)
+
+  productSupplierInfoPurchaseRequisitions         ProductSupplierInfoPurchaseRequisition[]
+  purchaseRequisitionLinePurchaseRequisitionStock PurchaseRequisitionLinePurchaseRequisitionStock?
+
+  @@index([companyId])
+  @@index([productId])
+  @@index([requisitionId])
+  @@index([uomId])
+  @@map("purchase_requisition_line")
+}

@@ -1,0 +1,119 @@
+// `stock.landed.cost` (table `stock_landed_cost`).
+model StockLandedCost {
+  id                              BigInt                          @id @default(autoincrement())
+  accountJournalId                BigInt                          @map("account_journal_id")
+  accountJournal                  AccountJournal                  @relation(fields: [accountJournalId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  accountMoveId                   BigInt?                         @map("account_move_id")
+  accountMove                     AccountMove?                    @relation("StockLandedCost_accountMoveId", fields: [accountMoveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  amountTotal                     Decimal?                        @db.Decimal @map("amount_total")
+  companyId                       BigInt                          @map("company_id")
+  company                         Company                         @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date                            DateTime                        @db.Date
+  description                     String?
+  name                            String?
+  state                           String?                          // closed selection, CHECK in the migration
+  targetModel                     String                          @map("target_model") // open selection (extended by selection_add, or values built in code): no CHECK
+  vendorBillId                    BigInt?                         @map("vendor_bill_id")
+  vendorBill                      AccountMove?                    @relation("StockLandedCost_vendorBillId", fields: [vendorBillId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                       DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  stockLandedCostLineses          StockLandedCostLines[]
+  stockValuationAdjustmentLineses StockValuationAdjustmentLines[]
+  stockLandedCostStockPickings    StockLandedCostStockPicking[]
+  mrpProductionStockLandedCosts   MrpProductionStockLandedCost[]
+
+  @@index([accountJournalId])
+  @@index([accountMoveId])
+  @@index([companyId])
+  @@index([vendorBillId])
+  @@map("stock_landed_cost")
+}
+
+// `stock.landed.cost.lines` (table `stock_landed_cost_lines`).
+model StockLandedCostLines {
+  id                                   BigInt                               @id @default(autoincrement())
+  accountId                            BigInt?                              @map("account_id")
+  account                              AccountAccount?                      @relation(fields: [accountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  costId                               BigInt                               @map("cost_id")
+  cost                                 StockLandedCost                      @relation(fields: [costId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                                 String?
+  priceUnit                            Decimal                              @db.Decimal @map("price_unit")
+  productId                            BigInt                               @map("product_id")
+  product                              ProductVariant                       @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  splitMethod                          String                               @map("split_method") // closed selection (SPLIT_METHOD constant), CHECK in the migration
+  createdAt                            DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  stockValuationAdjustmentLineses      StockValuationAdjustmentLines[]
+  productProductStockLandedCostLineses ProductProductStockLandedCostLines[]
+
+  @@index([accountId])
+  @@index([costId])
+  @@index([productId])
+  @@map("stock_landed_cost_lines")
+}
+
+// `stock.valuation.adjustment.lines` (table `stock_valuation_adjustment_lines`).
+model StockValuationAdjustmentLines {
+  id                   BigInt                @id @default(autoincrement())
+  additionalLandedCost Decimal?              @db.Decimal @map("additional_landed_cost")
+  costId               BigInt                @map("cost_id")
+  cost                 StockLandedCost       @relation(fields: [costId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  costLineId           BigInt?               @map("cost_line_id")
+  costLine             StockLandedCostLines? @relation(fields: [costLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  finalCost            Decimal?              @db.Decimal @map("final_cost")
+  formerCost           Decimal?              @db.Decimal @map("former_cost")
+  moveId               BigInt?               @map("move_id")
+  move                 StockMove?            @relation(fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                 String?
+  productId            BigInt                @map("product_id")
+  product              ProductVariant        @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  quantity             Decimal               @db.Decimal
+  volume               Decimal?              @db.Decimal
+  weight               Decimal?              @db.Decimal
+  createdAt            DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  @@index([costId])
+  @@index([costLineId])
+  @@index([moveId])
+  @@index([productId])
+  @@map("stock_valuation_adjustment_lines")
+}
+
+// Odoo relation table `product_product_product_template_rel` (product_template_id -> product.template, product_product_id -> product.product).
+model ProductProductProductTemplate {
+  productTemplateId BigInt          @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productProductId  BigInt          @map("product_product_id")
+  productProduct    ProductVariant  @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productTemplateId, productProductId])
+  @@index([productProductId, productTemplateId])
+  @@map("product_product_product_template_rel")
+}
+
+// Odoo relation table `product_product_stock_landed_cost_lines_rel` (stock_landed_cost_lines_id -> stock.landed.cost.lines, product_product_id -> product.product).
+model ProductProductStockLandedCostLines {
+  stockLandedCostLinesId BigInt               @map("stock_landed_cost_lines_id")
+  stockLandedCostLines   StockLandedCostLines @relation(fields: [stockLandedCostLinesId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productProductId       BigInt               @map("product_product_id")
+  productProduct         ProductVariant       @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockLandedCostLinesId, productProductId])
+  @@index([productProductId, stockLandedCostLinesId])
+  @@map("product_product_stock_landed_cost_lines_rel")
+}
+
+// Odoo relation table `stock_landed_cost_stock_picking_rel` (stock_landed_cost_id -> stock.landed.cost, stock_picking_id -> stock.picking).
+model StockLandedCostStockPicking {
+  stockLandedCostId BigInt          @map("stock_landed_cost_id")
+  stockLandedCost   StockLandedCost @relation(fields: [stockLandedCostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockPickingId    BigInt          @map("stock_picking_id")
+  stockPicking      StockPicking    @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockLandedCostId, stockPickingId])
+  @@index([stockPickingId, stockLandedCostId])
+  @@map("stock_landed_cost_stock_picking_rel")
+}

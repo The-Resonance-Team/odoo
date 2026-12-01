@@ -1,0 +1,56 @@
+// Sidecar for `res_company` columns declared by addon `mrp_subcontracting` (ADR 0006).
+model CompanyMrpSubcontracting {
+  companyId                BigInt         @id @map("company_id")
+  company                  Company        @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subcontractingLocationId BigInt?        @map("subcontracting_location_id")
+  subcontractingLocation   StockLocation? @relation(fields: [subcontractingLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([subcontractingLocationId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `mrp_subcontracting` (ADR 0006).
+model PartnerMrpSubcontracting {
+  partnerId                  BigInt  @id @map("partner_id")
+  partner                    Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyStockSubcontractor Json?   @map("property_stock_subcontractor")
+}
+
+// Sidecar for `stock_move` columns declared by addon `mrp_subcontracting` (ADR 0006).
+model StockMoveMrpSubcontracting {
+  stockMoveId   BigInt    @id @map("stock_move_id")
+  stockMove     StockMove @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isSubcontract Boolean?  @map("is_subcontract")
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `mrp_subcontracting` (ADR 0006).
+model StockWarehouseMrpSubcontracting {
+  stockWarehouseId             BigInt            @id @map("stock_warehouse_id")
+  stockWarehouse               StockWarehouse    @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subcontractingMtoPullId      BigInt?           @map("subcontracting_mto_pull_id")
+  subcontractingMtoPull        StockRule?        @relation("StockWarehouseMrpSubcontracting_subcontractingMtoPullId", fields: [subcontractingMtoPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  subcontractingPullId         BigInt?           @map("subcontracting_pull_id")
+  subcontractingPull           StockRule?        @relation("StockWarehouseMrpSubcontracting_subcontractingPullId", fields: [subcontractingPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  subcontractingResupplyTypeId BigInt?           @map("subcontracting_resupply_type_id")
+  subcontractingResupplyType   StockPickingType? @relation("StockWarehouseMrpSubcontracting_subcontractingResupplyTypeId", fields: [subcontractingResupplyTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  subcontractingRouteId        BigInt?           @map("subcontracting_route_id")
+  subcontractingRoute          StockRoute?       @relation(fields: [subcontractingRouteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  subcontractingToResupply     Boolean?          @map("subcontracting_to_resupply")
+  subcontractingTypeId         BigInt?           @map("subcontracting_type_id")
+  subcontractingType           StockPickingType? @relation("StockWarehouseMrpSubcontracting_subcontractingTypeId", fields: [subcontractingTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([subcontractingMtoPullId])
+  @@index([subcontractingPullId])
+  @@index([subcontractingResupplyTypeId])
+  @@index([subcontractingRouteId])
+  @@index([subcontractingTypeId])
+}
+
+// Sidecar for `mrp_production` columns declared by addon `mrp_subcontracting` (ADR 0006).
+model MrpProductionMrpSubcontracting {
+  mrpProductionId BigInt        @id @map("mrp_production_id")
+  mrpProduction   MrpProduction @relation(fields: [mrpProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  subcontractorId BigInt?       @map("subcontractor_id")
+  subcontractor   Partner?      @relation(fields: [subcontractorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([subcontractorId])
+}

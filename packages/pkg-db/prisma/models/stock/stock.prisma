@@ -115,6 +115,8 @@ model StockReference {
 
   stockReferenceMoves       StockReferenceMove[]
   stockReferenceProductions StockReferenceProduction[]
+
+  stockReferencePurchases StockReferencePurchase[]
 }
 
 // `stock.route` (table `stock_route`).
@@ -146,6 +148,8 @@ model StockRoute {
   stockWarehouseDeliveryRoutes  StockWarehouse[]             @relation("StockWarehouse_deliveryRouteId")
   stockWarehouseReceptionRoutes StockWarehouse[]             @relation("StockWarehouse_receptionRouteId")
   stockWarehouseMrps            StockWarehouseMrp[]
+
+  stockWarehouseMrpSubcontractings StockWarehouseMrpSubcontracting[]
 
   @@index([companyId])
   @@index([suppliedWhId])
@@ -190,6 +194,11 @@ model StockRule {
   stockWarehouseMrpManufacturePulls    StockWarehouseMrp[] @relation("StockWarehouseMrp_manufacturePullId")
   stockWarehouseMrpPbmMtoPulls         StockWarehouseMrp[] @relation("StockWarehouseMrp_pbmMtoPullId")
   stockWarehouseMrpSamRules            StockWarehouseMrp[] @relation("StockWarehouseMrp_samRuleId")
+
+  stockWarehousePurchaseStocks StockWarehousePurchaseStock[]
+  stockWarehouseMrpSubcontractingSubcontractingMtoPulls StockWarehouseMrpSubcontracting[] @relation("StockWarehouseMrpSubcontracting_subcontractingMtoPullId")
+  stockWarehouseMrpSubcontractingSubcontractingPulls StockWarehouseMrpSubcontracting[] @relation("StockWarehouseMrpSubcontracting_subcontractingPullId")
+  stockWarehouseMrpSubcontractingDropshippings StockWarehouseMrpSubcontractingDropshipping[]
 
   @@index([action])
   @@index([companyId])
@@ -266,6 +275,9 @@ model StockWarehouseOrderpoint {
   mrpProductions              MrpProduction[]
   stockMoves                  StockMove[]
   stockWarehouseOrderpointMrp StockWarehouseOrderpointMrp?
+
+  purchaseOrderLinePurchaseStocks PurchaseOrderLinePurchaseStock[]
+  stockWarehouseOrderpointPurchaseStock StockWarehouseOrderpointPurchaseStock?
 
   @@unique([productId, locationId, companyId], map: "stock_warehouse_orderpoint__product_location_check")
   @@index([companyId])

@@ -74,6 +74,9 @@ model StockLocation {
   dockLocationStockPickingTypes DockLocationStockPickingType[]
   stockPickingBatchStockFleets StockPickingBatchStockFleet[]
 
+  companyMrpSubcontractings CompanyMrpSubcontracting[]
+  purchaseOrderLinePurchaseStocks PurchaseOrderLinePurchaseStock[]
+
   @@unique([barcode, companyId], map: "stock_location_barcode_company_uniq")
   @@index([companyId], map: "stock_location__company_id_index")
   @@index([locationId], map: "stock_location__location_id_index")

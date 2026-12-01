@@ -6,7 +6,7 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 // Slice S2 migrations replay on top of the pinned history and the S1 addon migrations.
 const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+  (name) => /^t0\d_/.test(name) && !name.endsWith('__odoo_column_names'),
 );
 const s2Migrations = addonMigrations.filter((name) => !/^t0[0-3]_/.test(name));
 

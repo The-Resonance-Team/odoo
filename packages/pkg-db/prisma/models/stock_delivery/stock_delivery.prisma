@@ -1,0 +1,11 @@
+// Odoo relation table `stock_route_shipping` (shipping_id -> delivery.carrier, route_id -> stock.route).
+model StockRouteShipping {
+  shippingId BigInt          @map("shipping_id")
+  shipping   DeliveryCarrier @relation(fields: [shippingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  routeId    BigInt          @map("route_id")
+  route      StockRoute      @relation(fields: [routeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([shippingId, routeId])
+  @@index([routeId, shippingId])
+  @@map("stock_route_shipping")
+}

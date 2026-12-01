@@ -1,0 +1,140 @@
+// `repair.order` (table `repair_order`).
+model RepairOrder {
+  id                      BigInt                  @id @default(autoincrement())
+  companyId               BigInt                  @map("company_id")
+  company                 Company                 @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  internalNotes           String?                 @map("internal_notes")
+  isPartsAvailable        Boolean?                @map("is_parts_available")
+  isPartsLate             Boolean?                @map("is_parts_late")
+  locationDestId          BigInt                  @map("location_dest_id")
+  locationDest            StockLocation           @relation("RepairOrder_locationDestId", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationId              BigInt                  @map("location_id")
+  location                StockLocation           @relation("RepairOrder_locationId", fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lotId                   BigInt?                 @map("lot_id")
+  lot                     StockLot?               @relation(fields: [lotId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  moveId                  BigInt?                 @map("move_id")
+  move                    StockMove?              @relation(fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                    String
+  partnerId               BigInt?                 @map("partner_id")
+  partner                 Partner?                @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partsLocationId         BigInt                  @map("parts_location_id")
+  partsLocation           StockLocation           @relation("RepairOrder_partsLocationId", fields: [partsLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  pickingId               BigInt?                 @map("picking_id")
+  picking                 StockPicking?           @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  pickingTypeId           BigInt                  @map("picking_type_id")
+  pickingType             StockPickingType        @relation(fields: [pickingTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  priority                String?                  // closed selection, CHECK in the migration
+  productId               BigInt?                 @map("product_id")
+  product                 ProductVariant?         @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productLocationDestId   BigInt                  @map("product_location_dest_id")
+  productLocationDest     StockLocation           @relation("RepairOrder_productLocationDestId", fields: [productLocationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productLocationSrcId    BigInt                  @map("product_location_src_id")
+  productLocationSrc      StockLocation           @relation("RepairOrder_productLocationSrcId", fields: [productLocationSrcId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productQty              Decimal?                @db.Decimal @map("product_qty")
+  recycleLocationId       BigInt                  @map("recycle_location_id")
+  recycleLocation         StockLocation           @relation("RepairOrder_recycleLocationId", fields: [recycleLocationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  repairProperties        Json?                   @map("repair_properties")
+  saleOrderId             BigInt?                 @map("sale_order_id")
+  saleOrder               SaleOrder?              @relation(fields: [saleOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  saleOrderLineId         BigInt?                 @map("sale_order_line_id")
+  saleOrderLine           SaleOrderLine?          @relation(fields: [saleOrderLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  scheduleDate            DateTime                @db.Timestamptz(6) @map("schedule_date")
+  state                   String?                  // closed selection, CHECK in the migration
+  underWarranty           Boolean?                @map("under_warranty")
+  uomId                   BigInt?                 @map("uom_id")
+  uom                     UnitOfMeasure?          @relation(fields: [uomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId                  BigInt?                 @map("user_id")
+  user                    User?                   @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt               DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  repairServiceLines      RepairServiceLine[]
+  repairOrderRepairTagses RepairOrderRepairTags[]
+  stockReferenceRepairs   StockReferenceRepair[]
+  accountMoveRepairs      AccountMoveRepair[]
+  stockMoveRepairs        StockMoveRepair[]
+
+  @@index([companyId])
+  @@index([locationDestId])
+  @@index([locationId])
+  @@index([lotId])
+  @@index([moveId])
+  @@index([partnerId])
+  @@index([partsLocationId])
+  @@index([pickingId])
+  @@index([pickingTypeId])
+  @@index([productId])
+  @@index([productLocationDestId])
+  @@index([productLocationSrcId])
+  @@index([recycleLocationId])
+  @@index([saleOrderId])
+  @@index([saleOrderLineId])
+  @@index([scheduleDate])
+  @@index([state])
+  @@index([uomId])
+  @@index([userId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "repair_order_name_index")
+  @@map("repair_order")
+}
+
+// `repair.service.line` (table `repair_service_line`).
+model RepairServiceLine {
+  id                     BigInt                  @id @default(autoincrement())
+  description            Json?                    // translated
+  productId              BigInt?                 @map("product_id")
+  product                ProductVariant?         @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  quantity               Decimal                 @db.Decimal
+  repairId               BigInt?                 @map("repair_id")
+  repair                 RepairOrder?            @relation(fields: [repairId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence               Int?
+  uomId                  BigInt                  @map("uom_id")
+  uom                    UnitOfMeasure           @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt              DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  saleOrderLineRepairs   SaleOrderLineRepair[]
+  accountMoveLineRepairs AccountMoveLineRepair[]
+
+  @@index([productId])
+  @@index([repairId])
+  @@index([uomId])
+  @@map("repair_service_line")
+}
+
+// `repair.tags` (table `repair_tags`).
+model RepairTags {
+  id                      BigInt                  @id @default(autoincrement())
+  color                   Int?
+  name                    String
+  createdAt               DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  repairOrderRepairTagses RepairOrderRepairTags[]
+
+  @@unique([name], map: "repair_tags__name_uniq")
+  @@map("repair_tags")
+}
+
+// Odoo relation table `repair_order_repair_tags_rel` (repair_order_id -> repair.order, repair_tags_id -> repair.tags).
+model RepairOrderRepairTags {
+  repairOrderId BigInt      @map("repair_order_id")
+  repairOrder   RepairOrder @relation(fields: [repairOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairTagsId  BigInt      @map("repair_tags_id")
+  repairTags    RepairTags  @relation(fields: [repairTagsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([repairOrderId, repairTagsId])
+  @@index([repairTagsId, repairOrderId])
+  @@map("repair_order_repair_tags_rel")
+}
+
+// Odoo relation table `stock_reference_repair_rel` (repair_id -> repair.order, reference_id -> stock.reference).
+model StockReferenceRepair {
+  repairId    BigInt         @map("repair_id")
+  repair      RepairOrder    @relation(fields: [repairId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  referenceId BigInt         @map("reference_id")
+  reference   StockReference @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([repairId, referenceId])
+  @@index([referenceId, repairId])
+  @@map("stock_reference_repair_rel")
+}

@@ -102,6 +102,11 @@ model StockPickingType {
   stockPickingTypeProjectStockAccount StockPickingTypeProjectStockAccount?
   purchaseRequisitionPurchaseRequisitionStocks PurchaseRequisitionPurchaseRequisitionStock[]
 
+  repairOrders RepairOrder[]
+  stockPickingTypeRepair StockPickingTypeRepair?
+  stockPickingTypeStockDelivery StockPickingTypeStockDelivery?
+  stockWarehouseRepairs StockWarehouseRepair[]
+
   @@index([companyId], map: "stock_picking_type__company_id_index")
   @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
   @@index([defaultLocationSrcId])
@@ -165,6 +170,9 @@ model StockPicking {
   stockLandedCostStockPickings StockLandedCostStockPicking[]
 
   stockPickingSaleStock StockPickingSaleStock?
+
+  repairOrders RepairOrder[]
+  stockPickingStockDelivery StockPickingStockDelivery?
 
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
@@ -266,6 +274,10 @@ model StockMove {
   purchaseRequisitionLinePurchaseRequisitionStocks PurchaseRequisitionLinePurchaseRequisitionStock[]
 
   stockMoveSaleStock StockMoveSaleStock?
+
+  repairOrders RepairOrder[]
+  stockMoveRepair StockMoveRepair?
+  stockMoveStockDelivery StockMoveStockDelivery?
 
   @@index([companyId], map: "stock_move__company_id_index")
   @@index([date], map: "stock_move__date_index")

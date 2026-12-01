@@ -60,6 +60,9 @@ model ProductTag {
   loyaltyRewardRewardProductTags LoyaltyReward[] @relation("LoyaltyReward_rewardProductTagId")
   loyaltyRules LoyaltyRule[]
   productTagPointOfSale ProductTagPointOfSale?
+
+  productTagDeliveryCarrierExcludeds ProductTagDeliveryCarrierExcluded[]
+  productTagDeliveryCarrierMustHaves ProductTagDeliveryCarrierMustHave[]
 }
 
 model ProductTagTemplate {
@@ -161,6 +164,8 @@ model ProductTemplate {
   productTemplatePartnership ProductTemplatePartnership?
   productTemplateSaleProductMatrix ProductTemplateSaleProductMatrix?
 
+  productTemplateSaleGelato ProductTemplateSaleGelato?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -248,6 +253,12 @@ model ProductVariant {
   saleOrderTemplateLines SaleOrderTemplateLine[]
   customerProductReferences CustomerProductReference[]
   companySales CompanySale[]
+
+  deliveryCarriers DeliveryCarrier[]
+  repairOrders RepairOrder[]
+  repairServiceLines RepairServiceLine[]
+  productVariantStockDelivery ProductVariantStockDelivery?
+  productVariantSaleGelato ProductVariantSaleGelato?
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

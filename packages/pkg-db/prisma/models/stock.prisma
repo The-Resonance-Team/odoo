@@ -77,6 +77,17 @@ model StockLocation {
   companyMrpSubcontractings CompanyMrpSubcontracting[]
   purchaseOrderLinePurchaseStocks PurchaseOrderLinePurchaseStock[]
 
+  repairOrderLocationDests RepairOrder[] @relation("RepairOrder_locationDestId")
+  repairOrderLocations RepairOrder[] @relation("RepairOrder_locationId")
+  repairOrderPartsLocations RepairOrder[] @relation("RepairOrder_partsLocationId")
+  repairOrderProductLocationDests RepairOrder[] @relation("RepairOrder_productLocationDestId")
+  repairOrderProductLocationSrcs RepairOrder[] @relation("RepairOrder_productLocationSrcId")
+  repairOrderRecycleLocations RepairOrder[] @relation("RepairOrder_recycleLocationId")
+  stockPickingTypeRepairDefaultProductLocationDests StockPickingTypeRepair[] @relation("StockPickingTypeRepair_defaultProductLocationDestId")
+  stockPickingTypeRepairDefaultProductLocationSrcs StockPickingTypeRepair[] @relation("StockPickingTypeRepair_defaultProductLocationSrcId")
+  stockPickingTypeRepairDefaultRecycleLocationDests StockPickingTypeRepair[] @relation("StockPickingTypeRepair_defaultRecycleLocationDestId")
+  stockPickingTypeRepairDefaultRemoveLocationDests StockPickingTypeRepair[] @relation("StockPickingTypeRepair_defaultRemoveLocationDestId")
+
   @@unique([barcode, companyId], map: "stock_location_barcode_company_uniq")
   @@index([companyId], map: "stock_location__company_id_index")
   @@index([locationId], map: "stock_location__location_id_index")
@@ -111,6 +122,8 @@ model StockLot {
   mrpUnbuildStockLots MrpUnbuildStockLot[]
   stockLotStockAccount StockLotStockAccount?
   stockLotProductExpiry StockLotProductExpiry?
+
+  repairOrders RepairOrder[]
 
   @@index([companyId], map: "stock_lot__company_id_index")
   @@index([productId], map: "stock_lot__product_id_index")

@@ -1,0 +1,40 @@
+// Sidecar for `pos_config` columns declared by addon `pos_sale` (ADR 0006).
+model PosConfigPosSale {
+  posConfigId          BigInt         @id @map("pos_config_id")
+  posConfig            PosConfig      @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTeamId            BigInt?        @map("crm_team_id")
+  crmTeam              SalesTeam?     @relation(fields: [crmTeamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultProductId     BigInt         @map("default_product_id")
+  defaultProduct       ProductVariant @relation("PosConfigPosSale_defaultProductId", fields: [defaultProductId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  downPaymentProductId BigInt         @map("down_payment_product_id")
+  downPaymentProduct   ProductVariant @relation("PosConfigPosSale_downPaymentProductId", fields: [downPaymentProductId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([crmTeamId])
+  @@index([defaultProductId])
+  @@index([downPaymentProductId])
+}
+
+// Sidecar for `pos_order` columns declared by addon `pos_sale` (ADR 0006).
+model PosOrderPosSale {
+  posOrderId BigInt     @id @map("pos_order_id")
+  posOrder   PosOrder   @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  crmTeamId  BigInt?    @map("crm_team_id")
+  crmTeam    SalesTeam? @relation(fields: [crmTeamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([crmTeamId])
+}
+
+// Sidecar for `pos_order_line` columns declared by addon `pos_sale` (ADR 0006).
+model PosOrderLinePosSale {
+  posOrderLineId     BigInt         @id @map("pos_order_line_id")
+  posOrderLine       PosOrderLine   @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  downPaymentDetails String?        @map("down_payment_details")
+  qtyDelivered       Float?         @map("qty_delivered")
+  saleOrderLineId    BigInt?        @map("sale_order_line_id")
+  saleOrderLine      SaleOrderLine? @relation(fields: [saleOrderLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  saleOrderOriginId  BigInt?        @map("sale_order_origin_id")
+  saleOrderOrigin    SaleOrder?     @relation(fields: [saleOrderOriginId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([saleOrderLineId])
+  @@index([saleOrderOriginId])
+}

@@ -1,0 +1,89 @@
+// `pos.course` (table `pos_course`).
+model PosCourse {
+  id                        BigInt                     @id @default(autoincrement())
+  name                      String
+  sequence                  Int?
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  restaurantOrderCourses    RestaurantOrderCourse[]
+  posCategoryPosRestaurants PosCategoryPosRestaurant[]
+
+  @@unique([name], map: "pos_course__name_unique")
+  @@map("pos_course")
+}
+
+// `restaurant.floor` (table `restaurant_floor`).
+model RestaurantFloor {
+  id                        BigInt                     @id @default(autoincrement())
+  active                    Boolean?
+  floorPlanLayout           Json?                      @map("floor_plan_layout")
+  name                      String
+  sequence                  Int?
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  restaurantTables          RestaurantTable[]
+  posConfigRestaurantFloors PosConfigRestaurantFloor[]
+
+  @@map("restaurant_floor")
+}
+
+// `restaurant.order.course` (table `restaurant_order_course`).
+model RestaurantOrderCourse {
+  id                         BigInt                      @id @default(autoincrement())
+  courseId                   BigInt?                     @map("course_id")
+  course                     PosCourse?                  @relation(fields: [courseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fired                      Boolean?
+  firedDate                  DateTime?                   @db.Timestamptz(6) @map("fired_date")
+  index                      Int?
+  name                       String?
+  orderId                    BigInt                      @map("order_id")
+  order                      PosOrder                    @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uuid                       String?
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  posOrderLinePosRestaurants PosOrderLinePosRestaurant[]
+
+  @@index([courseId])
+  @@index([orderId])
+  @@map("restaurant_order_course")
+}
+
+// `restaurant.table` (table `restaurant_table`).
+model RestaurantTable {
+  id                          BigInt                       @id @default(autoincrement())
+  active                      Boolean?
+  floorId                     BigInt?                      @map("floor_id")
+  floor                       RestaurantFloor?             @relation(fields: [floorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  floorPlanLayout             Json?                        @map("floor_plan_layout")
+  parentId                    BigInt?                      @map("parent_id")
+  parent                      RestaurantTable?             @relation("RestaurantTable_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  parentSide                  String?                      @map("parent_side") // closed selection, CHECK in the migration
+  seats                       Int?
+  tableNumber                 Int                          @map("table_number")
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  restaurantTableParents      RestaurantTable[]            @relation("RestaurantTable_parentId")
+  posOrderPosRestaurants      PosOrderPosRestaurant[]
+  posOrderPosSelfOrders       PosOrderPosSelfOrder[]
+  restaurantTablePosSelfOrder RestaurantTablePosSelfOrder?
+
+  @@index([floorId])
+  @@index([parentId])
+  @@map("restaurant_table")
+}
+
+// Odoo relation table `pos_config_restaurant_floor_rel` (pos_config_id -> pos.config, restaurant_floor_id -> restaurant.floor).
+model PosConfigRestaurantFloor {
+  posConfigId       BigInt          @map("pos_config_id")
+  posConfig         PosConfig       @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  restaurantFloorId BigInt          @map("restaurant_floor_id")
+  restaurantFloor   RestaurantFloor @relation(fields: [restaurantFloorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, restaurantFloorId])
+  @@index([restaurantFloorId, posConfigId])
+  @@map("pos_config_restaurant_floor_rel")
+}

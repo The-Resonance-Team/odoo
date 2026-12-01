@@ -90,6 +90,8 @@ model SaleOrder {
   repairOrders RepairOrder[]
   saleOrderDelivery SaleOrderDelivery?
 
+  posOrderLinePosSales PosOrderLinePosSale[]
+
   @@index([dateOrder(sort: Desc), id(sort: Desc)], map: "sale_order__date_order_id_idx")
   @@index([analyticAccountId])
   @@index([campaignId])
@@ -200,6 +202,8 @@ model SaleOrderLine {
 
   projectSaleLineEmployeeMaps ProjectSaleLineEmployeeMap[]
   saleOrderLineSaleTimesheet SaleOrderLineSaleTimesheet?
+
+  posOrderLinePosSales PosOrderLinePosSale[]
 
   @@index([comboItemId])
   @@index([companyId])

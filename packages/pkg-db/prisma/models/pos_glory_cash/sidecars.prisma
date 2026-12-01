@@ -1,0 +1,9 @@
+// Sidecar for `pos_payment_method` columns declared by addon `pos_glory_cash` (ADR 0006).
+model PosPaymentMethodPosGloryCash {
+  posPaymentMethodId    BigInt           @id @map("pos_payment_method_id")
+  posPaymentMethod      PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gloryPassword         String?          @map("glory_password") // ciphertext (ADR 0009)
+  gloryUseLna           Boolean?         @map("glory_use_lna")
+  gloryUsername         String?          @map("glory_username")
+  gloryWebsocketAddress String?          @map("glory_websocket_address")
+}

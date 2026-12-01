@@ -36,16 +36,6 @@ const deferred = [
   'crm_iap_lead_mining_request_res_country_state_rel',
   'crm_iap_lead_role',
   'crm_iap_lead_seniority',
-  'loyalty_program_pos_config_rel',
-  'payment_provider_pos_payment_method_rel',
-  'pos_config_restaurant_floor_rel',
-  'pos_course',
-  'pos_pack_operation_lot',
-  'restaurant_floor',
-  'restaurant_order_course',
-  'restaurant_table',
-  'stock_reference_pos_order_rel',
-  'transaction_lipa_na_mpesa',
 ];
 const blocked = ['account_fiscal_position_pos_config_rel'];
 const fkDependents = [
@@ -58,7 +48,7 @@ test('slice S6 table counts match the storage map', () => {
   expect(idTables.length).toBe(34);
   expect(linkTables.length).toBe(35);
   expect(sidecars.length).toBe(23);
-  expect(deferred.length + blocked.length + fkDependents.length).toBe(24);
+  expect(deferred.length + blocked.length + fkDependents.length).toBe(14);
 });
 
 test('slice S6 tables exist, ids are identity and no timestamp is naive', async () => {

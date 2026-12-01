@@ -1,0 +1,59 @@
+// Sidecar for `pos_order` columns declared by addon `pos_loyalty` (ADR 0006).
+model PosOrderPosLoyalty {
+  posOrderId            BigInt   @id @map("pos_order_id")
+  posOrder              PosOrder @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  activePaymentPrograms Json?    @map("active_payment_programs")
+  activeRewards         Json?    @map("active_rewards")
+  appliedCodes          Json?    @map("applied_codes")
+  disabledProgramIds    Json?    @map("disabled_program_ids")
+}
+
+// Sidecar for `pos_order_line` columns declared by addon `pos_loyalty` (ADR 0006).
+model PosOrderLinePosLoyalty {
+  posOrderLineId BigInt         @id @map("pos_order_line_id")
+  posOrderLine   PosOrderLine   @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  cardId         BigInt?        @map("card_id")
+  card           LoyaltyCard?   @relation(fields: [cardId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  giftCardVals   Json?          @map("gift_card_vals")
+  isRewardLine   Boolean?       @map("is_reward_line")
+  pointsCost     Float?         @map("points_cost")
+  rewardId       BigInt?        @map("reward_id")
+  reward         LoyaltyReward? @relation(fields: [rewardId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([cardId])
+  @@index([rewardId])
+}
+
+// Sidecar for `loyalty_card` columns declared by addon `pos_loyalty` (ADR 0006).
+model LoyaltyCardPosLoyalty {
+  loyaltyCardId    BigInt      @id @map("loyalty_card_id")
+  loyaltyCard      LoyaltyCard @relation(fields: [loyaltyCardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sourcePosOrderId BigInt?     @map("source_pos_order_id")
+  sourcePosOrder   PosOrder?   @relation(fields: [sourcePosOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([sourcePosOrderId])
+}
+
+// Sidecar for `loyalty_mail` columns declared by addon `pos_loyalty` (ADR 0006).
+model LoyaltyMailPosLoyalty {
+  loyaltyMailId    BigInt        @id @map("loyalty_mail_id")
+  loyaltyMail      LoyaltyMail   @relation(fields: [loyaltyMailId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posReportPrintId BigInt?       @map("pos_report_print_id")
+  posReportPrint   ActionReport? @relation(fields: [posReportPrintId], references: [actionId], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posReportPrintId])
+}
+
+// Sidecar for `loyalty_program` columns declared by addon `pos_loyalty` (ADR 0006).
+model LoyaltyProgramPosLoyalty {
+  loyaltyProgramId BigInt         @id @map("loyalty_program_id")
+  loyaltyProgram   LoyaltyProgram @relation(fields: [loyaltyProgramId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posOk            Boolean?       @map("pos_ok")
+}
+
+// Sidecar for `loyalty_rule` columns declared by addon `pos_loyalty` (ADR 0006).
+model LoyaltyRulePosLoyalty {
+  loyaltyRuleId BigInt      @id @map("loyalty_rule_id")
+  loyaltyRule   LoyaltyRule @relation(fields: [loyaltyRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  promoBarcode  String?     @map("promo_barcode")
+}

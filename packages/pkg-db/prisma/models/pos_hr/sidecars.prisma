@@ -1,0 +1,40 @@
+// Sidecar for `pos_order` columns declared by addon `pos_hr` (ADR 0006).
+model PosOrderPosHr {
+  posOrderId BigInt      @id @map("pos_order_id")
+  posOrder   PosOrder    @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  cashier    String?
+  employeeId BigInt?     @map("employee_id")
+  employee   HrEmployee? @relation(fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([employeeId])
+}
+
+// Sidecar for `pos_payment` columns declared by addon `pos_hr` (ADR 0006).
+model PosPaymentPosHr {
+  posPaymentId BigInt      @id @map("pos_payment_id")
+  posPayment   PosPayment  @relation(fields: [posPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  employeeId   BigInt?     @map("employee_id")
+  employee     HrEmployee? @relation(fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([employeeId])
+}
+
+// Sidecar for `account_bank_statement_line` columns declared by addon `pos_hr` (ADR 0006).
+model AccountBankStatementLinePosHr {
+  accountBankStatementLineId BigInt                   @id @map("account_bank_statement_line_id")
+  accountBankStatementLine   AccountBankStatementLine @relation(fields: [accountBankStatementLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  employeeId                 BigInt?                  @map("employee_id")
+  employee                   HrEmployee?              @relation(fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([employeeId])
+}
+
+// Sidecar for `pos_session` columns declared by addon `pos_hr` (ADR 0006).
+model PosSessionPosHr {
+  posSessionId BigInt      @id @map("pos_session_id")
+  posSession   PosSession  @relation(fields: [posSessionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  employeeId   BigInt?     @map("employee_id")
+  employee     HrEmployee? @relation(fields: [employeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([employeeId])
+}

@@ -1,0 +1,84 @@
+// Sidecar for `pos_config` columns declared by addon `pos_self_order` (ADR 0006).
+model PosConfigPosSelfOrder {
+  posConfigId                   BigInt    @id @map("pos_config_id")
+  posConfig                     PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hasPaper                      Boolean?  @map("has_paper")
+  selfOrderingDefaultLanguageId BigInt?   @map("self_ordering_default_language_id")
+  selfOrderingDefaultLanguage   Language? @relation(fields: [selfOrderingDefaultLanguageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  selfOrderingDefaultUserId     BigInt?   @map("self_ordering_default_user_id")
+  selfOrderingDefaultUser       User?     @relation(fields: [selfOrderingDefaultUserId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  selfOrderingImageBrandName    String?   @map("self_ordering_image_brand_name")
+  selfOrderingMode              String    @map("self_ordering_mode") // closed selection, CHECK in the migration
+  selfOrderingPayAfter          String    @map("self_ordering_pay_after") // open selection (extended by selection_add, or values built in code): no CHECK
+  selfOrderingPrimaryColor      String?   @map("self_ordering_primary_color")
+  selfOrderingServiceMode       String    @map("self_ordering_service_mode") // closed selection, CHECK in the migration
+
+  @@index([selfOrderingDefaultLanguageId])
+  @@index([selfOrderingDefaultUserId])
+}
+
+// Sidecar for `pos_order` columns declared by addon `pos_self_order` (ADR 0006).
+model PosOrderPosSelfOrder {
+  posOrderId          BigInt           @id @map("pos_order_id")
+  posOrder            PosOrder         @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  selfOrderingTableId BigInt?          @map("self_ordering_table_id")
+  selfOrderingTable   RestaurantTable? @relation(fields: [selfOrderingTableId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  tableStandNumber    String?          @map("table_stand_number")
+
+  @@index([selfOrderingTableId])
+}
+
+// Sidecar for `pos_order_line` columns declared by addon `pos_self_order` (ADR 0006).
+model PosOrderLinePosSelfOrder {
+  posOrderLineId BigInt        @id @map("pos_order_line_id")
+  posOrderLine   PosOrderLine  @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  comboId        BigInt?       @map("combo_id")
+  combo          ProductCombo? @relation(fields: [comboId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([comboId])
+}
+
+// Sidecar for `pos_preset` columns declared by addon `pos_self_order` (ADR 0006).
+model PosPresetPosSelfOrder {
+  posPresetId           BigInt          @id @map("pos_preset_id")
+  posPreset             PosPreset       @relation(fields: [posPresetId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  availableInSelf       Boolean?        @map("available_in_self")
+  deliveryDistanceUnit  String?         @map("delivery_distance_unit") // closed selection, CHECK in the migration
+  deliveryFromAddress   String?         @map("delivery_from_address")
+  deliveryFromCity      String?         @map("delivery_from_city")
+  deliveryFromCountryId BigInt?         @map("delivery_from_country_id")
+  deliveryFromCountry   Country?        @relation(fields: [deliveryFromCountryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deliveryFromLatitude  Decimal?        @db.Decimal @map("delivery_from_latitude")
+  deliveryFromLongitude Decimal?        @db.Decimal @map("delivery_from_longitude")
+  deliveryFromStateId   BigInt?         @map("delivery_from_state_id")
+  deliveryFromState     CountryRegion?  @relation(fields: [deliveryFromStateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deliveryFromStreet    String?         @map("delivery_from_street")
+  deliveryFromZip       String?         @map("delivery_from_zip")
+  deliveryMaxDistanceKm Float?          @map("delivery_max_distance_km")
+  deliveryProductId     BigInt?         @map("delivery_product_id")
+  deliveryProduct       ProductVariant? @relation(fields: [deliveryProductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deliveryProductPrice  Float?          @map("delivery_product_price")
+  freeDeliveryMinAmount Float?          @map("free_delivery_min_amount")
+  mailTemplateId        BigInt?         @map("mail_template_id")
+  mailTemplate          MailTemplate?   @relation(fields: [mailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  serviceAt             String          @map("service_at") // closed selection, CHECK in the migration
+
+  @@index([deliveryFromCountryId])
+  @@index([deliveryFromStateId])
+  @@index([deliveryProductId])
+  @@index([mailTemplateId])
+}
+
+// Sidecar for `product_template` columns declared by addon `pos_self_order` (ADR 0006).
+model ProductTemplatePosSelfOrder {
+  productTemplateId  BigInt          @id @map("product_template_id")
+  productTemplate    ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  selfOrderAvailable Boolean?        @map("self_order_available")
+}
+
+// Sidecar for `restaurant_table` columns declared by addon `pos_self_order` (ADR 0006).
+model RestaurantTablePosSelfOrder {
+  restaurantTableId BigInt          @id @map("restaurant_table_id")
+  restaurantTable   RestaurantTable @relation(fields: [restaurantTableId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  identifier        String
+}

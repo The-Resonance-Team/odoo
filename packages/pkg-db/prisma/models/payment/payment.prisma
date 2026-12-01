@@ -113,6 +113,9 @@ model PaymentProvider {
 
   paymentProviderDelivery PaymentProviderDelivery?
 
+  paymentProviderPosPaymentMethods PaymentProviderPosPaymentMethod[]
+  posPaymentMethodPosMollies PosPaymentMethodPosMollie[]
+
   @@index([companyId])
   @@index([expressCheckoutFormViewId])
   @@index([inlineFormViewId])
@@ -209,6 +212,8 @@ model PaymentTransaction {
   paymentTransactionPaymentTossPayments PaymentTransactionPaymentTossPayments?
 
   saleOrderTransactions SaleOrderTransaction[]
+
+  paymentTransactionPosOnlinePayment PaymentTransactionPosOnlinePayment?
 
   @@unique([reference], map: "payment_transaction__reference_uniq")
   @@index([companyId])

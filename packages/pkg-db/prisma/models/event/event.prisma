@@ -81,6 +81,8 @@ model EventEventTicket {
   eventEventTicketProductProducts EventEventTicketProductProduct[]
   eventEventTicketEventProduct    EventEventTicketEventProduct?
 
+  posOrderLinePosEvents PosOrderLinePosEvent[]
+
   @@index([eventId])
   @@index([eventTypeId])
 }
@@ -224,6 +226,8 @@ model EventRegistration {
   crmLeadEventRegistrations          CrmLeadEventRegistration[]
   eventRegistrationEventProduct      EventRegistrationEventProduct?
 
+  eventRegistrationPosEvent EventRegistrationPosEvent?
+
   @@unique([barcode], map: "event_registration__barcode_event_uniq")
   @@index([companyId])
   @@index([eventId])
@@ -249,6 +253,8 @@ model EventRegistrationAnswer {
   valueTextBox   String?              @map("value_text_box")
   createdAt      DateTime?            @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  eventRegistrationAnswerPosEvent EventRegistrationAnswerPosEvent?
 
   @@index([questionId])
   @@index([registrationId])

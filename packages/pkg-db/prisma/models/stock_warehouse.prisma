@@ -77,6 +77,9 @@ model StockWarehouse {
 
   stockWarehouseRepair StockWarehouseRepair?
 
+  posConfigPosStocks PosConfigPosStock[]
+  stockWarehousePosStock StockWarehousePosStock?
+
   @@unique([name, companyId], map: "stock_warehouse_warehouse_name_uniq")
   @@unique([code, companyId], map: "stock_warehouse_warehouse_code_uniq")
   @@index([viewLocationId], map: "stock_warehouse__view_location_id_index")

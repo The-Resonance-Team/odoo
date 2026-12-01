@@ -1,0 +1,9 @@
+// Sidecar for `pos_payment_method` columns declared by addon `pos_cashdro` (ADR 0006).
+model PosPaymentMethodPosCashdro {
+  posPaymentMethodId BigInt           @id @map("pos_payment_method_id")
+  posPaymentMethod   PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  cashdroIp          String?          @map("cashdro_ip")
+  cashdroPassword    String?          @map("cashdro_password") // ciphertext (ADR 0009)
+  cashdroUseLna      Boolean?         @map("cashdro_use_lna")
+  cashdroUsername    String?          @map("cashdro_username")
+}

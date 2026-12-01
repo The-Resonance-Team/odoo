@@ -1,0 +1,10 @@
+// Sidecar for `pos_payment_method` columns declared by addon `pos_mollie` (ADR 0006).
+model PosPaymentMethodPosMollie {
+  posPaymentMethodId      BigInt           @id @map("pos_payment_method_id")
+  posPaymentMethod        PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  molliePaymentProviderId BigInt?          @map("mollie_payment_provider_id")
+  molliePaymentProvider   PaymentProvider? @relation(fields: [molliePaymentProviderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mollieTerminalId        String?          @map("mollie_terminal_id")
+
+  @@index([molliePaymentProviderId])
+}

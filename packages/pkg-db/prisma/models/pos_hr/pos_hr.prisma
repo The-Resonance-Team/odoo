@@ -1,0 +1,59 @@
+// Odoo relation table `hr_employee_pos_session_rel` (pos_session_id -> pos.session, hr_employee_id -> hr.employee).
+model HrEmployeePosSession {
+  posSessionId BigInt     @map("pos_session_id")
+  posSession   PosSession @relation(fields: [posSessionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrEmployeeId BigInt     @map("hr_employee_id")
+  hrEmployee   HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posSessionId, hrEmployeeId])
+  @@index([hrEmployeeId, posSessionId])
+  @@map("hr_employee_pos_session_rel")
+}
+
+// Odoo relation table `pos_hr_cashier_employee_hr_employee` (pos_config_id -> pos.config, hr_employee_id -> hr.employee).
+model PosHrCashierEmployeeHrEmployee {
+  posConfigId  BigInt     @map("pos_config_id")
+  posConfig    PosConfig  @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrEmployeeId BigInt     @map("hr_employee_id")
+  hrEmployee   HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, hrEmployeeId])
+  @@index([hrEmployeeId, posConfigId])
+  @@map("pos_hr_cashier_employee_hr_employee")
+}
+
+// Odoo relation table `pos_hr_manager_employee_hr_employee` (pos_config_id -> pos.config, hr_employee_id -> hr.employee).
+model PosHrManagerEmployeeHrEmployee {
+  posConfigId  BigInt     @map("pos_config_id")
+  posConfig    PosConfig  @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrEmployeeId BigInt     @map("hr_employee_id")
+  hrEmployee   HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, hrEmployeeId])
+  @@index([hrEmployeeId, posConfigId])
+  @@map("pos_hr_manager_employee_hr_employee")
+}
+
+// Odoo relation table `pos_hr_restrictive_employee_hr_employee` (pos_config_id -> pos.config, hr_employee_id -> hr.employee).
+model PosHrRestrictiveEmployeeHrEmployee {
+  posConfigId  BigInt     @map("pos_config_id")
+  posConfig    PosConfig  @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrEmployeeId BigInt     @map("hr_employee_id")
+  hrEmployee   HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, hrEmployeeId])
+  @@index([hrEmployeeId, posConfigId])
+  @@map("pos_hr_restrictive_employee_hr_employee")
+}
+
+// Odoo relation table `pos_hr_supervised_employee_hr_employee` (pos_config_id -> pos.config, hr_employee_id -> hr.employee).
+model PosHrSupervisedEmployeeHrEmployee {
+  posConfigId  BigInt     @map("pos_config_id")
+  posConfig    PosConfig  @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  hrEmployeeId BigInt     @map("hr_employee_id")
+  hrEmployee   HrEmployee @relation(fields: [hrEmployeeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([posConfigId, hrEmployeeId])
+  @@index([hrEmployeeId, posConfigId])
+  @@map("pos_hr_supervised_employee_hr_employee")
+}

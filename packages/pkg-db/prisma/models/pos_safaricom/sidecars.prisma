@@ -1,0 +1,21 @@
+// Sidecar for `pos_payment_method` columns declared by addon `pos_safaricom` (ADR 0006).
+model PosPaymentMethodPosSafaricom {
+  posPaymentMethodId      BigInt           @id @map("pos_payment_method_id")
+  posPaymentMethod        PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  businessShortCode       String?          @map("business_short_code")
+  consumerKey             String?          @map("consumer_key")
+  consumerSecret          String?          @map("consumer_secret") // ciphertext (ADR 0009)
+  passkey                 String?
+  safaricomIdentifierType String?          @map("safaricom_identifier_type") // closed selection, CHECK in the migration
+  safaricomPaybillNumber  String?          @map("safaricom_paybill_number")
+  safaricomPaymentType    String?          @map("safaricom_payment_type") // closed selection, CHECK in the migration
+  safaricomTestMode       Boolean?         @map("safaricom_test_mode")
+  safaricomTillNumber     String?          @map("safaricom_till_number")
+}
+
+// Sidecar for `pos_payment` columns declared by addon `pos_safaricom` (ADR 0006).
+model PosPaymentPosSafaricom {
+  posPaymentId           BigInt     @id @map("pos_payment_id")
+  posPayment             PosPayment @relation(fields: [posPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  safaricomTransactionId String?    @map("safaricom_transaction_id")
+}

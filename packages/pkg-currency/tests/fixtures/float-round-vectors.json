@@ -1,0 +1,465 @@
+{
+  "floatCases": [
+    {
+      "id": "FR01",
+      "op": "floatRound",
+      "call": "float_round(2.675, precision_digits=2)",
+      "args": { "value": 2.675, "precisionDigits": 2 },
+      "expected": 2.68,
+      "note": "ULP tie tips to 2.68"
+    },
+    {
+      "id": "FR02",
+      "op": "floatRound",
+      "call": "float_round(-2.675, precision_digits=2)",
+      "args": { "value": -2.675, "precisionDigits": 2 },
+      "expected": -2.68,
+      "note": "symmetric negative tie"
+    },
+    {
+      "id": "FR03",
+      "op": "floatRound",
+      "call": "float_round(0.004, precision_digits=2)",
+      "args": { "value": 0.004, "precisionDigits": 2 },
+      "expected": 0.0,
+      "note": "small positive rounds to +0.0"
+    },
+    {
+      "id": "FR04",
+      "op": "floatRound",
+      "call": "float_round(-0.004, precision_digits=2)",
+      "args": { "value": -0.004, "precisionDigits": 2 },
+      "expected": -0.0,
+      "note": "HALF-UP preserves negative zero"
+    },
+    {
+      "id": "FR05",
+      "op": "floatRound",
+      "call": "float_round(0.004, digits=2, method=UP)",
+      "args": { "value": 0.004, "precisionDigits": 2, "roundingMethod": "UP" },
+      "expected": 0.01,
+      "note": "UP is away from zero"
+    },
+    {
+      "id": "FR06",
+      "op": "floatRound",
+      "call": "float_round(-0.004, digits=2, method=UP)",
+      "args": { "value": -0.004, "precisionDigits": 2, "roundingMethod": "UP" },
+      "expected": -0.01,
+      "note": "UP keeps -0.01"
+    },
+    {
+      "id": "FR07",
+      "op": "floatRound",
+      "call": "float_round(0.004, digits=2, method=DOWN)",
+      "args": { "value": 0.004, "precisionDigits": 2, "roundingMethod": "DOWN" },
+      "expected": 0.0,
+      "note": "DOWN is toward zero"
+    },
+    {
+      "id": "FR08",
+      "op": "floatRound",
+      "call": "float_round(-0.004, digits=2, method=DOWN)",
+      "args": { "value": -0.004, "precisionDigits": 2, "roundingMethod": "DOWN" },
+      "expected": 0.0,
+      "note": "python trunc returns int 0, not -0"
+    },
+    {
+      "id": "FR09",
+      "op": "floatRound",
+      "call": "float_round(2.5, precision_digits=0)",
+      "args": { "value": 2.5, "precisionDigits": 0 },
+      "expected": 3.0,
+      "note": "HALF-UP away from zero"
+    },
+    {
+      "id": "FR10",
+      "op": "floatRound",
+      "call": "float_round(3.5, precision_digits=0)",
+      "args": { "value": 3.5, "precisionDigits": 0 },
+      "expected": 4.0,
+      "note": "HALF-UP away from zero"
+    },
+    {
+      "id": "FR11",
+      "op": "floatRound",
+      "call": "float_round(2.5, digits=0, method=HALF-EVEN)",
+      "args": { "value": 2.5, "precisionDigits": 0, "roundingMethod": "HALF-EVEN" },
+      "expected": 2,
+      "note": "tie to even"
+    },
+    {
+      "id": "FR12",
+      "op": "floatRound",
+      "call": "float_round(-2.5, digits=0, method=HALF-EVEN)",
+      "args": { "value": -2.5, "precisionDigits": 0, "roundingMethod": "HALF-EVEN" },
+      "expected": -2,
+      "note": "negative tie to even"
+    },
+    {
+      "id": "FR13",
+      "op": "floatRound",
+      "call": "float_round(2.5, digits=0, method=HALF-DOWN)",
+      "args": { "value": 2.5, "precisionDigits": 0, "roundingMethod": "HALF-DOWN" },
+      "expected": 2.0,
+      "note": "tie toward zero"
+    },
+    {
+      "id": "FR14",
+      "op": "floatRound",
+      "call": "float_round(-2.5, digits=0, method=HALF-DOWN)",
+      "args": { "value": -2.5, "precisionDigits": 0, "roundingMethod": "HALF-DOWN" },
+      "expected": -2.0,
+      "note": "negative tie toward zero"
+    },
+    {
+      "id": "FR15",
+      "op": "floatRound",
+      "call": "float_round(1.005, precision_digits=2)",
+      "args": { "value": 1.005, "precisionDigits": 2 },
+      "expected": 1.01,
+      "note": "epsilon corrects 1.004999..."
+    },
+    {
+      "id": "FR16",
+      "op": "floatRound",
+      "call": "float_round(1.005, digits=2, method=HALF-DOWN)",
+      "args": { "value": 1.005, "precisionDigits": 2, "roundingMethod": "HALF-DOWN" },
+      "expected": 1.0,
+      "note": "same ULP, opposite tie"
+    },
+    {
+      "id": "FR17",
+      "op": "floatRound",
+      "call": "float_round(2.6, precision_rounding=1.0)",
+      "args": { "value": 2.6, "precisionRounding": 1.0 },
+      "expected": 3.0,
+      "note": "precision_rounding path"
+    },
+    {
+      "id": "FR18",
+      "op": "floatRound",
+      "call": "float_round(-2.6, precision_rounding=1.0)",
+      "args": { "value": -2.6, "precisionRounding": 1.0 },
+      "expected": -3.0,
+      "note": "negative precision_rounding path"
+    },
+    {
+      "id": "FR19",
+      "op": "floatRound",
+      "call": "float_round(0, digits=2, method=BOGUS)",
+      "args": { "value": 0, "precisionDigits": 2, "roundingMethod": "BOGUS" },
+      "expected": 0.0,
+      "note": "zero returns before method validation"
+    },
+    {
+      "id": "FR20",
+      "op": "floatRound",
+      "call": "float_round(1.2345678901235, precision_digits=12)",
+      "args": { "value": 1.2345678901235, "precisionDigits": 12 },
+      "expected": 1.234567890124,
+      "note": "digits beyond _INVERTDICT use the source float_invert fallback"
+    },
+    {
+      "id": "FZ01",
+      "op": "floatIsZero",
+      "call": "float_is_zero(0.004, digits=2)",
+      "args": { "value": 0.004, "precisionDigits": 2 },
+      "expected": true,
+      "note": "inside Product Unit epsilon"
+    },
+    {
+      "id": "FZ02",
+      "op": "floatIsZero",
+      "call": "float_is_zero(0.006, digits=2)",
+      "args": { "value": 0.006, "precisionDigits": 2 },
+      "expected": false,
+      "note": "outside epsilon"
+    },
+    {
+      "id": "FZ03",
+      "op": "floatIsZero",
+      "call": "float_is_zero(-0.004, digits=2)",
+      "args": { "value": -0.004, "precisionDigits": 2 },
+      "expected": true,
+      "note": "sign independent"
+    },
+    {
+      "id": "FZ04",
+      "op": "floatIsZero",
+      "call": "float_is_zero(0.0, digits=2)",
+      "args": { "value": 0.0, "precisionDigits": 2 },
+      "expected": true,
+      "note": "exact zero"
+    },
+    {
+      "id": "FC01",
+      "op": "floatCompare",
+      "call": "float_compare(0.006, 0.002, digits=2)",
+      "args": { "left": 0.006, "right": 0.002, "precisionDigits": 2 },
+      "expected": 1,
+      "note": "rounds before comparing"
+    },
+    {
+      "id": "FC02",
+      "op": "floatCompare",
+      "call": "float_compare(1.432, 1.431, digits=2)",
+      "args": { "left": 1.432, "right": 1.431, "precisionDigits": 2 },
+      "expected": 0,
+      "note": "equal at 2 digits"
+    },
+    {
+      "id": "FC03",
+      "op": "floatCompare",
+      "call": "float_compare(-1.432, -1.431, digits=2)",
+      "args": { "left": -1.432, "right": -1.431, "precisionDigits": 2 },
+      "expected": 0,
+      "note": "negative equality"
+    },
+    {
+      "id": "FC04",
+      "op": "floatCompare",
+      "call": "float_compare(2, -2, digits=2)",
+      "args": { "left": 2, "right": -2, "precisionDigits": 2 },
+      "expected": 1,
+      "note": "opposite signs"
+    }
+  ],
+  "errorCases": [
+    {
+      "id": "E01",
+      "op": "floatRound",
+      "call": "float_round(1, digits=2, rounding=0.01)",
+      "args": { "value": 1, "precisionDigits": 2, "precisionRounding": 0.01 },
+      "error": "AssertionError",
+      "message": "exactly one of precision_digits and precision_rounding must be specified",
+      "note": "exactly one precision is required"
+    },
+    {
+      "id": "E02",
+      "op": "floatRound",
+      "call": "float_round(1, precision_rounding=0)",
+      "args": { "value": 1, "precisionRounding": 0 },
+      "error": "AssertionError",
+      "message": "precision_rounding must be positive, got 0",
+      "note": "rounding step must be positive"
+    },
+    {
+      "id": "E03",
+      "op": "floatRound",
+      "call": "float_round(1, precision_digits=-1)",
+      "args": { "value": 1, "precisionDigits": -1 },
+      "error": "AssertionError",
+      "message": "precision_digits must be a non-negative integer, got -1",
+      "note": "digits must be non-negative"
+    },
+    {
+      "id": "E04",
+      "op": "floatRound",
+      "call": "float_round(1, digits=2, method=BOGUS)",
+      "args": { "value": 1, "precisionDigits": 2, "roundingMethod": "BOGUS" },
+      "error": "ValueError",
+      "message": "unknown rounding method: BOGUS",
+      "note": "unsupported rounding method"
+    },
+    {
+      "id": "E05",
+      "op": "computePrice",
+      "call": "empty._compute_price(5, unit)",
+      "args": { "fromId": null, "price": 5, "toId": 1 },
+      "error": "ValueError",
+      "message": "Expected singleton: <empty synthetic recordset>",
+      "note": "ensure_one() runs before the empty-recordset check (models.py:5417-5428)"
+    },
+    {
+      "id": "E06",
+      "op": "computeQuantity",
+      "call": "unit._compute_quantity(2, zeroUnit)",
+      "args": { "fromId": 1, "qty": 2, "toId": 0 },
+      "error": "ZeroDivisionError",
+      "message": "float division by zero",
+      "note": "zero denominator: Python float division by zero"
+    },
+    {
+      "id": "E07",
+      "op": "computePrice",
+      "call": "zeroUnit._compute_price(2, unit)",
+      "args": { "fromId": 0, "price": 2, "toId": 1 },
+      "error": "ZeroDivisionError",
+      "message": "float division by zero",
+      "note": "zero denominator in price conversion"
+    }
+  ],
+  "methodCases": [
+    { "mode": "digits", "method": "HALF-UP", "value": 0.5, "precision": 1, "expected": 0.5 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 0.5, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": 1.5, "precision": 1, "expected": 1.5 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 1.5, "precision": 0.5, "expected": 1.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": 2.5, "precision": 1, "expected": 2.5 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 2.5, "precision": 0.5, "expected": 2.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": -0.5, "precision": 1, "expected": -0.5 },
+    { "mode": "rounding", "method": "HALF-UP", "value": -0.5, "precision": 0.5, "expected": -0.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": -1.5, "precision": 1, "expected": -1.5 },
+    { "mode": "rounding", "method": "HALF-UP", "value": -1.5, "precision": 0.5, "expected": -1.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": -2.5, "precision": 1, "expected": -2.5 },
+    { "mode": "rounding", "method": "HALF-UP", "value": -2.5, "precision": 0.5, "expected": -2.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": 0.25, "precision": 1, "expected": 0.3 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 0.25, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": 0.35, "precision": 1, "expected": 0.4 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 0.35, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-UP", "value": 1.01, "precision": 1, "expected": 1.0 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 1.01, "precision": 0.5, "expected": 1.0 },
+    { "mode": "digits", "method": "HALF-UP", "value": -1.01, "precision": 1, "expected": -1.0 },
+    { "mode": "rounding", "method": "HALF-UP", "value": -1.01, "precision": 0.5, "expected": -1.0 },
+    { "mode": "digits", "method": "HALF-UP", "value": 2.675, "precision": 1, "expected": 2.7 },
+    { "mode": "rounding", "method": "HALF-UP", "value": 2.675, "precision": 0.5, "expected": 2.5 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 0.5, "precision": 1, "expected": 0.5 },
+    { "mode": "rounding", "method": "HALF-DOWN", "value": 0.5, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 1.5, "precision": 1, "expected": 1.5 },
+    { "mode": "rounding", "method": "HALF-DOWN", "value": 1.5, "precision": 0.5, "expected": 1.5 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 2.5, "precision": 1, "expected": 2.5 },
+    { "mode": "rounding", "method": "HALF-DOWN", "value": 2.5, "precision": 0.5, "expected": 2.5 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": -0.5, "precision": 1, "expected": -0.5 },
+    {
+      "mode": "rounding",
+      "method": "HALF-DOWN",
+      "value": -0.5,
+      "precision": 0.5,
+      "expected": -0.5
+    },
+    { "mode": "digits", "method": "HALF-DOWN", "value": -1.5, "precision": 1, "expected": -1.5 },
+    {
+      "mode": "rounding",
+      "method": "HALF-DOWN",
+      "value": -1.5,
+      "precision": 0.5,
+      "expected": -1.5
+    },
+    { "mode": "digits", "method": "HALF-DOWN", "value": -2.5, "precision": 1, "expected": -2.5 },
+    {
+      "mode": "rounding",
+      "method": "HALF-DOWN",
+      "value": -2.5,
+      "precision": 0.5,
+      "expected": -2.5
+    },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 0.25, "precision": 1, "expected": 0.2 },
+    { "mode": "rounding", "method": "HALF-DOWN", "value": 0.25, "precision": 0.5, "expected": 0.0 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 0.35, "precision": 1, "expected": 0.3 },
+    { "mode": "rounding", "method": "HALF-DOWN", "value": 0.35, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 1.01, "precision": 1, "expected": 1.0 },
+    { "mode": "rounding", "method": "HALF-DOWN", "value": 1.01, "precision": 0.5, "expected": 1.0 },
+    { "mode": "digits", "method": "HALF-DOWN", "value": -1.01, "precision": 1, "expected": -1.0 },
+    {
+      "mode": "rounding",
+      "method": "HALF-DOWN",
+      "value": -1.01,
+      "precision": 0.5,
+      "expected": -1.0
+    },
+    { "mode": "digits", "method": "HALF-DOWN", "value": 2.675, "precision": 1, "expected": 2.7 },
+    {
+      "mode": "rounding",
+      "method": "HALF-DOWN",
+      "value": 2.675,
+      "precision": 0.5,
+      "expected": 2.5
+    },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 0.5, "precision": 1, "expected": 0.5 },
+    { "mode": "rounding", "method": "HALF-EVEN", "value": 0.5, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 1.5, "precision": 1, "expected": 1.5 },
+    { "mode": "rounding", "method": "HALF-EVEN", "value": 1.5, "precision": 0.5, "expected": 1.5 },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 2.5, "precision": 1, "expected": 2.5 },
+    { "mode": "rounding", "method": "HALF-EVEN", "value": 2.5, "precision": 0.5, "expected": 2.5 },
+    { "mode": "digits", "method": "HALF-EVEN", "value": -0.5, "precision": 1, "expected": -0.5 },
+    {
+      "mode": "rounding",
+      "method": "HALF-EVEN",
+      "value": -0.5,
+      "precision": 0.5,
+      "expected": -0.5
+    },
+    { "mode": "digits", "method": "HALF-EVEN", "value": -1.5, "precision": 1, "expected": -1.5 },
+    {
+      "mode": "rounding",
+      "method": "HALF-EVEN",
+      "value": -1.5,
+      "precision": 0.5,
+      "expected": -1.5
+    },
+    { "mode": "digits", "method": "HALF-EVEN", "value": -2.5, "precision": 1, "expected": -2.5 },
+    {
+      "mode": "rounding",
+      "method": "HALF-EVEN",
+      "value": -2.5,
+      "precision": 0.5,
+      "expected": -2.5
+    },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 0.25, "precision": 1, "expected": 0.2 },
+    { "mode": "rounding", "method": "HALF-EVEN", "value": 0.25, "precision": 0.5, "expected": 0.0 },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 0.35, "precision": 1, "expected": 0.4 },
+    { "mode": "rounding", "method": "HALF-EVEN", "value": 0.35, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 1.01, "precision": 1, "expected": 1.0 },
+    { "mode": "rounding", "method": "HALF-EVEN", "value": 1.01, "precision": 0.5, "expected": 1.0 },
+    { "mode": "digits", "method": "HALF-EVEN", "value": -1.01, "precision": 1, "expected": -1.0 },
+    {
+      "mode": "rounding",
+      "method": "HALF-EVEN",
+      "value": -1.01,
+      "precision": 0.5,
+      "expected": -1.0
+    },
+    { "mode": "digits", "method": "HALF-EVEN", "value": 2.675, "precision": 1, "expected": 2.7 },
+    {
+      "mode": "rounding",
+      "method": "HALF-EVEN",
+      "value": 2.675,
+      "precision": 0.5,
+      "expected": 2.5
+    },
+    { "mode": "digits", "method": "UP", "value": 0.5, "precision": 1, "expected": 0.5 },
+    { "mode": "rounding", "method": "UP", "value": 0.5, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "UP", "value": 1.5, "precision": 1, "expected": 1.5 },
+    { "mode": "rounding", "method": "UP", "value": 1.5, "precision": 0.5, "expected": 1.5 },
+    { "mode": "digits", "method": "UP", "value": 2.5, "precision": 1, "expected": 2.5 },
+    { "mode": "rounding", "method": "UP", "value": 2.5, "precision": 0.5, "expected": 2.5 },
+    { "mode": "digits", "method": "UP", "value": -0.5, "precision": 1, "expected": -0.5 },
+    { "mode": "rounding", "method": "UP", "value": -0.5, "precision": 0.5, "expected": -0.5 },
+    { "mode": "digits", "method": "UP", "value": -1.5, "precision": 1, "expected": -1.5 },
+    { "mode": "rounding", "method": "UP", "value": -1.5, "precision": 0.5, "expected": -1.5 },
+    { "mode": "digits", "method": "UP", "value": -2.5, "precision": 1, "expected": -2.5 },
+    { "mode": "rounding", "method": "UP", "value": -2.5, "precision": 0.5, "expected": -2.5 },
+    { "mode": "digits", "method": "UP", "value": 0.25, "precision": 1, "expected": 0.3 },
+    { "mode": "rounding", "method": "UP", "value": 0.25, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "UP", "value": 0.35, "precision": 1, "expected": 0.4 },
+    { "mode": "rounding", "method": "UP", "value": 0.35, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "UP", "value": 1.01, "precision": 1, "expected": 1.1 },
+    { "mode": "rounding", "method": "UP", "value": 1.01, "precision": 0.5, "expected": 1.5 },
+    { "mode": "digits", "method": "UP", "value": -1.01, "precision": 1, "expected": -1.1 },
+    { "mode": "rounding", "method": "UP", "value": -1.01, "precision": 0.5, "expected": -1.5 },
+    { "mode": "digits", "method": "UP", "value": 2.675, "precision": 1, "expected": 2.7 },
+    { "mode": "rounding", "method": "UP", "value": 2.675, "precision": 0.5, "expected": 3.0 },
+    { "mode": "digits", "method": "DOWN", "value": 0.5, "precision": 1, "expected": 0.5 },
+    { "mode": "rounding", "method": "DOWN", "value": 0.5, "precision": 0.5, "expected": 0.5 },
+    { "mode": "digits", "method": "DOWN", "value": 1.5, "precision": 1, "expected": 1.5 },
+    { "mode": "rounding", "method": "DOWN", "value": 1.5, "precision": 0.5, "expected": 1.5 },
+    { "mode": "digits", "method": "DOWN", "value": 2.5, "precision": 1, "expected": 2.5 },
+    { "mode": "rounding", "method": "DOWN", "value": 2.5, "precision": 0.5, "expected": 2.5 },
+    { "mode": "digits", "method": "DOWN", "value": -0.5, "precision": 1, "expected": -0.5 },
+    { "mode": "rounding", "method": "DOWN", "value": -0.5, "precision": 0.5, "expected": -0.5 },
+    { "mode": "digits", "method": "DOWN", "value": -1.5, "precision": 1, "expected": -1.5 },
+    { "mode": "rounding", "method": "DOWN", "value": -1.5, "precision": 0.5, "expected": -1.5 },
+    { "mode": "digits", "method": "DOWN", "value": -2.5, "precision": 1, "expected": -2.5 },
+    { "mode": "rounding", "method": "DOWN", "value": -2.5, "precision": 0.5, "expected": -2.5 },
+    { "mode": "digits", "method": "DOWN", "value": 0.25, "precision": 1, "expected": 0.2 },
+    { "mode": "rounding", "method": "DOWN", "value": 0.25, "precision": 0.5, "expected": 0.0 },
+    { "mode": "digits", "method": "DOWN", "value": 0.35, "precision": 1, "expected": 0.3 },
+    { "mode": "rounding", "method": "DOWN", "value": 0.35, "precision": 0.5, "expected": 0.0 },
+    { "mode": "digits", "method": "DOWN", "value": 1.01, "precision": 1, "expected": 1.0 },
+    { "mode": "rounding", "method": "DOWN", "value": 1.01, "precision": 0.5, "expected": 1.0 },
+    { "mode": "digits", "method": "DOWN", "value": -1.01, "precision": 1, "expected": -1.0 },
+    { "mode": "rounding", "method": "DOWN", "value": -1.01, "precision": 0.5, "expected": -1.0 },
+    { "mode": "digits", "method": "DOWN", "value": 2.675, "precision": 1, "expected": 2.6 },
+    { "mode": "rounding", "method": "DOWN", "value": 2.675, "precision": 0.5, "expected": 2.5 }
+  ]
+}

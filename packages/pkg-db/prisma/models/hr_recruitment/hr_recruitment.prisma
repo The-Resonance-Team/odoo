@@ -63,6 +63,11 @@ model HrApplicant {
   hrApplicantResUsersInterviewerses HrApplicantResUsersInterviewers[]
   calendarEventHrRecruitments       CalendarEventHrRecruitment[]
 
+  hrApplicantSkills HrApplicantSkill[]
+  hrApplicantHrSkills HrApplicantHrSkill[]
+  hrApplicantHrRecruitmentSkills HrApplicantHrRecruitmentSkills?
+  surveyUserInputHrRecruitmentSurveys SurveyUserInputHrRecruitmentSurvey[]
+
   @@index([jobId, stageId], where: raw("active IS TRUE"), map: "hr_applicant__job_id_stage_id_idx")
   @@index([active])
   @@index([campaignId])

@@ -1,0 +1,19 @@
+// Sidecar for `hr_job` columns declared by addon `hr_recruitment_survey` (ADR 0006).
+model HrJobHrRecruitmentSurvey {
+  hrJobId  BigInt        @id @map("hr_job_id")
+  hrJob    HrJob         @relation(fields: [hrJobId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  surveyId BigInt?       @map("survey_id")
+  survey   SurveySurvey? @relation(fields: [surveyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([surveyId])
+}
+
+// Sidecar for `survey_user_input` columns declared by addon `hr_recruitment_survey` (ADR 0006).
+model SurveyUserInputHrRecruitmentSurvey {
+  surveyUserInputId BigInt          @id @map("survey_user_input_id")
+  surveyUserInput   SurveyUserInput @relation(fields: [surveyUserInputId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  applicantId       BigInt?         @map("applicant_id")
+  applicant         HrApplicant?    @relation(fields: [applicantId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([applicantId])
+}

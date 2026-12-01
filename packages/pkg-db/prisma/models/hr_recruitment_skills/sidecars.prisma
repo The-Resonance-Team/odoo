@@ -1,0 +1,8 @@
+// Sidecar for `hr_applicant` columns declared by addon `hr_recruitment_skills` (ADR 0006).
+model HrApplicantHrRecruitmentSkills {
+  hrApplicantId BigInt      @id @map("hr_applicant_id")
+  hrApplicant   HrApplicant @relation(fields: [hrApplicantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  degreeScore   Int?        @map("degree_score")
+  matchingScore Int?        @map("matching_score")
+  skillsScore   Int?        @map("skills_score")
+}

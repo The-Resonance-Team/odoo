@@ -37,6 +37,8 @@ model UserLog {
   user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
 
+  userLogHrPresence UserLogHrPresence?
+
   @@index([userId])
 }
 

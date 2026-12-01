@@ -1,0 +1,24 @@
+// `l10n_es_edi_facturae.ac_role_type` (table `l10n_es_edi_facturae_ac_role_type`).
+model L10nEsEdiFacturaeAcRoleType {
+  id                                     BigInt                                  @id @default(autoincrement())
+  code                                   String
+  name                                   Json                                     // translated
+  createdAt                              DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                              DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  l10nEsEdiFacturaeAcRoleTypeResPartners L10nEsEdiFacturaeAcRoleTypeResPartner[]
+
+  @@map("l10n_es_edi_facturae_ac_role_type")
+}
+
+// Odoo relation table `l10n_es_edi_facturae_ac_role_type_res_partner_rel` (res_partner_id -> res.partner, l10n_es_edi_facturae_ac_role_type_id -> l10n_es_edi_facturae.ac_role_type).
+model L10nEsEdiFacturaeAcRoleTypeResPartner {
+  resPartnerId                  BigInt                      @map("res_partner_id")
+  resPartner                    Partner                     @relation(map: "l10n_es_edi_facturae_ac_role_type_res_partner_rel_res_2d87a0245", fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_es_edi_facturae_ac_role_type_id BigInt                      @map("l10n_es_edi_facturae_ac_role_type_id")
+  l10nEsEdiFacturaeAcRoleType   L10nEsEdiFacturaeAcRoleType @relation(map: "l10n_es_edi_facturae_ac_role_type_res_partner_rel_l10_0beec50c5", fields: [l10n_es_edi_facturae_ac_role_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([resPartnerId, l10n_es_edi_facturae_ac_role_type_id])
+  @@index([l10n_es_edi_facturae_ac_role_type_id, resPartnerId])
+  @@map("l10n_es_edi_facturae_ac_role_type_res_partner_rel")
+}

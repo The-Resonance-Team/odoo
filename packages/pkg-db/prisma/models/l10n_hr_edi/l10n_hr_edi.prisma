@@ -1,0 +1,54 @@
+// `l10n_hr_edi.addendum` (table `l10n_hr_edi_addendum`).
+model L10nHrEdiAddendum {
+  id                       BigInt      @id @default(autoincrement())
+  businessDocumentStatus   String?     @map("business_document_status") // closed selection, CHECK in the migration
+  businessStatusReason     String?     @map("business_status_reason")
+  fiscalizationChannelType String?     @map("fiscalization_channel_type") // closed selection, CHECK in the migration
+  fiscalizationError       String?     @map("fiscalization_error")
+  fiscalizationNumber      String?     @map("fiscalization_number")
+  fiscalizationRequest     String?     @map("fiscalization_request")
+  fiscalizationStatus      String?     @map("fiscalization_status") // closed selection, CHECK in the migration
+  invoiceSendingTime       DateTime?   @db.Timestamptz(6) @map("invoice_sending_time")
+  merDocumentEid           String?     @map("mer_document_eid")
+  merDocumentStatus        String?     @map("mer_document_status") // closed selection, CHECK in the migration
+  merSignedXmlArchived     Boolean?    @map("mer_signed_xml_archived")
+  moveId                   BigInt      @map("move_id")
+  move                     AccountMove @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  paymentMethodType        String?     @map("payment_method_type") // closed selection, CHECK in the migration
+  paymentReportedAmount    Decimal?    @db.Decimal @map("payment_reported_amount")
+  createdAt                DateTime?   @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?   @map("updated_at") @db.Timestamptz(6)
+
+  @@index([moveId])
+  @@map("l10n_hr_edi_addendum")
+}
+
+// `l10n_hr.kpd.category` (table `l10n_hr_kpd_category`).
+model L10nHrKpdCategory {
+  id                        BigInt                     @id @default(autoincrement())
+  description               String?
+  name                      String
+  sector                    String?
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveLineL10nHrEdis AccountMoveLineL10nHrEdi[]
+  productTemplateL10nHrEdis ProductTemplateL10nHrEdi[]
+
+  @@map("l10n_hr_kpd_category")
+}
+
+// `l10n.hr.tax.category` (table `l10n_hr_tax_category`).
+model L10nHrTaxCategory {
+  id            BigInt    @id @default(autoincrement())
+  categoryName  String?   @map("category_name")
+  codeHr        String?   @map("code_hr")
+  codeTaxScheme String?   @map("code_tax_scheme")
+  codeUntdid    String?   @map("code_untdid")
+  description   String?
+  name          String
+  createdAt     DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@map("l10n_hr_tax_category")
+}

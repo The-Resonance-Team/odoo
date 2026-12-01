@@ -1,0 +1,37 @@
+// `l10n_pl.bank.account.verification` (table `l10n_pl_bank_account_verification`).
+model L10nPlBankAccountVerification {
+  id                       BigInt                 @id @default(autoincrement())
+  partnerBankAccountNumber String?                @map("partner_bank_account_number")
+  partnerBankId            BigInt?                @map("partner_bank_id")
+  partnerBank              PartnerBankAccount?    @relation(fields: [partnerBankId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerId                BigInt?                @map("partner_id")
+  partner                  Partner?               @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerVat               String?                @map("partner_vat")
+  verificationDate         DateTime?              @db.Date @map("verification_date")
+  verificationRequestId    String?                @map("verification_request_id")
+  verificationStatus       String                 @map("verification_status") // closed selection, CHECK in the migration
+  verificationTimestamp    DateTime?              @db.Timestamptz(6) @map("verification_timestamp")
+  createdAt                DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  accountPaymentL10nPls    AccountPaymentL10nPl[]
+
+  @@unique([verificationDate, partnerBankAccountNumber, partnerVat], map: "l10n_pl_bank_account_verification__verification_index")
+  @@index([partnerBankId])
+  @@index([partnerId])
+  @@map("l10n_pl_bank_account_verification")
+}
+
+// `l10n_pl.l10n_pl_tax_office` (table `l10n_pl_l10n_pl_tax_office`).
+model L10nPlL10nPlTaxOffice {
+  id             BigInt          @id @default(autoincrement())
+  code           String
+  name           String
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  companyL10nPls CompanyL10nPl[]
+
+  @@unique([code], map: "l10n_pl_l10n_pl_tax_office__code_company_uniq")
+  @@map("l10n_pl_l10n_pl_tax_office")
+}

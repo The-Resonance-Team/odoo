@@ -12,6 +12,26 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_hr_recruitment_survey__survey_sidecars', // S17
   't10_hr_skills_event__event_sidecars', // S17
   't10_hr_skills_survey__survey_sidecars', // S17
+  't10_l10n_bg_ledger__sidecars', // S22
+  't10_l10n_ch__sidecars', // S22
+  't10_l10n_cz__tables', // S22
+  't10_l10n_de__sidecars', // S22
+  't10_l10n_dk__tables', // S22
+  't10_l10n_ee__sidecars', // S22
+  't10_l10n_es__sidecars', // S22
+  't10_l10n_fr_account__sidecars', // S22
+  't10_l10n_hr_edi__tables', // S22
+  't10_l10n_hr_edi__z_secret_ciphertext', // S22
+  't10_l10n_hu_edi__sidecars', // S22
+  't10_l10n_hu_edi__trigram_indexes', // S22
+  't10_l10n_hu_edi__z_secret_ciphertext', // S22
+  't10_l10n_nl__sidecars', // S22
+  't10_l10n_pl__tables', // S22
+  't10_l10n_pt__sidecars', // S22
+  't10_l10n_ro__sidecars', // S22
+  't10_l10n_rs_edi__sidecars', // S22
+  't10_l10n_rs_edi__z_secret_ciphertext', // S22
+  't10_l10n_se__sidecars', // S22
   't10_l10n_vn__sidecars', // S21
   't10_mass_mailing_crm_sms__sidecars', // S19
   't10_mrp_account__wip_analytic', // S14
@@ -70,6 +90,24 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_delivery__carriers', // S16
   't11_hr_holidays_attendance__attendance_sidecars', // S17
   't11_hr_presence__presence_sidecars', // S17
+  't11_l10n_dk_fik__sidecars', // S22
+  't11_l10n_es_edi_facturae__tables', // S22
+  't11_l10n_es_edi_sii__tables', // S22
+  't11_l10n_es_edi_tbai__tables', // S22
+  't11_l10n_es_edi_verifactu__tables', // S22
+  't11_l10n_es_pos__sidecars', // S22
+  't11_l10n_es_stock__tables', // S22
+  't11_l10n_fr_facturx_chorus_pro__sidecars', // S22
+  't11_l10n_fr_hr_holidays__sidecars', // S22
+  't11_l10n_fr_pdp__tables', // S22
+  't11_l10n_fr_pos_cert__tables', // S22
+  't11_l10n_gr_edi__tables', // S22
+  't11_l10n_gr_edi__z_secret_ciphertext', // S22
+  't11_l10n_it_edi__tables', // S22
+  't11_l10n_pl_edi__sidecars', // S22
+  't11_l10n_pl_edi__z_secret_ciphertext', // S22
+  't11_l10n_ro_edi__tables', // S22
+  't11_l10n_ro_edi__z_secret_ciphertext', // S22
   't11_l10n_vn_edi_viettel__sinvoice', // S21
   't11_l10n_vn_edi_viettel__z_secret_ciphertext', // S21
   't11_mass_mailing_sale__mailing_sidecars', // S15
@@ -95,6 +133,16 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_website_slides__z_secret_ciphertext', // S20
   't12_event_sale__sidecars', // S20
   't12_hr_skills_slides__sidecars', // S20
+  't12_l10n_es_edi_tbai_pos__sidecars', // S22
+  't12_l10n_es_edi_verifactu_pos__sidecars', // S22
+  't12_l10n_fr_pdp_penalty_rate__tables', // S22
+  't12_l10n_gr_edi_delivery_note__sidecars', // S22
+  't12_l10n_gr_edi_e_invoo__sidecars', // S22
+  't12_l10n_it_edi_doi__tables', // S22
+  't12_l10n_it_edi_sale__sidecars', // S22
+  't12_l10n_pl_edi_batch__tables', // S22
+  't12_l10n_pl_edi_jst__sidecars', // S22
+  't12_l10n_pl_edi_offline__sidecars', // S22
   't12_l10n_vn_edi_viettel_pos__sidecars', // S21
   't12_l10n_vn_edi_viettel_stock__sidecars', // S21
   't12_mass_mailing_sale_sms__sms_sidecars', // S15
@@ -121,6 +169,11 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_website_slides_forum__sidecars', // S20
   't12_website_slides_survey__surveys', // S20
   't13_event_booth_sale__booth_sales', // S20
+  't13_l10n_es_website_sale__sidecars', // S22
+  't13_l10n_gr_edi_e_invoo_bridge__sidecars', // S22
+  't13_l10n_gr_edi_e_invoo_bridge__z_secret_ciphertext', // S22
+  't13_l10n_it_stock_ddt__sidecars', // S22
+  't13_l10n_ro_edi_stock__sidecars', // S22
   't13_sale_expense_margin__expense_margin_sidecars', // S15
   't13_sale_project__project_sidecars', // S15
   't13_website_crm_partner_assign__partner_assign', // S19

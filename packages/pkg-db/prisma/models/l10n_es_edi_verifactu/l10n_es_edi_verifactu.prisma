@@ -1,0 +1,46 @@
+// `l10n_es_edi_verifactu.document` (table `l10n_es_edi_verifactu_document`).
+model L10nEsEdiVerifactuDocument {
+  id                                              BigInt                                           @id @default(autoincrement())
+  chainIndex                                      Int?                                             @map("chain_index")
+  companyId                                       BigInt                                           @map("company_id")
+  company                                         Company                                          @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  documentType                                    String                                           @map("document_type") // closed selection, CHECK in the migration
+  errors                                          String?
+  jsonAttachmentId                                BigInt?                                          @map("json_attachment_id")
+  jsonAttachment                                  Attachment?                                      @relation(fields: [jsonAttachmentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  moveId                                          BigInt?                                          @map("move_id")
+  move                                            AccountMove?                                     @relation(fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  obligadoPartnerId                               BigInt                                           @map("obligado_partner_id")
+  obligadoPartner                                 Partner                                          @relation(fields: [obligadoPartnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  responseCsv                                     String?                                          @map("response_csv")
+  state                                           String?                                           // closed selection, CHECK in the migration
+  createdAt                                       DateTime?                                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                                       DateTime?                                        @map("updated_at") @db.Timestamptz(6)
+
+  l10nEsEdiVerifactuDocumentL10nEsEdiVerifactuPos L10nEsEdiVerifactuDocumentL10nEsEdiVerifactuPos?
+
+  @@index([companyId])
+  @@index([jsonAttachmentId])
+  @@index([moveId])
+  @@index([obligadoPartnerId])
+  @@map("l10n_es_edi_verifactu_document")
+}
+
+// `l10n_es_edi_verifactu.issuer` (table `l10n_es_edi_verifactu_issuer`).
+model L10nEsEdiVerifactuIssuer {
+  id                BigInt          @id @default(autoincrement())
+  chainSequenceId   BigInt?         @map("chain_sequence_id")
+  chainSequence     RecordSequence? @relation(fields: [chainSequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId         BigInt          @map("company_id")
+  company           Company         @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  nextBatchTime     DateTime?       @db.Timestamptz(6) @map("next_batch_time")
+  obligadoPartnerId BigInt          @map("obligado_partner_id")
+  obligadoPartner   Partner         @relation(fields: [obligadoPartnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt         DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([companyId, obligadoPartnerId], map: "l10n_es_edi_verifactu_issuer__unique_issuer_per_obligado")
+  @@index([chainSequenceId])
+  @@index([obligadoPartnerId])
+  @@map("l10n_es_edi_verifactu_issuer")
+}

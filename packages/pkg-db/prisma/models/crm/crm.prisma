@@ -84,6 +84,12 @@ model CrmLead {
   projectProjectCrmSaleProjects ProjectProjectCrmSaleProject[]
   saleOrderSaleCrms SaleOrderSaleCrm[]
 
+  crmLeadDeclinedPartners CrmLeadDeclinedPartner[]
+  crmLeadCrmIapEnrich CrmLeadCrmIapEnrich?
+  crmLeadCrmIapMine CrmLeadCrmIapMine?
+  crmLeadWebsiteCrmIapReveal CrmLeadWebsiteCrmIapReveal?
+  crmLeadWebsiteCrmPartnerAssign CrmLeadWebsiteCrmPartnerAssign?
+
   @@index([userId, teamId, type])
   @@index([createdAt, teamId])
   @@index([priority(sort: Desc), id(sort: Desc)], where: raw("active IS TRUE"), map: "crm_lead__default_order_idx")

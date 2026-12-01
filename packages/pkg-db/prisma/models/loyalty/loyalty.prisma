@@ -108,6 +108,8 @@ model LoyaltyProgram {
   loyaltyProgramPosConfigs LoyaltyProgramPosConfig[]
   loyaltyProgramPosLoyalty LoyaltyProgramPosLoyalty?
 
+  loyaltyProgramWebsiteSaleLoyalty LoyaltyProgramWebsiteSaleLoyalty?
+
   @@index([companyId])
   @@index([currencyId])
 }
@@ -149,6 +151,8 @@ model LoyaltyReward {
 
   posOrderLinePosLoyalties PosOrderLinePosLoyalty[]
 
+  saleOrderDisabledAutoRewardses SaleOrderDisabledAutoRewards[]
+
   @@index([companyId])
   @@index([discountLineProductId])
   @@index([discountProductCategoryId])
@@ -187,6 +191,8 @@ model LoyaltyRule {
   loyaltyRuleSaleOrders LoyaltyRuleSaleOrder[]
 
   loyaltyRulePosLoyalty LoyaltyRulePosLoyalty?
+
+  loyaltyRuleWebsiteSaleLoyalty LoyaltyRuleWebsiteSaleLoyalty?
 
   @@index([companyId])
   @@index([productCategoryId])

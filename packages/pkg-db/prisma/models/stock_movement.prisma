@@ -179,6 +179,8 @@ model StockPicking {
 
   stockPickingPosStock StockPickingPosStock?
 
+  stockPickingWebsiteSaleStock StockPickingWebsiteSaleStock?
+
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
   @@index([companyId], map: "stock_picking__company_id_index")

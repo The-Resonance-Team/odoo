@@ -60,6 +60,9 @@ model Country {
 
   posPresetPosSelfOrders PosPresetPosSelfOrder[]
 
+  crmIapLeadMiningRequestResCountries CrmIapLeadMiningRequestResCountry[]
+  crmRevealRuleResCountries CrmRevealRuleResCountry[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -91,6 +94,9 @@ model CountryRegion {
   deliveryCarrierStates DeliveryCarrierState[]
 
   posPresetPosSelfOrders PosPresetPosSelfOrder[]
+
+  crmIapLeadMiningRequestResCountryStates CrmIapLeadMiningRequestResCountryState[]
+  crmRevealRuleResCountryStates CrmRevealRuleResCountryState[]
 
   @@unique([countryId, code])
 }
@@ -201,6 +207,8 @@ model Language {
 
   posConfigResLangs PosConfigResLang[]
   posConfigPosSelfOrders PosConfigPosSelfOrder[]
+
+  productFeeds ProductFeed[]
 }
 
 model CountryGroup {

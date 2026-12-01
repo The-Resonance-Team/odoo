@@ -30,15 +30,6 @@ const deferred = [
   'blog_post_blog_tag_rel',
   'blog_tag',
   'blog_tag_category',
-  'crm_iap_lead_industry_crm_reveal_rule_rel',
-  'crm_iap_lead_role_crm_reveal_rule_rel',
-  'crm_lead_declined_partner',
-  'crm_reveal_rule',
-  'crm_reveal_rule_crm_tag_rel',
-  'crm_reveal_rule_res_country_rel',
-  'crm_reveal_rule_res_country_state_rel',
-  'crm_reveal_view',
-  'delivery_carrier_stock_warehouse_rel',
   'event_allowed_track_tags_rel',
   'event_booth_registration',
   'event_quiz',
@@ -64,27 +55,9 @@ const deferred = [
   'forum_tag',
   'forum_tag_follower_rel',
   'forum_tag_rel',
-  'product_accessory_rel',
-  'product_alternative_rel',
-  'product_attribute_category',
-  'product_feed',
-  'product_feed_product_public_category_rel',
-  'product_image',
-  'product_image_attribute_value_rel',
-  'product_product_image_rel',
-  'product_public_category',
-  'product_public_category_product_template_rel',
-  'product_public_category_website_rel',
-  'product_ribbon',
-  'product_stock_notification_rel',
-  'product_wishlist',
   'rel_slide_tag',
   'rel_upload_groups',
   'res_groups_slide_channel_rel',
-  'res_partner_activation',
-  'res_partner_res_partner_tag_rel',
-  'res_partner_tag',
-  'sale_order_disabled_auto_rewards_rel',
   'slide_answer',
   'slide_channel',
   'slide_channel_partner',
@@ -98,19 +71,14 @@ const deferred = [
   'slide_slide_partner',
   'slide_slide_resource',
   'slide_tag',
-  'uom_uom_website_rel',
-  'website_checkout_step',
   'website_event_menu',
-  'website_extra_step_category_rel',
-  'website_sale_extra_field',
-  'withdrawal_request',
 ];
 
 test('slice S8 table counts match the storage map', () => {
   expect(idTables.length).toBe(54);
   expect(linkTables.length).toBe(22);
   expect(sidecars.length).toBe(44);
-  expect(deferred.length).toBe(79);
+  expect(deferred.length).toBe(47);
 });
 
 test('slice S8 tables exist, ids are identity and no timestamp is naive', async () => {

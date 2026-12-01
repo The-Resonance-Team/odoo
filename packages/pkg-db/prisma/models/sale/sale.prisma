@@ -92,6 +92,10 @@ model SaleOrder {
 
   posOrderLinePosSales PosOrderLinePosSale[]
 
+  withdrawalRequests WithdrawalRequest[]
+  saleOrderDisabledAutoRewardses SaleOrderDisabledAutoRewards[]
+  saleOrderWebsiteSale SaleOrderWebsiteSale?
+
   @@index([dateOrder(sort: Desc), id(sort: Desc)], map: "sale_order__date_order_id_idx")
   @@index([analyticAccountId])
   @@index([campaignId])

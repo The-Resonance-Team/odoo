@@ -1,0 +1,29 @@
+// Sidecar for `website` columns declared by addon `website_sale_stock` (ADR 0006).
+model WebsiteWebsiteSaleStock {
+  websiteId   BigInt          @id @map("website_id")
+  website     Website         @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  warehouseId BigInt?         @map("warehouse_id")
+  warehouse   StockWarehouse? @relation(fields: [warehouseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([warehouseId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `website_sale_stock` (ADR 0006).
+model PartnerWebsiteSaleStock {
+  partnerId              BigInt           @id @map("partner_id")
+  partner                Partner          @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pickupDeliveryMethodId BigInt?          @map("pickup_delivery_method_id")
+  pickupDeliveryMethod   DeliveryCarrier? @relation(fields: [pickupDeliveryMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([pickupDeliveryMethodId])
+}
+
+// Sidecar for `stock_picking` columns declared by addon `website_sale_stock` (ADR 0006).
+model StockPickingWebsiteSaleStock {
+  stockPickingId BigInt       @id @map("stock_picking_id")
+  stockPicking   StockPicking @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId      BigInt?      @map("website_id")
+  website        Website?     @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([websiteId])
+}

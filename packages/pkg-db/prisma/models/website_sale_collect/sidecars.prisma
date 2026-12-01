@@ -1,0 +1,16 @@
+// Sidecar for `payment_provider` columns declared by addon `website_sale_collect` (ADR 0006).
+model PaymentProviderWebsiteSaleCollect {
+  paymentProviderId BigInt          @id @map("payment_provider_id")
+  paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  customMode        String?         @map("custom_mode") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `website_sale_collect` (ADR 0006).
+model StockWarehouseWebsiteSaleCollect {
+  stockWarehouseId BigInt            @id @map("stock_warehouse_id")
+  stockWarehouse   StockWarehouse    @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  openingHours     BigInt?           @map("opening_hours")
+  openingHoursRel  ResourceCalendar? @relation(fields: [openingHours], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([openingHours])
+}

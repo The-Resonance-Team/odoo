@@ -1,0 +1,6 @@
+// Sidecar for `website` columns declared by addon `website_profile` (ADR 0006).
+model WebsiteWebsiteProfile {
+  websiteId       BigInt  @id @map("website_id")
+  website         Website @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  karmaProfileMin Int?    @map("karma_profile_min")
+}

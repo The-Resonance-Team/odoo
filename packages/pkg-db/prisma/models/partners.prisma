@@ -232,6 +232,8 @@ model Company {
 
   companyPosStock CompanyPosStock?
 
+  companyWebsiteSale CompanyWebsiteSale?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -429,6 +431,15 @@ model Partner {
   repairOrders RepairOrder[]
   partnerDelivery PartnerDelivery?
   partnerStockDelivery PartnerStockDelivery?
+
+  productStockNotifications ProductStockNotification[]
+  productWishlists ProductWishlist[]
+  crmLeadDeclinedPartners CrmLeadDeclinedPartner[]
+  resPartnerResPartnerTags ResPartnerResPartnerTag[]
+  crmLeadWebsiteCrmPartnerAssigns CrmLeadWebsiteCrmPartnerAssign[]
+  partnerWebsiteCrmPartnerAssignAssignedPartners PartnerWebsiteCrmPartnerAssign[] @relation("PartnerWebsiteCrmPartnerAssign_assignedPartnerId")
+  partnerWebsiteCrmPartnerAssign PartnerWebsiteCrmPartnerAssign? @relation("PartnerWebsiteCrmPartnerAssign_partnerId")
+  partnerWebsiteSaleStock PartnerWebsiteSaleStock?
 
   @@index([companyId])
   @@index([parentId])

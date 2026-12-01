@@ -1,5 +1,7 @@
 # HR time, attendance and skills storage map (slice S17)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S17 is the fourth family of the stack part 2. It ports the 10 addons that slices S7 and S9 deferred because their tier is 10 or above
 (`hr_attendance`, `hr_holidays`, `hr_recruitment_skills`, `hr_recruitment_survey`, `hr_skills_event` and `hr_skills_survey` at tier 10;
 `hr_holidays_attendance`, `hr_presence` and `project_timesheet_holidays` at tier 11; `sale_timesheet` at tier 14). The slice stores data only.

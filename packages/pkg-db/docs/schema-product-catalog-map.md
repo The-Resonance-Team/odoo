@@ -1,5 +1,7 @@
 # Product catalog storage map (slice S3)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S3 of the port stack: the `uom`, `barcodes`, `barcodes_gs1_nomenclature` and `product` addons.
 Most of the catalog (units, categories, templates, variants, attributes, pricelists, supplier info,
 combos, tags, packaging) was ported before the stack and is documented in `schema-product-map.md` and

@@ -4,6 +4,9 @@ These documents describe storage and source evidence. A mapped field does not
 establish import support or Odoo behavior parity. The project-wide compatibility
 ledger remains in [`docs/DIFF.md`](../../../docs/DIFF.md).
 
+Tax tables skipped by earlier slices are no longer blocked by the Prisma rule on
+statutory configuration; see [ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md).
+
 ## Scope and reference profiles
 
 - [Community schema scope](community-schema-scope.md)

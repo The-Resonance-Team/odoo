@@ -1,5 +1,7 @@
 # Inventory, procurement and manufacturing storage map (slice S5)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S5 of the port stack: the `maintenance`, `stock`, `mrp`, `purchase` addons and the four small addons that
 only extend them. It stores data only. It does not reserve stock, run procurement rules, plan production, value
 inventory or post purchase accruals. A mapped field does not establish import support or Odoo behavior parity.

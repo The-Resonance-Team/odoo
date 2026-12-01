@@ -1,5 +1,7 @@
 # Delivery and repair storage map (slice S16)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S16 is the third family of the stack part 2. It ports the 5 addons that slice S6 deferred because their tier is 11 or 12
 (`delivery` at tier 11, then `repair`, `sale_gelato`, `sale_loyalty_delivery` and `stock_delivery` at tier 12). The slice stores data only.
 It does not compute carrier rates, shipping labels, repair parts availability, order invoicing or Gelato print orders, and a mapped field

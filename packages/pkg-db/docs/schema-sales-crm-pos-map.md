@@ -1,5 +1,7 @@
 # Sales, CRM and point of sale storage map (slice S6)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S6 of the port stack: `sales_team`, `utm`, `crm`, `im_livechat`, `loyalty`, `point_of_sale` and the small addons that
 extend them, up to tier 9. It stores data only. It does not price orders, run loyalty rules, route live chats, close a
 POS session or post an order. A mapped field does not establish import support or Odoo behavior parity.

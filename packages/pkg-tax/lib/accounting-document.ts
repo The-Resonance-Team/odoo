@@ -1,5 +1,5 @@
 // Port of `_add_accounting_data_in_base_lines_tax_details` (odoo-old/addons/account/models/account_tax.py
-// :2548-2560): for every base line of a document, the repartition lines of each tax data with their amounts,
+// :2548-2559): for every base line of a document, the repartition lines of each tax data with their amounts,
 // accounts, tags and accounting grouping keys, and the tags of the base line. It runs on the rounded
 // document amounts (`tax_amount_currency` and `tax_amount`) where `computeAll` runs on the raw ones, and
 // shares `addAccountingData` with it. The input lines are not modified.

@@ -1,7 +1,7 @@
 # Scope `aggregate` (version 5, kind `document`): whole documents on taxes with repartition lines, accounts, tags,
 # reverse charge and cash-basis taxes. Per case: `_add_tax_details_in_base_lines`, `_round_base_lines_tax_details`
 # and `_add_accounting_data_in_base_lines_tax_details` (account/models/account_tax.py:1809-1822, 2229-2339,
-# 2548-2560), then `_aggregate_base_lines_tax_details` and `_aggregate_base_lines_aggregated_values` (:2566-2770)
+# 2548-2559), then `_aggregate_base_lines_tax_details` and `_aggregate_base_lines_aggregated_values` (:2566-2770)
 # grouped by the accounting grouping key of the first, and of the last, repartition line of each tax data
 # (`_prepare_base_line_tax_repartition_grouping_key`, :2359; None for a tax data without lines). Recorded: the
 # tax details of every line, its tags, every repartition line's amounts, account, tags and grouping key, and

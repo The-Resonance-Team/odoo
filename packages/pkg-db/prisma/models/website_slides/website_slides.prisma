@@ -1,0 +1,372 @@
+// `slide.answer` (table `slide_answer`).
+model SlideAnswer {
+  id         BigInt        @id @default(autoincrement())
+  comment    Json?          // translated
+  isCorrect  Boolean?      @map("is_correct")
+  questionId BigInt        @map("question_id")
+  question   SlideQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence   Int?
+  textValue  Json          @map("text_value") // translated
+  createdAt  DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@index([questionId])
+  @@map("slide_answer")
+}
+
+// `slide.channel` (table `slide_channel`).
+model SlideChannel {
+  id                                                       BigInt                                 @id @default(autoincrement())
+  accessToken                                              String?                                @map("access_token")
+  active                                                   Boolean?
+  allowComment                                             Boolean?                               @map("allow_comment")
+  channelType                                              String                                 @map("channel_type") // closed selection, CHECK in the migration
+  color                                                    Int?
+  completedTemplateId                                      BigInt?                                @map("completed_template_id")
+  completedTemplate                                        MailTemplate?                          @relation("SlideChannel_completedTemplateId", fields: [completedTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                                              Json?                                   // translated
+  descriptionHtml                                          Json?                                  @map("description_html") // translated
+  descriptionShort                                         Json?                                  @map("description_short") // translated
+  enroll                                                   String                                  // open selection (extended by selection_add, or values built in code): no CHECK
+  enrollMsg                                                Json?                                  @map("enroll_msg") // translated
+  karmaGenChannelFinish                                    Int?                                   @map("karma_gen_channel_finish")
+  karmaGenChannelRank                                      Int?                                   @map("karma_gen_channel_rank")
+  karmaReview                                              Int?                                   @map("karma_review")
+  karmaSlideComment                                        Int?                                   @map("karma_slide_comment")
+  karmaSlideVote                                           Int?                                   @map("karma_slide_vote")
+  name                                                     Json                                    // translated
+  nbrArticle                                               Int?                                   @map("nbr_article")
+  nbrDocument                                              Int?                                   @map("nbr_document")
+  nbrInfographic                                           Int?                                   @map("nbr_infographic")
+  nbrQuiz                                                  Int?                                   @map("nbr_quiz")
+  nbrVideo                                                 Int?                                   @map("nbr_video")
+  promoteStrategy                                          String?                                @map("promote_strategy") // closed selection, CHECK in the migration
+  promotedSlideId                                          BigInt?                                @map("promoted_slide_id")
+  promotedSlide                                            SlideSlide?                            @relation("SlideChannel_promotedSlideId", fields: [promotedSlideId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  publishTemplateId                                        BigInt?                                @map("publish_template_id")
+  publishTemplate                                          MailTemplate?                          @relation("SlideChannel_publishTemplateId", fields: [publishTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                                                 Int?
+  shareChannelTemplateId                                   BigInt?                                @map("share_channel_template_id")
+  shareChannelTemplate                                     MailTemplate?                          @relation("SlideChannel_shareChannelTemplateId", fields: [shareChannelTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  shareSlideTemplateId                                     BigInt?                                @map("share_slide_template_id")
+  shareSlideTemplate                                       MailTemplate?                          @relation("SlideChannel_shareSlideTemplateId", fields: [shareSlideTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  slideLastUpdate                                          DateTime?                              @db.Date @map("slide_last_update")
+  totalSlides                                              Int?                                   @map("total_slides")
+  totalTime                                                Decimal?                               @db.Decimal @map("total_time")
+  totalViews                                               Int?                                   @map("total_views")
+  totalVotes                                               Int?                                   @map("total_votes")
+  userId                                                   BigInt?                                @map("user_id")
+  user                                                     User?                                  @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  visibility                                               String                                  // closed selection, CHECK in the migration
+  websiteId                                                BigInt?                                @map("website_id")
+  website                                                  Website?                               @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  websiteMetaOgImg                                         String?                                @map("website_meta_og_img")
+  websiteMetaTitle                                         Json?                                  @map("website_meta_title") // translated
+  websiteMetaDescription                                   Json?                                  @map("website_meta_description") // translated
+  websiteMetaKeywords                                      Json?                                  @map("website_meta_keywords") // translated
+  seoName                                                  Json?                                  @map("seo_name") // translated
+  coverProperties                                          String?                                @map("cover_properties")
+  isPublished                                              Boolean?                               @map("is_published")
+  isSeoOptimized                                           Boolean?                               @map("is_seo_optimized")
+  publishOn                                                DateTime?                              @db.Timestamptz(6) @map("publish_on")
+  publishedDate                                            DateTime?                              @db.Timestamptz(6) @map("published_date")
+  ratingLastValue                                          Float?                                 @map("rating_last_value")
+  createdAt                                                DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                                                DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  slideChannelPartners                                     SlideChannelPartner[]
+  slideSlideChannels                                       SlideSlide[]                           @relation("SlideSlide_channelId")
+  slideSlidePartners                                       SlideSlidePartner[]
+  relUploadGroupses                                        RelUploadGroups[]
+  resGroupsSlideChannels                                   ResGroupsSlideChannel[]
+  slideChannelPrerequisiteSlideChannelChannels             SlideChannelPrerequisiteSlideChannel[] @relation("SlideChannelPrerequisiteSlideChannel_channelId")
+  slideChannelPrerequisiteSlideChannelPrerequisiteChannels SlideChannelPrerequisiteSlideChannel[] @relation("SlideChannelPrerequisiteSlideChannel_prerequisiteChannelId")
+  slideChannelTagLinks                                     SlideChannelTagLink[]
+  websiteTrackWebsiteSlideses                              WebsiteTrackWebsiteSlides[]
+  hrResumeLineHrSkillsSlideses                             HrResumeLineHrSkillsSlides[]
+  slideChannelWebsiteSaleSlides                            SlideChannelWebsiteSaleSlides?
+  slideChannelWebsiteSlidesForum                           SlideChannelWebsiteSlidesForum?
+  slideChannelWebsiteSlidesSurvey                          SlideChannelWebsiteSlidesSurvey?
+  forumForumWebsiteSlidesForums                            ForumForumWebsiteSlidesForum[]
+
+  @@index([completedTemplateId])
+  @@index([promotedSlideId])
+  @@index([publishTemplateId])
+  @@index([shareChannelTemplateId])
+  @@index([shareSlideTemplateId])
+  @@index([userId])
+  @@index([websiteId])
+  @@index([isPublished])
+  @@map("slide_channel")
+}
+
+// `slide.channel.partner` (table `slide_channel_partner`).
+model SlideChannelPartner {
+  id                                     BigInt                                  @id @default(autoincrement())
+  active                                 Boolean?
+  channelId                              BigInt                                  @map("channel_id")
+  channel                                SlideChannel                            @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  completedSlidesCount                   Int?                                    @map("completed_slides_count")
+  completion                             Int?
+  completionDate                         DateTime?                               @db.Timestamptz(6) @map("completion_date")
+  lastInvitationDate                     DateTime?                               @db.Timestamptz(6) @map("last_invitation_date")
+  memberStatus                           String                                  @map("member_status") // closed selection, CHECK in the migration
+  partnerId                              BigInt                                  @map("partner_id")
+  partner                                Partner                                 @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt                              DateTime?                               @map("created_at") @db.Timestamptz(6)
+  updatedAt                              DateTime?                               @map("updated_at") @db.Timestamptz(6)
+
+  slideChannelPartnerWebsiteSlidesSurvey SlideChannelPartnerWebsiteSlidesSurvey?
+
+  @@unique([channelId, partnerId], map: "slide_channel_partner__channel_partner_uniq")
+  @@index([partnerId])
+  @@map("slide_channel_partner")
+}
+
+// `slide.channel.tag` (table `slide_channel_tag`).
+model SlideChannelTag {
+  id                   BigInt                @id @default(autoincrement())
+  color                Int?
+  groupId              BigInt                @map("group_id")
+  group                SlideChannelTagGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  groupSequence        Int?                  @map("group_sequence")
+  name                 Json                   // translated
+  sequence             Int
+  createdAt            DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  slideChannelTagLinks SlideChannelTagLink[]
+
+  @@index([groupSequence], map: "slide_channel_tag__group_sequence_idx")
+  @@index([groupId])
+  @@index([sequence])
+  @@map("slide_channel_tag")
+}
+
+// `slide.channel.tag.group` (table `slide_channel_tag_group`).
+model SlideChannelTagGroup {
+  id               BigInt            @id @default(autoincrement())
+  name             Json               // translated
+  sequence         Int
+  isPublished      Boolean?          @map("is_published")
+  publishOn        DateTime?         @db.Timestamptz(6) @map("publish_on")
+  publishedDate    DateTime?         @db.Timestamptz(6) @map("published_date")
+  createdAt        DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  slideChannelTags SlideChannelTag[]
+
+  @@index([sequence])
+  @@index([isPublished])
+  @@map("slide_channel_tag_group")
+}
+
+// `slide.embed` (table `slide_embed`).
+model SlideEmbed {
+  id         BigInt     @id @default(autoincrement())
+  countViews Int?       @map("count_views")
+  slideId    BigInt     @map("slide_id")
+  slide      SlideSlide @relation(fields: [slideId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  url        String?
+  createdAt  DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  @@index([slideId])
+  @@map("slide_embed")
+}
+
+// `slide.question` (table `slide_question`).
+model SlideQuestion {
+  id           BigInt        @id @default(autoincrement())
+  question     Json           // translated
+  sequence     Int?
+  slideId      BigInt        @map("slide_id")
+  slide        SlideSlide    @relation(fields: [slideId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  slideAnswers SlideAnswer[]
+
+  @@index([slideId])
+  @@map("slide_question")
+}
+
+// `slide.slide` (table `slide_slide`).
+model SlideSlide {
+  id                                  BigInt                               @id @default(autoincrement())
+  active                              Boolean?
+  categoryId                          BigInt?                              @map("category_id")
+  category                            SlideSlide?                          @relation("SlideSlide_categoryId", fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  channelId                           BigInt                               @map("channel_id")
+  channel                             SlideChannel                         @relation("SlideSlide_channelId", fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  completionTime                      Decimal?                             @db.Decimal @map("completion_time")
+  description                         Json?                                 // translated
+  dislikes                            Int?
+  htmlContent                         Json?                                @map("html_content") // translated
+  isCategory                          Boolean?                             @map("is_category")
+  isPreview                           Boolean?                             @map("is_preview")
+  isPublished                         Boolean?                             @map("is_published")
+  likes                               Int?
+  name                                Json                                  // translated
+  nbrArticle                          Int?                                 @map("nbr_article")
+  nbrDocument                         Int?                                 @map("nbr_document")
+  nbrInfographic                      Int?                                 @map("nbr_infographic")
+  nbrQuiz                             Int?                                 @map("nbr_quiz")
+  nbrVideo                            Int?                                 @map("nbr_video")
+  publicViews                         Int?                                 @map("public_views")
+  quizFirstAttemptReward              Int?                                 @map("quiz_first_attempt_reward")
+  quizFourthAttemptReward             Int?                                 @map("quiz_fourth_attempt_reward")
+  quizSecondAttemptReward             Int?                                 @map("quiz_second_attempt_reward")
+  quizThirdAttemptReward              Int?                                 @map("quiz_third_attempt_reward")
+  sequence                            Int?
+  slideCategory                       String                               @map("slide_category") // open selection (extended by selection_add, or values built in code): no CHECK
+  slideResourceDownloadable           Boolean?                             @map("slide_resource_downloadable")
+  slideType                           String?                              @map("slide_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  slideViews                          Int?                                 @map("slide_views")
+  sourceType                          String                               @map("source_type") // closed selection, CHECK in the migration
+  totalSlides                         Int?                                 @map("total_slides")
+  totalViews                          Int?                                 @map("total_views")
+  url                                 String?
+  userId                              BigInt?                              @map("user_id")
+  user                                User?                                @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteMetaOgImg                    String?                              @map("website_meta_og_img")
+  websiteMetaTitle                    Json?                                @map("website_meta_title") // translated
+  websiteMetaDescription              Json?                                @map("website_meta_description") // translated
+  websiteMetaKeywords                 Json?                                @map("website_meta_keywords") // translated
+  seoName                             Json?                                @map("seo_name") // translated
+  isSeoOptimized                      Boolean?                             @map("is_seo_optimized")
+  publishOn                           DateTime?                            @db.Timestamptz(6) @map("publish_on")
+  publishedDate                       DateTime?                            @db.Timestamptz(6) @map("published_date")
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  slideChannelPromotedSlides          SlideChannel[]                       @relation("SlideChannel_promotedSlideId")
+  slideEmbeds                         SlideEmbed[]
+  slideQuestions                      SlideQuestion[]
+  slideSlideCategories                SlideSlide[]                         @relation("SlideSlide_categoryId")
+  slideSlidePartners                  SlideSlidePartner[]
+  slideSlideResources                 SlideSlideResource[]
+  relSlideTags                        RelSlideTag[]
+  surveyUserInputWebsiteSlidesSurveys SurveyUserInputWebsiteSlidesSurvey[]
+  slideSlideWebsiteSlidesSurvey       SlideSlideWebsiteSlidesSurvey?
+
+  @@index([categoryId])
+  @@index([channelId])
+  @@index([isPublished])
+  @@index([userId])
+  @@map("slide_slide")
+}
+
+// `slide.slide.partner` (table `slide_slide_partner`).
+model SlideSlidePartner {
+  id                                   BigInt                                @id @default(autoincrement())
+  channelId                            BigInt?                               @map("channel_id")
+  channel                              SlideChannel?                         @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  completed                            Boolean?
+  partnerId                            BigInt                                @map("partner_id")
+  partner                              Partner                               @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quizAttemptsCount                    Int?                                  @map("quiz_attempts_count")
+  slideId                              BigInt                                @map("slide_id")
+  slide                                SlideSlide                            @relation(fields: [slideId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  vote                                 Int?
+  createdAt                            DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  surveyUserInputWebsiteSlidesSurveys  SurveyUserInputWebsiteSlidesSurvey[]
+  slideSlidePartnerWebsiteSlidesSurvey SlideSlidePartnerWebsiteSlidesSurvey?
+
+  @@unique([slideId, partnerId], map: "slide_slide_partner__slide_partner_uniq")
+  @@index([channelId])
+  @@index([partnerId])
+  @@map("slide_slide_partner")
+}
+
+// `slide.slide.resource` (table `slide_slide_resource`).
+model SlideSlideResource {
+  id           BigInt     @id @default(autoincrement())
+  fileName     String?    @map("file_name")
+  link         String?
+  name         String?
+  resourceType String     @map("resource_type") // closed selection, CHECK in the migration
+  sequence     Int?
+  slideId      BigInt     @map("slide_id")
+  slide        SlideSlide @relation(fields: [slideId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt    DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  @@index([slideId])
+  @@map("slide_slide_resource")
+}
+
+// `slide.tag` (table `slide_tag`).
+model SlideTag {
+  id           BigInt        @id @default(autoincrement())
+  name         Json           // translated
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  relSlideTags RelSlideTag[]
+
+  @@unique([name], map: "slide_tag__slide_tag_unique")
+  @@map("slide_tag")
+}
+
+// Odoo relation table `rel_slide_tag` (slide_id -> slide.slide, tag_id -> slide.tag).
+model RelSlideTag {
+  slideId BigInt     @map("slide_id")
+  slide   SlideSlide @relation(fields: [slideId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId   BigInt     @map("tag_id")
+  tag     SlideTag   @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([slideId, tagId])
+  @@index([tagId, slideId])
+  @@map("rel_slide_tag")
+}
+
+// Odoo relation table `rel_upload_groups` (channel_id -> slide.channel, group_id -> res.groups).
+model RelUploadGroups {
+  channelId BigInt       @map("channel_id")
+  channel   SlideChannel @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  groupId   BigInt       @map("group_id")
+  group     Role         @relation(fields: [groupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([channelId, groupId])
+  @@index([groupId, channelId])
+  @@map("rel_upload_groups")
+}
+
+// Odoo relation table `res_groups_slide_channel_rel` (slide_channel_id -> slide.channel, res_groups_id -> res.groups).
+model ResGroupsSlideChannel {
+  slideChannelId BigInt       @map("slide_channel_id")
+  slideChannel   SlideChannel @relation(fields: [slideChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resGroupsId    BigInt       @map("res_groups_id")
+  resGroups      Role         @relation(fields: [resGroupsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([slideChannelId, resGroupsId])
+  @@index([resGroupsId, slideChannelId])
+  @@map("res_groups_slide_channel_rel")
+}
+
+// Odoo relation table `slide_channel_prerequisite_slide_channel_rel` (channel_id -> slide.channel, prerequisite_channel_id -> slide.channel).
+model SlideChannelPrerequisiteSlideChannel {
+  channelId             BigInt       @map("channel_id")
+  channel               SlideChannel @relation("SlideChannelPrerequisiteSlideChannel_channelId", fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  prerequisiteChannelId BigInt       @map("prerequisite_channel_id")
+  prerequisiteChannel   SlideChannel @relation("SlideChannelPrerequisiteSlideChannel_prerequisiteChannelId", map: "slide_channel_prerequisite_slide_channel_rel_prerequi_f3a6a130c", fields: [prerequisiteChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([channelId, prerequisiteChannelId])
+  @@index([prerequisiteChannelId, channelId])
+  @@map("slide_channel_prerequisite_slide_channel_rel")
+}
+
+// Odoo relation table `slide_channel_tag_rel` (channel_id -> slide.channel, tag_id -> slide.channel.tag).
+model SlideChannelTagLink {
+  channelId BigInt          @map("channel_id")
+  channel   SlideChannel    @relation(fields: [channelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId     BigInt          @map("tag_id")
+  tag       SlideChannelTag @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([channelId, tagId])
+  @@index([tagId, channelId])
+  @@map("slide_channel_tag_rel")
+}

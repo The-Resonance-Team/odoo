@@ -1,0 +1,41 @@
+// Sidecar for `sale_order_line` columns declared by addon `event_booth_sale` (ADR 0006).
+model SaleOrderLineEventBoothSale {
+  saleOrderLineId      BigInt              @id @map("sale_order_line_id")
+  saleOrderLine        SaleOrderLine       @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventBoothCategoryId BigInt?             @map("event_booth_category_id")
+  eventBoothCategory   EventBoothCategory? @relation(fields: [eventBoothCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([eventBoothCategoryId])
+}
+
+// Sidecar for `event_booth` columns declared by addon `event_booth_sale` (ADR 0006).
+model EventBoothEventBoothSale {
+  eventBoothId    BigInt         @id @map("event_booth_id")
+  eventBooth      EventBooth     @relation(fields: [eventBoothId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isPaid          Boolean?       @map("is_paid")
+  saleOrderId     BigInt?        @map("sale_order_id")
+  saleOrder       SaleOrder?     @relation(fields: [saleOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  saleOrderLineId BigInt?        @map("sale_order_line_id")
+  saleOrderLine   SaleOrderLine? @relation(fields: [saleOrderLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([saleOrderId])
+  @@index([saleOrderLineId])
+}
+
+// Sidecar for `event_booth_category` columns declared by addon `event_booth_sale` (ADR 0006).
+model EventBoothCategoryEventBoothSale {
+  eventBoothCategoryId BigInt             @id @map("event_booth_category_id")
+  eventBoothCategory   EventBoothCategory @relation(fields: [eventBoothCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  price                Decimal?           @db.Decimal
+  productId            BigInt             @map("product_id")
+  product              ProductVariant     @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([productId])
+}
+
+// Sidecar for `event_type_booth` columns declared by addon `event_booth_sale` (ADR 0006).
+model EventTypeBoothEventBoothSale {
+  eventTypeBoothId BigInt         @id @map("event_type_booth_id")
+  eventTypeBooth   EventTypeBooth @relation(fields: [eventTypeBoothId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  price            Decimal?       @db.Decimal
+}

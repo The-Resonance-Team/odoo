@@ -1,0 +1,17 @@
+// Sidecar for `event_track` columns declared by addon `website_event_track_quiz` (ADR 0006).
+model EventTrackWebsiteEventTrackQuiz {
+  eventTrackId BigInt     @id @map("event_track_id")
+  eventTrack   EventTrack @relation(fields: [eventTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quizId       BigInt?    @map("quiz_id")
+  quiz         EventQuiz? @relation(fields: [quizId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([quizId])
+}
+
+// Sidecar for `event_track_visitor` columns declared by addon `website_event_track_quiz` (ADR 0006).
+model EventTrackVisitorWebsiteEventTrackQuiz {
+  eventTrackVisitorId BigInt            @id @map("event_track_visitor_id")
+  eventTrackVisitor   EventTrackVisitor @relation(fields: [eventTrackVisitorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quizCompleted       Boolean?          @map("quiz_completed")
+  quizPoints          Int?              @map("quiz_points")
+}

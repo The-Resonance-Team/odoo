@@ -24,61 +24,13 @@ const pascal = (name: string) =>
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
-const deferred = [
-  'blog_blog',
-  'blog_post',
-  'blog_post_blog_tag_rel',
-  'blog_tag',
-  'blog_tag_category',
-  'event_allowed_track_tags_rel',
-  'event_booth_registration',
-  'event_quiz',
-  'event_quiz_answer',
-  'event_quiz_question',
-  'event_sponsor',
-  'event_sponsor_type',
-  'event_track',
-  'event_track_event_track_tag_rel',
-  'event_track_location',
-  'event_track_stage',
-  'event_track_tag',
-  'event_track_tag_category',
-  'event_track_tags_rel',
-  'event_track_visitor',
-  'forum_forum',
-  'forum_post',
-  'forum_post_comment',
-  'forum_post_follower_rel',
-  'forum_post_reason',
-  'forum_post_res_users_rel',
-  'forum_post_vote',
-  'forum_tag',
-  'forum_tag_follower_rel',
-  'forum_tag_rel',
-  'rel_slide_tag',
-  'rel_upload_groups',
-  'res_groups_slide_channel_rel',
-  'slide_answer',
-  'slide_channel',
-  'slide_channel_partner',
-  'slide_channel_prerequisite_slide_channel_rel',
-  'slide_channel_tag',
-  'slide_channel_tag_group',
-  'slide_channel_tag_rel',
-  'slide_embed',
-  'slide_question',
-  'slide_slide',
-  'slide_slide_partner',
-  'slide_slide_resource',
-  'slide_tag',
-  'website_event_menu',
-];
+const deferred: string[] = [];
 
 test('slice S8 table counts match the storage map', () => {
   expect(idTables.length).toBe(54);
   expect(linkTables.length).toBe(22);
   expect(sidecars.length).toBe(44);
-  expect(deferred.length).toBe(47);
+  expect(deferred.length).toBe(0);
 });
 
 test('slice S8 tables exist, ids are identity and no timestamp is naive', async () => {

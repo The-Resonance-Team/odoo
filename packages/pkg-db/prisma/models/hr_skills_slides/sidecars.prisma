@@ -1,0 +1,9 @@
+// Sidecar for `hr_resume_line` columns declared by addon `hr_skills_slides` (ADR 0006).
+model HrResumeLineHrSkillsSlides {
+  hrResumeLineId BigInt        @id @map("hr_resume_line_id")
+  hrResumeLine   HrResumeLine  @relation(fields: [hrResumeLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  channelId      BigInt?       @map("channel_id")
+  channel        SlideChannel? @relation(fields: [channelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([channelId])
+}

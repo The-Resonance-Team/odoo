@@ -1,0 +1,24 @@
+// `website.event.menu` (table `website_event_menu`).
+model WebsiteEventMenu {
+  id                     BigInt       @id @default(autoincrement())
+  eventId                BigInt?      @map("event_id")
+  event                  EventEvent?  @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  menuId                 BigInt?      @map("menu_id")
+  menu                   WebsiteMenu? @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  menuType               String       @map("menu_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  viewId                 BigInt?      @map("view_id")
+  view                   View?        @relation(fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteMetaOgImg       String?      @map("website_meta_og_img")
+  websiteMetaTitle       Json?        @map("website_meta_title") // translated
+  websiteMetaDescription Json?        @map("website_meta_description") // translated
+  websiteMetaKeywords    Json?        @map("website_meta_keywords") // translated
+  seoName                Json?        @map("seo_name") // translated
+  isSeoOptimized         Boolean?     @map("is_seo_optimized")
+  createdAt              DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@index([eventId])
+  @@index([menuId])
+  @@index([viewId])
+  @@map("website_event_menu")
+}

@@ -1,0 +1,28 @@
+// Sidecar for `event_registration` columns declared by addon `event_sale` (ADR 0006).
+model EventRegistrationEventSale {
+  eventRegistrationId BigInt            @id @map("event_registration_id")
+  eventRegistration   EventRegistration @relation(fields: [eventRegistrationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderId         BigInt?           @map("sale_order_id")
+  saleOrder           SaleOrder?        @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderLineId     BigInt?           @map("sale_order_line_id")
+  saleOrderLine       SaleOrderLine?    @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([saleOrderId])
+  @@index([saleOrderLineId])
+}
+
+// Sidecar for `sale_order_line` columns declared by addon `event_sale` (ADR 0006).
+model SaleOrderLineEventSale {
+  saleOrderLineId BigInt            @id @map("sale_order_line_id")
+  saleOrderLine   SaleOrderLine     @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventId         BigInt?           @map("event_id")
+  event           EventEvent?       @relation(fields: [eventId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  eventSlotId     BigInt?           @map("event_slot_id")
+  eventSlot       EventSlot?        @relation(fields: [eventSlotId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  eventTicketId   BigInt?           @map("event_ticket_id")
+  eventTicket     EventEventTicket? @relation(fields: [eventTicketId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([eventId])
+  @@index([eventSlotId])
+  @@index([eventTicketId])
+}

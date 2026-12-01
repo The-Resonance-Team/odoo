@@ -176,6 +176,9 @@ model WebsiteMenu {
   websiteMenuParents    WebsiteMenu[]          @relation("WebsiteMenu_parentId")
   resGroupsWebsiteMenus ResGroupsWebsiteMenu[]
 
+  websiteEventMenus WebsiteEventMenu[]
+  eventEventWebsiteEvents EventEventWebsiteEvent[]
+
   @@index([controllerPageId])
   @@index([pageId])
   @@index([parentId])
@@ -296,6 +299,10 @@ model WebsiteTrack {
 
   websiteTrackWebsiteSale WebsiteTrackWebsiteSale?
 
+  websiteTrackWebsiteSlides WebsiteTrackWebsiteSlides?
+  websiteTrackWebsiteEvent WebsiteTrackWebsiteEvent?
+  websiteTrackWebsiteBlog WebsiteTrackWebsiteBlog?
+
   @@index([pageId])
   @@index([url])
   @@index([visitorId])
@@ -322,6 +329,9 @@ model WebsiteVisitor {
   websiteTracks                  WebsiteTrack[]
   crmLeadWebsiteVisitors         CrmLeadWebsiteVisitor[]
   discussChannelWebsiteLivechats DiscussChannelWebsiteLivechat[]
+
+  eventTrackVisitors EventTrackVisitor[]
+  eventRegistrationWebsiteEvents EventRegistrationWebsiteEvent[]
 
   @@unique([accessToken], map: "website_visitor__access_token_unique")
   @@index([countryId])

@@ -687,6 +687,12 @@ model MailTemplate {
   websiteWebsiteSaleConfirmationEmailTemplates WebsiteWebsiteSale[] @relation("WebsiteWebsiteSale_confirmationEmailTemplateId")
   websiteWebsiteSaleRatingEmailTemplates WebsiteWebsiteSale[] @relation("WebsiteWebsiteSale_ratingEmailTemplateId")
 
+  slideChannelCompletedTemplates SlideChannel[] @relation("SlideChannel_completedTemplateId")
+  slideChannelPublishTemplates SlideChannel[] @relation("SlideChannel_publishTemplateId")
+  slideChannelShareChannelTemplates SlideChannel[] @relation("SlideChannel_shareChannelTemplateId")
+  slideChannelShareSlideTemplates SlideChannel[] @relation("SlideChannel_shareSlideTemplateId")
+  eventTrackStages EventTrackStage[]
+
   @@index([mailServerId])
   @@index([model])
   @@index([modelId])

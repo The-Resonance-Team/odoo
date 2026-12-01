@@ -1,0 +1,1246 @@
+[
+  {
+    "name": "sum 0.1 + 0.2 as price",
+    "priceUnit": 0.30000000000000004,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.3,
+      "totalIncluded": 0.33,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.3,
+          "taxAmount": 0.03
+        }
+      ]
+    }
+  },
+  {
+    "name": "0.1 * 3 as price times quantity",
+    "priceUnit": 0.1,
+    "quantity": 3,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.3,
+      "totalIncluded": 0.33,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.3,
+          "taxAmount": 0.03
+        }
+      ]
+    }
+  },
+  {
+    "name": "1.005 rounds half up despite binary below",
+    "priceUnit": 1.005,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 1.01,
+      "totalIncluded": 1.11,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 1.01,
+          "taxAmount": 0.1
+        }
+      ]
+    }
+  },
+  {
+    "name": "2.675 rounds half up despite binary below",
+    "priceUnit": 2.675,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 2.68,
+      "totalIncluded": 2.95,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 2.68,
+          "taxAmount": 0.27
+        }
+      ]
+    }
+  },
+  {
+    "name": "1.005 tax 15 percent",
+    "priceUnit": 1.005,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 15.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 1.01,
+      "totalIncluded": 1.16,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 1.01,
+          "taxAmount": 0.15
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative 2.675",
+    "priceUnit": -2.675,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -2.68,
+      "totalIncluded": -2.95,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -2.68,
+          "taxAmount": -0.27
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative 1.005",
+    "priceUnit": -1.005,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -1.01,
+      "totalIncluded": -1.11,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -1.01,
+          "taxAmount": -0.1
+        }
+      ]
+    }
+  },
+  {
+    "name": "price times quantity 1.005 * 3",
+    "priceUnit": 1.005,
+    "quantity": 3,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 7.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 3.02,
+      "totalIncluded": 3.23,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 3.02,
+          "taxAmount": 0.21
+        }
+      ]
+    }
+  },
+  {
+    "name": "tax amount at exact half 0.05",
+    "priceUnit": 0.5,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.5,
+      "totalIncluded": 0.55,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.5,
+          "taxAmount": 0.05
+        }
+      ]
+    }
+  },
+  {
+    "name": "tax amount just below half 0.045",
+    "priceUnit": 0.45,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.45,
+      "totalIncluded": 0.5,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.45,
+          "taxAmount": 0.05
+        }
+      ]
+    }
+  },
+  {
+    "name": "tax amount 0.015 from 0.15 at 10 percent",
+    "priceUnit": 0.15,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.15,
+      "totalIncluded": 0.17,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.15,
+          "taxAmount": 0.02
+        }
+      ]
+    }
+  },
+  {
+    "name": "tax amount 0.285 from 2.85 at 10 percent",
+    "priceUnit": 2.85,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 2.85,
+      "totalIncluded": 3.14,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 2.85,
+          "taxAmount": 0.29
+        }
+      ]
+    }
+  },
+  {
+    "name": "large amount 1e15 + 0.3",
+    "priceUnit": 1000000000000000.2,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 1000000000000002.2,
+      "totalIncluded": 1100000000000002.4,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 1000000000000001.2,
+          "taxAmount": 100000000000000.2
+        }
+      ]
+    }
+  },
+  {
+    "name": "large amount 123456789012345.67",
+    "priceUnit": 123456789012345.67,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 8.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 123456789012345.88,
+      "totalIncluded": 133333332133333.58,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 123456789012345.78,
+          "taxAmount": 9876543120987.67
+        }
+      ]
+    }
+  },
+  {
+    "name": "large amount 9007199254740.99 times 3",
+    "priceUnit": 9007199254740.99,
+    "quantity": 3,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 21.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 27021597764223.03,
+      "totalIncluded": 32696133294709.87,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 27021597764223.0,
+          "taxAmount": 5674535530486.84
+        }
+      ]
+    }
+  },
+  {
+    "name": "huge amount 1e16",
+    "priceUnit": 1e16,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 1.0000000000000016e16,
+      "totalIncluded": 1.100000000000002e16,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 1.0000000000000008e16,
+          "taxAmount": 1000000000000001.8
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative large amount",
+    "priceUnit": -123456789012345.67,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 8.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -123456789012345.88,
+      "totalIncluded": -133333332133333.58,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -123456789012345.78,
+          "taxAmount": -9876543120987.67
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative zero price",
+    "priceUnit": -0.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative zero price without tax",
+    "priceUnit": -0.0,
+    "quantity": 1,
+    "taxes": [],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": []
+    }
+  },
+  {
+    "name": "positive zero price",
+    "priceUnit": 0.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "zero quantity",
+    "priceUnit": 100.0,
+    "quantity": 0,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative quantity",
+    "priceUnit": 100.0,
+    "quantity": -2,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -200.0,
+      "totalIncluded": -220.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -200.0,
+          "taxAmount": -20.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative zero quantity",
+    "priceUnit": 100.0,
+    "quantity": -0.0,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiny negative base rounds to zero",
+    "priceUnit": -0.004,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiny positive base rounds to zero",
+    "priceUnit": 0.004,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "tiny negative base without tax",
+    "priceUnit": -0.004,
+    "quantity": 1,
+    "taxes": [],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.0,
+      "totalIncluded": 0.0,
+      "taxesData": []
+    }
+  },
+  {
+    "name": "base 0.005 rounds up",
+    "priceUnit": 0.005,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 0.01,
+      "totalIncluded": 0.01,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 0.01,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "base -0.005 rounds away from zero",
+    "priceUnit": -0.005,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -0.01,
+      "totalIncluded": -0.01,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -0.01,
+          "taxAmount": -0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "zero percent tax",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 0.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 100.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 100.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative percent tax",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": -5.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 95.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 100.0,
+          "taxAmount": -5.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative zero percent tax",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": -0.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 100.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 100.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative price negative zero tax",
+    "priceUnit": -100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 0.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -100.0,
+      "totalIncluded": -100.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -100.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "no taxes",
+    "priceUnit": 33.335,
+    "quantity": 1,
+    "taxes": [],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 33.34,
+      "totalIncluded": 33.34,
+      "taxesData": []
+    }
+  },
+  {
+    "name": "two taxes 10 and 20 percent",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      },
+      {
+        "id": 2,
+        "sequence": 2,
+        "amount": 20.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 130.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 100.0,
+          "taxAmount": 10.0
+        },
+        {
+          "taxId": 2,
+          "baseAmount": 100.0,
+          "taxAmount": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "two taxes listed out of sequence",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 2,
+        "sequence": 5,
+        "amount": 20.0
+      },
+      {
+        "id": 1,
+        "sequence": 9,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 130.0,
+      "taxesData": [
+        {
+          "taxId": 2,
+          "baseAmount": 100.0,
+          "taxAmount": 20.0
+        },
+        {
+          "taxId": 1,
+          "baseAmount": 100.0,
+          "taxAmount": 10.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "two taxes same sequence ordered by id",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 7,
+        "sequence": 1,
+        "amount": 20.0
+      },
+      {
+        "id": 3,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 130.0,
+      "taxesData": [
+        {
+          "taxId": 3,
+          "baseAmount": 100.0,
+          "taxAmount": 10.0
+        },
+        {
+          "taxId": 7,
+          "baseAmount": 100.0,
+          "taxAmount": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "three taxes with fractions",
+    "priceUnit": 33.33,
+    "quantity": 3,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 5.5
+      },
+      {
+        "id": 2,
+        "sequence": 2,
+        "amount": 0.1
+      },
+      {
+        "id": 3,
+        "sequence": 3,
+        "amount": 12.3
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 99.99,
+      "totalIncluded": 117.89,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 99.99,
+          "taxAmount": 5.5
+        },
+        {
+          "taxId": 2,
+          "baseAmount": 99.99,
+          "taxAmount": 0.1
+        },
+        {
+          "taxId": 3,
+          "baseAmount": 99.99,
+          "taxAmount": 12.3
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 0.05 step",
+    "priceUnit": 4.75,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 5.0
+      }
+    ],
+    "precisionRounding": 0.05,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 4.75,
+      "totalIncluded": 5.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 4.75,
+          "taxAmount": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 0.05 step from 47.6",
+    "priceUnit": 47.6,
+    "quantity": 2,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 5.0
+      }
+    ],
+    "precisionRounding": 0.05,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 95.2,
+      "totalIncluded": 99.95,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 95.2,
+          "taxAmount": 4.75
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 1 step",
+    "priceUnit": 2.5,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 1.0,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 3.0,
+      "totalIncluded": 3.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 3.0,
+          "taxAmount": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 1 step negative half",
+    "priceUnit": -2.5,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 1.0,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": -3.0,
+      "totalIncluded": -3.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": -3.0,
+          "taxAmount": -0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 0.001 step",
+    "priceUnit": 1.0005,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 0.001,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 1.001,
+      "totalIncluded": 1.101,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 1.001,
+          "taxAmount": 0.1
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 0.001 step 2.0015",
+    "priceUnit": 2.0015,
+    "quantity": 3,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 3.3
+      }
+    ],
+    "precisionRounding": 0.001,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 6.005,
+      "totalIncluded": 6.203,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 6.005,
+          "taxAmount": 0.198
+        }
+      ]
+    }
+  },
+  {
+    "name": "rounding 100 step",
+    "priceUnit": 1250.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      }
+    ],
+    "precisionRounding": 100.0,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 1300.0,
+      "totalIncluded": 1400.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 1300.0,
+          "taxAmount": 100.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "0.07 * 100 style product",
+    "priceUnit": 0.07,
+    "quantity": 100,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 8.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 7.0,
+      "totalIncluded": 7.56,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 7.0,
+          "taxAmount": 0.56
+        }
+      ]
+    }
+  },
+  {
+    "name": "1.15 * 100 style product",
+    "priceUnit": 1.15,
+    "quantity": 100,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 8.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 115.0,
+      "totalIncluded": 124.2,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 115.0,
+          "taxAmount": 9.2
+        }
+      ]
+    }
+  },
+  {
+    "name": "4.35 * 100 style product",
+    "priceUnit": 4.35,
+    "quantity": 100,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 8.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 435.0,
+      "totalIncluded": 469.8,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 435.0,
+          "taxAmount": 34.8
+        }
+      ]
+    }
+  },
+  {
+    "name": "price 19.99 quantity 3 tax 19 percent",
+    "priceUnit": 19.99,
+    "quantity": 3,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 19.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [],
+    "expected": {
+      "totalExcluded": 59.97,
+      "totalIncluded": 71.36,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 59.97,
+          "taxAmount": 11.39
+        }
+      ]
+    }
+  },
+  {
+    "name": "excluded tax filtered out",
+    "priceUnit": 100.0,
+    "quantity": 1,
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amount": 10.0
+      },
+      {
+        "id": 2,
+        "sequence": 2,
+        "amount": 20.0
+      }
+    ],
+    "precisionRounding": 0.01,
+    "excludedTaxIds": [2],
+    "expected": {
+      "totalExcluded": 100.0,
+      "totalIncluded": 110.0,
+      "taxesData": [
+        {
+          "taxId": 1,
+          "baseAmount": 100.0,
+          "taxAmount": 10.0
+        }
+      ]
+    }
+  }
+]

@@ -42,7 +42,7 @@ async function withSchema(prefix: string, run: (client: Client, schema: string) 
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     await applyHistory(client);
     await run(client, schema);
   } finally {
@@ -141,7 +141,7 @@ test('paper-format upgrade locks out writes before preserving concurrent legacy 
     await observer.connect();
     let migrationQuery: Promise<unknown> | undefined;
     try {
-      await writer.query(`SET search_path TO "${schema}"`);
+      await writer.query(`SET search_path TO "${schema}", public`);
       await writer.query('BEGIN');
       await writer.query(`
         INSERT INTO "Action" (id, name, type, binding_type)

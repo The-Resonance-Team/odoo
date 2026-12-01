@@ -6,7 +6,9 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d{2}_/.test(name));
 const renameMigrations = addonMigrations.filter((name) => name.endsWith('__odoo_column_names'));
-const priorMigrations = addonMigrations.filter((name) => !renameMigrations.includes(name));
+const priorMigrations = addonMigrations.filter(
+  (name) => !renameMigrations.includes(name) && !name.endsWith('__trigram_indexes'),
+);
 const renamed = [
   ['PartnerAddressDetail', 'street_number_2', 'street_number2'],
   ['BarcodeNomenclatureGs1', 'gs1_separator_fnc_1', 'gs1_separator_fnc1'],

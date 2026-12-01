@@ -53,6 +53,8 @@ export interface TaxInput {
   readonly taxGroup?: TaxGroupInput;
   /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
+  /** `analytic`: the tax line keeps the analytic distribution of the base line. Odoo's default is false. */
+  readonly analytic?: boolean;
   /**
    * `invoice_repartition_line_ids` and `refund_repartition_line_ids`. Absent means Odoo's default: a base and
    * a tax line of 100%, per document type, with no account and no tags. `has_negative_factor` is derived

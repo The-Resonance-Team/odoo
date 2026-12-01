@@ -42,6 +42,7 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
       productTagIds: input.productTagIds ?? [],
       currencyRounding: precisionRounding,
       companyRounding,
+      baseAccountId: null,
     },
   );
 
@@ -56,7 +57,7 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
         baseAmount: data.baseAmount,
         taxAmount: repData.taxAmountCurrency,
         priceInclude: data.originalPriceInclude,
-        accountId: repData.rep.accountId,
+        accountId: repData.account,
         taxRepartitionLineId: repData.rep.id,
         useInTaxClosing: repData.rep.useInTaxClosing,
         isReverseCharge: data.isReverseCharge,

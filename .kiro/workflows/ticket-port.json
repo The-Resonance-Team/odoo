@@ -1,0 +1,51 @@
+{
+  "name": "ticket-port",
+  "description": "Port one GitHub issue as stacked PRs with green CI. Strictly sequential; never merges; stops after one ticket.",
+  "inputs": {
+    "issue": { "description": "Issue number, e.g. 65" }
+  },
+  "maxIterations": 2,
+  "steps": [
+    {
+      "id": "preflight",
+      "type": "shell",
+      "command": "bash scripts/ticket-driver.sh check ${inputs.issue}",
+      "output": "gate",
+      "onFailure": "stop and report to the orchestrator (in Vietnamese) so the user can be grilled; unblock only the grilled ticket and its direct dependents"
+    },
+    {
+      "id": "plan",
+      "type": "agent",
+      "agent": "ticket-implementer",
+      "prompt": "Read issue #${inputs.issue} and propose the PR split grouped by domain, minimizing PR count, each PR human-reviewable. Stack tip: ${steps.preflight.gate.tip}. Do not edit files.",
+      "output": "split"
+    },
+    {
+      "id": "implement",
+      "type": "agent",
+      "agent": "ticket-implementer",
+      "prompt": "Implement issue #${inputs.issue} per ${steps.plan.split}: one worktree per branch off ${steps.preflight.gate.tip}, run scripts/pkg-db-gate.sh for any schema change. Review findings to fix: ${steps.review.findings | default: none}.",
+      "output": "branches"
+    },
+    {
+      "id": "review",
+      "type": "agent",
+      "agent": "semantic_reviewer",
+      "prompt": "Independently review ${steps.implement.branches} for #${inputs.issue} against: ADR 0009 secrets, docs/DIFF.md row with status and evidence, migration dir t<NN>_<addon>__<name>, no edited existing migrations, @map/@@map physical names, package boundaries.",
+      "output": "findings"
+    },
+    {
+      "id": "publish",
+      "type": "agent",
+      "agent": "ticket-implementer",
+      "prompt": "Push own branches, open stacked PRs with 'Refs #${inputs.issue}' (English, never Closes), run 'gh pr checks <n> --watch --interval 30' (~30 min timeout, ignore Devin Review, max 3 fix attempts), comment on the issue listing all PRs, tick the checkbox in epic #64, then run 'bash scripts/ticket-driver.sh record ${inputs.issue} <prs> --tip <branch>'. Never merge.",
+      "output": "prs"
+    }
+  ],
+  "loop": {
+    "from": "implement",
+    "to": "review",
+    "until": "${steps.review.findings} is empty",
+    "onExhausted": "label the issue needs-info, comment the reason, stop and report"
+  }
+}

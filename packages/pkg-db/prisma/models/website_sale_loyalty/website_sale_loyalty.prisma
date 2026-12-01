@@ -1,0 +1,11 @@
+// Odoo relation table `sale_order_disabled_auto_rewards_rel` (sale_order_id -> sale.order, loyalty_reward_id -> loyalty.reward).
+model SaleOrderDisabledAutoRewards {
+  saleOrderId     BigInt        @map("sale_order_id")
+  saleOrder       SaleOrder     @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  loyaltyRewardId BigInt        @map("loyalty_reward_id")
+  loyaltyReward   LoyaltyReward @relation(fields: [loyaltyRewardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([saleOrderId, loyaltyRewardId])
+  @@index([loyaltyRewardId, saleOrderId])
+  @@map("sale_order_disabled_auto_rewards_rel")
+}

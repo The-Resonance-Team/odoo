@@ -1,0 +1,25 @@
+// `res.partner.tag` (table `res_partner_tag`).
+model ResPartnerTag {
+  id                       BigInt                    @id @default(autoincrement())
+  active                   Boolean?
+  classname                String                     // open selection (extended by selection_add, or values built in code): no CHECK
+  name                     Json                       // translated
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  resPartnerResPartnerTags ResPartnerResPartnerTag[]
+
+  @@map("res_partner_tag")
+}
+
+// Odoo relation table `res_partner_res_partner_tag_rel` (partner_id -> res.partner, tag_id -> res.partner.tag).
+model ResPartnerResPartnerTag {
+  partnerId BigInt        @map("partner_id")
+  partner   Partner       @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tagId     BigInt        @map("tag_id")
+  tag       ResPartnerTag @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([partnerId, tagId])
+  @@index([tagId, partnerId])
+  @@map("res_partner_res_partner_tag_rel")
+}

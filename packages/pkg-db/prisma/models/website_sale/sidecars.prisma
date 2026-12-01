@@ -1,0 +1,205 @@
+// Sidecar for `website` columns declared by addon `website_sale` (ADR 0006).
+model WebsiteWebsiteSale {
+  websiteId                            BigInt          @id @map("website_id")
+  website                              Website         @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountOnCheckout                    String?         @map("account_on_checkout") // closed selection, CHECK in the migration
+  alignCategoryContent                 Boolean?        @map("align_category_content")
+  authSignupUninvited                  String?         @map("auth_signup_uninvited") // closed selection, CHECK in the migration
+  cartAbandonedDelay                   Float?          @map("cart_abandoned_delay")
+  cartRecoveryMailTemplateId           BigInt?         @map("cart_recovery_mail_template_id")
+  cartRecoveryMailTemplate             MailTemplate?   @relation("WebsiteWebsiteSale_cartRecoveryMailTemplateId", fields: [cartRecoveryMailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  confirmationEmailTemplateId          BigInt?         @map("confirmation_email_template_id")
+  confirmationEmailTemplate            MailTemplate?   @relation("WebsiteWebsiteSale_confirmationEmailTemplateId", fields: [confirmationEmailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  contactUsLinkUrl                     Json?           @map("contact_us_link_url") // translated
+  ecommerceAccess                      String          @map("ecommerce_access") // closed selection, CHECK in the migration
+  journalId                            BigInt?         @map("journal_id")
+  journal                              AccountJournal? @relation(fields: [journalId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  preventSale                          Boolean?        @map("prevent_sale")
+  preventSaleFor                       String?         @map("prevent_sale_for") // closed selection, CHECK in the migration
+  productPageColsOrder                 String?         @map("product_page_cols_order") // closed selection, CHECK in the migration
+  productPageContainer                 String?         @map("product_page_container") // closed selection, CHECK in the migration
+  productPageGridColumns               Int?            @map("product_page_grid_columns")
+  productPageImageLayout               String          @map("product_page_image_layout") // closed selection, CHECK in the migration
+  productPageImageRatio                String          @map("product_page_image_ratio") // closed selection, CHECK in the migration
+  productPageImageRatioMobile          String          @map("product_page_image_ratio_mobile") // closed selection, CHECK in the migration
+  productPageImageRoundness            String          @map("product_page_image_roundness") // closed selection, CHECK in the migration
+  productPageImageSpacing              String          @map("product_page_image_spacing") // closed selection, CHECK in the migration
+  productPageImageWidth                String          @map("product_page_image_width") // closed selection, CHECK in the migration
+  ratingEmailDelay                     Int?            @map("rating_email_delay")
+  ratingEmailTemplateId                BigInt?         @map("rating_email_template_id")
+  ratingEmailTemplate                  MailTemplate?   @relation("WebsiteWebsiteSale_ratingEmailTemplateId", fields: [ratingEmailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  salespersonId                        BigInt?         @map("salesperson_id")
+  salesperson                          User?           @relation(fields: [salespersonId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  salesteamId                          BigInt?         @map("salesteam_id")
+  salesteam                            SalesTeam?      @relation(fields: [salesteamId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sendAbandonedCartEmailActivationTime DateTime?       @db.Timestamptz(6) @map("send_abandoned_cart_email_activation_time")
+  sendAbandonedCartFollowup            Boolean?        @map("send_abandoned_cart_followup")
+  sendOrderRatingEmails                Boolean?        @map("send_order_rating_emails")
+  shopDefaultSort                      String          @map("shop_default_sort") // closed selection, CHECK in the migration
+  shopGap                              String?         @map("shop_gap")
+  shopOptProductsDesignClasses         String?         @map("shop_opt_products_design_classes")
+  shopPageContainer                    String?         @map("shop_page_container") // closed selection, CHECK in the migration
+  shopPpg                              Int?            @map("shop_ppg")
+  shopPpr                              Int?            @map("shop_ppr")
+  showCategoryDescription              Boolean?        @map("show_category_description")
+  showCategoryTitle                    Boolean?        @map("show_category_title")
+  showLineSubtotalsTaxSelection        String          @map("show_line_subtotals_tax_selection") // closed selection, CHECK in the migration
+  showProductReferencePrice            Boolean?        @map("show_product_reference_price")
+  wishlistGap                          String?         @map("wishlist_gap")
+  wishlistGridColumns                  Int?            @map("wishlist_grid_columns")
+  wishlistMobileColumns                Int?            @map("wishlist_mobile_columns")
+  wishlistOptProductsDesignClasses     String?         @map("wishlist_opt_products_design_classes")
+
+  @@index([cartRecoveryMailTemplateId])
+  @@index([confirmationEmailTemplateId])
+  @@index([journalId])
+  @@index([ratingEmailTemplateId])
+  @@index([salespersonId])
+  @@index([salesteamId])
+}
+
+// Sidecar for `account_move` columns declared by addon `website_sale` (ADR 0006).
+model AccountMoveWebsiteSale {
+  accountMoveId BigInt      @id @map("account_move_id")
+  accountMove   AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId     BigInt?     @map("website_id")
+  website       Website?    @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([websiteId])
+}
+
+// Sidecar for `delivery_carrier` columns declared by addon `website_sale` (ADR 0006).
+model DeliveryCarrierWebsiteSale {
+  deliveryCarrierId         BigInt            @id @map("delivery_carrier_id")
+  deliveryCarrier           DeliveryCarrier   @relation(fields: [deliveryCarrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  deliveryCalendarId        BigInt?           @map("delivery_calendar_id")
+  deliveryCalendar          ResourceCalendar? @relation(fields: [deliveryCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deliveryEstimateLeadDays  Int?              @map("delivery_estimate_lead_days")
+  deliveryEstimateRangeDays Int?              @map("delivery_estimate_range_days")
+  enableDeliveryEstimate    Boolean?          @map("enable_delivery_estimate")
+
+  @@index([deliveryCalendarId])
+}
+
+// Sidecar for `digest_digest` columns declared by addon `website_sale` (ADR 0006).
+model DigestDigestWebsiteSale {
+  digestDigestId      BigInt       @id @map("digest_digest_id")
+  digestDigest        DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiWebsiteSaleTotal Boolean?     @map("kpi_website_sale_total")
+}
+
+// Sidecar for `product_attribute` columns declared by addon `website_sale` (ADR 0006).
+model ProductAttributeWebsiteSale {
+  productAttributeId BigInt                    @id @map("product_attribute_id")
+  productAttribute   ProductAttribute          @relation(fields: [productAttributeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  categoryId         BigInt?                   @map("category_id")
+  category           ProductAttributeCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  externalIdentifier String?                   @map("external_identifier")
+  isThumbnailVisible Boolean?                  @map("is_thumbnail_visible")
+  previewVariants    String?                   @map("preview_variants") // closed selection, CHECK in the migration
+  visibility         String?                    // closed selection, CHECK in the migration
+
+  @@index([categoryId])
+}
+
+// Sidecar for `product_document` columns declared by addon `website_sale` (ADR 0006).
+model ProductDocumentWebsiteSale {
+  productDocumentId BigInt          @id @map("product_document_id")
+  productDocument   ProductDocument @relation(fields: [productDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachedOnSale    String          @map("attached_on_sale") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `product_pricelist` columns declared by addon `website_sale` (ADR 0006).
+model ProductPricelistWebsiteSale {
+  productPricelistId BigInt           @id @map("product_pricelist_id")
+  productPricelist   ProductPricelist @relation(fields: [productPricelistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  code               String?
+  selectable         Boolean?
+  taxDisplay         String?          @map("tax_display") // closed selection, CHECK in the migration
+  websiteId          BigInt?          @map("website_id")
+  website            Website?         @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([websiteId])
+}
+
+// Sidecar for `product_product` columns declared by addon `website_sale` (ADR 0006).
+model ProductVariantWebsiteSale {
+  productVariantId BigInt         @id @map("product_variant_id")
+  productVariant   ProductVariant @relation(fields: [productVariantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  variantRibbonId  BigInt?        @map("variant_ribbon_id")
+  variantRibbon    ProductRibbon? @relation(fields: [variantRibbonId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([variantRibbonId])
+}
+
+// Sidecar for `product_template` columns declared by addon `website_sale` (ADR 0006).
+model ProductTemplateWebsiteSale {
+  productTemplateId           BigInt          @id @map("product_template_id")
+  productTemplate             ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  allowOutOfStockOrder        Boolean?        @map("allow_out_of_stock_order")
+  availableThreshold          Float?          @map("available_threshold")
+  compareListPrice            Decimal?        @db.Decimal @map("compare_list_price")
+  descriptionEcommerce        Json?           @map("description_ecommerce") // translated
+  dropzoneAbovePrice          Json?           @map("dropzone_above_price") // translated
+  dropzoneAboveSpecification  Json?           @map("dropzone_above_specification") // translated
+  isPublished                 Boolean?        @map("is_published")
+  minimumQuantity             Int?            @map("minimum_quantity")
+  outOfStockMessage           Json?           @map("out_of_stock_message") // translated
+  publishDate                 DateTime        @db.Timestamptz(6) @map("publish_date")
+  showAvailability            Boolean?        @map("show_availability")
+  suggestAccessoryProducts    Boolean?        @map("suggest_accessory_products")
+  suggestAlternativeProducts  Boolean?        @map("suggest_alternative_products")
+  suggestOptionalProducts     Boolean?        @map("suggest_optional_products")
+  suggestedProductsLastUpdate DateTime?       @db.Timestamptz(6) @map("suggested_products_last_update")
+  variantsDefaultCode         String?         @map("variants_default_code")
+  websiteDescription          Json?           @map("website_description") // translated
+  websiteRibbonId             BigInt?         @map("website_ribbon_id")
+  websiteRibbon               ProductRibbon?  @relation(fields: [websiteRibbonId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteSequence             Int?            @map("website_sequence")
+  websiteSizeX                Int?            @map("website_size_x")
+  websiteSizeY                Int?            @map("website_size_y")
+
+  @@index([isPublished])
+  @@index([websiteRibbonId])
+  @@index([websiteSequence])
+  @@index([variantsDefaultCode(ops: raw("gin_trgm_ops"))], type: Gin, map: "product_template_variants_default_code_index")
+}
+
+// Sidecar for `res_company` columns declared by addon `website_sale` (ADR 0006).
+model CompanyWebsiteSale {
+  companyId      BigInt  @id @map("company_id")
+  company        Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  freeOrderLabel Json?   @map("free_order_label") // translated
+}
+
+// Sidecar for `sale_order` columns declared by addon `website_sale` (ADR 0006).
+model SaleOrderWebsiteSale {
+  saleOrderId           BigInt    @id @map("sale_order_id")
+  saleOrder             SaleOrder @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  assignedWebsiteId     BigInt?   @map("assigned_website_id")
+  assignedWebsite       Website?  @relation("SaleOrderWebsiteSale_assignedWebsiteId", fields: [assignedWebsiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  cartRecoveryEmailSent Boolean?  @map("cart_recovery_email_sent")
+  isRatingEmailSent     Boolean?  @map("is_rating_email_sent")
+  websiteId             BigInt?   @map("website_id")
+  website               Website?  @relation("SaleOrderWebsiteSale_websiteId", fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([assignedWebsiteId])
+  @@index([websiteId])
+}
+
+// Sidecar for `website_snippet_filter` columns declared by addon `website_sale` (ADR 0006).
+model WebsiteSnippetFilterWebsiteSale {
+  websiteSnippetFilterId BigInt               @id @map("website_snippet_filter_id")
+  websiteSnippetFilter   WebsiteSnippetFilter @relation(fields: [websiteSnippetFilterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productCrossSelling    Boolean?             @map("product_cross_selling")
+}
+
+// Sidecar for `website_track` columns declared by addon `website_sale` (ADR 0006).
+model WebsiteTrackWebsiteSale {
+  websiteTrackId BigInt          @id @map("website_track_id")
+  websiteTrack   WebsiteTrack    @relation(fields: [websiteTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId      BigInt?         @map("product_id")
+  product        ProductVariant? @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([productId])
+}

@@ -1,0 +1,38 @@
+// Sidecar for `crm_lead` columns declared by addon `website_crm_partner_assign` (ADR 0006).
+model CrmLeadWebsiteCrmPartnerAssign {
+  crmLeadId         BigInt    @id @map("crm_lead_id")
+  crmLead           CrmLead   @relation(fields: [crmLeadId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  datePartnerAssign DateTime? @db.Date @map("date_partner_assign")
+  partnerAssignedId BigInt?   @map("partner_assigned_id")
+  partnerAssigned   Partner?  @relation(fields: [partnerAssignedId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partnerLatitude   Decimal?  @db.Decimal @map("partner_latitude")
+  partnerLongitude  Decimal?  @db.Decimal @map("partner_longitude")
+
+  @@index([partnerAssignedId])
+}
+
+// Sidecar for `res_partner` columns declared by addon `website_crm_partner_assign` (ADR 0006).
+model PartnerWebsiteCrmPartnerAssign {
+  partnerId               BigInt                @id @map("partner_id")
+  partner                 Partner               @relation("PartnerWebsiteCrmPartnerAssign_partnerId", fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  activation              BigInt?
+  activationRel           ResPartnerActivation? @relation(fields: [activation], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  assignedPartnerId       BigInt?               @map("assigned_partner_id")
+  assignedPartner         Partner?              @relation("PartnerWebsiteCrmPartnerAssign_assignedPartnerId", fields: [assignedPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  datePartnership         DateTime?             @db.Date @map("date_partnership")
+  dateReview              DateTime?             @db.Date @map("date_review")
+  dateReviewNext          DateTime?             @db.Date @map("date_review_next")
+  gradeSequence           Int?                  @map("grade_sequence")
+  implementedPartnerCount Int?                  @map("implemented_partner_count")
+  partnerWeight           Int?                  @map("partner_weight")
+
+  @@index([activation])
+  @@index([assignedPartnerId])
+}
+
+// Sidecar for `res_partner_grade` columns declared by addon `website_crm_partner_assign` (ADR 0006).
+model ResPartnerGradeWebsiteCrmPartnerAssign {
+  resPartnerGradeId BigInt          @id @map("res_partner_grade_id")
+  resPartnerGrade   ResPartnerGrade @relation(fields: [resPartnerGradeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerWeight     Int?            @map("partner_weight")
+}

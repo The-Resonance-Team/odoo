@@ -39,6 +39,10 @@ model SalesTeam {
   posConfigPosSales PosConfigPosSale[]
   posOrderPosSales PosOrderPosSale[]
 
+  crmIapLeadMiningRequests CrmIapLeadMiningRequest[]
+  crmRevealRules CrmRevealRule[]
+  websiteWebsiteSales WebsiteWebsiteSale[]
+
   @@index([companyId], map: "crm_team__company_id_index")
   @@index([userId])
 }
@@ -71,6 +75,9 @@ model CrmTag {
   crmTagEventLeadRules CrmTagEventLeadRule[]
 
   saleOrderTags SaleOrderTag[]
+
+  crmIapLeadMiningRequestCrmTags CrmIapLeadMiningRequestCrmTag[]
+  crmRevealRuleCrmTags CrmRevealRuleCrmTag[]
 }
 
 model TeamFavoriteUser {

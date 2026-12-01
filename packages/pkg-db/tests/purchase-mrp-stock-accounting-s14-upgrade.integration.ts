@@ -14,6 +14,7 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
 const s14Migrations = [
   't10_account_payment_interco__company_sidecar',
   't10_account_peppol__peppol',
+  't10_account_peppol__z_secret_ciphertext',
   't10_mrp_account__wip_analytic',
   't10_mrp_subcontracting__subcontracting',
   't10_project_mrp__project_sidecars',
@@ -56,7 +57,7 @@ test('slice S14 migrations are pinned, ordered by tier and start after tier 9', 
   );
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  expect(s14Migrations).toHaveLength(16);
+  expect(s14Migrations).toHaveLength(17);
   expect(s14Migrations.every((name) => /^t1[0-4]_/.test(name))).toBe(true);
   // Zero-padded tiers keep text order equal to tier order, so every tier 10 name sorts after every tier 9 name.
   expect(positions[0]).toBeGreaterThan(

@@ -1,18 +1,17 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { allowExplicitIds } from './explicit-ids';
-import { testDatabaseUrl } from './test-database';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 import { user } from './ui-test-helpers';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back utm storage');
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 test('utm rows keep source nullability, translated types and the swapped tag join', async () => {
@@ -158,7 +157,6 @@ test('utm catalog has named unique constraints, swapped join FKs and no mixin ta
 test('natural campaignId and tagId API keeps asymmetric overlapping IDs distinct', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'Stage' } },

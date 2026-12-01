@@ -1,24 +1,22 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { allowExplicitIds } from './explicit-ids';
-import { testDatabaseUrl } from './test-database';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 import { user } from './ui-test-helpers';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back warehouse storage');
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 test('warehouses reference canonical locations and locations point back losslessly', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: {
@@ -53,7 +51,7 @@ test('warehouses reference canonical locations and locations point back lossless
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'ship_only',
+          deliverySteps: 'one_step',
         },
       });
       await tx.stockLocation.update({
@@ -102,7 +100,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'ship_only',
+          deliverySteps: 'one_step',
         },
       });
       await tx.stockWarehouse.create({
@@ -113,7 +111,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'ship_only',
+          deliverySteps: 'one_step',
         },
       });
     }),
@@ -144,7 +142,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'ship_only',
+          deliverySteps: 'one_step',
         },
       });
       await tx.stockLocation.delete({ where: { id: view.id } });

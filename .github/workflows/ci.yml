@@ -38,6 +38,7 @@ jobs:
               - 'packages/**'
               - 'workers/**'
               - '.github/workflows/**'
+              - '.github/scripts/**'
               - 'package.json'
               - 'bun.lock'
               - 'turbo.json'
@@ -78,17 +79,21 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
-      - name: Set up Bun canary
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      # setup-bun resolves the floating canary channel on every CI run.
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: canary
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Generate Prisma Client
         env:
-          DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
-          SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
+          DATABASE_URL: postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder
+          SHADOW_DATABASE_URL: postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder_shadow
         run: bun --filter @odoo/pkg-db generate
+      - name: Create trusted CI temp root
+        run: install -d -m 0700 /tmp/odoo-ci-tmp
+
       - name: Format check
         run: bun run format:check
       - name: Lint
@@ -108,10 +113,29 @@ jobs:
           bunx --bun prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code
       - name: Test (worker cap on self-hosted runner)
         run: bunx turbo run test --concurrency=1 -- --maxWorkers=2
-      - name: Test database constraints
-        env:
-          SCHEMA_TEST_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
-        run: bun --filter @odoo/pkg-db test:integration
+      # The runner owns a disposable PG19 container and never publishes a port.
+      # It deploys all migrations, checks drift, and runs the 50 ordinary schema
+      # suites inside that verified container.
+      - name: Isolated schema gate
+        working-directory: packages/pkg-db
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bash scripts/isolated-schema-gate.sh
+      # These two suites create and remove their own uniquely labeled PG19
+      # fixtures; they do not use the schema runner or an ambient URL.
+      - name: Owned migration fixture suites
+        working-directory: packages/pkg-db
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun test --no-env-file --check ./tests/migration-catalog.integration.ts ./tests/legacy-public-upgrade.integration.ts
+
+      - name: Test analytic-plan fixture integration
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun --filter @odoo/addon-analytic test:integration --max-concurrency=2
+      - name: Test currency fixture integration
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun --no-env-file --filter @odoo/addon-base test:integration --no-env-file --check --max-concurrency=2
+      - name: Test partner fixture integration
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun --no-env-file --filter @odoo/addon-base test:partner --no-env-file --check --max-concurrency=2
       - name: Rust format
         if: hashFiles('workers/**/Cargo.toml') != ''
         run: cargo fmt --all --check

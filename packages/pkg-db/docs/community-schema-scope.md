@@ -1,7 +1,11 @@
 # Community schema scope
 
 This is an inventory and dependency plan, not a claim of installed-addon or
-business-behavior parity. The source scan used Odoo 20 commit
+business-behavior parity. It is also not a complete per-addon contract proof;
+`docs/CONTRACT-MAP.md` is a boundary inventory. See
+[schema-inventory-plan.md](schema-inventory-plan.md) for the complete inventory
+plan, coverage status, and stop lines, and `docs/PHASED-HANDOFF.md` for the
+phased handoff contract. The source scan used Odoo 20 commit
 `67611077d3eee3553491e6e6a8afe5d538dbeb7b` and direct manifests in
 `odoo-old/addons/` and `odoo-old/odoo/addons/`.
 

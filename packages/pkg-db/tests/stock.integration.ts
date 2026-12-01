@@ -1,18 +1,17 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { allowExplicitIds } from './explicit-ids';
-import { testDatabaseUrl } from './test-database';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 import { user } from './ui-test-helpers';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back stock storage');
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 async function variant(tx: import('@prisma/client').Prisma.TransactionClient, id?: bigint) {
@@ -29,15 +28,14 @@ async function variant(tx: import('@prisma/client').Prisma.TransactionClient, id
       listPrice: '1',
     },
   });
-  await tx.$executeRaw`INSERT INTO "ProductVariant" (id, template_id, base_unit_count, list_price)
-    OVERRIDING SYSTEM VALUE VALUES (${id}, ${template.id}, 1, 1)`;
-  return tx.productVariant.findUniqueOrThrow({ where: { id } });
+  return tx.productVariant.create({
+    data: { id, templateId: template.id, baseUnitCount: '1', listPrice: '1' },
+  });
 }
 
 test('stock locations and lots reuse canonical identities with source NULL semantics', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['StockLocation', 'StockLot']);
       const owner = await user(tx);
       const product = await variant(tx, 22n);
       const parent = await tx.stockLocation.create({
@@ -204,10 +202,10 @@ test('stock catalog has named constraints, semantic FKs and source-backed indexe
   const indexes = await prisma.$queryRaw<Array<{ indexname: string }>>`
     SELECT indexname FROM pg_indexes
     WHERE schemaname = current_schema() AND tablename IN ('StockLocation','StockLot','StockLotPartner')
-      AND indexname IN ('stock_location__company_id_index','stock_location__location_id_index','stock_location__usage_index','stock_location_parent_path_id_idx','stock_lot__company_id_index','stock_lot__product_id_index','res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx')
+      AND indexname IN ('stock_location__company_id_index','stock_location__location_id_index','stock_location__parent_path_index','stock_location__usage_index','stock_location_parent_path_id_idx','stock_lot__company_id_index','stock_lot__product_id_index','res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx')
     ORDER BY indexname
   `;
-  expect(indexes).toHaveLength(7);
+  expect(indexes).toHaveLength(8);
   // Scoped to the lot name only: other tables and extensions may legitimately
   // need pg_trgm, and the migration neither requires nor removes that extension.
   const lotNameTrigrams = await prisma.$queryRaw<Array<{ count: bigint }>>`

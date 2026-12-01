@@ -1,0 +1,36 @@
+// Sidecar for `pos_order` columns declared by addon `pos_online_payment` (ADR 0006).
+model PosOrderPosOnlinePayment {
+  posOrderId              BigInt   @id @map("pos_order_id")
+  posOrder                PosOrder @relation(fields: [posOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  nextOnlinePaymentAmount Decimal? @db.Decimal @map("next_online_payment_amount")
+}
+
+// Sidecar for `pos_payment` columns declared by addon `pos_online_payment` (ADR 0006).
+model PosPaymentPosOnlinePayment {
+  posPaymentId           BigInt          @id @map("pos_payment_id")
+  posPayment             PosPayment      @relation(fields: [posPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  onlineAccountPaymentId BigInt?         @map("online_account_payment_id")
+  onlineAccountPayment   AccountPayment? @relation(fields: [onlineAccountPaymentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([onlineAccountPaymentId])
+}
+
+// Sidecar for `account_payment` columns declared by addon `pos_online_payment` (ADR 0006).
+model AccountPaymentPosOnlinePayment {
+  accountPaymentId BigInt         @id @map("account_payment_id")
+  accountPayment   AccountPayment @relation(fields: [accountPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posOrderId       BigInt?        @map("pos_order_id")
+  posOrder         PosOrder?      @relation(fields: [posOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posOrderId])
+}
+
+// Sidecar for `payment_transaction` columns declared by addon `pos_online_payment` (ADR 0006).
+model PaymentTransactionPosOnlinePayment {
+  paymentTransactionId BigInt             @id @map("payment_transaction_id")
+  paymentTransaction   PaymentTransaction @relation(fields: [paymentTransactionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posOrderId           BigInt?            @map("pos_order_id")
+  posOrder             PosOrder?          @relation(fields: [posOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([posOrderId])
+}

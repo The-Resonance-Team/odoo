@@ -54,11 +54,12 @@ item 2). This ADR closes it for the schema. It decides column shapes only; the e
 - `account_edi_proxy_client`: `AccountEdiProxyClientUser.refresh_token`
 - `account_peppol`: `CompanyAccountPeppol.account_peppol_migration_key` (sent to the Peppol proxy, read with `sudo()`, cleared after use)
 - `sale_gelato`: `CompanySaleGelato.gelato_api_key` (sent to the Gelato API, read with `sudo()`) and `gelato_webhook_secret` (compared with the webhook signature)
+- 14 `pos_*` payment terminal addons (`pos_adyen`, `pos_bancontact_pay`, `pos_cashdro`, `pos_cashmatic`, `pos_dpopay`, `pos_glory_cash`, `pos_mercado_pago`, `pos_pine_labs`, `pos_qfpay`, `pos_razorpay`, `pos_safaricom`, `pos_sumup`, `pos_viva_com`, `pos_worldline`): 19 credentials on the `PosPaymentMethod*` sidecars (API keys, passwords, bearer tokens, client and consumer secrets, webhook secret, security token, QFPay POS and notification keys). `viva_com_webhook_verification_key` stays plain: Odoo uses it as the webhook lookup token (decision 7).
 - `l10n_id`: `PartnerBankAccountL10nId.l10n_id_qris_api_key`
 - 22 payment provider addons (`payment_adyen` to `payment_xendit`): API keys, secret keys, HMAC keys, webhook secrets, access and refresh tokens,
   hash keys and salts on the provider sidecars, plus `payment_toss_payments_payment_secret` on the transaction sidecar.
 
-The authoritative list is the 69 `ciphertext (ADR 0009)` comments in `packages/pkg-db/prisma/models/` and the 39 `*__z_secret_ciphertext` migrations
+The authoritative list is the 88 `ciphertext (ADR 0009)` comments in `packages/pkg-db/prisma/models/` and the 53 `*__z_secret_ciphertext` migrations
 (`z_` makes each sort after the other migrations of its addon, which create the tables).
 
 ## Considered options

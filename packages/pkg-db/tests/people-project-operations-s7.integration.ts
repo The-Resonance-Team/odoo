@@ -25,13 +25,7 @@ const pascal = (name: string) =>
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
-const deferred = [
-  'hr_employee_pos_session_rel',
-  'pos_hr_cashier_employee_hr_employee',
-  'pos_hr_manager_employee_hr_employee',
-  'pos_hr_restrictive_employee_hr_employee',
-  'pos_hr_supervised_employee_hr_employee',
-];
+const deferred: string[] = [];
 const fkDependents = ['expense_tax'];
 const notInCapture = ['hr_employee_category_res_users_rel', 'res_partner_bank_res_users_rel'];
 
@@ -39,7 +33,7 @@ test('slice S7 table counts match the storage map', () => {
   expect(idTables.length).toBe(71);
   expect(linkTables.length).toBe(38);
   expect(sidecars.length).toBe(42);
-  expect(deferred.length + fkDependents.length + notInCapture.length).toBe(8);
+  expect(deferred.length + fkDependents.length + notInCapture.length).toBe(3);
 });
 
 test('slice S7 tables exist, ids are identity and no timestamp is naive', async () => {

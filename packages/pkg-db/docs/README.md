@@ -47,3 +47,4 @@ Snapshot-based claims cannot be independently reproduced from this PR alone.
 - [Sales (slice S15)](schema-sales-map.md)
 - [Delivery and repair (slice S16)](schema-delivery-repair-map.md)
 - [HR time, attendance and skills (slice S17)](schema-hr-time-skills-map.md)
+- [Point of sale (slice S18)](schema-pos-map.md)

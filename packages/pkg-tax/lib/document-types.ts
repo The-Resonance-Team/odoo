@@ -1,7 +1,18 @@
 // Inputs and results of the document-level tax details (`_add_tax_details_in_base_line`,
 // `_round_base_lines_tax_details`). Pure data: the caller supplies the rate and the currencies.
 
-import type { GroupTaxInput, RoundingMethodInput, SpecialMode, TaxInput, TaxMode } from './types';
+import type { RepartitionLine } from './repartition-lines';
+import type {
+  GroupTaxInput,
+  OpaqueId,
+  RoundingMethodInput,
+  SpecialMode,
+  TaxInput,
+  TaxMode,
+} from './types';
+
+/** `analytic_distribution`: the percentage of each analytic account, keyed by the caller's account ids. */
+export type AnalyticDistribution = Readonly<Record<string, number>>;
 
 /** `res.currency`: `decimalPlaces` must be `ceil(log10(1 / rounding))` when `0 < rounding < 1`, else 0. */
 export interface CurrencyInput {
@@ -32,6 +43,45 @@ export interface BaseLineInput {
   readonly excludedTaxIds?: readonly number[];
   /** `special_type`: only `cash_rounding` is read (by the tax totals summary). Absent means false. */
   readonly specialType?: 'cash_rounding' | false;
+  /** `partner_id`, `account_id`: opaque ids, only compared for equality. Null or absent means none. */
+  readonly partnerId?: OpaqueId | null;
+  readonly accountId?: OpaqueId | null;
+  /** `analytic_distribution`. Null or absent means none. */
+  readonly analyticDistribution?: AnalyticDistribution | null;
+  /** `product_id.account_tag_ids`: added to the tags of the base line and of every tax line. */
+  readonly productTagIds?: readonly OpaqueId[];
+}
+
+/** `_prepare_base_line_grouping_key` (account_tax.py:2341). `key` encodes every other field. */
+export interface BaseLineGroupingKey {
+  readonly key: string;
+  readonly partnerId: OpaqueId | null;
+  readonly currencyId: number;
+  readonly analyticDistribution: AnalyticDistribution | null;
+  readonly accountId: OpaqueId | null;
+  readonly taxIds: readonly number[];
+}
+
+/** `_prepare_base_line_tax_repartition_grouping_key` (account_tax.py:2359). */
+export interface TaxRepGroupingKey extends BaseLineGroupingKey {
+  readonly taxRepartitionLineId: number | null;
+  readonly groupTaxId: number | null;
+  readonly taxTagIds: readonly OpaqueId[];
+  /** `__keep_zero_line`: always false. */
+  readonly keepZeroLine: false;
+}
+
+/** One element of `tax_data['tax_reps_data']`. */
+export interface BaseLineTaxRepData {
+  readonly rep: RepartitionLine;
+  readonly taxAmountCurrency: number;
+  readonly taxAmount: number;
+  /** The account of the line: its own (or the cash-basis transition account), else the account of the base line. */
+  readonly account: OpaqueId | null;
+  /** The taxes to set on the tax line when the tax affects the base of the next ones. */
+  readonly taxes: readonly TaxInput[];
+  readonly taxTags: readonly OpaqueId[];
+  readonly groupingKey: TaxRepGroupingKey;
 }
 
 export interface BaseLineTaxData {
@@ -42,7 +92,6 @@ export interface BaseLineTaxData {
   readonly batch: readonly TaxInput[];
   readonly priceInclude: boolean;
   readonly originalPriceInclude: boolean;
-  /** Reverse charge is #70: always false. */
   readonly isReverseCharge: boolean;
   readonly rawTaxAmountCurrency: number;
   readonly rawTaxAmount: number;
@@ -52,6 +101,8 @@ export interface BaseLineTaxData {
   readonly taxAmount: number;
   readonly baseAmountCurrency: number;
   readonly baseAmount: number;
+  /** Set by `addAccountingDataInBaseLinesTaxDetails`. */
+  readonly taxRepsData?: readonly BaseLineTaxRepData[];
 }
 
 export interface BaseLineTaxDetails {
@@ -70,6 +121,8 @@ export interface BaseLineTaxDetails {
 
 export interface BaseLineWithDetails extends BaseLineInput {
   readonly taxDetails: BaseLineTaxDetails;
+  /** `tax_tag_ids`: set by `addAccountingDataInBaseLinesTaxDetails`. */
+  readonly taxTagIds?: readonly OpaqueId[];
 }
 
 /** Internal mutable view: Odoo mutates `tax_details` while it rounds and distributes. */

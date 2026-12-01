@@ -15,6 +15,7 @@
 import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { distributeDeltaAmountSmoothly } from './distribute-delta';
+import { isTruthyId } from './grouping-keys';
 import {
   getTaxTags,
   repartitionLinesOf,
@@ -41,7 +42,7 @@ export interface AmountSources {
 }
 
 export interface AccountingEntry {
-  readonly data: TaxDetailsTaxData;
+  readonly data: Pick<TaxDetailsTaxData, 'tax' | 'isReverseCharge'>;
   readonly sources: AmountSources;
 }
 
@@ -51,6 +52,8 @@ export interface AccountingOptions {
   readonly productTagIds: readonly OpaqueId[];
   readonly currencyRounding: number;
   readonly companyRounding: number;
+  /** `base_line['account_id']`: the account of a repartition line that has none. Null in `compute_all`. */
+  readonly baseAccountId: OpaqueId | null;
 }
 
 /** One element of `tax_reps_data`. */
@@ -58,6 +61,7 @@ export interface TaxRepData {
   readonly rep: RepartitionLine;
   taxAmountCurrency: number;
   taxAmount: number;
+  readonly account: OpaqueId | null;
   tagIds: readonly OpaqueId[];
 }
 
@@ -94,6 +98,7 @@ function repAmounts(entry: AccountingEntry, options: AccountingOptions): TaxRepD
       taxAmount: floatRound(sources.companyAmount * rep.factor * sign, {
         precisionRounding: options.companyRounding,
       }),
+      account: isTruthyId(rep.accountId) ? rep.accountId : options.baseAccountId,
       tagIds: [],
     };
     total.currency += repData.taxAmountCurrency;

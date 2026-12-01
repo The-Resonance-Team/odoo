@@ -1,5 +1,5 @@
-// Fields of `account.tax` that the computation reads. Flat tax lists only: group taxes and
-// `include_base_amount` arrive in the next slice of #68 and are rejected with a clear error.
+// Fields of `account.tax` that the computation reads. A group tax carries its children inline;
+// a group inside a group is rejected with a clear error, as Odoo rejects it on write.
 
 export type TaxMode = 'tax_included' | 'tax_excluded';
 
@@ -15,18 +15,30 @@ export interface TaxInput {
   readonly priceIncludeOverride?: TaxMode | null;
   /** `company_id.account_price_include`, which feeds the derived `price_include`. Odoo's default is `tax_excluded`. */
   readonly companyPriceInclude?: TaxMode;
-  /** Must be false in this slice. */
+  /** `include_base_amount`: the tax amount joins the base of the taxes that follow. */
   readonly includeBaseAmount: boolean;
-  /** Odoo's field default is true. It has no effect while no tax has `includeBaseAmount`. */
+  /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
   /** Reverse-charge taxes (#70). Such a tax is never price included; computing with one throws. */
   readonly hasNegativeFactor?: boolean;
 }
 
+/**
+ * A group of taxes (`amount_type = 'group'`). Computing replaces it by its children; the group's own
+ * `includeBaseAmount`, `isBaseAffected` and price-include fields are ignored, as in Odoo.
+ * Its `sequence` orders the children relative to the other taxes.
+ */
+export interface GroupTaxInput {
+  readonly id: number;
+  readonly sequence: number;
+  readonly amountType: 'group';
+  readonly children: readonly TaxInput[];
+}
+
 export interface ComputeAllInput {
   readonly priceUnit: number;
   readonly quantity: number;
-  readonly taxes: readonly TaxInput[];
+  readonly taxes: readonly (TaxInput | GroupTaxInput)[];
   /** Currency rounding, `res.currency.rounding`. Defaults to 0.01 like `_get_tax_details`. */
   readonly precisionRounding?: number;
   /** Only `round_per_line` is supported; `round_globally` throws (#69). */
@@ -45,6 +57,8 @@ export interface TaxData {
   readonly taxAmount: number;
   /** `taxes[].price_include` of `compute_all`: `_is_price_included(document_tax_mode)`, without the special mode. */
   readonly priceInclude: boolean;
+  /** The group this tax came from (`group_per_tax`), or null. A child in two groups reports the last one in sort order. */
+  readonly groupTaxId: number | null;
 }
 
 export interface ComputeAllResult {

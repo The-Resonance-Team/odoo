@@ -1,0 +1,36 @@
+// Loading the captured vector files and bit-level helpers for the differential tests.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import type { VectorFile } from './vector-compare';
+
+export const vectorsDir = join(import.meta.dir, 'vectors');
+export const files = readdirSync(vectorsDir)
+  .filter((name) => name.endsWith('.json'))
+  .sort();
+
+const f64 = new Float64Array(1);
+const i64 = new BigInt64Array(f64.buffer);
+
+/** The raw bit pattern of a double as a signed 64-bit integer. */
+export function bitsOf(value: number): bigint {
+  f64[0] = value;
+  return i64[0]!;
+}
+
+/** The next representable double in magnitude: always exactly one ulp from `value` (finite, not the largest). */
+export function nextAwayFromZero(value: number): number {
+  i64[0] = bitsOf(value) + 1n;
+  return f64[0]!;
+}
+
+export function load(name: string): VectorFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as VectorFile;
+}
+
+export type Case = VectorFile['cases'][number];
+type Tax = Case['input']['taxes'][number];
+export const groupsOf = (c: Case): Tax[] => c.input.taxes.filter((t) => t.amountType === 'group');
+export const leavesOf = (c: Case): Tax[] =>
+  c.input.taxes.flatMap((t) => (t.amountType === 'group' ? (t.children ?? []) : [t]));
+export const priceOf = (c: Case): number => c.input.baseLine.priceUnit;

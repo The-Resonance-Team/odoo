@@ -10,7 +10,7 @@
 // `+=` (not `sum()`); `delta_total_excluded` starts at 0.0.
 
 import { addTaxDetailsInBaseLine, roundWith } from './base-line-details';
-import { defaultHooks, type TaxComputationHooks } from './hooks';
+import { defaultHooks, type RoundingMode, type TaxComputationHooks } from './hooks';
 import { roundTaxDetailsBaseLines, roundTaxDetailsTaxAmounts } from './round-deltas';
 
 import type {
@@ -20,7 +20,11 @@ import type {
   WorkBaseLine,
 } from './document-types';
 
-function roundBaseLinesTaxDetails(baseLines: readonly WorkBaseLine[], company: CompanyInput): void {
+function roundBaseLinesTaxDetails(
+  baseLines: readonly WorkBaseLine[],
+  company: CompanyInput,
+  mode: RoundingMode,
+): void {
   // Raw rounding: the document currency for `_currency`, the company currency otherwise.
   for (const baseLine of baseLines) {
     const details = baseLine.taxDetails;
@@ -44,8 +48,8 @@ function roundBaseLinesTaxDetails(baseLines: readonly WorkBaseLine[], company: C
     details.totalIncluded = details.totalExcluded;
     for (const taxData of details.taxesData) details.totalIncluded += taxData.taxAmount;
   }
-  roundTaxDetailsTaxAmounts(baseLines, company);
-  roundTaxDetailsBaseLines(baseLines, company);
+  roundTaxDetailsTaxAmounts(baseLines, company, mode);
+  roundTaxDetailsBaseLines(baseLines, company, mode);
 }
 
 /**
@@ -67,7 +71,7 @@ export function computeBaseLinesTaxDetailsWith(
     const baseLine = hooks.prepareBaseLine(input);
     return { ...baseLine, taxDetails: addTaxDetailsInBaseLine(baseLine, company, hooks) };
   });
-  roundBaseLinesTaxDetails(work, company);
+  roundBaseLinesTaxDetails(work, company, hooks.roundingMode);
   return work;
 }
 

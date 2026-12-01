@@ -52,6 +52,15 @@ model Attachment {
   stockPickingL10nVnEdiViettelStockL10nVnEdiSinvoicePdfFiles StockPickingL10nVnEdiViettelStock[] @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoicePdfFileId")
   stockPickingL10nVnEdiViettelStockL10nVnEdiSinvoiceXmlFiles StockPickingL10nVnEdiViettelStock[] @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoiceXmlFileId")
 
+  l10nEsEdiSiiDocuments L10nEsEdiSiiDocument[]
+  l10nEsEdiTbaiDocuments L10nEsEdiTbaiDocument[]
+  l10nEsEdiVerifactuDocuments L10nEsEdiVerifactuDocument[]
+  l10nGrEdiDocuments L10nGrEdiDocument[]
+  l10nItEdiDoiDeclarationOfIntents L10nItEdiDoiDeclarationOfIntent[]
+  l10nEsDecaPickingAttachments L10nEsDecaPickingAttachment[]
+  accountMoveL10nGrEdis AccountMoveL10nGrEdi[]
+  stockPickingL10nGrEdiDeliveryNotes StockPickingL10nGrEdiDeliveryNote[]
+
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))
   @@index([storedFilename])

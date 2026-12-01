@@ -1,0 +1,16 @@
+// Sidecar for `res_company` columns declared by addon `l10n_es` (ADR 0006).
+model CompanyL10nEs {
+  companyId                    BigInt  @id @map("company_id")
+  company                      Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_es_simplified_invoice_limit Float?  @map("l10n_es_simplified_invoice_limit")
+  l10n_es_special_vat_regime       String? @map("l10n_es_special_vat_regime") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_es` (ADR 0006).
+model AccountMoveL10nEs {
+  accountMoveId              BigInt      @id @map("account_move_id")
+  accountMove                AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_es_invoice_type          String?     @map("l10n_es_invoice_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_es_regime_code           String?     @map("l10n_es_regime_code") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_es_regime_code_additional String?     @map("l10n_es_regime_code_additional") // open selection (extended by selection_add, or values built in code): no CHECK
+}

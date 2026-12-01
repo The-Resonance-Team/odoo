@@ -1,0 +1,6 @@
+// Sidecar for `res_partner` columns declared by addon `l10n_ro` (ADR 0006).
+model PartnerL10nRo {
+  partnerId BigInt  @id @map("partner_id")
+  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  nrc       String?
+}

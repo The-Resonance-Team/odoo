@@ -79,6 +79,14 @@ model AccountAccount {
 
   companySales CompanySale[]
 
+  companyL10nFrAccountL10nFrRoundingDifferenceLossAccounts CompanyL10nFrAccount[] @relation("CompanyL10nFrAccount_l10nFrRoundingDifferenceLossAccountId")
+  companyL10nFrAccountL10nFrRoundingDifferenceProfitAccounts CompanyL10nFrAccount[] @relation("CompanyL10nFrAccount_l10nFrRoundingDifferenceProfitAccountId")
+  companyL10nNlL10nNlRoundingDifferenceLossAccounts CompanyL10nNl[] @relation("CompanyL10nNl_l10nNlRoundingDifferenceLossAccountId")
+  companyL10nNlL10nNlRoundingDifferenceProfitAccounts CompanyL10nNl[] @relation("CompanyL10nNl_l10nNlRoundingDifferenceProfitAccountId")
+  companyL10nEeL10nEeRoundingDifferenceLossAccounts CompanyL10nEe[] @relation("CompanyL10nEe_l10nEeRoundingDifferenceLossAccountId")
+  companyL10nEeL10nEeRoundingDifferenceProfitAccounts CompanyL10nEe[] @relation("CompanyL10nEe_l10nEeRoundingDifferenceProfitAccountId")
+  accountAccountL10nPt AccountAccountL10nPt?
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -330,6 +338,18 @@ model AccountJournal {
 
   accountJournalL10nVnEdiViettel AccountJournalL10nVnEdiViettel?
 
+  companyL10nDks CompanyL10nDk[]
+  companyL10nHrEdis CompanyL10nHrEdi[]
+  companyL10nItEdis CompanyL10nItEdi[]
+  companyL10nRoEdis CompanyL10nRoEdi[]
+  accountJournalL10nBgLedger AccountJournalL10nBgLedger?
+  accountJournalL10nDk AccountJournalL10nDk?
+  accountJournalL10nDkFik AccountJournalL10nDkFik?
+  accountJournalL10nHrEdi AccountJournalL10nHrEdi?
+  accountJournalL10nSe AccountJournalL10nSe?
+  posConfigL10nEsPoses PosConfigL10nEsPos[]
+  websiteL10nEsWebsiteSales WebsiteL10nEsWebsiteSale[]
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -524,6 +544,39 @@ model AccountMove {
   accountMoveL10nVnEdiViettelL10nVnEdiReplacementOrigins AccountMoveL10nVnEdiViettel[] @relation("AccountMoveL10nVnEdiViettel_l10nVnEdiReplacementOriginId")
   accountMoveL10nVnEdiViettel AccountMoveL10nVnEdiViettel? @relation("AccountMoveL10nVnEdiViettel_accountMoveId")
 
+  nemhandelResponses NemhandelResponse[]
+  l10nEsEdiSiiDocuments L10nEsEdiSiiDocument[]
+  l10nEsEdiVerifactuDocuments L10nEsEdiVerifactuDocument[]
+  l10nGrEdiDocuments L10nGrEdiDocument[]
+  l10nHrEdiAddendums L10nHrEdiAddendum[]
+  l10nRoEdiDocuments L10nRoEdiDocument[]
+  accountMoveTbaiReversedMovesRefunds AccountMoveTbaiReversedMoves[] @relation("AccountMoveTbaiReversedMoves_refundId")
+  accountMoveTbaiReversedMovesReversedMoves AccountMoveTbaiReversedMoves[] @relation("AccountMoveTbaiReversedMoves_reversedMoveId")
+  sentAccountMovePdpFlows SentAccountMovePdpFlow[]
+  accountMoveL10nBgLedger AccountMoveL10nBgLedger?
+  accountMoveL10nDk AccountMoveL10nDk?
+  accountMoveL10nEs AccountMoveL10nEs?
+  accountMoveL10nEsEdiFacturae AccountMoveL10nEsEdiFacturae?
+  accountMoveL10nEsEdiSii AccountMoveL10nEsEdiSii?
+  accountMoveL10nEsEdiTbai AccountMoveL10nEsEdiTbai?
+  accountMoveL10nEsEdiVerifactuL10nEsEdiVerifactuSubstitutedEntries AccountMoveL10nEsEdiVerifactu[] @relation("AccountMoveL10nEsEdiVerifactu_l10nEsEdiVerifactuSubstitutedEntryId")
+  accountMoveL10nEsEdiVerifactu AccountMoveL10nEsEdiVerifactu? @relation("AccountMoveL10nEsEdiVerifactu_accountMoveId")
+  accountMoveL10nFrFacturxChorusPro AccountMoveL10nFrFacturxChorusPro?
+  accountMoveL10nFrPdp AccountMoveL10nFrPdp?
+  accountMoveL10nFrPdpPenaltyRate AccountMoveL10nFrPdpPenaltyRate?
+  accountMoveL10nGrEdiL10nGrEdiCorrelations AccountMoveL10nGrEdi[] @relation("AccountMoveL10nGrEdi_l10nGrEdiCorrelationId")
+  accountMoveL10nGrEdi AccountMoveL10nGrEdi? @relation("AccountMoveL10nGrEdi_accountMoveId")
+  accountMoveL10nGrEdiEInvoo AccountMoveL10nGrEdiEInvoo?
+  accountMoveL10nHrEdi AccountMoveL10nHrEdi?
+  accountMoveL10nHuEdi AccountMoveL10nHuEdi?
+  accountMoveL10nItEdi AccountMoveL10nItEdi?
+  accountMoveL10nItEdiDoi AccountMoveL10nItEdiDoi?
+  accountMoveL10nPl AccountMoveL10nPl?
+  accountMoveL10nPlEdi AccountMoveL10nPlEdi?
+  accountMoveL10nPlEdiOffline AccountMoveL10nPlEdiOffline?
+  accountMoveL10nRoEdi AccountMoveL10nRoEdi?
+  accountMoveL10nRsEdi AccountMoveL10nRsEdi?
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -657,6 +710,9 @@ model AccountMoveLine {
 
   accountMoveLineRepair AccountMoveLineRepair?
 
+  accountMoveLineL10nGrEdi AccountMoveLineL10nGrEdi?
+  accountMoveLineL10nHrEdi AccountMoveLineL10nHrEdi?
+
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
   @@index([accountId, partnerId], where: raw("reconciled IS NOT TRUE"), map: "account_move_line_unreconciled_index")
@@ -780,6 +836,8 @@ model AccountPayment {
   posPaymentPosOnlinePayments PosPaymentPosOnlinePayment[]
   accountPaymentPosOnlinePayment AccountPaymentPosOnlinePayment?
 
+  accountPaymentL10nPl AccountPaymentL10nPl?
+
   @@index([journalId, companyId], map: "account_payment_journal_id_company_id_idx")
   @@index([journalId, companyId], where: raw("is_matched IS NOT TRUE"), map: "account_payment_unmatched_idx")
   @@index([commercialPartnerId])
@@ -837,6 +895,8 @@ model AccountPaymentMethodLine {
   l10nLatamChecks L10nLatamCheck[]
 
   saleOrders SaleOrder[]
+
+  accountPaymentMethodLineL10nItEdi AccountPaymentMethodLineL10nItEdi?
 
   @@index([journalId])
   @@index([paymentAccountId])

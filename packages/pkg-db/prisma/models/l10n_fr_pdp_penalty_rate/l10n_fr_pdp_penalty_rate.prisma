@@ -1,0 +1,11 @@
+// `l10n_fr_pdp.late.payment.penalty.rate` (table `l10n_fr_pdp_late_payment_penalty_rate`).
+model L10nFrPdpLatePaymentPenaltyRate {
+  id          BigInt    @id @default(autoincrement())
+  periodStart DateTime  @db.Date @map("period_start")
+  rate        Decimal   @db.Decimal
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([periodStart], map: "l10n_fr_pdp_late_payment_penalty_rate__period_start_unique")
+  @@map("l10n_fr_pdp_late_payment_penalty_rate")
+}

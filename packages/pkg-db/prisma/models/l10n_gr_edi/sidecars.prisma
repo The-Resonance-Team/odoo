@@ -1,0 +1,57 @@
+// Sidecar for `res_company` columns declared by addon `l10n_gr_edi` (ADR 0006).
+model CompanyL10nGrEdi {
+  companyId        BigInt   @id @map("company_id")
+  company          Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_aade_id  String?  @map("l10n_gr_edi_aade_id")
+  l10n_gr_edi_aade_key String?  @map("l10n_gr_edi_aade_key") // ciphertext (ADR 0009)
+  l10n_gr_edi_test_env Boolean? @map("l10n_gr_edi_test_env")
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_gr_edi` (ADR 0006).
+model AccountMoveL10nGrEdi {
+  accountMoveId              BigInt       @id @map("account_move_id")
+  accountMove                AccountMove  @relation("AccountMoveL10nGrEdi_accountMoveId", fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_attachment_id      BigInt?      @map("l10n_gr_edi_attachment_id")
+  l10nGrEdiAttachment        Attachment?  @relation(fields: [l10n_gr_edi_attachment_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_gr_edi_budget_type        String?      @map("l10n_gr_edi_budget_type") // closed selection, CHECK in the migration
+  l10n_gr_edi_cls_mark           String?      @map("l10n_gr_edi_cls_mark")
+  l10n_gr_edi_contract_reference String       @map("l10n_gr_edi_contract_reference")
+  l10n_gr_edi_correlation_id     BigInt?      @map("l10n_gr_edi_correlation_id")
+  l10nGrEdiCorrelation       AccountMove? @relation("AccountMoveL10nGrEdi_l10nGrEdiCorrelationId", fields: [l10n_gr_edi_correlation_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_gr_edi_inv_type           String?      @map("l10n_gr_edi_inv_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_gr_edi_mark              String?      @map("l10n_gr_edi_mark")
+  l10n_gr_edi_payment_method     String?      @map("l10n_gr_edi_payment_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_gr_edi_project_reference  String?      @map("l10n_gr_edi_project_reference")
+  l10n_gr_edi_state             String?      @map("l10n_gr_edi_state") // open selection (extended by selection_add, or values built in code): no CHECK
+
+  @@index([l10n_gr_edi_attachment_id])
+  @@index([l10n_gr_edi_correlation_id])
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_gr_edi` (ADR 0006).
+model PartnerL10nGrEdi {
+  partnerId                         BigInt  @id @map("partner_id")
+  partner                           Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_branch_number             Int?    @map("l10n_gr_edi_branch_number")
+  l10n_gr_edi_contracting_authority_code String? @map("l10n_gr_edi_contracting_authority_code")
+  l10n_gr_edi_contracting_authority_name String? @map("l10n_gr_edi_contracting_authority_name")
+}
+
+// Sidecar for `account_move_line` columns declared by addon `l10n_gr_edi` (ADR 0006).
+model AccountMoveLineL10nGrEdi {
+  accountMoveLineId             BigInt          @id @map("account_move_line_id")
+  accountMoveLine               AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_cls_category          String?         @map("l10n_gr_edi_cls_category") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_gr_edi_cls_type              String?         @map("l10n_gr_edi_cls_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_gr_edi_cls_vat               String?         @map("l10n_gr_edi_cls_vat") // open selection (extended by selection_add, or values built in code): no CHECK
+  l10n_gr_edi_cpv_code              String?         @map("l10n_gr_edi_cpv_code")
+  l10n_gr_edi_detail_type           String?         @map("l10n_gr_edi_detail_type") // closed selection, CHECK in the migration
+  l10n_gr_edi_tax_exemption_category String?         @map("l10n_gr_edi_tax_exemption_category") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_gr_edi` (ADR 0006).
+model ProductTemplateL10nGrEdi {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_cpv_code  String?         @map("l10n_gr_edi_cpv_code")
+}

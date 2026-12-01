@@ -1,0 +1,11 @@
+// Odoo relation table `l10n_es_deca_picking_attachment_rel` (picking_id -> stock.picking, attachment_id -> ir.attachment).
+model L10nEsDecaPickingAttachment {
+  pickingId    BigInt       @map("picking_id")
+  picking      StockPicking @relation(fields: [pickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachmentId BigInt       @map("attachment_id")
+  attachment   Attachment   @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([pickingId, attachmentId])
+  @@index([attachmentId, pickingId])
+  @@map("l10n_es_deca_picking_attachment_rel")
+}

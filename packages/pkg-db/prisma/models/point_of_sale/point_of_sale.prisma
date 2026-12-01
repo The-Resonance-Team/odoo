@@ -166,6 +166,8 @@ model PosConfig {
 
   posConfigL10nVnEdiViettelPos PosConfigL10nVnEdiViettelPos?
 
+  posConfigL10nEsPos PosConfigL10nEsPos?
+
   @@index([closingJournalId])
   @@index([companyId])
   @@index([currencyId])
@@ -273,6 +275,14 @@ model PosOrder {
   paymentTransactionPosOnlinePayments PaymentTransactionPosOnlinePayment[]
 
   posOrderL10nVnEdiViettelPos PosOrderL10nVnEdiViettelPos?
+
+  accountSaleClosings AccountSaleClosing[]
+  posOrderL10nEsEdiTbaiPos PosOrderL10nEsEdiTbaiPos?
+  posOrderL10nEsEdiVerifactuPos PosOrderL10nEsEdiVerifactuPos?
+  posOrderL10nEsPos PosOrderL10nEsPos?
+  posOrderL10nFrPosCertPreviousOrders PosOrderL10nFrPosCert[] @relation("PosOrderL10nFrPosCert_previousOrderId")
+  posOrderL10nFrPosCert PosOrderL10nFrPosCert? @relation("PosOrderL10nFrPosCert_posOrderId")
+  l10nEsEdiVerifactuDocumentL10nEsEdiVerifactuPoses L10nEsEdiVerifactuDocumentL10nEsEdiVerifactuPos[]
 
   @@unique([uuid], map: "pos_order__unique_uuid")
   @@index([accountMove])

@@ -16,6 +16,8 @@ model AccountEdiProxyClientUser {
   createdAt         DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime?      @map("updated_at") @db.Timestamptz(6)
 
+  accountEdiProxyClientUserL10nDk AccountEdiProxyClientUserL10nDk?
+
   @@unique([idClient], map: "account_edi_proxy_client_user__unique_id_client")
   @@unique([companyId, proxyType, ediMode], where: raw("active IS TRUE"), map: "account_edi_proxy_client_user__unique_active_company_proxy")
   @@index([privateKeyId])

@@ -1,0 +1,12 @@
+// Sidecar for `res_company` columns declared by addon `l10n_nl` (ADR 0006).
+model CompanyL10nNl {
+  companyId                               BigInt          @id @map("company_id")
+  company                                 Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_nl_rounding_difference_loss_account_id   BigInt?         @map("l10n_nl_rounding_difference_loss_account_id")
+  l10nNlRoundingDifferenceLossAccount     AccountAccount? @relation("CompanyL10nNl_l10nNlRoundingDifferenceLossAccountId", fields: [l10n_nl_rounding_difference_loss_account_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_nl_rounding_difference_profit_account_id BigInt?         @map("l10n_nl_rounding_difference_profit_account_id")
+  l10nNlRoundingDifferenceProfitAccount   AccountAccount? @relation("CompanyL10nNl_l10nNlRoundingDifferenceProfitAccountId", fields: [l10n_nl_rounding_difference_profit_account_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_nl_rounding_difference_loss_account_id])
+  @@index([l10n_nl_rounding_difference_profit_account_id])
+}

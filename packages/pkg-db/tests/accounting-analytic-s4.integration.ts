@@ -202,17 +202,17 @@ test('report expression, column and line keys are unique and the domain engine n
         `INSERT INTO "AccountReportLine" (name, report_id, hierarchy_level, code) VALUES ('{"en_US":"M"}', 1, 0, 'L1')`,
       ),
     ).toBe('23505');
-    // The Odoo column filter_hide_0_lines is stored as filter_hide0_lines (see docs/DIFF.md).
+    // The Odoo column name filter_hide_0_lines is stored unchanged (see docs/DIFF.md, slice S11).
     expect(
       await sqlState(
         client,
-        `UPDATE "AccountReport" SET filter_hide0_lines = 'sometimes' WHERE id = 1`,
+        `UPDATE "AccountReport" SET filter_hide_0_lines = 'sometimes' WHERE id = 1`,
       ),
     ).toBe('23514');
     expect(
       await sqlState(
         client,
-        `UPDATE "AccountReport" SET filter_hide0_lines = 'never' WHERE id = 1`,
+        `UPDATE "AccountReport" SET filter_hide_0_lines = 'never' WHERE id = 1`,
       ),
     ).toBeNull();
   });

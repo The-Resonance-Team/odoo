@@ -5,55 +5,57 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 // Slice S8 migrations replay on top of the pinned history and the earlier slices, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
-const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d+_/.test(name));
+const addonMigrations = EXPECTED_MIGRATIONS.filter(
+  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+);
 const s8Migrations = [
-  't1_social_media__social_sidecars',
-  't5_link_tracker__link_tracker',
-  't8_event__event',
-  't8_mass_mailing__mass_mailing',
-  't8_survey__survey',
-  't8_website__website',
-  't9_event_booth__booth',
-  't9_event_crm__crm',
-  't9_event_product__product',
-  't9_mail_tracking_mass_mailing__tracking_sidecars',
-  't9_marketing_card__marketing_card',
-  't9_mass_mailing_crm__crm_sidecars',
-  't9_mass_mailing_sms__sms_sidecars',
-  't9_survey_crm__crm_sidecars',
-  't9_website_address_autocomplete__autocomplete_sidecars',
-  't9_website_crm__crm_sidecars',
-  't9_website_livechat__livechat_sidecars',
-  't9_website_partner__partner_sidecars',
-  't9_website_project__project_sidecars',
+  't01_social_media__social_sidecars',
+  't05_link_tracker__link_tracker',
+  't08_event__event',
+  't08_mass_mailing__mass_mailing',
+  't08_survey__survey',
+  't08_website__website',
+  't09_event_booth__booth',
+  't09_event_crm__crm',
+  't09_event_product__product',
+  't09_mail_tracking_mass_mailing__tracking_sidecars',
+  't09_marketing_card__marketing_card',
+  't09_mass_mailing_crm__crm_sidecars',
+  't09_mass_mailing_sms__sms_sidecars',
+  't09_survey_crm__crm_sidecars',
+  't09_website_address_autocomplete__autocomplete_sidecars',
+  't09_website_crm__crm_sidecars',
+  't09_website_livechat__livechat_sidecars',
+  't09_website_partner__partner_sidecars',
+  't09_website_project__project_sidecars',
 ];
 
 // Slice S9 depends on S4 payment tables.
 const s9Migrations = [
-  't8_payment_adyen__sidecars',
-  't8_payment_aps__sidecars',
-  't8_payment_asiapay__sidecars',
-  't8_payment_authorize__sidecars',
-  't8_payment_buckaroo__sidecars',
-  't8_payment_demo__sidecars',
-  't8_payment_dpo__sidecars',
-  't8_payment_ecpay__sidecars',
-  't8_payment_flutterwave__sidecars',
-  't8_payment_iyzico__sidecars',
-  't8_payment_mercado_pago__sidecars',
-  't8_payment_mollie__sidecars',
-  't8_payment_nuvei__sidecars',
-  't8_payment_paymob__sidecars',
-  't8_payment_paypal__sidecars',
-  't8_payment_payu__sidecars',
-  't8_payment_qfpay__sidecars',
-  't8_payment_razorpay__sidecars',
-  't8_payment_redsys__sidecars',
-  't8_payment_stripe__sidecars',
-  't8_payment_toss_payments__sidecars',
-  't8_payment_worldline__sidecars',
-  't8_payment_xendit__sidecars',
-  't9_account_qr_code_emv__sidecars',
+  't08_payment_adyen__sidecars',
+  't08_payment_aps__sidecars',
+  't08_payment_asiapay__sidecars',
+  't08_payment_authorize__sidecars',
+  't08_payment_buckaroo__sidecars',
+  't08_payment_demo__sidecars',
+  't08_payment_dpo__sidecars',
+  't08_payment_ecpay__sidecars',
+  't08_payment_flutterwave__sidecars',
+  't08_payment_iyzico__sidecars',
+  't08_payment_mercado_pago__sidecars',
+  't08_payment_mollie__sidecars',
+  't08_payment_nuvei__sidecars',
+  't08_payment_paymob__sidecars',
+  't08_payment_paypal__sidecars',
+  't08_payment_payu__sidecars',
+  't08_payment_qfpay__sidecars',
+  't08_payment_razorpay__sidecars',
+  't08_payment_redsys__sidecars',
+  't08_payment_stripe__sidecars',
+  't08_payment_toss_payments__sidecars',
+  't08_payment_worldline__sidecars',
+  't08_payment_xendit__sidecars',
+  't09_account_qr_code_emv__sidecars',
 ];
 
 async function applyAll(client: Client, names: readonly string[]) {
@@ -83,7 +85,7 @@ test('slice S8 migrations are pinned and ordered by tier', () => {
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   // Text order is tier order, so no tier above 9 is used (open decision, see s8/decisions.md).
-  expect(s8Migrations.every((name) => /^t\d_/.test(name))).toBe(true);
+  expect(s8Migrations.every((name) => /^t\d{2}_/.test(name))).toBe(true);
 });
 
 test('slice S8 migrations leave existing rows untouched and start empty', async () => {

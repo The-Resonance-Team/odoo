@@ -141,12 +141,23 @@ function expectedColumn(name: string) {
     .toLowerCase();
 }
 
+// The physical @map may place or omit the underscore between a letter and a digit (Odoo's
+// `private_street2`, `filter_hide_0_lines`); anything else must equal the snake_case identifier.
+function dropDigitUnderscore(name: string) {
+  return name.replace(/([a-z])_(\d)/g, '$1$2');
+}
+
+function isAcceptedColumn(map: string | undefined, name: string) {
+  const snake = map !== undefined && /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/.test(map);
+  return snake && dropDigitUnderscore(map) === dropDigitUnderscore(expectedColumn(name));
+}
+
 function missingMappings(source: string, file: string, types = schemaTypes([source])) {
   return scalarFields(source, types)
     .filter((field) => /[A-Z]/.test(field.name))
     .flatMap((field) => {
       const map = /@map\("([^"]+)"\)/.exec(field.text)?.[1];
-      return map === expectedColumn(field.name)
+      return isAcceptedColumn(map, field.name)
         ? []
         : [`${file}:${field.line} ${field.model}.${field.name} -> ${map ?? 'missing'}`];
     });
@@ -272,5 +283,18 @@ describe('Prisma scalar column naming', () => {
     expect(expectedColumn('canImage1024BeZoomed')).toBe('can_image_1024_be_zoomed');
     expect(expectedColumn('updateM2mOperation')).toBe('update_m2m_operation');
     expect(scalarFields('model Example {\n  imageIds128 String[]\n}')[0]?.name).toBe('imageIds128');
+  });
+
+  test('the physical @map may keep the Odoo digit spelling, nothing else', () => {
+    const source = `model Example {
+  privateStreet2 String? @map("private_street2")
+  filterHide0Lines String? @map("filter_hide_0_lines")
+  wrongName String? @map("other_name")
+  digitMoved String? @map("digit_moved2")
+}`;
+    expect(missingMappings(source, 'd.prisma')).toEqual([
+      'd.prisma:4 Example.wrongName -> other_name',
+      'd.prisma:5 Example.digitMoved -> digit_moved2',
+    ]);
   });
 });

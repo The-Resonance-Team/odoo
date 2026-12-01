@@ -93,7 +93,7 @@ The brief expected 12 blocked + 12 FK-dependent; the slices found 20 in total by
   `purchase_order.fiscal_position_id`, and fiscal position columns on `pos_config`, `pos_order`, `pos_preset`.
 
 ### Tier 10+ deferral (258 tables, 2,658 columns)
-Prisma applies migration directories in text order, so `t10_*` sorts before `t2_*`. The tier registry test fails at tier 10 by design.
+Prisma applies migration directories in text order, so `t10_*` sorted before `t2_*`. S11 zero-padded the tiers (`t02_`), which removes that problem; the deferral itself stays until each addon is ported.
 Every addon at tier 10 or above was deferred in S4 to S10: S4 2 tables, S5 20, S6 63 (`sale*`, `delivery_*`, `repair_*`, `pos_restaurant`...),
 S7 17 (`hr_holidays`, `hr_attendance`, `sale_timesheet`, `pos_hr`), S8 84, S10 72. Consequences: no sales order, order line, carrier,
 leave or attendance storage yet, and Vietnam localization (`l10n_vn`, tier 10) is not stored.
@@ -109,8 +109,7 @@ Carried forward from `s1/decisions.md`:
 1. **Test fixture models** (`html_editor.converter.test`, `.sub`, 11 + 1 columns). Skipped. Port them only if parity of the full table set matters more than keeping fixtures out of production.
 2. **Secret storage (K05, K15).** Stored as plain columns, as in Odoo (SMTP password and key, LDAP password, certificate passwords, IAP `account_token`, Microsoft tokens).
    API-key and TOTP `key` hold a hash. Policy still open. Extended by S2 (OAuth tokens, fetchmail password, `access_token`s), S4 (`refresh_token`) and S9 (provider API keys, HMAC keys, OAuth tokens).
-3. **Tier numbers above 9.** Options: zero-pad the tier (`t02_`, renaming undeployed migration directories) or keep integers and add a ledger check plus a name rule.
-   This is the single largest open item (section 5). Not chosen.
+3. **Tier numbers above 9.** Resolved in S11: tiers are zero-padded (`t02_`) and the undeployed directories were renamed.
 4. **Sidecar cascade semantics.** `AttachmentOriginal` and `ModelFieldSerialization` cascade only the sidecar row; Odoo's `ondelete=cascade` also deletes the dependent
    row. A service must delete it, or the column moves into the core table (forbidden for addon columns by ADR 0006). Deleting only a sidecar row leaves the owner with unset addon columns (S2 decision 5).
 5. **`Company.email` and `.phone`.** Plain nullable copies with no sync (Odoo stores related fields). Alternative: drop them and read through the partner.
@@ -124,7 +123,7 @@ Added by later slices:
 - Trigram indexes (21 or more across S2 to S8) and expression indexes are not ported because no migration enables `pg_trgm`. Alternative: enable the extension in a `base` migration (S2 decision 6).
 - Open selections built from module constants (no CHECK). A later pass can close them (S2 decision 8; S3 closed `upc_ean_conv`).
 - Mixin columns inline versus sidecar (S2 decision 3).
-- Trailing-digit column names: the naming guard renames `gs1_separator_fnc1` to `_fnc_1`, `default_co2`, `private_street2`, `content_sub_section1`, and about 30 `l10n_*` columns (S3 decision 1, S7, S8, S10 decision 3). Alternative: relax the guard.
+- Trailing-digit column names: the naming guard renames `gs1_separator_fnc1` to `_fnc_1`, `default_co2`, `private_street2`, `content_sub_section1`, and about 30 `l10n_*` columns (S3 decision 1, S7, S8, S10 decision 3). Resolved in S11: the guard accepts the Odoo digit spelling in the physical `@map`, and seven columns were restored (see DIFF.md, slice S11).
 - Company-dependent `jsonb` columns and selections carry no shape CHECK (S4).
 - Sidecars with `NOT NULL` columns (`CompanyStock`, `CompanyPointOfSale`, `SalesTeamCrm`, `ViewWebsite`, `WebsiteWebsite`) need a service to create the row with the owner row.
 - `ON DELETE` actions come from `ondelete=` in the source and are tested only for a few keys.

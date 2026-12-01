@@ -204,7 +204,7 @@ model FleetVehicleModel {
   co2Standard                 String?                    @map("co2_standard")
   companyId                   BigInt?                    @map("company_id")
   company                     Company?                   @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  defaultCo2                  Float?                     @map("default_co_2")
+  defaultCo2                  Float?                     @map("default_co2")
   defaultFuelType             String?                    @map("default_fuel_type") // open selection (extended by selection_add, or values built in code): no CHECK
   doors                       Int?
   driveType                   String?                    @map("drive_type") // closed selection, CHECK in the migration

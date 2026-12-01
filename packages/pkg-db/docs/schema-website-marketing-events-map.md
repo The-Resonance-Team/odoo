@@ -149,6 +149,8 @@ was added in place to an existing table: columns that S8 addons declare on exist
 
 ### Deferred: tier 10 and above addons (84 tables)
 
+Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred until they are ported.
+
 Migration directory names sort as text, so `t10_...` sorts before `t1_...` and Prisma would apply it before its
 dependencies (S2 decision 2, S4 decision 1, S5 decision 1, S6 decision 1, S7 decision 1, still open). These addons wait
 for the tier-number decision, with their tables and their columns on other tables (656 report rows). `website_sale`,

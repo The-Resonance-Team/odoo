@@ -9,6 +9,7 @@
 # Dockerfile pins apt (dated snapshot plus versions) and pip (pip-constraints.txt). See scripts/README.md for limits.
 # Only module `account`, empty database, no demo data. Refuses to run if the checkout is not at the
 # recorded commit. The database password is random per run and never written anywhere.
+# Container lifecycle goes through scripts/engine.ts. This shell does not invoke docker.
 set -euo pipefail
 
 ODOO_COMMIT=67611077d3eee3553491e6e6a8afe5d538dbeb7b
@@ -55,6 +56,8 @@ for scope in "${SCOPES[@]}"; do
 done
 
 HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$HERE/../../.." && pwd)
+ENGINE=(bun "$ROOT/scripts/engine.ts")
 OUT_DIR=$(cd "$HERE/../tests" && pwd)/vectors
 if [ -z "${ODOO_OLD:-}" ]; then
   for candidate in "$HERE/../../../../odoo-old" "$HERE/../../../../../odoo-old"; do
@@ -79,8 +82,7 @@ if [ -n "$(git -C "$ODOO_OLD" status --porcelain --untracked-files=no)" ]; then
 fi
 
 cleanup() {
-  docker rm -f -v "$PG" >/dev/null 2>&1 || true
-  docker network rm "$NET" >/dev/null 2>&1 || true
+  "${ENGINE[@]}" capture-cleanup --container "$PG" --network "$NET" || true
   rm -rf "$BUILD_DIR"
 }
 BUILD_DIR=$(mktemp -d)
@@ -94,25 +96,23 @@ cp "$ODOO_OLD/requirements.txt" "$BUILD_DIR/requirements.txt"
 # requirements.txt), which is reproducible; the local image ID is not and is recorded for information only.
 INPUTS_SHA=$(cat "$BUILD_DIR/Dockerfile" "$BUILD_DIR/pip-constraints.txt" "$BUILD_DIR/requirements.txt" | sha256sum | cut -d' ' -f1)
 IMAGE_TAG=pkg-tax-capture:$INPUTS_SHA
-if [ "${REBUILD:-0}" = 1 ] || ! docker image inspect "$IMAGE_TAG" >/dev/null 2>&1; then
-  docker build -q -t "$IMAGE_TAG" "$BUILD_DIR" >/dev/null
-fi
-IMAGE_ID=$(docker image inspect "$IMAGE_TAG" --format '{{.Id}}')
+IMAGE_ARGS=(capture-image --tag "$IMAGE_TAG" --context "$BUILD_DIR")
+[ "${REBUILD:-0}" = 1 ] && IMAGE_ARGS+=(--rebuild)
+IMAGE_ID=$("${ENGINE[@]}" "${IMAGE_ARGS[@]}")
 
 PGPW=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d " \n")
-docker network create "$NET" >/dev/null
-docker run -d --name "$PG" --network "$NET" \
-  -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD="$PGPW" -e POSTGRES_DB=postgres \
-  "$PG_IMAGE" >/dev/null
-until docker exec "$PG" pg_isready -U odoo >/dev/null 2>&1; do sleep 1; done
-sleep 3
+"${ENGINE[@]}" capture-network --name "$NET"
+CAPTURE_PG_PASSWORD="$PGPW" "${ENGINE[@]}" capture-pg-start --name "$PG" --network "$NET" --image "$PG_IMAGE"
+"${ENGINE[@]}" capture-pg-ready --name "$PG"
 
-ODOO_RUN=(docker run --rm -i --network "$NET" -v "$ODOO_OLD":/odoo:ro
-  -e PYTHONDONTWRITEBYTECODE=1 -e HOME=/tmp --user "$(id -u):$(id -g)")
+ODOO_USER="$(id -u):$(id -g)"
+run_odoo() {
+  "${ENGINE[@]}" capture-run --network "$NET" --image "$IMAGE_TAG" --user "$ODOO_USER" --mount "$ODOO_OLD" -- "$@"
+}
 ODOO_ARGS=(--db_host="$PG" --db_user=odoo --db_password="$PGPW" -d "$DB" --data-dir=/tmp/odoo-data)
 
 # 1. Install `account` in an empty database, no demo data.
-"${ODOO_RUN[@]}" "$IMAGE_TAG" python /odoo/odoo-bin "${ODOO_ARGS[@]}" \
+run_odoo python /odoo/odoo-bin "${ODOO_ARGS[@]}" \
   --without-demo=True --stop-after-init --log-level=warn -i account
 
 # 2. Run each scope inside `odoo-bin shell` against the same database (each scope rolls back); the JSON
@@ -124,8 +124,7 @@ for scope in "${SCOPES[@]}"; do
     printf 'CAPTURE_META = %s\n' "$(printf '{"odooCommit":"%s","imageId":"%s","imageInputsSha256":"%s","pythonBaseDigest":"%s","postgresImage":"%s","seed":%s,"cases":%s}' \
       "$ODOO_COMMIT" "$IMAGE_ID" "$INPUTS_SHA" "$PY_BASE_DIGEST" "${PG_IMAGE#postgres@}" "$seed" "$CASES")"
     for script in $(scope_scripts "$scope"); do cat "$HERE/$script"; done
-  } | "${ODOO_RUN[@]}" "$IMAGE_TAG" \
-    python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" --log-level=warn > "$OUT_DIR/$scope.json.tmp"
+  } | run_odoo python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" --log-level=warn > "$OUT_DIR/$scope.json.tmp"
   mv "$OUT_DIR/$scope.json.tmp" "$OUT_DIR/$scope.json"
   echo "wrote $OUT_DIR/$scope.json (seed $seed, image inputs $INPUTS_SHA)"
 done

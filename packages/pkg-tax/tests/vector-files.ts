@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import type { AccountingFile } from './accounting-compare';
 import type { DocumentVectorFile } from './document-compare';
 import type { VectorFile } from './vector-compare';
 
@@ -13,8 +14,13 @@ export const documentFiles = [
   'tax-totals.json',
   'cash-rounding.json',
 ];
+// Version 4 files hold compute_all results with repartition lines, read by accounting-compare.ts.
+export const accountingFiles = ['repartition.json', 'reverse-charge.json', 'tags.json'];
 export const files = readdirSync(vectorsDir)
-  .filter((name) => name.endsWith('.json') && !documentFiles.includes(name))
+  .filter(
+    (name) =>
+      name.endsWith('.json') && !documentFiles.includes(name) && !accountingFiles.includes(name),
+  )
   .sort();
 
 const f64 = new Float64Array(1);
@@ -46,3 +52,7 @@ export const groupsOf = (c: Case): Tax[] => c.input.taxes.filter((t) => t.amount
 export const leavesOf = (c: Case): Tax[] =>
   c.input.taxes.flatMap((t) => (t.amountType === 'group' ? (t.children ?? []) : [t]));
 export const priceOf = (c: Case): number => c.input.baseLine.priceUnit;
+
+export function loadAccounting(name: string): AccountingFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as AccountingFile;
+}

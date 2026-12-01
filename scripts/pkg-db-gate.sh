@@ -2,6 +2,8 @@
 # Verification gate for @odoo/pkg-db schema changes.
 # Runs static checks, then migrations + integration tests against a throwaway postgres:19.
 # Env: GATE_PORT (default 5434), GATE_IMAGE (default postgres:19), GATE_KEEP=1 keeps the container.
+# On exit (also on failure, INT, TERM) the run's container is removed together with its anonymous
+# volumes, then unused anonymous volumes are pruned (never named volumes, images or build cache).
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,9 +15,14 @@ BASE="postgresql://odoo:odoo@127.0.0.1:$PORT"
 FAILED=()
 
 cleanup() {
-  if [ "${GATE_KEEP:-0}" != 1 ]; then docker rm -f "$NAME" >/dev/null 2>&1 || true; fi
+  if [ "${GATE_KEEP:-0}" != 1 ]; then
+    docker rm -f -v "$NAME" >/dev/null 2>&1 || true
+    docker volume prune -f >/dev/null 2>&1 || true
+  fi
 }
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 step() {
   local label="$1"

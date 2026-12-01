@@ -75,12 +75,14 @@ if [ -n "$(git -C "$ODOO_OLD" status --porcelain --untracked-files=no)" ]; then
 fi
 
 cleanup() {
-  docker rm -f "$PG" >/dev/null 2>&1 || true
+  docker rm -f -v "$PG" >/dev/null 2>&1 || true
   docker network rm "$NET" >/dev/null 2>&1 || true
   rm -rf "$BUILD_DIR"
 }
 BUILD_DIR=$(mktemp -d)
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 cp "$HERE/Dockerfile" "$HERE/pip-constraints.txt" "$BUILD_DIR/"
 cp "$ODOO_OLD/requirements.txt" "$BUILD_DIR/requirements.txt"

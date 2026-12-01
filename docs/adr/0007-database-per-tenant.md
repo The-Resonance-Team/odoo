@@ -26,7 +26,7 @@ addon set is fixed by the build (ADR 0006), so a different addon set per tenant
 means a different build. A shared-cluster SaaS model with `tenant_id` or RLS
 would be a new decision and a schema-wide change, because tenant keys would
 enter every table. Evidence: the design exploration, section 4.8 and section 7e
-(`.agents/tasks/db-design/README.md`).
+(design exploration, local workflow notes, not committed).
 
 ## DIFF.md entries
 

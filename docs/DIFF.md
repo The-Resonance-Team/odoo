@@ -563,7 +563,7 @@ Covers `stock`, `stock_warehouse`, `stock_quant` and `stock_movement` (11 models
 
 ### Port stack: slice S1, kernel and platform (migrations `t00_base__*` to `t3_*`)
 
-Covers 18 addons of S1 (15 own tables, 3 add only sidecar tables) and records the table-less `base_setup` in the tier registry. 49 tables arrive (42 models with an `id` and 7 relation tables), 8 sidecar tables carry S1 extension columns, and 16 `base` columns are added to `Company`, `Country` and `User`. Storage map: `schema-kernel-platform-map.md`. Tests: `kernel-platform.integration.ts`, `kernel-platform-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and skipped items: `.agents/tasks/port-stack/s1/counts.md` and `decisions.md`.
+Covers 18 addons of S1 (15 own tables, 3 add only sidecar tables) and records the table-less `base_setup` in the tier registry. 49 tables arrive (42 models with an `id` and 7 relation tables), 8 sidecar tables carry S1 extension columns, and 16 `base` columns are added to `Company`, `Country` and `User`. Storage map: `schema-kernel-platform-map.md`. Tests: `kernel-platform.integration.ts`, `kernel-platform-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and skipped items: `s1/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area                                      | Odoo 20                                                                                                                                                          | Rewrite                                                                                                                                                                                                                                                  | Status and evidence                                                                                                                                                                                                                                                                                                               |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -589,7 +589,7 @@ Covers 18 addons of S1 (15 own tables, 3 add only sidecar tables) and records th
 
 ### Port stack: slice S2, communication platform (migrations `t02_resource__*` to `t8_*`)
 
-Covers 43 S2 addons; 29 of them get a model folder and migration. 104 tables arrive (74 models with an `id` and 30 relation tables), 44 sidecar tables carry S2 extension columns, and 14 columns are added to the existing `MailActivity`, `MailMail` and `MailMessage` models. Storage map: `schema-communication-platform-map.md`. Tests: `communication-platform.integration.ts`, `communication-platform-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s2/counts.md` and `decisions.md`.
+Covers 43 S2 addons; 29 of them get a model folder and migration. 104 tables arrive (74 models with an `id` and 30 relation tables), 44 sidecar tables carry S2 extension columns, and 14 columns are added to the existing `MailActivity`, `MailMail` and `MailMessage` models. Storage map: `schema-communication-platform-map.md`. Tests: `communication-platform.integration.ts`, `communication-platform-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s2/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -616,7 +616,7 @@ Covers 43 S2 addons; 29 of them get a model folder and migration. 104 tables arr
 
 ### Port stack: slice S3, product catalog (migrations `t02_barcodes__*`, `t03_barcodes_gs1_nomenclature__*`, `t05_product__*`)
 
-Covers the 4 S3 addons (`uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product`). Most of the catalog was ported before the stack; S3 adds 4 tables (2 with an `id`, 2 relation tables) and 3 sidecar tables. Storage map: `schema-product-catalog-map.md`. Tests: `product-catalog-s3.integration.ts`, `product-catalog-s3-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s3/counts.md` and `decisions.md`.
+Covers the 4 S3 addons (`uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product`). Most of the catalog was ported before the stack; S3 adds 4 tables (2 with an `id`, 2 relation tables) and 3 sidecar tables. Storage map: `schema-product-catalog-map.md`. Tests: `product-catalog-s3.integration.ts`, `product-catalog-s3-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s3/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -635,7 +635,7 @@ Covers the 4 S3 addons (`uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product
 
 ### Port stack: slice S4, accounting and analytic (migrations `t05_analytic__*`, `t08_account__*`, nine `t9_*` sidecar and link migrations)
 
-Covers the 19 S4 addons; 11 of them get a model folder and migration. 69 tables arrive with the slice. Storage map: `schema-accounting-analytic-map.md`. Tests: `accounting-analytic-s4.integration.ts`, `accounting-analytic-s4-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s4/counts.md` and `decisions.md`.
+Covers the 19 S4 addons; 11 of them get a model folder and migration. 69 tables arrive with the slice. Storage map: `schema-accounting-analytic-map.md`. Tests: `accounting-analytic-s4.integration.ts`, `accounting-analytic-s4-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s4/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -657,7 +657,7 @@ Covers the 19 S4 addons; 11 of them get a model folder and migration. 69 tables 
 
 ### Port stack: slice S5, inventory, procurement, manufacturing (migrations `t05_maintenance__*`, `t08_stock__*`, `t09_mrp__*`, `t09_purchase__*` and four `t9_*` sidecar migrations)
 
-Covers the 25 S5 addons; 8 of them get a model folder and migration. 86 tables are reported missing for the slice. Storage map: `schema-inventory-mrp-map.md`. Tests: `inventory-mrp-s5.integration.ts`, `inventory-mrp-s5-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s5/counts.md` and `decisions.md`.
+Covers the 25 S5 addons; 8 of them get a model folder and migration. 86 tables are reported missing for the slice. Storage map: `schema-inventory-mrp-map.md`. Tests: `inventory-mrp-s5.integration.ts`, `inventory-mrp-s5-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s5/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -677,7 +677,7 @@ Covers the 25 S5 addons; 8 of them get a model folder and migration. 86 tables a
 
 ### Port stack: slice S6, sales, CRM, point of sale (migrations `t08_crm__*`, `t08_im_livechat__*`, `t08_payment_custom__*`, `t09_loyalty__*`, `t09_point_of_sale__*` and two `t9_*` sidecar migrations)
 
-Covers the 79 S6 addons; 7 of them get a model folder and migration. 134 tables are reported missing for the slice. Storage map: `schema-sales-crm-pos-map.md`. Tests: `sales-crm-pos-s6.integration.ts`, `sales-crm-pos-s6-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s6/counts.md` and `decisions.md`.
+Covers the 79 S6 addons; 7 of them get a model folder and migration. 134 tables are reported missing for the slice. Storage map: `schema-sales-crm-pos-map.md`. Tests: `sales-crm-pos-s6.integration.ts`, `sales-crm-pos-s6-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s6/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -698,7 +698,7 @@ Covers the 79 S6 addons; 7 of them get a model folder and migration. 134 tables 
 
 ### Port stack: slice S7, people, projects, operations (migrations `t05_fleet__*`, `t05_gamification__*`, `t05_lunch__*`, `t08_hr__*`, `t08_project__*`, `t09_hr_*__*` and other `t6` to `t9` sidecar migrations)
 
-Covers the 64 S7 addons; 19 of them get a model folder and migration. 129 tables are reported missing for the slice. Storage map: `schema-people-project-operations-map.md`. Tests: `people-project-operations-s7.integration.ts`, `people-project-operations-s7-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s7/counts.md` and `decisions.md`.
+Covers the 64 S7 addons; 19 of them get a model folder and migration. 129 tables are reported missing for the slice. Storage map: `schema-people-project-operations-map.md`. Tests: `people-project-operations-s7.integration.ts`, `people-project-operations-s7-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s7/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -717,7 +717,7 @@ Covers the 64 S7 addons; 19 of them get a model folder and migration. 129 tables
 
 ### Port stack: slice S8, website, marketing, events (migrations `t01_social_media__*`, `t05_link_tracker__*`, `t08_event__*`, `t08_mass_mailing__*`, `t08_survey__*`, `t08_website__*`, `t09_event_*__*`, `t09_marketing_card__*` and other `t9` sidecar migrations)
 
-Covers the 98 S8 addons; 19 of them get a model folder and migration. 160 tables are reported missing for the slice. Storage map: `schema-website-marketing-events-map.md`. Tests: `website-marketing-events-s8.integration.ts`, `website-marketing-events-s8-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s8/counts.md` and `decisions.md`.
+Covers the 98 S8 addons; 19 of them get a model folder and migration. 160 tables are reported missing for the slice. Storage map: `schema-website-marketing-events-map.md`. Tests: `website-marketing-events-s8.integration.ts`, `website-marketing-events-s8-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `s8/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -736,7 +736,7 @@ Covers the 98 S8 addons; 19 of them get a model folder and migration. 160 tables
 
 ### Port stack: slice S9, payment and delivery integrations (migrations `t08_payment_*__sidecars` and `t09_account_qr_code_emv__sidecars`)
 
-Covers the 29 S9 addons: 23 payment provider addons, `account_qr_code_emv`, `account_payment_custom`, `pos_adyen`, `pos_mollie` and `pos_stripe`. No table is reported missing for the slice; 129 report rows are columns on existing tables. Storage map: `schema-payment-delivery-integrations-map.md`. Tests: `payment-delivery-s9.integration.ts`, `payment-delivery-s9-upgrade.integration.ts`. Counts and open decisions: `.agents/tasks/port-stack/s9/counts.md` and `decisions.md`.
+Covers the 29 S9 addons: 23 payment provider addons, `account_qr_code_emv`, `account_payment_custom`, `pos_adyen`, `pos_mollie` and `pos_stripe`. No table is reported missing for the slice; 129 report rows are columns on existing tables. Storage map: `schema-payment-delivery-integrations-map.md`. Tests: `payment-delivery-s9.integration.ts`, `payment-delivery-s9-upgrade.integration.ts`. Counts and open decisions: `s9/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -754,7 +754,7 @@ Covers the 29 S9 addons: 23 payment provider addons, `account_qr_code_emv`, `acc
 
 ### Port stack: slice S10, localization (migrations `t01_l10n_fr__sidecars`, `t03_l10n_us__county` and 16 `t09_l10n_*`)
 
-Covers the 237 S10 addons; 58 are at tier 9 and below, 18 of them get a model folder and migration. 179 addons at tier 10 and above are deferred. Storage map: `schema-localization-map.md`. Tests: `localization-s10.integration.ts`, `localization-s10-upgrade.integration.ts`. Counts and open decisions: `.agents/tasks/port-stack/s10/counts.md` and `decisions.md`.
+Covers the 237 S10 addons; 58 are at tier 9 and below, 18 of them get a model folder and migration. 179 addons at tier 10 and above are deferred. Storage map: `schema-localization-map.md`. Tests: `localization-s10.integration.ts`, `localization-s10-upgrade.integration.ts`. Counts and open decisions: `s10/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -796,7 +796,7 @@ No migration uses these. They are recorded so a later slice can adopt them delib
 
 ## Database design decisions
 
-These decisions are approved and **none is implemented**. No schema or migration changes accompany them. Status values: Decided (approved, not built), Unknown (behavior or cost not verified). Evidence is the design exploration (`.agents/tasks/db-design/README.md` in the main checkout, not in this repository) unless stated.
+These decisions are approved and **none is implemented**. No schema or migration changes accompany them. Status values: Decided (approved, not built), Unknown (behavior or cost not verified). Evidence is the design exploration (local workflow notes, not committed) unless stated.
 
 ### Addon set as schema (ADR 0006)
 
@@ -842,7 +842,7 @@ These decisions are approved and **none is implemented**. No schema or migration
 
 | Area                    | Odoo 20         | Rewrite                                                                                                                                                                                                                                                                  | Status and evidence                                                                                   |
 | ----------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Verifying static counts | Not applicable. | A disposable Odoo in Docker (empty database, no demo data) runs captures C1 (table set), C2 (column set), C3 (views) and C14 (raw DDL grep) from the design exploration. Results are counts and names only. Password hashes and secrets are never recorded or committed. | Run. 632 addons installed in an empty Odoo 20 database. Table set confirmed (2 of 948 scan tables do not exist, none missed). Stored columns 7,910 real vs 7,944 predicted. 116 of 7,181 "missing" columns do not exist. 24 views confirmed. Evidence: `.agents/tasks/db-design/captures/README.md`. |
+| Verifying static counts | Not applicable. | A disposable Odoo in Docker (empty database, no demo data) runs captures C1 (table set), C2 (column set), C3 (views) and C14 (raw DDL grep) from the design exploration. Results are counts and names only. Password hashes and secrets are never recorded or committed. | Run. 632 addons installed in an empty Odoo 20 database. Table set confirmed (2 of 948 scan tables do not exist, none missed). Stored columns 7,910 real vs 7,944 predicted. 116 of 7,181 "missing" columns do not exist. 24 views confirmed. Evidence: `packages/pkg-db/docs/evidence/odoo20-capture/README.md`. |
 
 ### Open points
 
@@ -917,7 +917,7 @@ Closes the open secret-storage decision (port-stack report section 6 item 2). Su
 
 ### Port stack: slice S14, purchase-mrp-stock-accounting (migrations `t10_` to `t14_`, 16 addons)
 
-First family of the stack part 2. It ports the 16 addons that S4 to S7 deferred at tier 10 and above: `account_payment_interco`, `account_peppol`, `mrp_account`, `mrp_subcontracting`, `project_mrp`, `project_purchase`, `project_stock_account`, `purchase_alternative`, `purchase_requisition`, `purchase_stock` (tier 10), `purchase_mrp`, `purchase_requisition_stock`, `stock_landed_costs` (11), `mrp_landed_costs`, `mrp_subcontracting_purchase` (12) and `mrp_subcontracting_dropshipping` (14). Storage map: `schema-purchase-mrp-stock-accounting-map.md`. Tests: `purchase-mrp-stock-accounting-s14.integration.ts`, `purchase-mrp-stock-accounting-s14-upgrade.integration.ts`. Counts and decisions: `.agents/tasks/port-stack-2/s14/counts.md` and `decisions.md`.
+First family of the stack part 2. It ports the 16 addons that S4 to S7 deferred at tier 10 and above: `account_payment_interco`, `account_peppol`, `mrp_account`, `mrp_subcontracting`, `project_mrp`, `project_purchase`, `project_stock_account`, `purchase_alternative`, `purchase_requisition`, `purchase_stock` (tier 10), `purchase_mrp`, `purchase_requisition_stock`, `stock_landed_costs` (11), `mrp_landed_costs`, `mrp_subcontracting_purchase` (12) and `mrp_subcontracting_dropshipping` (14). Storage map: `schema-purchase-mrp-stock-accounting-map.md`. Tests: `purchase-mrp-stock-accounting-s14.integration.ts`, `purchase-mrp-stock-accounting-s14-upgrade.integration.ts`. Counts and decisions: `s14/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -936,7 +936,7 @@ First family of the stack part 2. It ports the 16 addons that S4 to S7 deferred 
 
 ### Port stack: slice S15, sales (migrations `t10_` to `t14_`, 20 addons)
 
-Second family of the stack part 2. It ports the 20 addons that S6 to S8 deferred at tier 10 and above: `sale` (tier 10), `mass_mailing_sale`, `partnership`, `sale_crm`, `sale_edi_ubl`, `sale_loyalty`, `sale_management`, `sale_product_matrix`, `sale_purchase`, `sale_stock` (11), `mass_mailing_sale_sms`, `sale_expense`, `sale_margin`, `sale_mrp`, `sale_pdf_quote_builder`, `sale_service` (12), `sale_expense_margin`, `sale_project` (13), `crm_sale_project` and `project_sale_expense` (14). Storage map: `schema-sales-map.md`. Tests: `sales-s15.integration.ts`, `sales-s15-upgrade.integration.ts`. Counts and decisions: `.agents/tasks/port-stack-2/s15/counts.md` and `decisions.md`.
+Second family of the stack part 2. It ports the 20 addons that S6 to S8 deferred at tier 10 and above: `sale` (tier 10), `mass_mailing_sale`, `partnership`, `sale_crm`, `sale_edi_ubl`, `sale_loyalty`, `sale_management`, `sale_product_matrix`, `sale_purchase`, `sale_stock` (11), `mass_mailing_sale_sms`, `sale_expense`, `sale_margin`, `sale_mrp`, `sale_pdf_quote_builder`, `sale_service` (12), `sale_expense_margin`, `sale_project` (13), `crm_sale_project` and `project_sale_expense` (14). Storage map: `schema-sales-map.md`. Tests: `sales-s15.integration.ts`, `sales-s15-upgrade.integration.ts`. Counts and decisions: `s15/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -959,7 +959,7 @@ Second family of the stack part 2. It ports the 20 addons that S6 to S8 deferred
 
 ### Port stack: slice S16, delivery-repair (migrations `t11_` and `t12_`, 5 addons)
 
-Third family of the stack part 2. It ports the 5 addons that S6 deferred at tier 11 and above: `delivery` (tier 11), `repair`, `sale_gelato`, `sale_loyalty_delivery` and `stock_delivery` (12). Storage map: `schema-delivery-repair-map.md`. Tests: `delivery-repair-s16.integration.ts`, `delivery-repair-s16-upgrade.integration.ts`. Counts and decisions: `.agents/tasks/port-stack-2/s16/counts.md` and `decisions.md`.
+Third family of the stack part 2. It ports the 5 addons that S6 deferred at tier 11 and above: `delivery` (tier 11), `repair`, `sale_gelato`, `sale_loyalty_delivery` and `stock_delivery` (12). Storage map: `schema-delivery-repair-map.md`. Tests: `delivery-repair-s16.integration.ts`, `delivery-repair-s16-upgrade.integration.ts`. Counts and decisions: `s16/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -980,7 +980,7 @@ Third family of the stack part 2. It ports the 5 addons that S6 deferred at tier
 
 ### Port stack: slice S17, hr-time-skills (migrations `t10_`, `t11_` and `t14_`, 10 addons)
 
-Fourth family of the stack part 2. It ports the 10 addons that S7 and S9 deferred at tier 10 and above: `hr_attendance`, `hr_holidays`, `hr_recruitment_skills`, `hr_recruitment_survey`, `hr_skills_event`, `hr_skills_survey` (tier 10), `hr_holidays_attendance`, `hr_presence`, `project_timesheet_holidays` (11) and `sale_timesheet` (14). Storage map: `schema-hr-time-skills-map.md`. Tests: `hr-time-skills-s17.integration.ts`, `hr-time-skills-s17-upgrade.integration.ts`. Counts and decisions: `.agents/tasks/port-stack-2/s17/counts.md` and `decisions.md`.
+Fourth family of the stack part 2. It ports the 10 addons that S7 and S9 deferred at tier 10 and above: `hr_attendance`, `hr_holidays`, `hr_recruitment_skills`, `hr_recruitment_survey`, `hr_skills_event`, `hr_skills_survey` (tier 10), `hr_holidays_attendance`, `hr_presence`, `project_timesheet_holidays` (11) and `sale_timesheet` (14). Storage map: `schema-hr-time-skills-map.md`. Tests: `hr-time-skills-s17.integration.ts`, `hr-time-skills-s17-upgrade.integration.ts`. Counts and decisions: `s17/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -1003,7 +1003,7 @@ Fourth family of the stack part 2. It ports the 10 addons that S7 and S9 deferre
 
 ### Port stack: slice S18, pos (migrations `t10_`, `t11_` and `t12_`, 29 addons)
 
-Fifth family of the stack part 2. It ports the 29 `pos_*` addons that S6 to S9 deferred at tier 10 and above: 25 at tier 10 (`pos_adyen`, `pos_bancontact_pay`, `pos_cashdro`, `pos_cashmatic`, `pos_discount`, `pos_dpopay`, `pos_event`, `pos_glory_cash`, `pos_hr`, `pos_imin`, `pos_loyalty`, `pos_mercado_pago`, `pos_mollie`, `pos_online_payment`, `pos_pine_labs`, `pos_qfpay`, `pos_razorpay`, `pos_restaurant`, `pos_safaricom`, `pos_sms`, `pos_stock`, `pos_stripe`, `pos_sumup`, `pos_viva_com`, `pos_worldline`), `pos_self_order` (11), and `pos_online_payment_self_order`, `pos_sale`, `pos_self_order_sms` (12). Storage map: `schema-pos-map.md`. Tests: `pos-s18.integration.ts`, `pos-s18-upgrade.integration.ts`. Counts and decisions: `.agents/tasks/port-stack-2/s18/counts.md` and `decisions.md`.
+Fifth family of the stack part 2. It ports the 29 `pos_*` addons that S6 to S9 deferred at tier 10 and above: 25 at tier 10 (`pos_adyen`, `pos_bancontact_pay`, `pos_cashdro`, `pos_cashmatic`, `pos_discount`, `pos_dpopay`, `pos_event`, `pos_glory_cash`, `pos_hr`, `pos_imin`, `pos_loyalty`, `pos_mercado_pago`, `pos_mollie`, `pos_online_payment`, `pos_pine_labs`, `pos_qfpay`, `pos_razorpay`, `pos_restaurant`, `pos_safaricom`, `pos_sms`, `pos_stock`, `pos_stripe`, `pos_sumup`, `pos_viva_com`, `pos_worldline`), `pos_self_order` (11), and `pos_online_payment_self_order`, `pos_sale`, `pos_self_order_sms` (12). Storage map: `schema-pos-map.md`. Tests: `pos-s18.integration.ts`, `pos-s18-upgrade.integration.ts`. Counts and decisions: `s18/counts.md` (local workflow notes, not committed) and `decisions.md`.
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
@@ -1027,7 +1027,7 @@ Sixth family of the stack part 2. It ports the 15 addons that S6 to S8 deferred 
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
-| Scope | 42 deferred tables and 231 report columns for the 15 addons. | 42 tables (20 with an `id`, 22 relation tables) and 32 sidecars with 120 columns. 227 of the 231 report rows are stored: 107 in new tables (including the audit column `crm_reveal_view.create_date`), 120 in sidecars. The other 4: 2 already stored by an existing model (`hr_job.description`, `delivery_carrier.delivery_type`, selection values only) and 2 not in the live capture (`hr_department.display_name`, `hr_job.website_published`; not ported). | Implemented and tested (`website-commerce-s19.integration.ts` counts and compares every table with the name map). Counts: `.agents/tasks/port-stack-2/s19/counts.md`. |
+| Scope | 42 deferred tables and 231 report columns for the 15 addons. | 42 tables (20 with an `id`, 22 relation tables) and 32 sidecars with 120 columns. 227 of the 231 report rows are stored: 107 in new tables (including the audit column `crm_reveal_view.create_date`), 120 in sidecars. The other 4: 2 already stored by an existing model (`hr_job.description`, `delivery_carrier.delivery_type`, selection values only) and 2 not in the live capture (`hr_department.display_name`, `hr_job.website_published`; not ported). | Implemented and tested (`website-commerce-s19.integration.ts` counts and compares every table with the name map). Counts: `s19/counts.md` (local workflow notes, not committed). |
 | Migrations | Not applicable. | 16 migrations: 15 per-addon (`t10_crm_iap_enrich__sidecars`, `t10_crm_iap_mine__lead_mining`, `t10_mass_mailing_crm_sms__sidecars`, `t10_website_hr_recruitment__sidecars`, `t10_website_payment__sidecars`, `t10_website_profile__sidecars`, `t11_website_crm_iap_reveal__reveal`, `t12_website_sale__commerce`, `t13_website_crm_partner_assign__partner_assign`, `t13_website_sale_loyalty__sidecars`, `t13_website_sale_mass_mailing__sidecars`, `t13_website_sale_project__sidecars`, `t13_website_sale_stock__sidecars`, `t14_website_customer__partner_tags`, `t14_website_sale_collect__sidecars`) and `t12_website_sale__trigram_indexes`. | Implemented. Replayed on the pinned history by `website-commerce-s19-upgrade.integration.ts`; existing rows stay unchanged and the new tables start empty. |
 | Physical table names | Odoo snake_case table names. | The 42 new tables use the exact Odoo name through `@@map` (for example `product_public_category`). Prisma identifiers do not change. Sidecars keep the model name as the table name (`ProductTemplateWebsiteSale`). | Implemented (Q5), tested (the PascalCase names are absent). Mixed naming with the older PascalCase tables remains. |
 | Tax-linked items (Q6) | None found: no S19 table or report column points at `account.tax`, `account.tax.group`, `account.fiscal.position*` or `account.tax.repartition.line` (the drafter listed no blocked table or column). | No item skipped. The 20 blocked tables and 77 columns are untouched. | Tested: no foreign key from an S19 table to a tax or fiscal table and no `fiscal`/`tax_id` column. Website tax display and fiscal position rules are not implemented. |
@@ -1051,7 +1051,7 @@ Seventh family of the stack part 2. It ports the 17 addons that S6 to S8 deferre
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
-| Scope | 47 deferred tables and 396 report columns for the 17 addons. | 47 tables (34 with an `id`, 13 relation tables) and 38 sidecars with 67 columns. The 396 report rows: 310 stored in new tables, 67 in sidecars, 8 already stored by an existing model (`event_registration.state` and the three `utm_*_id` columns, `gamification_challenge.challenge_category` twice as selection values only, `hr_resume_line.course_type` and `duration`), 2 not in the live capture (`event_event.website_published`, `slide_slide.website_published`, related fields, not ported) and 9 that redeclare the audit columns of `blog_post`, `forum_post` and `forum_post_vote`. | Implemented and tested (`website-community-events-s20.integration.ts` counts and compares every table with the name map). Counts: `.agents/tasks/port-stack-2/s20/counts.md`. |
+| Scope | 47 deferred tables and 396 report columns for the 17 addons. | 47 tables (34 with an `id`, 13 relation tables) and 38 sidecars with 67 columns. The 396 report rows: 310 stored in new tables, 67 in sidecars, 8 already stored by an existing model (`event_registration.state` and the three `utm_*_id` columns, `gamification_challenge.challenge_category` twice as selection values only, `hr_resume_line.course_type` and `duration`), 2 not in the live capture (`event_event.website_published`, `slide_slide.website_published`, related fields, not ported) and 9 that redeclare the audit columns of `blog_post`, `forum_post` and `forum_post_vote`. | Implemented and tested (`website-community-events-s20.integration.ts` counts and compares every table with the name map). Counts: `s20/counts.md` (local workflow notes, not committed). |
 | Migrations | Not applicable. | 18 migrations, one per addon plus one Q2 secret migration: `t10_website_blog__blog`, `t10_website_event__events`, `t11_website_event_booth__sidecars`, `t11_website_event_exhibitor__sponsors`, `t11_website_event_track__tracks`, `t11_website_forum__forum`, `t11_website_slides__slides`, `t11_website_slides__z_secret_ciphertext`, `t12_event_sale__sidecars`, `t12_hr_skills_slides__sidecars`, `t12_website_event_booth_exhibitor__sidecars`, `t12_website_event_track_live__sidecars`, `t12_website_event_track_quiz__quizzes`, `t12_website_slides_forum__sidecars`, `t12_website_slides_survey__surveys`, `t13_event_booth_sale__booth_sales`, `t13_website_sale_slides__sidecars`, `t15_website_event_booth_sale_exhibitor__sidecars`. | Implemented. Replayed on the pinned history by `website-community-events-s20-upgrade.integration.ts`; existing rows stay unchanged and the new tables start empty. |
 | Physical table names | Odoo snake_case table names. | The 47 new tables use the exact Odoo name through `@@map` (for example `slide_channel`). Prisma identifiers do not change. Two relation tables are named `ForumPostTag` (`forum_tag_rel`) and `SlideChannelTagLink` (`slide_channel_tag_rel`) because the usual name (table without `_rel`) is already the model `ForumTag` or `SlideChannelTag`. Sidecars keep the model name as the table name. | Implemented (Q5), tested (the PascalCase names are absent). Mixed naming with the older PascalCase tables remains. |
 | Tax-linked items (Q6) | None found: no S20 table or report column points at `account.tax`, `account.tax.group`, `account.fiscal.position*` or `account.tax.repartition.line` (the drafter listed no blocked table or column). | No item skipped. The 20 blocked tables and 77 columns are untouched. | Tested: no foreign key from an S20 table to a tax or fiscal table and no `fiscal`/`tax_id` column. `website_sale_slides` adds `slide_channel.product_id` (a product, not a tax). |
@@ -1120,7 +1120,7 @@ Tenth family of the stack part 2. It ports the deferred tier 10 to 13 schema of 
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
-| Scope | 14 addons, 11 deferred tables and 131 report rows. | 9 tables with an `id` and 35 sidecars with 69 columns, in 13 addons; `l10n_uy` owns no stored column outside the tax tables. The 131 report rows: 33 stored in new tables, 69 in sidecars, 22 tax-linked columns skipped, 6 columns of a skipped table, 1 not in the live capture. | Implemented. Counts from `.agents/tasks/port-stack-2/s23/counts.md`, checked by `l10n-americas-s23.integration.ts`. |
+| Scope | 14 addons, 11 deferred tables and 131 report rows. | 9 tables with an `id` and 35 sidecars with 69 columns, in 13 addons; `l10n_uy` owns no stored column outside the tax tables. The 131 report rows: 33 stored in new tables, 69 in sidecars, 22 tax-linked columns skipped, 6 columns of a skipped table, 1 not in the live capture. | Implemented. Counts from `s23/counts.md` (local workflow notes, not committed), checked by `l10n-americas-s23.integration.ts`. |
 | Migrations | Not applicable. | 14 migrations `t10_` to `t13_`: 13 table or sidecar migrations and `t11_l10n_ar__trigram_indexes`. No `__z_secret_ciphertext` migration. | Implemented. Replayed on the pinned history by `l10n-americas-s23-upgrade.integration.ts`; existing rows stay unchanged and the new tables start empty. |
 | Physical table names | Odoo snake_case table names such as `l10n_latam_document_type` and `l10n_pa_res_city_corregimiento`. | The 9 new tables use the exact Odoo name through `@@map`; Prisma identifiers are PascalCase (`L10nLatamDocumentType`). Sidecars keep the model name as the table name. Scalar names of l10n sidecar columns keep the snake_case Odoo column name (as in S10). | Implemented (Q5). Checked against the name map by the integration test. |
 | Addon columns on other tables | Columns added to `res_partner` (6 sidecars), `account_journal` (4), `account_move` (4), `l10n_latam_document_type` (3, by `l10n_ar`, `l10n_cl`, `l10n_ec`), and `res_city`, `res_company`, `res_country`, `res_currency`, `uom_uom` (2 each) and 8 other tables. | 35 sidecars (ADR 0006), for example `PartnerL10nAr`, `AccountMoveL10nLatamInvoiceDocument`, `CityL10nPa`. Core tables gain no column. | Implemented; the test asserts no `l10n_*` column on 14 core tables. |
@@ -1143,7 +1143,7 @@ Eleventh and last family of the stack part 2. It ports the deferred tier 10 to 1
 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
-| Scope | 45 addons, 32 deferred tables and 418 report rows. | 27 tables (21 with an `id`, 6 relation tables) and 90 sidecars with 266 columns, in 38 addons; 7 addons own no stored column outside the tax tables or the live capture (`l10n_anz_ubl_pint`, `l10n_eg`, `l10n_jp_ubl_pint`, `l10n_ph_invoice`, `l10n_ph_sale`, `l10n_pk`, `l10n_sg_ubl_pint`). The 418 rows: 119 stored in new tables, 266 in sidecars, 17 tax-linked columns skipped, 7 columns of a skipped table, 6 not in the live capture, 3 already stored. | Implemented. Counts from `.agents/tasks/port-stack-2/s24/counts.md`, checked by `l10n-asia-middle-east-africa-s24.integration.ts`. |
+| Scope | 45 addons, 32 deferred tables and 418 report rows. | 27 tables (21 with an `id`, 6 relation tables) and 90 sidecars with 266 columns, in 38 addons; 7 addons own no stored column outside the tax tables or the live capture (`l10n_anz_ubl_pint`, `l10n_eg`, `l10n_jp_ubl_pint`, `l10n_ph_invoice`, `l10n_ph_sale`, `l10n_pk`, `l10n_sg_ubl_pint`). The 418 rows: 119 stored in new tables, 266 in sidecars, 17 tax-linked columns skipped, 7 columns of a skipped table, 6 not in the live capture, 3 already stored. | Implemented. Counts from `s24/counts.md` (local workflow notes, not committed), checked by `l10n-asia-middle-east-africa-s24.integration.ts`. |
 | Migrations | Not applicable. | 48 migrations `t10_` to `t13_`: 38 table or sidecar migrations, 9 `__z_secret_ciphertext` migrations and `t11_l10n_my_edi__trigram_indexes`. | Implemented. Replayed on the pinned history by `l10n-asia-middle-east-africa-s24-upgrade.integration.ts`; existing rows stay unchanged and the new tables start empty. |
 | Physical table names | Odoo snake_case table names such as `l10n_in_pan_entity`, `myinvois_document` and `l10n_sa_edi_document`. | The 27 new tables use the exact Odoo name through `@@map`; Prisma identifiers are PascalCase. Sidecars keep the model name as the table name. Scalar names of l10n sidecar columns keep the snake_case Odoo column name. The mixed-case column `l10n_tw_edi_ecpay_hashIV` keeps its exact physical name through `@map`; its identifier is `l10n_tw_edi_ecpay_hash_iv` because the naming guard rejects an identifier with an uppercase letter. | Implemented (Q5). Checked against the name map by the integration test. |
 | Addon columns on other tables | Columns added to `res_company` (13 sidecars), `res_partner` (13), `account_move` (12), `product_template` (7), `pos_order` (6) and 18 other tables. | 90 sidecars (ADR 0006), for example `CompanyL10nInEdi`, `PartnerL10nSaEdi`, `AccountMoveL10nIn`. Core tables gain no column. | Implemented; the test asserts no `l10n_*` column on 21 core tables. |

@@ -6,7 +6,7 @@
 // Decimal with @db.Decimal (plain DECIMAL) so fractional and negative values
 // round-trip without float conversion. No quant unique key or nonnegative
 // CHECK: Odoo permits duplicates and negative quantities. Package and package
-// type dimension fields are source float8; no trigram index is created.
+// type dimension fields are source float8; the name trigram index is added by Q4.
 
 model StockPackageType {
   id                BigInt          @id @default(autoincrement())
@@ -75,6 +75,7 @@ model StockPackage {
   @@index([packageTypeId], map: "stock_package__package_type_id_index")
   @@index([parentPackageId], where: raw("parent_package_id IS NOT NULL"), map: "stock_package__parent_package_id_index")
   @@index([parentPath], map: "stock_package__parent_path_index")
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "stock_package_name_index")
 }
 
 model StockQuant {

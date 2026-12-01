@@ -18,7 +18,7 @@ export async function withHistory(
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     const scripts = await Promise.all(historyThrough(cutoff).map((name) => migrationSql(name)));
     await scripts.reduce(async (prior, sql) => {
       await prior;

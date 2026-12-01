@@ -86,7 +86,7 @@ model StockLocation {
 
 model StockLot {
   id         BigInt         @id @default(autoincrement())
-  name       String // source NOT NULL, no SQL unique and no trigram index in target
+  name       String // source NOT NULL, no SQL unique; trigram index added by Q4
   ref        String?
   productId  BigInt         @map("product_id")
   product    ProductVariant @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
@@ -112,6 +112,7 @@ model StockLot {
   @@index([companyId], map: "stock_lot__company_id_index")
   @@index([productId], map: "stock_lot__product_id_index")
   @@index([locationId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "stock_lot_name_index")
 }
 
 model StockLotPartner {

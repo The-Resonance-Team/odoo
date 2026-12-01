@@ -120,7 +120,7 @@ test('role metadata migration preserves existing data and the unvalidated countr
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     await client.query(
       await migrationSql(
         '20261128063000_init',

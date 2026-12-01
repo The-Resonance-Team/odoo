@@ -133,3 +133,5 @@ columns an addon declares on a table it does not own. Sidecar columns that are `
 - Trigram indexes (`mail_blacklist.email`, `mail_canned_response.source`): they need `pg_trgm`.
 - Transient wizard models (excluded by the missing-tables report).
 - Behavior of every addon above.
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

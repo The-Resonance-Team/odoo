@@ -83,6 +83,8 @@ model HrApplicant {
   @@index([sourceId])
   @@index([stageId])
   @@index([typeId])
+  @@index([emailFrom(ops: raw("gin_trgm_ops"))], type: Gin, map: "hr_applicant_email_from_index")
+  @@index([emailNormalized(ops: raw("gin_trgm_ops"))], type: Gin, map: "hr_applicant_email_normalized_index")
 }
 
 // `hr.applicant.category` (table `hr_applicant_category`).

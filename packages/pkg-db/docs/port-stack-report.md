@@ -120,7 +120,7 @@ Carried forward from `s1/decisions.md`:
 Added by later slices:
 - Tax-configuration rule text and scope (S4 to S10).
 - `res.users.settings.volumes.guest_id`: Odoo points at `res.partner`; ported as declared; alternative `MailGuest` (S2).
-- Trigram indexes (21 or more across S2 to S8) and expression indexes are not ported because no migration enables `pg_trgm`. Alternative: enable the extension in a `base` migration (S2 decision 6).
+- Trigram indexes: ported by Q4 (`t00_base__pg_trgm` and nine `*__trigram_indexes` migrations, 27 indexes; see `docs/DIFF.md` "Port stack: Q4"). Expression indexes other than trigram (`account_move` `regexp_replace`, `mrp_workcenter_capacity` unique) remain unported.
 - Open selections built from module constants (no CHECK). A later pass can close them (S2 decision 8; S3 closed `upc_ean_conv`).
 - Mixin columns inline versus sidecar (S2 decision 3).
 - Trailing-digit column names: the naming guard renames `gs1_separator_fnc1` to `_fnc_1`, `default_co2`, `private_street2`, `content_sub_section1`, and about 30 `l10n_*` columns (S3 decision 1, S7, S8, S10 decision 3). Resolved in S11: the guard accepts the Odoo digit spelling in the physical `@map`, and seven columns were restored (see DIFF.md, slice S11).

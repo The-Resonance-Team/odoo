@@ -167,6 +167,8 @@ model StockPicking {
   @@index([locationDestId])
   @@index([userId])
   @@index([batchId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "stock_picking_name_index")
+  @@index([origin(ops: raw("gin_trgm_ops"))], type: Gin, map: "stock_picking_origin_index")
 }
 
 model StockMove {

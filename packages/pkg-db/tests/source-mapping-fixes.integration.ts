@@ -37,7 +37,7 @@ async function withSchema<T>(prefix: string, run: (client: Client, schema: strin
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     await client.query(await migrationSql(...beforeFix));
     return await run(client, schema);
   } finally {
@@ -179,7 +179,7 @@ test('a concurrent non-string insert is seen after the migration waits for its l
     await observer.connect();
     let migration: Promise<unknown> | undefined;
     try {
-      await writer.query(`SET search_path TO "${schema}"`);
+      await writer.query(`SET search_path TO "${schema}", public`);
       await writer.query('BEGIN');
       await writer.query(
         'INSERT INTO "AccessRule" (id, name, model_id, operation, note) VALUES ($1, $2, 1001, $3, $4::jsonb)',

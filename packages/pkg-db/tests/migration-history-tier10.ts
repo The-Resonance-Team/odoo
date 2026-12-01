@@ -41,6 +41,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_l10n_my__sidecars', // S24
   't10_l10n_my_ubl_pint__sidecars', // S24
   't10_l10n_nl__sidecars', // S22
+  't10_l10n_ph__discount_privilege', // S24
   't10_l10n_ph__sidecars', // S24
   't10_l10n_pl__tables', // S22
   't10_l10n_pt__sidecars', // S22

@@ -74,3 +74,4 @@ fails if the client is missing or stale.
 - [European localization (slice S22)](schema-l10n-europe-map.md)
 - [Americas localization (slice S23)](schema-l10n-americas-map.md)
 - [Asia, Middle East and Africa localization (slice S24)](schema-l10n-asia-middle-east-africa-map.md)
+- [Philippines discount privilege (S24 follow-up)](schema-l10n-ph-discount-privilege-map.md)

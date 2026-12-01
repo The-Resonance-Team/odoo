@@ -42,7 +42,7 @@ async function snapshot(client: Client) {
 test('slice S24 migrations are pinned, ordered by tier and start after tier 9', () => {
   assertMigrationInventory();
   const all = EXPECTED_MIGRATIONS.filter((name) => s24Pattern.test(name));
-  expect(all).toHaveLength(48);
+  expect(all).toHaveLength(49);
   const positions = all.map((name) =>
     EXPECTED_MIGRATIONS.indexOf(name as (typeof EXPECTED_MIGRATIONS)[number]),
   );
@@ -51,7 +51,7 @@ test('slice S24 migrations are pinned, ordered by tier and start after tier 9', 
   expect(positions[0]).toBeGreaterThan(
     EXPECTED_MIGRATIONS.indexOf('t09_website_project__project_sidecars'),
   );
-  expect(s24Migrations).toHaveLength(39);
+  expect(s24Migrations).toHaveLength(40);
   expect(all.filter((name) => name.endsWith('__z_secret_ciphertext'))).toHaveLength(9);
 });
 

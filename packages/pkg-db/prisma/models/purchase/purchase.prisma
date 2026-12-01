@@ -46,6 +46,13 @@ model PurchaseOrder {
   purchaseOrderLines        PurchaseOrderLine[]
   accountMovePurchaseOrders AccountMovePurchaseOrder[]
 
+  purchaseOrderStockPickings PurchaseOrderStockPicking[]
+  stockReferencePurchases StockReferencePurchase[]
+  purchaseOrderPurchaseStock PurchaseOrderPurchaseStock?
+  purchaseOrderProjectPurchase PurchaseOrderProjectPurchase?
+  purchaseOrderPurchaseAlternative PurchaseOrderPurchaseAlternative?
+  purchaseOrderPurchaseRequisition PurchaseOrderPurchaseRequisition?
+
   @@index([companyId])
   @@index([currencyId])
   @@index([dateApprove])
@@ -102,6 +109,11 @@ model PurchaseOrderLine {
   productTemplateAttributeValuePurchaseOrderLines ProductTemplateAttributeValuePurchaseOrderLine[]
   purchaseOrderLineAccrualMoves                   PurchaseOrderLineAccrualMove[]
   accountMoveLinePurchases                        AccountMoveLinePurchase[]
+
+  stockMoveCreatedPurchaseLines StockMoveCreatedPurchaseLine[]
+  purchaseOrderLinePurchaseStock PurchaseOrderLinePurchaseStock?
+  purchaseOrderLinePurchaseAlternative PurchaseOrderLinePurchaseAlternative?
+  stockMovePurchaseStocks StockMovePurchaseStock[]
 
   @@index([companyId])
   @@index([datePlanned])

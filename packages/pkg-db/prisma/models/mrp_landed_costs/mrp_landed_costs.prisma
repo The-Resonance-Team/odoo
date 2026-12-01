@@ -1,0 +1,11 @@
+// Odoo relation table `mrp_production_stock_landed_cost_rel` (stock_landed_cost_id -> stock.landed.cost, mrp_production_id -> mrp.production).
+model MrpProductionStockLandedCost {
+  stockLandedCostId BigInt          @map("stock_landed_cost_id")
+  stockLandedCost   StockLandedCost @relation(fields: [stockLandedCostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mrpProductionId   BigInt          @map("mrp_production_id")
+  mrpProduction     MrpProduction   @relation(fields: [mrpProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([stockLandedCostId, mrpProductionId])
+  @@index([mrpProductionId, stockLandedCostId])
+  @@map("mrp_production_stock_landed_cost_rel")
+}

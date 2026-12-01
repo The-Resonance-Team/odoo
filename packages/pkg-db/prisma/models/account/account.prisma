@@ -72,6 +72,11 @@ model AccountAccount {
   accountJournalL10nTrs AccountJournalL10nTr[]
   accountMoveLineL10nCns AccountMoveLineL10nCn[]
 
+  stockLandedCostLineses StockLandedCostLines[]
+  companyAccountPaymentIntercoAccountIntercoPayables CompanyAccountPaymentInterco[] @relation("CompanyAccountPaymentInterco_accountIntercoPayableId")
+  companyAccountPaymentIntercoAccountIntercoReceivables CompanyAccountPaymentInterco[] @relation("CompanyAccountPaymentInterco_accountIntercoReceivableId")
+  mrpWorkcenterMrpAccounts MrpWorkcenterMrpAccount[]
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -306,6 +311,12 @@ model AccountJournal {
   companyL10nCns CompanyL10nCn[]
   accountJournalL10nTr AccountJournalL10nTr?
 
+  stockLandedCosts StockLandedCost[]
+  companyAccountPaymentIntercos CompanyAccountPaymentInterco[]
+  companyAccountPeppols CompanyAccountPeppol[]
+  companyStockLandedCostses CompanyStockLandedCosts[]
+  accountJournalAccountPeppol AccountJournalAccountPeppol?
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -481,6 +492,13 @@ model AccountMove {
   accountMoveL10nRs AccountMoveL10nRs?
   accountMoveLineL10nCns AccountMoveLineL10nCn[]
 
+  accountPeppolResponses AccountPeppolResponse[]
+  stockLandedCostAccountMoves StockLandedCost[] @relation("StockLandedCost_accountMoveId")
+  stockLandedCostVendorBills StockLandedCost[] @relation("StockLandedCost_vendorBillId")
+  wipMoveProductions WipMoveProduction[]
+  accountMoveAccountPeppol AccountMoveAccountPeppol?
+  mrpProductionMrpSubcontractingPurchases MrpProductionMrpSubcontractingPurchase[]
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -605,6 +623,9 @@ model AccountMoveLine {
   l10nLatamChecks L10nLatamCheck[]
   l10nCnBalanceDeductions L10nCnBalanceDeduction[]
   accountMoveLineL10nCn AccountMoveLineL10nCn?
+
+  accountMoveLineStockLandedCosts AccountMoveLineStockLandedCosts?
+  mrpWorkcenterProductivityMrpAccounts MrpWorkcenterProductivityMrpAccount[]
 
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")

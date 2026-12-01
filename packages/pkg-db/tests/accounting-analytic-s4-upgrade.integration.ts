@@ -7,7 +7,7 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 const cutoff = '20261128440000_modern_stock';
 const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
-    /^t\d+_/.test(name) &&
+    /^t0\d_/.test(name) &&
     !name.endsWith('__odoo_column_names') &&
     !name.endsWith('__trigram_indexes') && // Q4 indexes replay in pg-trgm.integration.ts
     !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts

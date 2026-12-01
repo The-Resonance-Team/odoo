@@ -1,0 +1,10 @@
+// `purchase.order.group` (table `purchase_order_group`).
+model PurchaseOrderGroup {
+  id                                BigInt                             @id @default(autoincrement())
+  createdAt                         DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                         DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  purchaseOrderPurchaseAlternatives PurchaseOrderPurchaseAlternative[]
+
+  @@map("purchase_order_group")
+}

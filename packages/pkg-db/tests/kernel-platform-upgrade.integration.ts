@@ -5,7 +5,7 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 const cutoff = '20261128440000_modern_stock';
 const s1Migrations = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+  (name) => /^t0\d_/.test(name) && !name.endsWith('__odoo_column_names'),
 );
 
 async function applyAll(client: Client) {

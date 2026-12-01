@@ -767,6 +767,98 @@
     "l10n_us_account": {
       "tier": 9,
       "depends": ["l10n_us", "account", "base_address_extended"]
+    },
+    "account_payment_interco": {
+      "tier": 10,
+      "depends": ["account_payment"]
+    },
+    "account_peppol": {
+      "tier": 10,
+      "depends": ["account_edi_proxy_client", "account_edi_ubl_cii"]
+    },
+    "mrp_account": {
+      "tier": 10,
+      "depends": ["mrp", "stock_account"]
+    },
+    "mrp_landed_costs": {
+      "tier": 12,
+      "depends": ["stock_landed_costs", "mrp"]
+    },
+    "stock_landed_costs": {
+      "tier": 11,
+      "depends": ["stock_account", "purchase_stock"]
+    },
+    "purchase_stock": {
+      "tier": 10,
+      "depends": ["stock_account", "purchase"]
+    },
+    "mrp_subcontracting": {
+      "tier": 10,
+      "depends": ["mrp"]
+    },
+    "mrp_subcontracting_dropshipping": {
+      "tier": 14,
+      "depends": ["mrp_subcontracting", "stock_dropshipping"]
+    },
+    "stock_dropshipping": {
+      "tier": 13,
+      "depends": ["sale_purchase_stock"]
+    },
+    "sale_purchase_stock": {
+      "tier": 12,
+      "depends": ["sale_stock", "purchase_stock", "sale_purchase"]
+    },
+    "sale_stock": {
+      "tier": 11,
+      "depends": ["sale", "stock_account"]
+    },
+    "sale": {
+      "tier": 10,
+      "depends": ["sales_team", "account_payment", "utm"]
+    },
+    "sale_purchase": {
+      "tier": 11,
+      "depends": ["sale", "purchase"]
+    },
+    "mrp_subcontracting_purchase": {
+      "tier": 12,
+      "depends": ["mrp_subcontracting_account", "purchase_mrp"]
+    },
+    "mrp_subcontracting_account": {
+      "tier": 11,
+      "depends": ["mrp_subcontracting", "mrp_account"]
+    },
+    "purchase_mrp": {
+      "tier": 11,
+      "depends": ["mrp", "purchase_stock"]
+    },
+    "project_mrp": {
+      "tier": 10,
+      "depends": ["mrp", "project"]
+    },
+    "project_purchase": {
+      "tier": 10,
+      "depends": ["purchase", "project_account"]
+    },
+    "project_account": {
+      "tier": 9,
+      "depends": ["account", "project"]
+    },
+    "project_stock_account": {
+      "tier": 10,
+      "depends": ["stock_account", "project_stock"]
+    },
+    "purchase_alternative": {
+      "tier": 10,
+      "depends": ["purchase"]
+    },
+    "purchase_requisition": {
+      "tier": 10,
+      "depends": ["purchase"]
+    },
+    "purchase_requisition_stock": {
+      "tier": 11,
+      "depends": ["purchase_requisition", "purchase_stock"]
     }
   }
 }

@@ -1,0 +1,62 @@
+// Sidecar for `res_partner` columns declared by addon `stock_delivery` (ADR 0006).
+model PartnerStockDelivery {
+  partnerId          BigInt  @id @map("partner_id")
+  partner            Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pickupLocationData Json?   @map("pickup_location_data")
+}
+
+// Sidecar for `stock_move` columns declared by addon `stock_delivery` (ADR 0006).
+model StockMoveStockDelivery {
+  stockMoveId BigInt    @id @map("stock_move_id")
+  stockMove   StockMove @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  weight      Decimal?  @db.Decimal
+}
+
+// Sidecar for `stock_picking_type` columns declared by addon `stock_delivery` (ADR 0006).
+model StockPickingTypeStockDelivery {
+  stockPickingTypeId       BigInt           @id @map("stock_picking_type_id")
+  stockPickingType         StockPickingType @relation(fields: [stockPickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  autoPrintCarrierLabels   Boolean?         @map("auto_print_carrier_labels")
+  autoPrintExportDocuments Boolean?         @map("auto_print_export_documents")
+  batchGroupByCarrier      Boolean?         @map("batch_group_by_carrier")
+  batchMaxWeight           Int?             @map("batch_max_weight")
+}
+
+// Sidecar for `product_product` columns declared by addon `stock_delivery` (ADR 0006).
+model ProductVariantStockDelivery {
+  productVariantId   BigInt         @id @map("product_variant_id")
+  productVariant     ProductVariant @relation(fields: [productVariantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  countryOfOrigin    BigInt?        @map("country_of_origin")
+  countryOfOriginRel Country?       @relation(fields: [countryOfOrigin], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  hsCode             String?        @map("hs_code")
+
+  @@index([countryOfOrigin])
+}
+
+// Sidecar for `stock_package_type` columns declared by addon `stock_delivery` (ADR 0006).
+model StockPackageTypeStockDelivery {
+  stockPackageTypeId BigInt           @id @map("stock_package_type_id")
+  stockPackageType   StockPackageType @relation(fields: [stockPackageTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  packageCarrierType String?          @map("package_carrier_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  shipperPackageCode String?          @map("shipper_package_code")
+}
+
+// Sidecar for `stock_picking` columns declared by addon `stock_delivery` (ADR 0006).
+model StockPickingStockDelivery {
+  stockPickingId     BigInt           @id @map("stock_picking_id")
+  stockPicking       StockPicking     @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  carrierId          BigInt?          @map("carrier_id")
+  carrier            DeliveryCarrier? @relation(fields: [carrierId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  carrierPrice       Float?           @map("carrier_price")
+  carrierTrackingRef String?          @map("carrier_tracking_ref")
+  weight             Decimal?         @db.Decimal
+
+  @@index([carrierId])
+}
+
+// Sidecar for `stock_route` columns declared by addon `stock_delivery` (ADR 0006).
+model StockRouteStockDelivery {
+  stockRouteId       BigInt     @id @map("stock_route_id")
+  stockRoute         StockRoute @relation(fields: [stockRouteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  shippingSelectable Boolean?   @map("shipping_selectable")
+}

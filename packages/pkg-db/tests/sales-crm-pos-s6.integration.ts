@@ -18,7 +18,7 @@ const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) =>
 
 // Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text), the join table
 // of the blocked fiscal position configuration and the join tables whose foreign key would point at the blocked
-// `account_tax`. They are listed and checked as absent. The sales tables of S6 are ported by S15.
+// `account_tax`. They are listed and checked as absent. The sales tables of S6 are ported by S15, the delivery and repair tables by S16.
 const pascal = (name: string) =>
   name
     .split(/[._]/)
@@ -36,29 +36,15 @@ const deferred = [
   'crm_iap_lead_mining_request_res_country_state_rel',
   'crm_iap_lead_role',
   'crm_iap_lead_seniority',
-  'delivery_carrier',
-  'delivery_carrier_country_rel',
-  'delivery_carrier_state_rel',
-  'delivery_price_rule',
-  'delivery_zip_prefix',
-  'delivery_zip_prefix_rel',
   'loyalty_program_pos_config_rel',
   'payment_provider_pos_payment_method_rel',
   'pos_config_restaurant_floor_rel',
   'pos_course',
   'pos_pack_operation_lot',
-  'product_tag_delivery_carrier_excluded_rel',
-  'product_tag_delivery_carrier_must_have_rel',
-  'repair_order',
-  'repair_order_repair_tags_rel',
-  'repair_service_line',
-  'repair_tags',
   'restaurant_floor',
   'restaurant_order_course',
   'restaurant_table',
   'stock_reference_pos_order_rel',
-  'stock_reference_repair_rel',
-  'stock_route_shipping',
   'transaction_lipa_na_mpesa',
 ];
 const blocked = ['account_fiscal_position_pos_config_rel'];
@@ -72,7 +58,7 @@ test('slice S6 table counts match the storage map', () => {
   expect(idTables.length).toBe(34);
   expect(linkTables.length).toBe(35);
   expect(sidecars.length).toBe(23);
-  expect(deferred.length + blocked.length + fkDependents.length).toBe(38);
+  expect(deferred.length + blocked.length + fkDependents.length).toBe(24);
 });
 
 test('slice S6 tables exist, ids are identity and no timestamp is naive', async () => {

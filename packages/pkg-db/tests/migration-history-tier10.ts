@@ -14,6 +14,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_purchase_stock__purchase_receipts', // S14
   't10_sale__sales_orders', // S15
   't10_sale__trigram_indexes', // S15
+  't11_delivery__carriers', // S16
   't11_mass_mailing_sale__mailing_sidecars', // S15
   't11_partnership__partner_grades', // S15
   't11_purchase_mrp__bom_line_sidecar', // S14
@@ -29,11 +30,16 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_mass_mailing_sale_sms__sms_sidecars', // S15
   't12_mrp_landed_costs__production_links', // S14
   't12_mrp_subcontracting_purchase__production_sidecar', // S14
+  't12_repair__repair_orders', // S16
+  't12_repair__trigram_indexes', // S16
   't12_sale_expense__expense_sidecars', // S15
+  't12_sale_gelato__gelato_sidecars', // S16
+  't12_sale_gelato__z_secret_ciphertext', // S16
   't12_sale_margin__margin_sidecars', // S15
   't12_sale_mrp__mrp_sidecars', // S15
   't12_sale_pdf_quote_builder__quote_builder', // S15
   't12_sale_service__service_sidecars', // S15
+  't12_stock_delivery__shipping_routes', // S16
   't13_sale_expense_margin__expense_margin_sidecars', // S15
   't13_sale_project__project_sidecars', // S15
   't14_crm_sale_project__crm_project_sidecars', // S15

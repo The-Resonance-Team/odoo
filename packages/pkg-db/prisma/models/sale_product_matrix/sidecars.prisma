@@ -1,0 +1,13 @@
+// Sidecar for `product_template` columns declared by addon `sale_product_matrix` (ADR 0006).
+model ProductTemplateSaleProductMatrix {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productAddMode    String?         @map("product_add_mode") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `sale_order` columns declared by addon `sale_product_matrix` (ADR 0006).
+model SaleOrderSaleProductMatrix {
+  saleOrderId BigInt    @id @map("sale_order_id")
+  saleOrder   SaleOrder @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reportGrids Boolean?  @map("report_grids")
+}

@@ -859,6 +859,74 @@
     "purchase_requisition_stock": {
       "tier": 11,
       "depends": ["purchase_requisition", "purchase_stock"]
+    },
+    "crm_sale_project": {
+      "tier": 14,
+      "depends": ["sale_project", "crm"]
+    },
+    "sale_project": {
+      "tier": 13,
+      "depends": ["sale_management", "sale_service", "project_account"]
+    },
+    "sale_management": {
+      "tier": 11,
+      "depends": ["sale", "digest"]
+    },
+    "sale_service": {
+      "tier": 12,
+      "depends": ["sale_management"]
+    },
+    "mass_mailing_sale": {
+      "tier": 11,
+      "depends": ["sale", "mass_mailing"]
+    },
+    "mass_mailing_sale_sms": {
+      "tier": 12,
+      "depends": ["mass_mailing_sale", "mass_mailing_sms"]
+    },
+    "partnership": {
+      "tier": 11,
+      "depends": ["crm", "sale"]
+    },
+    "sale_crm": {
+      "tier": 11,
+      "depends": ["sale", "crm"]
+    },
+    "sale_edi_ubl": {
+      "tier": 11,
+      "depends": ["sale", "account_edi_ubl_cii"]
+    },
+    "sale_expense": {
+      "tier": 12,
+      "depends": ["sale_management", "hr_expense"]
+    },
+    "sale_expense_margin": {
+      "tier": 13,
+      "depends": ["sale_expense", "sale_margin"]
+    },
+    "sale_margin": {
+      "tier": 12,
+      "depends": ["sale_management"]
+    },
+    "sale_loyalty": {
+      "tier": 11,
+      "depends": ["sale", "loyalty"]
+    },
+    "sale_mrp": {
+      "tier": 12,
+      "depends": ["mrp", "sale_stock"]
+    },
+    "sale_pdf_quote_builder": {
+      "tier": 12,
+      "depends": ["sale_management"]
+    },
+    "sale_product_matrix": {
+      "tier": 11,
+      "depends": ["sale", "product_matrix"]
+    },
+    "product_matrix": {
+      "tier": 9,
+      "depends": ["account"]
     }
   }
 }

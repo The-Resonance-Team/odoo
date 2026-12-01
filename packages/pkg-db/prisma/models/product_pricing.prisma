@@ -59,6 +59,9 @@ model ProductPricelist {
   posConfigProductPricelists PosConfigProductPricelist[]
   loyaltyProgramProductPricelists LoyaltyProgramProductPricelist[]
 
+  saleOrders SaleOrder[]
+  resPartnerGrades ResPartnerGrade[]
+
   @@index([currencyId])
   @@index([companyId])
 }
@@ -146,6 +149,8 @@ model ProductComboItem {
   updatedAt  DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   posOrderLines PosOrderLine[]
+
+  saleOrderLines SaleOrderLine[]
 
   @@index([comboId])
   @@index([variantId])

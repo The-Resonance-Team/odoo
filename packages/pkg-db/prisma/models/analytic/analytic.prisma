@@ -23,6 +23,8 @@ model AccountAnalyticAccount {
   accountAnalyticAccountMrpProductions AccountAnalyticAccountMrpProduction[]
   accountAnalyticAccountMrpWorkcenters AccountAnalyticAccountMrpWorkcenter[]
 
+  saleOrders SaleOrder[]
+
   @@index([code])
   @@index([companyId])
   @@index([partnerId])
@@ -100,6 +102,9 @@ model AccountAnalyticLine {
 
   mrpWorkorderMoAnalytics MrpWorkorderMoAnalytic[]
   mrpWorkorderWcAnalytics MrpWorkorderWcAnalytic[]
+
+  accountAnalyticLineSale AccountAnalyticLineSale?
+  accountAnalyticLineSaleProject AccountAnalyticLineSaleProject?
 
   @@index([companyId])
   @@index([currencyId])

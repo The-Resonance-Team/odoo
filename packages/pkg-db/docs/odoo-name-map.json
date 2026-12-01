@@ -18697,6 +18697,1113 @@
       "sourceMap": "schema-purchase-mrp-stock-accounting-map.md",
       "fields": {},
       "columns": ["move_id", "production_id"]
+    },
+    "account_analytic_line@sale": {
+      "prismaModel": "AccountAnalyticLineSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "account_analytic_line",
+      "fields": {
+        "order_id": "order_id",
+        "reinvoice_move_id": "reinvoice_move_id",
+        "so_line": "so_line"
+      },
+      "columns": ["account_analytic_line_id", "order_id", "reinvoice_move_id", "so_line"]
+    },
+    "account_analytic_line@sale_project": {
+      "prismaModel": "AccountAnalyticLineSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "account_analytic_line",
+      "fields": {
+        "billable_type": "billable_type",
+        "category_report": "category_report"
+      },
+      "columns": ["account_analytic_line_id", "billable_type", "category_report"]
+    },
+    "account_move@sale": {
+      "prismaModel": "AccountMoveSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "account_move",
+      "fields": {
+        "campaign_id": "campaign_id",
+        "medium_id": "medium_id",
+        "source_id": "source_id",
+        "team_id": "team_id"
+      },
+      "columns": ["account_move_id", "campaign_id", "medium_id", "source_id", "team_id"]
+    },
+    "account_move_line@sale": {
+      "prismaModel": "AccountMoveLineSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "account_move_line",
+      "fields": {
+        "is_downpayment": "is_downpayment"
+      },
+      "columns": ["account_move_line_id", "is_downpayment"]
+    },
+    "crm_team_sale_order_template_rel": {
+      "prismaModel": "CrmTeamSaleOrderTemplate",
+      "table": "crm_team_sale_order_template_rel",
+      "prismaFile": "sale_management/sale_management.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["crm_team_id", "sale_order_template_id"]
+    },
+    "customer.product.reference": {
+      "prismaModel": "CustomerProductReference",
+      "table": "customer_product_reference",
+      "prismaFile": "sale_edi_ubl/sale_edi_ubl.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "customer_product_reference": "customer_product_reference",
+        "partner_id": "partner_id",
+        "product_id": "product_id"
+      },
+      "columns": [
+        "created_at",
+        "customer_product_reference",
+        "id",
+        "partner_id",
+        "product_id",
+        "updated_at"
+      ]
+    },
+    "digest_digest@sale_management": {
+      "prismaModel": "DigestDigestSaleManagement",
+      "prismaFile": "sale_management/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "digest_digest",
+      "fields": {
+        "kpi_all_sale_total": "kpi_all_sale_total"
+      },
+      "columns": ["digest_digest_id", "kpi_all_sale_total"]
+    },
+    "header_footer_quotation_template_rel": {
+      "prismaModel": "HeaderFooterQuotationTemplate",
+      "table": "header_footer_quotation_template_rel",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["quotation_document_id", "sale_order_template_id"]
+    },
+    "hr_expense@sale_expense": {
+      "prismaModel": "HrExpenseSaleExpense",
+      "prismaFile": "sale_expense/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "hr_expense",
+      "fields": {
+        "attach_receipts_to_invoice": "attach_receipts_to_invoice",
+        "sale_order_id": "sale_order_id",
+        "sale_order_line_id": "sale_order_line_id"
+      },
+      "columns": [
+        "attach_receipts_to_invoice",
+        "hr_expense_id",
+        "sale_order_id",
+        "sale_order_line_id"
+      ]
+    },
+    "loyalty_card@sale_loyalty": {
+      "prismaModel": "LoyaltyCardSaleLoyalty",
+      "prismaFile": "sale_loyalty/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "loyalty_card",
+      "fields": {
+        "order_id": "order_id"
+      },
+      "columns": ["loyalty_card_id", "order_id"]
+    },
+    "loyalty_card_sale_order_rel": {
+      "prismaModel": "LoyaltyCardSaleOrder",
+      "table": "loyalty_card_sale_order_rel",
+      "prismaFile": "sale_loyalty/sale_loyalty.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["loyalty_card_id", "sale_order_id"]
+    },
+    "loyalty_program@sale_loyalty": {
+      "prismaModel": "LoyaltyProgramSaleLoyalty",
+      "prismaFile": "sale_loyalty/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "loyalty_program",
+      "fields": {
+        "sale_ok": "sale_ok"
+      },
+      "columns": ["loyalty_program_id", "sale_ok"]
+    },
+    "loyalty_rule_sale_order_rel": {
+      "prismaModel": "LoyaltyRuleSaleOrder",
+      "table": "loyalty_rule_sale_order_rel",
+      "prismaFile": "sale_loyalty/sale_loyalty.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["loyalty_rule_id", "sale_order_id"]
+    },
+    "mrp_production@sale_mrp": {
+      "prismaModel": "MrpProductionSaleMrp",
+      "prismaFile": "sale_mrp/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "mrp_production",
+      "fields": {
+        "sale_line_id": "sale_line_id"
+      },
+      "columns": ["mrp_production_id", "sale_line_id"]
+    },
+    "payment_provider@sale": {
+      "prismaModel": "PaymentProviderSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "payment_provider",
+      "fields": {
+        "so_reference_type": "so_reference_type"
+      },
+      "columns": ["payment_provider_id", "so_reference_type"]
+    },
+    "product_attribute_custom_value@sale": {
+      "prismaModel": "ProductAttributeCustomValueSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_attribute_custom_value",
+      "fields": {
+        "sale_order_line_id": "sale_order_line_id"
+      },
+      "columns": ["product_attribute_custom_value_id", "sale_order_line_id"]
+    },
+    "product_attribute_custom_value@sale_management": {
+      "prismaModel": "ProductAttributeCustomValueSaleManagement",
+      "prismaFile": "sale_management/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_attribute_custom_value",
+      "fields": {
+        "sale_order_template_line_id": "sale_order_template_line_id"
+      },
+      "columns": ["product_attribute_custom_value_id", "sale_order_template_line_id"]
+    },
+    "product_category@sale": {
+      "prismaModel": "ProductCategorySale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_category",
+      "fields": {
+        "property_account_invoiced_not_delivered_id": "property_account_invoiced_not_delivered_id",
+        "property_account_invoices_to_issue_id": "property_account_invoices_to_issue_id"
+      },
+      "columns": [
+        "product_category_id",
+        "property_account_invoiced_not_delivered_id",
+        "property_account_invoices_to_issue_id"
+      ]
+    },
+    "product_document@sale": {
+      "prismaModel": "ProductDocumentSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_document",
+      "fields": {
+        "attached_on_sale": "attached_on_sale"
+      },
+      "columns": ["attached_on_sale", "product_document_id"]
+    },
+    "product_document_sale_pdf_form_field_rel": {
+      "prismaModel": "ProductDocumentSalePdfFormField",
+      "table": "product_document_sale_pdf_form_field_rel",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["product_document_id", "sale_pdf_form_field_id"]
+    },
+    "product_optional_rel": {
+      "prismaModel": "ProductOptional",
+      "table": "product_optional_rel",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["dest_id", "src_id"]
+    },
+    "product_template@partnership": {
+      "prismaModel": "ProductTemplatePartnership",
+      "prismaFile": "partnership/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "grade_id": "grade_id"
+      },
+      "columns": ["grade_id", "product_template_id"]
+    },
+    "product_template@sale": {
+      "prismaModel": "ProductTemplateSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "invoice_policy": "invoice_policy",
+        "reinvoice_policy": "reinvoice_policy",
+        "sale_delay": "sale_delay",
+        "sale_line_warn_msg": "sale_line_warn_msg",
+        "service_type": "service_type"
+      },
+      "columns": [
+        "invoice_policy",
+        "product_template_id",
+        "reinvoice_policy",
+        "sale_delay",
+        "sale_line_warn_msg",
+        "service_type"
+      ]
+    },
+    "product_template@sale_product_matrix": {
+      "prismaModel": "ProductTemplateSaleProductMatrix",
+      "prismaFile": "sale_product_matrix/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "product_add_mode": "product_add_mode"
+      },
+      "columns": ["product_add_mode", "product_template_id"]
+    },
+    "product_template@sale_project": {
+      "prismaModel": "ProductTemplateSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "project_id": "project_id",
+        "project_template_id": "project_template_id",
+        "service_type": "service_type",
+        "task_template_id": "task_template_id"
+      },
+      "columns": [
+        "product_template_id",
+        "project_id",
+        "project_template_id",
+        "service_type",
+        "task_template_id"
+      ]
+    },
+    "product_template_attribute_value_sale_order_line_rel": {
+      "prismaModel": "ProductTemplateAttributeValueSaleOrderLine",
+      "table": "product_template_attribute_value_sale_order_line_rel",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["product_template_attribute_value_id", "sale_order_line_id"]
+    },
+    "product_template_attribute_value_sale_order_template_line_rel": {
+      "prismaModel": "ProductTemplateAttributeValueSaleOrderTemplateLine",
+      "table": "product_template_attribute_value_sale_order_template_line_rel",
+      "prismaFile": "sale_management/sale_management.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["product_template_attribute_value_id", "sale_order_template_line_id"]
+    },
+    "project_milestone@sale_project": {
+      "prismaModel": "ProjectMilestoneSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "project_milestone",
+      "fields": {
+        "quantity_percentage": "quantity_percentage",
+        "sale_line_id": "sale_line_id"
+      },
+      "columns": ["project_milestone_id", "quantity_percentage", "sale_line_id"]
+    },
+    "project_project@crm_sale_project": {
+      "prismaModel": "ProjectProjectCrmSaleProject",
+      "prismaFile": "crm_sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "project_project",
+      "fields": {
+        "lead_id": "lead_id"
+      },
+      "columns": ["lead_id", "project_project_id"]
+    },
+    "project_project@sale_project": {
+      "prismaModel": "ProjectProjectSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "project_project",
+      "fields": {
+        "allow_billable": "allow_billable",
+        "reinvoiced_sale_order_id": "reinvoiced_sale_order_id",
+        "sale_line_id": "sale_line_id"
+      },
+      "columns": [
+        "allow_billable",
+        "project_project_id",
+        "reinvoiced_sale_order_id",
+        "sale_line_id"
+      ]
+    },
+    "project_task@sale_project": {
+      "prismaModel": "ProjectTaskSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "project_task",
+      "fields": {
+        "sale_line_id": "sale_line_id",
+        "sale_order_id": "sale_order_id"
+      },
+      "columns": ["project_task_id", "sale_line_id", "sale_order_id"]
+    },
+    "purchase_order_line@sale_purchase": {
+      "prismaModel": "PurchaseOrderLineSalePurchase",
+      "prismaFile": "sale_purchase/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "purchase_order_line",
+      "fields": {
+        "sale_line_id": "sale_line_id"
+      },
+      "columns": ["purchase_order_line_id", "sale_line_id"]
+    },
+    "quotation.document": {
+      "prismaModel": "QuotationDocument",
+      "table": "quotation_document",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "active": "active",
+        "add_by_default": "add_by_default",
+        "document_type": "document_type",
+        "ir_attachment_id": "ir_attachment_id",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "active",
+        "add_by_default",
+        "created_at",
+        "document_type",
+        "id",
+        "ir_attachment_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "quotation_document_sale_order_rel": {
+      "prismaModel": "QuotationDocumentSaleOrder",
+      "table": "quotation_document_sale_order_rel",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["quotation_document_id", "sale_order_id"]
+    },
+    "quotation_document_sale_pdf_form_field_rel": {
+      "prismaModel": "QuotationDocumentSalePdfFormField",
+      "table": "quotation_document_sale_pdf_form_field_rel",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["quotation_document_id", "sale_pdf_form_field_id"]
+    },
+    "res.partner.grade": {
+      "prismaModel": "ResPartnerGrade",
+      "table": "res_partner_grade",
+      "prismaFile": "partnership/partnership.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "default_pricelist_id": "default_pricelist_id",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "default_pricelist_id",
+        "id",
+        "name",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "res_company@partnership": {
+      "prismaModel": "CompanyPartnership",
+      "prismaFile": "partnership/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "partnership_label": "partnership_label"
+      },
+      "columns": ["company_id", "partnership_label"]
+    },
+    "res_company@sale": {
+      "prismaModel": "CompanySale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "display_product_images_on_so": "display_product_images_on_so",
+        "downpayment_account_id": "downpayment_account_id",
+        "portal_confirmation_pay": "portal_confirmation_pay",
+        "portal_confirmation_sign": "portal_confirmation_sign",
+        "prepayment_percent": "prepayment_percent",
+        "quotation_validity_days": "quotation_validity_days",
+        "sale_automatic_invoice": "sale_automatic_invoice",
+        "sale_discount_product_id": "sale_discount_product_id",
+        "sale_invoice_policy": "sale_invoice_policy",
+        "sale_onboarding_payment_method": "sale_onboarding_payment_method",
+        "show_sol_numbers": "show_sol_numbers"
+      },
+      "columns": [
+        "company_id",
+        "display_product_images_on_so",
+        "downpayment_account_id",
+        "portal_confirmation_pay",
+        "portal_confirmation_sign",
+        "prepayment_percent",
+        "quotation_validity_days",
+        "sale_automatic_invoice",
+        "sale_discount_product_id",
+        "sale_invoice_policy",
+        "sale_onboarding_payment_method",
+        "show_sol_numbers"
+      ]
+    },
+    "res_company@sale_stock": {
+      "prismaModel": "CompanySaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "allow_spontaneous_returns": "allow_spontaneous_returns",
+        "return_validity_days": "return_validity_days",
+        "security_lead": "security_lead"
+      },
+      "columns": [
+        "allow_spontaneous_returns",
+        "company_id",
+        "return_validity_days",
+        "security_lead"
+      ]
+    },
+    "res_partner@partnership": {
+      "prismaModel": "PartnerPartnership",
+      "prismaFile": "partnership/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "grade_id": "grade_id"
+      },
+      "columns": ["grade_id", "partner_id"]
+    },
+    "res_partner@sale": {
+      "prismaModel": "PartnerSale",
+      "prismaFile": "sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "incoterm_id": "incoterm_id",
+        "incoterm_location": "incoterm_location",
+        "sale_warn_msg": "sale_warn_msg"
+      },
+      "columns": ["incoterm_id", "incoterm_location", "partner_id", "sale_warn_msg"]
+    },
+    "res_users@sale_stock": {
+      "prismaModel": "UserSaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "res_users",
+      "fields": {
+        "property_warehouse_id": "property_warehouse_id"
+      },
+      "columns": ["property_warehouse_id", "user_id"]
+    },
+    "return.reason": {
+      "prismaModel": "ReturnReason",
+      "table": "return_reason",
+      "prismaFile": "sale_stock/sale_stock.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "sale.order": {
+      "prismaModel": "SaleOrder",
+      "table": "sale_order",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "amount_tax": "amount_tax",
+        "amount_total": "amount_total",
+        "amount_unpaid": "amount_unpaid",
+        "amount_untaxed": "amount_untaxed",
+        "analytic_account_id": "analytic_account_id",
+        "campaign_id": "campaign_id",
+        "client_order_ref": "client_order_ref",
+        "commitment_date": "commitment_date",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "currency_rate": "currency_rate",
+        "date_order": "date_order",
+        "delivery_status": "delivery_status",
+        "document_tax_mode": "document_tax_mode",
+        "incoterm": "incoterm",
+        "incoterm_location": "incoterm_location",
+        "invoice_overages": "invoice_overages",
+        "invoice_status": "invoice_status",
+        "invoicing_closed": "invoicing_closed",
+        "journal_id": "journal_id",
+        "locked": "locked",
+        "medium_id": "medium_id",
+        "name": "name",
+        "note": "note",
+        "origin": "origin",
+        "partner_id": "partner_id",
+        "partner_invoice_id": "partner_invoice_id",
+        "partner_shipping_id": "partner_shipping_id",
+        "payment_term_id": "payment_term_id",
+        "pending_email_template_id": "pending_email_template_id",
+        "preferred_payment_method_line_id": "preferred_payment_method_line_id",
+        "prepayment_percent": "prepayment_percent",
+        "pricelist_id": "pricelist_id",
+        "reference": "reference",
+        "require_signature": "require_signature",
+        "signed_by": "signed_by",
+        "signed_on": "signed_on",
+        "source_id": "source_id",
+        "state": "state",
+        "team_id": "team_id",
+        "user_id": "user_id",
+        "validity_date": "validity_date",
+        "utm_reference": "utm_reference",
+        "access_token": "access_token"
+      },
+      "columns": [
+        "access_token",
+        "amount_tax",
+        "amount_total",
+        "amount_unpaid",
+        "amount_untaxed",
+        "analytic_account_id",
+        "campaign_id",
+        "client_order_ref",
+        "commitment_date",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "currency_rate",
+        "date_order",
+        "delivery_status",
+        "document_tax_mode",
+        "id",
+        "incoterm",
+        "incoterm_location",
+        "invoice_overages",
+        "invoice_status",
+        "invoicing_closed",
+        "journal_id",
+        "locked",
+        "medium_id",
+        "name",
+        "note",
+        "origin",
+        "partner_id",
+        "partner_invoice_id",
+        "partner_shipping_id",
+        "payment_term_id",
+        "pending_email_template_id",
+        "preferred_payment_method_line_id",
+        "prepayment_percent",
+        "pricelist_id",
+        "reference",
+        "require_signature",
+        "signed_by",
+        "signed_on",
+        "source_id",
+        "state",
+        "team_id",
+        "updated_at",
+        "user_id",
+        "utm_reference",
+        "validity_date"
+      ]
+    },
+    "sale.order.coupon.points": {
+      "prismaModel": "SaleOrderCouponPoints",
+      "table": "sale_order_coupon_points",
+      "prismaFile": "sale_loyalty/sale_loyalty.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "coupon_id": "coupon_id",
+        "order_id": "order_id",
+        "points": "points"
+      },
+      "columns": ["coupon_id", "created_at", "id", "order_id", "points", "updated_at"]
+    },
+    "sale.order.line": {
+      "prismaModel": "SaleOrderLine",
+      "table": "sale_order_line",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "analytic_distribution": "analytic_distribution",
+        "collapse_composition": "collapse_composition",
+        "collapse_prices": "collapse_prices",
+        "combo_item_id": "combo_item_id",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "customer_lead": "customer_lead",
+        "discount": "discount",
+        "display_type": "display_type",
+        "extra_tax_data": "extra_tax_data",
+        "invoice_status": "invoice_status",
+        "is_downpayment": "is_downpayment",
+        "is_expense": "is_expense",
+        "linked_line_id": "linked_line_id",
+        "linked_virtual_id": "linked_virtual_id",
+        "name": "name",
+        "order_id": "order_id",
+        "order_partner_id": "order_partner_id",
+        "price_reduce_taxexcl": "price_reduce_taxexcl",
+        "price_reduce_taxinc": "price_reduce_taxinc",
+        "price_subtotal": "price_subtotal",
+        "price_tax": "price_tax",
+        "price_total": "price_total",
+        "price_unit": "price_unit",
+        "product_id": "product_id",
+        "product_uom_id": "product_uom_id",
+        "product_uom_qty": "product_uom_qty",
+        "qty_delivered": "qty_delivered",
+        "qty_delivered_method": "qty_delivered_method",
+        "qty_invoiced": "qty_invoiced",
+        "qty_to_invoice": "qty_to_invoice",
+        "salesman_id": "salesman_id",
+        "section_qty": "section_qty",
+        "section_uom_id": "section_uom_id",
+        "sequence": "sequence",
+        "state": "state",
+        "technical_price_unit": "technical_price_unit",
+        "untaxed_amount_invoiced": "untaxed_amount_invoiced",
+        "untaxed_amount_to_invoice": "untaxed_amount_to_invoice",
+        "virtual_id": "virtual_id"
+      },
+      "columns": [
+        "analytic_distribution",
+        "collapse_composition",
+        "collapse_prices",
+        "combo_item_id",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "customer_lead",
+        "discount",
+        "display_type",
+        "extra_tax_data",
+        "id",
+        "invoice_status",
+        "is_downpayment",
+        "is_expense",
+        "linked_line_id",
+        "linked_virtual_id",
+        "name",
+        "order_id",
+        "order_partner_id",
+        "price_reduce_taxexcl",
+        "price_reduce_taxinc",
+        "price_subtotal",
+        "price_tax",
+        "price_total",
+        "price_unit",
+        "product_id",
+        "product_uom_id",
+        "product_uom_qty",
+        "qty_delivered",
+        "qty_delivered_method",
+        "qty_invoiced",
+        "qty_to_invoice",
+        "salesman_id",
+        "section_qty",
+        "section_uom_id",
+        "sequence",
+        "state",
+        "technical_price_unit",
+        "untaxed_amount_invoiced",
+        "untaxed_amount_to_invoice",
+        "updated_at",
+        "virtual_id"
+      ]
+    },
+    "sale.order.template": {
+      "prismaModel": "SaleOrderTemplate",
+      "table": "sale_order_template",
+      "prismaFile": "sale_management/sale_management.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "journal_id": "journal_id",
+        "mail_template_id": "mail_template_id",
+        "name": "name",
+        "note": "note",
+        "number_of_days": "number_of_days",
+        "prepayment_percent": "prepayment_percent",
+        "require_signature": "require_signature",
+        "sequence": "sequence",
+        "share_template": "share_template",
+        "template_type": "template_type"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "id",
+        "journal_id",
+        "mail_template_id",
+        "name",
+        "note",
+        "number_of_days",
+        "prepayment_percent",
+        "require_signature",
+        "sequence",
+        "share_template",
+        "template_type",
+        "updated_at"
+      ]
+    },
+    "sale.order.template.line": {
+      "prismaModel": "SaleOrderTemplateLine",
+      "table": "sale_order_template_line",
+      "prismaFile": "sale_management/sale_management.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "collapse_composition": "collapse_composition",
+        "collapse_prices": "collapse_prices",
+        "company_id": "company_id",
+        "discount": "discount",
+        "display_type": "display_type",
+        "is_optional": "is_optional",
+        "name": "name",
+        "price_unit": "price_unit",
+        "product_id": "product_id",
+        "product_uom_id": "product_uom_id",
+        "product_uom_qty": "product_uom_qty",
+        "sale_order_template_id": "sale_order_template_id",
+        "section_qty": "section_qty",
+        "section_uom_id": "section_uom_id",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "collapse_composition",
+        "collapse_prices",
+        "company_id",
+        "created_at",
+        "discount",
+        "display_type",
+        "id",
+        "is_optional",
+        "name",
+        "price_unit",
+        "product_id",
+        "product_uom_id",
+        "product_uom_qty",
+        "sale_order_template_id",
+        "section_qty",
+        "section_uom_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "sale.pdf.form.field": {
+      "prismaModel": "SalePdfFormField",
+      "table": "sale_pdf_form_field",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {
+        "document_type": "document_type",
+        "name": "name",
+        "path": "path"
+      },
+      "columns": ["created_at", "document_type", "id", "name", "path", "updated_at"]
+    },
+    "sale_order@sale_crm": {
+      "prismaModel": "SaleOrderSaleCrm",
+      "prismaFile": "sale_crm/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "opportunity_id": "opportunity_id"
+      },
+      "columns": ["opportunity_id", "sale_order_id"]
+    },
+    "sale_order@sale_management": {
+      "prismaModel": "SaleOrderSaleManagement",
+      "prismaFile": "sale_management/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "sale_order_template_id": "sale_order_template_id"
+      },
+      "columns": ["sale_order_id", "sale_order_template_id"]
+    },
+    "sale_order@sale_margin": {
+      "prismaModel": "SaleOrderSaleMargin",
+      "prismaFile": "sale_margin/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "margin": "margin",
+        "margin_percent": "margin_percent"
+      },
+      "columns": ["margin", "margin_percent", "sale_order_id"]
+    },
+    "sale_order@sale_pdf_quote_builder": {
+      "prismaModel": "SaleOrderSalePdfQuoteBuilder",
+      "prismaFile": "sale_pdf_quote_builder/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "customizable_pdf_form_fields": "customizable_pdf_form_fields"
+      },
+      "columns": ["customizable_pdf_form_fields", "sale_order_id"]
+    },
+    "sale_order@sale_product_matrix": {
+      "prismaModel": "SaleOrderSaleProductMatrix",
+      "prismaFile": "sale_product_matrix/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "report_grids": "report_grids"
+      },
+      "columns": ["report_grids", "sale_order_id"]
+    },
+    "sale_order@sale_project": {
+      "prismaModel": "SaleOrderSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "project_id": "project_id"
+      },
+      "columns": ["project_id", "sale_order_id"]
+    },
+    "sale_order@sale_stock": {
+      "prismaModel": "SaleOrderSaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order",
+      "fields": {
+        "effective_date": "effective_date",
+        "picking_policy": "picking_policy",
+        "warehouse_id": "warehouse_id"
+      },
+      "columns": ["effective_date", "picking_policy", "sale_order_id", "warehouse_id"]
+    },
+    "sale_order_line@sale_edi_ubl": {
+      "prismaModel": "SaleOrderLineSaleEdiUbl",
+      "prismaFile": "sale_edi_ubl/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "edi_customer_product_ref": "edi_customer_product_ref"
+      },
+      "columns": ["edi_customer_product_ref", "sale_order_line_id"]
+    },
+    "sale_order_line@sale_expense_margin": {
+      "prismaModel": "SaleOrderLineSaleExpenseMargin",
+      "prismaFile": "sale_expense_margin/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "expense_id": "expense_id"
+      },
+      "columns": ["expense_id", "sale_order_line_id"]
+    },
+    "sale_order_line@sale_loyalty": {
+      "prismaModel": "SaleOrderLineSaleLoyalty",
+      "prismaFile": "sale_loyalty/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "coupon_id": "coupon_id",
+        "points_cost": "points_cost",
+        "reward_id": "reward_id",
+        "reward_identifier_code": "reward_identifier_code"
+      },
+      "columns": [
+        "coupon_id",
+        "points_cost",
+        "reward_id",
+        "reward_identifier_code",
+        "sale_order_line_id"
+      ]
+    },
+    "sale_order_line@sale_management": {
+      "prismaModel": "SaleOrderLineSaleManagement",
+      "prismaFile": "sale_management/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "is_optional": "is_optional"
+      },
+      "columns": ["is_optional", "sale_order_line_id"]
+    },
+    "sale_order_line@sale_margin": {
+      "prismaModel": "SaleOrderLineSaleMargin",
+      "prismaFile": "sale_margin/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "margin": "margin",
+        "margin_percent": "margin_percent",
+        "purchase_price": "purchase_price"
+      },
+      "columns": ["margin", "margin_percent", "purchase_price", "sale_order_line_id"]
+    },
+    "sale_order_line@sale_project": {
+      "prismaModel": "SaleOrderLineSaleProject",
+      "prismaFile": "sale_project/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "project_id": "project_id",
+        "task_id": "task_id"
+      },
+      "columns": ["project_id", "sale_order_line_id", "task_id"]
+    },
+    "sale_order_line@sale_service": {
+      "prismaModel": "SaleOrderLineSaleService",
+      "prismaFile": "sale_service/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "is_service": "is_service"
+      },
+      "columns": ["is_service", "sale_order_line_id"]
+    },
+    "sale_order_line@sale_stock": {
+      "prismaModel": "SaleOrderLineSaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "warehouse_id": "warehouse_id"
+      },
+      "columns": ["sale_order_line_id", "warehouse_id"]
+    },
+    "sale_order_line_accrual_move_rel": {
+      "prismaModel": "SaleOrderLineAccrualMove",
+      "table": "sale_order_line_accrual_move_rel",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["move_id", "order_line_id"]
+    },
+    "sale_order_line_invoice_rel": {
+      "prismaModel": "SaleOrderLineInvoice",
+      "table": "sale_order_line_invoice_rel",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["invoice_line_id", "order_line_id"]
+    },
+    "sale_order_line_product_document_rel": {
+      "prismaModel": "SaleOrderLineProductDocument",
+      "table": "sale_order_line_product_document_rel",
+      "prismaFile": "sale_pdf_quote_builder/sale_pdf_quote_builder.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["product_document_id", "sale_order_line_id"]
+    },
+    "sale_order_line_stock_route_rel": {
+      "prismaModel": "SaleOrderLineStockRoute",
+      "table": "sale_order_line_stock_route_rel",
+      "prismaFile": "sale_stock/sale_stock.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["sale_order_line_id", "stock_route_id"]
+    },
+    "sale_order_tag_rel": {
+      "prismaModel": "SaleOrderTag",
+      "table": "sale_order_tag_rel",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["order_id", "tag_id"]
+    },
+    "sale_order_template_line@sale_margin": {
+      "prismaModel": "SaleOrderTemplateLineSaleMargin",
+      "prismaFile": "sale_margin/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "sale_order_template_line",
+      "fields": {
+        "purchase_price": "purchase_price"
+      },
+      "columns": ["purchase_price", "sale_order_template_line_id"]
+    },
+    "sale_order_transaction_rel": {
+      "prismaModel": "SaleOrderTransaction",
+      "table": "sale_order_transaction_rel",
+      "prismaFile": "sale/sale.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["sale_order_id", "transaction_id"]
+    },
+    "stock_move@sale_stock": {
+      "prismaModel": "StockMoveSaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "sale_line_id": "sale_line_id"
+      },
+      "columns": ["sale_line_id", "stock_move_id"]
+    },
+    "stock_picking@sale_stock": {
+      "prismaModel": "StockPickingSaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "stock_picking",
+      "fields": {
+        "return_reason_id": "return_reason_id",
+        "sale_id": "sale_id"
+      },
+      "columns": ["return_reason_id", "sale_id", "stock_picking_id"]
+    },
+    "stock_reference_sale_rel": {
+      "prismaModel": "StockReferenceSale",
+      "table": "stock_reference_sale_rel",
+      "prismaFile": "sale_stock/sale_stock.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "fields": {},
+      "columns": ["reference_id", "sale_id"]
+    },
+    "stock_route@sale_stock": {
+      "prismaModel": "StockRouteSaleStock",
+      "prismaFile": "sale_stock/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "stock_route",
+      "fields": {
+        "sale_selectable": "sale_selectable"
+      },
+      "columns": ["sale_selectable", "stock_route_id"]
+    },
+    "utm_campaign@mass_mailing_sale": {
+      "prismaModel": "UtmCampaignMassMailingSale",
+      "prismaFile": "mass_mailing_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "utm_campaign",
+      "fields": {
+        "ab_testing_winner_selection": "ab_testing_winner_selection"
+      },
+      "columns": ["ab_testing_winner_selection", "utm_campaign_id"]
+    },
+    "utm_campaign@mass_mailing_sale_sms": {
+      "prismaModel": "UtmCampaignMassMailingSaleSms",
+      "prismaFile": "mass_mailing_sale_sms/sidecars.prisma",
+      "sourceMap": "schema-sales-map.md",
+      "sidecarOf": "utm_campaign",
+      "fields": {
+        "ab_testing_sms_winner_selection": "ab_testing_sms_winner_selection"
+      },
+      "columns": ["ab_testing_sms_winner_selection", "utm_campaign_id"]
     }
   }
 }

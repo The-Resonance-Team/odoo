@@ -164,6 +164,8 @@ model StockPicking {
   purchaseOrderStockPickings PurchaseOrderStockPicking[]
   stockLandedCostStockPickings StockLandedCostStockPicking[]
 
+  stockPickingSaleStock StockPickingSaleStock?
+
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
   @@index([companyId], map: "stock_picking__company_id_index")
@@ -262,6 +264,8 @@ model StockMove {
   stockMovePurchaseStock StockMovePurchaseStock?
   stockMoveMrpSubcontracting StockMoveMrpSubcontracting?
   purchaseRequisitionLinePurchaseRequisitionStocks PurchaseRequisitionLinePurchaseRequisitionStock[]
+
+  stockMoveSaleStock StockMoveSaleStock?
 
   @@index([companyId], map: "stock_move__company_id_index")
   @@index([date], map: "stock_move__date_index")

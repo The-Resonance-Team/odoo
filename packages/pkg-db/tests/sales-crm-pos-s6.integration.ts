@@ -17,8 +17,8 @@ const idTables = ownTables.filter((e) => e.columns.includes('id')).map((e) => e.
 const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) => e.prismaModel);
 
 // Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text), the join table
-// of the blocked fiscal position configuration and the join table whose foreign key would point at the blocked
-// `account_tax`. They are listed and checked as absent.
+// of the blocked fiscal position configuration and the join tables whose foreign key would point at the blocked
+// `account_tax`. They are listed and checked as absent. The sales tables of S6 are ported by S15.
 const pascal = (name: string) =>
   name
     .split(/[._]/)
@@ -26,8 +26,6 @@ const pascal = (name: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 const deferred = [
-  'account_tax_sale_order_line_rel',
-  'account_tax_sale_order_template_line_rel',
   'crm_iap_lead_helpers',
   'crm_iap_lead_industry',
   'crm_iap_lead_industry_crm_iap_lead_mining_request_rel',
@@ -38,66 +36,43 @@ const deferred = [
   'crm_iap_lead_mining_request_res_country_state_rel',
   'crm_iap_lead_role',
   'crm_iap_lead_seniority',
-  'crm_team_sale_order_template_rel',
-  'customer_product_reference',
   'delivery_carrier',
   'delivery_carrier_country_rel',
   'delivery_carrier_state_rel',
   'delivery_price_rule',
   'delivery_zip_prefix',
   'delivery_zip_prefix_rel',
-  'header_footer_quotation_template_rel',
-  'loyalty_card_sale_order_rel',
   'loyalty_program_pos_config_rel',
-  'loyalty_rule_sale_order_rel',
   'payment_provider_pos_payment_method_rel',
   'pos_config_restaurant_floor_rel',
   'pos_course',
   'pos_pack_operation_lot',
-  'product_document_sale_pdf_form_field_rel',
-  'product_optional_rel',
   'product_tag_delivery_carrier_excluded_rel',
   'product_tag_delivery_carrier_must_have_rel',
-  'product_template_attribute_value_sale_order_line_rel',
-  'product_template_attribute_value_sale_order_template_line_rel',
-  'quotation_document',
-  'quotation_document_sale_order_rel',
-  'quotation_document_sale_pdf_form_field_rel',
   'repair_order',
   'repair_order_repair_tags_rel',
   'repair_service_line',
   'repair_tags',
-  'res_partner_grade',
   'restaurant_floor',
   'restaurant_order_course',
   'restaurant_table',
-  'return_reason',
-  'sale_order',
-  'sale_order_coupon_points',
-  'sale_order_line',
-  'sale_order_line_accrual_move_rel',
-  'sale_order_line_invoice_rel',
-  'sale_order_line_product_document_rel',
-  'sale_order_line_stock_route_rel',
-  'sale_order_tag_rel',
-  'sale_order_template',
-  'sale_order_template_line',
-  'sale_order_transaction_rel',
-  'sale_pdf_form_field',
   'stock_reference_pos_order_rel',
   'stock_reference_repair_rel',
-  'stock_reference_sale_rel',
   'stock_route_shipping',
   'transaction_lipa_na_mpesa',
 ];
 const blocked = ['account_fiscal_position_pos_config_rel'];
-const fkDependents = ['account_tax_pos_order_line_rel'];
+const fkDependents = [
+  'account_tax_pos_order_line_rel',
+  'account_tax_sale_order_line_rel',
+  'account_tax_sale_order_template_line_rel',
+];
 
 test('slice S6 table counts match the storage map', () => {
   expect(idTables.length).toBe(34);
   expect(linkTables.length).toBe(35);
   expect(sidecars.length).toBe(23);
-  expect(deferred.length + blocked.length + fkDependents.length).toBe(65);
+  expect(deferred.length + blocked.length + fkDependents.length).toBe(38);
 });
 
 test('slice S6 tables exist, ids are identity and no timestamp is naive', async () => {

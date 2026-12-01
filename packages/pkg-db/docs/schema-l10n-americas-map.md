@@ -10,8 +10,8 @@ tables gain no `l10n_*` column; new tables carry the exact Odoo table name throu
 
 ## Evidence profile
 
-- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`.
-- Scope: the 14 addons of family s23 in `.agents/tasks/port-stack-2/families.json` (11 deferred tables, 131 report rows).
+- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
+- Scope: the 14 addons of family s23 in `families.json` (local workflow notes, not committed) (11 deferred tables, 131 report rows).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the reference profile.
 
 ## New tables (9)

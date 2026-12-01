@@ -14,9 +14,9 @@ does not establish import support or Odoo behavior parity.
   AST: `addons/barcodes/models/barcode_nomenclature.py`, `barcode_rule.py`, `res_company.py`,
   `addons/barcodes_gs1_nomenclature/models/barcode_nomenclature.py`, `barcode_rule.py`,
   `addons/product/models/product_attribute.py` (`product_tmpl_ids`), `product_product.py` (`extra_uom_ids`).
-- Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`. Column set, nullability and storage
+- Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage
   type of every ported column come from it.
-- Scope: S3 rows of `.agents/tasks/db-design/05-addon-order.csv` (4 addons, tiers 1, 2, 3 and 5).
+- Scope: S3 rows of `05-addon-order.csv` (local workflow notes, not committed) (4 addons, tiers 1, 2, 3 and 5).
 - Not verified: no reference database was built for this slice. There is no catalog diff of constraint
   or index names beyond the source reading. `odoo-product-reference-pg17.md` covers the earlier product
   tables, not these seven.

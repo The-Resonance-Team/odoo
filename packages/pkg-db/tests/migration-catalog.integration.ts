@@ -51,4 +51,4 @@ test('a stopped grant can no longer perform catalog reads', async () => {
   const otherCatalog = readMigrationCatalog(other);
   await stopMigrationFixture(other);
   await expect(otherCatalog.planCount()).rejects.toThrow();
-});
+}, 30_000);

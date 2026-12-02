@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { connectTestClient, disconnectTestClient } from './test-client';
 import type { TestPrisma } from './test-client';
+import { allowExplicitIds } from './explicit-ids';
 import { user } from './ui-test-helpers';
 
 let prisma: TestPrisma;
@@ -36,6 +37,13 @@ async function product(tx: import('@prisma/client').Prisma.TransactionClient, id
 test('quant reuses canonical identities and round-trips negative fractional values', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, [
+        'ProductVariant',
+        'StockLocation',
+        'StockLot',
+        'StockPackage',
+        'StockQuant',
+      ]);
       const owner = await user(tx);
       const variant = await product(tx, 22n);
       const location = await tx.stockLocation.create({
@@ -144,6 +152,13 @@ test('quant reuses canonical identities and round-trips negative fractional valu
 test('package type unique barcode and non-negative checks follow source SQL constraints', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, [
+        'ProductVariant',
+        'StockLocation',
+        'StockLot',
+        'StockPackage',
+        'StockQuant',
+      ]);
       await tx.stockPackageType.create({
         data: { name: 'A', packageUse: 'reusable', barcode: 'BC-PKG' },
       });
@@ -155,6 +170,13 @@ test('package type unique barcode and non-negative checks follow source SQL cons
 
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, [
+        'ProductVariant',
+        'StockLocation',
+        'StockLot',
+        'StockPackage',
+        'StockQuant',
+      ]);
       await tx.stockPackageType.create({
         data: { name: 'C', packageUse: 'reusable', height: -1 },
       });
@@ -163,6 +185,13 @@ test('package type unique barcode and non-negative checks follow source SQL cons
 
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, [
+        'ProductVariant',
+        'StockLocation',
+        'StockLot',
+        'StockPackage',
+        'StockQuant',
+      ]);
       const created = await tx.stockPackageType.create({
         data: { name: 'D', packageUse: 'reusable', baseWeight: -1 },
       });

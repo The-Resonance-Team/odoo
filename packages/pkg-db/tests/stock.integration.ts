@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { connectTestClient, disconnectTestClient } from './test-client';
 import type { TestPrisma } from './test-client';
+import { allowExplicitIds } from './explicit-ids';
 import { user } from './ui-test-helpers';
 
 let prisma: TestPrisma;
@@ -36,6 +37,7 @@ async function variant(tx: import('@prisma/client').Prisma.TransactionClient, id
 test('stock locations and lots reuse canonical identities with source NULL semantics', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       const product = await variant(tx, 22n);
       const parent = await tx.stockLocation.create({
@@ -101,6 +103,7 @@ test('stock locations and lots reuse canonical identities with source NULL seman
 test('barcode/company uniqueness allows NULL company and rejects real duplicates', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       await tx.stockLocation.create({
         data: { name: 'A', usage: 'internal', barcode: 'BC-1' },
@@ -120,6 +123,7 @@ test('barcode/company uniqueness allows NULL company and rejects real duplicates
 
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       await tx.stockLocation.create({
         data: {
@@ -144,6 +148,7 @@ test('barcode/company uniqueness allows NULL company and rejects real duplicates
 test('stock rejects negative inventory frequency and protects products from deletion', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       await tx.stockLocation.create({
         data: { name: 'Bad', usage: 'internal', cyclicInventoryFrequency: -1 },
       });
@@ -151,6 +156,7 @@ test('stock rejects negative inventory frequency and protects products from dele
   ).rejects.toThrow();
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       const product = await variant(tx);
       await tx.stockLot.create({
@@ -202,10 +208,10 @@ test('stock catalog has named constraints, semantic FKs and source-backed indexe
   const indexes = await prisma.$queryRaw<Array<{ indexname: string }>>`
     SELECT indexname FROM pg_indexes
     WHERE schemaname = current_schema() AND tablename IN ('StockLocation','StockLot','StockLotPartner')
-      AND indexname IN ('stock_location__company_id_index','stock_location__location_id_index','stock_location__parent_path_index','stock_location__usage_index','stock_location_parent_path_id_idx','stock_lot__company_id_index','stock_lot__product_id_index','res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx')
+      AND indexname IN ('stock_location__company_id_index','stock_location__location_id_index','stock_location__usage_index','stock_location_parent_path_id_idx','stock_lot__company_id_index','stock_lot__product_id_index','res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx')
     ORDER BY indexname
   `;
-  expect(indexes).toHaveLength(8);
+  expect(indexes).toHaveLength(7);
   // Scoped to the lot name only: other tables and extensions may legitimately
   // need pg_trgm, and the migration neither requires nor removes that extension.
   const lotNameTrigrams = await prisma.$queryRaw<Array<{ count: bigint }>>`

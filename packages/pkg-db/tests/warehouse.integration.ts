@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { connectTestClient, disconnectTestClient } from './test-client';
 import type { TestPrisma } from './test-client';
+import { allowExplicitIds } from './explicit-ids';
 import { user } from './ui-test-helpers';
 
 let prisma: TestPrisma;
@@ -17,6 +18,7 @@ afterAll(async () => {
 test('warehouses reference canonical locations and locations point back losslessly', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: {
@@ -51,7 +53,7 @@ test('warehouses reference canonical locations and locations point back lossless
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
       await tx.stockLocation.update({
@@ -85,6 +87,7 @@ test('warehouses reference canonical locations and locations point back lossless
 test('warehouse unique keys and category weight check follow source SQL constraints', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: { name: 'V2', usage: 'view' },
@@ -100,7 +103,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
       await tx.stockWarehouse.create({
@@ -111,7 +114,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
     }),
@@ -119,6 +122,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
 
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['StockLocation']);
       await tx.stockStorageCategory.create({
         data: { name: 'Bad', allowNewProduct: 'mixed', maxWeight: '-1' },
       });
@@ -127,6 +131,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
 
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: { name: 'V3', usage: 'view' },
@@ -142,7 +147,7 @@ test('warehouse unique keys and category weight check follow source SQL constrai
           viewLocationId: view.id,
           lotStockId: stock.id,
           receptionSteps: 'one_step',
-          deliverySteps: 'one_step',
+          deliverySteps: 'ship_only',
         },
       });
       await tx.stockLocation.delete({ where: { id: view.id } });

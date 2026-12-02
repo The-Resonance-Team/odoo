@@ -35,9 +35,9 @@ export async function language(tx: Prisma.TransactionClient) {
       urlCode: code,
       direction: 'ltr',
       dateFormat: 'yyyy-MM-dd',
-      timeFormat: 'HH:mm:ss',
+      timeFormat: '%H:%M:%S',
       weekStart: '1',
-      grouping: '3',
+      grouping: '[3,0]',
       decimalPoint: '.',
     },
   });

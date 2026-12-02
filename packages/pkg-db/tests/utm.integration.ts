@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { connectTestClient, disconnectTestClient } from './test-client';
 import type { TestPrisma } from './test-client';
+import { allowExplicitIds } from './explicit-ids';
 import { user } from './ui-test-helpers';
 
 let prisma: TestPrisma;
@@ -17,6 +18,7 @@ afterAll(async () => {
 test('utm rows keep source nullability, translated types and the swapped tag join', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'New' } },
@@ -69,6 +71,7 @@ test('utm rows keep source nullability, translated types and the swapped tag joi
 test('utm unique names and RESTRICT delete rules follow the captured constraint set', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'Stage' } },
@@ -103,6 +106,7 @@ test('utm unique names and RESTRICT delete rules follow the captured constraint 
     creators.map((create) =>
       expect(
         prisma.$transaction(async (tx) => {
+          await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
           await create(tx);
           await create(tx);
         }),
@@ -157,6 +161,7 @@ test('utm catalog has named unique constraints, swapped join FKs and no mixin ta
 test('natural campaignId and tagId API keeps asymmetric overlapping IDs distinct', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'Stage' } },

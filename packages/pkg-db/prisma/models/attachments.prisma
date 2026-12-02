@@ -23,6 +23,8 @@ model Attachment {
   productDocuments ProductDocument[]
   messageLinks     MessageAttachment[]
   activityLinks    ActivityAttachment[]
+  originalOf       AttachmentOriginal?  @relation("AttachmentOriginalOf")
+  derivedLinks     AttachmentOriginal[] @relation("AttachmentOriginalSource")
 
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))

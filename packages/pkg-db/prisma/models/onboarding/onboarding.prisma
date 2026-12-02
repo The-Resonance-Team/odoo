@@ -1,0 +1,94 @@
+// Slice S1, addon `onboarding`: onboarding panels, steps and per-company progress.
+// Source: odoo-old/addons/onboarding/models/*.py.
+// Odoo's UNIQUE INDEX (onboarding_id, COALESCE(company_id, 0)) is an expression index Prisma cannot
+// express; the migration splits it into two partial unique indexes with the same semantics.
+
+model Onboarding {
+  id                   BigInt    @id @default(autoincrement())
+  name                 Json? // translated
+  routeName            String    @unique(map: "onboarding_onboarding_route_name_uniq") @map("route_name")
+  sequence             Int?
+  textCompleted        String?   @map("text_completed")
+  panelCloseActionName String?   @map("panel_close_action_name")
+  createdAt            DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  steps    OnboardingStepLink[]
+  progress OnboardingProgress[]
+}
+
+model OnboardingStep {
+  id                      BigInt    @id @default(autoincrement())
+  title                   Json? // translated
+  description             Json? // translated
+  buttonText              Json      @map("button_text") // translated
+  doneText                Json?     @map("done_text") // translated
+  doneIcon                String?   @map("done_icon")
+  stepImageFilename       String?   @map("step_image_filename")
+  stepImageAlt            Json?     @map("step_image_alt") // translated
+  panelStepOpenActionName String?   @map("panel_step_open_action_name")
+  sequence                Int?
+  isPerCompany            Boolean?  @map("is_per_company")
+  createdAt               DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  onboardings OnboardingStepLink[]
+  progress    OnboardingProgressStep[]
+}
+
+// Odoo relation table onboarding_onboarding_onboarding_onboarding_step_rel.
+model OnboardingStepLink {
+  onboardingId BigInt         @map("onboarding_id")
+  stepId       BigInt         @map("step_id")
+  onboarding   Onboarding     @relation(fields: [onboardingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  step         OnboardingStep @relation(fields: [stepId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([onboardingId, stepId])
+  @@index([stepId, onboardingId])
+}
+
+model OnboardingProgress {
+  id                 BigInt     @id @default(autoincrement())
+  companyId          BigInt?    @map("company_id")
+  company            Company?   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  onboardingId       BigInt     @map("onboarding_id")
+  onboarding         Onboarding @relation(fields: [onboardingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  onboardingState    String?    @map("onboarding_state") // stored computed, closed selection, CHECK in the migration
+  isOnboardingClosed Boolean?   @map("is_onboarding_closed")
+  createdAt          DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  steps OnboardingProgressStepLink[]
+
+  @@unique([onboardingId, companyId], where: raw("company_id IS NOT NULL"), map: "onboarding_progress_onboarding_company_uniq")
+  @@unique([onboardingId], where: raw("company_id IS NULL"), map: "onboarding_progress_onboarding_nocompany_uniq")
+  @@index([companyId])
+}
+
+model OnboardingProgressStep {
+  id        BigInt         @id @default(autoincrement())
+  stepId    BigInt         @map("step_id")
+  step      OnboardingStep @relation(fields: [stepId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId BigInt?        @map("company_id")
+  company   Company?       @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stepState String?        @map("step_state") // closed selection, CHECK in the migration
+  createdAt DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  progress OnboardingProgressStepLink[]
+
+  @@unique([stepId, companyId], where: raw("company_id IS NOT NULL"), map: "onboarding_progress_step_step_company_uniq")
+  @@unique([stepId], where: raw("company_id IS NULL"), map: "onboarding_progress_step_step_nocompany_uniq")
+  @@index([companyId])
+}
+
+// Odoo relation table onboarding_progress_onboarding_progress_step_rel.
+model OnboardingProgressStepLink {
+  progressId     BigInt                 @map("progress_id")
+  progressStepId BigInt                 @map("progress_step_id")
+  progress       OnboardingProgress     @relation(fields: [progressId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  progressStep   OnboardingProgressStep @relation(fields: [progressStepId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([progressId, progressStepId])
+  @@index([progressStepId, progressId])
+}

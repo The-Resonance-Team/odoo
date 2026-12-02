@@ -1,0 +1,74 @@
+// Slice S1, addon `iap`: in-app purchase services, packs and accounts.
+// Source: odoo-old/addons/iap/models/{iap_service,iap_service_pack,iap_account}.py.
+// iap_account.sender_name is declared by a later addon. account_token is a credential stored in
+// clear text as in Odoo (open secret-storage decision).
+
+model IapService {
+  id               BigInt    @id @default(autoincrement())
+  technicalName    String    @unique(map: "iap_service_unique_technical_name") @map("technical_name")
+  name             Json // translated
+  description      Json // translated
+  unitName         Json      @map("unit_name") // translated
+  priceDescription Json?     @map("price_description") // translated
+  integerBalance   Boolean   @map("integer_balance")
+  createdAt        DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  packs    IapServicePack[]
+  accounts IapAccount[]
+}
+
+model IapServicePack {
+  id                       BigInt     @id @default(autoincrement())
+  serviceId                BigInt     @map("service_id")
+  service                  IapService @relation(fields: [serviceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  iapServicePackIdentifier Int        @unique(map: "iap_service_pack_unique_iap_service_pack_identifier") @map("iap_service_pack_identifier")
+  name                     String
+  credit                   Float
+  price                    Float
+  createdAt                DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  @@index([serviceId])
+}
+
+model IapAccount {
+  id               BigInt     @id @default(autoincrement())
+  serviceId        BigInt     @map("service_id")
+  service          IapService @relation(fields: [serviceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name             String?
+  accountToken     String?    @map("account_token") @db.VarChar(43)
+  state            String? // closed selection, CHECK in the migration
+  serviceLocked    Boolean?   @map("service_locked")
+  balanceAmount    Float?     @map("balance_amount")
+  warningThreshold Float?     @map("warning_threshold")
+  createdAt        DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  companies    IapAccountCompany[]
+  warningUsers IapAccountWarningUser[]
+
+  @@index([serviceId])
+}
+
+// Odoo relation table iap_account_res_company_rel.
+model IapAccountCompany {
+  accountId BigInt     @map("account_id")
+  companyId BigInt     @map("company_id")
+  account   IapAccount @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  company   Company    @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountId, companyId])
+  @@index([companyId, accountId])
+}
+
+// Odoo relation table iap_account_res_users_rel (warning_user_ids).
+model IapAccountWarningUser {
+  accountId BigInt     @map("account_id")
+  userId    BigInt     @map("user_id")
+  account   IapAccount @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([accountId, userId])
+  @@index([userId, accountId])
+}

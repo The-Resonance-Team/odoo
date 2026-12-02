@@ -1,84 +1,89 @@
 model ModelMetadata {
-  id              BigInt               @id @default(autoincrement())
-  name            Json
-  technicalName   String               @unique @map("technical_name")
-  order           String
-  state           String?
-  foldName        String?              @map("fold_name")
-  info            String?
-  explanation     String?
-  isAbstract      Boolean?             @map("is_abstract")
-  isTransient     Boolean?             @map("is_transient")
-  createdAt       DateTime?            @map("created_at") @db.Timestamptz(6)
-  updatedAt       DateTime?            @map("updated_at") @db.Timestamptz(6)
-  fields          ModelFieldMetadata[]
-  inheritedModels ModelInheritance[]   @relation("InheritedModel")
-  extendingModels ModelInheritance[]   @relation("ExtendingModel")
-  accessRules     AccessRule[]
-  boundActions    Action[]
-  serverActions   ActionServer[]       @relation("ServerActionModel")
-  crudActions     ActionServer[]       @relation("ServerActionCrudModel")
-  relatedActions  ActionServer[]       @relation("ServerActionRelatedModel")
-  activities      MailActivity[]
+  id               BigInt               @id @default(autoincrement())
+  name             Json
+  technicalName    String               @unique @map("technical_name")
+  order            String
+  state            String?
+  foldName         String?              @map("fold_name")
+  info             String?
+  explanation      String?
+  isAbstract       Boolean?             @map("is_abstract")
+  isTransient      Boolean?             @map("is_transient")
+  createdAt        DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?            @map("updated_at") @db.Timestamptz(6)
+  fields           ModelFieldMetadata[]
+  inheritedModels  ModelInheritance[]   @relation("InheritedModel")
+  extendingModels  ModelInheritance[]   @relation("ExtendingModel")
+  accessRules      AccessRule[]
+  boundActions     Action[]
+  serverActions    ActionServer[]       @relation("ServerActionModel")
+  crudActions      ActionServer[]       @relation("ServerActionCrudModel")
+  relatedActions   ActionServer[]       @relation("ServerActionRelatedModel")
+  activities       MailActivity[]
+  modelConstraints ModelConstraint[]
+  modelRelations   ModelRelation[]
 
   @@index([state])
 }
 
 model ModelFieldMetadata {
-  id                      BigInt                     @id @default(autoincrement())
-  modelId                 BigInt                     @map("model_id")
-  model                   ModelMetadata              @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  name                    String
-  technicalModelName      String                     @map("technical_model_name")
-  relationName            String?                    @map("relation_name")
-  relationFieldName       String?                    @map("relation_field_name")
-  relationModelFieldName  String?                    @map("relation_model_field_name")
-  relationFieldId         BigInt?                    @map("relation_field_id")
-  relationField           ModelFieldMetadata?        @relation("RelationField", fields: [relationFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  relationFieldReferences ModelFieldMetadata[]       @relation("RelationField")
-  relatedFieldId          BigInt?                    @map("related_field_id")
-  relatedField            ModelFieldMetadata?        @relation("RelatedField", fields: [relatedFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  relatedFieldReferences  ModelFieldMetadata[]       @relation("RelatedField")
-  fieldDescription        Json                       @map("field_description")
-  help                    Json?
-  fieldType               String                     @map("field_type")
-  copied                  Boolean?
-  related                 String?
-  required                Boolean?
-  readonly                Boolean?
-  index                   String?
-  translate               String?
-  companyDependent        Boolean?                   @map("company_dependent")
-  size                    Int?
-  state                   String
-  onDelete                String?                    @map("on_delete")
-  domain                  String?
-  groupExpand             Boolean?                   @map("group_expand")
-  selectable              Boolean?
-  relationTable           String?                    @map("relation_table")
-  column1                 String?
-  column2                 String?
-  compute                 String?
-  depends                 String?
-  stored                  Boolean?                   @map("stored")
-  currencyField           String?                    @map("currency_field")
-  sanitize                Boolean?
-  sanitizeOverridable     Boolean?                   @map("sanitize_overridable")
-  sanitizeTags            Boolean?                   @map("sanitize_tags")
-  sanitizeAttributes      Boolean?                   @map("sanitize_attributes")
-  sanitizeStyle           Boolean?                   @map("sanitize_style")
-  sanitizeForm            Boolean?                   @map("sanitize_form")
-  stripStyle              Boolean?                   @map("strip_style")
-  stripClasses            Boolean?                   @map("strip_classes")
-  createdAt               DateTime?                  @map("created_at") @db.Timestamptz(6)
-  updatedAt               DateTime?                  @map("updated_at") @db.Timestamptz(6)
-  selections              ModelFieldSelection[]
-  roles                   ModelFieldRole[]
-  parentInheritances      ModelInheritance[]
-  serverLinkFields        ActionServer[]             @relation("ServerActionLinkField")
-  serverUpdateFields      ActionServer[]             @relation("ServerActionUpdateField")
-  serverWebhookFields     ActionServerWebhookField[] @relation("ServerActionWebhookField")
-  defaults                DefaultValue[]
+  id                       BigInt                     @id @default(autoincrement())
+  modelId                  BigInt                     @map("model_id")
+  model                    ModelMetadata              @relation(fields: [modelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                     String
+  technicalModelName       String                     @map("technical_model_name")
+  relationName             String?                    @map("relation_name")
+  relationFieldName        String?                    @map("relation_field_name")
+  relationModelFieldName   String?                    @map("relation_model_field_name")
+  relationFieldId          BigInt?                    @map("relation_field_id")
+  relationField            ModelFieldMetadata?        @relation("RelationField", fields: [relationFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  relationFieldReferences  ModelFieldMetadata[]       @relation("RelationField")
+  relatedFieldId           BigInt?                    @map("related_field_id")
+  relatedField             ModelFieldMetadata?        @relation("RelatedField", fields: [relatedFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  relatedFieldReferences   ModelFieldMetadata[]       @relation("RelatedField")
+  fieldDescription         Json                       @map("field_description")
+  help                     Json?
+  fieldType                String                     @map("field_type")
+  copied                   Boolean?
+  related                  String?
+  required                 Boolean?
+  readonly                 Boolean?
+  index                    String?
+  translate                String?
+  companyDependent         Boolean?                   @map("company_dependent")
+  size                     Int?
+  state                    String
+  onDelete                 String?                    @map("on_delete")
+  domain                   String?
+  groupExpand              Boolean?                   @map("group_expand")
+  selectable               Boolean?
+  relationTable            String?                    @map("relation_table")
+  column1                  String?
+  column2                  String?
+  compute                  String?
+  depends                  String?
+  stored                   Boolean?                   @map("stored")
+  currencyField            String?                    @map("currency_field")
+  sanitize                 Boolean?
+  sanitizeOverridable      Boolean?                   @map("sanitize_overridable")
+  sanitizeTags             Boolean?                   @map("sanitize_tags")
+  sanitizeAttributes       Boolean?                   @map("sanitize_attributes")
+  sanitizeStyle            Boolean?                   @map("sanitize_style")
+  sanitizeForm             Boolean?                   @map("sanitize_form")
+  stripStyle               Boolean?                   @map("strip_style")
+  stripClasses             Boolean?                   @map("strip_classes")
+  createdAt                DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                  @map("updated_at") @db.Timestamptz(6)
+  selections               ModelFieldSelection[]
+  roles                    ModelFieldRole[]
+  parentInheritances       ModelInheritance[]
+  serverLinkFields         ActionServer[]             @relation("ServerActionLinkField")
+  serverUpdateFields       ActionServer[]             @relation("ServerActionUpdateField")
+  serverWebhookFields      ActionServerWebhookField[] @relation("ServerActionWebhookField")
+  defaults                 DefaultValue[]
+  serializedAs             ModelFieldSerialization?   @relation("SerializedField")
+  serializationHolders     ModelFieldSerialization[]  @relation("SerializationHolder")
+  propertiesBaseDefinition PropertiesBaseDefinition?
 
   @@unique([technicalModelName, name])
   @@index([modelId])

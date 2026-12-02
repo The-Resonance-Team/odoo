@@ -1,24 +1,30 @@
 model Country {
-  id                BigInt               @id @default(autoincrement())
-  code              String               @unique @db.VarChar(2)
-  name              Json                 @unique
-  phoneCode         Int?                 @map("phone_code")
-  namePosition      String?              @map("name_position")
-  postalRequirement String               @map("postal_requirement")
-  taxLabel          Json?                @map("tax_label")
-  addressFormat     String?              @map("address_format")
-  stateRequired     Boolean?             @map("state_required")
-  createdAt         DateTime?            @map("created_at") @db.Timestamptz(6)
-  updatedAt         DateTime?            @map("updated_at") @db.Timestamptz(6)
-  currencyId        BigInt?              @map("currency_id")
-  currency          Currency?            @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  regions           CountryRegion[]
-  partners          Partner[]
-  groups            CountryGroupMember[]
-  clearingLabels    ClearingLabel[]
-  bankAccounts      PartnerBankAccount[]
+  id                     BigInt                  @id @default(autoincrement())
+  code                   String                  @unique @db.VarChar(2)
+  name                   Json                    @unique
+  phoneCode              Int?                    @map("phone_code")
+  namePosition           String?                 @map("name_position")
+  postalRequirement      String                  @map("postal_requirement")
+  taxLabel               Json?                   @map("tax_label")
+  addressFormat          String?                 @map("address_format")
+  stateRequired          Boolean?                @map("state_required")
+  createdAt              DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?               @map("updated_at") @db.Timestamptz(6)
+  currencyId             BigInt?                 @map("currency_id")
+  currency               Currency?               @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  regions                CountryRegion[]
+  partners               Partner[]
+  groups                 CountryGroupMember[]
+  clearingLabels         ClearingLabel[]
+  bankAccounts           PartnerBankAccount[]
+  addressViewId          BigInt?                 @map("address_view_id")
+  addressView            View?                   @relation("CountryAddressView", fields: [addressViewId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  addonCountries         AddonCountry[]
+  cities                 City[]
+  countryAddressSettings CountryAddressSetting[]
 
   @@index([currencyId])
+  @@index([addressViewId])
 }
 
 model CountryRegion {
@@ -31,6 +37,7 @@ model CountryRegion {
   updatedAt    DateTime?            @map("updated_at") @db.Timestamptz(6)
   partners     Partner[]
   bankAccounts PartnerBankAccount[]
+  cities       City[]
 
   @@unique([countryId, code])
 }

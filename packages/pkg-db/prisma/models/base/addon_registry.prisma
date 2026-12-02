@@ -1,0 +1,86 @@
+// Slice S1, addon `base`: installed-addon registry.
+// Source: odoo-old/odoo/addons/base/models/ir_module.py, odoo-old/odoo/modules/db.py
+// (the `web` column is added by db.py DDL, not by an ORM field) and
+// addons/base_import_module (`module_type`, `imported`). Live columns: captures/c2-columns.csv.
+// Storage only: no install, upgrade or dependency resolution behavior.
+
+model Addon {
+  id               BigInt         @id @default(autoincrement())
+  name             String         @unique(map: "ir_module_module_name_uniq")
+  state            String? // closed selection, CHECK in the migration
+  latestVersion    String?        @map("latest_version")
+  publishedVersion String?        @map("published_version")
+  shortdesc        Json? // translated
+  summary          Json? // translated
+  description      Json? // translated
+  author           String?
+  maintainer       String?
+  contributors     String?
+  website          String?
+  url              String?
+  icon             String?
+  categoryId       BigInt?        @map("category_id")
+  category         AddonCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  application      Boolean?
+  demo             Boolean?
+  testData         Boolean?       @map("test_data")
+  license          String? // closed selection, CHECK in the migration
+  sequence         Int?
+  autoInstall      Boolean?       @map("auto_install")
+  toBuy            Boolean?       @map("to_buy")
+  iapPaidService   Boolean?       @map("iap_paid_service")
+  menusByModule    String?        @map("menus_by_module") // stored computed text
+  reportsByModule  String?        @map("reports_by_module") // stored computed text
+  viewsByModule    String?        @map("views_by_module") // stored computed text
+  web              Boolean? // created by odoo/modules/db.py
+  moduleType       String?        @map("module_type") // base_import_module
+  imported         Boolean? // base_import_module
+  createdAt        DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  dependencies AddonDependency[]
+  exclusions   AddonExclusion[]
+  countries    AddonCountry[]
+  constraints  ModelConstraint[]
+  relations    ModelRelation[]
+
+  @@index([categoryId])
+  @@index([state])
+}
+
+model AddonDependency {
+  id                  BigInt    @id @default(autoincrement())
+  addonId             BigInt?   @map("addon_id")
+  addon               Addon?    @relation(fields: [addonId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                String?
+  autoInstallRequired Boolean?  @map("auto_install_required")
+  createdAt           DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([addonId])
+  @@index([name])
+}
+
+model AddonExclusion {
+  id        BigInt    @id @default(autoincrement())
+  addonId   BigInt?   @map("addon_id")
+  addon     Addon?    @relation(fields: [addonId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name      String?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([addonId])
+  @@index([name])
+}
+
+// Odoo `module_country` (Many2many res.country on ir.module.module); no explicit indexes in Odoo
+// beyond the relation PK, which Odoo creates as a unique index on (module_id, country_id).
+model AddonCountry {
+  addonId   BigInt  @map("addon_id")
+  countryId BigInt  @map("country_id")
+  addon     Addon   @relation(fields: [addonId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([addonId, countryId])
+  @@index([countryId, addonId])
+}

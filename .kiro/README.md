@@ -10,4 +10,4 @@ Agents and workflows for the pkg-db schema rewrite. Run everything from the sche
   - `schema-scan`: scanner per addon in dependency order, then aggregate.
   - `schema-slice-rewrite`: rewriter then reviewer, at most 2 iterations.
 
-Gate: `bash scripts/pkg-db-gate.sh` (needs docker and `postgres:19`; `GATE_PORT` overrides port 5434).
+Gate: `bash scripts/pkg-db-gate.sh` (needs docker and `postgres:19`; mirrors CI through `packages/pkg-db/scripts/isolated-schema-gate.sh`).

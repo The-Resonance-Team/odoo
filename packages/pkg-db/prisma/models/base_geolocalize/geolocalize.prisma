@@ -1,0 +1,18 @@
+// Slice S1, addon `base_geolocalize`: geocoding providers and the partner geolocation state.
+// Source: odoo-old/addons/base_geolocalize/models/{base_geocoder,res_partner}.py.
+
+model GeoProvider {
+  id        BigInt    @id @default(autoincrement())
+  techName  String?   @map("tech_name")
+  name      String?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+}
+
+// Sidecar for res_partner.date_localization and should_be_geolocalized (ADR 0006).
+model PartnerGeolocation {
+  partnerId            BigInt    @id @map("partner_id")
+  partner              Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  dateLocalization     DateTime? @map("date_localization") @db.Date
+  shouldBeGeolocalized Boolean?  @map("should_be_geolocalized")
+}

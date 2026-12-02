@@ -1,0 +1,38 @@
+// Slice S1, addon `base_address_extended`: cities and the split street columns.
+// Source: odoo-old/addons/base_address_extended/models/{res_city,res_partner,res_country}.py.
+// res_city.l10n_* columns belong to localization addons (S10).
+// The columns this addon adds to res_partner and res_country live in sidecar tables (ADR 0006).
+
+model City {
+  id        BigInt         @id @default(autoincrement())
+  countryId BigInt         @map("country_id")
+  country   Country        @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  regionId  BigInt?        @map("region_id")
+  region    CountryRegion? @relation(fields: [regionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  zipcode   String?
+  name      Json // translated
+  createdAt DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  partnerAddresses PartnerAddressDetail[]
+
+  @@index([countryId])
+}
+
+model PartnerAddressDetail {
+  partnerId     BigInt  @id @map("partner_id")
+  partner       Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  cityId        BigInt? @map("city_id")
+  city          City?   @relation(fields: [cityId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  streetName    String? @map("street_name")
+  streetNumber  String? @map("street_number")
+  streetNumber2 String? @map("street_number_2")
+
+  @@index([cityId])
+}
+
+model CountryAddressSetting {
+  countryId     BigInt   @id @map("country_id")
+  country       Country  @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  enforceCities Boolean? @map("enforce_cities")
+}

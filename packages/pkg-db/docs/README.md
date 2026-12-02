@@ -50,3 +50,4 @@ fails if the client is missing or stale.
 - [Sales teams](schema-sales-team-map.md)
 - [UTM](schema-utm-map.md)
 - [Stock](schema-stock-map.md)
+- [Kernel and platform (slice S1)](schema-kernel-platform-map.md)

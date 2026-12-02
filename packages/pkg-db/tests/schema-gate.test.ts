@@ -109,8 +109,8 @@ function runGate(dir: string, shared: string, extra: Record<string, string> = {}
       HOME: process.env.HOME ?? '',
       CI: 'true',
       TMPDIR: shared,
-      FAKE_MIGRATIONS: '42',
-      FAKE_APPLIED: '42|42',
+      FAKE_MIGRATIONS: '118',
+      FAKE_APPLIED: '118|118',
       ...extra,
     },
   });
@@ -125,8 +125,8 @@ function scenario(options: Scenario = {}) {
     writeFileSync(join(dir, 'mode'), options.mode ?? 'matching');
     if (options.network) writeFileSync(join(dir, 'network-mode'), options.network);
     const child = runGate(dir, shared, {
-      FAKE_MIGRATIONS: options.migrations ?? '42',
-      FAKE_APPLIED: options.applied ?? '42|42',
+      FAKE_MIGRATIONS: options.migrations ?? '118',
+      FAKE_APPLIED: options.applied ?? '118|118',
       DOCKER_HOST: 'tcp://127.0.0.1:1',
       DOCKER_CONTEXT: 'remote',
       ...options.extra,
@@ -207,7 +207,7 @@ test('the schema runner refuses an untrusted temp parent before Docker runs', ()
   }
 });
 
-test.each([{ migrations: '41' }, { applied: '41|41' }])(
+test.each([{ migrations: '117' }, { applied: '117|117' }])(
   'the schema runner refuses an incomplete migration history before drift %#',
   (options) => {
     const { child, calls } = scenario(options);
@@ -274,7 +274,7 @@ test('the schema runner invokes the guard before writes and covers the exact sui
     )
     .sort();
   expect(files.sort()).toEqual(expected);
-  expect(files).toHaveLength(62);
+  expect(files).toHaveLength(75);
   const run = calls.find((call) => call.startsWith('--context default run ')) ?? '';
   expect(run).toContain('--network none');
   const dockerArgs = run.split(' postgres:19@', 1)[0] ?? '';

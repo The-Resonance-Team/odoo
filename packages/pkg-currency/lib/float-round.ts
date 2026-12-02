@@ -9,6 +9,31 @@ export interface Precision {
   readonly precisionRounding?: number;
 }
 
+/**
+ * The exceptions Python's `float_round` raises on non-finite or out-of-range values: `ValueError`
+ * (`round`, `math.floor`, `math.trunc` of nan, and `math.log2(0)`) and `OverflowError` (the same calls on
+ * infinity). They are typed, not messages, so callers can report them as errors of their own.
+ */
+export class FloatRoundError extends Error {
+  readonly code: 'value_error' | 'overflow_error';
+
+  constructor(code: 'value_error' | 'overflow_error', message: string) {
+    super(message);
+    this.name = 'FloatRoundError';
+    this.code = code;
+  }
+}
+
+/** The check Python makes when `round`, `math.floor` or `math.trunc` turns a float into an int. */
+export function assertConvertibleToInt(value: number): void {
+  if (Number.isNaN(value)) {
+    throw new FloatRoundError('value_error', 'cannot convert float NaN to integer');
+  }
+  if (!Number.isFinite(value)) {
+    throw new FloatRoundError('overflow_error', 'cannot convert float infinity to integer');
+  }
+}
+
 // Odoo's math.copysign: magnitude with the sign bit of `signSource`.
 function copysign(magnitude: number, signSource: number): number {
   const negative = signSource < 0 || (signSource === 0 && 1 / signSource === -Infinity);
@@ -17,6 +42,7 @@ function copysign(magnitude: number, signSource: number): number {
 
 // Python's built-in round(float): half-to-even on the exact binary value.
 function pyRound(value: number): number {
+  assertConvertibleToInt(value);
   const integral = Math.floor(value);
   const remainder = value - integral;
   if (remainder > 0.5) return integral + 1;
@@ -35,6 +61,7 @@ function odooRound(value: number): number {
 
 // Python math.trunc returns an int: it cannot produce negative zero.
 function pyTrunc(value: number): number {
+  assertConvertibleToInt(value);
   const truncated = Math.trunc(value);
   return truncated === 0 ? 0 : truncated;
 }
@@ -119,6 +146,9 @@ export function floatRound(value: number, options: RoundOptions = {}): number {
   }
 
   const scaled = normalize(value);
+  // `math.log2(0.0)` raises ValueError (a tiny value times the factor underflows to 0); nan and inf pass
+  // here and raise in the conversion to int below, as in Python.
+  if (scaled === 0) throw new FloatRoundError('value_error', 'math domain error');
   const epsilon = 2 ** (Math.log2(Math.abs(scaled)) - 50);
   const method = options.roundingMethod ?? 'HALF-UP';
   let result: number;
@@ -130,6 +160,7 @@ export function floatRound(value: number, options: RoundOptions = {}): number {
       result = odooRound(scaled - copysign(epsilon, scaled));
       break;
     case 'HALF-EVEN': {
+      assertConvertibleToInt(scaled); // `math.floor`
       const integral = Math.floor(scaled);
       const remainder = Math.abs(scaled - integral);
       const isHalf = Math.abs(0.5 - remainder) < epsilon;

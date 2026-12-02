@@ -5,7 +5,8 @@
  * `parseFormula` accepts and rejects exactly what CPython 3.12's `ast.parse(text, mode="eval")` does for
  * the formulas Odoo can store, and returns the AST. `checkFormula` is the save-time check of
  * `account_tax_python` (strip, normalize with `ast.unparse` rules, validate); `normalizeFormula`,
- * `checkFormulaAst` and `formulaDecodedInfo` are its parts. Evaluation arrives in a following slice.
+ * `checkFormulaAst` and `formulaDecodedInfo` are its parts. `evaluateFormula` is `_eval_tax_amount_formula` on a Python value model
+ * (BigInt int, float, bool, None) under the limits of `lib/formula/limits.ts`.
  */
 
 import type { Expression } from './lib/formula/ast';
@@ -32,6 +33,16 @@ export type {
   NormalizeResult,
 } from './lib/formula/check';
 export type * from './lib/formula/ast';
+export { evaluateFormula } from './lib/formula/evaluate';
+export type { EvaluateOptions, EvaluateResult } from './lib/formula/evaluate';
+export type { FormulaContext, FormulaFieldMap, FormulaFieldValue } from './lib/formula/context';
+export type { PyValue } from './lib/formula/py-value';
+export {
+  MAX_AST_NODES,
+  MAX_EVAL_MILLISECONDS,
+  MAX_FORMULA_LENGTH,
+  MAX_NESTING_DEPTH,
+} from './lib/formula/limits';
 
 export type ParseResult = { ok: true; ast: Expression } | { ok: false; error: FormulaError };
 

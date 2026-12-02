@@ -1,8 +1,7 @@
 // `check_formula`, `normalize_formula` and `_check_and_normalize_formula` of `account_tax_python`
 // (`tools/formula_utils.py:121-163`, `models/account_tax.py:51-93`). Never throws for bad input.
-import type { Expression } from './ast';
-import { FormulaFailure, type FormulaError } from './errors';
-import { parseEvalSource } from './parser';
+import type { FormulaError } from './errors';
+import { parseWithLimits } from './parse-limited';
 import { FORMULA_MODELS, ProductUomFieldRewriter, type FormulaModel } from './rewriter';
 import { unparse } from './unparse';
 import { validateTree } from './validator';
@@ -24,16 +23,7 @@ export interface FormulaDecodedInfo {
   productUomFields: string[];
 }
 
-export type ParsedOrError = { ok: true; tree: Expression } | { ok: false; error: FormulaError };
-
-function parse(text: string): ParsedOrError {
-  try {
-    return { ok: true, tree: parseEvalSource(text) };
-  } catch (error) {
-    if (error instanceof FormulaFailure) return { ok: false, error: error.error };
-    throw error;
-  }
-}
+const parse = parseWithLimits;
 
 /** Python's `sorted()` on str compares code points; JavaScript's default compares UTF-16 units. */
 function compareCodePoints(a: string, b: string): number {

@@ -57,7 +57,9 @@ export abstract class OperatorParser extends ParserBase {
   }
 
   private inversion(): Expr {
-    if (this.acceptKeyword('not')) return { type: 'UnaryOp', op: 'Not', operand: this.inversion() };
+    if (this.acceptKeyword('not')) {
+      return this.nested(() => ({ type: 'UnaryOp', op: 'Not', operand: this.inversion() }));
+    }
     return this.comparison();
   }
 
@@ -117,7 +119,7 @@ export abstract class OperatorParser extends ParserBase {
     ) {
       this.next();
       const op = token.value === '+' ? 'UAdd' : token.value === '-' ? 'USub' : 'Invert';
-      return { type: 'UnaryOp', op, operand: this.factor() };
+      return this.nested(() => ({ type: 'UnaryOp', op, operand: this.factor() }));
     }
     return this.power();
   }
@@ -125,7 +127,7 @@ export abstract class OperatorParser extends ParserBase {
   private power(): Expr {
     const left = this.awaitPrimary();
     if (!this.acceptOp('**')) return left;
-    return { type: 'BinOp', left, op: 'Pow', right: this.factor() };
+    return this.nested(() => ({ type: 'BinOp', left, op: 'Pow', right: this.factor() }));
   }
 
   private awaitPrimary(): Expr {

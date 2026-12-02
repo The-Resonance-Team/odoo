@@ -1,13 +1,31 @@
 // Token cursor shared by the parser layers. The grammar is split over a chain of abstract classes
 // (base, operators, trailers, atoms, lambda, final parser) so that no module imports another one back.
 import type { Expr, ExprContext, Name } from './ast';
-import { syntaxError } from './errors';
+import { FormulaFailure, syntaxError } from './errors';
 import type { Token } from './tokenizer';
 
 export abstract class ParserBase {
   protected pos = 0;
+  protected depth = 0;
 
-  constructor(protected readonly tokens: readonly Token[]) {}
+  /** `maxNesting` bounds the recursion of the rules that nest (stack safety, see `limits.ts`). */
+  constructor(
+    protected readonly tokens: readonly Token[],
+    protected readonly maxNesting = Infinity,
+  ) {}
+
+  /** Runs one level of a nesting rule; past `maxNesting` levels the input is `nesting_too_deep`. */
+  protected nested<T>(rule: () => T): T {
+    if (this.depth >= this.maxNesting) {
+      throw new FormulaFailure({ code: 'nesting_too_deep', params: { limit: this.maxNesting } });
+    }
+    this.depth++;
+    try {
+      return rule();
+    } finally {
+      this.depth--;
+    }
+  }
 
   /** `expression` rule: lambda, conditional expression or disjunction. */
   abstract expression(): Expr;

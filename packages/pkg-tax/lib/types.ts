@@ -1,6 +1,9 @@
 // Fields of `account.tax` that the computation reads. A group tax carries its children inline;
 // a group inside a group is rejected with a clear error, as Odoo rejects it on write.
 
+import type { FormulaDecodedInfo } from './formula/check';
+import type { FormulaFieldMap } from './formula/context';
+
 export type TaxMode = 'tax_included' | 'tax_excluded';
 
 export type TaxExigibility = 'on_invoice' | 'on_payment';
@@ -44,7 +47,14 @@ export interface TaxInput {
   readonly sequence: number;
   /** Amount as in Odoo's `amount` (10 means 10%; for `fixed` the amount per unit). */
   readonly amount: number;
-  readonly amountType: 'percent' | 'division' | 'fixed';
+  readonly amountType: 'percent' | 'division' | 'fixed' | 'code';
+  /** `formula` of an `amountType: 'code'` tax (`account_tax_python`). Absent or empty is Odoo's `0.0`. */
+  readonly formula?: string | null;
+  /**
+   * `formula_decoded_info` of a `code` tax, when the caller has it. Absent: computed from `formula` with no
+   * field predicate. `pyFormula` is the text that is evaluated, `productFields` and `productUomFields` the fields read.
+   */
+  readonly formulaDecodedInfo?: FormulaDecodedInfo;
   /** `price_include_override`: forces the mode of this tax. Null or absent means "follow the document or company". */
   readonly priceIncludeOverride?: TaxMode | null;
   /** `company_id.account_price_include`, which feeds the derived `price_include`. Odoo's default is `tax_excluded`. */
@@ -110,6 +120,15 @@ export interface ComputeAllInput {
    * repartition lines, which break sort ties. Defaults to `precisionRounding` (the line currency).
    */
   readonly companyPrecisionRounding?: number;
+  /**
+   * The product of the line as the fields of `code` taxes read it (`value or default`): each entry has the Odoo
+   * field type and the stored value, null when the product has none. Absent means no product: fields read as 0.0.
+   */
+  readonly product?: FormulaFieldMap;
+  /** The unit of measure of the line, like `product`. */
+  readonly productUom?: FormulaFieldMap;
+  /** Milliseconds for the evaluation time limit of `code` taxes. pkg-tax never reads the clock; absent means no time limit. */
+  readonly formulaClock?: () => number;
 }
 
 /** One repartition line of one tax: an entry of `compute_all`'s `taxes`. */

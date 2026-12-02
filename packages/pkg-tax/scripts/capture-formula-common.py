@@ -62,9 +62,9 @@ def error_of(exc):
 def write_doc(scope, generator, cases, extra):
     env.cr.rollback()  # noqa: F821  (nothing is persisted)
     doc = {
-        'version': VERSION,
+        'version': extra.pop('version', VERSION),
         'scope': scope,
-        'kind': 'formula-check',
+        'kind': extra.pop('kind', 'formula-check'),
         'oracle': {
             'odoo': '20',
             'commit': meta['odooCommit'],

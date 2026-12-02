@@ -11,7 +11,7 @@ _Avoid_: module, app
 **Tenant**:
 One customer deployment with its own isolated data. A tenant can contain several companies.
 
-**[Odoo difference](docs/DIFF.md)**:
+**[Odoo difference](docs/diff/INDEX.md)**:
 An observed or explicitly planned difference between the rewrite and Odoo 20.
 
 **Company**:

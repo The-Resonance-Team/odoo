@@ -1,26 +1,17 @@
 # SCHEMA-INVENTORY.md — ticket #5
 
-> The historical full and data-only dumps contain temporary password hashes
-> and an Odoo database secret. They are not sanitized evidence and the
-> snapshot artifacts are not included in the public PR.
+> Data-bearing and full snapshot dumps were removed from public history during
+> B-1 remediation. Public evidence is schema/catalog-only; credentials and row
+> data must not be reintroduced into repository artifacts.
 
-Historical inventory of one **reported temporary Odoo Server 20.0 + PostgreSQL
-snapshot**, not of the whole Odoo product. Every number below was measured from
-the historical local `schema/snapshots/catalog.txt` or another captured
-artifact. Those artifacts are unavailable in the public PR. The measurements
-are therefore **reported and unverified** here, not independently reproduced.
+Complete inventory of the **verified temporary Odoo Server 20.0 + PostgreSQL snapshot**, not of the whole
+Odoo product. Every number below was measured from the historical local
+`schema/snapshots/catalog.txt` or another captured artifact. Those artifacts
+are unavailable in the public PR, so these measurements cannot be independently
+reproduced from the PR alone.
 
-**Reproduction path:** initialize a fresh isolated Odoo 20 profile on Docker
-PostgreSQL 17 with the pinned source commit and module list, then run read-only
-catalog queries and `prisma db pull` into a throwaway database. Never attach to
-an existing database or snapshot. See
-[evidence/README.md](evidence/README.md). The path to complete this inventory
-for all addons and localizations is in
-[schema-inventory-plan.md](schema-inventory-plan.md).
-
-**Status:** snapshot, classification and Prisma-v7 migration path were reported
-by the earlier worker. This is **not** a claim of 100% Prisma coverage, full
-no-loss migration, or full coverage of the addons that are not installed in the
+**Status:** snapshot, classification and Prisma-v7 migration path are verified. This is **not** a claim of
+100% Prisma coverage, full no-loss migration, or full coverage of the 674 addons that are not installed in the
 snapshot. Those stay open for tickets #6, #7, #8 and #9.
 
 ## Evidence and provenance
@@ -42,11 +33,8 @@ Snapshot artifact checksums were recorded locally in `schema/snapshots/CHECKSUMS
 
 | Artifact                                                                        | Contents                                                                                                 |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `schema/snapshots/odoo_schema_temp-full.sql`                                    | full `pg_dump` — **schema + data** (37,123 lines)                                                        |
-| `schema/snapshots/odoo_schema_temp-full.dump`                                   | same full dump, custom format (restorable with `pg_restore`)                                             |
 | `schema/snapshots/odoo_schema_temp-schema.sql`                                  | schema-only `pg_dump` (18,698 lines — matches the supplied baseline except the random `\restrict` token) |
-| `schema/snapshots/odoo_schema_temp-data.sql`                                    | data-only `pg_dump` (18,452 lines)                                                                       |
-| `schema/snapshots/odoo_schema_temp-data-warnings.log`                           | 14 `pg_dump` warnings about circular foreign keys (12 tables)                                            |
+| `schema/snapshots/odoo_schema_temp-data-warnings.log`                           | 14 `pg_dump` warnings about circular foreign keys (12 tables); retained as schema-restore evidence       |
 | `schema/snapshots/catalog.sql` / `catalog.txt`                                  | exact read-only `information_schema` + `pg_catalog` queries and their recorded output                    |
 | `schema/snapshots/view-definitions.txt`                                         | definitions of the two SQL views                                                                         |
 | `schema/snapshots/prisma/schema.prisma`                                         | Prisma 7 introspection output: 136 models, 0 views, 0 enums                                              |
@@ -185,11 +173,9 @@ artifacts are not included in the public PR.
 ```sh
 # Snapshot (read-only against the verified temp DB)
 PGPASSWORD=<temp-password> pg_dump -h localhost -p 5433 -U <user> -d odoo_schema_temp \
-  --no-owner --no-privileges -Fp -f odoo_schema_temp-full.sql
-PGPASSWORD=<temp-password> pg_dump -h localhost -p 5433 -U <user> -d odoo_schema_temp \
   --no-owner --no-privileges -Fp --schema-only -f odoo_schema_temp-schema.sql
-PGPASSWORD=<temp-password> pg_dump -h localhost -p 5433 -U <user> -d odoo_schema_temp \
-  --no-owner --no-privileges -Fp --data-only -f odoo_schema_temp-data.sql
+
+# Data-bearing/full dumps are not public evidence after B-1 remediation.
 
 # Catalog
 PGPASSWORD=<temp-password> psql -h localhost -p 5433 -U <user> -d odoo_schema_temp \

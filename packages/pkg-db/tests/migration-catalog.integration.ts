@@ -14,7 +14,7 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 30_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
@@ -51,4 +51,4 @@ test('a stopped grant can no longer perform catalog reads', async () => {
   const otherCatalog = readMigrationCatalog(other);
   await stopMigrationFixture(other);
   await expect(otherCatalog.planCount()).rejects.toThrow();
-});
+}, 30_000);

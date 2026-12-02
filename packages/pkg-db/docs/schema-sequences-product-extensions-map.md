@@ -26,3 +26,12 @@ XML IDs; `res.country.group` membership is already stored by
 `ProductPricelistCountryGroup`; `ir.attachment` automatic product-document
 creation; and the transient `res.config.settings` fields. These are behavior
 hooks, not additional independent stored models, and are not claimed complete.
+
+## Modern rewrite (migration `20261128390000_modern_base_core`)
+
+`RecordSequence`, `RecordSequenceDateRange` and `PartnerProductPricelist` ids are
+`GENERATED ALWAYS AS IDENTITY` and their timestamps are `timestamptz(6)`.
+`RecordSequence.implementation` is limited to `standard` and `no_gap`.
+`RecordSequenceDateRange` rejects reversed dates and overlapping ranges of one
+sequence through `EXCLUDE USING gist` (`btree_gist`). Odoo has no such check, so this is an
+intentional stricter rule. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)".

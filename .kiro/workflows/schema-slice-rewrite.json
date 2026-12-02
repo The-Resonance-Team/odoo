@@ -1,0 +1,32 @@
+{
+  "name": "schema-slice-rewrite",
+  "description": "Rewrite one pkg-db slice, review it, and loop on review findings at most twice.",
+  "inputs": {
+    "slice": { "description": "Slice name, e.g. base-core" },
+    "migration": { "description": "Migration dir name, e.g. 20261128390000_modern_base_core" },
+    "models": { "description": "Prisma model files in scope" }
+  },
+  "maxIterations": 2,
+  "steps": [
+    {
+      "id": "rewrite",
+      "type": "agent",
+      "agent": "schema-slice-rewriter",
+      "prompt": "Rewrite slice ${inputs.slice} (${inputs.models}) as migration ${inputs.migration}. Previous review findings: ${steps.review.verdict.findings | default: none}.",
+      "output": "commit"
+    },
+    {
+      "id": "review",
+      "type": "agent",
+      "agent": "schema-reviewer",
+      "prompt": "Review commit ${steps.rewrite.commit} for slice ${inputs.slice}. Write the verdict JSON.",
+      "output": "verdict"
+    }
+  ],
+  "loop": {
+    "from": "rewrite",
+    "to": "review",
+    "until": "${steps.review.verdict.verdict} == 'approve'",
+    "onExhausted": "report the open findings to the user; do not merge"
+  }
+}

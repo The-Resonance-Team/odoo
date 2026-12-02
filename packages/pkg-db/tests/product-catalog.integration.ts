@@ -72,19 +72,23 @@ test('a template requires a unit and a source-compatible numeric base count', as
         baseUnitCount: '0.0000000001',
       };
       await expect(
-        tx.productTemplate.create({
-          data: {
-            ...data,
-            uom: { connect: { id: unit.id } },
-          },
-        }),
+        Promise.resolve(
+          tx.productTemplate.create({
+            data: {
+              ...data,
+              uom: { connect: { id: unit.id } },
+            },
+          }),
+        ),
       ).resolves.toMatchObject({
         baseUnitCount: { toString: expect.any(Function) },
       });
       await expect(
-        tx.productTemplate.create({
-          data: data as unknown as Prisma.ProductTemplateCreateInput,
-        }),
+        Promise.resolve(
+          tx.productTemplate.create({
+            data: data as unknown as Prisma.ProductTemplateCreateInput,
+          }),
+        ),
       ).rejects.toMatchObject({
         name: 'PrismaClientValidationError',
       });

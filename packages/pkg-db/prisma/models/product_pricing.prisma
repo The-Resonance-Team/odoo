@@ -21,8 +21,8 @@ model ProductSupplierInfo {
   delay       Int
   startDate   DateTime?       @map("start_date") @db.Date
   endDate     DateTime?       @map("end_date") @db.Date
-  createdAt   DateTime?       @map("created_at") @db.Timestamp(6)
-  updatedAt   DateTime?       @map("updated_at") @db.Timestamp(6)
+  createdAt   DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?       @map("updated_at") @db.Timestamptz(6)
 
   @@index([partnerId])
   @@index([templateId])
@@ -41,8 +41,8 @@ model ProductPricelist {
   currency           Currency                       @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   companyId          BigInt?                        @map("company_id")
   company            Company?                       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt          DateTime?                      @map("created_at") @db.Timestamp(6)
-  updatedAt          DateTime?                      @map("updated_at") @db.Timestamp(6)
+  createdAt          DateTime?                      @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?                      @map("updated_at") @db.Timestamptz(6)
   items              ProductPricelistItem[]
   countryGroups      ProductPricelistCountryGroup[]
   baseItems          ProductPricelistItem[]         @relation("BasePricelist")
@@ -62,8 +62,8 @@ model ProductPricelistItem {
   currency        Currency?         @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   basePricelistId BigInt?           @map("base_pricelist_id")
   basePricelist   ProductPricelist? @relation("BasePricelist", fields: [basePricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  startDate       DateTime?         @map("start_date") @db.Timestamp(6)
-  endDate         DateTime?         @map("end_date") @db.Timestamp(6)
+  startDate       DateTime?         @map("start_date") @db.Timestamptz(6)
+  endDate         DateTime?         @map("end_date") @db.Timestamptz(6)
   minQuantity     Decimal?          @map("min_quantity") @db.Decimal
   appliedOn       String            @map("applied_on")
   categoryId      BigInt?           @map("category_id")
@@ -82,8 +82,8 @@ model ProductPricelistItem {
   priceSurcharge  Decimal?          @map("price_surcharge") @db.Decimal
   priceMinMargin  Decimal?          @map("price_min_margin") @db.Decimal
   priceMaxMargin  Decimal?          @map("price_max_margin") @db.Decimal
-  createdAt       DateTime?         @map("created_at") @db.Timestamp(6)
-  updatedAt       DateTime?         @map("updated_at") @db.Timestamp(6)
+  createdAt       DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   @@index([pricelistId])
   @@index([computePrice])
@@ -112,8 +112,8 @@ model ProductCombo {
   sequence  Int?
   companyId BigInt?                @map("company_id")
   company   Company?               @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  createdAt DateTime?              @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime?              @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?              @map("updated_at") @db.Timestamptz(6)
   items     ProductComboItem[]
   templates ProductComboTemplate[]
 
@@ -129,8 +129,8 @@ model ProductComboItem {
   companyId  BigInt?        @map("company_id")
   company    Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   extraPrice Decimal?       @map("extra_price") @db.Decimal
-  createdAt  DateTime?      @map("created_at") @db.Timestamp(6)
-  updatedAt  DateTime?      @map("updated_at") @db.Timestamp(6)
+  createdAt  DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   @@index([comboId])
   @@index([variantId])

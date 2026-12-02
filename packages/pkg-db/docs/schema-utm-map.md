@@ -20,8 +20,8 @@ Stored names and titles are inert.
   and `utm` (with their dependencies auto-installed). This is **not a
   utm-only profile** and is distinct from the 29-addon sales-team profile;
   profile extensions are not attributed to `utm`.
-- Sanitized evidence: `utm-ref.sql` and `packages/pkg-db/docs/evidence/utm-ref-pg17.txt` in
-  `packages/pkg-db/docs/evidence/` — addon list, registry
+- Sanitized evidence: `utm-ref.sql` and `utm-ref-pg17.txt` in
+  `/tmp/opencode/odoo-community-inventory.7J7Y1m/` — addon list, registry
   fields, physical columns, named constraints, indexes, foreign keys, counts,
   and the `res_users.sale_team_id` FK. No data dump, authentication record,
   personal data, or credential.
@@ -104,3 +104,7 @@ renames only columns/constraints/indexes, preserving all link rows. Evidence
 and rollback are covered in `tests/utm-upgrade.integration.ts` and
 `tests/utm-semantic-join-upgrade.integration.ts`; natural Prisma API usage is
 covered in `tests/utm.integration.ts`.
+
+## Modern rewrite (migration `20261128430000_modern_sales_utm`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. `UtmCampaign.title`, `UtmStage.name` and `UtmTag.name` must be JSON objects. `UtmCampaign.user_id` and `.stage_id` gain indexes. Details: `docs/DIFF.md`, section "Modern schema rewrite: sales team and UTM".

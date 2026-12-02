@@ -9,8 +9,8 @@ model ModelMetadata {
   explanation     String?
   isAbstract      Boolean?             @map("is_abstract")
   isTransient     Boolean?             @map("is_transient")
-  createdAt       DateTime?            @map("created_at") @db.Timestamp(6)
-  updatedAt       DateTime?            @map("updated_at") @db.Timestamp(6)
+  createdAt       DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?            @map("updated_at") @db.Timestamptz(6)
   fields          ModelFieldMetadata[]
   inheritedModels ModelInheritance[]   @relation("InheritedModel")
   extendingModels ModelInheritance[]   @relation("ExtendingModel")
@@ -70,8 +70,8 @@ model ModelFieldMetadata {
   sanitizeForm            Boolean?                   @map("sanitize_form")
   stripStyle              Boolean?                   @map("strip_style")
   stripClasses            Boolean?                   @map("strip_classes")
-  createdAt               DateTime?                  @map("created_at") @db.Timestamp(6)
-  updatedAt               DateTime?                  @map("updated_at") @db.Timestamp(6)
+  createdAt               DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?                  @map("updated_at") @db.Timestamptz(6)
   selections              ModelFieldSelection[]
   roles                   ModelFieldRole[]
   parentInheritances      ModelInheritance[]
@@ -82,7 +82,6 @@ model ModelFieldMetadata {
 
   @@unique([technicalModelName, name])
   @@index([modelId])
-  @@index([technicalModelName])
   @@index([name])
   @@index([state])
   @@index([relationFieldId])
@@ -97,11 +96,10 @@ model ModelFieldSelection {
   name          Json
   sequence      Int?
   serverActions ActionServer[]
-  createdAt     DateTime?          @map("created_at") @db.Timestamp(6)
-  updatedAt     DateTime?          @map("updated_at") @db.Timestamp(6)
+  createdAt     DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?          @map("updated_at") @db.Timestamptz(6)
 
   @@unique([fieldId, value])
-  @@index([fieldId])
 }
 
 model ModelInheritance {
@@ -135,8 +133,8 @@ model ExternalIdentifier {
   modelName String    @map("model_name")
   recordId  BigInt?   @map("record_id")
   noUpdate  Boolean?  @map("no_update")
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   @@unique([module, name])
   @@index([modelName, recordId])
@@ -146,6 +144,6 @@ model ConfigurationParameter {
   id        BigInt    @id @default(autoincrement())
   key       String    @unique
   value     String?
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 }

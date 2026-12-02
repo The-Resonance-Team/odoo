@@ -27,3 +27,9 @@ partial-index preview is already enabled for the product slice. Integration
 tests verify byte storage, polymorphic references, delegated product-document
 identity, uniqueness, and delete behavior; they do not test or assert secure
 file serving.
+
+## Modern rewrite (migration `20261128400000_modern_technical_product`)
+
+`Attachment` and `ProductDocument` ids are `GENERATED ALWAYS AS IDENTITY` and their
+timestamps are `timestamptz(6)`. `Attachment.attachment_type` stays open because
+`cloud_storage` extends it. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".

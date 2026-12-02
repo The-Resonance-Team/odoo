@@ -1,0 +1,91 @@
+import { expect } from 'bun:test';
+import { existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+export const EXPECTED_MIGRATIONS = [
+  '20261128063000_init',
+  '20261128070000_foundation',
+  '20261128120000_partner_classification',
+  '20261128130000_snake_case',
+  '20261128140000_base_locale_banking',
+  '20261128150000_base_role_metadata',
+  '20261128160000_units_of_measure',
+  '20261128170000_product_catalog',
+  '20261128180000_base_technical_metadata',
+  '20261128190000_attachments_product_documents',
+  '20261128200000_base_access_rules',
+  '20261128210000_source_mapping_fixes',
+  '20261128220000_base_sequences_product_extensions',
+  '20261128230000_base_actions',
+  '20261128240000_base_cron',
+  '20261128250000_action_cron_mapping_fixes',
+  '20261128260000_base_ui_report_filter_export',
+  '20261128270000_base_embedded_actions_defaults',
+  '20261128280000_base_mail_foundation',
+  '20261128290000_base_mail_notification_activity',
+  '20261128300000_mail_activity_checkpoint_repair',
+  '20261128310000_base_sales_team',
+  '20261128320000_sales_team_tag_unique_constraint',
+  '20261128330000_base_utm',
+  '20261128340000_utm_semantic_join_columns',
+  '20261128350000_base_stock',
+  '20261128360000_base_stock_warehouse',
+  '20261128370000_base_stock_package_quant',
+  '20261128380000_base_stock_movement',
+  '20261128390000_modern_base_core',
+  '20261128400000_modern_technical_product',
+  '20261128410000_modern_ui_actions',
+  '20261128420000_modern_mail',
+  '20261128430000_modern_sales_utm',
+  '20261128440000_modern_stock',
+  '20261129000000_source_identity_checkpoint',
+  '20261129010000_analytic_account_identity',
+  '20261129020000_analytic_plan_parent',
+  '20261129030000_typed_migration_evidence',
+  '20261129040000_wide_migration_keys',
+  '20261129050000_res_currency_identity',
+  '20261129060000_res_partner_identity',
+] as const;
+
+const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
+
+// Fails closed on missing or unexpected migration directories and on missing
+// migration.sql files. Every pinned replay calls this first, including a
+// focused test selection; no helper may silently skip or add a migration.
+export function assertMigrationInventoryAt(dir: string | URL = DEFAULT_MIGRATIONS_DIR): void {
+  const root = typeof dir === 'string' ? dir : fileURLToPath(dir);
+  const actual = readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  expect(actual).toEqual([...EXPECTED_MIGRATIONS].sort());
+  for (const name of EXPECTED_MIGRATIONS) {
+    if (!existsSync(`${root}/${name}/migration.sql`)) {
+      throw new Error(`Missing migration.sql for pinned migration: ${name}`);
+    }
+  }
+}
+
+export function assertMigrationInventory(): void {
+  assertMigrationInventoryAt(DEFAULT_MIGRATIONS_DIR);
+}
+
+export function historyThrough(name: string, dir?: string | URL): readonly string[] {
+  assertMigrationInventoryAt(dir);
+  const index = EXPECTED_MIGRATIONS.indexOf(name as (typeof EXPECTED_MIGRATIONS)[number]);
+  if (index < 0) throw new Error(`Unknown pinned migration cutoff: ${name}`);
+  return EXPECTED_MIGRATIONS.slice(0, index + 1);
+}
+
+export async function migrationSql(name: string, dir?: string | URL): Promise<string> {
+  assertMigrationInventoryAt(dir);
+  if (!EXPECTED_MIGRATIONS.includes(name as (typeof EXPECTED_MIGRATIONS)[number])) {
+    throw new Error(`Unexpected migration requested: ${name}`);
+  }
+  const root = dir
+    ? typeof dir === 'string'
+      ? dir
+      : fileURLToPath(dir)
+    : fileURLToPath(DEFAULT_MIGRATIONS_DIR);
+  return Bun.file(`${root}/${name}/migration.sql`).text();
+}

@@ -6,8 +6,8 @@ reference profile initialized without demo data and with `product` installed
 on isolated Docker PostgreSQL 17.12. The reference profile installed 30 addons
 and had 260 base tables, 2,465 base table columns, and 2 SQL views. This is a
 verified profile, not a complete Community installation. No snapshot, existing
-Odoo database, or business data was modified. The metadata query is `packages/pkg-db/docs/evidence/product-reference.sql`;
-its PostgreSQL 17 result is `packages/pkg-db/docs/evidence/product-reference-pg17.txt`. It contains only
+Odoo database, or business data was modified. The metadata query is `/tmp/opencode/odoo-community-inventory.7J7Y1m/product-reference.sql`;
+its PostgreSQL 17 result is `product-reference-pg17.txt`. It contains only
 installed-addon names, registry field metadata, and PostgreSQL schema metadata.
 The version comparison and its catalog-only `NOT NULL` difference are recorded
 in `packages/pkg-db/docs/odoo-product-reference-pg17.md`; PostgreSQL 19 remains the rewrite
@@ -81,3 +81,14 @@ authorization, UOM conversion, price calculation, attachment handling,
 variant generation, and addon extensions are not implemented. The successful
 PostgreSQL tests verify storage, canonical relations, selected source
 constraints, and additive migration behavior, not Odoo business parity.
+
+## Modern rewrite (migration `20261128400000_modern_technical_product`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps, including
+`ProductPricelistItem.start_date` and `.end_date`, are `timestamptz(6)`. CHECK
+constraints cover `ProductTemplate.type`, `ProductAttribute.create_variant` and
+`.display_type`, and `ProductPricelistItem.applied_on`, `.base` and `.compute_price`.
+`ProductTemplate.service_tracking` stays open (extended by `sale_project` and other
+addons). Dropped redundant indexes: `ProductTemplateAttributeValue_line_id_idx` and
+`ProductUnit_barcode_idx`. Added: `ProductCategory.company_id`,
+`ProductTemplate.currency_id`. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".

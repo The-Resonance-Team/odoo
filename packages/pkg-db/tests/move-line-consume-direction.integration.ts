@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { connectTestClient, disconnectTestClient } from './test-client';
 import type { TestPrisma } from './test-client';
+import { allowExplicitIds } from './explicit-ids';
 import { user } from './ui-test-helpers';
 
 let prisma: TestPrisma;
@@ -17,6 +18,7 @@ afterAll(async () => {
 test('one-way consume link follows Odoo physical direction', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['StockMoveLine']);
       const owner = await user(tx);
       const unit = await tx.unitOfMeasure.create({
         data: { name: { en_US: 'Units' }, relativeFactor: '1' },

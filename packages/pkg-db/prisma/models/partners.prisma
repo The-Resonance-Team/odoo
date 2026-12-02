@@ -9,8 +9,8 @@ model Company {
   parentId   BigInt?   @map("parent_id")
   parent     Company?  @relation("CompanyHierarchy", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   children   Company[] @relation("CompanyHierarchy")
-  createdAt  DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt  DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt  DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
 
   scopedPartners    Partner[]                 @relation("PartnerCompany")
   defaultUsers      User[]                    @relation("UserDefaultCompany")
@@ -46,6 +46,7 @@ model Company {
 
   @@index([partnerId])
   @@index([parentId])
+  @@index([currencyId])
 }
 
 model Partner {
@@ -76,8 +77,8 @@ model Partner {
   longitude      Decimal?  @db.Decimal
   commercialName String?   @map("commercial_name")
   color          Int?
-  createdAt      DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt      DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime? @map("updated_at") @db.Timestamptz(6)
 
   companyId           BigInt?          @map("company_id")
   company             Company?         @relation("PartnerCompany", fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
@@ -87,7 +88,6 @@ model Partner {
   commercialPartnerId BigInt?          @map("commercial_partner_id")
   commercialPartner   Partner?         @relation("CommercialPartner", fields: [commercialPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   commercialChildren  Partner[]        @relation("CommercialPartner")
-  migrationMapping    MigrationPartnerMapping?
   countryId           BigInt?          @map("country_id")
   country             Country?         @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   regionId            BigInt?          @map("region_id")
@@ -118,6 +118,7 @@ model Partner {
   ownedPickings         StockPicking[]            @relation("PickingOwner")
   stockMoves            StockMove[]
   stockMoveLines        StockMoveLine[]
+  migrationPartnerMappings MigrationPartnerMapping[]
 
   @@index([companyId])
   @@index([parentId])
@@ -125,6 +126,7 @@ model Partner {
   @@index([countryId])
   @@index([regionId])
   @@index([salespersonId])
+  @@index([industryId])
 }
 
 model PartnerCategory {
@@ -136,8 +138,8 @@ model PartnerCategory {
   parentId   BigInt?                 @map("parent_id")
   parent     PartnerCategory?        @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   children   PartnerCategory[]       @relation("CategoryHierarchy")
-  createdAt  DateTime?               @map("created_at") @db.Timestamp(6)
-  updatedAt  DateTime?               @map("updated_at") @db.Timestamp(6)
+  createdAt  DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime?               @map("updated_at") @db.Timestamptz(6)
   partners   PartnerCategoryMember[]
 
   @@index([parentId])
@@ -159,7 +161,7 @@ model PartnerIndustry {
   name      Json?
   fullName  Json?     @map("full_name")
   active    Boolean?
-  createdAt DateTime? @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
   partners  Partner[]
 }

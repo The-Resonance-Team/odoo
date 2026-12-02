@@ -18,17 +18,17 @@ model MailNotification {
   notificationType   String      @map("notification_type") // source NOT NULL
   notificationStatus String?     @map("notification_status")
   isRead             Boolean?    @map("is_read")
-  readDate           DateTime?   @map("read_date") @db.Timestamp(6)
+  readDate           DateTime?   @map("read_date") @db.Timestamptz(6)
   failureType        String?     @map("failure_type")
   failureReason      String?     @map("failure_reason")
 
   @@unique([mailMessageId, resPartnerId], where: raw("res_partner_id IS NOT NULL"), map: "mail_notification_unique_mail_message_id_res_partner_id_")
   @@index([resPartnerId, isRead, notificationStatus, mailMessageId], map: "mail_notification_res_partner_id_is_read_notification__e5e0b7fb")
   @@index([authorId, notificationStatus], where: raw("notification_status = ANY (ARRAY['bounce'::text, 'exception'::text])"), map: "mail_notification_author_id_notification_status_failure")
+  @@index([authorId])
   @@index([isRead], map: "mail_notification__is_read_index")
   @@index([mailMailId], map: "mail_notification__mail_mail_id_index")
   @@index([mailMessageId], map: "mail_notification__mail_message_id_index")
   @@index([notificationStatus], map: "mail_notification__notification_status_index")
   @@index([notificationType], map: "mail_notification__notification_type_index")
-  @@index([resPartnerId], map: "mail_notification__res_partner_id_index")
 }

@@ -1,17 +1,11 @@
 # Base action schema coverage
 
-Odoo's action models use PostgreSQL inheritance: `ir.actions.actions` uses the
-physical table `ir_actions` and is the parent of `ir.act_window`, `ir.act_url`,
-`ir.act_client`, `ir.act_server`, and `ir_act_report_xml`. Prisma cannot
-express that inheritance. The rewrite uses a
+Odoo's action models use PostgreSQL inheritance: `ir.actions.actions` is the
+parent of `ir.act_window`, `ir.act_url`, `ir.act_client`, `ir.act_server`, and
+`ir_act_report_xml`. Prisma cannot express that inheritance. The rewrite uses a
 canonical `Action` row plus zero-or-one subtype facet whose primary key is the
 canonical action ID. This preserves one action identity without duplicating
 common parent fields or requiring raw-SQL-only reads.
-
-The parent table name is declared in
-`odoo-old/odoo/addons/base/models/ir_actions.py:54-58` at source commit
-`67611077d3eee3553491e6e6a8afe5d538dbeb7b` and was observed in the isolated
-PostgreSQL 17 `stock` reference profile.
 
 | Odoo model or relation            | Rewrite model              | Mapped fields                                                                                                                                                                                      | Deferred                                                                                                                        |
 | --------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,3 +61,7 @@ parent-ID references. Tests verify canonical identity, facet relations, optional
 window links, lossless BigInt record IDs, inert code, and cascade behavior; they
 do not test an importer or prove Odoo UI, authorization, or business parity. See
 `docs/adr/0002-canonical-action-identity.md`.
+
+## Modern rewrite (migration `20261128410000_modern_ui_actions`)
+
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps (including `CronJob.next_call`/`last_call` and `CronTrigger.call_at`) are `timestamptz(6)`. Closed selections have CHECKs; translated JSON columns must be objects or NULL; `ActionWindowView_action_id_idx` is dropped and `SavedFilter.action_id` and `ViewCustom.view_id` are indexed. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: UI and actions (migration `20261128410000_modern_ui_actions`)".

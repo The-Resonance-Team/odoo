@@ -1,8 +1,9 @@
 // The evaluation context of `account.tax._eval_tax_amount_formula` (`account_tax_python/models/account_tax.py`):
 // `price_unit`, `quantity` and `base` are floats, and `product` and `uom` hold exactly the fields the formula
 // reads, each as `value or default` with the default `0` for an integer field and `0.0` for a float or
-// monetary field. Any other field type is a `KeyError` of Odoo's `default_value_map`
-// (`unsupported_field_type`). The maps are `Map`s: `product['__proto__']` is a missing key, not a lookup
+// monetary field. Odoo takes the type of each field from the model, which pkg-tax does not know: the caller
+// lists every field the formula reads with its type, and `value: null` stands for a missing product or unit.
+// Any other field type is a `KeyError` of Odoo's `default_value_map` (`unsupported_field_type`). The maps are `Map`s: `product['__proto__']` is a missing key, not a lookup
 // on a prototype.
 import { pyFloat, pyInt, raise, type PyValue } from './py-value';
 
@@ -18,14 +19,13 @@ export interface FormulaContext {
   priceUnit: number;
   quantity: number;
   base: number;
-  /** Absent means no product: every field the formula reads is the float default 0.0 (docs/DIFF.md). */
+  /** The fields the formula reads, typed; no product is `value: null` per field. Absent is an empty map. */
   product?: FormulaFieldMap;
   uom?: FormulaFieldMap;
 }
 
 function fieldValue(map: FormulaFieldMap | undefined, field: string): PyValue {
-  if (map === undefined) return pyFloat(0);
-  if (!Object.hasOwn(map, field)) return raise('key_error', { key: field });
+  if (map === undefined || !Object.hasOwn(map, field)) return raise('key_error', { key: field });
   const entry = map[field] as FormulaFieldValue;
   const value = (entry as { value?: unknown }).value;
   switch (entry.type) {

@@ -136,4 +136,10 @@ describe('result', () => {
     expect(parseFormula('1 +')).toMatchObject({ ok: false, error: { code: 'invalid_formula' } });
     expect(parseFormula('')).toMatchObject({ ok: false });
   });
+
+  test('an input nested beyond the JavaScript stack is invalid_formula, not a RangeError', () => {
+    for (const text of [`${'-'.repeat(200_000)}1`, `${'not '.repeat(200_000)}1`]) {
+      expect(parseFormula(text)).toMatchObject({ ok: false, error: { code: 'invalid_formula' } });
+    }
+  });
 });

@@ -30,6 +30,10 @@ model Country {
   paymentProviderCountries PaymentProviderCountry[]
   paymentMethodCountries   PaymentMethodCountry[]
 
+  accountAccountTags AccountAccountTag[]
+  accountReports AccountReport[]
+  companyAccounts CompanyAccount[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -48,6 +52,8 @@ model CountryRegion {
 
   paymentTransactions PaymentTransaction[]
   snailmailLetters    SnailmailLetter[]
+
+  countryGroupRegions CountryGroupRegion[]
 
   @@unique([countryId, code])
 }
@@ -79,6 +85,20 @@ model Currency {
   paymentTransactions       PaymentTransaction[]
   paymentProviderCurrencies PaymentProviderCurrency[]
   paymentMethodCurrencies   PaymentMethodCurrency[]
+
+  accountAnalyticLines AccountAnalyticLine[]
+  accountAccounts AccountAccount[]
+  accountBankStatements AccountBankStatement[]
+  accountBankStatementLineCurrencies AccountBankStatementLine[] @relation("AccountBankStatementLine_currencyId")
+  accountBankStatementLineForeignCurrencies AccountBankStatementLine[] @relation("AccountBankStatementLine_foreignCurrencyId")
+  accountJournals AccountJournal[]
+  accountMoves AccountMove[]
+  accountMoveLineCompanyCurrencies AccountMoveLine[] @relation("AccountMoveLine_companyCurrencyId")
+  accountMoveLineCurrencies AccountMoveLine[] @relation("AccountMoveLine_currencyId")
+  accountPartialReconcileCreditCurrencies AccountPartialReconcile[] @relation("AccountPartialReconcile_creditCurrencyId")
+  accountPartialReconcileDebitCurrencies AccountPartialReconcile[] @relation("AccountPartialReconcile_debitCurrencyId")
+  accountPayments AccountPayment[]
+  accountCashRoundingCurrencies AccountCashRoundingCurrency[]
 }
 
 model CurrencyRate {
@@ -123,6 +143,8 @@ model CountryGroup {
   updatedAt  DateTime?                      @map("updated_at") @db.Timestamptz(6)
   countries  CountryGroupMember[]
   pricelists ProductPricelistCountryGroup[]
+
+  countryGroupRegions CountryGroupRegion[]
 }
 
 model CountryGroupMember {

@@ -1,0 +1,21 @@
+// Odoo relation table `account_invoice_transaction_rel` (transaction_id -> payment.transaction, invoice_id -> account.move).
+model AccountInvoiceTransaction {
+  invoiceId     BigInt             @map("invoice_id")
+  invoice       AccountMove        @relation(fields: [invoiceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  transactionId BigInt             @map("transaction_id")
+  transaction   PaymentTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([invoiceId, transactionId])
+  @@index([transactionId, invoiceId])
+}
+
+// Odoo relation table `payment_provider_product_pricelist_rel` (payment_provider_id -> payment.provider, product_pricelist_id -> product.pricelist).
+model PaymentProviderPricelist {
+  paymentProviderId  BigInt           @map("payment_provider_id")
+  paymentProvider    PaymentProvider  @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productPricelistId BigInt           @map("product_pricelist_id")
+  productPricelist   ProductPricelist @relation(fields: [productPricelistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([paymentProviderId, productPricelistId])
+  @@index([productPricelistId, paymentProviderId])
+}

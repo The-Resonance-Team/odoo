@@ -47,6 +47,7 @@ const AFTER = [
   't3_iap__iap_accounts',
   't3_microsoft_account__user_tokens',
   't4_mail__discuss_templates_aliases',
+  't5_analytic__analytic_accounting',
   't5_auth_signup__partner_signup_sidecar',
   't5_calendar__calendar_events',
   't5_data_recycle__recycle_rules',
@@ -73,8 +74,18 @@ const AFTER = [
   't7_payment__payment_core',
   't7_portal_rating__rating_sidecar',
   't7_sms_twilio__twilio_numbers',
+  't8_account__accounting',
   't8_base_automation__automation_rules',
   't8_spreadsheet_dashboard__dashboards',
+  't9_account_check_printing__check_sidecars',
+  't9_account_debit_note__debit_sidecars',
+  't9_account_edi__edi',
+  't9_account_edi_proxy_client__edi_proxy',
+  't9_account_edi_ubl_cii__ubl_sidecars',
+  't9_account_payment__payment_links',
+  't9_account_test__assert_test',
+  't9_product_email_template__template_sidecar',
+  't9_snailmail_account__invoice_sending',
 ] as const;
 
 async function withCleanup(

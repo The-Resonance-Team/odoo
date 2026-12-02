@@ -53,3 +53,4 @@ fails if the client is missing or stale.
 - [Kernel and platform (slice S1)](schema-kernel-platform-map.md)
 - [Communication platform (slice S2)](schema-communication-platform-map.md)
 - [Product catalog (slice S3)](schema-product-catalog-map.md)
+- [Accounting and analytic (slice S4)](schema-accounting-analytic-map.md)

@@ -48,6 +48,8 @@ model ProductPricelist {
   baseItems          ProductPricelistItem[]         @relation("BasePricelist")
   partnerAssignments PartnerProductPricelist[]
 
+  paymentProviderPricelists PaymentProviderPricelist[]
+
   @@index([currencyId])
   @@index([companyId])
 }

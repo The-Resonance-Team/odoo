@@ -150,7 +150,12 @@ storage for 104 more tables and 44 sidecar tables; see
 
 Slice S3 (product catalog: `uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product`) maps storage for
 4 more tables and 3 sidecar tables; the other S3 report rows are columns the catalog already stores under
-renamed names. See `packages/pkg-db/docs/schema-product-catalog-map.md`. Slices S4 to S10 are not mapped yet.
+renamed names. See `packages/pkg-db/docs/schema-product-catalog-map.md`.
+
+Slice S4 (accounting and analytic: `analytic`, `account` and 9 more addons) maps storage for 52 more tables and
+24 sidecar tables. The 11 tax-blocked tables, 4 FK-dependent join tables and the tier 10 addons (`account_peppol`,
+`account_payment_interco`) are not mapped. See `packages/pkg-db/docs/schema-accounting-analytic-map.md`.
+Slices S5 to S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

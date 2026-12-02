@@ -89,6 +89,28 @@ model Company {
 
   companyBarcodes CompanyBarcodes?
 
+  accountAnalyticAccounts AccountAnalyticAccount[]
+  accountAnalyticApplicabilities AccountAnalyticApplicability[]
+  accountAnalyticDistributionModels AccountAnalyticDistributionModel[]
+  accountAnalyticLines AccountAnalyticLine[]
+  accountBankStatements AccountBankStatement[]
+  accountBankStatementLines AccountBankStatementLine[]
+  accountCashRoundings AccountCashRounding[]
+  accountJournals AccountJournal[]
+  accountLockExceptions AccountLockException[]
+  accountMoves AccountMove[]
+  accountMoveLines AccountMoveLine[]
+  accountPartialReconciles AccountPartialReconcile[]
+  accountPayments AccountPayment[]
+  accountPaymentTerms AccountPaymentTerm[]
+  accountReconcileModels AccountReconcileModel[]
+  accountReconcileModelLines AccountReconcileModelLine[]
+  accountReportExternalValues AccountReportExternalValue[]
+  accountEdiProxyClientUsers AccountEdiProxyClientUser[]
+  accountAccountCompanies AccountAccountCompany[]
+  companyAccount CompanyAccount?
+  companyAccountCheckPrinting CompanyAccountCheckPrinting?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -196,6 +218,23 @@ model Partner {
   partnerCalendar                  PartnerCalendar?
   ratingRatingPortalRatings        RatingRatingPortalRating[]
 
+  accountAnalyticAccounts AccountAnalyticAccount[]
+  accountAnalyticDistributionModels AccountAnalyticDistributionModel[]
+  accountAnalyticLines AccountAnalyticLine[]
+  accountBankStatementLines AccountBankStatementLine[]
+  accountMoveCommercialPartners AccountMove[] @relation("AccountMove_commercialPartnerId")
+  accountMovePartners AccountMove[] @relation("AccountMove_partnerId")
+  accountMovePartnerShippings AccountMove[] @relation("AccountMove_partnerShippingId")
+  accountMoveLines AccountMoveLine[]
+  accountPaymentCommercialPartners AccountPayment[] @relation("AccountPayment_commercialPartnerId")
+  accountPaymentPartners AccountPayment[] @relation("AccountPayment_partnerId")
+  accountReconcileModels AccountReconcileModel[]
+  accountReconcileModelLines AccountReconcileModelLine[]
+  accountReconcileModelPartners AccountReconcileModelPartner[]
+  partnerAccount PartnerAccount?
+  partnerAccountEdiUblCii PartnerAccountEdiUblCii?
+  partnerSnailmailAccount PartnerSnailmailAccount?
+
   @@index([companyId])
   @@index([parentId])
   @@index([commercialPartnerId])
@@ -217,6 +256,9 @@ model PartnerCategory {
   createdAt  DateTime?               @map("created_at") @db.Timestamptz(6)
   updatedAt  DateTime?               @map("updated_at") @db.Timestamptz(6)
   partners   PartnerCategoryMember[]
+
+  accountAnalyticDistributionModels AccountAnalyticDistributionModel[]
+  accountCashRoundingPartnerCategories AccountCashRoundingPartnerCategory[]
 
   @@index([parentId])
   @@index([parentPath])

@@ -1595,6 +1595,28 @@ Covers the 4 S3 addons (`uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product
 | Tax-blocked tables | `product_taxes_rel`, `product_supplier_taxes_rel` belong to `account`. | Not in S3. | Left to S4 where the tax-config rule applies. |
 | Behavior | Barcode parsing, GS1 decoding, price computation, variant generation. | Storage only. | Not implemented. |
 
+### Port stack: slice S4, accounting and analytic (migrations `t5_analytic__*`, `t8_account__*`, nine `t9_*` sidecar and link migrations)
+
+Covers the 19 S4 addons; 11 of them get a model folder and migration. 69 tables arrive with the slice. Storage map: `schema-accounting-analytic-map.md`. Tests: `accounting-analytic-s4.integration.ts`, `accounting-analytic-s4-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s4/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| New tables | 69 reported missing: 5 analytic, 55 `account`, 3 `account_edi`, 1 `account_edi_proxy_client`, 2 `account_payment`, 2 `account_peppol`, 1 `account_test`. | 52 ported (34 with an `id`, 18 relation tables), plus 24 sidecars. | Implemented and tested (`accounting-analytic-s4.integration.ts`). |
+| Tax-blocked tables | `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` and 6 join tables. | Not created. | Blocked by `rule:prisma:no-runtime-statutory-config`, whose text was not found. Nothing guesses it. The test asserts the tables are absent. Status: blocked, rule scope unknown. |
+| FK-dependent join tables | `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel`. | Not created. | Each would hold a foreign key to a blocked table. Left with the blocked group. |
+| Columns that point at blocked tables | `account_move.fiscal_position_id`; `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id`, `tax_group_id`. | Not ported. | They arrive with the tax configuration. Moves and lines can be stored without tax links until then, which Odoo does not allow for invoices. |
+| Tier 10 addons | `account_peppol` (2 tables, 22 columns on existing tables), `account_payment_interco` (3 columns). | Deferred. | Migration directory names sort as text, and `t10_` sorts before `t1_`. Waiting for the tier-number decision. Status: deferred, not rejected. |
+| Renamed column | `account_report.filter_hide_0_lines`. | `AccountReport.filter_hide0_lines`. | Implemented. `tests/prisma-mapping.test.ts` requires the physical column to equal its snake_case of the Prisma field (same cause as S3 `gs1_separator_fnc_1`). The Odoo name is kept in `odoo-name-map.json` `fields`. |
+| Physical names | Odoo snake_case tables. | PascalCase tables from the Prisma model names (as in S1 to S3), snake_case columns. `odoo-name-map.json` maps both. | Implemented. |
+| Company-dependent columns | `company_dependent` fields (for example `res.partner.credit_limit`, `property_account_receivable_id`). | `jsonb` keyed by company id, as the live capture stores them, typed `Json` with no value CHECK. | Matches the capture. Whether the rewrite keeps this layout for later services is open. |
+| Selections | Closed selections of the S4 models. | 49 CHECKs on the closed ones. `account_check_printing_layout` and four company-dependent selections have no CHECK. | Implemented and tested for `move_type`, `state`, `display_type`, `engine`. The check-printing layout list has one value in the community tree and is extended elsewhere. |
+| Journal entry rules | `account.move.line` constraints `_check_credit_debit`, `_check_amount_currency_balance_sign`, `_check_accountable_required_fields`, `_check_non_accountable_fields_null`; `account_move_unique_name`; `account_payment_check_amount_not_negative`. | Copied as CHECKs and a partial unique index (`state = 'posted' AND name <> '/'`). | Implemented and tested. The two `l10n_latam_invoice_document` variants of the name index arrive with a later slice. |
+| Indexes | 19 declared indexes on moves, lines, payments, statements, lock exceptions. | Ported as Prisma indexes, partial predicates written the way PostgreSQL prints them (`= ANY (ARRAY[...])`). | Implemented. The `regexp_replace` expression index and 7 trigram indexes are not ported (no `pg_trgm`, no expression indexes in Prisma). |
+| Defaults | Column defaults and `required` flags set in Python. | No column defaults; nullability comes from the capture. | Same stance as the earlier slices. Unknown whether a service-less insert must work. |
+| ORM-only constraints | `@api.constrains` on moves, lines, journals, reports. | Not ported. | Not implemented; invalid combinations can be stored. |
+| Extension columns | `res_company` (63 columns), `res_partner` (20), `product_category`, `product_template`, `res_partner_bank`, `uom_uom`, `digest_digest`, `ir_act_report_xml`, `payment_transaction`. | Sidecars (ADR 0006), cascade from the owner. | Implemented and tested for the company sidecar. A missing sidecar row means "defaults". |
+| Behavior | Posting, sequence numbering, reconciliation, taxes, reports, EDI, payment flows. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

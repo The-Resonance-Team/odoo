@@ -14,6 +14,8 @@
 import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { isPriceIncluded } from './is-price-included';
+import { FormulaEvaluationError } from './formula/errors';
+import { prepareFormulas } from './formula-pass';
 import { batchTaxes, flattenTaxesAndSort } from './flatten-and-batch';
 import { hasNegativeFactor } from './repartition-lines';
 import { pythonSum } from './python-sum';
@@ -32,6 +34,8 @@ interface WorkingTax {
   readonly hasNegativeFactor: boolean;
   /** `reverse_charge_taxes_data[tax.id]['tax_amount']`. */
   reverseTaxAmount?: number;
+  /** The amount came from a formula as a Python `int` or `bool` (it matters only for the sign of zero). */
+  amountIsInt?: boolean;
   extraBaseForTax: number;
   extraBaseForBase: number;
   taxAmount?: number;
@@ -120,7 +124,11 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
     if (amount === undefined) return;
     current.taxAmount = roundPerLine ? floatRound(amount, { precisionRounding }) : amount;
     // The reverse-charge entry takes the negated amount after `round_per_line` rounding: 0.0 becomes -0.0.
-    if (current.hasNegativeFactor) current.reverseTaxAmount = -current.taxAmount;
+    // A formula's int stays an int under `round_globally`: `-0` of an int is `0`, not `-0.0`.
+    if (current.hasNegativeFactor) {
+      current.reverseTaxAmount =
+        !roundPerLine && current.amountIsInt && amount === 0 ? 0 : -current.taxAmount;
+    }
     propagate(tax);
   };
 
@@ -128,9 +136,17 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
     // Python `sum` in batch order, then `/ 100.0`.
     pythonSum(current.batch.map((member) => member.amount)) / 100.0;
 
-  // Fixed taxes first, in reverse order: `sign * quantity * amount`, left to right.
+  const evaluateFormula = prepareFormulas(sortedTaxes, input);
+
+  // Fixed taxes first, in reverse order: `sign * quantity * amount`, left to right. A `code` tax is
+  // evaluated here too (`_eval_tax_amount_fixed_amount` of `account_tax_python`), on `raw_base + extra_base_for_tax`.
   for (const tax of [...sortedTaxes].reverse()) {
-    evaluate(tax, (current) => {
+    evaluate(tax, (current, base) => {
+      if (current.tax.amountType === 'code') {
+        const result = evaluateFormula(current.tax, base);
+        current.amountIsInt = result?.isInt;
+        return result?.value;
+      }
       if (current.tax.amountType !== 'fixed') return undefined;
       const sign = input.priceUnit < 0.0 ? -1 : 1;
       return sign * input.quantity * current.tax.amount;
@@ -170,6 +186,10 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
   for (const tax of [...sortedTaxes].reverse()) {
     const current = data(tax);
     if (current.taxAmount === undefined) continue;
+    // A `code` tax that gave None sits in the batch of one that did not: Odoo's `taxes_data[...]['tax_amount']` is a KeyError.
+    if (current.batch.some((member) => data(member).taxAmount === undefined)) {
+      throw new FormulaEvaluationError('key_error', { key: 'tax_amount' });
+    }
     let totalTaxAmount = pythonSum(current.batch.map((member) => data(member).taxAmount!));
     // `total_tax_amount += sum(<reverse-charge amounts of the batch>)`: an empty sum is the int 0, which
     // turns -0 into +0.
@@ -189,6 +209,7 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
   // copy of the tax data taken before any amount exists, with the negated amount and the same base.
   const results: TaxDetailsTaxData[] = sortedTaxes.flatMap((tax) => {
     const current = data(tax);
+    if (current.taxAmount === undefined) return []; // a `code` tax that gave None: `'tax_amount' in tax_data`
     const entry: TaxDetailsTaxData = {
       tax,
       taxes: current.taxes!,

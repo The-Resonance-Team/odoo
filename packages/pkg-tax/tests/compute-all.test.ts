@@ -281,7 +281,7 @@ describe('unsupported scope throws clear errors', () => {
     );
   });
   test('an unknown amount type', () => {
-    const code = { ...tax(1, 'percent', 10), amountType: 'code' };
-    expect(() => computeAll({ ...base, taxes: [code as unknown as TaxInput] })).toThrow(/code/);
+    const code = { ...tax(1, 'percent', 10), amountType: 'bogus' };
+    expect(() => computeAll({ ...base, taxes: [code as unknown as TaxInput] })).toThrow(/bogus/);
   });
 });

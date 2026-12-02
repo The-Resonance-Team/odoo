@@ -28,8 +28,8 @@ export const accountingFiles = [
 export const aggregateFiles = ['aggregate.json'];
 // Version 6 files hold fiscal position cases, read by fpos-mapping-compare.ts and fpos-matching-compare.ts.
 export const fposFiles = ['fpos-mapping.json', 'fpos-matching.json'];
-// Version 7 files hold formula checks (account_tax_python), read by formula-compare.ts.
-export const formulaFiles = ['formula-check.json'];
+// Version 7 and 8 files hold formula checks and evaluations (account_tax_python), read by formula-compare.ts and formula-eval-compare.ts.
+export const formulaFiles = ['formula-check.json', 'formula-eval.json'];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>

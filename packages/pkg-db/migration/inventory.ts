@@ -45,13 +45,31 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   '20261129040000_wide_migration_keys',
   '20261129050000_res_currency_identity',
   '20261129060000_res_partner_identity',
+  't0_base__kernel_registry_support',
+  't1_base_sparse_field__field_serialization',
+  't1_populate__populate_jobs',
+  't1_printer__printers',
+  't1_web__user_settings_embedded_actions',
+  't2_auth_totp__totp_devices',
+  't2_base_address_extended__cities_address_parts',
+  't2_base_import__import_mapping',
+  't2_bus__bus_message',
+  't2_onboarding__onboarding',
+  't2_web_tour__tours',
+  't3_auth_ldap__company_ldap',
+  't3_auth_passkey__passkey_keys',
+  't3_base_geolocalize__geolocalization',
+  't3_certificate__certificates',
+  't3_html_editor__attachment_original',
+  't3_iap__iap_accounts',
+  't3_microsoft_account__user_tokens',
 ] as const);
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 42;
-const HISTORY_CHECKSUM = 'fbc8480235928e8f0ff4ae88672392fb0ac06ff2727a15f1937d06ef3bf18d8d';
+const HISTORY_COUNT = 60;
+const HISTORY_CHECKSUM = '65c26cada11546c2fe889fb40ff98bc932c29ecf745d923c9c9a03b54188ff55';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

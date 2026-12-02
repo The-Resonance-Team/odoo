@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Recapture the pkg-tax differential vectors from a disposable Odoo 20 (not run in CI).
 #
-#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, repartition, reverse-charge, tags, cash-basis, aggregate, fpos-mapping, fpos-matching, or all;
+#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, repartition, reverse-charge, tags, cash-basis, aggregate, fpos-mapping, fpos-matching, formula-check, or all;
 #                                                   # writes packages/pkg-tax/tests/vectors/<scope>.json; then run `bun fmt`
 #
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository or its worktree parent).
 # Deterministic inputs: Odoo commit, PostgreSQL image digest and Python base digest are pinned below; the
 # Dockerfile pins apt (dated snapshot plus versions) and pip (pip-constraints.txt). See scripts/README.md for limits.
-# Only module `account`, empty database, no demo data. Refuses to run if the checkout is not at the
+# Only module `account` (`account` and `account_tax_python` in a second database for the formula-* scopes), empty database, no demo data. Refuses to run if the checkout is not at the
 # recorded commit. The database password is random per run and never written anywhere.
 set -euo pipefail
 
@@ -18,7 +18,7 @@ CASES=${CASES:-200}
 
 # Scope -> default seed (SEED overrides it) and the scripts piped to `odoo-bin shell`.
 # Each seed is fixed once and written to the vector header; do not change it to make a result pass.
-SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding repartition reverse-charge tags cash-basis aggregate fpos-mapping fpos-matching)
+SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding repartition reverse-charge tags cash-basis aggregate fpos-mapping fpos-matching formula-check)
 scope_seed() {
   case "$1" in
     tracer) echo 20260101 ;;
@@ -36,6 +36,14 @@ scope_seed() {
     aggregate) echo 20260179 ;;
     fpos-mapping) echo 20260180 ;;
     fpos-matching) echo 20260181 ;;
+    formula-check) echo 20260182 ;;
+  esac
+}
+# Scope -> database. The formula scopes need `account_tax_python`; the others keep the account-only database.
+scope_db() {
+  case "$1" in
+    formula-*) echo capture_formula ;;
+    *) echo capture ;;
   esac
 }
 scope_scripts() {
@@ -46,6 +54,7 @@ scope_scripts() {
     aggregate) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-accounting-common.py capture-aggregate.py" ;;
     fpos-mapping) echo "capture-fpos-common.py capture-fpos-mapping.py" ;;
     fpos-matching) echo "capture-fpos-common.py capture-fpos-matching-base.py capture-fpos-matching.py" ;;
+    formula-check) echo "capture-formula-common.py capture-formula-check.py" ;;
     repartition | reverse-charge | tags | cash-basis) echo "capture-common.py capture-accounting-common.py capture-$1.py" ;;
     *) echo "capture-common.py capture-$1.py" ;;
   esac
@@ -73,7 +82,6 @@ ODOO_OLD=$(cd "$ODOO_OLD" && pwd)
 RUN_ID=$$
 NET=pkg-tax-capture-net-$RUN_ID
 PG=pkg-tax-capture-pg-$RUN_ID
-DB=capture
 
 actual=$(git -C "$ODOO_OLD" rev-parse HEAD)
 if [ "$actual" != "$ODOO_COMMIT" ]; then
@@ -116,11 +124,19 @@ sleep 3
 
 ODOO_RUN=(docker run --rm -i --network "$NET" -v "$ODOO_OLD":/odoo:ro
   -e PYTHONDONTWRITEBYTECODE=1 -e HOME=/tmp --user "$(id -u):$(id -g)")
-ODOO_ARGS=(--db_host="$PG" --db_user=odoo --db_password="$PGPW" -d "$DB" --data-dir=/tmp/odoo-data)
+ODOO_ARGS=(--db_host="$PG" --db_user=odoo --db_password="$PGPW" --data-dir=/tmp/odoo-data)
 
-# 1. Install `account` in an empty database, no demo data.
-"${ODOO_RUN[@]}" "$IMAGE_TAG" python /odoo/odoo-bin "${ODOO_ARGS[@]}" \
-  --without-demo=True --stop-after-init --log-level=warn -i account
+# 1. Install `account` in an empty database, no demo data (and `account,account_tax_python` in a second one
+# when a formula scope is requested). A database is only created when one of the requested scopes uses it.
+for db in capture capture_formula; do
+  modules=account
+  [ "$db" = capture_formula ] && modules=account,account_tax_python
+  uses=0
+  for scope in "${SCOPES[@]}"; do [ "$(scope_db "$scope")" = "$db" ] && uses=1; done
+  [ "$uses" = 1 ] || continue
+  "${ODOO_RUN[@]}" "$IMAGE_TAG" python /odoo/odoo-bin "${ODOO_ARGS[@]}" -d "$db" \
+    --without-demo=True --stop-after-init --log-level=warn -i "$modules"
+done
 
 # 2. Run each scope inside `odoo-bin shell` against the same database (each scope rolls back); the JSON
 # document goes to stdout, logs to stderr.
@@ -132,7 +148,7 @@ for scope in "${SCOPES[@]}"; do
       "$ODOO_COMMIT" "$IMAGE_ID" "$INPUTS_SHA" "$PY_BASE_DIGEST" "${PG_IMAGE#postgres@}" "$seed" "$CASES")"
     for script in $(scope_scripts "$scope"); do cat "$HERE/$script"; done
   } | "${ODOO_RUN[@]}" "$IMAGE_TAG" \
-    python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" --log-level=warn > "$OUT_DIR/$scope.json.tmp"
+    python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" -d "$(scope_db "$scope")" --log-level=warn > "$OUT_DIR/$scope.json.tmp"
   mv "$OUT_DIR/$scope.json.tmp" "$OUT_DIR/$scope.json"
   echo "wrote $OUT_DIR/$scope.json (seed $seed, image inputs $INPUTS_SHA)"
 done

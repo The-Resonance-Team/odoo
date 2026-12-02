@@ -1,0 +1,7598 @@
+{
+  "cases": [
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max(quantity * price_unit * 0.21, quantity * 4.17)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "max(quantity * price_unit * 0.21, quantity * 4.17)"
+        },
+        "normalized": "max(quantity * price_unit * 0.21, quantity * 4.17)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "max(quantity * price_unit * 0.21, quantity * 4.17)",
+      "id": "pinned_001",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "max(quantity * price_unit * 0.21, quantity * 4.17)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume'] * quantity * 0.35",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume'] * quantity * 0.35"
+        },
+        "normalized": "product['volume'] * quantity * 0.35",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.volume * quantity * 0.35",
+      "id": "pinned_002",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume'] * quantity * 0.35",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume'] > 100 and 10 or 5",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume'] > 100 and 10 or 5"
+        },
+        "normalized": "product['volume'] > 100 and 10 or 5",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[\"volume\"] > 100 and 10 or 5",
+      "id": "pinned_003",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume'] > 100 and 10 or 5",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume'] > 100 and 10 or 5",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume'] > 100 and 10 or 5"
+        },
+        "normalized": "product['volume'] > 100 and 10 or 5",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product['volume'] > 100 and 10 or 5",
+      "id": "pinned_004",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume'] > 100 and 10 or 5",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume'] > 100 and 5 or None",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume'] > 100 and 5 or None"
+        },
+        "normalized": "product['volume'] > 100 and 5 or None",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.volume > 100 and 5 or None",
+      "id": "pinned_005",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume'] > 100 and 5 or None",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "(product['volume'] or 5.0) and 0.0 or 10.0",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "(product['volume'] or 5.0) and 0.0 or 10.0"
+        },
+        "normalized": "(product['volume'] or 5.0) and 0.0 or 10.0",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(product.volume or 5.0) and 0.0 or 10.0",
+      "id": "pinned_006",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "(product['volume'] or 5.0) and 0.0 or 10.0",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max(product['volume'], 5.0) + 0.0 + -0.0",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "max(product['volume'], 5.0) + 0.0 + -0.0"
+        },
+        "normalized": "max(product['volume'], 5.0) + 0.0 + -0.0",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "max(product.volume, 5.0) + 0.0 + -.0",
+      "id": "pinned_007",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "max(product['volume'], 5.0) + 0.0 + -0.0",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max(product['volume'], 5.0) + base * 0.05 and None",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "max(product['volume'], 5.0) + base * 0.05 and None"
+        },
+        "normalized": "max(product['volume'], 5.0) + base * 0.05 and None",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(max(product.volume, 5.0) + base * 0.05) and None",
+      "id": "pinned_008",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "max(product['volume'], 5.0) + base * 0.05 and None",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(max(price_unit, quantity), base) * 0.1 + (5 < product['volume'] < 10 and 1.0 or 0.0)",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "min(max(price_unit, quantity), base) * 0.1 + (5 < product['volume'] < 10 and 1.0 or 0.0)"
+        },
+        "normalized": "min(max(price_unit, quantity), base) * 0.1 + (5 < product['volume'] < 10 and 1.0 or 0.0)",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(max(price_unit, quantity), base) * 0.10 + (5 < product['volume'] < 10 and 1.0 or 0.0)",
+      "id": "pinned_009",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "min(max(price_unit, quantity), base) * 0.1 + (5 < product['volume'] < 10 and 1.0 or 0.0)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "uom['relative_factor']",
+          "productFields": [],
+          "productUomFields": ["relative_factor"],
+          "pyFormula": "uom['relative_factor']"
+        },
+        "normalized": "uom['relative_factor']",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": ["relative_factor"]
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "uom.relative_factor",
+      "id": "pinned_010",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["relative_factor"]
+        },
+        "normalized": "uom['relative_factor']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "product_tmpl_id"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.product_tmpl_id",
+      "id": "pinned_011",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["product_tmpl_id"],
+          "uom.uom": []
+        },
+        "normalized": "product['product_tmpl_id']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "sudo"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product.sudo()",
+      "id": "pinned_012",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["sudo"],
+          "uom.uom": []
+        },
+        "normalized": "product['sudo']()",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "tuple(1, 2, 3)",
+      "id": "pinned_013",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "tuple(1, 2, 3)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "set(1, 2, 3)",
+      "id": "pinned_014",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "set(1, 2, 3)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[1, 2, 3]",
+      "id": "pinned_015",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "[1, 2, 3]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1,",
+      "id": "pinned_016",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(1,)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Set"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Set"
+          }
+        },
+        "ok": false
+      },
+      "formula": "{1, 2}",
+      "id": "pinned_017",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "{1, 2}",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Dict"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Dict"
+          }
+        },
+        "ok": false
+      },
+      "formula": "{1: 2}",
+      "id": "pinned_018",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "{1: 2}",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "GeneratorExp"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "GeneratorExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(i for _ in product)",
+      "id": "pinned_019",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(i for _ in product)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\"test\"",
+      "id": "pinned_020",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "'test'",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[min(\"volume\", \"price\")]",
+      "id": "pinned_021",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[min('volume', 'price')]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product()",
+      "id": "pinned_022",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product()",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[0]",
+      "id": "pinned_023",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[0]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[:10]",
+      "id": "pinned_024",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[:10]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "field_that_does_not_exist"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[\"field_that_does_not_exist\"]",
+      "id": "pinned_025",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["field_that_does_not_exist"],
+          "uom.uom": []
+        },
+        "normalized": "product['field_that_does_not_exist']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "field_that_does_not_exist"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.field_that_does_not_exist",
+      "id": "pinned_026",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["field_that_does_not_exist"],
+          "uom.uom": []
+        },
+        "normalized": "product['field_that_does_not_exist']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "ids"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.ids",
+      "id": "pinned_027",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["ids"],
+          "uom.uom": []
+        },
+        "normalized": "product['ids']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "_fields"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product._fields",
+      "id": "pinned_028",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["_fields"],
+          "uom.uom": []
+        },
+        "normalized": "product['_fields']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "env"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.env.cr",
+      "id": "pinned_029",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["env"],
+          "uom.uom": []
+        },
+        "normalized": "product['env'].cr",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "range(1, 10)",
+      "id": "pinned_030",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "range(1, 10)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "shall"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "((10_000 / product.__dunders__) * (product['shall'] - product[\"n0t\"] + ((product._pass)))) -.01",
+      "id": "pinned_031",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["__dunders__", "_pass", "n0t", "shall"],
+          "uom.uom": []
+        },
+        "normalized": "10000 / product['__dunders__'] * (product['shall'] - product['n0t'] + product['_pass']) - 0.01",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "sandwich"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "-bob[eats(product . sandwich)] + +product. \\\nwith_fries_inside and product['IS_THE_WAY']",
+      "id": "pinned_032",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["IS_THE_WAY", "sandwich", "with_fries_inside"],
+          "uom.uom": []
+        },
+        "normalized": "-bob[eats(product['sandwich'])] + +product['with_fries_inside'] and product['IS_THE_WAY']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "with some"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(product.help_youself, product['with some']) if product[None] else product.tarte_al_djote['grault']",
+      "id": "pinned_033",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["help_youself", "tarte_al_djote", "with some"],
+          "uom.uom": []
+        },
+        "normalized": "(product['help_youself'], product['with some']) if product[None] else product['tarte_al_djote']['grault']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "field"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.field",
+      "id": "pinned_034",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["field"],
+          "uom.uom": []
+        },
+        "normalized": "product['field']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "isinstance"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "isinstance"
+          }
+        },
+        "ok": false
+      },
+      "formula": "isinstance",
+      "id": "pinned_035",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "isinstance",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "env"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.env",
+      "id": "pinned_036",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["env"],
+          "uom.uom": []
+        },
+        "normalized": "product['env']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(None for _ in ()).gi_frame.f_builtins['__import__']",
+      "id": "pinned_037",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(None for _ in ()).gi_frame.f_builtins['__import__']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product,",
+      "id": "pinned_038",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(product,)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "formula": "min(1, 2),",
+      "id": "pinned_039",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(min(1, 2),)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "formula": "()",
+      "id": "pinned_040",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "()",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Dict"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Dict"
+          }
+        },
+        "ok": false
+      },
+      "formula": "{}",
+      "id": "pinned_041",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "{}",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[]",
+      "id": "pinned_042",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "[]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Dict"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Dict"
+          }
+        },
+        "ok": false
+      },
+      "formula": "{1: product}",
+      "id": "pinned_043",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "{1: product}",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[product]",
+      "id": "pinned_044",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "[product]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "GeneratorExp"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "GeneratorExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(None for _ in product)",
+      "id": "pinned_045",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(None for _ in product)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[None]",
+      "id": "pinned_046",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[None]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[1]",
+      "id": "pinned_047",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[1]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[:]",
+      "id": "pinned_048",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[:]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "not_product['field']",
+      "id": "pinned_049",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not_product['field']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "a_callable"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product['a_callable']()",
+      "id": "pinned_050",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["a_callable"],
+          "uom.uom": []
+        },
+        "normalized": "product['a_callable']()",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(min or max)(1, 2)",
+      "id": "pinned_051",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(min or max)(1, 2)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_function",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "isinstance(1, ())",
+      "id": "pinned_052",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "isinstance(1, ())",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "a"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "a"
+          }
+        },
+        "ok": false
+      },
+      "formula": "a",
+      "id": "pinned_053",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "a",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "__builtins__"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "__builtins__"
+          }
+        },
+        "ok": false
+      },
+      "formula": "__builtins__",
+      "id": "pinned_054",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "__builtins__",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Pow"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Pow"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 ** 2",
+      "id": "pinned_055",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 ** 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "FloorDiv"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "FloorDiv"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 // 2",
+      "id": "pinned_056",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 // 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Mod"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Mod"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 % 2",
+      "id": "pinned_057",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 % 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "MatMult"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "MatMult"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 @ 2",
+      "id": "pinned_058",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 @ 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "LShift"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "LShift"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 << 2",
+      "id": "pinned_059",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 << 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "RShift"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "RShift"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 >> 2",
+      "id": "pinned_060",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 >> 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitOr"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitOr"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 | 2",
+      "id": "pinned_061",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 | 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitAnd"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitAnd"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 & 2",
+      "id": "pinned_062",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 & 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitXor"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitXor"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 ^ 2",
+      "id": "pinned_063",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 ^ 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Invert"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Invert"
+          }
+        },
+        "ok": false
+      },
+      "formula": "~1",
+      "id": "pinned_064",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "~1",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "formula": "not 1",
+      "id": "pinned_065",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not 1",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Eq"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Eq"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 == 2",
+      "id": "pinned_066",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 == 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "NotEq"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "NotEq"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 != 2",
+      "id": "pinned_067",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 != 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "In"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "In"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 in product",
+      "id": "pinned_068",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 in product",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "NotIn"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "NotIn"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 not in product",
+      "id": "pinned_069",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 not in product",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Is"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Is"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 is 2",
+      "id": "pinned_070",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 is 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IsNot"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IsNot"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 is not 2",
+      "id": "pinned_071",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 is not 2",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Mod"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Mod"
+          }
+        },
+        "ok": false
+      },
+      "formula": "price_unit % quantity",
+      "id": "pinned_072",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "price_unit % quantity",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Mod"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Mod"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 % x",
+      "id": "pinned_073",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 % x",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Lambda"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Lambda"
+          }
+        },
+        "ok": false
+      },
+      "formula": "lambda: 1",
+      "id": "pinned_074",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "lambda: 1",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "x := 1",
+      "id": "pinned_075",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "NamedExpr"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "NamedExpr"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(x := 1)",
+      "id": "pinned_076",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(x := 1)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "JoinedStr"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "JoinedStr"
+          }
+        },
+        "ok": false
+      },
+      "formula": "f\"{1}\"",
+      "id": "pinned_077",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "f'{1}'",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "JoinedStr"
+          }
+        },
+        "ok": false
+      },
+      "formula": "f'{product.x}'",
+      "id": "pinned_078",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["x"],
+          "uom.uom": []
+        },
+        "normalized": "f\"{product['x']}\"",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "b\"x\"",
+      "id": "pinned_079",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "b'x'",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1j",
+      "id": "pinned_080",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1j",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1e3j",
+      "id": "pinned_081",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1000j",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "...",
+      "id": "pinned_082",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "...",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "min"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "min"
+          }
+        },
+        "ok": false
+      },
+      "formula": "min",
+      "id": "pinned_083",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "max"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "max"
+          }
+        },
+        "ok": false
+      },
+      "formula": "max",
+      "id": "pinned_084",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "max",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Starred"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Starred"
+          }
+        },
+        "ok": false
+      },
+      "formula": "min(1, *product)",
+      "id": "pinned_085",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1, *product)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(1, key=2)",
+      "id": "pinned_086",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1, key=2)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(key=2, x=3)",
+      "id": "pinned_087",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(key=2, x=3)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max()",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "max()"
+        },
+        "normalized": "max()",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "max()",
+      "id": "pinned_088",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "max()",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.x.y",
+      "id": "pinned_089",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["x"],
+          "uom.uom": []
+        },
+        "normalized": "product['x'].y",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product[\"x\"].y",
+      "id": "pinned_090",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["x"],
+          "uom.uom": []
+        },
+        "normalized": "product['x'].y",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(1).real",
+      "id": "pinned_091",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 .real",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": "price_unit if quantity else base",
+      "id": "pinned_092",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "price_unit if quantity else base",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Await"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Await"
+          }
+        },
+        "ok": false
+      },
+      "formula": "await quantity",
+      "id": "pinned_093",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "await quantity",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Yield"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Yield"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(yield)",
+      "id": "pinned_094",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(yield)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "x[1:2]",
+      "id": "pinned_095",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "x[1:2]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[1:2]",
+      "id": "pinned_096",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "product[1:2]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "0.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "0.0"
+        },
+        "normalized": "0.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "",
+      "id": "pinned_097",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": " ",
+      "id": "pinned_098",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1 + 2",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1 + 2"
+        },
+        "normalized": "1 + 2",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "  1 + 2  ",
+      "id": "pinned_099",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1"
+        },
+        "normalized": "1",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\t1\n",
+      "id": "pinned_100",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "(1 + 2) * 3",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "(1 + 2) * 3"
+        },
+        "normalized": "(1 + 2) * 3",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "(1 + 2) * 3",
+      "id": "pinned_101",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(1 + 2) * 3",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1 - (2 - 3)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1 - (2 - 3)"
+        },
+        "normalized": "1 - (2 - 3)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1 - (2 - 3)",
+      "id": "pinned_102",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 - (2 - 3)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "2 / (3 * 4)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "2 / (3 * 4)"
+        },
+        "normalized": "2 / (3 * 4)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "2 / (3 * 4)",
+      "id": "pinned_103",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "2 / (3 * 4)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "a"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "a"
+          }
+        },
+        "ok": false
+      },
+      "formula": "a / b * (c - d)",
+      "id": "pinned_104",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "a / b * (c - d)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "--1",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "--1"
+        },
+        "normalized": "--1",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "-(-1)",
+      "id": "pinned_105",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "--1",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "--1",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "--1"
+        },
+        "normalized": "--1",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "--1",
+      "id": "pinned_106",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "--1",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "+-+1",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "+-+1"
+        },
+        "normalized": "+-+1",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "+-+1",
+      "id": "pinned_107",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "+-+1",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "--0.5",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "--0.5"
+        },
+        "normalized": "--0.5",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "- -.5",
+      "id": "pinned_108",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "--0.5",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1e309",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1e309"
+        },
+        "normalized": "1e309",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1e999",
+      "id": "pinned_109",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1e309",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1e+16",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1e+16"
+        },
+        "normalized": "1e+16",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1e16",
+      "id": "pinned_110",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1e+16",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1e-05",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1e-05"
+        },
+        "normalized": "1e-05",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1e-5",
+      "id": "pinned_111",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1e-05",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1.5e+300 * 10000000000.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1.5e+300 * 10000000000.0"
+        },
+        "normalized": "1.5e+300 * 10000000000.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1.5e300 * 1e10",
+      "id": "pinned_112",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1.5e+300 * 10000000000.0",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "31 + 7 + 3",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "31 + 7 + 3"
+        },
+        "normalized": "31 + 7 + 3",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "0x1F + 0o7 + 0b11",
+      "id": "pinned_113",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "31 + 7 + 3",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1000000",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1000000"
+        },
+        "normalized": "1000000",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1_000_000",
+      "id": "pinned_114",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1000000",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "100.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "100.0"
+        },
+        "normalized": "100.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "100.0",
+      "id": "pinned_115",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "100.0",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "0.5",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "0.5"
+        },
+        "normalized": "0.5",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": ".5",
+      "id": "pinned_116",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "0.5",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "5.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "5.0"
+        },
+        "normalized": "5.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "5.",
+      "id": "pinned_117",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "5.0",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "it's"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product['it\\'s']",
+      "id": "pinned_118",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["it's"],
+          "uom.uom": []
+        },
+        "normalized": "product[\"it's\"]",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "a\"b"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[\"a\\\"b\"]",
+      "id": "pinned_119",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["a\"b"],
+          "uom.uom": []
+        },
+        "normalized": "product['a\"b']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "\u00e9"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product['\u00e9']",
+      "id": "pinned_120",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["\u00e9"],
+          "uom.uom": []
+        },
+        "normalized": "product['\u00e9']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "A"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product['\\u0041']",
+      "id": "pinned_121",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["A"],
+          "uom.uom": []
+        },
+        "normalized": "product['A']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "\\d"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[r'\\d']",
+      "id": "pinned_122",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["\\d"],
+          "uom.uom": []
+        },
+        "normalized": "product['\\\\d']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "ab"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product['a' 'b']",
+      "id": "pinned_123",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["ab"],
+          "uom.uom": []
+        },
+        "normalized": "product['ab']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[u'x']",
+      "id": "pinned_124",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["x"],
+          "uom.uom": []
+        },
+        "normalized": "product[u'x']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[ 'x' ]",
+      "id": "pinned_125",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["x"],
+          "uom.uom": []
+        },
+        "normalized": "product['x']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume']",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume']"
+        },
+        "normalized": "product['volume']",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product . volume",
+      "id": "pinned_126",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product.\nvolume",
+      "id": "pinned_127",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume']",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume']"
+        },
+        "normalized": "product['volume']",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(product.volume)",
+      "id": "pinned_128",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume']",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume']"
+        },
+        "normalized": "product['volume']",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "((product)).volume",
+      "id": "pinned_129",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(1, 2) and max(3, 4) or 5",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(1, 2) and max(3, 4) or 5"
+        },
+        "normalized": "min(1, 2) and max(3, 4) or 5",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(1, 2) and max(3, 4) or 5",
+      "id": "pinned_130",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1, 2) and max(3, 4) or 5",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "formula": "not quantity",
+      "id": "pinned_131",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not quantity",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1 < 2 < 3",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1 < 2 < 3"
+        },
+        "normalized": "1 < 2 < 3",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1 < 2 < 3",
+      "id": "pinned_132",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 < 2 < 3",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": "1 if 2 else 3 if 4 else 5",
+      "id": "pinned_133",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 if 2 else 3 if 4 else 5",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1 and 2 and 3",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1 and 2 and 3"
+        },
+        "normalized": "1 and 2 and 3",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1 and 2 and 3",
+      "id": "pinned_134",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 and 2 and 3",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1 or 2 or 3",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1 or 2 or 3"
+        },
+        "normalized": "1 or 2 or 3",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1 or 2 or 3",
+      "id": "pinned_135",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 or 2 or 3",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "(1 or 2) and 3",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "(1 or 2) and 3"
+        },
+        "normalized": "(1 or 2) and 3",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "(1 or 2) and 3",
+      "id": "pinned_136",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(1 or 2) and 3",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "1 or (2 and 3)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "1 or (2 and 3)"
+        },
+        "normalized": "1 or (2 and 3)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1 or (2 and 3)",
+      "id": "pinned_137",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "1 or (2 and 3)",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "quantity.real",
+      "id": "pinned_138",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "quantity['real']",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "uom.factor.x",
+      "id": "pinned_139",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["factor"]
+        },
+        "normalized": "uom['factor'].x",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "9007199254740993",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "9007199254740993"
+        },
+        "normalized": "9007199254740993",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "9007199254740993",
+      "id": "pinned_140",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "9007199254740993",
+        "ok": true
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1__0",
+      "id": "pinned_141",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "0x",
+      "id": "pinned_142",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "01",
+      "id": "pinned_143",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "pinned"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "formula": "not 1j\n",
+      "id": "corpus_001",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not 1j",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[(foo.bar or 00.5) and 1_0_0 or 0x10]",
+      "id": "corpus_002",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "[(foo['bar'] or 0.5) and 100 or 16]",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "0b2 and 1.5J or 1_0e1_0 \\ \n",
+      "id": "corpus_003",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(\nmax(123456789012345678901234567890, key=1_0_0)\n)",
+      "id": "corpus_004",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "max(123456789012345678901234567890, key=100)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(1, 1.5J,)",
+      "id": "corpus_005",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1, 1.5j)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "sudo"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\t00.5 /  product.sudo",
+      "id": "corpus_006",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "__dunders__"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.__dunders__ in 0x10",
+      "id": "corpus_007",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["__dunders__"],
+          "uom.uom": []
+        },
+        "normalized": "product['__dunders__'] in 16",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1j and 0xg or 1e3j",
+      "id": "corpus_008",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "quantity * 1.5J + base",
+      "id": "corpus_009",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "quantity * 1.5j + base",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "formula": "not 0XfF",
+      "id": "corpus_010",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not 255",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1_ / uom.relative_factor",
+      "id": "corpus_011",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(1000.0, 1000.0)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(1000.0, 1000.0)"
+        },
+        "normalized": "min(1000.0, 1000.0)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(1e+3, 1E3)",
+      "id": "corpus_012",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1000.0, 1000.0)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min1.e, 00,)",
+      "id": "corpus_013",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "+-1e309",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "+-1e309"
+        },
+        "normalized": "+-1e309",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "+-1e999",
+      "id": "corpus_014",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "+-1e309",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "_1"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\tmin(max(price_unit, 1e+3), base) * _1",
+      "id": "corpus_015",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "uom.relative_factor[\"weight\"]",
+      "id": "corpus_016",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["relative_factor"]
+        },
+        "normalized": "uom['relative_factor']['weight']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\ufeffmin(max(price_unit, 0.0), base) * 5.e3",
+      "id": "corpus_017",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1e3j if product.list_price else 0x1j",
+      "id": "corpus_018",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": ".5 if product . weight else 1_0e1_0",
+      "id": "corpus_019",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["weight"],
+          "uom.uom": []
+        },
+        "normalized": "0.5 if product['weight'] else 100000000000.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "price__unit"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "unknown_identifier",
+          "params": {
+            "name": "price__unit"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(min(max(price__unit, 1e+3), base) * 5.\n)",
+      "id": "corpus_020",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(max(price__unit, 1000.0), base) * 5.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "formula": "not 1e-3",
+      "id": "corpus_021",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not 0.001",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product . weight and 1__0 or 0b1\r",
+      "id": "corpus_022",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(max(price_unit, 1.5_5), base) * 01",
+      "id": "corpus_023",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(1.5_5, key=1.0_)",
+      "id": "corpus_024",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "+-+1000.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "+-+1000.0"
+        },
+        "normalized": "+-+1000.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "+-+1e3",
+      "id": "corpus_025",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "+-+1000.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1_ % product.volume.x",
+      "id": "corpus_026",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min[0XfF, 1E3,)",
+      "id": "corpus_027",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "- -0x",
+      "id": "corpus_028",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(15)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(15)"
+        },
+        "normalized": "min(15)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(0x_f)",
+      "id": "corpus_029",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(15)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(1__ == 0.0) >> 00",
+      "id": "corpus_030",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "quantity * 255 + base",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "quantity * 255 + base"
+        },
+        "normalized": "quantity * 255 + base",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "quantity * 0XfF + base",
+      "id": "corpus_031",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "quantity * 255 + base",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "- -1e3j",
+      "id": "corpus_032",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "--1000j",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "0.5 < 1000 < 100",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "0.5 < 1000 < 100"
+        },
+        "normalized": "0.5 < 1000 < 100",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "00.5 < 1_000 < 100",
+      "id": "corpus_033",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "0.5 < 1000 < 100",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "A"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "RShift"
+          }
+        },
+        "ok": false
+      },
+      "formula": "uom['\\u0041'] >> 1e3j #\n",
+      "id": "corpus_034",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["A"]
+        },
+        "normalized": "uom['A'] >> 1000j",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "p rice_unit - 1e-3 ",
+      "id": "corpus_035",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1e-3 if product . weight else 01",
+      "id": "corpus_036",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['weight'] - 1000.0",
+          "productFields": ["weight"],
+          "productUomFields": [],
+          "pyFormula": "product['weight'] - 1000.0"
+        },
+        "normalized": "product['weight'] - 1000.0",
+        "ok": true,
+        "productFields": ["weight"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product[\"weight\"] - 1e+3",
+      "id": "corpus_037",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["weight"],
+          "uom.uom": []
+        },
+        "normalized": "product['weight'] - 1000.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "_x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product._x['list_price']",
+      "id": "corpus_038",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["_x"],
+          "uom.uom": []
+        },
+        "normalized": "product['_x']['list_price']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(1e3j, 1e3,)",
+      "id": "corpus_039",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1000j, 1000.0)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(-2.5,)_",
+      "id": "corpus_040",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product[r'x'] <> 1_0_0",
+      "id": "corpus_041",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(00 >= 1.5J) in 0",
+      "id": "corpus_042",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(0 >= 1.5j) in 0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitXor"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "BitXor"
+          }
+        },
+        "ok": false
+      },
+      "formula": "0_0 ^ \uff50roduct.weight",
+      "id": "corpus_043",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["weight"],
+          "uom.uom": []
+        },
+        "normalized": "0 ^ product['weight']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "LShift"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "LShift"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(0.0 <= 2.5) << 0.1",
+      "id": "corpus_044",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(0.0 <= 2.5) << 0.1",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "5.0 / product['volume']",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "5.0 / product['volume']"
+        },
+        "normalized": "5.0 / product['volume']",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "5. / product.volume",
+      "id": "corpus_045",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "5.0 / product['volume']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(max(price_unit, 0.1), base) * 5.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(max(price_unit, 0.1), base) * 5.0"
+        },
+        "normalized": "min(max(price_unit, 0.1), base) * 5.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(max(price_unit, 0.1), base) * 5.",
+      "id": "corpus_046",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(max(price_unit, 0.1), base) * 5.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "ab"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "product['a' 'b']",
+      "id": "corpus_047",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["ab"],
+          "uom.uom": []
+        },
+        "normalized": "product['ab']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "foo.bar >= 0",
+      "id": "corpus_048",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "foo['bar'] >= 0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "100000000000.0 > 1000.0 - 16",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "100000000000.0 > 1000.0 - 16"
+        },
+        "normalized": "100000000000.0 > 1000.0 - 16",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "1_0e1_0> 1E3 - 0x10",
+      "id": "corpus_049",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "100000000000.0 > 1000.0 - 16",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1e+3 < 0xg < 0.0",
+      "id": "corpus_050",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "quantity * 0.0 + base",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "quantity * 0.0 + base"
+        },
+        "normalized": "quantity * 0.0 + base",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": " quantity * 0.0 + base",
+      "id": "corpus_051",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "0xg is product.sudo \\ \n",
+      "id": "corpus_052",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "- -0xg  # c",
+      "id": "corpus_053",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(100 @ 0x1j) // 10",
+      "id": "corpus_054",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product['\\d']_",
+      "id": "corpus_055",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "-1e-3 \\ \n",
+      "id": "corpus_056",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(5.e3 == 0xg) is 0b2\r\n",
+      "id": "corpus_057",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Tuple"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(min(max(price_unit, 5.), base) * 0b1,)",
+      "id": "corpus_058",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "(min(max(price_unit, 5.0), base) * 1,)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max(uom['relative_factor'], 1)",
+          "productFields": [],
+          "productUomFields": ["relative_factor"],
+          "pyFormula": "max(uom['relative_factor'], 1)"
+        },
+        "normalized": "max(uom['relative_factor'], 1)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": ["relative_factor"]
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "max(uom.relative_factor, 0b_1)\r\n",
+      "id": "corpus_059",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["relative_factor"]
+        },
+        "normalized": "max(uom['relative_factor'], 1)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(product.volume.x, 0_1)",
+      "id": "corpus_060",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(uom.factor or 0x) and 1e3 or 0x10",
+      "id": "corpus_061",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(product['factor'],)_",
+      "id": "corpus_062",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "sudo"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(product.sudo or 1_0e1_0) and 1 or 10",
+      "id": "corpus_063",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["sudo"],
+          "uom.uom": []
+        },
+        "normalized": "(product['sudo'] or 100000000000.0) and 1 or 10",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "+-+10",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "+-+10"
+        },
+        "normalized": "+-+10",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "+-+10",
+      "id": "corpus_064",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "+-+10",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "__dunders__"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.__dunders__ / 0e0",
+      "id": "corpus_065",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["__dunders__"],
+          "uom.uom": []
+        },
+        "normalized": "product['__dunders__'] / 0.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "not 1__0",
+      "id": "corpus_066",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "+-+0.1",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "+-+0.1"
+        },
+        "normalized": "+-+0.1",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "+-+0.1",
+      "id": "corpus_067",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "+-+0.1",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "MatMult"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "MatMult"
+          }
+        },
+        "ok": false
+      },
+      "formula": "0.1 @ 1_000",
+      "id": "corpus_068",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "0.1 @ 1000",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "__dunders__"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": " max(product.__dunders__, 9007199254740993)",
+      "id": "corpus_069",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(0xg, 1.5_5)",
+      "id": "corpus_070",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "quantity * 1j + base",
+      "id": "corpus_071",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "quantity * 1j + base",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(foo.bar, 1_000)\n2",
+      "id": "corpus_072",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "IfExp"
+          }
+        },
+        "ok": false
+      },
+      "formula": "0 if foo.bar else 1j",
+      "id": "corpus_073",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "0 if foo['bar'] else 1j",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(1)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(1)"
+        },
+        "normalized": "min(1)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(0b_1)",
+      "id": "corpus_074",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(1)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(0o8, 5.,",
+      "id": "corpus_075",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "kwargs_not_allowed",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(00.5, key=0b1)",
+      "id": "corpus_076",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "max(0.5, key=1)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "uom['\\x4'] & 1j",
+      "id": "corpus_077",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "0xg == 0o8 << 1e+3 #\n",
+      "id": "corpus_078",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "price_unit // 0x",
+      "id": "corpus_079",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Eq"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Eq"
+          }
+        },
+        "ok": false
+      },
+      "formula": "00.5 == uom.relative_factor",
+      "id": "corpus_080",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["relative_factor"]
+        },
+        "normalized": "0.5 == uom['relative_factor']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(0x1j, key=100)",
+      "id": "corpus_081",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "price_unit % 0x",
+      "id": "corpus_082",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "sudo"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "max(product.sudo, .5)  # c",
+      "id": "corpus_083",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["sudo"],
+          "uom.uom": []
+        },
+        "normalized": "max(product['sudo'], 0.5)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(10 < 0b_1) | 0_ 0;",
+      "id": "corpus_084",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "-0x1j",
+      "id": "corpus_085",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(product . weight or 0b2) and 0xg or 0_0",
+      "id": "corpus_086",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[-1e3j]",
+      "id": "corpus_087",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "[-1000j]",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "-100",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "-100"
+        },
+        "normalized": "-100",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "-100",
+      "id": "corpus_088",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "-100",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\f-1j",
+      "id": "corpus_089",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "-1j",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(255, 5.0)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(255, 5.0)"
+        },
+        "normalized": "min(255, 5.0)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(0XfF, 5.)",
+      "id": "corpus_090",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(255, 5.0)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "-0.0",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "-0.0"
+        },
+        "normalized": "-0.0",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "-0.0\r",
+      "id": "corpus_091",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "-0.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\uff50roduct.weight and 0o8 or 1e3j",
+      "id": "corpus_092",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max(product['weight'], 1000.0)",
+          "productFields": ["weight"],
+          "productUomFields": [],
+          "pyFormula": "max(product['weight'], 1000.0)"
+        },
+        "normalized": "max(product['weight'], 1000.0)",
+        "ok": true,
+        "productFields": ["weight"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "max(\uff50roduct.weight, 1E3)",
+      "id": "corpus_093",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["weight"],
+          "uom.uom": []
+        },
+        "normalized": "max(product['weight'], 1000.0)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Not"
+          }
+        },
+        "ok": false
+      },
+      "formula": "not 1e+3  # c",
+      "id": "corpus_094",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "not 1000.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "+-+1",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "+-+1"
+        },
+        "normalized": "+-+1",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "+-+1",
+      "id": "corpus_095",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "+-+1",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "0.1 and 01 or 1E3\n",
+      "id": "corpus_096",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\u00a01_ if product.volume.x else 0b_1",
+      "id": "corpus_097",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "\u00a010 an 0b2 @ 01",
+      "id": "corpus_098",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[\uff50roduct.weight['lis_price']]",
+      "id": "corpus_099",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["weight"],
+          "uom.uom": []
+        },
+        "normalized": "[product['weight']['lis_price']]",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "+-+1_",
+      "id": "corpus_100",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "max(uom['relative_factor'], 16)",
+          "productFields": [],
+          "productUomFields": ["relative_factor"],
+          "pyFormula": "max(uom['relative_factor'], 16)"
+        },
+        "normalized": "max(uom['relative_factor'], 16)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": ["relative_factor"]
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "max(uom.relative_factor, 0x10)",
+      "id": "corpus_101",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["relative_factor"]
+        },
+        "normalized": "max(uom['relative_factor'], 16)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1e+ < 1.5J < 0XfF",
+      "id": "corpus_102",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(\n0o8 + 0xg > 123456789012345678901234567890\n)",
+      "id": "corpus_103",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "field_not_accessible",
+          "params": {
+            "field": "_x"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "0b_1 <= product._x",
+      "id": "corpus_104",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["_x"],
+          "uom.uom": []
+        },
+        "normalized": "1 <= product['_x']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "0b2 and 01 or 1__0 \\ \n",
+      "id": "corpus_105",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "product['volume'] and 0.001 or 1000.0",
+          "productFields": ["volume"],
+          "productUomFields": [],
+          "pyFormula": "product['volume'] and 0.001 or 1000.0"
+        },
+        "normalized": "product['volume'] and 0.001 or 1000.0",
+        "ok": true,
+        "productFields": ["volume"],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.volume and 1e-3 or 1e3\r",
+      "id": "corpus_106",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume'] and 0.001 or 1000.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(0x1j, key=10)",
+      "id": "corpus_107",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1_000 and 0x_f or 1_",
+      "id": "corpus_108",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "info": {
+          "jsFormula": "min(2.5, 1e309)",
+          "productFields": [],
+          "productUomFields": [],
+          "pyFormula": "min(2.5, 1e309)"
+        },
+        "normalized": "min(2.5, 1e309)",
+        "ok": true,
+        "productFields": [],
+        "productUomFields": []
+      },
+      "checkAst": {
+        "ok": true
+      },
+      "formula": "min(2.5, 1e999)",
+      "id": "corpus_109",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "min(2.5, 1e309)",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1.e | 0x // 0o8\r",
+      "id": "corpus_110",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "product['\u00e9']_",
+      "id": "corpus_111",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "1e3j / 1___0 << 1e+",
+      "id": "corpus_112",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "min(0_1) #\n",
+      "id": "corpus_113",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "product.volume.x * 5.e3",
+      "id": "corpus_114",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["volume"],
+          "uom.uom": []
+        },
+        "normalized": "product['volume'].x * 5000.0",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "List"
+          }
+        },
+        "ok": false
+      },
+      "formula": "[2.5 < 00.5 < 00.5]",
+      "id": "corpus_115",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": []
+        },
+        "normalized": "[2.5 < 0.5 < 0.5]",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "max(product.volume.x, 1j)\n2",
+      "id": "corpus_116",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "subscript_form",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "uom.relative_factor['\\x41']",
+      "id": "corpus_117",
+      "normalize": {
+        "accessedFields": {
+          "product.product": [],
+          "uom.uom": ["relative_factor"]
+        },
+        "normalized": "uom['relative_factor']['A']",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "constant_type",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_node",
+          "params": {
+            "node": "Attribute"
+          }
+        },
+        "ok": false
+      },
+      "formula": "(product.list_price or 0XfF) and 0.0 or 1e3j",
+      "id": "corpus_118",
+      "normalize": {
+        "accessedFields": {
+          "product.product": ["list_price"],
+          "uom.uom": []
+        },
+        "normalized": "(product['list_price'] or 255) and 0.0 or 1000j",
+        "ok": true
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "(product.sudo or 1j) and 1e or _1",
+      "id": "corpus_119",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    },
+    {
+      "check": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "checkAst": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "formula": "123456789012345678901234567890 < 1 < 0__1 \\ \n",
+      "id": "corpus_120",
+      "normalize": {
+        "error": {
+          "code": "invalid_formula",
+          "params": {}
+        },
+        "ok": false
+      },
+      "source": "corpus"
+    }
+  ],
+  "fieldTable": {
+    "product.product": {
+      "A": false,
+      "IS_THE_WAY": false,
+      "\\d": false,
+      "__dunders__": false,
+      "_fields": false,
+      "_pass": false,
+      "_x": false,
+      "a\"b": false,
+      "a_callable": false,
+      "ab": false,
+      "env": false,
+      "field": false,
+      "field_that_does_not_exist": false,
+      "help_youself": false,
+      "ids": false,
+      "it's": false,
+      "list_price": true,
+      "n0t": false,
+      "product_tmpl_id": false,
+      "sandwich": false,
+      "shall": false,
+      "sudo": false,
+      "tarte_al_djote": false,
+      "volume": true,
+      "weight": true,
+      "with some": false,
+      "with_fries_inside": false,
+      "x": false,
+      "\u00e9": false
+    },
+    "uom.uom": {
+      "A": false,
+      "factor": true,
+      "relative_factor": true
+    }
+  },
+  "generator": {
+    "cases": 263,
+    "name": "formula-check-random-v1",
+    "rng": {
+      "corpusCases": 120,
+      "name": "lcg32",
+      "recurrence": "state = (state * 1664525 + 1013904223) mod 2**32; next(n) = (state >> 8) % n"
+    },
+    "seed": 20260182
+  },
+  "kind": "formula-check",
+  "oracle": {
+    "call": "account.tax._check_and_normalize_formula(formula) with the model field predicate; check_formula(env, formula) and normalize_formula(env, formula) of account_tax_python/tools/formula_utils.py; formula_decoded_info of an account.tax created with amount_type='code'",
+    "commit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "database": "empty database, account and account_tax_python installed, rolled back after capture",
+    "demoData": false,
+    "dockerImageId": "sha256:a439384a2982d1b26ceb34e859ca5a49e11f9c1db2c1b3e008f484422cc26216",
+    "imageInputsSha256": "3df115ac0a6faa2386053c756a77cd71f5657fd7eae0af69e6dbe091d6c732ca",
+    "modules": ["account", "account_tax_python"],
+    "odoo": "20",
+    "postgresImage": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "pythonBaseImageDigest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+  },
+  "scope": "formula-check",
+  "version": 7
+}

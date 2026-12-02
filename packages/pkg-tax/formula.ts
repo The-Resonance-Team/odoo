@@ -2,9 +2,10 @@
  * Tax formulas (ADR 0013, Odoo `account_tax_python`): the Odoo 20 safe subset of Python expressions.
  * A separate entry file so that `index.ts` stays the tax computation (packages/README.md).
  *
- * This slice has the lexer and parser: `parseFormula` accepts and rejects exactly what CPython 3.12's
- * `ast.parse(text, mode="eval")` does for the formulas Odoo can store, and returns the AST. The
- * validator, normalisation and evaluation arrive in the following slices.
+ * `parseFormula` accepts and rejects exactly what CPython 3.12's `ast.parse(text, mode="eval")` does for
+ * the formulas Odoo can store, and returns the AST. `checkFormula` is the save-time check of
+ * `account_tax_python` (strip, normalize with `ast.unparse` rules, validate); `normalizeFormula`,
+ * `checkFormulaAst` and `formulaDecodedInfo` are its parts. Evaluation arrives in a following slice.
  */
 
 import type { Expression } from './lib/formula/ast';
@@ -13,6 +14,23 @@ import { parseEvalSource } from './lib/formula/parser';
 
 export type { FormulaError, FormulaErrorCode, FormulaErrorParams } from './lib/formula/errors';
 export { FormulaEvaluationError } from './lib/formula/errors';
+export {
+  checkFormula,
+  checkFormulaAst,
+  formulaDecodedInfo,
+  normalizeFormula,
+} from './lib/formula/check';
+export type {
+  AccessedFields,
+  CheckAstResult,
+  CheckOptions,
+  CheckResult,
+  DecodedInfoResult,
+  FormulaDecodedInfo,
+  FormulaFieldPredicate,
+  FormulaModel,
+  NormalizeResult,
+} from './lib/formula/check';
 export type * from './lib/formula/ast';
 
 export type ParseResult = { ok: true; ast: Expression } | { ok: false; error: FormulaError };

@@ -1,0 +1,191 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+           name            | latest_version 
+---------------------------+----------------
+ api_doc                   | 20.0.1.0
+ auth_passkey              | 20.0.1.1
+ auth_passkey_portal       | 20.0.1.0
+ auth_signup               | 20.0.1.0
+ auth_totp                 | 20.0.1.0
+ auth_totp_mail            | 20.0.1.0
+ auth_totp_portal          | 20.0.1.0
+ barcodes                  | 20.0.2.0
+ barcodes_gs1_nomenclature | 20.0.1.0
+ base                      | 20.0.1.3
+ base_address_extended     | 20.0.1.1
+ base_import               | 20.0.2.0
+ base_import_module        | 20.0.1.0
+ base_install_request      | 20.0.1.0
+ base_report_wkhtmltox     | 20.0.1.0
+ base_setup                | 20.0.1.0
+ bus                       | 20.0.1.0
+ digest                    | 20.0.1.1
+ google_gmail              | 20.0.1.2
+ html_editor               | 20.0.1.0
+ http_routing              | 20.0.1.0
+ iap                       | 20.0.1.1
+ iap_mail                  | 20.0.1.0
+ mail                      | 20.0.1.19
+ mail_bot                  | 20.0.1.2
+ microsoft_outlook         | 20.0.1.1
+ mysubscription            | 20.0.1.0
+ partner_autocomplete      | 20.0.1.1
+ phone_validation          | 20.0.2.1
+ portal                    | 20.0.1.0
+ portal_discuss            | 20.0.1.0
+ privacy_lookup            | 20.0.1.0
+ product                   | 20.0.1.2
+ resource                  | 20.0.1.1
+ resource_mail             | 20.0.1.0
+ rpc                       | 20.0.1.0
+ sms                       | 20.0.3.0
+ stock                     | 20.0.1.1
+ stock_sms                 | 20.0.1.0
+ uom                       | 20.0.1.0
+ web                       | 20.0.1.0
+ web_tour                  | 20.0.1.0
+ web_unsplash              | 20.0.1.1
+(43 rows)
+
+=== REGISTRY FIELDS ===
+     model      |            name            |   ttype   |        relation        | store | required | readonly 
+----------------+----------------------------+-----------+------------------------+-------+----------+----------
+ stock.location | active                     | boolean   |                        | t     | f        | f
+ stock.location | barcode                    | char      |                        | t     | f        | f
+ stock.location | company_id                 | many2one  | res.company            | t     | f        | f
+ stock.location | complete_name              | char      |                        | t     | f        | t
+ stock.location | cyclic_inventory_frequency | integer   |                        | t     | f        | f
+ stock.location | last_inventory_date        | date      |                        | t     | f        | t
+ stock.location | location_id                | many2one  | stock.location         | t     | f        | f
+ stock.location | name                       | char      |                        | t     | t        | f
+ stock.location | parent_path                | char      |                        | t     | f        | f
+ stock.location | removal_strategy_id        | many2one  | product.removal        | t     | f        | f
+ stock.location | storage_category_id        | many2one  | stock.storage.category | t     | f        | f
+ stock.location | usage                      | selection |                        | t     | t        | f
+ stock.lot      | company_id                 | many2one  | res.company            | t     | f        | f
+ stock.lot      | location_id                | many2one  | stock.location         | t     | f        | f
+ stock.lot      | name                       | char      |                        | t     | t        | f
+ stock.lot      | note                       | html      |                        | t     | f        | f
+ stock.lot      | partner_ids                | many2many | res.partner            | t     | f        | f
+ stock.lot      | product_id                 | many2one  | product.product        | t     | t        | f
+ stock.lot      | ref                        | char      |                        | t     | f        | f
+ stock.lot      | uom_id                     | many2one  | uom.uom                | f     | f        | t
+(20 rows)
+
+=== COLUMNS ===
+        table_name         |        column_name         |          data_type          | is_nullable |               column_default               
+---------------------------+----------------------------+-----------------------------+-------------+--------------------------------------------
+ res_partner_stock_lot_rel | stock_lot_id               | integer                     | NO          | 
+ res_partner_stock_lot_rel | res_partner_id             | integer                     | NO          | 
+ stock_location            | id                         | integer                     | NO          | nextval('stock_location_id_seq'::regclass)
+ stock_location            | location_id                | integer                     | YES         | 
+ stock_location            | company_id                 | integer                     | YES         | 
+ stock_location            | removal_strategy_id        | integer                     | YES         | 
+ stock_location            | cyclic_inventory_frequency | integer                     | YES         | 
+ stock_location            | warehouse_id               | integer                     | YES         | 
+ stock_location            | storage_category_id        | integer                     | YES         | 
+ stock_location            | create_uid                 | integer                     | YES         | 
+ stock_location            | write_uid                  | integer                     | YES         | 
+ stock_location            | name                       | character varying           | NO          | 
+ stock_location            | complete_name              | character varying           | YES         | 
+ stock_location            | usage                      | character varying           | NO          | 
+ stock_location            | parent_path                | character varying           | YES         | 
+ stock_location            | barcode                    | character varying           | YES         | 
+ stock_location            | last_inventory_date        | date                        | YES         | 
+ stock_location            | next_inventory_date        | date                        | YES         | 
+ stock_location            | active                     | boolean                     | YES         | 
+ stock_location            | replenish_location         | boolean                     | YES         | 
+ stock_location            | create_date                | timestamp without time zone | YES         | 
+ stock_location            | write_date                 | timestamp without time zone | YES         | 
+ stock_lot                 | id                         | integer                     | NO          | nextval('stock_lot_id_seq'::regclass)
+ stock_lot                 | product_id                 | integer                     | NO          | 
+ stock_lot                 | company_id                 | integer                     | YES         | 
+ stock_lot                 | location_id                | integer                     | YES         | 
+ stock_lot                 | create_uid                 | integer                     | YES         | 
+ stock_lot                 | write_uid                  | integer                     | YES         | 
+ stock_lot                 | name                       | character varying           | NO          | 
+ stock_lot                 | ref                        | character varying           | YES         | 
+ stock_lot                 | lot_properties             | jsonb                       | YES         | 
+ stock_lot                 | note                       | text                        | YES         | 
+ stock_lot                 | create_date                | timestamp without time zone | YES         | 
+ stock_lot                 | write_date                 | timestamp without time zone | YES         | 
+(34 rows)
+
+=== CONSTRAINTS ===
+        table_name         |                    conname                    |                                         definition                                         
+---------------------------+-----------------------------------------------+--------------------------------------------------------------------------------------------
+ stock_location            | stock_location_barcode_company_uniq           | UNIQUE (barcode, company_id)
+ stock_location            | stock_location_company_id_fkey                | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_location            | stock_location_create_uid_fkey                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_location            | stock_location_inventory_freq_nonneg          | CHECK ((cyclic_inventory_frequency >= 0))
+ stock_location            | stock_location_location_id_fkey               | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_location            | stock_location_pkey                           | PRIMARY KEY (id)
+ stock_location            | stock_location_removal_strategy_id_fkey       | FOREIGN KEY (removal_strategy_id) REFERENCES product_removal(id) ON DELETE SET NULL
+ stock_location            | stock_location_storage_category_id_fkey       | FOREIGN KEY (storage_category_id) REFERENCES stock_storage_category(id) ON DELETE SET NULL
+ stock_location            | stock_location_warehouse_id_fkey              | FOREIGN KEY (warehouse_id) REFERENCES stock_warehouse(id) ON DELETE SET NULL
+ stock_location            | stock_location_write_uid_fkey                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_lot                 | stock_lot_company_id_fkey                     | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_lot                 | stock_lot_create_uid_fkey                     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_lot                 | stock_lot_location_id_fkey                    | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_lot                 | stock_lot_pkey                                | PRIMARY KEY (id)
+ stock_lot                 | stock_lot_product_id_fkey                     | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE RESTRICT
+ stock_lot                 | stock_lot_write_uid_fkey                      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ res_partner_stock_lot_rel | res_partner_stock_lot_rel_pkey                | PRIMARY KEY (stock_lot_id, res_partner_id)
+ res_partner_stock_lot_rel | res_partner_stock_lot_rel_res_partner_id_fkey | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ res_partner_stock_lot_rel | res_partner_stock_lot_rel_stock_lot_id_fkey   | FOREIGN KEY (stock_lot_id) REFERENCES stock_lot(id) ON DELETE CASCADE
+(19 rows)
+
+=== INDEXES ===
+         tablename         |                         indexname                         |                                                                         indexdef                                                                          
+---------------------------+-----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ res_partner_stock_lot_rel | res_partner_stock_lot_rel_pkey                            | CREATE UNIQUE INDEX res_partner_stock_lot_rel_pkey ON public.res_partner_stock_lot_rel USING btree (stock_lot_id, res_partner_id)
+ res_partner_stock_lot_rel | res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx | CREATE INDEX res_partner_stock_lot_rel_res_partner_id_stock_lot_id_idx ON public.res_partner_stock_lot_rel USING btree (res_partner_id, stock_lot_id)
+ stock_location            | stock_location__company_id_index                          | CREATE INDEX stock_location__company_id_index ON public.stock_location USING btree (company_id)
+ stock_location            | stock_location__location_id_index                         | CREATE INDEX stock_location__location_id_index ON public.stock_location USING btree (location_id)
+ stock_location            | stock_location__parent_path_index                         | CREATE INDEX stock_location__parent_path_index ON public.stock_location USING btree (parent_path)
+ stock_location            | stock_location__storage_category_id_index                 | CREATE INDEX stock_location__storage_category_id_index ON public.stock_location USING btree (storage_category_id) WHERE (storage_category_id IS NOT NULL)
+ stock_location            | stock_location__usage_index                               | CREATE INDEX stock_location__usage_index ON public.stock_location USING btree (usage)
+ stock_location            | stock_location_barcode_company_uniq                       | CREATE UNIQUE INDEX stock_location_barcode_company_uniq ON public.stock_location USING btree (barcode, company_id)
+ stock_location            | stock_location_parent_path_id_idx                         | CREATE INDEX stock_location_parent_path_id_idx ON public.stock_location USING btree (parent_path, id)
+ stock_location            | stock_location_pkey                                       | CREATE UNIQUE INDEX stock_location_pkey ON public.stock_location USING btree (id)
+ stock_lot                 | stock_lot__company_id_index                               | CREATE INDEX stock_lot__company_id_index ON public.stock_lot USING btree (company_id)
+ stock_lot                 | stock_lot__product_id_index                               | CREATE INDEX stock_lot__product_id_index ON public.stock_lot USING btree (product_id)
+ stock_lot                 | stock_lot_pkey                                            | CREATE UNIQUE INDEX stock_lot_pkey ON public.stock_lot USING btree (id)
+(13 rows)
+
+=== FOREIGN KEYS ===
+        table_name         |     column_name     |   foreign_table_name   | foreign_column_name | delete_rule 
+---------------------------+---------------------+------------------------+---------------------+-------------
+ res_partner_stock_lot_rel | res_partner_id      | res_partner            | id                  | CASCADE
+ res_partner_stock_lot_rel | stock_lot_id        | stock_lot              | id                  | CASCADE
+ stock_location            | company_id          | res_company            | id                  | SET NULL
+ stock_location            | create_uid          | res_users              | id                  | SET NULL
+ stock_location            | location_id         | stock_location         | id                  | SET NULL
+ stock_location            | removal_strategy_id | product_removal        | id                  | SET NULL
+ stock_location            | storage_category_id | stock_storage_category | id                  | SET NULL
+ stock_location            | warehouse_id        | stock_warehouse        | id                  | SET NULL
+ stock_location            | write_uid           | res_users              | id                  | SET NULL
+ stock_lot                 | company_id          | res_company            | id                  | SET NULL
+ stock_lot                 | create_uid          | res_users              | id                  | SET NULL
+ stock_lot                 | location_id         | stock_location         | id                  | SET NULL
+ stock_lot                 | product_id          | product_product        | id                  | RESTRICT
+ stock_lot                 | write_uid           | res_users              | id                  | SET NULL
+(14 rows)
+
+=== EXTENSIONS ===
+ extname 
+---------
+ plpgsql
+(1 row)
+
+=== COUNTS ===
+ count 
+-------
+   364
+(1 row)
+
+ count 
+-------
+  3368
+(1 row)
+

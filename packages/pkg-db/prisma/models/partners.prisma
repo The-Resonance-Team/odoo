@@ -42,6 +42,7 @@ model Company {
   pickings          StockPicking[]
   stockMoves        StockMove[]
   stockMoveLines    StockMoveLine[]
+  analyticAccounts  AnalyticAccount[]
 
   @@index([partnerId])
   @@index([parentId])
@@ -117,6 +118,7 @@ model Partner {
   ownedPickings         StockPicking[]            @relation("PickingOwner")
   stockMoves            StockMove[]
   stockMoveLines        StockMoveLine[]
+  migrationPartnerMappings MigrationPartnerMapping[]
 
   @@index([companyId])
   @@index([parentId])

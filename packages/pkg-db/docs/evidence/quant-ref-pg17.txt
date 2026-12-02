@@ -1,0 +1,184 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+           name            
+---------------------------
+ api_doc
+ auth_passkey
+ auth_passkey_portal
+ auth_signup
+ auth_totp
+ auth_totp_mail
+ auth_totp_portal
+ barcodes
+ barcodes_gs1_nomenclature
+ base
+ base_address_extended
+ base_import
+ base_import_module
+ base_install_request
+ base_report_wkhtmltox
+ base_setup
+ bus
+ digest
+ google_gmail
+ html_editor
+ http_routing
+ iap
+ iap_mail
+ mail
+ mail_bot
+ microsoft_outlook
+ mysubscription
+ partner_autocomplete
+ phone_validation
+ portal
+ portal_discuss
+ privacy_lookup
+ product
+ resource
+ resource_mail
+ rpc
+ sms
+ stock
+ stock_sms
+ uom
+ web
+ web_tour
+ web_unsplash
+(43 rows)
+
+=== COLUMNS ===
+     table_name     |       column_name       |          data_type          | numeric_precision | numeric_scale | is_nullable |                 column_default                 
+--------------------+-------------------------+-----------------------------+-------------------+---------------+-------------+------------------------------------------------
+ stock_package      | id                      | integer                     |                32 |             0 | NO          | nextval('stock_package_id_seq'::regclass)
+ stock_package      | package_type_id         | integer                     |                32 |             0 | YES         | 
+ stock_package      | location_id             | integer                     |                32 |             0 | YES         | 
+ stock_package      | company_id              | integer                     |                32 |             0 | YES         | 
+ stock_package      | parent_package_id       | integer                     |                32 |             0 | YES         | 
+ stock_package      | package_dest_id         | integer                     |                32 |             0 | YES         | 
+ stock_package      | create_uid              | integer                     |                32 |             0 | YES         | 
+ stock_package      | write_uid               | integer                     |                32 |             0 | YES         | 
+ stock_package      | name                    | character varying           |                   |               | NO          | 
+ stock_package      | complete_name           | character varying           |                   |               | YES         | 
+ stock_package      | parent_path             | character varying           |                   |               | YES         | 
+ stock_package      | pack_date               | date                        |                   |               | YES         | 
+ stock_package      | create_date             | timestamp without time zone |                   |               | YES         | 
+ stock_package      | write_date              | timestamp without time zone |                   |               | YES         | 
+ stock_package      | shipping_weight         | double precision            |                53 |               | YES         | 
+ stock_package_type | id                      | integer                     |                32 |             0 | NO          | nextval('stock_package_type_id_seq'::regclass)
+ stock_package_type | sequence                | integer                     |                32 |             0 | YES         | 
+ stock_package_type | sequence_id             | integer                     |                32 |             0 | YES         | 
+ stock_package_type | company_id              | integer                     |                32 |             0 | YES         | 
+ stock_package_type | create_uid              | integer                     |                32 |             0 | YES         | 
+ stock_package_type | write_uid               | integer                     |                32 |             0 | YES         | 
+ stock_package_type | name                    | character varying           |                   |               | NO          | 
+ stock_package_type | barcode                 | character varying           |                   |               | YES         | 
+ stock_package_type | package_use             | character varying           |                   |               | NO          | 
+ stock_package_type | create_date             | timestamp without time zone |                   |               | YES         | 
+ stock_package_type | write_date              | timestamp without time zone |                   |               | YES         | 
+ stock_package_type | height                  | double precision            |                53 |               | YES         | 
+ stock_package_type | width                   | double precision            |                53 |               | YES         | 
+ stock_package_type | packaging_length        | double precision            |                53 |               | YES         | 
+ stock_package_type | base_weight             | double precision            |                53 |               | YES         | 
+ stock_package_type | max_weight              | double precision            |                53 |               | YES         | 
+ stock_quant        | id                      | integer                     |                32 |             0 | NO          | nextval('stock_quant_id_seq'::regclass)
+ stock_quant        | product_id              | integer                     |                32 |             0 | NO          | 
+ stock_quant        | company_id              | integer                     |                32 |             0 | YES         | 
+ stock_quant        | location_id             | integer                     |                32 |             0 | NO          | 
+ stock_quant        | lot_id                  | integer                     |                32 |             0 | YES         | 
+ stock_quant        | package_id              | integer                     |                32 |             0 | YES         | 
+ stock_quant        | owner_id                | integer                     |                32 |             0 | YES         | 
+ stock_quant        | user_id                 | integer                     |                32 |             0 | YES         | 
+ stock_quant        | create_uid              | integer                     |                32 |             0 | YES         | 
+ stock_quant        | write_uid               | integer                     |                32 |             0 | YES         | 
+ stock_quant        | inventory_date          | date                        |                   |               | YES         | 
+ stock_quant        | quantity                | numeric                     |                   |               | YES         | 
+ stock_quant        | reserved_quantity       | numeric                     |                   |               | NO          | 
+ stock_quant        | inventory_quantity      | numeric                     |                   |               | YES         | 
+ stock_quant        | inventory_diff_quantity | numeric                     |                   |               | YES         | 
+ stock_quant        | inventory_quantity_set  | boolean                     |                   |               | YES         | 
+ stock_quant        | in_date                 | timestamp without time zone |                   |               | NO          | 
+ stock_quant        | create_date             | timestamp without time zone |                   |               | YES         | 
+ stock_quant        | write_date              | timestamp without time zone |                   |               | YES         | 
+(50 rows)
+
+=== CONSTRAINTS ===
+     table_name     |                conname                 |                                     definition                                     
+--------------------+----------------------------------------+------------------------------------------------------------------------------------
+ stock_quant        | stock_quant_company_id_fkey            | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_quant        | stock_quant_create_uid_fkey            | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_quant        | stock_quant_location_id_fkey           | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_quant        | stock_quant_lot_id_fkey                | FOREIGN KEY (lot_id) REFERENCES stock_lot(id) ON DELETE RESTRICT
+ stock_quant        | stock_quant_owner_id_fkey              | FOREIGN KEY (owner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_quant        | stock_quant_package_id_fkey            | FOREIGN KEY (package_id) REFERENCES stock_package(id) ON DELETE RESTRICT
+ stock_quant        | stock_quant_pkey                       | PRIMARY KEY (id)
+ stock_quant        | stock_quant_product_id_fkey            | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE RESTRICT
+ stock_quant        | stock_quant_user_id_fkey               | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_quant        | stock_quant_write_uid_fkey             | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_package_type | stock_package_type_barcode_uniq        | UNIQUE (barcode)
+ stock_package_type | stock_package_type_company_id_fkey     | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_package_type | stock_package_type_create_uid_fkey     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_package_type | stock_package_type_pkey                | PRIMARY KEY (id)
+ stock_package_type | stock_package_type_positive_height     | CHECK ((height >= (0.0)::double precision))
+ stock_package_type | stock_package_type_positive_length     | CHECK ((packaging_length >= (0.0)::double precision))
+ stock_package_type | stock_package_type_positive_max_weight | CHECK ((max_weight >= (0.0)::double precision))
+ stock_package_type | stock_package_type_positive_width      | CHECK ((width >= (0.0)::double precision))
+ stock_package_type | stock_package_type_sequence_id_fkey    | FOREIGN KEY (sequence_id) REFERENCES ir_sequence(id) ON DELETE SET NULL
+ stock_package_type | stock_package_type_write_uid_fkey      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_package      | stock_package_company_id_fkey          | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_package      | stock_package_create_uid_fkey          | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_package      | stock_package_location_id_fkey         | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_package      | stock_package_package_dest_id_fkey     | FOREIGN KEY (package_dest_id) REFERENCES stock_package(id) ON DELETE SET NULL
+ stock_package      | stock_package_package_type_id_fkey     | FOREIGN KEY (package_type_id) REFERENCES stock_package_type(id) ON DELETE SET NULL
+ stock_package      | stock_package_parent_package_id_fkey   | FOREIGN KEY (parent_package_id) REFERENCES stock_package(id) ON DELETE SET NULL
+ stock_package      | stock_package_pkey                     | PRIMARY KEY (id)
+ stock_package      | stock_package_write_uid_fkey           | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+(28 rows)
+
+=== INDEXES ===
+     tablename      |               indexname                |                                                                     indexdef                                                                      
+--------------------+----------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------
+ stock_package      | stock_package__company_id_index        | CREATE INDEX stock_package__company_id_index ON public.stock_package USING btree (company_id)
+ stock_package      | stock_package__location_id_index       | CREATE INDEX stock_package__location_id_index ON public.stock_package USING btree (location_id)
+ stock_package      | stock_package__package_dest_id_index   | CREATE INDEX stock_package__package_dest_id_index ON public.stock_package USING btree (package_dest_id) WHERE (package_dest_id IS NOT NULL)
+ stock_package      | stock_package__package_type_id_index   | CREATE INDEX stock_package__package_type_id_index ON public.stock_package USING btree (package_type_id)
+ stock_package      | stock_package__parent_package_id_index | CREATE INDEX stock_package__parent_package_id_index ON public.stock_package USING btree (parent_package_id) WHERE (parent_package_id IS NOT NULL)
+ stock_package      | stock_package__parent_path_index       | CREATE INDEX stock_package__parent_path_index ON public.stock_package USING btree (parent_path)
+ stock_package      | stock_package_pkey                     | CREATE UNIQUE INDEX stock_package_pkey ON public.stock_package USING btree (id)
+ stock_package_type | stock_package_type__company_id_index   | CREATE INDEX stock_package_type__company_id_index ON public.stock_package_type USING btree (company_id)
+ stock_package_type | stock_package_type_barcode_uniq        | CREATE UNIQUE INDEX stock_package_type_barcode_uniq ON public.stock_package_type USING btree (barcode)
+ stock_package_type | stock_package_type_pkey                | CREATE UNIQUE INDEX stock_package_type_pkey ON public.stock_package_type USING btree (id)
+ stock_quant        | stock_quant__company_id_index          | CREATE INDEX stock_quant__company_id_index ON public.stock_quant USING btree (company_id) WHERE (company_id IS NOT NULL)
+ stock_quant        | stock_quant__location_id_index         | CREATE INDEX stock_quant__location_id_index ON public.stock_quant USING btree (location_id)
+ stock_quant        | stock_quant__lot_id_index              | CREATE INDEX stock_quant__lot_id_index ON public.stock_quant USING btree (lot_id)
+ stock_quant        | stock_quant__owner_id_index            | CREATE INDEX stock_quant__owner_id_index ON public.stock_quant USING btree (owner_id) WHERE (owner_id IS NOT NULL)
+ stock_quant        | stock_quant__package_id_index          | CREATE INDEX stock_quant__package_id_index ON public.stock_quant USING btree (package_id)
+ stock_quant        | stock_quant__product_id_index          | CREATE INDEX stock_quant__product_id_index ON public.stock_quant USING btree (product_id)
+ stock_quant        | stock_quant_pkey                       | CREATE UNIQUE INDEX stock_quant_pkey ON public.stock_quant USING btree (id)
+(17 rows)
+
+=== FOREIGN KEYS ===
+     table_name     |    column_name    | foreign_table_name | delete_rule 
+--------------------+-------------------+--------------------+-------------
+ stock_package      | company_id        | res_company        | SET NULL
+ stock_package      | create_uid        | res_users          | SET NULL
+ stock_package      | location_id       | stock_location     | SET NULL
+ stock_package      | package_dest_id   | stock_package      | SET NULL
+ stock_package      | package_type_id   | stock_package_type | SET NULL
+ stock_package      | parent_package_id | stock_package      | SET NULL
+ stock_package      | write_uid         | res_users          | SET NULL
+ stock_package_type | company_id        | res_company        | SET NULL
+ stock_package_type | create_uid        | res_users          | SET NULL
+ stock_package_type | sequence_id       | ir_sequence        | SET NULL
+ stock_package_type | write_uid         | res_users          | SET NULL
+ stock_quant        | company_id        | res_company        | SET NULL
+ stock_quant        | create_uid        | res_users          | SET NULL
+ stock_quant        | location_id       | stock_location     | RESTRICT
+ stock_quant        | lot_id            | stock_lot          | RESTRICT
+ stock_quant        | owner_id          | res_partner        | SET NULL
+ stock_quant        | package_id        | stock_package      | RESTRICT
+ stock_quant        | product_id        | product_product    | RESTRICT
+ stock_quant        | user_id           | res_users          | SET NULL
+ stock_quant        | write_uid         | res_users          | SET NULL
+(20 rows)
+

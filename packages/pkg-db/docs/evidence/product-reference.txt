@@ -1,0 +1,997 @@
+         name          | latest_version 
+-----------------------+----------------
+ api_doc               | 20.0.1.0
+ auth_passkey          | 20.0.1.1
+ auth_signup           | 20.0.1.0
+ auth_totp             | 20.0.1.0
+ auth_totp_mail        | 20.0.1.0
+ base                  | 20.0.1.3
+ base_import           | 20.0.2.0
+ base_import_module    | 20.0.1.0
+ base_install_request  | 20.0.1.0
+ base_report_wkhtmltox | 20.0.1.0
+ base_setup            | 20.0.1.0
+ bus                   | 20.0.1.0
+ google_gmail          | 20.0.1.2
+ html_editor           | 20.0.1.0
+ iap                   | 20.0.1.1
+ iap_mail              | 20.0.1.0
+ mail                  | 20.0.1.19
+ mail_bot              | 20.0.1.2
+ microsoft_outlook     | 20.0.1.1
+ mysubscription        | 20.0.1.0
+ partner_autocomplete  | 20.0.1.1
+ phone_validation      | 20.0.2.1
+ privacy_lookup        | 20.0.1.0
+ product               | 20.0.1.2
+ rpc                   | 20.0.1.0
+ sms                   | 20.0.3.0
+ uom                   | 20.0.1.0
+ web                   | 20.0.1.0
+ web_tour              | 20.0.1.0
+ web_unsplash          | 20.0.1.1
+
+ count 
+-------
+   260
+
+ count 
+-------
+  2465
+
+ count 
+-------
+     2
+
+              model               |                    name                    |         ttype         |             relation             | store | required | readonly | company_dependent 
+----------------------------------+--------------------------------------------+-----------------------+----------------------------------+-------+----------+----------+-------------------
+ product.attribute                | active                                     | boolean               |                                  | t     | f        | f        | f
+ product.attribute                | attribute_line_ids                         | one2many              | product.template.attribute.line  | t     | f        | f        | f
+ product.attribute                | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.attribute                | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.attribute                | create_variant                             | selection             |                                  | t     | t        | f        | f
+ product.attribute                | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.attribute                | display_type                               | selection             |                                  | t     | t        | f        | f
+ product.attribute                | id                                         | integer               |                                  | t     | f        | t        | f
+ product.attribute                | name                                       | char                  |                                  | t     | t        | f        | f
+ product.attribute                | number_related_products                    | integer               |                                  | f     | f        | t        | f
+ product.attribute                | product_tmpl_ids                           | many2many             | product.template                 | t     | f        | t        | f
+ product.attribute                | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.attribute                | template_value_ids                         | one2many              | product.template.attribute.value | t     | f        | f        | f
+ product.attribute                | value_ids                                  | one2many              | product.attribute.value          | t     | f        | f        | f
+ product.attribute                | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.attribute                | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.attribute.custom.value   | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.attribute.custom.value   | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.attribute.custom.value   | custom_product_template_attribute_value_id | many2one              | product.template.attribute.value | t     | t        | f        | f
+ product.attribute.custom.value   | custom_value                               | char                  |                                  | t     | f        | f        | f
+ product.attribute.custom.value   | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.attribute.custom.value   | id                                         | integer               |                                  | t     | f        | t        | f
+ product.attribute.custom.value   | name                                       | char                  |                                  | f     | f        | t        | f
+ product.attribute.custom.value   | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.attribute.custom.value   | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.attribute.value          | active                                     | boolean               |                                  | t     | f        | f        | f
+ product.attribute.value          | attribute_id                               | many2one              | product.attribute                | t     | t        | f        | f
+ product.attribute.value          | color                                      | integer               |                                  | t     | f        | f        | f
+ product.attribute.value          | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.attribute.value          | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.attribute.value          | default_extra_price                        | float                 |                                  | t     | f        | f        | f
+ product.attribute.value          | default_extra_price_changed                | boolean               |                                  | f     | f        | t        | f
+ product.attribute.value          | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.attribute.value          | display_type                               | selection             |                                  | f     | f        | t        | f
+ product.attribute.value          | html_color                                 | char                  |                                  | t     | f        | f        | f
+ product.attribute.value          | id                                         | integer               |                                  | t     | f        | t        | f
+ product.attribute.value          | image                                      | binary                |                                  | t     | f        | f        | f
+ product.attribute.value          | is_custom                                  | boolean               |                                  | t     | f        | f        | f
+ product.attribute.value          | is_used_on_products                        | boolean               |                                  | f     | f        | t        | f
+ product.attribute.value          | name                                       | char                  |                                  | t     | t        | f        | f
+ product.attribute.value          | pav_attribute_line_ids                     | many2many             | product.template.attribute.line  | t     | f        | f        | f
+ product.attribute.value          | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.attribute.value          | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.attribute.value          | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.base.unit                | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.base.unit                | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.base.unit                | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.base.unit                | id                                         | integer               |                                  | t     | f        | t        | f
+ product.base.unit                | name                                       | char                  |                                  | t     | t        | f        | f
+ product.base.unit                | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.base.unit                | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.category                 | child_id                                   | one2many              | product.category                 | t     | f        | f        | f
+ product.category                 | company_id                                 | many2one              | res.company                      | t     | f        | f        | f
+ product.category                 | complete_name                              | char                  |                                  | f     | f        | t        | f
+ product.category                 | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.category                 | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.category                 | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.category                 | has_message                                | boolean               |                                  | f     | f        | t        | f
+ product.category                 | id                                         | integer               |                                  | t     | f        | t        | f
+ product.category                 | message_attachment_count                   | integer               |                                  | f     | f        | t        | f
+ product.category                 | message_follower_ids                       | one2many              | mail.followers                   | t     | f        | f        | f
+ product.category                 | message_has_error                          | boolean               |                                  | f     | f        | t        | f
+ product.category                 | message_has_error_counter                  | integer               |                                  | f     | f        | t        | f
+ product.category                 | message_has_sms_error                      | boolean               |                                  | f     | f        | t        | f
+ product.category                 | message_ids                                | one2many              | mail.message                     | t     | f        | f        | f
+ product.category                 | message_is_follower                        | boolean               |                                  | f     | f        | t        | f
+ product.category                 | message_needaction                         | boolean               |                                  | f     | f        | t        | f
+ product.category                 | message_needaction_counter                 | integer               |                                  | f     | f        | t        | f
+ product.category                 | message_partner_ids                        | many2many             | res.partner                      | f     | f        | f        | f
+ product.category                 | name                                       | char                  |                                  | t     | t        | f        | f
+ product.category                 | parent_id                                  | many2one              | product.category                 | t     | f        | f        | f
+ product.category                 | parent_path                                | char                  |                                  | t     | f        | f        | f
+ product.category                 | product_count                              | integer               |                                  | f     | f        | t        | f
+ product.category                 | product_properties_definition              | properties_definition |                                  | t     | f        | f        | f
+ product.category                 | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.category                 | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.combo                    | base_price                                 | float                 |                                  | f     | f        | t        | f
+ product.combo                    | combo_item_count                           | integer               |                                  | f     | f        | t        | f
+ product.combo                    | combo_item_ids                             | one2many              | product.combo.item               | t     | f        | f        | f
+ product.combo                    | company_id                                 | many2one              | res.company                      | t     | f        | f        | f
+ product.combo                    | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.combo                    | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.combo                    | currency_id                                | many2one              | res.currency                     | f     | f        | t        | f
+ product.combo                    | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.combo                    | id                                         | integer               |                                  | t     | f        | t        | f
+ product.combo                    | name                                       | char                  |                                  | t     | t        | f        | f
+ product.combo                    | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.combo                    | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.combo                    | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.combo.item               | combo_id                                   | many2one              | product.combo                    | t     | t        | f        | f
+ product.combo.item               | company_id                                 | many2one              | res.company                      | t     | f        | t        | f
+ product.combo.item               | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.combo.item               | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.combo.item               | currency_id                                | many2one              | res.currency                     | f     | f        | t        | f
+ product.combo.item               | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.combo.item               | extra_price                                | float                 |                                  | t     | f        | f        | f
+ product.combo.item               | id                                         | integer               |                                  | t     | f        | t        | f
+ product.combo.item               | lst_price                                  | float                 |                                  | f     | f        | t        | f
+ product.combo.item               | product_id                                 | many2one              | product.product                  | t     | t        | f        | f
+ product.combo.item               | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.combo.item               | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.pricelist                | active                                     | boolean               |                                  | t     | f        | f        | f
+ product.pricelist                | activity_date_deadline                     | date                  |                                  | f     | f        | t        | f
+ product.pricelist                | activity_exception_decoration              | selection             |                                  | f     | f        | t        | f
+ product.pricelist                | activity_exception_icon                    | char                  |                                  | f     | f        | t        | f
+ product.pricelist                | activity_ids                               | one2many              | mail.activity                    | t     | f        | f        | f
+ product.pricelist                | activity_plans_ids                         | many2many             | mail.activity.plan               | f     | f        | t        | f
+ product.pricelist                | activity_state                             | selection             |                                  | f     | f        | t        | f
+ product.pricelist                | activity_summary                           | char                  |                                  | f     | f        | f        | f
+ product.pricelist                | activity_type_icon                         | char                  |                                  | f     | f        | t        | f
+ product.pricelist                | activity_type_id                           | many2one              | mail.activity.type               | f     | f        | f        | f
+ product.pricelist                | activity_user_id                           | many2one              | res.users                        | f     | f        | t        | f
+ product.pricelist                | company_id                                 | many2one              | res.company                      | t     | f        | f        | f
+ product.pricelist                | country_group_ids                          | many2many             | res.country.group                | t     | f        | f        | f
+ product.pricelist                | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.pricelist                | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.pricelist                | currency_id                                | many2one              | res.currency                     | t     | t        | f        | f
+ product.pricelist                | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.pricelist                | has_message                                | boolean               |                                  | f     | f        | t        | f
+ product.pricelist                | id                                         | integer               |                                  | t     | f        | t        | f
+ product.pricelist                | item_ids                                   | one2many              | product.pricelist.item           | t     | f        | f        | f
+ product.pricelist                | message_attachment_count                   | integer               |                                  | f     | f        | t        | f
+ product.pricelist                | message_follower_ids                       | one2many              | mail.followers                   | t     | f        | f        | f
+ product.pricelist                | message_has_error                          | boolean               |                                  | f     | f        | t        | f
+ product.pricelist                | message_has_error_counter                  | integer               |                                  | f     | f        | t        | f
+ product.pricelist                | message_has_sms_error                      | boolean               |                                  | f     | f        | t        | f
+ product.pricelist                | message_ids                                | one2many              | mail.message                     | t     | f        | f        | f
+ product.pricelist                | message_is_follower                        | boolean               |                                  | f     | f        | t        | f
+ product.pricelist                | message_needaction                         | boolean               |                                  | f     | f        | t        | f
+ product.pricelist                | message_needaction_counter                 | integer               |                                  | f     | f        | t        | f
+ product.pricelist                | message_partner_ids                        | many2many             | res.partner                      | f     | f        | f        | f
+ product.pricelist                | my_activity_date_deadline                  | date                  |                                  | f     | f        | t        | f
+ product.pricelist                | name                                       | char                  |                                  | t     | t        | f        | f
+ product.pricelist                | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.pricelist                | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.pricelist                | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.pricelist.item           | allowed_uom_ids                            | many2many             | uom.uom                          | f     | f        | t        | f
+ product.pricelist.item           | applied_on                                 | selection             |                                  | t     | t        | t        | f
+ product.pricelist.item           | base                                       | selection             |                                  | t     | t        | f        | f
+ product.pricelist.item           | base_pricelist_id                          | many2one              | product.pricelist                | t     | f        | f        | f
+ product.pricelist.item           | categ_id                                   | many2one              | product.category                 | t     | f        | f        | f
+ product.pricelist.item           | company_id                                 | many2one              | res.company                      | t     | f        | t        | f
+ product.pricelist.item           | compute_price                              | selection             |                                  | t     | t        | f        | f
+ product.pricelist.item           | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.pricelist.item           | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.pricelist.item           | currency_id                                | many2one              | res.currency                     | t     | f        | t        | f
+ product.pricelist.item           | date_end                                   | datetime              |                                  | t     | f        | f        | f
+ product.pricelist.item           | date_start                                 | datetime              |                                  | t     | f        | f        | f
+ product.pricelist.item           | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.pricelist.item           | fixed_price                                | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | id                                         | integer               |                                  | t     | f        | t        | f
+ product.pricelist.item           | is_plain_discount                          | boolean               |                                  | f     | f        | t        | f
+ product.pricelist.item           | is_pricelist_required                      | boolean               |                                  | f     | f        | t        | f
+ product.pricelist.item           | min_quantity                               | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | name                                       | char                  |                                  | f     | f        | t        | f
+ product.pricelist.item           | price                                      | char                  |                                  | f     | f        | t        | f
+ product.pricelist.item           | price_discount                             | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | pricelist_id                               | many2one              | product.pricelist                | t     | f        | f        | f
+ product.pricelist.item           | price_markup                               | float                 |                                  | f     | f        | f        | f
+ product.pricelist.item           | price_max_margin                           | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | price_min_margin                           | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | price_round                                | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | price_surcharge                            | float                 |                                  | t     | f        | f        | f
+ product.pricelist.item           | product_id                                 | many2one              | product.product                  | t     | f        | f        | f
+ product.pricelist.item           | product_tmpl_id                            | many2one              | product.template                 | t     | f        | f        | f
+ product.pricelist.item           | product_uom_name                           | char                  |                                  | f     | f        | t        | f
+ product.pricelist.item           | product_variant_count                      | integer               |                                  | f     | f        | t        | f
+ product.pricelist.item           | rule_tip                                   | char                  |                                  | f     | f        | t        | f
+ product.pricelist.item           | uom_id                                     | many2one              | uom.uom                          | t     | f        | f        | f
+ product.pricelist.item           | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.pricelist.item           | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.product                  | active                                     | boolean               |                                  | t     | f        | f        | f
+ product.product                  | activity_date_deadline                     | date                  |                                  | f     | f        | t        | f
+ product.product                  | activity_exception_decoration              | selection             |                                  | f     | f        | t        | f
+ product.product                  | activity_exception_icon                    | char                  |                                  | f     | f        | t        | f
+ product.product                  | activity_ids                               | one2many              | mail.activity                    | t     | f        | f        | f
+ product.product                  | activity_plans_ids                         | many2many             | mail.activity.plan               | f     | f        | t        | f
+ product.product                  | activity_state                             | selection             |                                  | f     | f        | t        | f
+ product.product                  | activity_summary                           | char                  |                                  | f     | f        | f        | f
+ product.product                  | activity_type_icon                         | char                  |                                  | f     | f        | t        | f
+ product.product                  | activity_type_id                           | many2one              | mail.activity.type               | f     | f        | f        | f
+ product.product                  | activity_user_id                           | many2one              | res.users                        | f     | f        | t        | f
+ product.product                  | additional_product_tag_ids                 | many2many             | product.tag                      | t     | f        | f        | f
+ product.product                  | all_product_tag_ids                        | many2many             | product.tag                      | f     | f        | t        | f
+ product.product                  | attribute_line_ids                         | one2many              | product.template.attribute.line  | f     | f        | f        | f
+ product.product                  | barcode                                    | char                  |                                  | t     | f        | f        | f
+ product.product                  | base_unit_count                            | float                 |                                  | t     | t        | f        | f
+ product.product                  | base_unit_id                               | many2one              | product.base.unit                | t     | f        | f        | f
+ product.product                  | base_unit_name                             | char                  |                                  | f     | f        | t        | f
+ product.product                  | base_unit_price                            | monetary              |                                  | f     | f        | t        | f
+ product.product                  | can_image_1024_be_zoomed                   | boolean               |                                  | f     | f        | t        | f
+ product.product                  | can_image_variant_1024_be_zoomed           | boolean               |                                  | t     | f        | t        | f
+ product.product                  | catalog_is_in_order                        | boolean               |                                  | f     | f        | f        | f
+ product.product                  | categ_id                                   | many2one              | product.category                 | f     | f        | f        | f
+ product.product                  | code                                       | char                  |                                  | f     | f        | t        | f
+ product.product                  | color                                      | integer               |                                  | f     | f        | f        | f
+ product.product                  | combination_indices                        | char                  |                                  | t     | f        | t        | f
+ product.product                  | combo_ids                                  | many2many             | product.combo                    | f     | f        | f        | f
+ product.product                  | company_id                                 | many2one              | res.company                      | f     | f        | f        | f
+ product.product                  | cost_currency_id                           | many2one              | res.currency                     | f     | f        | t        | f
+ product.product                  | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.product                  | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.product                  | currency_id                                | many2one              | res.currency                     | f     | f        | t        | f
+ product.product                  | default_code                               | char                  |                                  | t     | f        | f        | f
+ product.product                  | description                                | html                  |                                  | f     | f        | f        | f
+ product.product                  | description_purchase                       | text                  |                                  | f     | f        | f        | f
+ product.product                  | description_sale                           | text                  |                                  | f     | f        | f        | f
+ product.product                  | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.product                  | extra_uom_ids                              | many2many             | uom.uom                          | t     | f        | f        | f
+ product.product                  | fixed_pricelist_rule_ids                   | one2many              | product.pricelist.item           | f     | f        | f        | f
+ product.product                  | free_qty                                   | float                 |                                  | f     | f        | t        | f
+ product.product                  | has_configurable_attributes                | boolean               |                                  | f     | f        | t        | f
+ product.product                  | has_message                                | boolean               |                                  | f     | f        | t        | f
+ product.product                  | id                                         | integer               |                                  | t     | f        | t        | f
+ product.product                  | image_1024                                 | binary                |                                  | f     | f        | t        | f
+ product.product                  | image_128                                  | binary                |                                  | f     | f        | t        | f
+ product.product                  | image_1920                                 | binary                |                                  | f     | f        | f        | f
+ product.product                  | image_256                                  | binary                |                                  | f     | f        | t        | f
+ product.product                  | image_512                                  | binary                |                                  | f     | f        | t        | f
+ product.product                  | image_variant_1024                         | binary                |                                  | t     | f        | t        | f
+ product.product                  | image_variant_128                          | binary                |                                  | t     | f        | t        | f
+ product.product                  | image_variant_1920                         | binary                |                                  | t     | f        | f        | f
+ product.product                  | image_variant_256                          | binary                |                                  | t     | f        | t        | f
+ product.product                  | image_variant_512                          | binary                |                                  | t     | f        | t        | f
+ product.product                  | import_attribute_values                    | char                  |                                  | f     | f        | f        | f
+ product.product                  | incoming_qty                               | float                 |                                  | f     | f        | t        | f
+ product.product                  | is_dynamically_created                     | boolean               |                                  | f     | f        | t        | f
+ product.product                  | is_favorite                                | boolean               |                                  | t     | f        | f        | f
+ product.product                  | is_product_variant                         | boolean               |                                  | f     | f        | t        | f
+ product.product                  | is_storable                                | boolean               |                                  | f     | f        | f        | f
+ product.product                  | list_price                                 | float                 |                                  | f     | f        | f        | f
+ product.product                  | lst_price                                  | float                 |                                  | t     | f        | f        | f
+ product.product                  | message_attachment_count                   | integer               |                                  | f     | f        | t        | f
+ product.product                  | message_follower_ids                       | one2many              | mail.followers                   | t     | f        | f        | f
+ product.product                  | message_has_error                          | boolean               |                                  | f     | f        | t        | f
+ product.product                  | message_has_error_counter                  | integer               |                                  | f     | f        | t        | f
+ product.product                  | message_has_sms_error                      | boolean               |                                  | f     | f        | t        | f
+ product.product                  | message_ids                                | one2many              | mail.message                     | t     | f        | f        | f
+ product.product                  | message_is_follower                        | boolean               |                                  | f     | f        | t        | f
+ product.product                  | message_needaction                         | boolean               |                                  | f     | f        | t        | f
+ product.product                  | message_needaction_counter                 | integer               |                                  | f     | f        | t        | f
+ product.product                  | message_partner_ids                        | many2many             | res.partner                      | f     | f        | f        | f
+ product.product                  | my_activity_date_deadline                  | date                  |                                  | f     | f        | t        | f
+ product.product                  | name                                       | char                  |                                  | f     | t        | f        | f
+ product.product                  | outgoing_qty                               | float                 |                                  | f     | f        | t        | f
+ product.product                  | partner_ref                                | char                  |                                  | f     | f        | t        | f
+ product.product                  | price_extra                                | float                 |                                  | f     | f        | t        | f
+ product.product                  | pricelist_rule_ids                         | one2many              | product.pricelist.item           | f     | f        | f        | f
+ product.product                  | product_document_count                     | integer               |                                  | f     | f        | t        | f
+ product.product                  | product_document_ids                       | one2many              | product.document                 | t     | f        | f        | f
+ product.product                  | product_properties                         | properties            |                                  | f     | f        | f        | f
+ product.product                  | product_tag_ids                            | many2many             | product.tag                      | f     | f        | f        | f
+ product.product                  | product_template_attribute_value_ids       | many2many             | product.template.attribute.value | t     | f        | f        | f
+ product.product                  | product_template_variant_value_ids         | many2many             | product.template.attribute.value | t     | f        | f        | f
+ product.product                  | product_tmpl_id                            | many2one              | product.template                 | t     | t        | f        | f
+ product.product                  | product_tooltip                            | char                  |                                  | f     | f        | t        | f
+ product.product                  | product_uom_ids                            | one2many              | product.uom                      | t     | f        | f        | f
+ product.product                  | product_variant_count                      | integer               |                                  | f     | f        | t        | f
+ product.product                  | product_variant_id                         | many2one              | product.product                  | f     | f        | t        | f
+ product.product                  | product_variant_ids                        | one2many              | product.product                  | f     | t        | f        | f
+ product.product                  | purchase_ok                                | boolean               |                                  | f     | f        | f        | f
+ product.product                  | qty_available                              | float                 |                                  | t     | f        | f        | t
+ product.product                  | sale_ok                                    | boolean               |                                  | f     | f        | f        | f
+ product.product                  | seller_ids                                 | one2many              | product.supplierinfo             | f     | f        | f        | f
+ product.product                  | sequence                                   | integer               |                                  | f     | f        | f        | f
+ product.product                  | service_tracking                           | selection             |                                  | f     | t        | f        | f
+ product.product                  | show_qty_update_button                     | boolean               |                                  | f     | f        | t        | f
+ product.product                  | show_sales_price_page                      | boolean               |                                  | f     | f        | t        | f
+ product.product                  | standard_price                             | float                 |                                  | t     | f        | f        | t
+ product.product                  | type                                       | selection             |                                  | f     | t        | f        | f
+ product.product                  | uom_id                                     | many2one              | uom.uom                          | f     | t        | f        | f
+ product.product                  | uom_ids                                    | many2many             | uom.uom                          | f     | f        | f        | f
+ product.product                  | uom_name                                   | char                  |                                  | f     | f        | t        | f
+ product.product                  | valid_product_template_attribute_line_ids  | many2many             | product.template.attribute.line  | f     | f        | t        | f
+ product.product                  | variant_seller_ids                         | one2many              | product.supplierinfo             | f     | f        | f        | f
+ product.product                  | virtual_available                          | float                 |                                  | f     | f        | t        | f
+ product.product                  | volume                                     | float                 |                                  | t     | f        | f        | f
+ product.product                  | volume_uom_name                            | char                  |                                  | f     | f        | t        | f
+ product.product                  | weight                                     | float                 |                                  | t     | f        | f        | f
+ product.product                  | weight_uom_name                            | char                  |                                  | f     | f        | t        | f
+ product.product                  | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.product                  | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.supplierinfo             | company_id                                 | many2one              | res.company                      | t     | f        | f        | f
+ product.supplierinfo             | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.supplierinfo             | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.supplierinfo             | currency_id                                | many2one              | res.currency                     | t     | t        | f        | f
+ product.supplierinfo             | date_end                                   | date                  |                                  | t     | f        | f        | f
+ product.supplierinfo             | date_start                                 | date                  |                                  | t     | f        | f        | f
+ product.supplierinfo             | delay                                      | integer               |                                  | t     | t        | f        | f
+ product.supplierinfo             | discount                                   | float                 |                                  | t     | f        | f        | f
+ product.supplierinfo             | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.supplierinfo             | id                                         | integer               |                                  | t     | f        | t        | f
+ product.supplierinfo             | min_qty                                    | float                 |                                  | t     | t        | f        | f
+ product.supplierinfo             | partner_id                                 | many2one              | res.partner                      | t     | t        | f        | f
+ product.supplierinfo             | price                                      | float                 |                                  | t     | f        | f        | f
+ product.supplierinfo             | price_discounted                           | float                 |                                  | f     | f        | t        | f
+ product.supplierinfo             | product_code                               | char                  |                                  | t     | f        | f        | f
+ product.supplierinfo             | product_id                                 | many2one              | product.product                  | t     | f        | f        | f
+ product.supplierinfo             | product_name                               | char                  |                                  | t     | f        | f        | f
+ product.supplierinfo             | product_tmpl_id                            | many2one              | product.template                 | t     | t        | f        | f
+ product.supplierinfo             | product_variant_count                      | integer               |                                  | f     | f        | t        | f
+ product.supplierinfo             | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.supplierinfo             | uom_id                                     | many2one              | uom.uom                          | t     | t        | f        | f
+ product.supplierinfo             | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.supplierinfo             | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.tag                      | color                                      | char                  |                                  | t     | f        | f        | f
+ product.tag                      | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.tag                      | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.tag                      | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.tag                      | id                                         | integer               |                                  | t     | f        | t        | f
+ product.tag                      | image                                      | binary                |                                  | t     | f        | f        | f
+ product.tag                      | name                                       | char                  |                                  | t     | t        | f        | f
+ product.tag                      | product_ids                                | many2many             | product.product                  | f     | f        | t        | f
+ product.tag                      | product_product_ids                        | many2many             | product.product                  | t     | f        | f        | f
+ product.tag                      | product_template_ids                       | many2many             | product.template                 | t     | f        | f        | f
+ product.tag                      | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.tag                      | visible_to_customers                       | boolean               |                                  | t     | f        | f        | f
+ product.tag                      | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.tag                      | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.template                 | active                                     | boolean               |                                  | t     | f        | f        | f
+ product.template                 | activity_date_deadline                     | date                  |                                  | f     | f        | t        | f
+ product.template                 | activity_exception_decoration              | selection             |                                  | f     | f        | t        | f
+ product.template                 | activity_exception_icon                    | char                  |                                  | f     | f        | t        | f
+ product.template                 | activity_ids                               | one2many              | mail.activity                    | t     | f        | f        | f
+ product.template                 | activity_plans_ids                         | many2many             | mail.activity.plan               | f     | f        | t        | f
+ product.template                 | activity_state                             | selection             |                                  | f     | f        | t        | f
+ product.template                 | activity_summary                           | char                  |                                  | f     | f        | f        | f
+ product.template                 | activity_type_icon                         | char                  |                                  | f     | f        | t        | f
+ product.template                 | activity_type_id                           | many2one              | mail.activity.type               | f     | f        | f        | f
+ product.template                 | activity_user_id                           | many2one              | res.users                        | f     | f        | t        | f
+ product.template                 | attribute_line_ids                         | one2many              | product.template.attribute.line  | t     | f        | f        | f
+ product.template                 | barcode                                    | char                  |                                  | t     | f        | f        | f
+ product.template                 | base_unit_count                            | float                 |                                  | t     | t        | f        | f
+ product.template                 | base_unit_id                               | many2one              | product.base.unit                | t     | f        | f        | f
+ product.template                 | base_unit_name                             | char                  |                                  | f     | f        | t        | f
+ product.template                 | base_unit_price                            | monetary              |                                  | f     | f        | t        | f
+ product.template                 | can_image_1024_be_zoomed                   | boolean               |                                  | t     | f        | t        | f
+ product.template                 | categ_id                                   | many2one              | product.category                 | t     | f        | f        | f
+ product.template                 | color                                      | integer               |                                  | t     | f        | f        | f
+ product.template                 | combo_ids                                  | many2many             | product.combo                    | t     | f        | f        | f
+ product.template                 | company_id                                 | many2one              | res.company                      | t     | f        | f        | f
+ product.template                 | cost_currency_id                           | many2one              | res.currency                     | f     | f        | t        | f
+ product.template                 | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.template                 | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.template                 | currency_id                                | many2one              | res.currency                     | f     | f        | t        | f
+ product.template                 | default_code                               | char                  |                                  | t     | f        | f        | f
+ product.template                 | description                                | html                  |                                  | t     | f        | f        | f
+ product.template                 | description_purchase                       | text                  |                                  | t     | f        | f        | f
+ product.template                 | description_sale                           | text                  |                                  | t     | f        | f        | f
+ product.template                 | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.template                 | fixed_pricelist_rule_ids                   | one2many              | product.pricelist.item           | t     | f        | f        | f
+ product.template                 | free_qty                                   | float                 |                                  | f     | f        | t        | f
+ product.template                 | has_configurable_attributes                | boolean               |                                  | t     | f        | t        | f
+ product.template                 | has_message                                | boolean               |                                  | f     | f        | t        | f
+ product.template                 | id                                         | integer               |                                  | t     | f        | t        | f
+ product.template                 | image_1024                                 | binary                |                                  | t     | f        | t        | f
+ product.template                 | image_128                                  | binary                |                                  | t     | f        | t        | f
+ product.template                 | image_1920                                 | binary                |                                  | t     | f        | f        | f
+ product.template                 | image_256                                  | binary                |                                  | t     | f        | t        | f
+ product.template                 | image_512                                  | binary                |                                  | t     | f        | t        | f
+ product.template                 | import_attribute_values                    | char                  |                                  | f     | f        | f        | f
+ product.template                 | incoming_qty                               | float                 |                                  | f     | f        | t        | f
+ product.template                 | is_dynamically_created                     | boolean               |                                  | f     | f        | t        | f
+ product.template                 | is_favorite                                | boolean               |                                  | t     | f        | f        | f
+ product.template                 | is_product_variant                         | boolean               |                                  | f     | f        | t        | f
+ product.template                 | is_storable                                | boolean               |                                  | t     | f        | f        | f
+ product.template                 | list_price                                 | float                 |                                  | t     | f        | f        | f
+ product.template                 | message_attachment_count                   | integer               |                                  | f     | f        | t        | f
+ product.template                 | message_follower_ids                       | one2many              | mail.followers                   | t     | f        | f        | f
+ product.template                 | message_has_error                          | boolean               |                                  | f     | f        | t        | f
+ product.template                 | message_has_error_counter                  | integer               |                                  | f     | f        | t        | f
+ product.template                 | message_has_sms_error                      | boolean               |                                  | f     | f        | t        | f
+ product.template                 | message_ids                                | one2many              | mail.message                     | t     | f        | f        | f
+ product.template                 | message_is_follower                        | boolean               |                                  | f     | f        | t        | f
+ product.template                 | message_needaction                         | boolean               |                                  | f     | f        | t        | f
+ product.template                 | message_needaction_counter                 | integer               |                                  | f     | f        | t        | f
+ product.template                 | message_partner_ids                        | many2many             | res.partner                      | f     | f        | f        | f
+ product.template                 | my_activity_date_deadline                  | date                  |                                  | f     | f        | t        | f
+ product.template                 | name                                       | char                  |                                  | t     | t        | f        | f
+ product.template                 | outgoing_qty                               | float                 |                                  | f     | f        | t        | f
+ product.template                 | pricelist_rule_ids                         | one2many              | product.pricelist.item           | t     | f        | f        | f
+ product.template                 | product_document_count                     | integer               |                                  | f     | f        | t        | f
+ product.template                 | product_document_ids                       | one2many              | product.document                 | t     | f        | f        | f
+ product.template                 | product_properties                         | properties            |                                  | t     | f        | f        | f
+ product.template                 | product_tag_ids                            | many2many             | product.tag                      | t     | f        | f        | f
+ product.template                 | product_tooltip                            | char                  |                                  | f     | f        | t        | f
+ product.template                 | product_variant_count                      | integer               |                                  | f     | f        | t        | f
+ product.template                 | product_variant_id                         | many2one              | product.product                  | f     | f        | t        | f
+ product.template                 | product_variant_ids                        | one2many              | product.product                  | t     | t        | f        | f
+ product.template                 | purchase_ok                                | boolean               |                                  | t     | f        | f        | f
+ product.template                 | qty_available                              | float                 |                                  | f     | f        | f        | f
+ product.template                 | sale_ok                                    | boolean               |                                  | t     | f        | f        | f
+ product.template                 | seller_ids                                 | one2many              | product.supplierinfo             | t     | f        | f        | f
+ product.template                 | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.template                 | service_tracking                           | selection             |                                  | t     | t        | f        | f
+ product.template                 | show_qty_update_button                     | boolean               |                                  | f     | f        | t        | f
+ product.template                 | show_sales_price_page                      | boolean               |                                  | f     | f        | t        | f
+ product.template                 | standard_price                             | float                 |                                  | f     | f        | f        | f
+ product.template                 | type                                       | selection             |                                  | t     | t        | f        | f
+ product.template                 | uom_id                                     | many2one              | uom.uom                          | t     | t        | f        | f
+ product.template                 | uom_ids                                    | many2many             | uom.uom                          | t     | f        | f        | f
+ product.template                 | uom_name                                   | char                  |                                  | f     | f        | t        | f
+ product.template                 | valid_product_template_attribute_line_ids  | many2many             | product.template.attribute.line  | f     | f        | t        | f
+ product.template                 | variant_seller_ids                         | one2many              | product.supplierinfo             | t     | f        | f        | f
+ product.template                 | virtual_available                          | float                 |                                  | f     | f        | t        | f
+ product.template                 | volume                                     | float                 |                                  | t     | f        | f        | f
+ product.template                 | volume_uom_name                            | char                  |                                  | f     | f        | t        | f
+ product.template                 | weight                                     | float                 |                                  | t     | f        | f        | f
+ product.template                 | weight_uom_name                            | char                  |                                  | f     | f        | t        | f
+ product.template                 | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.template                 | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.template.attribute.line  | active                                     | boolean               |                                  | t     | f        | f        | f
+ product.template.attribute.line  | attribute_id                               | many2one              | product.attribute                | t     | t        | f        | f
+ product.template.attribute.line  | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.template.attribute.line  | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.template.attribute.line  | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.template.attribute.line  | id                                         | integer               |                                  | t     | f        | t        | f
+ product.template.attribute.line  | product_template_value_ids                 | one2many              | product.template.attribute.value | t     | f        | f        | f
+ product.template.attribute.line  | product_tmpl_id                            | many2one              | product.template                 | t     | t        | f        | f
+ product.template.attribute.line  | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.template.attribute.line  | value_count                                | integer               |                                  | t     | f        | t        | f
+ product.template.attribute.line  | value_ids                                  | many2many             | product.attribute.value          | t     | f        | f        | f
+ product.template.attribute.line  | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.template.attribute.line  | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.template.attribute.value | attribute_id                               | many2one              | product.attribute                | t     | f        | t        | f
+ product.template.attribute.value | attribute_line_id                          | many2one              | product.template.attribute.line  | t     | t        | f        | f
+ product.template.attribute.value | color                                      | integer               |                                  | t     | f        | f        | f
+ product.template.attribute.value | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.template.attribute.value | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.template.attribute.value | currency_id                                | many2one              | res.currency                     | f     | f        | t        | f
+ product.template.attribute.value | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.template.attribute.value | display_type                               | selection             |                                  | f     | f        | t        | f
+ product.template.attribute.value | excluded_value_ids                         | many2many             | product.template.attribute.value | t     | f        | f        | f
+ product.template.attribute.value | html_color                                 | char                  |                                  | f     | f        | t        | f
+ product.template.attribute.value | id                                         | integer               |                                  | t     | f        | t        | f
+ product.template.attribute.value | image                                      | binary                |                                  | f     | f        | t        | f
+ product.template.attribute.value | is_custom                                  | boolean               |                                  | f     | f        | t        | f
+ product.template.attribute.value | name                                       | char                  |                                  | f     | f        | t        | f
+ product.template.attribute.value | price_extra                                | float                 |                                  | t     | f        | f        | f
+ product.template.attribute.value | product_attribute_value_id                 | many2one              | product.attribute.value          | t     | t        | f        | f
+ product.template.attribute.value | product_tmpl_id                            | many2one              | product.template                 | t     | f        | t        | f
+ product.template.attribute.value | ptav_active                                | boolean               |                                  | t     | f        | f        | f
+ product.template.attribute.value | ptav_product_variant_ids                   | many2many             | product.product                  | t     | f        | t        | f
+ product.template.attribute.value | sequence                                   | integer               |                                  | t     | f        | f        | f
+ product.template.attribute.value | show_price_extra                           | boolean               |                                  | t     | f        | f        | f
+ product.template.attribute.value | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.template.attribute.value | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+ product.uom                      | allowed_uom_ids                            | many2many             | uom.uom                          | f     | f        | t        | f
+ product.uom                      | barcode                                    | char                  |                                  | t     | t        | f        | f
+ product.uom                      | company_id                                 | many2one              | res.company                      | t     | f        | f        | f
+ product.uom                      | create_date                                | datetime              |                                  | t     | f        | t        | f
+ product.uom                      | create_uid                                 | many2one              | res.users                        | t     | f        | t        | f
+ product.uom                      | display_name                               | char                  |                                  | f     | f        | t        | f
+ product.uom                      | id                                         | integer               |                                  | t     | f        | t        | f
+ product.uom                      | product_id                                 | many2one              | product.product                  | t     | t        | f        | f
+ product.uom                      | uom_id                                     | many2one              | uom.uom                          | t     | t        | f        | f
+ product.uom                      | write_date                                 | datetime              |                                  | t     | f        | t        | f
+ product.uom                      | write_uid                                  | many2one              | res.users                        | t     | f        | t        | f
+
+            table_name            |                column_name                 |          data_type          | is_nullable |                        column_default                        
+----------------------------------+--------------------------------------------+-----------------------------+-------------+--------------------------------------------------------------
+ product_attribute                | id                                         | integer                     | NO          | nextval('product_attribute_id_seq'::regclass)
+ product_attribute                | sequence                                   | integer                     | YES         | 
+ product_attribute                | create_uid                                 | integer                     | YES         | 
+ product_attribute                | write_uid                                  | integer                     | YES         | 
+ product_attribute                | create_variant                             | character varying           | NO          | 
+ product_attribute                | display_type                               | character varying           | NO          | 
+ product_attribute                | name                                       | jsonb                       | NO          | 
+ product_attribute                | active                                     | boolean                     | YES         | 
+ product_attribute                | create_date                                | timestamp without time zone | YES         | 
+ product_attribute                | write_date                                 | timestamp without time zone | YES         | 
+ product_attribute_custom_value   | id                                         | integer                     | NO          | nextval('product_attribute_custom_value_id_seq'::regclass)
+ product_attribute_custom_value   | custom_product_template_attribute_value_id | integer                     | NO          | 
+ product_attribute_custom_value   | create_uid                                 | integer                     | YES         | 
+ product_attribute_custom_value   | write_uid                                  | integer                     | YES         | 
+ product_attribute_custom_value   | custom_value                               | character varying           | YES         | 
+ product_attribute_custom_value   | create_date                                | timestamp without time zone | YES         | 
+ product_attribute_custom_value   | write_date                                 | timestamp without time zone | YES         | 
+ product_attribute_value          | id                                         | integer                     | NO          | nextval('product_attribute_value_id_seq'::regclass)
+ product_attribute_value          | sequence                                   | integer                     | YES         | 
+ product_attribute_value          | attribute_id                               | integer                     | NO          | 
+ product_attribute_value          | color                                      | integer                     | YES         | 
+ product_attribute_value          | create_uid                                 | integer                     | YES         | 
+ product_attribute_value          | write_uid                                  | integer                     | YES         | 
+ product_attribute_value          | html_color                                 | character varying           | YES         | 
+ product_attribute_value          | name                                       | jsonb                       | NO          | 
+ product_attribute_value          | is_custom                                  | boolean                     | YES         | 
+ product_attribute_value          | active                                     | boolean                     | YES         | 
+ product_attribute_value          | create_date                                | timestamp without time zone | YES         | 
+ product_attribute_value          | write_date                                 | timestamp without time zone | YES         | 
+ product_attribute_value          | default_extra_price                        | double precision            | YES         | 
+ product_base_unit                | id                                         | integer                     | NO          | nextval('product_base_unit_id_seq'::regclass)
+ product_base_unit                | create_uid                                 | integer                     | YES         | 
+ product_base_unit                | write_uid                                  | integer                     | YES         | 
+ product_base_unit                | name                                       | jsonb                       | NO          | 
+ product_base_unit                | create_date                                | timestamp without time zone | YES         | 
+ product_base_unit                | write_date                                 | timestamp without time zone | YES         | 
+ product_category                 | id                                         | integer                     | NO          | nextval('product_category_id_seq'::regclass)
+ product_category                 | parent_id                                  | integer                     | YES         | 
+ product_category                 | company_id                                 | integer                     | YES         | 
+ product_category                 | create_uid                                 | integer                     | YES         | 
+ product_category                 | write_uid                                  | integer                     | YES         | 
+ product_category                 | parent_path                                | character varying           | YES         | 
+ product_category                 | name                                       | jsonb                       | NO          | 
+ product_category                 | product_properties_definition              | jsonb                       | YES         | 
+ product_category                 | create_date                                | timestamp without time zone | YES         | 
+ product_category                 | write_date                                 | timestamp without time zone | YES         | 
+ product_combo                    | id                                         | integer                     | NO          | nextval('product_combo_id_seq'::regclass)
+ product_combo                    | sequence                                   | integer                     | YES         | 
+ product_combo                    | company_id                                 | integer                     | YES         | 
+ product_combo                    | create_uid                                 | integer                     | YES         | 
+ product_combo                    | write_uid                                  | integer                     | YES         | 
+ product_combo                    | name                                       | jsonb                       | NO          | 
+ product_combo                    | create_date                                | timestamp without time zone | YES         | 
+ product_combo                    | write_date                                 | timestamp without time zone | YES         | 
+ product_combo_item               | id                                         | integer                     | NO          | nextval('product_combo_item_id_seq'::regclass)
+ product_combo_item               | company_id                                 | integer                     | YES         | 
+ product_combo_item               | combo_id                                   | integer                     | NO          | 
+ product_combo_item               | product_id                                 | integer                     | NO          | 
+ product_combo_item               | create_uid                                 | integer                     | YES         | 
+ product_combo_item               | write_uid                                  | integer                     | YES         | 
+ product_combo_item               | extra_price                                | numeric                     | YES         | 
+ product_combo_item               | create_date                                | timestamp without time zone | YES         | 
+ product_combo_item               | write_date                                 | timestamp without time zone | YES         | 
+ product_pricelist                | id                                         | integer                     | NO          | nextval('product_pricelist_id_seq'::regclass)
+ product_pricelist                | sequence                                   | integer                     | YES         | 
+ product_pricelist                | currency_id                                | integer                     | NO          | 
+ product_pricelist                | company_id                                 | integer                     | YES         | 
+ product_pricelist                | create_uid                                 | integer                     | YES         | 
+ product_pricelist                | write_uid                                  | integer                     | YES         | 
+ product_pricelist                | name                                       | jsonb                       | NO          | 
+ product_pricelist                | active                                     | boolean                     | YES         | 
+ product_pricelist                | create_date                                | timestamp without time zone | YES         | 
+ product_pricelist                | write_date                                 | timestamp without time zone | YES         | 
+ product_pricelist_item           | id                                         | integer                     | NO          | nextval('product_pricelist_item_id_seq'::regclass)
+ product_pricelist_item           | pricelist_id                               | integer                     | YES         | 
+ product_pricelist_item           | company_id                                 | integer                     | YES         | 
+ product_pricelist_item           | currency_id                                | integer                     | YES         | 
+ product_pricelist_item           | categ_id                                   | integer                     | YES         | 
+ product_pricelist_item           | product_tmpl_id                            | integer                     | YES         | 
+ product_pricelist_item           | product_id                                 | integer                     | YES         | 
+ product_pricelist_item           | uom_id                                     | integer                     | YES         | 
+ product_pricelist_item           | base_pricelist_id                          | integer                     | YES         | 
+ product_pricelist_item           | create_uid                                 | integer                     | YES         | 
+ product_pricelist_item           | write_uid                                  | integer                     | YES         | 
+ product_pricelist_item           | applied_on                                 | character varying           | NO          | 
+ product_pricelist_item           | base                                       | character varying           | NO          | 
+ product_pricelist_item           | compute_price                              | character varying           | NO          | 
+ product_pricelist_item           | min_quantity                               | numeric                     | YES         | 
+ product_pricelist_item           | fixed_price                                | numeric                     | YES         | 
+ product_pricelist_item           | price_discount                             | numeric                     | YES         | 
+ product_pricelist_item           | price_round                                | numeric                     | YES         | 
+ product_pricelist_item           | price_surcharge                            | numeric                     | YES         | 
+ product_pricelist_item           | price_min_margin                           | numeric                     | YES         | 
+ product_pricelist_item           | price_max_margin                           | numeric                     | YES         | 
+ product_pricelist_item           | date_start                                 | timestamp without time zone | YES         | 
+ product_pricelist_item           | date_end                                   | timestamp without time zone | YES         | 
+ product_pricelist_item           | create_date                                | timestamp without time zone | YES         | 
+ product_pricelist_item           | write_date                                 | timestamp without time zone | YES         | 
+ product_product                  | id                                         | integer                     | NO          | nextval('product_product_id_seq'::regclass)
+ product_product                  | product_tmpl_id                            | integer                     | NO          | 
+ product_product                  | base_unit_id                               | integer                     | YES         | 
+ product_product                  | create_uid                                 | integer                     | YES         | 
+ product_product                  | write_uid                                  | integer                     | YES         | 
+ product_product                  | default_code                               | character varying           | YES         | 
+ product_product                  | barcode                                    | character varying           | YES         | 
+ product_product                  | combination_indices                        | character varying           | YES         | 
+ product_product                  | standard_price                             | jsonb                       | YES         | 
+ product_product                  | qty_available                              | jsonb                       | YES         | 
+ product_product                  | lst_price                                  | numeric                     | YES         | 
+ product_product                  | volume                                     | numeric                     | YES         | 
+ product_product                  | weight                                     | numeric                     | YES         | 
+ product_product                  | base_unit_count                            | numeric                     | NO          | 
+ product_product                  | active                                     | boolean                     | YES         | 
+ product_product                  | can_image_variant_1024_be_zoomed           | boolean                     | YES         | 
+ product_product                  | is_favorite                                | boolean                     | YES         | 
+ product_product                  | write_date                                 | timestamp without time zone | YES         | 
+ product_product                  | create_date                                | timestamp without time zone | YES         | 
+ product_supplierinfo             | id                                         | integer                     | NO          | nextval('product_supplierinfo_id_seq'::regclass)
+ product_supplierinfo             | partner_id                                 | integer                     | NO          | 
+ product_supplierinfo             | sequence                                   | integer                     | YES         | 
+ product_supplierinfo             | uom_id                                     | integer                     | NO          | 
+ product_supplierinfo             | company_id                                 | integer                     | YES         | 
+ product_supplierinfo             | currency_id                                | integer                     | NO          | 
+ product_supplierinfo             | product_id                                 | integer                     | YES         | 
+ product_supplierinfo             | product_tmpl_id                            | integer                     | NO          | 
+ product_supplierinfo             | delay                                      | integer                     | NO          | 
+ product_supplierinfo             | create_uid                                 | integer                     | YES         | 
+ product_supplierinfo             | write_uid                                  | integer                     | YES         | 
+ product_supplierinfo             | product_name                               | character varying           | YES         | 
+ product_supplierinfo             | product_code                               | character varying           | YES         | 
+ product_supplierinfo             | date_start                                 | date                        | YES         | 
+ product_supplierinfo             | date_end                                   | date                        | YES         | 
+ product_supplierinfo             | min_qty                                    | numeric                     | NO          | 
+ product_supplierinfo             | price                                      | numeric                     | YES         | 
+ product_supplierinfo             | discount                                   | numeric                     | YES         | 
+ product_supplierinfo             | create_date                                | timestamp without time zone | YES         | 
+ product_supplierinfo             | write_date                                 | timestamp without time zone | YES         | 
+ product_tag                      | id                                         | integer                     | NO          | nextval('product_tag_id_seq'::regclass)
+ product_tag                      | sequence                                   | integer                     | YES         | 
+ product_tag                      | create_uid                                 | integer                     | YES         | 
+ product_tag                      | write_uid                                  | integer                     | YES         | 
+ product_tag                      | color                                      | character varying           | YES         | 
+ product_tag                      | name                                       | jsonb                       | NO          | 
+ product_tag                      | visible_to_customers                       | boolean                     | YES         | 
+ product_tag                      | create_date                                | timestamp without time zone | YES         | 
+ product_tag                      | write_date                                 | timestamp without time zone | YES         | 
+ product_template                 | id                                         | integer                     | NO          | nextval('product_template_id_seq'::regclass)
+ product_template                 | sequence                                   | integer                     | YES         | 
+ product_template                 | categ_id                                   | integer                     | YES         | 
+ product_template                 | uom_id                                     | integer                     | NO          | 
+ product_template                 | company_id                                 | integer                     | YES         | 
+ product_template                 | color                                      | integer                     | YES         | 
+ product_template                 | base_unit_id                               | integer                     | YES         | 
+ product_template                 | create_uid                                 | integer                     | YES         | 
+ product_template                 | write_uid                                  | integer                     | YES         | 
+ product_template                 | type                                       | character varying           | NO          | 
+ product_template                 | service_tracking                           | character varying           | NO          | 
+ product_template                 | barcode                                    | character varying           | YES         | 
+ product_template                 | default_code                               | character varying           | YES         | 
+ product_template                 | name                                       | jsonb                       | NO          | 
+ product_template                 | description                                | jsonb                       | YES         | 
+ product_template                 | description_purchase                       | jsonb                       | YES         | 
+ product_template                 | description_sale                           | jsonb                       | YES         | 
+ product_template                 | product_properties                         | jsonb                       | YES         | 
+ product_template                 | list_price                                 | numeric                     | YES         | 
+ product_template                 | volume                                     | numeric                     | YES         | 
+ product_template                 | weight                                     | numeric                     | YES         | 
+ product_template                 | base_unit_count                            | numeric                     | NO          | 
+ product_template                 | is_storable                                | boolean                     | YES         | 
+ product_template                 | sale_ok                                    | boolean                     | YES         | 
+ product_template                 | purchase_ok                                | boolean                     | YES         | 
+ product_template                 | active                                     | boolean                     | YES         | 
+ product_template                 | can_image_1024_be_zoomed                   | boolean                     | YES         | 
+ product_template                 | has_configurable_attributes                | boolean                     | YES         | 
+ product_template                 | is_favorite                                | boolean                     | YES         | 
+ product_template                 | create_date                                | timestamp without time zone | YES         | 
+ product_template                 | write_date                                 | timestamp without time zone | YES         | 
+ product_template_attribute_line  | id                                         | integer                     | NO          | nextval('product_template_attribute_line_id_seq'::regclass)
+ product_template_attribute_line  | product_tmpl_id                            | integer                     | NO          | 
+ product_template_attribute_line  | sequence                                   | integer                     | YES         | 
+ product_template_attribute_line  | attribute_id                               | integer                     | NO          | 
+ product_template_attribute_line  | value_count                                | integer                     | YES         | 
+ product_template_attribute_line  | create_uid                                 | integer                     | YES         | 
+ product_template_attribute_line  | write_uid                                  | integer                     | YES         | 
+ product_template_attribute_line  | active                                     | boolean                     | YES         | 
+ product_template_attribute_line  | create_date                                | timestamp without time zone | YES         | 
+ product_template_attribute_line  | write_date                                 | timestamp without time zone | YES         | 
+ product_template_attribute_value | id                                         | integer                     | NO          | nextval('product_template_attribute_value_id_seq'::regclass)
+ product_template_attribute_value | sequence                                   | integer                     | YES         | 
+ product_template_attribute_value | product_attribute_value_id                 | integer                     | NO          | 
+ product_template_attribute_value | attribute_line_id                          | integer                     | NO          | 
+ product_template_attribute_value | product_tmpl_id                            | integer                     | YES         | 
+ product_template_attribute_value | attribute_id                               | integer                     | YES         | 
+ product_template_attribute_value | color                                      | integer                     | YES         | 
+ product_template_attribute_value | create_uid                                 | integer                     | YES         | 
+ product_template_attribute_value | write_uid                                  | integer                     | YES         | 
+ product_template_attribute_value | price_extra                                | numeric                     | YES         | 
+ product_template_attribute_value | ptav_active                                | boolean                     | YES         | 
+ product_template_attribute_value | show_price_extra                           | boolean                     | YES         | 
+ product_template_attribute_value | create_date                                | timestamp without time zone | YES         | 
+ product_template_attribute_value | write_date                                 | timestamp without time zone | YES         | 
+ product_uom                      | id                                         | integer                     | NO          | nextval('product_uom_id_seq'::regclass)
+ product_uom                      | uom_id                                     | integer                     | NO          | 
+ product_uom                      | product_id                                 | integer                     | NO          | 
+ product_uom                      | company_id                                 | integer                     | YES         | 
+ product_uom                      | create_uid                                 | integer                     | YES         | 
+ product_uom                      | write_uid                                  | integer                     | YES         | 
+ product_uom                      | barcode                                    | character varying           | NO          | 
+ product_uom                      | create_date                                | timestamp without time zone | YES         | 
+ product_uom                      | write_date                                 | timestamp without time zone | YES         | 
+
+             conrelid             |                             conname                             |                                                    pg_get_constraintdef                                                     
+----------------------------------+-----------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------
+ product_template                 | product_template_base_unit_count_not_null                       | NOT NULL base_unit_count
+ product_template                 | product_template_base_unit_id_fkey                              | FOREIGN KEY (base_unit_id) REFERENCES product_base_unit(id) ON DELETE SET NULL
+ product_template                 | product_template_categ_id_fkey                                  | FOREIGN KEY (categ_id) REFERENCES product_category(id) ON DELETE SET NULL
+ product_template                 | product_template_company_id_fkey                                | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_template                 | product_template_create_uid_fkey                                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_template                 | product_template_id_not_null                                    | NOT NULL id
+ product_template                 | product_template_name_not_null                                  | NOT NULL name
+ product_template                 | product_template_pkey                                           | PRIMARY KEY (id)
+ product_template                 | product_template_service_tracking_not_null                      | NOT NULL service_tracking
+ product_template                 | product_template_type_not_null                                  | NOT NULL type
+ product_template                 | product_template_uom_id_fkey                                    | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE RESTRICT
+ product_template                 | product_template_uom_id_not_null                                | NOT NULL uom_id
+ product_template                 | product_template_write_uid_fkey                                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_product                  | product_product_base_unit_count_not_null                        | NOT NULL base_unit_count
+ product_product                  | product_product_base_unit_id_fkey                               | FOREIGN KEY (base_unit_id) REFERENCES product_base_unit(id) ON DELETE SET NULL
+ product_product                  | product_product_create_uid_fkey                                 | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_product                  | product_product_id_not_null                                     | NOT NULL id
+ product_product                  | product_product_pkey                                            | PRIMARY KEY (id)
+ product_product                  | product_product_product_tmpl_id_fkey                            | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+ product_product                  | product_product_product_tmpl_id_not_null                        | NOT NULL product_tmpl_id
+ product_product                  | product_product_write_uid_fkey                                  | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_attribute                | product_attribute_check_multi_checkbox_no_variant               | CHECK ((((display_type)::text <> 'multi'::text) OR ((create_variant)::text = 'no_variant'::text)))
+ product_attribute                | product_attribute_create_uid_fkey                               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_attribute                | product_attribute_create_variant_not_null                       | NOT NULL create_variant
+ product_attribute                | product_attribute_display_type_not_null                         | NOT NULL display_type
+ product_attribute                | product_attribute_id_not_null                                   | NOT NULL id
+ product_attribute                | product_attribute_name_not_null                                 | NOT NULL name
+ product_attribute                | product_attribute_pkey                                          | PRIMARY KEY (id)
+ product_attribute                | product_attribute_write_uid_fkey                                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_attribute_custom_value   | product_attribute_custom_va_custom_product_template_at_not_null | NOT NULL custom_product_template_attribute_value_id
+ product_attribute_custom_value   | product_attribute_custom_valu_custom_product_template_attr_fkey | FOREIGN KEY (custom_product_template_attribute_value_id) REFERENCES product_template_attribute_value(id) ON DELETE RESTRICT
+ product_attribute_custom_value   | product_attribute_custom_value_create_uid_fkey                  | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_attribute_custom_value   | product_attribute_custom_value_id_not_null                      | NOT NULL id
+ product_attribute_custom_value   | product_attribute_custom_value_pkey                             | PRIMARY KEY (id)
+ product_attribute_custom_value   | product_attribute_custom_value_write_uid_fkey                   | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_attribute_value          | product_attribute_value_attribute_id_fkey                       | FOREIGN KEY (attribute_id) REFERENCES product_attribute(id) ON DELETE CASCADE
+ product_attribute_value          | product_attribute_value_attribute_id_not_null                   | NOT NULL attribute_id
+ product_attribute_value          | product_attribute_value_create_uid_fkey                         | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_attribute_value          | product_attribute_value_id_not_null                             | NOT NULL id
+ product_attribute_value          | product_attribute_value_name_not_null                           | NOT NULL name
+ product_attribute_value          | product_attribute_value_pkey                                    | PRIMARY KEY (id)
+ product_attribute_value          | product_attribute_value_write_uid_fkey                          | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_base_unit                | product_base_unit_create_uid_fkey                               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_base_unit                | product_base_unit_id_not_null                                   | NOT NULL id
+ product_base_unit                | product_base_unit_name_not_null                                 | NOT NULL name
+ product_base_unit                | product_base_unit_pkey                                          | PRIMARY KEY (id)
+ product_base_unit                | product_base_unit_write_uid_fkey                                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_category                 | product_category_company_id_fkey                                | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_category                 | product_category_create_uid_fkey                                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_category                 | product_category_id_not_null                                    | NOT NULL id
+ product_category                 | product_category_name_not_null                                  | NOT NULL name
+ product_category                 | product_category_parent_id_fkey                                 | FOREIGN KEY (parent_id) REFERENCES product_category(id) ON DELETE CASCADE
+ product_category                 | product_category_pkey                                           | PRIMARY KEY (id)
+ product_category                 | product_category_write_uid_fkey                                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_combo                    | product_combo_company_id_fkey                                   | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_combo                    | product_combo_create_uid_fkey                                   | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_combo                    | product_combo_id_not_null                                       | NOT NULL id
+ product_combo                    | product_combo_name_not_null                                     | NOT NULL name
+ product_combo                    | product_combo_pkey                                              | PRIMARY KEY (id)
+ product_combo                    | product_combo_write_uid_fkey                                    | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_combo_item               | product_combo_item_combo_id_fkey                                | FOREIGN KEY (combo_id) REFERENCES product_combo(id) ON DELETE CASCADE
+ product_combo_item               | product_combo_item_combo_id_not_null                            | NOT NULL combo_id
+ product_combo_item               | product_combo_item_company_id_fkey                              | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_combo_item               | product_combo_item_create_uid_fkey                              | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_combo_item               | product_combo_item_id_not_null                                  | NOT NULL id
+ product_combo_item               | product_combo_item_pkey                                         | PRIMARY KEY (id)
+ product_combo_item               | product_combo_item_product_id_fkey                              | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE RESTRICT
+ product_combo_item               | product_combo_item_product_id_not_null                          | NOT NULL product_id
+ product_combo_item               | product_combo_item_write_uid_fkey                               | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_pricelist                | product_pricelist_company_id_fkey                               | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_pricelist                | product_pricelist_create_uid_fkey                               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_pricelist                | product_pricelist_currency_id_fkey                              | FOREIGN KEY (currency_id) REFERENCES res_currency(id) ON DELETE RESTRICT
+ product_pricelist                | product_pricelist_currency_id_not_null                          | NOT NULL currency_id
+ product_pricelist                | product_pricelist_id_not_null                                   | NOT NULL id
+ product_pricelist                | product_pricelist_name_not_null                                 | NOT NULL name
+ product_pricelist                | product_pricelist_pkey                                          | PRIMARY KEY (id)
+ product_pricelist                | product_pricelist_write_uid_fkey                                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_pricelist_item           | product_pricelist_item_applied_on_not_null                      | NOT NULL applied_on
+ product_pricelist_item           | product_pricelist_item_base_not_null                            | NOT NULL base
+ product_pricelist_item           | product_pricelist_item_base_pricelist_id_fkey                   | FOREIGN KEY (base_pricelist_id) REFERENCES product_pricelist(id) ON DELETE SET NULL
+ product_pricelist_item           | product_pricelist_item_categ_id_fkey                            | FOREIGN KEY (categ_id) REFERENCES product_category(id) ON DELETE CASCADE
+ product_pricelist_item           | product_pricelist_item_company_id_fkey                          | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_pricelist_item           | product_pricelist_item_compute_price_not_null                   | NOT NULL compute_price
+ product_pricelist_item           | product_pricelist_item_create_uid_fkey                          | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_pricelist_item           | product_pricelist_item_currency_id_fkey                         | FOREIGN KEY (currency_id) REFERENCES res_currency(id) ON DELETE SET NULL
+ product_pricelist_item           | product_pricelist_item_id_not_null                              | NOT NULL id
+ product_pricelist_item           | product_pricelist_item_pkey                                     | PRIMARY KEY (id)
+ product_pricelist_item           | product_pricelist_item_pricelist_id_fkey                        | FOREIGN KEY (pricelist_id) REFERENCES product_pricelist(id) ON DELETE CASCADE
+ product_pricelist_item           | product_pricelist_item_product_id_fkey                          | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE CASCADE
+ product_pricelist_item           | product_pricelist_item_product_tmpl_id_fkey                     | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+ product_pricelist_item           | product_pricelist_item_uom_id_fkey                              | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE SET NULL
+ product_pricelist_item           | product_pricelist_item_write_uid_fkey                           | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_supplierinfo             | product_supplierinfo_company_id_fkey                            | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_supplierinfo             | product_supplierinfo_create_uid_fkey                            | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_supplierinfo             | product_supplierinfo_currency_id_fkey                           | FOREIGN KEY (currency_id) REFERENCES res_currency(id) ON DELETE RESTRICT
+ product_supplierinfo             | product_supplierinfo_currency_id_not_null                       | NOT NULL currency_id
+ product_supplierinfo             | product_supplierinfo_delay_not_null                             | NOT NULL delay
+ product_supplierinfo             | product_supplierinfo_id_not_null                                | NOT NULL id
+ product_supplierinfo             | product_supplierinfo_min_qty_not_null                           | NOT NULL min_qty
+ product_supplierinfo             | product_supplierinfo_partner_id_fkey                            | FOREIGN KEY (partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ product_supplierinfo             | product_supplierinfo_partner_id_not_null                        | NOT NULL partner_id
+ product_supplierinfo             | product_supplierinfo_pkey                                       | PRIMARY KEY (id)
+ product_supplierinfo             | product_supplierinfo_product_id_fkey                            | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE SET NULL
+ product_supplierinfo             | product_supplierinfo_product_tmpl_id_fkey                       | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+ product_supplierinfo             | product_supplierinfo_product_tmpl_id_not_null                   | NOT NULL product_tmpl_id
+ product_supplierinfo             | product_supplierinfo_uom_id_fkey                                | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE RESTRICT
+ product_supplierinfo             | product_supplierinfo_uom_id_not_null                            | NOT NULL uom_id
+ product_supplierinfo             | product_supplierinfo_write_uid_fkey                             | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_tag                      | product_tag_create_uid_fkey                                     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_tag                      | product_tag_id_not_null                                         | NOT NULL id
+ product_tag                      | product_tag_name_not_null                                       | NOT NULL name
+ product_tag                      | product_tag_name_uniq                                           | UNIQUE (name)
+ product_tag                      | product_tag_pkey                                                | PRIMARY KEY (id)
+ product_tag                      | product_tag_write_uid_fkey                                      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_template_attribute_line  | product_template_attribute_line_attribute_id_fkey               | FOREIGN KEY (attribute_id) REFERENCES product_attribute(id) ON DELETE RESTRICT
+ product_template_attribute_line  | product_template_attribute_line_attribute_id_not_null           | NOT NULL attribute_id
+ product_template_attribute_line  | product_template_attribute_line_create_uid_fkey                 | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_template_attribute_line  | product_template_attribute_line_id_not_null                     | NOT NULL id
+ product_template_attribute_line  | product_template_attribute_line_pkey                            | PRIMARY KEY (id)
+ product_template_attribute_line  | product_template_attribute_line_product_tmpl_id_fkey            | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+ product_template_attribute_line  | product_template_attribute_line_product_tmpl_id_not_null        | NOT NULL product_tmpl_id
+ product_template_attribute_line  | product_template_attribute_line_write_uid_fkey                  | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_template_attribute_value | product_template_attribute__product_attribute_value_id_not_null | NOT NULL product_attribute_value_id
+ product_template_attribute_value | product_template_attribute_valu_product_attribute_value_id_fkey | FOREIGN KEY (product_attribute_value_id) REFERENCES product_attribute_value(id) ON DELETE CASCADE
+ product_template_attribute_value | product_template_attribute_value_attribute_id_fkey              | FOREIGN KEY (attribute_id) REFERENCES product_attribute(id) ON DELETE SET NULL
+ product_template_attribute_value | product_template_attribute_value_attribute_line_id_fkey         | FOREIGN KEY (attribute_line_id) REFERENCES product_template_attribute_line(id) ON DELETE CASCADE
+ product_template_attribute_value | product_template_attribute_value_attribute_line_id_not_null     | NOT NULL attribute_line_id
+ product_template_attribute_value | product_template_attribute_value_attribute_value_unique         | UNIQUE (attribute_line_id, product_attribute_value_id)
+ product_template_attribute_value | product_template_attribute_value_create_uid_fkey                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_template_attribute_value | product_template_attribute_value_id_not_null                    | NOT NULL id
+ product_template_attribute_value | product_template_attribute_value_pkey                           | PRIMARY KEY (id)
+ product_template_attribute_value | product_template_attribute_value_product_tmpl_id_fkey           | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE SET NULL
+ product_template_attribute_value | product_template_attribute_value_write_uid_fkey                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_uom                      | product_uom_barcode_not_null                                    | NOT NULL barcode
+ product_uom                      | product_uom_barcode_uniq                                        | UNIQUE (barcode)
+ product_uom                      | product_uom_company_id_fkey                                     | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ product_uom                      | product_uom_create_uid_fkey                                     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ product_uom                      | product_uom_id_not_null                                         | NOT NULL id
+ product_uom                      | product_uom_pkey                                                | PRIMARY KEY (id)
+ product_uom                      | product_uom_product_id_fkey                                     | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE CASCADE
+ product_uom                      | product_uom_product_id_not_null                                 | NOT NULL product_id
+ product_uom                      | product_uom_uom_id_fkey                                         | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE CASCADE
+ product_uom                      | product_uom_uom_id_not_null                                     | NOT NULL uom_id
+ product_uom                      | product_uom_write_uid_fkey                                      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+
+                            indexname                            |                                                                                      indexdef                                                                                      
+-----------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ product_attribute__sequence_index                               | CREATE INDEX product_attribute__sequence_index ON public.product_attribute USING btree (sequence)
+ product_attribute_pkey                                          | CREATE UNIQUE INDEX product_attribute_pkey ON public.product_attribute USING btree (id)
+ product_attribute_custom_value_pkey                             | CREATE UNIQUE INDEX product_attribute_custom_value_pkey ON public.product_attribute_custom_value USING btree (id)
+ product_attribute_value__attribute_id_index                     | CREATE INDEX product_attribute_value__attribute_id_index ON public.product_attribute_value USING btree (attribute_id)
+ product_attribute_value__sequence_index                         | CREATE INDEX product_attribute_value__sequence_index ON public.product_attribute_value USING btree (sequence)
+ product_attribute_value_pkey                                    | CREATE UNIQUE INDEX product_attribute_value_pkey ON public.product_attribute_value USING btree (id)
+ product_base_unit_pkey                                          | CREATE UNIQUE INDEX product_base_unit_pkey ON public.product_base_unit USING btree (id)
+ product_category__parent_id_index                               | CREATE INDEX product_category__parent_id_index ON public.product_category USING btree (parent_id)
+ product_category__parent_path_index                             | CREATE INDEX product_category__parent_path_index ON public.product_category USING btree (parent_path)
+ product_category_pkey                                           | CREATE UNIQUE INDEX product_category_pkey ON public.product_category USING btree (id)
+ product_combo__company_id_index                                 | CREATE INDEX product_combo__company_id_index ON public.product_combo USING btree (company_id)
+ product_combo_pkey                                              | CREATE UNIQUE INDEX product_combo_pkey ON public.product_combo USING btree (id)
+ product_combo_item__combo_id_index                              | CREATE INDEX product_combo_item__combo_id_index ON public.product_combo_item USING btree (combo_id)
+ product_combo_item__product_id_index                            | CREATE INDEX product_combo_item__product_id_index ON public.product_combo_item USING btree (product_id)
+ product_combo_item_pkey                                         | CREATE UNIQUE INDEX product_combo_item_pkey ON public.product_combo_item USING btree (id)
+ product_pricelist_pkey                                          | CREATE UNIQUE INDEX product_pricelist_pkey ON public.product_pricelist USING btree (id)
+ product_pricelist_item__compute_price_index                     | CREATE INDEX product_pricelist_item__compute_price_index ON public.product_pricelist_item USING btree (compute_price)
+ product_pricelist_item__pricelist_id_index                      | CREATE INDEX product_pricelist_item__pricelist_id_index ON public.product_pricelist_item USING btree (pricelist_id)
+ product_pricelist_item__product_id_index                        | CREATE INDEX product_pricelist_item__product_id_index ON public.product_pricelist_item USING btree (product_id) WHERE (product_id IS NOT NULL)
+ product_pricelist_item__product_tmpl_id_index                   | CREATE INDEX product_pricelist_item__product_tmpl_id_index ON public.product_pricelist_item USING btree (product_tmpl_id) WHERE (product_tmpl_id IS NOT NULL)
+ product_pricelist_item_pkey                                     | CREATE UNIQUE INDEX product_pricelist_item_pkey ON public.product_pricelist_item USING btree (id)
+ product_product__barcode_index                                  | CREATE INDEX product_product__barcode_index ON public.product_product USING btree (barcode) WHERE (barcode IS NOT NULL)
+ product_product__combination_indices_index                      | CREATE INDEX product_product__combination_indices_index ON public.product_product USING btree (combination_indices)
+ product_product__default_code_index                             | CREATE INDEX product_product__default_code_index ON public.product_product USING btree (default_code)
+ product_product__product_tmpl_id_index                          | CREATE INDEX product_product__product_tmpl_id_index ON public.product_product USING btree (product_tmpl_id)
+ product_product__qty_available_index                            | CREATE INDEX product_product__qty_available_index ON public.product_product USING btree (((qty_available IS NOT NULL))) WHERE (qty_available IS NOT NULL)
+ product_product__standard_price_index                           | CREATE INDEX product_product__standard_price_index ON public.product_product USING btree (((standard_price IS NOT NULL))) WHERE (standard_price IS NOT NULL)
+ product_product_combination_unique                              | CREATE UNIQUE INDEX product_product_combination_unique ON public.product_product USING btree (product_tmpl_id, combination_indices) WHERE (active IS TRUE)
+ product_product_is_favorite_index                               | CREATE INDEX product_product_is_favorite_index ON public.product_product USING btree (is_favorite) WHERE (is_favorite IS TRUE)
+ product_product_pkey                                            | CREATE UNIQUE INDEX product_product_pkey ON public.product_product USING btree (id)
+ product_supplierinfo__company_id_index                          | CREATE INDEX product_supplierinfo__company_id_index ON public.product_supplierinfo USING btree (company_id)
+ product_supplierinfo__product_tmpl_id_index                     | CREATE INDEX product_supplierinfo__product_tmpl_id_index ON public.product_supplierinfo USING btree (product_tmpl_id)
+ product_supplierinfo_pkey                                       | CREATE UNIQUE INDEX product_supplierinfo_pkey ON public.product_supplierinfo USING btree (id)
+ product_tag_name_uniq                                           | CREATE UNIQUE INDEX product_tag_name_uniq ON public.product_tag USING btree (name)
+ product_tag_pkey                                                | CREATE UNIQUE INDEX product_tag_pkey ON public.product_tag USING btree (id)
+ product_template__categ_id_index                                | CREATE INDEX product_template__categ_id_index ON public.product_template USING btree (categ_id) WHERE (categ_id IS NOT NULL)
+ product_template__company_id_index                              | CREATE INDEX product_template__company_id_index ON public.product_template USING btree (company_id)
+ product_template__uom_id_index                                  | CREATE INDEX product_template__uom_id_index ON public.product_template USING btree (uom_id)
+ product_template_is_favorite_index                              | CREATE INDEX product_template_is_favorite_index ON public.product_template USING btree (is_favorite) WHERE (is_favorite IS TRUE)
+ product_template_pkey                                           | CREATE UNIQUE INDEX product_template_pkey ON public.product_template USING btree (id)
+ product_template_attribute_line__attribute_id_index             | CREATE INDEX product_template_attribute_line__attribute_id_index ON public.product_template_attribute_line USING btree (attribute_id)
+ product_template_attribute_line__product_tmpl_id_index          | CREATE INDEX product_template_attribute_line__product_tmpl_id_index ON public.product_template_attribute_line USING btree (product_tmpl_id)
+ product_template_attribute_line_pkey                            | CREATE UNIQUE INDEX product_template_attribute_line_pkey ON public.product_template_attribute_line USING btree (id)
+ product_template_attribute_value__attribute_id_index            | CREATE INDEX product_template_attribute_value__attribute_id_index ON public.product_template_attribute_value USING btree (attribute_id)
+ product_template_attribute_value__attribute_line_id_index       | CREATE INDEX product_template_attribute_value__attribute_line_id_index ON public.product_template_attribute_value USING btree (attribute_line_id)
+ product_template_attribute_value__product_attribute_va_63041d9e | CREATE INDEX product_template_attribute_value__product_attribute_va_63041d9e ON public.product_template_attribute_value USING btree (product_attribute_value_id)
+ product_template_attribute_value__product_tmpl_id_index         | CREATE INDEX product_template_attribute_value__product_tmpl_id_index ON public.product_template_attribute_value USING btree (product_tmpl_id)
+ product_template_attribute_value_attribute_value_unique         | CREATE UNIQUE INDEX product_template_attribute_value_attribute_value_unique ON public.product_template_attribute_value USING btree (attribute_line_id, product_attribute_value_id)
+ product_template_attribute_value_pkey                           | CREATE UNIQUE INDEX product_template_attribute_value_pkey ON public.product_template_attribute_value USING btree (id)
+ product_uom__barcode_index                                      | CREATE INDEX product_uom__barcode_index ON public.product_uom USING btree (barcode) WHERE (barcode IS NOT NULL)
+ product_uom__product_id_index                                   | CREATE INDEX product_uom__product_id_index ON public.product_uom USING btree (product_id)
+ product_uom__uom_id_index                                       | CREATE INDEX product_uom__uom_id_index ON public.product_uom USING btree (uom_id)
+ product_uom_barcode_uniq                                        | CREATE UNIQUE INDEX product_uom_barcode_uniq ON public.product_uom USING btree (barcode)
+ product_uom_pkey                                                | CREATE UNIQUE INDEX product_uom_pkey ON public.product_uom USING btree (id)
+
+            table_name            |                column_name                 |        foreign_table_name        | foreign_column_name | delete_rule 
+----------------------------------+--------------------------------------------+----------------------------------+---------------------+-------------
+ product_attribute                | create_uid                                 | res_users                        | id                  | SET NULL
+ product_attribute                | write_uid                                  | res_users                        | id                  | SET NULL
+ product_attribute_custom_value   | create_uid                                 | res_users                        | id                  | SET NULL
+ product_attribute_custom_value   | custom_product_template_attribute_value_id | product_template_attribute_value | id                  | RESTRICT
+ product_attribute_custom_value   | write_uid                                  | res_users                        | id                  | SET NULL
+ product_attribute_value          | attribute_id                               | product_attribute                | id                  | CASCADE
+ product_attribute_value          | create_uid                                 | res_users                        | id                  | SET NULL
+ product_attribute_value          | write_uid                                  | res_users                        | id                  | SET NULL
+ product_base_unit                | create_uid                                 | res_users                        | id                  | SET NULL
+ product_base_unit                | write_uid                                  | res_users                        | id                  | SET NULL
+ product_category                 | company_id                                 | res_company                      | id                  | SET NULL
+ product_category                 | create_uid                                 | res_users                        | id                  | SET NULL
+ product_category                 | parent_id                                  | product_category                 | id                  | CASCADE
+ product_category                 | write_uid                                  | res_users                        | id                  | SET NULL
+ product_combo                    | company_id                                 | res_company                      | id                  | SET NULL
+ product_combo                    | create_uid                                 | res_users                        | id                  | SET NULL
+ product_combo                    | write_uid                                  | res_users                        | id                  | SET NULL
+ product_combo_item               | combo_id                                   | product_combo                    | id                  | CASCADE
+ product_combo_item               | company_id                                 | res_company                      | id                  | SET NULL
+ product_combo_item               | create_uid                                 | res_users                        | id                  | SET NULL
+ product_combo_item               | product_id                                 | product_product                  | id                  | RESTRICT
+ product_combo_item               | write_uid                                  | res_users                        | id                  | SET NULL
+ product_pricelist                | company_id                                 | res_company                      | id                  | SET NULL
+ product_pricelist                | create_uid                                 | res_users                        | id                  | SET NULL
+ product_pricelist                | currency_id                                | res_currency                     | id                  | RESTRICT
+ product_pricelist                | write_uid                                  | res_users                        | id                  | SET NULL
+ product_pricelist_item           | base_pricelist_id                          | product_pricelist                | id                  | SET NULL
+ product_pricelist_item           | categ_id                                   | product_category                 | id                  | CASCADE
+ product_pricelist_item           | company_id                                 | res_company                      | id                  | SET NULL
+ product_pricelist_item           | create_uid                                 | res_users                        | id                  | SET NULL
+ product_pricelist_item           | currency_id                                | res_currency                     | id                  | SET NULL
+ product_pricelist_item           | pricelist_id                               | product_pricelist                | id                  | CASCADE
+ product_pricelist_item           | product_id                                 | product_product                  | id                  | CASCADE
+ product_pricelist_item           | product_tmpl_id                            | product_template                 | id                  | CASCADE
+ product_pricelist_item           | uom_id                                     | uom_uom                          | id                  | SET NULL
+ product_pricelist_item           | write_uid                                  | res_users                        | id                  | SET NULL
+ product_product                  | base_unit_id                               | product_base_unit                | id                  | SET NULL
+ product_product                  | create_uid                                 | res_users                        | id                  | SET NULL
+ product_product                  | product_tmpl_id                            | product_template                 | id                  | CASCADE
+ product_product                  | write_uid                                  | res_users                        | id                  | SET NULL
+ product_supplierinfo             | company_id                                 | res_company                      | id                  | SET NULL
+ product_supplierinfo             | create_uid                                 | res_users                        | id                  | SET NULL
+ product_supplierinfo             | currency_id                                | res_currency                     | id                  | RESTRICT
+ product_supplierinfo             | partner_id                                 | res_partner                      | id                  | CASCADE
+ product_supplierinfo             | product_id                                 | product_product                  | id                  | SET NULL
+ product_supplierinfo             | product_tmpl_id                            | product_template                 | id                  | CASCADE
+ product_supplierinfo             | uom_id                                     | uom_uom                          | id                  | RESTRICT
+ product_supplierinfo             | write_uid                                  | res_users                        | id                  | SET NULL
+ product_tag                      | create_uid                                 | res_users                        | id                  | SET NULL
+ product_tag                      | write_uid                                  | res_users                        | id                  | SET NULL
+ product_template                 | base_unit_id                               | product_base_unit                | id                  | SET NULL
+ product_template                 | categ_id                                   | product_category                 | id                  | SET NULL
+ product_template                 | company_id                                 | res_company                      | id                  | SET NULL
+ product_template                 | create_uid                                 | res_users                        | id                  | SET NULL
+ product_template                 | uom_id                                     | uom_uom                          | id                  | RESTRICT
+ product_template                 | write_uid                                  | res_users                        | id                  | SET NULL
+ product_template_attribute_line  | attribute_id                               | product_attribute                | id                  | RESTRICT
+ product_template_attribute_line  | create_uid                                 | res_users                        | id                  | SET NULL
+ product_template_attribute_line  | product_tmpl_id                            | product_template                 | id                  | CASCADE
+ product_template_attribute_line  | write_uid                                  | res_users                        | id                  | SET NULL
+ product_template_attribute_value | attribute_id                               | product_attribute                | id                  | SET NULL
+ product_template_attribute_value | attribute_line_id                          | product_template_attribute_line  | id                  | CASCADE
+ product_template_attribute_value | create_uid                                 | res_users                        | id                  | SET NULL
+ product_template_attribute_value | product_attribute_value_id                 | product_attribute_value          | id                  | CASCADE
+ product_template_attribute_value | product_tmpl_id                            | product_template                 | id                  | SET NULL
+ product_template_attribute_value | write_uid                                  | res_users                        | id                  | SET NULL
+ product_uom                      | company_id                                 | res_company                      | id                  | SET NULL
+ product_uom                      | create_uid                                 | res_users                        | id                  | SET NULL
+ product_uom                      | product_id                                 | product_product                  | id                  | CASCADE
+ product_uom                      | uom_id                                     | uom_uom                          | id                  | CASCADE
+ product_uom                      | write_uid                                  | res_users                        | id                  | SET NULL
+

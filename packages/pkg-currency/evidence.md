@@ -82,6 +82,10 @@ prefer-inline` and the team rule against inline `type` imports are both
 
 ## Verification (CI-pinned Bun `/home/xiro/.npm/_npx/edf1ebb15ee97eea/node_modules/.bin/bun`)
 
+Historical evidence from the dated slice whose CI runtime was the exact-pinned
+installer. CI now follows the floating `setup-bun` canary channel; see
+`docs/DIFF.md`. These results are not a claim about the current CI runtime.
+
 Red before implementation, from repo root:
 `bun test packages/pkg-currency/tests` → exit 1, `0 pass`, `2 fail`,
 `2 errors` (`Cannot find module '../index'`). One interim run caught a

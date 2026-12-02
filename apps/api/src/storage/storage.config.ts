@@ -1,5 +1,6 @@
 import type { ConfigService } from '@nestjs/config';
-import { S3Disk, type StorageModuleOptions } from '@nestjs/storage';
+import { S3Disk } from '@nestjs/storage';
+import type { StorageModuleOptions } from '@nestjs/storage';
 
 /** One private R2 bucket. Credentials are read by S3Disk from AWS_* env vars. */
 export function createStorageOptions(config: ConfigService): StorageModuleOptions {

@@ -1,0 +1,216 @@
+// `loyalty.card` (table `loyalty_card`).
+model LoyaltyCard {
+  id               BigInt           @id @default(autoincrement())
+  active           Boolean?
+  code             String
+  companyId        BigInt?          @map("company_id")
+  company          Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  expirationDate   DateTime?        @db.Date @map("expiration_date")
+  partnerId        BigInt?          @map("partner_id")
+  partner          Partner?         @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  programId        BigInt           @map("program_id")
+  program          LoyaltyProgram   @relation(fields: [programId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt        DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  loyaltyHistories LoyaltyHistory[]
+
+  @@unique([code], map: "loyalty_card__card_code_unique")
+  @@index([companyId])
+  @@index([partnerId])
+  @@index([programId])
+}
+
+// `loyalty.history` (table `loyalty_history`).
+model LoyaltyHistory {
+  id                                   BigInt           @id @default(autoincrement())
+  cardId                               BigInt           @map("card_id")
+  card                                 LoyaltyCard      @relation(fields: [cardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  description                          String
+  expirationDate                       DateTime?        @db.Date @map("expiration_date")
+  issued                               Float?
+  linkedLoyaltyHistoryId               BigInt?          @map("linked_loyalty_history_id")
+  linkedLoyaltyHistory                 LoyaltyHistory?  @relation("LoyaltyHistory_linkedLoyaltyHistoryId", fields: [linkedLoyaltyHistoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderId                              BigInt?          @map("order_id") // polymorphic id, no FK
+  orderModel                           String?          @map("order_model")
+  pointsChangedDate                    DateTime         @db.Timestamptz(6) @map("points_changed_date")
+  used                                 Float?
+  createdAt                            DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  loyaltyHistoryLinkedLoyaltyHistories LoyaltyHistory[] @relation("LoyaltyHistory_linkedLoyaltyHistoryId")
+
+  @@index([cardId])
+  @@index([expirationDate])
+  @@index([linkedLoyaltyHistoryId])
+}
+
+// `loyalty.mail` (table `loyalty_mail`).
+model LoyaltyMail {
+  id             BigInt         @id @default(autoincrement())
+  active         Boolean?
+  mailTemplateId BigInt         @map("mail_template_id")
+  mailTemplate   MailTemplate   @relation(fields: [mailTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  points         Float?
+  programId      BigInt         @map("program_id")
+  program        LoyaltyProgram @relation(fields: [programId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  trigger        String          // closed selection, CHECK in the migration
+  createdAt      DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@index([mailTemplateId])
+  @@index([programId])
+}
+
+// `loyalty.program` (table `loyalty_program`).
+model LoyaltyProgram {
+  id                              BigInt                           @id @default(autoincrement())
+  active                          Boolean?
+  appliesOn                       String                           @map("applies_on") // closed selection, CHECK in the migration
+  companyId                       BigInt?                          @map("company_id")
+  company                         Company?                         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId                      BigInt                           @map("currency_id")
+  currency                        Currency                         @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  dateFrom                        DateTime?                        @db.Date @map("date_from")
+  dateTo                          DateTime?                        @db.Date @map("date_to")
+  expireAfter                     Int?                             @map("expire_after")
+  limitUsage                      Boolean?                         @map("limit_usage")
+  maxUsage                        Int?                             @map("max_usage")
+  name                            Json                              // translated
+  oncePerUser                     Boolean?                         @map("once_per_user")
+  portalPointName                 Json?                            @map("portal_point_name") // translated
+  portalVisible                   Boolean?                         @map("portal_visible")
+  programType                     String                           @map("program_type") // closed selection, CHECK in the migration
+  sequence                        Int?
+  trigger                         String?                           // closed selection, CHECK in the migration
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  loyaltyCards                    LoyaltyCard[]
+  loyaltyMails                    LoyaltyMail[]
+  loyaltyRewards                  LoyaltyReward[]
+  loyaltyRules                    LoyaltyRule[]
+  loyaltyProgramProductPricelists LoyaltyProgramProductPricelist[]
+  loyaltyProgramResPartners       LoyaltyProgramResPartner[]
+
+  @@index([companyId])
+  @@index([currencyId])
+}
+
+// `loyalty.reward` (table `loyalty_reward`).
+model LoyaltyReward {
+  id                           BigInt                        @id @default(autoincrement())
+  active                       Boolean?
+  clearWallet                  Boolean?                      @map("clear_wallet")
+  companyId                    BigInt?                       @map("company_id")
+  company                      Company?                      @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description                  Json                           // translated
+  discount                     Float?
+  discountApplicability        String?                       @map("discount_applicability") // closed selection, CHECK in the migration
+  discountLineProductId        BigInt?                       @map("discount_line_product_id")
+  discountLineProduct          ProductVariant?               @relation("LoyaltyReward_discountLineProductId", fields: [discountLineProductId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  discountMaxAmount            Decimal?                      @db.Decimal @map("discount_max_amount")
+  discountMode                 String                        @map("discount_mode") // open selection (extended by selection_add, or values built in code): no CHECK
+  discountProductCategoryId    BigInt?                       @map("discount_product_category_id")
+  discountProductCategory      ProductCategory?              @relation(fields: [discountProductCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  discountProductDomain        String?                       @map("discount_product_domain")
+  discountProductTagId         BigInt?                       @map("discount_product_tag_id")
+  discountProductTag           ProductTag?                   @relation("LoyaltyReward_discountProductTagId", fields: [discountProductTagId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  programId                    BigInt                        @map("program_id")
+  program                      LoyaltyProgram                @relation(fields: [programId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  requiredPoints               Float?                        @map("required_points")
+  rewardProductId              BigInt?                       @map("reward_product_id")
+  rewardProduct                ProductVariant?               @relation("LoyaltyReward_rewardProductId", fields: [rewardProductId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rewardProductQty             Int?                          @map("reward_product_qty")
+  rewardProductTagId           BigInt?                       @map("reward_product_tag_id")
+  rewardProductTag             ProductTag?                   @relation("LoyaltyReward_rewardProductTagId", fields: [rewardProductTagId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rewardType                   String                        @map("reward_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  loyaltyRewardProductProducts LoyaltyRewardProductProduct[]
+
+  @@index([companyId])
+  @@index([discountLineProductId])
+  @@index([discountProductCategoryId])
+  @@index([discountProductTagId])
+  @@index([programId])
+  @@index([rewardProductId])
+  @@index([rewardProductTagId])
+}
+
+// `loyalty.rule` (table `loyalty_rule`).
+model LoyaltyRule {
+  id                         BigInt                      @id @default(autoincrement())
+  active                     Boolean?
+  code                       String?
+  companyId                  BigInt?                     @map("company_id")
+  company                    Company?                    @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  minimumAmount              Decimal?                    @db.Decimal @map("minimum_amount")
+  minimumAmountTaxMode       String                      @map("minimum_amount_tax_mode") // closed selection, CHECK in the migration
+  minimumQty                 Int?                        @map("minimum_qty")
+  mode                       String?                      // closed selection, CHECK in the migration
+  productCategoryId          BigInt?                     @map("product_category_id")
+  productCategory            ProductCategory?            @relation(fields: [productCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productDomain              String?                     @map("product_domain")
+  productTagId               BigInt?                     @map("product_tag_id")
+  productTag                 ProductTag?                 @relation(fields: [productTagId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  programId                  BigInt                      @map("program_id")
+  program                    LoyaltyProgram              @relation(fields: [programId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  rewardPointAmount          Float?                      @map("reward_point_amount")
+  rewardPointMode            String                      @map("reward_point_mode") // open selection (extended by selection_add, or values built in code): no CHECK
+  rewardPointSplit           Boolean?                    @map("reward_point_split")
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  loyaltyRuleProductProducts LoyaltyRuleProductProduct[]
+
+  @@index([companyId])
+  @@index([productCategoryId])
+  @@index([productTagId])
+  @@index([programId])
+}
+
+// Odoo relation table `loyalty_program_product_pricelist_rel` (loyalty_program_id -> loyalty.program, product_pricelist_id -> product.pricelist).
+model LoyaltyProgramProductPricelist {
+  loyaltyProgramId   BigInt           @map("loyalty_program_id")
+  loyaltyProgram     LoyaltyProgram   @relation(fields: [loyaltyProgramId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productPricelistId BigInt           @map("product_pricelist_id")
+  productPricelist   ProductPricelist @relation(fields: [productPricelistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([loyaltyProgramId, productPricelistId])
+  @@index([productPricelistId, loyaltyProgramId])
+}
+
+// Odoo relation table `loyalty_program_res_partner_rel` (loyalty_program_id -> loyalty.program, res_partner_id -> res.partner).
+model LoyaltyProgramResPartner {
+  loyaltyProgramId BigInt         @map("loyalty_program_id")
+  loyaltyProgram   LoyaltyProgram @relation(fields: [loyaltyProgramId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerId     BigInt         @map("res_partner_id")
+  resPartner       Partner        @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([loyaltyProgramId, resPartnerId])
+  @@index([resPartnerId, loyaltyProgramId])
+}
+
+// Odoo relation table `loyalty_reward_product_product_rel` (loyalty_reward_id -> loyalty.reward, product_product_id -> product.product).
+model LoyaltyRewardProductProduct {
+  loyaltyRewardId  BigInt         @map("loyalty_reward_id")
+  loyaltyReward    LoyaltyReward  @relation(fields: [loyaltyRewardId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productProductId BigInt         @map("product_product_id")
+  productProduct   ProductVariant @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([loyaltyRewardId, productProductId])
+  @@index([productProductId, loyaltyRewardId])
+}
+
+// Odoo relation table `loyalty_rule_product_product_rel` (loyalty_rule_id -> loyalty.rule, product_product_id -> product.product).
+model LoyaltyRuleProductProduct {
+  loyaltyRuleId    BigInt         @map("loyalty_rule_id")
+  loyaltyRule      LoyaltyRule    @relation(fields: [loyaltyRuleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productProductId BigInt         @map("product_product_id")
+  productProduct   ProductVariant @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([loyaltyRuleId, productProductId])
+  @@index([productProductId, loyaltyRuleId])
+}

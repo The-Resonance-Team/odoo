@@ -55,3 +55,4 @@ fails if the client is missing or stale.
 - [Product catalog (slice S3)](schema-product-catalog-map.md)
 - [Accounting and analytic (slice S4)](schema-accounting-analytic-map.md)
 - [Inventory, procurement, manufacturing (slice S5)](schema-inventory-mrp-map.md)
+- [Sales, CRM and point of sale (slice S6)](schema-sales-crm-pos-map.md)

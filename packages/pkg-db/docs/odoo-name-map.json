@@ -9880,6 +9880,1791 @@
         "package_type_id": "package_type_id"
       },
       "columns": ["package_type_id", "unit_of_measure_id"]
+    },
+    "account_bank_statement_line@point_of_sale": {
+      "prismaModel": "AccountBankStatementLinePointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "account_bank_statement_line",
+      "fields": {
+        "pos_session_id": "pos_session_id"
+      },
+      "columns": ["account_bank_statement_line_id", "pos_session_id"]
+    },
+    "account_move@point_of_sale": {
+      "prismaModel": "AccountMovePointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "account_move",
+      "fields": {
+        "pos_session_correction_id": "pos_session_correction_id",
+        "pos_session_refunds_id": "pos_session_refunds_id",
+        "pos_session_sales_id": "pos_session_sales_id",
+        "reversed_pos_order_id": "reversed_pos_order_id"
+      },
+      "columns": [
+        "account_move_id",
+        "pos_session_correction_id",
+        "pos_session_refunds_id",
+        "pos_session_sales_id",
+        "reversed_pos_order_id"
+      ]
+    },
+    "account_move_line@point_of_sale": {
+      "prismaModel": "AccountMoveLinePointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "account_move_line",
+      "fields": {
+        "pos_order_line_id": "pos_order_line_id"
+      },
+      "columns": ["account_move_line_id", "pos_order_line_id"]
+    },
+    "account_payment@point_of_sale": {
+      "prismaModel": "AccountPaymentPointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "account_payment",
+      "fields": {
+        "force_outstanding_account_id": "force_outstanding_account_id",
+        "pos_payment_method_id": "pos_payment_method_id",
+        "pos_session_id": "pos_session_id"
+      },
+      "columns": [
+        "account_payment_id",
+        "force_outstanding_account_id",
+        "pos_payment_method_id",
+        "pos_session_id"
+      ]
+    },
+    "calendar_event@crm": {
+      "prismaModel": "CalendarEventCrm",
+      "prismaFile": "crm/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "calendar_event",
+      "fields": {
+        "opportunity_id": "opportunity_id"
+      },
+      "columns": ["calendar_event_id", "opportunity_id"]
+    },
+    "chatbot.message": {
+      "prismaModel": "ChatbotMessage",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "discuss_channel_id": "discuss_channel_id",
+        "mail_message_id": "mail_message_id",
+        "script_step_id": "script_step_id",
+        "user_raw_answer": "user_raw_answer",
+        "user_raw_script_answer_id": "user_raw_script_answer_id",
+        "user_script_answer_id": "user_script_answer_id"
+      },
+      "columns": [
+        "created_at",
+        "discuss_channel_id",
+        "id",
+        "mail_message_id",
+        "script_step_id",
+        "updated_at",
+        "user_raw_answer",
+        "user_raw_script_answer_id",
+        "user_script_answer_id"
+      ]
+    },
+    "chatbot.script": {
+      "prismaModel": "ChatbotScript",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "operator_partner_id": "operator_partner_id",
+        "title": "title"
+      },
+      "columns": ["active", "created_at", "id", "operator_partner_id", "title", "updated_at"]
+    },
+    "chatbot.script.answer": {
+      "prismaModel": "ChatbotScriptAnswer",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "name": "name",
+        "redirect_link": "redirect_link",
+        "script_step_id": "script_step_id",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "name",
+        "redirect_link",
+        "script_step_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "chatbot.script.step": {
+      "prismaModel": "ChatbotScriptStep",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "chatbot_script_id": "chatbot_script_id",
+        "message": "message",
+        "sequence": "sequence",
+        "step_type": "step_type"
+      },
+      "columns": [
+        "chatbot_script_id",
+        "created_at",
+        "id",
+        "message",
+        "sequence",
+        "step_type",
+        "updated_at"
+      ]
+    },
+    "chatbot_script_answer_chatbot_script_step_rel": {
+      "prismaModel": "ChatbotScriptAnswerChatbotScriptStep",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["chatbot_script_answer_id", "chatbot_script_step_id"]
+    },
+    "chatbot_script_step@crm_livechat": {
+      "prismaModel": "ChatbotScriptStepCrmLivechat",
+      "prismaFile": "crm_livechat/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "chatbot_script_step",
+      "fields": {
+        "crm_team_id": "crm_team_id"
+      },
+      "columns": ["chatbot_script_step_id", "crm_team_id"]
+    },
+    "chatbot_script_step_im_livechat_expertise_rel": {
+      "prismaModel": "ChatbotScriptStepImLivechatExpertise",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["chatbot_script_step_id", "im_livechat_expertise_id"]
+    },
+    "crm.lead": {
+      "prismaModel": "CrmLead",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "automated_probability": "automated_probability",
+        "campaign_id": "campaign_id",
+        "city": "city",
+        "color": "color",
+        "company_id": "company_id",
+        "contact_name": "contact_name",
+        "country_id": "country_id",
+        "date_automation_last": "date_automation_last",
+        "date_closed": "date_closed",
+        "date_conversion": "date_conversion",
+        "date_deadline": "date_deadline",
+        "date_last_stage_update": "date_last_stage_update",
+        "date_open": "date_open",
+        "day_close": "day_close",
+        "day_open": "day_open",
+        "description": "description",
+        "email_domain_criterion": "email_domain_criterion",
+        "email_from": "email_from",
+        "email_normalized": "email_normalized",
+        "email_state": "email_state",
+        "expected_revenue": "expected_revenue",
+        "function": "function",
+        "lang_id": "lang_id",
+        "lead_properties": "lead_properties",
+        "lost_reason_id": "lost_reason_id",
+        "medium_id": "medium_id",
+        "name": "name",
+        "partner_id": "partner_id",
+        "partner_name": "partner_name",
+        "phone": "phone",
+        "phone_sanitized": "phone_sanitized",
+        "phone_state": "phone_state",
+        "priority": "priority",
+        "probability": "probability",
+        "prorated_revenue": "prorated_revenue",
+        "recurring_plan": "recurring_plan",
+        "recurring_revenue": "recurring_revenue",
+        "recurring_revenue_monthly": "recurring_revenue_monthly",
+        "recurring_revenue_monthly_prorated": "recurring_revenue_monthly_prorated",
+        "recurring_revenue_prorated": "recurring_revenue_prorated",
+        "referred": "referred",
+        "source_id": "source_id",
+        "stage_id": "stage_id",
+        "state_id": "state_id",
+        "street": "street",
+        "street2": "street2",
+        "team_id": "team_id",
+        "type": "type",
+        "user_id": "user_id",
+        "website": "website",
+        "won_status": "won_status",
+        "zip": "zip",
+        "utm_reference": "utm_reference"
+      },
+      "columns": [
+        "active",
+        "automated_probability",
+        "campaign_id",
+        "city",
+        "color",
+        "company_id",
+        "contact_name",
+        "country_id",
+        "created_at",
+        "date_automation_last",
+        "date_closed",
+        "date_conversion",
+        "date_deadline",
+        "date_last_stage_update",
+        "date_open",
+        "day_close",
+        "day_open",
+        "description",
+        "email_domain_criterion",
+        "email_from",
+        "email_normalized",
+        "email_state",
+        "expected_revenue",
+        "function",
+        "id",
+        "lang_id",
+        "lead_properties",
+        "lost_reason_id",
+        "medium_id",
+        "name",
+        "partner_id",
+        "partner_name",
+        "phone",
+        "phone_sanitized",
+        "phone_state",
+        "priority",
+        "probability",
+        "prorated_revenue",
+        "recurring_plan",
+        "recurring_revenue",
+        "recurring_revenue_monthly",
+        "recurring_revenue_monthly_prorated",
+        "recurring_revenue_prorated",
+        "referred",
+        "source_id",
+        "stage_id",
+        "state_id",
+        "street",
+        "street2",
+        "team_id",
+        "type",
+        "updated_at",
+        "user_id",
+        "utm_reference",
+        "website",
+        "won_status",
+        "zip"
+      ]
+    },
+    "crm.lead.scoring.frequency": {
+      "prismaModel": "CrmLeadScoringFrequency",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "lost_count": "lost_count",
+        "team_id": "team_id",
+        "value": "value",
+        "variable": "variable",
+        "won_count": "won_count"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "lost_count",
+        "team_id",
+        "updated_at",
+        "value",
+        "variable",
+        "won_count"
+      ]
+    },
+    "crm.lead.scoring.frequency.field": {
+      "prismaModel": "CrmLeadScoringFrequencyField",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "color": "color",
+        "field_id": "field_id"
+      },
+      "columns": ["color", "created_at", "field_id", "id", "updated_at"]
+    },
+    "crm.lost.reason": {
+      "prismaModel": "CrmLostReason",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "name": "name"
+      },
+      "columns": ["active", "created_at", "id", "name", "updated_at"]
+    },
+    "crm.recurring.plan": {
+      "prismaModel": "CrmRecurringPlan",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "name": "name",
+        "number_of_months": "number_of_months",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "id",
+        "name",
+        "number_of_months",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "crm.stage": {
+      "prismaModel": "CrmStage",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "fold": "fold",
+        "is_won": "is_won",
+        "name": "name",
+        "requirements": "requirements",
+        "rotting_threshold_days": "rotting_threshold_days",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "created_at",
+        "fold",
+        "id",
+        "is_won",
+        "name",
+        "requirements",
+        "rotting_threshold_days",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "crm_lead@crm_livechat": {
+      "prismaModel": "CrmLeadCrmLivechat",
+      "prismaFile": "crm_livechat/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "crm_lead",
+      "fields": {
+        "origin_channel_id": "origin_channel_id"
+      },
+      "columns": ["crm_lead_id", "origin_channel_id"]
+    },
+    "crm_lead@iap_crm": {
+      "prismaModel": "CrmLeadIapCrm",
+      "prismaFile": "iap_crm/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "crm_lead",
+      "fields": {
+        "reveal_id": "reveal_id"
+      },
+      "columns": ["crm_lead_id", "reveal_id"]
+    },
+    "crm_stage_crm_team_rel": {
+      "prismaModel": "CrmStageCrmTeam",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["crm_stage_id", "crm_team_id"]
+    },
+    "crm_tag_rel": {
+      "prismaModel": "CrmLeadTag",
+      "prismaFile": "crm/crm.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["lead_id", "tag_id"]
+    },
+    "crm_team@crm": {
+      "prismaModel": "SalesTeamCrm",
+      "prismaFile": "crm/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "crm_team",
+      "fields": {
+        "alias_id": "alias_id",
+        "assignment_domain": "assignment_domain",
+        "assignment_optout": "assignment_optout",
+        "lead_properties_definition": "lead_properties_definition",
+        "use_leads": "use_leads",
+        "use_opportunities": "use_opportunities"
+      },
+      "columns": [
+        "alias_id",
+        "assignment_domain",
+        "assignment_optout",
+        "lead_properties_definition",
+        "sales_team_id",
+        "use_leads",
+        "use_opportunities"
+      ]
+    },
+    "crm_team_member@crm": {
+      "prismaModel": "CrmTeamMemberCrm",
+      "prismaFile": "crm/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "crm_team_member",
+      "fields": {
+        "assignment_domain": "assignment_domain",
+        "assignment_domain_preferred": "assignment_domain_preferred",
+        "assignment_max": "assignment_max"
+      },
+      "columns": [
+        "assignment_domain",
+        "assignment_domain_preferred",
+        "assignment_max",
+        "crm_team_member_id"
+      ]
+    },
+    "digest_digest@crm": {
+      "prismaModel": "DigestDigestCrm",
+      "prismaFile": "crm/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "digest_digest",
+      "fields": {
+        "kpi_crm_lead_created": "kpi_crm_lead_created",
+        "kpi_crm_opportunities_won": "kpi_crm_opportunities_won"
+      },
+      "columns": ["digest_digest_id", "kpi_crm_lead_created", "kpi_crm_opportunities_won"]
+    },
+    "digest_digest@im_livechat": {
+      "prismaModel": "DigestDigestImLivechat",
+      "prismaFile": "im_livechat/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "digest_digest",
+      "fields": {
+        "kpi_livechat_conversations": "kpi_livechat_conversations",
+        "kpi_livechat_rating": "kpi_livechat_rating",
+        "kpi_livechat_response": "kpi_livechat_response"
+      },
+      "columns": [
+        "digest_digest_id",
+        "kpi_livechat_conversations",
+        "kpi_livechat_rating",
+        "kpi_livechat_response"
+      ]
+    },
+    "digest_digest@point_of_sale": {
+      "prismaModel": "DigestDigestPointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "digest_digest",
+      "fields": {
+        "kpi_pos_total": "kpi_pos_total"
+      },
+      "columns": ["digest_digest_id", "kpi_pos_total"]
+    },
+    "discuss_call_history_im_livechat_channel_member_history_rel": {
+      "prismaModel": "DiscussCallHistoryLivechatMember",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["discuss_call_history_id", "im_livechat_channel_member_history_id"]
+    },
+    "discuss_channel@crm_livechat": {
+      "prismaModel": "DiscussChannelCrmLivechat",
+      "prismaFile": "crm_livechat/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "discuss_channel",
+      "fields": {
+        "has_crm_lead": "has_crm_lead"
+      },
+      "columns": ["discuss_channel_id", "has_crm_lead"]
+    },
+    "discuss_channel@im_livechat": {
+      "prismaModel": "DiscussChannelImLivechat",
+      "prismaFile": "im_livechat/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "discuss_channel",
+      "fields": {
+        "chatbot_current_step_id": "chatbot_current_step_id",
+        "country_id": "country_id",
+        "livechat_agent_providing_help_history": "livechat_agent_providing_help_history",
+        "livechat_agent_requesting_help_history": "livechat_agent_requesting_help_history",
+        "livechat_channel_id": "livechat_channel_id",
+        "livechat_end_dt": "livechat_end_dt",
+        "livechat_failure": "livechat_failure",
+        "livechat_is_escalated": "livechat_is_escalated",
+        "livechat_lang_id": "livechat_lang_id",
+        "livechat_looking_for_help_since_dt": "livechat_looking_for_help_since_dt",
+        "livechat_note": "livechat_note",
+        "livechat_outcome": "livechat_outcome",
+        "livechat_rating": "livechat_rating",
+        "livechat_start_hour": "livechat_start_hour",
+        "livechat_status": "livechat_status",
+        "livechat_week_day": "livechat_week_day"
+      },
+      "columns": [
+        "chatbot_current_step_id",
+        "country_id",
+        "discuss_channel_id",
+        "livechat_agent_providing_help_history",
+        "livechat_agent_requesting_help_history",
+        "livechat_channel_id",
+        "livechat_end_dt",
+        "livechat_failure",
+        "livechat_is_escalated",
+        "livechat_lang_id",
+        "livechat_looking_for_help_since_dt",
+        "livechat_note",
+        "livechat_outcome",
+        "livechat_rating",
+        "livechat_start_hour",
+        "livechat_status",
+        "livechat_week_day"
+      ]
+    },
+    "discuss_channel_im_livechat_expertise_rel": {
+      "prismaModel": "DiscussChannelImLivechatExpertise",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["discuss_channel_id", "im_livechat_expertise_id"]
+    },
+    "im_livechat.channel": {
+      "prismaModel": "ImLivechatChannel",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "block_assignment_during_call": "block_assignment_during_call",
+        "button_background_color": "button_background_color",
+        "button_text": "button_text",
+        "button_text_color": "button_text_color",
+        "default_message": "default_message",
+        "header_background_color": "header_background_color",
+        "max_sessions": "max_sessions",
+        "max_sessions_mode": "max_sessions_mode",
+        "name": "name",
+        "review_link": "review_link",
+        "title_color": "title_color"
+      },
+      "columns": [
+        "block_assignment_during_call",
+        "button_background_color",
+        "button_text",
+        "button_text_color",
+        "created_at",
+        "default_message",
+        "header_background_color",
+        "id",
+        "max_sessions",
+        "max_sessions_mode",
+        "name",
+        "review_link",
+        "title_color",
+        "updated_at"
+      ]
+    },
+    "im_livechat.channel.member.history": {
+      "prismaModel": "ImLivechatChannelMemberHistory",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "call_duration_hour": "call_duration_hour",
+        "channel_id": "channel_id",
+        "chatbot_script_id": "chatbot_script_id",
+        "guest_id": "guest_id",
+        "has_call": "has_call",
+        "help_status": "help_status",
+        "livechat_member_type": "livechat_member_type",
+        "member_id": "member_id",
+        "message_count": "message_count",
+        "partner_id": "partner_id",
+        "rating": "rating",
+        "response_time_hour": "response_time_hour",
+        "session_duration_hour": "session_duration_hour"
+      },
+      "columns": [
+        "call_duration_hour",
+        "channel_id",
+        "chatbot_script_id",
+        "created_at",
+        "guest_id",
+        "has_call",
+        "help_status",
+        "id",
+        "livechat_member_type",
+        "member_id",
+        "message_count",
+        "partner_id",
+        "rating",
+        "response_time_hour",
+        "session_duration_hour",
+        "updated_at"
+      ]
+    },
+    "im_livechat.channel.rule": {
+      "prismaModel": "ImLivechatChannelRule",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "action": "action",
+        "auto_popup_timer": "auto_popup_timer",
+        "channel_id": "channel_id",
+        "chatbot_enabled_condition": "chatbot_enabled_condition",
+        "chatbot_script_id": "chatbot_script_id",
+        "regex_url": "regex_url",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "action",
+        "auto_popup_timer",
+        "channel_id",
+        "chatbot_enabled_condition",
+        "chatbot_script_id",
+        "created_at",
+        "id",
+        "regex_url",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "im_livechat.expertise": {
+      "prismaModel": "ImLivechatExpertise",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "color": "color",
+        "name": "name"
+      },
+      "columns": ["color", "created_at", "id", "name", "updated_at"]
+    },
+    "im_livechat_channel_country_rel": {
+      "prismaModel": "ImLivechatChannelCountry",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["channel_id", "country_id"]
+    },
+    "im_livechat_channel_im_user": {
+      "prismaModel": "ImLivechatChannelOperator",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["channel_id", "user_id"]
+    },
+    "im_livechat_channel_member_history_discuss_channel_agent_rel": {
+      "prismaModel": "ImLivechatMemberHistoryAgentChannel",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["discuss_channel_id", "res_partner_id"]
+    },
+    "im_livechat_channel_member_history_discuss_channel_bot_rel": {
+      "prismaModel": "ImLivechatMemberHistoryBotChannel",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["discuss_channel_id", "res_partner_id"]
+    },
+    "im_livechat_channel_member_history_discuss_channel_customer_rel": {
+      "prismaModel": "ImLivechatMemberHistoryCustomerChannel",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["discuss_channel_id", "res_partner_id"]
+    },
+    "im_livechat_channel_member_history_im_livechat_expertise_rel": {
+      "prismaModel": "ImLivechatMemberHistoryExpertise",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["im_livechat_channel_member_history_id", "im_livechat_expertise_id"]
+    },
+    "im_livechat_expertise_res_users_settings_rel": {
+      "prismaModel": "ImLivechatExpertiseResUsersSettings",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["im_livechat_expertise_id", "res_users_settings_id"]
+    },
+    "loyalty.card": {
+      "prismaModel": "LoyaltyCard",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "code": "code",
+        "company_id": "company_id",
+        "expiration_date": "expiration_date",
+        "partner_id": "partner_id",
+        "program_id": "program_id"
+      },
+      "columns": [
+        "active",
+        "code",
+        "company_id",
+        "created_at",
+        "expiration_date",
+        "id",
+        "partner_id",
+        "program_id",
+        "updated_at"
+      ]
+    },
+    "loyalty.history": {
+      "prismaModel": "LoyaltyHistory",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "card_id": "card_id",
+        "description": "description",
+        "expiration_date": "expiration_date",
+        "issued": "issued",
+        "linked_loyalty_history_id": "linked_loyalty_history_id",
+        "order_id": "order_id",
+        "order_model": "order_model",
+        "points_changed_date": "points_changed_date",
+        "used": "used"
+      },
+      "columns": [
+        "card_id",
+        "created_at",
+        "description",
+        "expiration_date",
+        "id",
+        "issued",
+        "linked_loyalty_history_id",
+        "order_id",
+        "order_model",
+        "points_changed_date",
+        "updated_at",
+        "used"
+      ]
+    },
+    "loyalty.mail": {
+      "prismaModel": "LoyaltyMail",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "mail_template_id": "mail_template_id",
+        "points": "points",
+        "program_id": "program_id",
+        "trigger": "trigger"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "id",
+        "mail_template_id",
+        "points",
+        "program_id",
+        "trigger",
+        "updated_at"
+      ]
+    },
+    "loyalty.program": {
+      "prismaModel": "LoyaltyProgram",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "applies_on": "applies_on",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "expire_after": "expire_after",
+        "limit_usage": "limit_usage",
+        "max_usage": "max_usage",
+        "name": "name",
+        "once_per_user": "once_per_user",
+        "portal_point_name": "portal_point_name",
+        "portal_visible": "portal_visible",
+        "program_type": "program_type",
+        "sequence": "sequence",
+        "trigger": "trigger"
+      },
+      "columns": [
+        "active",
+        "applies_on",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "date_from",
+        "date_to",
+        "expire_after",
+        "id",
+        "limit_usage",
+        "max_usage",
+        "name",
+        "once_per_user",
+        "portal_point_name",
+        "portal_visible",
+        "program_type",
+        "sequence",
+        "trigger",
+        "updated_at"
+      ]
+    },
+    "loyalty.reward": {
+      "prismaModel": "LoyaltyReward",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "clear_wallet": "clear_wallet",
+        "company_id": "company_id",
+        "description": "description",
+        "discount": "discount",
+        "discount_applicability": "discount_applicability",
+        "discount_line_product_id": "discount_line_product_id",
+        "discount_max_amount": "discount_max_amount",
+        "discount_mode": "discount_mode",
+        "discount_product_category_id": "discount_product_category_id",
+        "discount_product_domain": "discount_product_domain",
+        "discount_product_tag_id": "discount_product_tag_id",
+        "program_id": "program_id",
+        "required_points": "required_points",
+        "reward_product_id": "reward_product_id",
+        "reward_product_qty": "reward_product_qty",
+        "reward_product_tag_id": "reward_product_tag_id",
+        "reward_type": "reward_type"
+      },
+      "columns": [
+        "active",
+        "clear_wallet",
+        "company_id",
+        "created_at",
+        "description",
+        "discount",
+        "discount_applicability",
+        "discount_line_product_id",
+        "discount_max_amount",
+        "discount_mode",
+        "discount_product_category_id",
+        "discount_product_domain",
+        "discount_product_tag_id",
+        "id",
+        "program_id",
+        "required_points",
+        "reward_product_id",
+        "reward_product_qty",
+        "reward_product_tag_id",
+        "reward_type",
+        "updated_at"
+      ]
+    },
+    "loyalty.rule": {
+      "prismaModel": "LoyaltyRule",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "code": "code",
+        "company_id": "company_id",
+        "minimum_amount": "minimum_amount",
+        "minimum_amount_tax_mode": "minimum_amount_tax_mode",
+        "minimum_qty": "minimum_qty",
+        "mode": "mode",
+        "product_category_id": "product_category_id",
+        "product_domain": "product_domain",
+        "product_tag_id": "product_tag_id",
+        "program_id": "program_id",
+        "reward_point_amount": "reward_point_amount",
+        "reward_point_mode": "reward_point_mode",
+        "reward_point_split": "reward_point_split"
+      },
+      "columns": [
+        "active",
+        "code",
+        "company_id",
+        "created_at",
+        "id",
+        "minimum_amount",
+        "minimum_amount_tax_mode",
+        "minimum_qty",
+        "mode",
+        "product_category_id",
+        "product_domain",
+        "product_tag_id",
+        "program_id",
+        "reward_point_amount",
+        "reward_point_mode",
+        "reward_point_split",
+        "updated_at"
+      ]
+    },
+    "loyalty_program_product_pricelist_rel": {
+      "prismaModel": "LoyaltyProgramProductPricelist",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["loyalty_program_id", "product_pricelist_id"]
+    },
+    "loyalty_program_res_partner_rel": {
+      "prismaModel": "LoyaltyProgramResPartner",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["loyalty_program_id", "res_partner_id"]
+    },
+    "loyalty_reward_product_product_rel": {
+      "prismaModel": "LoyaltyRewardProductProduct",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["loyalty_reward_id", "product_product_id"]
+    },
+    "loyalty_rule_product_product_rel": {
+      "prismaModel": "LoyaltyRuleProductProduct",
+      "prismaFile": "loyalty/loyalty.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["loyalty_rule_id", "product_product_id"]
+    },
+    "payment_provider@payment_custom": {
+      "prismaModel": "PaymentProviderPaymentCustom",
+      "prismaFile": "payment_custom/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "payment_provider",
+      "fields": {
+        "custom_mode": "custom_mode",
+        "partner_bank_id": "partner_bank_id",
+        "qr_code": "qr_code"
+      },
+      "columns": ["custom_mode", "partner_bank_id", "payment_provider_id", "qr_code"]
+    },
+    "pos.bill": {
+      "prismaModel": "PosBill",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "name": "name",
+        "value": "value"
+      },
+      "columns": ["created_at", "id", "name", "updated_at", "value"]
+    },
+    "pos.category": {
+      "prismaModel": "PosCategory",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "active": "active",
+        "color": "color",
+        "complete_name": "complete_name",
+        "hour_after": "hour_after",
+        "hour_until": "hour_until",
+        "name": "name",
+        "parent_id": "parent_id",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "active",
+        "color",
+        "complete_name",
+        "created_at",
+        "hour_after",
+        "hour_until",
+        "id",
+        "name",
+        "parent_id",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "pos.config": {
+      "prismaModel": "PosConfig",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "access_token": "access_token",
+        "active": "active",
+        "amount_authorized_diff": "amount_authorized_diff",
+        "auto_validate_electronic_payment": "auto_validate_electronic_payment",
+        "basic_receipt": "basic_receipt",
+        "cash_rounding": "cash_rounding",
+        "closing_journal_id": "closing_journal_id",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "custom_email": "custom_email",
+        "custom_logo_name": "custom_logo_name",
+        "custom_phone": "custom_phone",
+        "custom_receipt_address": "custom_receipt_address",
+        "custom_website": "custom_website",
+        "customer_display_bg_img_name": "customer_display_bg_img_name",
+        "default_partner_id": "default_partner_id",
+        "default_preset_id": "default_preset_id",
+        "device_seq_id": "device_seq_id",
+        "email": "email",
+        "fallback_nomenclature_id": "fallback_nomenclature_id",
+        "group_pos_manager_id": "group_pos_manager_id",
+        "group_pos_user_id": "group_pos_user_id",
+        "iface_big_scrollbars": "iface_big_scrollbars",
+        "iface_group_by_categ": "iface_group_by_categ",
+        "iface_print_auto": "iface_print_auto",
+        "iface_printbill": "iface_printbill",
+        "iface_tax_included": "iface_tax_included",
+        "iface_tipproduct": "iface_tipproduct",
+        "is_margins_costs_accessible_to_every_user": "is_margins_costs_accessible_to_every_user",
+        "journal_id": "journal_id",
+        "last_data_change": "last_data_change",
+        "limit_categories": "limit_categories",
+        "manual_discount": "manual_discount",
+        "module_pos_appointment": "module_pos_appointment",
+        "module_pos_avatax": "module_pos_avatax",
+        "module_pos_discount": "module_pos_discount",
+        "module_pos_hr": "module_pos_hr",
+        "module_pos_restaurant": "module_pos_restaurant",
+        "module_pos_sms": "module_pos_sms",
+        "name": "name",
+        "only_round_cash_method": "only_round_cash_method",
+        "order_backend_seq_id": "order_backend_seq_id",
+        "order_line_seq_id": "order_line_seq_id",
+        "order_seq_id": "order_seq_id",
+        "other_devices": "other_devices",
+        "phone": "phone",
+        "preparation_devices": "preparation_devices",
+        "pricelist_id": "pricelist_id",
+        "receipt_address": "receipt_address",
+        "receipt_footer": "receipt_footer",
+        "receipt_header": "receipt_header",
+        "restrict_price_control": "restrict_price_control",
+        "rounding_method": "rounding_method",
+        "session_closing_daily_hour": "session_closing_daily_hour",
+        "session_closing_mode": "session_closing_mode",
+        "set_maximum_difference": "set_maximum_difference",
+        "set_tip_after_payment": "set_tip_after_payment",
+        "show_category_images": "show_category_images",
+        "show_product_images": "show_product_images",
+        "tax_regime_selection": "tax_regime_selection",
+        "tip_percentage_1": "tip_percentage_1",
+        "tip_percentage_2": "tip_percentage_2",
+        "tip_percentage_3": "tip_percentage_3",
+        "tip_product_id": "tip_product_id",
+        "use_closing_entry_by_product": "use_closing_entry_by_product",
+        "use_custom_receipt_info": "use_custom_receipt_info",
+        "use_download_invoice": "use_download_invoice",
+        "use_fast_payment": "use_fast_payment",
+        "use_header_or_footer": "use_header_or_footer",
+        "use_order_printer": "use_order_printer",
+        "use_presets": "use_presets",
+        "use_pricelist": "use_pricelist",
+        "uuid": "uuid",
+        "website": "website"
+      },
+      "columns": [
+        "access_token",
+        "active",
+        "amount_authorized_diff",
+        "auto_validate_electronic_payment",
+        "basic_receipt",
+        "cash_rounding",
+        "closing_journal_id",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "custom_email",
+        "custom_logo_name",
+        "custom_phone",
+        "custom_receipt_address",
+        "custom_website",
+        "customer_display_bg_img_name",
+        "default_partner_id",
+        "default_preset_id",
+        "device_seq_id",
+        "email",
+        "fallback_nomenclature_id",
+        "group_pos_manager_id",
+        "group_pos_user_id",
+        "id",
+        "iface_big_scrollbars",
+        "iface_group_by_categ",
+        "iface_print_auto",
+        "iface_printbill",
+        "iface_tax_included",
+        "iface_tipproduct",
+        "is_margins_costs_accessible_to_every_user",
+        "journal_id",
+        "last_data_change",
+        "limit_categories",
+        "manual_discount",
+        "module_pos_appointment",
+        "module_pos_avatax",
+        "module_pos_discount",
+        "module_pos_hr",
+        "module_pos_restaurant",
+        "module_pos_sms",
+        "name",
+        "only_round_cash_method",
+        "order_backend_seq_id",
+        "order_line_seq_id",
+        "order_seq_id",
+        "other_devices",
+        "phone",
+        "preparation_devices",
+        "pricelist_id",
+        "receipt_address",
+        "receipt_footer",
+        "receipt_header",
+        "restrict_price_control",
+        "rounding_method",
+        "session_closing_daily_hour",
+        "session_closing_mode",
+        "set_maximum_difference",
+        "set_tip_after_payment",
+        "show_category_images",
+        "show_product_images",
+        "tax_regime_selection",
+        "tip_percentage_1",
+        "tip_percentage_2",
+        "tip_percentage_3",
+        "tip_product_id",
+        "updated_at",
+        "use_closing_entry_by_product",
+        "use_custom_receipt_info",
+        "use_download_invoice",
+        "use_fast_payment",
+        "use_header_or_footer",
+        "use_order_printer",
+        "use_presets",
+        "use_pricelist",
+        "uuid",
+        "website"
+      ]
+    },
+    "pos.note": {
+      "prismaModel": "PosNote",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "color": "color",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["color", "created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "pos.order": {
+      "prismaModel": "PosOrder",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "account_move": "account_move",
+        "amount_difference": "amount_difference",
+        "amount_paid": "amount_paid",
+        "amount_return": "amount_return",
+        "amount_tax": "amount_tax",
+        "amount_total": "amount_total",
+        "company_id": "company_id",
+        "config_id": "config_id",
+        "currency_rate": "currency_rate",
+        "date_order": "date_order",
+        "defer_invoice_pdf": "defer_invoice_pdf",
+        "email": "email",
+        "floating_order_name": "floating_order_name",
+        "general_customer_note": "general_customer_note",
+        "has_deleted_line": "has_deleted_line",
+        "internal_note": "internal_note",
+        "is_refund": "is_refund",
+        "is_tipped": "is_tipped",
+        "mobile": "mobile",
+        "name": "name",
+        "nb_print": "nb_print",
+        "partner_id": "partner_id",
+        "pos_reference": "pos_reference",
+        "preset_id": "preset_id",
+        "preset_time": "preset_time",
+        "pricelist_id": "pricelist_id",
+        "print_history": "print_history",
+        "sale_journal": "sale_journal",
+        "sequence_number": "sequence_number",
+        "session_id": "session_id",
+        "source": "source",
+        "state": "state",
+        "ticket_code": "ticket_code",
+        "tip_amount": "tip_amount",
+        "to_invoice": "to_invoice",
+        "tracking_number": "tracking_number",
+        "user_id": "user_id",
+        "uuid": "uuid",
+        "access_token": "access_token"
+      },
+      "columns": [
+        "access_token",
+        "account_move",
+        "amount_difference",
+        "amount_paid",
+        "amount_return",
+        "amount_tax",
+        "amount_total",
+        "company_id",
+        "config_id",
+        "created_at",
+        "currency_rate",
+        "date_order",
+        "defer_invoice_pdf",
+        "email",
+        "floating_order_name",
+        "general_customer_note",
+        "has_deleted_line",
+        "id",
+        "internal_note",
+        "is_refund",
+        "is_tipped",
+        "mobile",
+        "name",
+        "nb_print",
+        "partner_id",
+        "pos_reference",
+        "preset_id",
+        "preset_time",
+        "pricelist_id",
+        "print_history",
+        "sale_journal",
+        "sequence_number",
+        "session_id",
+        "source",
+        "state",
+        "ticket_code",
+        "tip_amount",
+        "to_invoice",
+        "tracking_number",
+        "updated_at",
+        "user_id",
+        "uuid"
+      ]
+    },
+    "pos.order.line": {
+      "prismaModel": "PosOrderLine",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "combo_item_id": "combo_item_id",
+        "combo_parent_id": "combo_parent_id",
+        "company_id": "company_id",
+        "customer_note": "customer_note",
+        "discount": "discount",
+        "extra_tax_data": "extra_tax_data",
+        "full_product_name": "full_product_name",
+        "is_edited": "is_edited",
+        "is_total_cost_computed": "is_total_cost_computed",
+        "name": "name",
+        "note": "note",
+        "notice": "notice",
+        "order_id": "order_id",
+        "price_extra": "price_extra",
+        "price_subtotal": "price_subtotal",
+        "price_subtotal_incl": "price_subtotal_incl",
+        "price_type": "price_type",
+        "price_unit": "price_unit",
+        "product_id": "product_id",
+        "qty": "qty",
+        "refunded_orderline_id": "refunded_orderline_id",
+        "total_cost": "total_cost",
+        "uuid": "uuid"
+      },
+      "columns": [
+        "combo_item_id",
+        "combo_parent_id",
+        "company_id",
+        "created_at",
+        "customer_note",
+        "discount",
+        "extra_tax_data",
+        "full_product_name",
+        "id",
+        "is_edited",
+        "is_total_cost_computed",
+        "name",
+        "note",
+        "notice",
+        "order_id",
+        "price_extra",
+        "price_subtotal",
+        "price_subtotal_incl",
+        "price_type",
+        "price_unit",
+        "product_id",
+        "qty",
+        "refunded_orderline_id",
+        "total_cost",
+        "updated_at",
+        "uuid"
+      ]
+    },
+    "pos.payment": {
+      "prismaModel": "PosPayment",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "account_move_id": "account_move_id",
+        "amount": "amount",
+        "amount_currency": "amount_currency",
+        "card_brand": "card_brand",
+        "card_no": "card_no",
+        "card_type": "card_type",
+        "cardholder_name": "cardholder_name",
+        "company_id": "company_id",
+        "currency_rate": "currency_rate",
+        "foreign_currency_id": "foreign_currency_id",
+        "is_change": "is_change",
+        "name": "name",
+        "payment_date": "payment_date",
+        "payment_method_authcode": "payment_method_authcode",
+        "payment_method_id": "payment_method_id",
+        "payment_method_issuer_bank": "payment_method_issuer_bank",
+        "payment_method_payment_mode": "payment_method_payment_mode",
+        "payment_ref_no": "payment_ref_no",
+        "payment_status": "payment_status",
+        "pos_order_id": "pos_order_id",
+        "qr_code": "qr_code",
+        "session_id": "session_id",
+        "ticket": "ticket",
+        "transaction_id": "transaction_id",
+        "uuid": "uuid"
+      },
+      "columns": [
+        "account_move_id",
+        "amount",
+        "amount_currency",
+        "card_brand",
+        "card_no",
+        "card_type",
+        "cardholder_name",
+        "company_id",
+        "created_at",
+        "currency_rate",
+        "foreign_currency_id",
+        "id",
+        "is_change",
+        "name",
+        "payment_date",
+        "payment_method_authcode",
+        "payment_method_id",
+        "payment_method_issuer_bank",
+        "payment_method_payment_mode",
+        "payment_ref_no",
+        "payment_status",
+        "pos_order_id",
+        "qr_code",
+        "session_id",
+        "ticket",
+        "transaction_id",
+        "updated_at",
+        "uuid"
+      ]
+    },
+    "pos.payment.method": {
+      "prismaModel": "PosPaymentMethod",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "account_bank_statement_id": "account_bank_statement_id",
+        "active": "active",
+        "company_id": "company_id",
+        "journal_id": "journal_id",
+        "name": "name",
+        "outstanding_account_id": "outstanding_account_id",
+        "payment_method_type": "payment_method_type",
+        "payment_provider": "payment_provider",
+        "qr_code_method": "qr_code_method",
+        "receivable_account_id": "receivable_account_id",
+        "sequence": "sequence",
+        "type": "type"
+      },
+      "columns": [
+        "account_bank_statement_id",
+        "active",
+        "company_id",
+        "created_at",
+        "id",
+        "journal_id",
+        "name",
+        "outstanding_account_id",
+        "payment_method_type",
+        "payment_provider",
+        "qr_code_method",
+        "receivable_account_id",
+        "sequence",
+        "type",
+        "updated_at"
+      ]
+    },
+    "pos.prep.line": {
+      "prismaModel": "PosPrepLine",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "cancelled": "cancelled",
+        "combo_parent_id": "combo_parent_id",
+        "pos_order_line_id": "pos_order_line_id",
+        "prep_order_id": "prep_order_id",
+        "product_id": "product_id",
+        "quantity": "quantity",
+        "uuid": "uuid"
+      },
+      "columns": [
+        "cancelled",
+        "combo_parent_id",
+        "created_at",
+        "id",
+        "pos_order_line_id",
+        "prep_order_id",
+        "product_id",
+        "quantity",
+        "updated_at",
+        "uuid"
+      ]
+    },
+    "pos.prep.order": {
+      "prismaModel": "PosPrepOrder",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "pos_order_id": "pos_order_id",
+        "uuid": "uuid"
+      },
+      "columns": ["created_at", "id", "pos_order_id", "updated_at", "uuid"]
+    },
+    "pos.preset": {
+      "prismaModel": "PosPreset",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "color": "color",
+        "identification": "identification",
+        "interval_time": "interval_time",
+        "is_return": "is_return",
+        "name": "name",
+        "pricelist_id": "pricelist_id",
+        "resource_calendar_id": "resource_calendar_id",
+        "service_fee": "service_fee",
+        "service_fee_amount": "service_fee_amount",
+        "service_fee_based_on": "service_fee_based_on",
+        "service_fee_product_id": "service_fee_product_id",
+        "service_fee_type": "service_fee_type",
+        "slots_per_interval": "slots_per_interval",
+        "use_timing": "use_timing"
+      },
+      "columns": [
+        "color",
+        "created_at",
+        "id",
+        "identification",
+        "interval_time",
+        "is_return",
+        "name",
+        "pricelist_id",
+        "resource_calendar_id",
+        "service_fee",
+        "service_fee_amount",
+        "service_fee_based_on",
+        "service_fee_product_id",
+        "service_fee_type",
+        "slots_per_interval",
+        "updated_at",
+        "use_timing"
+      ]
+    },
+    "pos.printer": {
+      "prismaModel": "PosPrinter",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "is_split_per_product": "is_split_per_product",
+        "name": "name",
+        "paper_size": "paper_size",
+        "printer_ip": "printer_ip",
+        "printer_type": "printer_type",
+        "timeout": "timeout",
+        "use_cashdrawer": "use_cashdrawer",
+        "use_lna": "use_lna",
+        "use_type": "use_type"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "is_split_per_product",
+        "name",
+        "paper_size",
+        "printer_ip",
+        "printer_type",
+        "timeout",
+        "updated_at",
+        "use_cashdrawer",
+        "use_lna",
+        "use_type"
+      ]
+    },
+    "pos.session": {
+      "prismaModel": "PosSession",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "bank_statement_id": "bank_statement_id",
+        "closing_notes": "closing_notes",
+        "config_id": "config_id",
+        "name": "name",
+        "opening_notes": "opening_notes",
+        "start_at": "start_at",
+        "state": "state",
+        "stop_at": "stop_at",
+        "user_id": "user_id",
+        "access_token": "access_token"
+      },
+      "columns": [
+        "access_token",
+        "bank_statement_id",
+        "closing_notes",
+        "config_id",
+        "created_at",
+        "id",
+        "name",
+        "opening_notes",
+        "start_at",
+        "state",
+        "stop_at",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "pos.snooze": {
+      "prismaModel": "PosSnooze",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {
+        "end_time": "end_time",
+        "pos_config_id": "pos_config_id",
+        "product_template_id": "product_template_id",
+        "start_time": "start_time",
+        "type": "type"
+      },
+      "columns": [
+        "created_at",
+        "end_time",
+        "id",
+        "pos_config_id",
+        "product_template_id",
+        "start_time",
+        "type",
+        "updated_at"
+      ]
+    },
+    "pos_bill_pos_config_rel": {
+      "prismaModel": "PosBillPosConfig",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_bill_id", "pos_config_id"]
+    },
+    "pos_category_pos_config_rel": {
+      "prismaModel": "PosCategoryPosConfig",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_category_id", "pos_config_id"]
+    },
+    "pos_category_product_template_rel": {
+      "prismaModel": "PosCategoryProductTemplate",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_category_id", "product_template_id"]
+    },
+    "pos_config_pos_note_rel": {
+      "prismaModel": "PosConfigPosNote",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "pos_note_id"]
+    },
+    "pos_config_pos_payment_method_rel": {
+      "prismaModel": "PosConfigPosPaymentMethod",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "pos_payment_method_id"]
+    },
+    "pos_config_pos_preset_rel": {
+      "prismaModel": "PosConfigPosPreset",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "pos_preset_id"]
+    },
+    "pos_config_printer_rel": {
+      "prismaModel": "PosConfigPrinter",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["config_id", "printer_id"]
+    },
+    "pos_config_product_pricelist_rel": {
+      "prismaModel": "PosConfigProductPricelist",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "product_pricelist_id"]
+    },
+    "pos_config_receipt_printer_rel": {
+      "prismaModel": "PosConfigReceiptPrinter",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["config_id", "printer_id"]
+    },
+    "pos_config_trust_relation": {
+      "prismaModel": "PosConfigTrustLink",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["is_trusted", "is_trusting"]
+    },
+    "pos_order_line_product_template_attribute_value_rel": {
+      "prismaModel": "PosOrderLineProductTemplateAttributeValue",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_order_line_id", "product_template_attribute_value_id"]
+    },
+    "pos_payment_method_config_fast_validation_relation": {
+      "prismaModel": "PosPaymentMethodConfigFastValidationRelation",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "pos_payment_method_id"]
+    },
+    "pos_payment_method_res_currency_rel": {
+      "prismaModel": "PosPaymentMethodResCurrency",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_payment_method_id", "res_currency_id"]
+    },
+    "pos_prep_line_product_template_attribute_value_rel": {
+      "prismaModel": "PosPrepLineProductTemplateAttributeValue",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["pos_prep_line_id", "product_template_attribute_value_id"]
+    },
+    "pos_product_optional_rel": {
+      "prismaModel": "PosProductOptional",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["dest_id", "src_id"]
+    },
+    "printer_category_rel": {
+      "prismaModel": "PrinterCategory",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["category_id", "printer_id"]
+    },
+    "product_attribute_custom_value@point_of_sale": {
+      "prismaModel": "ProductAttributeCustomValuePointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "product_attribute_custom_value",
+      "fields": {
+        "pos_order_line_id": "pos_order_line_id",
+        "uuid": "uuid"
+      },
+      "columns": ["pos_order_line_id", "product_attribute_custom_value_id", "uuid"]
+    },
+    "product_combo@point_of_sale": {
+      "prismaModel": "ProductComboPointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "product_combo",
+      "fields": {
+        "is_upsell": "is_upsell",
+        "qty_free": "qty_free",
+        "qty_max": "qty_max"
+      },
+      "columns": ["is_upsell", "product_combo_id", "qty_free", "qty_max"]
+    },
+    "product_tag@point_of_sale": {
+      "prismaModel": "ProductTagPointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "product_tag",
+      "fields": {
+        "pos_description": "pos_description"
+      },
+      "columns": ["pos_description", "product_tag_id"]
+    },
+    "product_template@point_of_sale": {
+      "prismaModel": "ProductTemplatePointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "available_in_pos": "available_in_pos",
+        "pos_sequence": "pos_sequence",
+        "public_description": "public_description",
+        "to_weight": "to_weight"
+      },
+      "columns": [
+        "available_in_pos",
+        "pos_sequence",
+        "product_template_id",
+        "public_description",
+        "to_weight"
+      ]
+    },
+    "refunded_invoices": {
+      "prismaModel": "PosOrderRefundedInvoice",
+      "prismaFile": "point_of_sale/point_of_sale.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["original_account_move", "refund_account_move"]
+    },
+    "res_company@point_of_sale": {
+      "prismaModel": "CompanyPointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "point_of_sale_ticket_portal_url_display_mode": "point_of_sale_ticket_portal_url_display_mode",
+        "point_of_sale_ticket_unique_code": "point_of_sale_ticket_unique_code",
+        "point_of_sale_use_ticket_qr_code": "point_of_sale_use_ticket_qr_code"
+      },
+      "columns": [
+        "company_id",
+        "point_of_sale_ticket_portal_url_display_mode",
+        "point_of_sale_ticket_unique_code",
+        "point_of_sale_use_ticket_qr_code"
+      ]
+    },
+    "res_lang_res_users_settings_rel": {
+      "prismaModel": "UserSettingsLanguage",
+      "prismaFile": "im_livechat/im_livechat.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "fields": {},
+      "columns": ["res_lang_id", "res_users_settings_id"]
+    },
+    "res_users_settings@im_livechat": {
+      "prismaModel": "UserSettingsImLivechat",
+      "prismaFile": "im_livechat/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "res_users_settings",
+      "fields": {
+        "livechat_username": "livechat_username"
+      },
+      "columns": ["livechat_username", "user_settings_id"]
+    },
+    "uom_uom@point_of_sale": {
+      "prismaModel": "UnitOfMeasurePointOfSale",
+      "prismaFile": "point_of_sale/sidecars.prisma",
+      "sourceMap": "schema-sales-crm-pos-map.md",
+      "sidecarOf": "uom_uom",
+      "fields": {
+        "is_pos_groupable": "is_pos_groupable"
+      },
+      "columns": ["is_pos_groupable", "unit_of_measure_id"]
     }
   }
 }

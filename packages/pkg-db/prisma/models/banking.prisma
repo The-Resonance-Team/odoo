@@ -45,6 +45,8 @@ model PartnerBankAccount {
   accountPaymentReturnPartnerBanks AccountPayment[] @relation("AccountPayment_returnPartnerBankId")
   partnerBankAccountAccount PartnerBankAccountAccount?
 
+  paymentProviderPaymentCustoms PaymentProviderPaymentCustom[]
+
   @@unique([sanitizedAccountNumber, partnerId])
   @@index([bankBic])
   @@index([companyId])

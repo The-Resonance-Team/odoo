@@ -12,6 +12,8 @@ model DiscussCallHistory {
 
   mailCallArtifacts MailCallArtifact[]
 
+  discussCallHistoryLivechatMembers DiscussCallHistoryLivechatMember[]
+
   @@unique([startCallMessageId], map: "discuss_call_history__message_id_unique_constraint")
   @@index([channelId, endDt], where: raw("end_dt IS NULL"))
   @@index([startDt])
@@ -63,6 +65,16 @@ model DiscussChannel {
   calendarEvents                    CalendarEvent[]
   discussChannelRoles               DiscussChannelRole[]
 
+  chatbotMessages ChatbotMessage[]
+  imLivechatChannelMemberHistories ImLivechatChannelMemberHistory[]
+  discussChannelImLivechatExpertises DiscussChannelImLivechatExpertise[]
+  imLivechatMemberHistoryAgentChannels ImLivechatMemberHistoryAgentChannel[]
+  imLivechatMemberHistoryBotChannels ImLivechatMemberHistoryBotChannel[]
+  imLivechatMemberHistoryCustomerChannels ImLivechatMemberHistoryCustomerChannel[]
+  discussChannelImLivechat DiscussChannelImLivechat?
+  discussChannelCrmLivechat DiscussChannelCrmLivechat?
+  crmLeadCrmLivechats CrmLeadCrmLivechat[]
+
   @@unique([fromMessageId], map: "discuss_channel__from_message_id_unique")
   @@unique([memberIndices], where: raw("channel_type = 'chat'"), map: "discuss_channel__member_indices_unique")
   @@unique([uuid], map: "discuss_channel__uuid_unique")
@@ -108,6 +120,8 @@ model DiscussChannelMember {
   updatedAt            DateTime?                 @map("updated_at") @db.Timestamptz(6)
 
   discussChannelRtcSessionChannelMembers DiscussChannelRtcSession[] @relation("DiscussChannelRtcSession_channelMemberId")
+
+  imLivechatChannelMemberHistories ImLivechatChannelMemberHistory[]
 
   @@unique([channelId, partnerId], where: raw("partner_id IS NOT NULL"), map: "discuss_channel_member__partner_unique")
   @@unique([channelId, guestId], where: raw("guest_id IS NOT NULL"), map: "discuss_channel_member__guest_unique")
@@ -276,6 +290,8 @@ model MailAlias {
 
   maintenanceTeams MaintenanceTeam[]
 
+  salesTeamCrms SalesTeamCrm[]
+
   @@unique([aliasName, aliasDomainId], where: raw("alias_domain_id IS NOT NULL"), map: "mail_alias__name_domain_unique")
   @@unique([aliasName], where: raw("alias_domain_id IS NULL"), map: "mail_alias__name_nodomain_unique")
   @@index([aliasDomainId])
@@ -373,6 +389,8 @@ model MailGuest {
   mailPollVotes         MailPollVote[]
   mailPresences         MailPresence[]
   mailMessages          MailMessage[]
+
+  imLivechatChannelMemberHistories ImLivechatChannelMemberHistory[]
 
   @@index([countryId])
 }
@@ -633,6 +651,8 @@ model MailTemplate {
   productTemplateProductEmailTemplates ProductTemplateProductEmailTemplate[]
 
   companyStocks CompanyStock[]
+
+  loyaltyMails LoyaltyMail[]
 
   @@index([mailServerId])
   @@index([model])

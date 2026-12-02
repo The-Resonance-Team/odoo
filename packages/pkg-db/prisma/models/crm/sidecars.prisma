@@ -1,0 +1,41 @@
+// Sidecar for `calendar_event` columns declared by addon `crm` (ADR 0006).
+model CalendarEventCrm {
+  calendarEventId BigInt        @id @map("calendar_event_id")
+  calendarEvent   CalendarEvent @relation(fields: [calendarEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  opportunityId   BigInt?       @map("opportunity_id")
+  opportunity     CrmLead?      @relation(fields: [opportunityId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([opportunityId])
+}
+
+// Sidecar for `digest_digest` columns declared by addon `crm` (ADR 0006).
+model DigestDigestCrm {
+  digestDigestId         BigInt       @id @map("digest_digest_id")
+  digestDigest           DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiCrmLeadCreated      Boolean?     @map("kpi_crm_lead_created")
+  kpiCrmOpportunitiesWon Boolean?     @map("kpi_crm_opportunities_won")
+}
+
+// Sidecar for `crm_team` columns declared by addon `crm` (ADR 0006).
+model SalesTeamCrm {
+  salesTeamId              BigInt    @id @map("sales_team_id")
+  salesTeam                SalesTeam @relation(fields: [salesTeamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  aliasId                  BigInt    @map("alias_id")
+  alias                    MailAlias @relation(fields: [aliasId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  assignmentDomain         String?   @map("assignment_domain")
+  assignmentOptout         Boolean?  @map("assignment_optout")
+  leadPropertiesDefinition Json?     @map("lead_properties_definition")
+  useLeads                 Boolean?  @map("use_leads")
+  useOpportunities         Boolean?  @map("use_opportunities")
+
+  @@index([aliasId])
+}
+
+// Sidecar for `crm_team_member` columns declared by addon `crm` (ADR 0006).
+model CrmTeamMemberCrm {
+  crmTeamMemberId           BigInt        @id @map("crm_team_member_id")
+  crmTeamMember             CrmTeamMember @relation(fields: [crmTeamMemberId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  assignmentDomain          String?       @map("assignment_domain")
+  assignmentDomainPreferred String?       @map("assignment_domain_preferred")
+  assignmentMax             Int?          @map("assignment_max")
+}

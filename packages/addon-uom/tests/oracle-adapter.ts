@@ -14,9 +14,8 @@ import {
   floatRound,
   isZeroProductUnit,
   roundProductUnit,
-  type RoundingMethod,
-  type UnitOfMeasure,
 } from '../index';
+import type { RoundingMethod, UnitOfMeasure } from '../index';
 
 export interface CaseArgs {
   value?: number;

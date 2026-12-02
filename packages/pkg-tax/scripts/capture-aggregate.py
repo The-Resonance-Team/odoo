@@ -56,7 +56,8 @@ def key_output(key, local, line_local, currency_local):
 def aggregated_output(values_per_key, local, line_local, currency_local):
     return [{
         'groupingKey': key_output(grouping_key, local, line_local, currency_local),
-        'amounts': {camel(k): v for k, v in values.items() if isinstance(v, float)},
+        # Odoo builds these keys from a Python set (account_tax.py:2747), so their order depends on the hash seed: sort them.
+        'amounts': dict(sorted((camel(k), v) for k, v in values.items() if isinstance(v, float))),
         'lines': [[base_line['id'], [local[d['tax'].id] for d in taxes_data]] for base_line, taxes_data in values['base_line_x_taxes_data']],
     } for grouping_key, values in values_per_key.items()]
 

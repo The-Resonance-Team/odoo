@@ -58,3 +58,13 @@ A particular version of a product, such as a size and color, that can have its o
 
 **Stock reservation**:
 Stock allocated to a demand but not yet moved.
+
+**Analytic plan**:
+A dimension that organizes analytic accounts. A plan can have child plans.
+
+**Analytic account**:
+A subject within an analytic plan, such as a project or department.
+
+**Analytic distribution**:
+The allocation of an amount by percentage to one or more combinations of
+analytic accounts.

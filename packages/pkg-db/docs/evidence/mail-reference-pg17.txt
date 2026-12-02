@@ -1,0 +1,432 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+         name          | latest_version 
+-----------------------+----------------
+ api_doc               | 20.0.1.0
+ auth_passkey          | 20.0.1.1
+ auth_signup           | 20.0.1.0
+ auth_totp             | 20.0.1.0
+ auth_totp_mail        | 20.0.1.0
+ base                  | 20.0.1.3
+ base_import           | 20.0.2.0
+ base_import_module    | 20.0.1.0
+ base_install_request  | 20.0.1.0
+ base_report_wkhtmltox | 20.0.1.0
+ base_setup            | 20.0.1.0
+ bus                   | 20.0.1.0
+ google_gmail          | 20.0.1.2
+ html_editor           | 20.0.1.0
+ iap                   | 20.0.1.1
+ iap_mail              | 20.0.1.0
+ mail                  | 20.0.1.19
+ mail_bot              | 20.0.1.2
+ microsoft_outlook     | 20.0.1.1
+ mysubscription        | 20.0.1.0
+ partner_autocomplete  | 20.0.1.1
+ phone_validation      | 20.0.2.1
+ privacy_lookup        | 20.0.1.0
+ rpc                   | 20.0.1.0
+ sms                   | 20.0.3.0
+ web                   | 20.0.1.0
+ web_tour              | 20.0.1.0
+ web_unsplash          | 20.0.1.1
+(28 rows)
+
+=== REGISTRY FIELDS ===
+        model         |              name               |       ttype        |         relation          | store | required | readonly | company_dependent 
+----------------------+---------------------------------+--------------------+---------------------------+-------+----------+----------+-------------------
+ mail.followers       | create_date                     | datetime           |                           | t     | f        | t        | f
+ mail.followers       | create_uid                      | many2one           | res.users                 | t     | f        | t        | f
+ mail.followers       | display_name                    | char               |                           | f     | f        | t        | f
+ mail.followers       | email                           | char               |                           | f     | f        | t        | f
+ mail.followers       | id                              | integer            |                           | t     | f        | t        | f
+ mail.followers       | is_active                       | boolean            |                           | f     | f        | t        | f
+ mail.followers       | name                            | char               |                           | f     | f        | t        | f
+ mail.followers       | partner_id                      | many2one           | res.partner               | t     | t        | f        | f
+ mail.followers       | res_id                          | many2one_reference |                           | t     | f        | f        | f
+ mail.followers       | res_model                       | char               |                           | t     | t        | f        | f
+ mail.followers       | subtype_ids                     | many2many          | mail.message.subtype      | t     | f        | f        | f
+ mail.followers       | write_date                      | datetime           |                           | t     | f        | t        | f
+ mail.followers       | write_uid                       | many2one           | res.users                 | t     | f        | t        | f
+ mail.mail            | attachment_ids                  | many2many          | ir.attachment             | f     | f        | f        | f
+ mail.mail            | author_avatar                   | binary             |                           | f     | f        | f        | f
+ mail.mail            | author_guest_id                 | many2one           | mail.guest                | f     | f        | f        | f
+ mail.mail            | author_id                       | many2one           | res.partner               | f     | f        | f        | f
+ mail.mail            | auto_delete                     | boolean            |                           | t     | f        | f        | f
+ mail.mail            | body                            | html               |                           | f     | f        | f        | f
+ mail.mail            | body_content                    | html               |                           | f     | f        | t        | f
+ mail.mail            | body_html                       | text               |                           | t     | f        | f        | f
+ mail.mail            | bookmarked_partner_ids          | many2many          | res.partner               | f     | f        | f        | f
+ mail.mail            | call_history_ids                | one2many           | discuss.call.history      | f     | f        | f        | f
+ mail.mail            | channel_id                      | many2one           | discuss.channel           | f     | f        | t        | f
+ mail.mail            | child_ids                       | one2many           | mail.message              | f     | f        | f        | f
+ mail.mail            | create_date                     | datetime           |                           | t     | f        | t        | f
+ mail.mail            | create_uid                      | many2one           | res.users                 | t     | f        | t        | f
+ mail.mail            | date                            | datetime           |                           | f     | f        | f        | f
+ mail.mail            | display_name                    | char               |                           | f     | f        | t        | f
+ mail.mail            | email_add_signature             | boolean            |                           | f     | f        | f        | f
+ mail.mail            | email_cc                        | char               |                           | t     | f        | f        | f
+ mail.mail            | email_from                      | char               |                           | f     | f        | f        | f
+ mail.mail            | email_layout_xmlid              | char               |                           | f     | f        | f        | f
+ mail.mail            | email_to                        | text               |                           | t     | f        | f        | f
+ mail.mail            | ended_poll_ids                  | one2many           | mail.poll                 | f     | f        | f        | f
+ mail.mail            | failure_reason                  | text               |                           | t     | f        | t        | f
+ mail.mail            | failure_type                    | selection          |                           | t     | f        | f        | f
+ mail.mail            | fetchmail_server_id             | many2one           | fetchmail.server          | t     | f        | t        | f
+ mail.mail            | has_error                       | boolean            |                           | f     | f        | t        | f
+ mail.mail            | has_poll                        | boolean            |                           | f     | f        | t        | f
+ mail.mail            | has_sms_error                   | boolean            |                           | f     | f        | t        | f
+ mail.mail            | headers                         | text               |                           | t     | f        | f        | f
+ mail.mail            | id                              | integer            |                           | t     | f        | t        | f
+ mail.mail            | incoming_email_cc               | char               |                           | f     | f        | f        | f
+ mail.mail            | incoming_email_to               | text               |                           | f     | f        | f        | f
+ mail.mail            | is_bookmarked                   | boolean            |                           | f     | f        | t        | f
+ mail.mail            | is_current_user_or_guest_author | boolean            |                           | f     | f        | t        | f
+ mail.mail            | is_internal                     | boolean            |                           | f     | f        | f        | f
+ mail.mail            | is_notification                 | boolean            |                           | t     | f        | f        | f
+ mail.mail            | linked_message_ids              | many2many          | mail.message              | f     | f        | t        | f
+ mail.mail            | mail_activity_type_id           | many2one           | mail.activity.type        | f     | f        | f        | f
+ mail.mail            | mail_ids                        | one2many           | mail.mail                 | f     | f        | f        | f
+ mail.mail            | mail_message_id                 | many2one           | mail.message              | t     | t        | f        | f
+ mail.mail            | mail_message_id_int             | integer            |                           | f     | f        | t        | f
+ mail.mail            | mail_server_id                  | many2one           | ir.mail_server            | f     | f        | f        | f
+ mail.mail            | message_id                      | char               |                           | f     | f        | t        | f
+ mail.mail            | message_link_preview_ids        | one2many           | mail.message.link.preview | f     | f        | f        | f
+ mail.mail            | message_type                    | selection          |                           | f     | t        | t        | f
+ mail.mail            | model                           | char               |                           | f     | f        | f        | f
+ mail.mail            | needaction                      | boolean            |                           | f     | f        | t        | f
+ mail.mail            | notification_ids                | one2many           | mail.notification         | f     | f        | f        | f
+ mail.mail            | notified_partner_ids            | many2many          | res.partner               | f     | f        | f        | f
+ mail.mail            | outgoing_email_to               | char               |                           | f     | f        | f        | f
+ mail.mail            | parent_id                       | many2one           | mail.message              | f     | f        | f        | f
+ mail.mail            | partner_cc_ids                  | many2many          | res.partner               | f     | f        | f        | f
+ mail.mail            | partner_ids                     | many2many          | res.partner               | f     | f        | f        | f
+ mail.mail            | pinned_at                       | datetime           |                           | f     | f        | f        | f
+ mail.mail            | preview                         | char               |                           | f     | f        | t        | f
+ mail.mail            | reaction_ids                    | one2many           | mail.message.reaction     | f     | f        | f        | f
+ mail.mail            | recipient_cc_ids                | many2many          | res.partner               | t     | f        | f        | f
+ mail.mail            | recipient_ids                   | many2many          | res.partner               | t     | f        | f        | f
+ mail.mail            | record_alias_domain_id          | many2one           | mail.alias.domain         | f     | f        | f        | f
+ mail.mail            | record_company_id               | many2one           | res.company               | f     | f        | f        | f
+ mail.mail            | record_name                     | char               |                           | f     | f        | t        | f
+ mail.mail            | references                      | text               |                           | t     | f        | t        | f
+ mail.mail            | reply_to                        | char               |                           | f     | f        | f        | f
+ mail.mail            | reply_to_force_new              | boolean            |                           | f     | f        | f        | f
+ mail.mail            | res_access_create               | boolean            |                           | f     | f        | t        | f
+ mail.mail            | res_access_read                 | boolean            |                           | f     | f        | t        | f
+ mail.mail            | res_access_unlink               | boolean            |                           | f     | f        | t        | f
+ mail.mail            | res_access_write                | boolean            |                           | f     | f        | t        | f
+ mail.mail            | res_id                          | many2one_reference |                           | f     | f        | f        | f
+ mail.mail            | restricted_attachment_count     | integer            |                           | f     | f        | t        | f
+ mail.mail            | scheduled_date                  | datetime           |                           | t     | f        | f        | f
+ mail.mail            | started_poll_ids                | one2many           | mail.poll                 | f     | f        | f        | f
+ mail.mail            | state                           | selection          |                           | t     | f        | t        | f
+ mail.mail            | subject                         | char               |                           | f     | f        | f        | f
+ mail.mail            | subtype_id                      | many2one           | mail.message.subtype      | f     | f        | f        | f
+ mail.mail            | unrestricted_attachment_ids     | many2many          | ir.attachment             | f     | f        | f        | f
+ mail.mail            | write_date                      | datetime           |                           | t     | f        | t        | f
+ mail.mail            | write_uid                       | many2one           | res.users                 | t     | f        | t        | f
+ mail.message         | attachment_ids                  | many2many          | ir.attachment             | t     | f        | f        | f
+ mail.message         | author_avatar                   | binary             |                           | f     | f        | f        | f
+ mail.message         | author_guest_id                 | many2one           | mail.guest                | t     | f        | f        | f
+ mail.message         | author_id                       | many2one           | res.partner               | t     | f        | f        | f
+ mail.message         | body                            | html               |                           | t     | f        | f        | f
+ mail.message         | bookmarked_partner_ids          | many2many          | res.partner               | t     | f        | f        | f
+ mail.message         | call_history_ids                | one2many           | discuss.call.history      | t     | f        | f        | f
+ mail.message         | channel_id                      | many2one           | discuss.channel           | f     | f        | t        | f
+ mail.message         | child_ids                       | one2many           | mail.message              | t     | f        | f        | f
+ mail.message         | create_date                     | datetime           |                           | t     | f        | t        | f
+ mail.message         | create_uid                      | many2one           | res.users                 | t     | f        | t        | f
+ mail.message         | date                            | datetime           |                           | t     | f        | f        | f
+ mail.message         | display_name                    | char               |                           | f     | f        | t        | f
+ mail.message         | email_add_signature             | boolean            |                           | t     | f        | f        | f
+ mail.message         | email_from                      | char               |                           | t     | f        | f        | f
+ mail.message         | email_layout_xmlid              | char               |                           | t     | f        | f        | f
+ mail.message         | ended_poll_ids                  | one2many           | mail.poll                 | t     | f        | f        | f
+ mail.message         | has_error                       | boolean            |                           | f     | f        | t        | f
+ mail.message         | has_poll                        | boolean            |                           | f     | f        | t        | f
+ mail.message         | has_sms_error                   | boolean            |                           | f     | f        | t        | f
+ mail.message         | id                              | integer            |                           | t     | f        | t        | f
+ mail.message         | incoming_email_cc               | char               |                           | t     | f        | f        | f
+ mail.message         | incoming_email_to               | text               |                           | t     | f        | f        | f
+ mail.message         | is_bookmarked                   | boolean            |                           | f     | f        | t        | f
+ mail.message         | is_current_user_or_guest_author | boolean            |                           | f     | f        | t        | f
+ mail.message         | is_internal                     | boolean            |                           | t     | f        | f        | f
+ mail.message         | linked_message_ids              | many2many          | mail.message              | f     | f        | t        | f
+ mail.message         | mail_activity_type_id           | many2one           | mail.activity.type        | t     | f        | f        | f
+ mail.message         | mail_ids                        | one2many           | mail.mail                 | t     | f        | f        | f
+ mail.message         | mail_server_id                  | many2one           | ir.mail_server            | t     | f        | f        | f
+ mail.message         | message_id                      | char               |                           | t     | f        | t        | f
+ mail.message         | message_link_preview_ids        | one2many           | mail.message.link.preview | t     | f        | f        | f
+ mail.message         | message_type                    | selection          |                           | t     | t        | f        | f
+ mail.message         | model                           | char               |                           | t     | f        | f        | f
+ mail.message         | needaction                      | boolean            |                           | f     | f        | t        | f
+ mail.message         | notification_ids                | one2many           | mail.notification         | t     | f        | f        | f
+ mail.message         | notified_partner_ids            | many2many          | res.partner               | t     | f        | f        | f
+ mail.message         | outgoing_email_to               | char               |                           | t     | f        | f        | f
+ mail.message         | parent_id                       | many2one           | mail.message              | t     | f        | f        | f
+ mail.message         | partner_cc_ids                  | many2many          | res.partner               | t     | f        | f        | f
+ mail.message         | partner_ids                     | many2many          | res.partner               | t     | f        | f        | f
+ mail.message         | pinned_at                       | datetime           |                           | t     | f        | f        | f
+ mail.message         | preview                         | char               |                           | f     | f        | t        | f
+ mail.message         | reaction_ids                    | one2many           | mail.message.reaction     | t     | f        | f        | f
+ mail.message         | record_alias_domain_id          | many2one           | mail.alias.domain         | t     | f        | f        | f
+ mail.message         | record_company_id               | many2one           | res.company               | t     | f        | f        | f
+ mail.message         | record_name                     | char               |                           | f     | f        | t        | f
+ mail.message         | reply_to                        | char               |                           | t     | f        | f        | f
+ mail.message         | reply_to_force_new              | boolean            |                           | t     | f        | f        | f
+ mail.message         | res_access_create               | boolean            |                           | f     | f        | t        | f
+ mail.message         | res_access_read                 | boolean            |                           | f     | f        | t        | f
+ mail.message         | res_access_unlink               | boolean            |                           | f     | f        | t        | f
+ mail.message         | res_access_write                | boolean            |                           | f     | f        | t        | f
+ mail.message         | res_id                          | many2one_reference |                           | t     | f        | f        | f
+ mail.message         | started_poll_ids                | one2many           | mail.poll                 | t     | f        | f        | f
+ mail.message         | subject                         | char               |                           | t     | f        | f        | f
+ mail.message         | subtype_id                      | many2one           | mail.message.subtype      | t     | f        | f        | f
+ mail.message         | write_date                      | datetime           |                           | t     | f        | t        | f
+ mail.message         | write_uid                       | many2one           | res.users                 | t     | f        | t        | f
+ mail.message.subtype | create_date                     | datetime           |                           | t     | f        | t        | f
+ mail.message.subtype | create_uid                      | many2one           | res.users                 | t     | f        | t        | f
+ mail.message.subtype | default                         | boolean            |                           | t     | f        | f        | f
+ mail.message.subtype | description                     | text               |                           | t     | f        | f        | f
+ mail.message.subtype | display_name                    | char               |                           | f     | f        | t        | f
+ mail.message.subtype | hidden                          | boolean            |                           | t     | f        | f        | f
+ mail.message.subtype | id                              | integer            |                           | t     | f        | t        | f
+ mail.message.subtype | internal                        | boolean            |                           | t     | f        | f        | f
+ mail.message.subtype | name                            | char               |                           | t     | t        | f        | f
+ mail.message.subtype | parent_id                       | many2one           | mail.message.subtype      | t     | f        | f        | f
+ mail.message.subtype | relation_field                  | char               |                           | t     | f        | f        | f
+ mail.message.subtype | res_model                       | char               |                           | t     | f        | f        | f
+ mail.message.subtype | sequence                        | integer            |                           | t     | f        | f        | f
+ mail.message.subtype | track_recipients                | boolean            |                           | t     | f        | f        | f
+ mail.message.subtype | write_date                      | datetime           |                           | t     | f        | t        | f
+ mail.message.subtype | write_uid                       | many2one           | res.users                 | t     | f        | t        | f
+(166 rows)
+
+=== COLUMNS ===
+               table_name                |       column_name       |          data_type          | is_nullable |                  column_default                  
+-----------------------------------------+-------------------------+-----------------------------+-------------+--------------------------------------------------
+ mail_followers                          | id                      | integer                     | NO          | nextval('mail_followers_id_seq'::regclass)
+ mail_followers                          | res_id                  | integer                     | YES         | 
+ mail_followers                          | partner_id              | integer                     | NO          | 
+ mail_followers                          | create_uid              | integer                     | YES         | 
+ mail_followers                          | write_uid               | integer                     | YES         | 
+ mail_followers                          | res_model               | character varying           | NO          | 
+ mail_followers                          | create_date             | timestamp without time zone | YES         | 
+ mail_followers                          | write_date              | timestamp without time zone | YES         | 
+ mail_followers_mail_message_subtype_rel | mail_followers_id       | integer                     | NO          | 
+ mail_followers_mail_message_subtype_rel | mail_message_subtype_id | integer                     | NO          | 
+ mail_mail                               | id                      | integer                     | NO          | nextval('mail_mail_id_seq'::regclass)
+ mail_mail                               | mail_message_id         | integer                     | NO          | 
+ mail_mail                               | fetchmail_server_id     | integer                     | YES         | 
+ mail_mail                               | create_uid              | integer                     | YES         | 
+ mail_mail                               | write_uid               | integer                     | YES         | 
+ mail_mail                               | email_cc                | character varying           | YES         | 
+ mail_mail                               | state                   | character varying           | YES         | 
+ mail_mail                               | failure_type            | character varying           | YES         | 
+ mail_mail                               | body_html               | text                        | YES         | 
+ mail_mail                               | references              | text                        | YES         | 
+ mail_mail                               | headers                 | text                        | YES         | 
+ mail_mail                               | email_to                | text                        | YES         | 
+ mail_mail                               | failure_reason          | text                        | YES         | 
+ mail_mail                               | is_notification         | boolean                     | YES         | 
+ mail_mail                               | auto_delete             | boolean                     | YES         | 
+ mail_mail                               | scheduled_date          | timestamp without time zone | YES         | 
+ mail_mail                               | create_date             | timestamp without time zone | YES         | 
+ mail_mail                               | write_date              | timestamp without time zone | YES         | 
+ mail_mail_res_partner_cc_rel            | mail_mail_id            | integer                     | NO          | 
+ mail_mail_res_partner_cc_rel            | res_partner_id          | integer                     | NO          | 
+ mail_mail_res_partner_rel               | mail_mail_id            | integer                     | NO          | 
+ mail_mail_res_partner_rel               | res_partner_id          | integer                     | NO          | 
+ mail_message                            | id                      | integer                     | NO          | nextval('mail_message_id_seq'::regclass)
+ mail_message                            | parent_id               | integer                     | YES         | 
+ mail_message                            | res_id                  | integer                     | YES         | 
+ mail_message                            | record_alias_domain_id  | integer                     | YES         | 
+ mail_message                            | record_company_id       | integer                     | YES         | 
+ mail_message                            | subtype_id              | integer                     | YES         | 
+ mail_message                            | mail_activity_type_id   | integer                     | YES         | 
+ mail_message                            | author_id               | integer                     | YES         | 
+ mail_message                            | author_guest_id         | integer                     | YES         | 
+ mail_message                            | mail_server_id          | integer                     | YES         | 
+ mail_message                            | create_uid              | integer                     | YES         | 
+ mail_message                            | write_uid               | integer                     | YES         | 
+ mail_message                            | subject                 | character varying           | YES         | 
+ mail_message                            | model                   | character varying           | YES         | 
+ mail_message                            | message_type            | character varying           | NO          | 
+ mail_message                            | email_from              | character varying           | YES         | 
+ mail_message                            | incoming_email_cc       | character varying           | YES         | 
+ mail_message                            | outgoing_email_to       | character varying           | YES         | 
+ mail_message                            | message_id              | character varying           | YES         | 
+ mail_message                            | reply_to                | character varying           | YES         | 
+ mail_message                            | email_layout_xmlid      | character varying           | YES         | 
+ mail_message                            | body                    | text                        | YES         | 
+ mail_message                            | incoming_email_to       | text                        | YES         | 
+ mail_message                            | is_internal             | boolean                     | YES         | 
+ mail_message                            | reply_to_force_new      | boolean                     | YES         | 
+ mail_message                            | email_add_signature     | boolean                     | YES         | 
+ mail_message                            | date                    | timestamp without time zone | YES         | 
+ mail_message                            | pinned_at               | timestamp without time zone | YES         | 
+ mail_message                            | create_date             | timestamp without time zone | YES         | 
+ mail_message                            | write_date              | timestamp without time zone | YES         | 
+ mail_message_res_partner_bookmarked_rel | mail_message_id         | integer                     | NO          | 
+ mail_message_res_partner_bookmarked_rel | res_partner_id          | integer                     | NO          | 
+ mail_message_res_partner_cc_rel         | mail_message_id         | integer                     | NO          | 
+ mail_message_res_partner_cc_rel         | res_partner_id          | integer                     | NO          | 
+ mail_message_res_partner_rel            | mail_message_id         | integer                     | NO          | 
+ mail_message_res_partner_rel            | res_partner_id          | integer                     | NO          | 
+ mail_message_subtype                    | id                      | integer                     | NO          | nextval('mail_message_subtype_id_seq'::regclass)
+ mail_message_subtype                    | parent_id               | integer                     | YES         | 
+ mail_message_subtype                    | sequence                | integer                     | YES         | 
+ mail_message_subtype                    | create_uid              | integer                     | YES         | 
+ mail_message_subtype                    | write_uid               | integer                     | YES         | 
+ mail_message_subtype                    | relation_field          | character varying           | YES         | 
+ mail_message_subtype                    | res_model               | character varying           | YES         | 
+ mail_message_subtype                    | name                    | jsonb                       | NO          | 
+ mail_message_subtype                    | description             | jsonb                       | YES         | 
+ mail_message_subtype                    | internal                | boolean                     | YES         | 
+ mail_message_subtype                    | default                 | boolean                     | YES         | 
+ mail_message_subtype                    | hidden                  | boolean                     | YES         | 
+ mail_message_subtype                    | track_recipients        | boolean                     | YES         | 
+ mail_message_subtype                    | create_date             | timestamp without time zone | YES         | 
+ mail_message_subtype                    | write_date              | timestamp without time zone | YES         | 
+ message_attachment_rel                  | message_id              | integer                     | NO          | 
+ message_attachment_rel                  | attachment_id           | integer                     | NO          | 
+(85 rows)
+
+=== CONSTRAINTS ===
+               table_name                |                             conname                             |                                         definition                                          
+-----------------------------------------+-----------------------------------------------------------------+---------------------------------------------------------------------------------------------
+ mail_message                            | mail_message_author_guest_id_fkey                               | FOREIGN KEY (author_guest_id) REFERENCES mail_guest(id) ON DELETE SET NULL
+ mail_message                            | mail_message_author_id_fkey                                     | FOREIGN KEY (author_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ mail_message                            | mail_message_create_uid_fkey                                    | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_message                            | mail_message_mail_activity_type_id_fkey                         | FOREIGN KEY (mail_activity_type_id) REFERENCES mail_activity_type(id) ON DELETE SET NULL
+ mail_message                            | mail_message_mail_server_id_fkey                                | FOREIGN KEY (mail_server_id) REFERENCES ir_mail_server(id) ON DELETE SET NULL
+ mail_message                            | mail_message_parent_id_fkey                                     | FOREIGN KEY (parent_id) REFERENCES mail_message(id) ON DELETE SET NULL
+ mail_message                            | mail_message_pkey                                               | PRIMARY KEY (id)
+ mail_message                            | mail_message_record_alias_domain_id_fkey                        | FOREIGN KEY (record_alias_domain_id) REFERENCES mail_alias_domain(id) ON DELETE SET NULL
+ mail_message                            | mail_message_record_company_id_fkey                             | FOREIGN KEY (record_company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ mail_message                            | mail_message_subtype_id_fkey                                    | FOREIGN KEY (subtype_id) REFERENCES mail_message_subtype(id) ON DELETE SET NULL
+ mail_message                            | mail_message_write_uid_fkey                                     | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ message_attachment_rel                  | message_attachment_rel_attachment_id_fkey                       | FOREIGN KEY (attachment_id) REFERENCES ir_attachment(id) ON DELETE CASCADE
+ message_attachment_rel                  | message_attachment_rel_message_id_fkey                          | FOREIGN KEY (message_id) REFERENCES mail_message(id) ON DELETE CASCADE
+ message_attachment_rel                  | message_attachment_rel_pkey                                     | PRIMARY KEY (message_id, attachment_id)
+ mail_message_res_partner_rel            | mail_message_res_partner_rel_mail_message_id_fkey               | FOREIGN KEY (mail_message_id) REFERENCES mail_message(id) ON DELETE CASCADE
+ mail_message_res_partner_rel            | mail_message_res_partner_rel_pkey                               | PRIMARY KEY (mail_message_id, res_partner_id)
+ mail_message_res_partner_rel            | mail_message_res_partner_rel_res_partner_id_fkey                | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ mail_message_res_partner_cc_rel         | mail_message_res_partner_cc_rel_mail_message_id_fkey            | FOREIGN KEY (mail_message_id) REFERENCES mail_message(id) ON DELETE CASCADE
+ mail_message_res_partner_cc_rel         | mail_message_res_partner_cc_rel_pkey                            | PRIMARY KEY (mail_message_id, res_partner_id)
+ mail_message_res_partner_cc_rel         | mail_message_res_partner_cc_rel_res_partner_id_fkey             | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ mail_message_res_partner_bookmarked_rel | mail_message_res_partner_bookmarked_rel_mail_message_id_fkey    | FOREIGN KEY (mail_message_id) REFERENCES mail_message(id) ON DELETE CASCADE
+ mail_message_res_partner_bookmarked_rel | mail_message_res_partner_bookmarked_rel_pkey                    | PRIMARY KEY (mail_message_id, res_partner_id)
+ mail_message_res_partner_bookmarked_rel | mail_message_res_partner_bookmarked_rel_res_partner_id_fkey     | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ mail_followers                          | mail_followers_create_uid_fkey                                  | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_followers                          | mail_followers_mail_followers_res_partner_res_model_id_uniq     | UNIQUE (res_model, res_id, partner_id)
+ mail_followers                          | mail_followers_partner_id_fkey                                  | FOREIGN KEY (partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ mail_followers                          | mail_followers_pkey                                             | PRIMARY KEY (id)
+ mail_followers                          | mail_followers_write_uid_fkey                                   | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_followers_mail_message_subtype_rel | mail_followers_mail_message_subtyp_mail_message_subtype_id_fkey | FOREIGN KEY (mail_message_subtype_id) REFERENCES mail_message_subtype(id) ON DELETE CASCADE
+ mail_followers_mail_message_subtype_rel | mail_followers_mail_message_subtype_rel_mail_followers_id_fkey  | FOREIGN KEY (mail_followers_id) REFERENCES mail_followers(id) ON DELETE CASCADE
+ mail_followers_mail_message_subtype_rel | mail_followers_mail_message_subtype_rel_pkey                    | PRIMARY KEY (mail_followers_id, mail_message_subtype_id)
+ mail_message_subtype                    | mail_message_subtype_create_uid_fkey                            | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_message_subtype                    | mail_message_subtype_parent_id_fkey                             | FOREIGN KEY (parent_id) REFERENCES mail_message_subtype(id) ON DELETE SET NULL
+ mail_message_subtype                    | mail_message_subtype_pkey                                       | PRIMARY KEY (id)
+ mail_message_subtype                    | mail_message_subtype_write_uid_fkey                             | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_mail                               | mail_mail_create_uid_fkey                                       | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_mail                               | mail_mail_fetchmail_server_id_fkey                              | FOREIGN KEY (fetchmail_server_id) REFERENCES fetchmail_server(id) ON DELETE SET NULL
+ mail_mail                               | mail_mail_mail_message_id_fkey                                  | FOREIGN KEY (mail_message_id) REFERENCES mail_message(id) ON DELETE CASCADE
+ mail_mail                               | mail_mail_pkey                                                  | PRIMARY KEY (id)
+ mail_mail                               | mail_mail_write_uid_fkey                                        | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ mail_mail_res_partner_rel               | mail_mail_res_partner_rel_mail_mail_id_fkey                     | FOREIGN KEY (mail_mail_id) REFERENCES mail_mail(id) ON DELETE CASCADE
+ mail_mail_res_partner_rel               | mail_mail_res_partner_rel_pkey                                  | PRIMARY KEY (mail_mail_id, res_partner_id)
+ mail_mail_res_partner_rel               | mail_mail_res_partner_rel_res_partner_id_fkey                   | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+ mail_mail_res_partner_cc_rel            | mail_mail_res_partner_cc_rel_mail_mail_id_fkey                  | FOREIGN KEY (mail_mail_id) REFERENCES mail_mail(id) ON DELETE CASCADE
+ mail_mail_res_partner_cc_rel            | mail_mail_res_partner_cc_rel_pkey                               | PRIMARY KEY (mail_mail_id, res_partner_id)
+ mail_mail_res_partner_cc_rel            | mail_mail_res_partner_cc_rel_res_partner_id_fkey                | FOREIGN KEY (res_partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+(46 rows)
+
+=== INDEXES ===
+                tablename                |                            indexname                            |                                                                                        indexdef                                                                                         
+-----------------------------------------+-----------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ mail_followers                          | mail_followers__partner_id_index                                | CREATE INDEX mail_followers__partner_id_index ON public.mail_followers USING btree (partner_id)
+ mail_followers                          | mail_followers__res_id_index                                    | CREATE INDEX mail_followers__res_id_index ON public.mail_followers USING btree (res_id)
+ mail_followers                          | mail_followers__res_model_index                                 | CREATE INDEX mail_followers__res_model_index ON public.mail_followers USING btree (res_model)
+ mail_followers                          | mail_followers_mail_followers_res_partner_res_model_id_uniq     | CREATE UNIQUE INDEX mail_followers_mail_followers_res_partner_res_model_id_uniq ON public.mail_followers USING btree (res_model, res_id, partner_id)
+ mail_followers                          | mail_followers_pkey                                             | CREATE UNIQUE INDEX mail_followers_pkey ON public.mail_followers USING btree (id)
+ mail_followers_mail_message_subtype_rel | mail_followers_mail_message_s_mail_message_subtype_id_mail__idx | CREATE INDEX mail_followers_mail_message_s_mail_message_subtype_id_mail__idx ON public.mail_followers_mail_message_subtype_rel USING btree (mail_message_subtype_id, mail_followers_id)
+ mail_followers_mail_message_subtype_rel | mail_followers_mail_message_subtype_rel_pkey                    | CREATE UNIQUE INDEX mail_followers_mail_message_subtype_rel_pkey ON public.mail_followers_mail_message_subtype_rel USING btree (mail_followers_id, mail_message_subtype_id)
+ mail_mail                               | mail_mail__fetchmail_server_id_index                            | CREATE INDEX mail_mail__fetchmail_server_id_index ON public.mail_mail USING btree (fetchmail_server_id) WHERE (fetchmail_server_id IS NOT NULL)
+ mail_mail                               | mail_mail__mail_message_id_index                                | CREATE INDEX mail_mail__mail_message_id_index ON public.mail_mail USING btree (mail_message_id)
+ mail_mail                               | mail_mail_pkey                                                  | CREATE UNIQUE INDEX mail_mail_pkey ON public.mail_mail USING btree (id)
+ mail_mail_res_partner_cc_rel            | mail_mail_res_partner_cc_rel_pkey                               | CREATE UNIQUE INDEX mail_mail_res_partner_cc_rel_pkey ON public.mail_mail_res_partner_cc_rel USING btree (mail_mail_id, res_partner_id)
+ mail_mail_res_partner_cc_rel            | mail_mail_res_partner_cc_rel_res_partner_id_mail_mail_id_idx    | CREATE INDEX mail_mail_res_partner_cc_rel_res_partner_id_mail_mail_id_idx ON public.mail_mail_res_partner_cc_rel USING btree (res_partner_id, mail_mail_id)
+ mail_mail_res_partner_rel               | mail_mail_res_partner_rel_pkey                                  | CREATE UNIQUE INDEX mail_mail_res_partner_rel_pkey ON public.mail_mail_res_partner_rel USING btree (mail_mail_id, res_partner_id)
+ mail_mail_res_partner_rel               | mail_mail_res_partner_rel_res_partner_id_mail_mail_id_idx       | CREATE INDEX mail_mail_res_partner_rel_res_partner_id_mail_mail_id_idx ON public.mail_mail_res_partner_rel USING btree (res_partner_id, mail_mail_id)
+ mail_message                            | mail_message__author_id_index                                   | CREATE INDEX mail_message__author_id_index ON public.mail_message USING btree (author_id)
+ mail_message                            | mail_message__mail_activity_type_id_index                       | CREATE INDEX mail_message__mail_activity_type_id_index ON public.mail_message USING btree (mail_activity_type_id) WHERE (mail_activity_type_id IS NOT NULL)
+ mail_message                            | mail_message__message_id_index                                  | CREATE INDEX mail_message__message_id_index ON public.mail_message USING btree (message_id)
+ mail_message                            | mail_message__parent_id_index                                   | CREATE INDEX mail_message__parent_id_index ON public.mail_message USING btree (parent_id) WHERE (parent_id IS NOT NULL)
+ mail_message                            | mail_message__subtype_id_index                                  | CREATE INDEX mail_message__subtype_id_index ON public.mail_message USING btree (subtype_id)
+ mail_message                            | mail_message_model_res_id_id_idx                                | CREATE INDEX mail_message_model_res_id_id_idx ON public.mail_message USING btree (model, res_id, id)
+ mail_message                            | mail_message_model_res_id_idx                                   | CREATE INDEX mail_message_model_res_id_idx ON public.mail_message USING btree (model, res_id)
+ mail_message                            | mail_message_pkey                                               | CREATE UNIQUE INDEX mail_message_pkey ON public.mail_message USING btree (id)
+ mail_message_res_partner_bookmarked_rel | mail_message_res_partner_book_res_partner_id_mail_message_i_idx | CREATE INDEX mail_message_res_partner_book_res_partner_id_mail_message_i_idx ON public.mail_message_res_partner_bookmarked_rel USING btree (res_partner_id, mail_message_id)
+ mail_message_res_partner_bookmarked_rel | mail_message_res_partner_bookmarked_rel_pkey                    | CREATE UNIQUE INDEX mail_message_res_partner_bookmarked_rel_pkey ON public.mail_message_res_partner_bookmarked_rel USING btree (mail_message_id, res_partner_id)
+ mail_message_res_partner_cc_rel         | mail_message_res_partner_cc_r_res_partner_id_mail_message_i_idx | CREATE INDEX mail_message_res_partner_cc_r_res_partner_id_mail_message_i_idx ON public.mail_message_res_partner_cc_rel USING btree (res_partner_id, mail_message_id)
+ mail_message_res_partner_cc_rel         | mail_message_res_partner_cc_rel_pkey                            | CREATE UNIQUE INDEX mail_message_res_partner_cc_rel_pkey ON public.mail_message_res_partner_cc_rel USING btree (mail_message_id, res_partner_id)
+ mail_message_res_partner_rel            | mail_message_res_partner_rel_pkey                               | CREATE UNIQUE INDEX mail_message_res_partner_rel_pkey ON public.mail_message_res_partner_rel USING btree (mail_message_id, res_partner_id)
+ mail_message_res_partner_rel            | mail_message_res_partner_rel_res_partner_id_mail_message_id_idx | CREATE INDEX mail_message_res_partner_rel_res_partner_id_mail_message_id_idx ON public.mail_message_res_partner_rel USING btree (res_partner_id, mail_message_id)
+ mail_message_subtype                    | mail_message_subtype_pkey                                       | CREATE UNIQUE INDEX mail_message_subtype_pkey ON public.mail_message_subtype USING btree (id)
+ message_attachment_rel                  | message_attachment_rel_attachment_id_message_id_idx             | CREATE INDEX message_attachment_rel_attachment_id_message_id_idx ON public.message_attachment_rel USING btree (attachment_id, message_id)
+ message_attachment_rel                  | message_attachment_rel_pkey                                     | CREATE UNIQUE INDEX message_attachment_rel_pkey ON public.message_attachment_rel USING btree (message_id, attachment_id)
+(31 rows)
+
+=== FOREIGN KEYS ===
+               table_name                |       column_name       |  foreign_table_name  | foreign_column_name | delete_rule 
+-----------------------------------------+-------------------------+----------------------+---------------------+-------------
+ mail_followers                          | create_uid              | res_users            | id                  | SET NULL
+ mail_followers                          | partner_id              | res_partner          | id                  | CASCADE
+ mail_followers                          | write_uid               | res_users            | id                  | SET NULL
+ mail_followers_mail_message_subtype_rel | mail_followers_id       | mail_followers       | id                  | CASCADE
+ mail_followers_mail_message_subtype_rel | mail_message_subtype_id | mail_message_subtype | id                  | CASCADE
+ mail_mail                               | create_uid              | res_users            | id                  | SET NULL
+ mail_mail                               | fetchmail_server_id     | fetchmail_server     | id                  | SET NULL
+ mail_mail                               | mail_message_id         | mail_message         | id                  | CASCADE
+ mail_mail                               | write_uid               | res_users            | id                  | SET NULL
+ mail_mail_res_partner_cc_rel            | mail_mail_id            | mail_mail            | id                  | CASCADE
+ mail_mail_res_partner_cc_rel            | res_partner_id          | res_partner          | id                  | CASCADE
+ mail_mail_res_partner_rel               | mail_mail_id            | mail_mail            | id                  | CASCADE
+ mail_mail_res_partner_rel               | res_partner_id          | res_partner          | id                  | CASCADE
+ mail_message                            | author_guest_id         | mail_guest           | id                  | SET NULL
+ mail_message                            | author_id               | res_partner          | id                  | SET NULL
+ mail_message                            | create_uid              | res_users            | id                  | SET NULL
+ mail_message                            | mail_activity_type_id   | mail_activity_type   | id                  | SET NULL
+ mail_message                            | mail_server_id          | ir_mail_server       | id                  | SET NULL
+ mail_message                            | parent_id               | mail_message         | id                  | SET NULL
+ mail_message                            | record_alias_domain_id  | mail_alias_domain    | id                  | SET NULL
+ mail_message                            | record_company_id       | res_company          | id                  | SET NULL
+ mail_message                            | subtype_id              | mail_message_subtype | id                  | SET NULL
+ mail_message                            | write_uid               | res_users            | id                  | SET NULL
+ mail_message_res_partner_bookmarked_rel | mail_message_id         | mail_message         | id                  | CASCADE
+ mail_message_res_partner_bookmarked_rel | res_partner_id          | res_partner          | id                  | CASCADE
+ mail_message_res_partner_cc_rel         | mail_message_id         | mail_message         | id                  | CASCADE
+ mail_message_res_partner_cc_rel         | res_partner_id          | res_partner          | id                  | CASCADE
+ mail_message_res_partner_rel            | mail_message_id         | mail_message         | id                  | CASCADE
+ mail_message_res_partner_rel            | res_partner_id          | res_partner          | id                  | CASCADE
+ mail_message_subtype                    | create_uid              | res_users            | id                  | SET NULL
+ mail_message_subtype                    | parent_id               | mail_message_subtype | id                  | SET NULL
+ mail_message_subtype                    | write_uid               | res_users            | id                  | SET NULL
+ message_attachment_rel                  | attachment_id           | ir_attachment        | id                  | CASCADE
+ message_attachment_rel                  | message_id              | mail_message         | id                  | CASCADE
+(34 rows)
+
+=== COUNTS ===
+ count 
+-------
+   227
+(1 row)
+
+ count 
+-------
+  2180
+(1 row)
+

@@ -9,9 +9,8 @@ import {
   runFloatCase,
   runUomCase,
   uomCases,
-  type ErrorCase,
-  type OracleCase,
 } from './oracle-adapter';
+import type { ErrorCase, OracleCase } from './oracle-adapter';
 
 // DIRECT float cases come from Odoo's float_utils.py; UOM cases use
 // source-transcribed shims. Real UomUom method cases live in boundaries.test.ts.

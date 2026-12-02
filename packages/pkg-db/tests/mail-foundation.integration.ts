@@ -1,18 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { testDatabaseUrl } from './test-database';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 import { user } from './ui-test-helpers';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back mail foundation');
 const bigResId = 9_007_199_254_740_993n;
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 test('mail foundation stores canonical message, subtype, follower and attachment links', async () => {

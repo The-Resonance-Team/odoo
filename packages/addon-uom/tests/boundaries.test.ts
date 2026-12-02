@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import { checkQty, computePrice, computeQuantity, type UnitOfMeasure } from '../index';
+import { checkQty, computePrice, computeQuantity } from '../index';
+import type { UnitOfMeasure } from '../index';
 
-import { ormCases, runOrmCase, type OrmCase } from './oracle-adapter';
+import { ormCases, runOrmCase } from './oracle-adapter';
+import type { OrmCase } from './oracle-adapter';
 
 const unit: UnitOfMeasure = { id: 1n, factor: 1, relativeFactor: 1 };
 const dozen: UnitOfMeasure = { id: 2n, factor: 12, relativeFactor: 12 };

@@ -74,6 +74,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't5_google_gmail__fetchmail_tokens',
   't5_mail_bot__user_bot_sidecar',
   't5_mail_tracking__message_source_sidecar',
+  't5_maintenance__maintenance',
   't5_microsoft_outlook__fetchmail_tokens',
   't5_phone_validation__phone_blacklist',
   't5_privacy_lookup__privacy_log',
@@ -97,6 +98,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't8_account__accounting',
   't8_base_automation__automation_rules',
   't8_spreadsheet_dashboard__dashboards',
+  't8_stock__inventory',
   't9_account_check_printing__check_sidecars',
   't9_account_debit_note__debit_sidecars',
   't9_account_edi__edi',
@@ -104,15 +106,21 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't9_account_edi_ubl_cii__ubl_sidecars',
   't9_account_payment__payment_links',
   't9_account_test__assert_test',
+  't9_mrp__manufacturing',
   't9_product_email_template__template_sidecar',
+  't9_product_expiry__expiry_sidecars',
+  't9_purchase__purchasing',
   't9_snailmail_account__invoice_sending',
+  't9_stock_account__valuation_sidecars',
+  't9_stock_maintenance__maintenance_sidecars',
+  't9_stock_sms__sms_sidecars',
 ] as const);
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 103;
-const HISTORY_CHECKSUM = '2aba2c834ba5082aa06580dc96f81c766d6727d87271f628961ab6baf584105a';
+const HISTORY_COUNT = 111;
+const HISTORY_CHECKSUM = '5c416a2ec215df0b9fa47bc7799ce6f7f55abafe476bdd249a2dbe7c779dffad';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

@@ -1617,6 +1617,26 @@ Covers the 19 S4 addons; 11 of them get a model folder and migration. 69 tables 
 | Extension columns | `res_company` (63 columns), `res_partner` (20), `product_category`, `product_template`, `res_partner_bank`, `uom_uom`, `digest_digest`, `ir_act_report_xml`, `payment_transaction`. | Sidecars (ADR 0006), cascade from the owner. | Implemented and tested for the company sidecar. A missing sidecar row means "defaults". |
 | Behavior | Posting, sequence numbering, reconciliation, taxes, reports, EDI, payment flows. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 
+### Port stack: slice S5, inventory, procurement, manufacturing (migrations `t5_maintenance__*`, `t8_stock__*`, `t9_mrp__*`, `t9_purchase__*` and four `t9_*` sidecar migrations)
+
+Covers the 25 S5 addons; 8 of them get a model folder and migration. 86 tables are reported missing for the slice. Storage map: `schema-inventory-mrp-map.md`. Tests: `inventory-mrp-s5.integration.ts`, `inventory-mrp-s5-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s5/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| New tables | 86 reported missing: 8 `maintenance`, 24 `stock`, 26 `mrp`, 6 `purchase`, 2 `stock_account`, and 20 in addons at tier 10 and above. | 65 ported (32 with an `id`, 33 relation tables), plus 33 sidecars. | Implemented and tested (`inventory-mrp-s5.integration.ts`). |
+| Tier 10 and above addons | `mrp_account`, `mrp_subcontracting`, `purchase_alternative`, `purchase_requisition`, `purchase_stock`, `stock_landed_costs`, `mrp_landed_costs` own 20 tables and 103 report rows in total; nine more addons at tier 10 to 13 own nothing. | Deferred. | Migration directory names sort as text, and `t10_` sorts before `t1_`. Waiting for the tier-number decision (open since S2). Status: deferred, not rejected. Purchase receipts, landed costs, requisitions and WIP accounting have no storage until then. |
+| FK-dependent join table | `account_tax_purchase_order_line_rel`. | Not created. | Its foreign key would point at the blocked `account_tax`. Left with the tax-blocked group. The test asserts it is absent. |
+| Column that points at a blocked table | `purchase_order.fiscal_position_id`. | Not ported. | Arrives with the tax configuration, which stays blocked by `rule:prisma:no-runtime-statutory-config` (text not found, scope unknown). |
+| Existing stock tables | `stock_location`, `stock_lot`, `stock_move`, `stock_move_line`, `stock_picking`, `stock_picking_type`, `stock_warehouse` miss columns the `stock` addon declares. | 68 columns added in place (migration `t8_stock__inventory`), all nullable, no default. | Implemented. Other addons' columns on these tables (`mrp`, `stock_account`, `product_expiry`) go to sidecars (ADR 0006), with a named relation where a table already points at the same target (`StockMove` to `Partner` and `UnitOfMeasure`). |
+| Physical names | Odoo snake_case tables. | PascalCase tables from the Prisma model names (as in S1 to S4), snake_case columns. `odoo-name-map.json` maps both. | Implemented. |
+| Mixin columns | `analytic_distribution` (analytic), `resource_id`, `company_id` (resource), `access_token` (portal). | Inline columns of the owning table, not sidecars (S2 decision 3). | Implemented for `purchase_order_line`, `mrp_workcenter`, `purchase_order`. |
+| Selections | Closed selections of the S5 models. | 38 CHECKs on the closed ones. Selections extended with `selection_add` or built in code stay open. | Implemented. The `selection_add` values of later addons are not checked. |
+| Constraints | `models.Constraint` rules on `mrp_*`, `purchase_order_line`, `stock_storage_category_capacity`, 8 unique keys. | 8 CHECKs and 8 unique keys copied. | Implemented and tested for the storage category capacity. Constraint names are not compared with a real Odoo catalog. |
+| Indexes | Trigram index on `purchase_order.name`, expression unique index on `mrp_workcenter_capacity`, indexes on existing stock tables. | Not ported. | Prisma cannot declare an expression index and `pg_trgm` is not enabled. Capacity uniqueness for rows with no product is not enforced. |
+| Defaults | Column defaults and `required` flags set in Python. | No column defaults; nullability comes from the capture. | Same stance as earlier slices. A sidecar row with a `NOT NULL` column (for example `CompanyStock.horizon_days`) needs a value on insert, so a service must write it. Unknown whether a service-less insert must work. |
+| ORM-only constraints | `@api.constrains` on production, BoM, workorder, picking and warehouse models. | Not ported. | Not implemented; invalid combinations can be stored. |
+| Behavior | Reservation, procurement rules, replenishment, MO planning, valuation, purchase flow. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

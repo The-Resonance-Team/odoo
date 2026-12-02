@@ -14,7 +14,7 @@ model UnitOfMeasure {
   templateUnits  ProductTemplateUnit[]
   supplierInfos  ProductSupplierInfo[]
   pricelistItems ProductPricelistItem[]
-  stockMoves     StockMove[]
+  stockMoves     StockMove[] @relation("StockMove_uomId")
   stockMoveLines StockMoveLine[]
   createdAt      DateTime?              @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime?              @map("updated_at") @db.Timestamptz(6)
@@ -25,6 +25,17 @@ model UnitOfMeasure {
   accountAnalyticLines AccountAnalyticLine[]
   accountMoveLines AccountMoveLine[]
   unitOfMeasureAccountEdiUblCii UnitOfMeasureAccountEdiUblCii?
+
+  stockWarehouseOrderpoints StockWarehouseOrderpoint[]
+  purchaseOrderLines PurchaseOrderLine[]
+  mrpBoms MrpBom[]
+  mrpBomByproducts MrpBomByproduct[]
+  mrpBomLines MrpBomLine[]
+  mrpProductions MrpProduction[]
+  mrpUnbuilds MrpUnbuild[]
+  mrpWorkcenterCapacities MrpWorkcenterCapacity[]
+  stockMovePackagings StockMove[] @relation("StockMove_packagingUomId")
+  unitOfMeasureStock UnitOfMeasureStock?
 
   @@index([relativeUnitId])
   @@index([parentPath])

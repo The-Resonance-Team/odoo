@@ -53,6 +53,10 @@ model AccountAccount {
   companyAccountTransferAccounts                           CompanyAccount[]             @relation("CompanyAccount_transferAccountId")
   accountAnalyticLineAccounts                              AccountAnalyticLineAccount[]
 
+  companyStockAccountAccountProductionWipAccounts CompanyStockAccount[] @relation("CompanyStockAccount_accountProductionWipAccountId")
+  companyStockAccountAccountProductionWipOverheadAccounts CompanyStockAccount[] @relation("CompanyStockAccount_accountProductionWipOverheadAccountId")
+  stockLocationStockAccounts StockLocationStockAccount[]
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -205,6 +209,9 @@ model AccountIncoterms {
 
   accountMoves    AccountMove[]
   companyAccounts CompanyAccount[]
+
+  purchaseOrders PurchaseOrder[]
+  partnerPurchases PartnerPurchase[]
 }
 
 // `account.journal` (table `account_journal`).
@@ -416,6 +423,12 @@ model AccountMove {
   accountMoveAccountEdi                        AccountMoveAccountEdi?
   accountMoveAccountEdiUblCii                  AccountMoveAccountEdiUblCii?
 
+  productValues ProductValue[]
+  accountMovePurchaseOrders AccountMovePurchaseOrder[]
+  purchaseOrderLineAccrualMoves PurchaseOrderLineAccrualMove[]
+  accountMoveStockAccount AccountMoveStockAccount?
+  stockMoveStockAccounts StockMoveStockAccount[]
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -524,6 +537,9 @@ model AccountMoveLine {
   accountPartialReconcileDebitMoves  AccountPartialReconcile[]    @relation("AccountPartialReconcile_debitMoveId")
   accountMoveLineTags                AccountMoveLineTag[]
   accountAnalyticLineAccounts        AccountAnalyticLineAccount[]
+
+  accountMoveLineStockAccount AccountMoveLineStockAccount?
+  accountMoveLinePurchase AccountMoveLinePurchase?
 
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
@@ -713,6 +729,8 @@ model AccountPaymentTerm {
 
   accountMoves                AccountMove[]
   accountPaymentTermLines     AccountPaymentTermLine[]
+
+  purchaseOrders PurchaseOrder[]
 
   @@index([companyId])
 }

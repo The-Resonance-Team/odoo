@@ -1,0 +1,144 @@
+// `purchase.order` (table `purchase_order`).
+model PurchaseOrder {
+  id                        BigInt                     @id @default(autoincrement())
+  acknowledged              Boolean?
+  amountTax                 Decimal?                   @db.Decimal @map("amount_tax")
+  amountTotal               Decimal?                   @db.Decimal @map("amount_total")
+  amountTotalCc             Decimal?                   @db.Decimal @map("amount_total_cc")
+  amountUntaxed             Decimal?                   @db.Decimal @map("amount_untaxed")
+  companyId                 BigInt                     @map("company_id")
+  company                   Company                    @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyId                BigInt                     @map("currency_id")
+  currency                  Currency                   @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  currencyRate              Decimal?                   @db.Decimal @map("currency_rate")
+  dateApprove               DateTime?                  @db.Timestamptz(6) @map("date_approve")
+  dateCalendarStart         DateTime?                  @db.Timestamptz(6) @map("date_calendar_start")
+  dateOrder                 DateTime                   @db.Timestamptz(6) @map("date_order")
+  datePlanned               DateTime?                  @db.Timestamptz(6) @map("date_planned")
+  destAddressId             BigInt?                    @map("dest_address_id")
+  destAddress               Partner?                   @relation("PurchaseOrder_destAddressId", fields: [destAddressId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  documentTaxMode           String                     @map("document_tax_mode") // closed selection, CHECK in the migration
+  incotermId                BigInt?                    @map("incoterm_id")
+  incoterm                  AccountIncoterms?          @relation(fields: [incotermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  incotermLocation          String?                    @map("incoterm_location")
+  invoiceCount              Int?                       @map("invoice_count")
+  invoiceStatus             String?                    @map("invoice_status") // closed selection, CHECK in the migration
+  locked                    Boolean?
+  name                      String
+  note                      String?
+  origin                    String?
+  partnerId                 BigInt                     @map("partner_id")
+  partner                   Partner                    @relation("PurchaseOrder_partnerId", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  partnerRef                String?                    @map("partner_ref")
+  paymentTermId             BigInt?                    @map("payment_term_id")
+  paymentTerm               AccountPaymentTerm?        @relation(fields: [paymentTermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priority                  String?                     // closed selection, CHECK in the migration
+  receiptReminderEmail      Boolean?                   @map("receipt_reminder_email")
+  receiptStatus             String?                    @map("receipt_status") // closed selection, CHECK in the migration
+  reminderDateBeforeReceipt Int?                       @map("reminder_date_before_receipt")
+  state                     String?                     // closed selection, CHECK in the migration
+  userId                    BigInt?                    @map("user_id")
+  user                      User?                      @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accessToken               String?                    @map("access_token")
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  purchaseOrderLines        PurchaseOrderLine[]
+  accountMovePurchaseOrders AccountMovePurchaseOrder[]
+
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([dateApprove])
+  @@index([dateOrder])
+  @@index([datePlanned])
+  @@index([destAddressId])
+  @@index([incotermId])
+  @@index([partnerId])
+  @@index([paymentTermId])
+  @@index([priority])
+  @@index([state])
+  @@index([userId])
+}
+
+// `purchase.order.line` (table `purchase_order_line`).
+model PurchaseOrderLine {
+  id                                              BigInt                                           @id @default(autoincrement())
+  companyId                                       BigInt?                                          @map("company_id")
+  company                                         Company?                                         @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  datePlanned                                     DateTime?                                        @db.Timestamptz(6) @map("date_planned")
+  discount                                        Decimal?                                         @db.Decimal
+  displayType                                     String?                                          @map("display_type") // closed selection, CHECK in the migration
+  isDownpayment                                   Boolean?                                         @map("is_downpayment")
+  name                                            String?
+  nonDeductibleTax                                Float?                                           @map("non_deductible_tax")
+  orderId                                         BigInt                                           @map("order_id")
+  order                                           PurchaseOrder                                    @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId                                       BigInt?                                          @map("partner_id")
+  partner                                         Partner?                                         @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priceSubtotal                                   Decimal?                                         @db.Decimal @map("price_subtotal")
+  priceTax                                        Float?                                           @map("price_tax")
+  priceTotal                                      Decimal?                                         @db.Decimal @map("price_total")
+  priceUnit                                       Decimal                                          @db.Decimal @map("price_unit")
+  priceUnitProductUom                             Decimal?                                         @db.Decimal @map("price_unit_product_uom")
+  productId                                       BigInt?                                          @map("product_id")
+  product                                         ProductVariant?                                  @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productQty                                      Decimal                                          @db.Decimal @map("product_qty")
+  productUomQty                                   Float?                                           @map("product_uom_qty")
+  qtyInvoiced                                     Decimal?                                         @db.Decimal @map("qty_invoiced")
+  qtyReceived                                     Decimal?                                         @db.Decimal @map("qty_received")
+  qtyReceivedManual                               Decimal?                                         @db.Decimal @map("qty_received_manual")
+  qtyReceivedMethod                               String?                                          @map("qty_received_method") // open selection (extended by selection_add, or values built in code): no CHECK
+  qtyToInvoice                                    Decimal?                                         @db.Decimal @map("qty_to_invoice")
+  qtyToInvoiceRaw                                 Decimal?                                         @db.Decimal @map("qty_to_invoice_raw")
+  sequence                                        Int?
+  technicalPriceUnit                              Float?                                           @map("technical_price_unit")
+  uomId                                           BigInt?                                          @map("uom_id")
+  uom                                             UnitOfMeasure?                                   @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  analyticDistribution                            Json?                                            @map("analytic_distribution")
+  createdAt                                       DateTime?                                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                                       DateTime?                                        @map("updated_at") @db.Timestamptz(6)
+
+  productTemplateAttributeValuePurchaseOrderLines ProductTemplateAttributeValuePurchaseOrderLine[]
+  purchaseOrderLineAccrualMoves                   PurchaseOrderLineAccrualMove[]
+  accountMoveLinePurchases                        AccountMoveLinePurchase[]
+
+  @@index([companyId])
+  @@index([datePlanned])
+  @@index([orderId])
+  @@index([partnerId])
+  @@index([productId])
+  @@index([uomId])
+}
+
+// Odoo relation table `account_move_purchase_order_rel` (purchase_order_id -> purchase.order, account_move_id -> account.move).
+model AccountMovePurchaseOrder {
+  purchaseOrderId BigInt        @map("purchase_order_id")
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountMoveId   BigInt        @map("account_move_id")
+  accountMove     AccountMove   @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([purchaseOrderId, accountMoveId])
+  @@index([accountMoveId, purchaseOrderId])
+}
+
+// Odoo relation table `product_template_attribute_value_purchase_order_line_rel` (purchase_order_line_id -> purchase.order.line, product_template_attribute_value_id -> product.template.attribute.value).
+model ProductTemplateAttributeValuePurchaseOrderLine {
+  purchaseOrderLineId             BigInt                        @map("purchase_order_line_id")
+  purchaseOrderLine               PurchaseOrderLine             @relation(fields: [purchaseOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([purchaseOrderLineId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, purchaseOrderLineId])
+}
+
+// Odoo relation table `purchase_order_line_accrual_move_rel` (order_line_id -> purchase.order.line, move_id -> account.move).
+model PurchaseOrderLineAccrualMove {
+  orderLineId BigInt            @map("order_line_id")
+  orderLine   PurchaseOrderLine @relation(fields: [orderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moveId      BigInt            @map("move_id")
+  move        AccountMove       @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([orderLineId, moveId])
+  @@index([moveId, orderLineId])
+}

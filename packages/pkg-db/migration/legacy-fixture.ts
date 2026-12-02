@@ -54,6 +54,7 @@ const AFTER = [
   't5_google_gmail__fetchmail_tokens',
   't5_mail_bot__user_bot_sidecar',
   't5_mail_tracking__message_source_sidecar',
+  't5_maintenance__maintenance',
   't5_microsoft_outlook__fetchmail_tokens',
   't5_phone_validation__phone_blacklist',
   't5_privacy_lookup__privacy_log',
@@ -77,6 +78,7 @@ const AFTER = [
   't8_account__accounting',
   't8_base_automation__automation_rules',
   't8_spreadsheet_dashboard__dashboards',
+  't8_stock__inventory',
   't9_account_check_printing__check_sidecars',
   't9_account_debit_note__debit_sidecars',
   't9_account_edi__edi',
@@ -84,8 +86,14 @@ const AFTER = [
   't9_account_edi_ubl_cii__ubl_sidecars',
   't9_account_payment__payment_links',
   't9_account_test__assert_test',
+  't9_mrp__manufacturing',
   't9_product_email_template__template_sidecar',
+  't9_product_expiry__expiry_sidecars',
+  't9_purchase__purchasing',
   't9_snailmail_account__invoice_sending',
+  't9_stock_account__valuation_sidecars',
+  't9_stock_maintenance__maintenance_sidecars',
+  't9_stock_sms__sms_sidecars',
 ] as const;
 
 async function withCleanup(

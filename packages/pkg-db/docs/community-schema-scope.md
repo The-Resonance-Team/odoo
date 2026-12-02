@@ -155,7 +155,11 @@ renamed names. See `packages/pkg-db/docs/schema-product-catalog-map.md`.
 Slice S4 (accounting and analytic: `analytic`, `account` and 9 more addons) maps storage for 52 more tables and
 24 sidecar tables. The 11 tax-blocked tables, 4 FK-dependent join tables and the tier 10 addons (`account_peppol`,
 `account_payment_interco`) are not mapped. See `packages/pkg-db/docs/schema-accounting-analytic-map.md`.
-Slices S5 to S10 are not mapped yet.
+
+Slice S5 (inventory, procurement, manufacturing: `maintenance`, `stock`, `mrp`, `purchase` and 4 small addons) maps storage
+for 65 more tables, 33 sidecar tables and 68 columns on existing stock tables. The 20 tables of the tier 10 and above
+addons, 1 FK-dependent join table and 1 column that points at a blocked table are not mapped. See
+`packages/pkg-db/docs/schema-inventory-mrp-map.md`. Slices S6 to S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

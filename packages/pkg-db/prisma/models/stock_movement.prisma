@@ -31,12 +31,66 @@ model StockPickingType {
   referenceSequence     RecordSequence?   @relation(fields: [sequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   createBackorder       String            @map("create_backorder") // source NOT NULL, closed selection, CHECK
   reservationMethod     String            @map("reservation_method") // source NOT NULL, closed selection, CHECK
+  autoBatch Boolean? @map("auto_batch")
+  autoPrintDeliverySlip Boolean? @map("auto_print_delivery_slip")
+  autoPrintLotLabels Boolean? @map("auto_print_lot_labels")
+  autoPrintPackageLabel Boolean? @map("auto_print_package_label")
+  autoPrintPackages Boolean? @map("auto_print_packages")
+  autoPrintProductLabels Boolean? @map("auto_print_product_labels")
+  autoPrintReceptionReport Boolean? @map("auto_print_reception_report")
+  autoPrintReceptionReportLabels Boolean? @map("auto_print_reception_report_labels")
+  autoPrintReturnSlip Boolean? @map("auto_print_return_slip")
+  autoShowAllocationReport Boolean? @map("auto_show_allocation_report")
+  batchAutoConfirm Boolean? @map("batch_auto_confirm")
+  batchGroupByDestLoc Boolean? @map("batch_group_by_dest_loc")
+  batchGroupByDestination Boolean? @map("batch_group_by_destination")
+  batchGroupByPartner Boolean? @map("batch_group_by_partner")
+  batchGroupBySrcLoc Boolean? @map("batch_group_by_src_loc")
+  batchMaxLines Int? @map("batch_max_lines")
+  batchMaxPickings Int? @map("batch_max_pickings")
+  batchPropertiesDefinition Json? @map("batch_properties_definition")
+  lotLabelFormat String? @map("lot_label_format") // open selection (extended by selection_add, or values built in code): no CHECK
+  packageLabelToPrint String? @map("package_label_to_print") // closed selection, CHECK in the migration
+  pickingPropertiesDefinition Json? @map("picking_properties_definition")
+  printLabel Boolean? @map("print_label")
+  productLabelFormat String? @map("product_label_format") // open selection (extended by selection_add, or values built in code): no CHECK
+  reservationDaysBefore Int? @map("reservation_days_before")
+  reservationDaysBeforePriority Int? @map("reservation_days_before_priority")
+  setPackageType Boolean? @map("set_package_type")
+  showEntirePacks Boolean? @map("show_entire_packs")
+  useCreateLots Boolean? @map("use_create_lots")
+  useExistingLots Boolean? @map("use_existing_lots")
+  waveDateGranularity String? @map("wave_date_granularity") // closed selection, CHECK in the migration
+  waveGroupByCategory Boolean? @map("wave_group_by_category")
+  waveGroupByDate Boolean? @map("wave_group_by_date")
+  waveGroupByLocation Boolean? @map("wave_group_by_location")
+  waveGroupByProduct Boolean? @map("wave_group_by_product")
   createdAt             DateTime?         @map("created_at") @db.Timestamptz(6)
   updatedAt             DateTime?         @map("updated_at") @db.Timestamptz(6)
 
   returnedFrom StockPickingType[] @relation("ReturnPickingType")
   pickings     StockPicking[]
   moves        StockMove[]
+
+  stockPickingBatches StockPickingBatch[]
+  stockRules StockRule[]
+  mrpBoms MrpBom[]
+  mrpProductions MrpProduction[]
+  pickingTypeFavoriteUsers PickingTypeFavoriteUser[]
+  productCategoryStockPickingTypes ProductCategoryStockPickingType[]
+  stockLocationStockPickingTypes StockLocationStockPickingType[]
+  stockWarehouseInTypes StockWarehouse[] @relation("StockWarehouse_inTypeId")
+  stockWarehouseIntTypes StockWarehouse[] @relation("StockWarehouse_intTypeId")
+  stockWarehouseOutTypes StockWarehouse[] @relation("StockWarehouse_outTypeId")
+  stockWarehousePackTypes StockWarehouse[] @relation("StockWarehouse_packTypeId")
+  stockWarehousePickTypes StockWarehouse[] @relation("StockWarehouse_pickTypeId")
+  stockWarehouseQcTypes StockWarehouse[] @relation("StockWarehouse_qcTypeId")
+  stockWarehouseStoreTypes StockWarehouse[] @relation("StockWarehouse_storeTypeId")
+  stockWarehouseXdockTypes StockWarehouse[] @relation("StockWarehouse_xdockTypeId")
+  stockPickingTypeMrp StockPickingTypeMrp?
+  stockWarehouseMrpManuTypes StockWarehouseMrp[] @relation("StockWarehouseMrp_manuTypeId")
+  stockWarehouseMrpPbmTypes StockWarehouseMrp[] @relation("StockWarehouseMrp_pbmTypeId")
+  stockWarehouseMrpSamTypes StockWarehouseMrp[] @relation("StockWarehouseMrp_samTypeId")
 
   @@index([companyId], map: "stock_picking_type__company_id_index")
   @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
@@ -81,6 +135,10 @@ model StockPicking {
   isLocked       Boolean?         @map("is_locked")
   showReturn     Boolean?         @map("show_return")
   batchSequence  Int?             @map("batch_sequence")
+  batchId BigInt? @map("batch_id")
+  batch StockPickingBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  hasDeadlineIssue Boolean? @map("has_deadline_issue")
+  pickingProperties Json? @map("picking_properties")
   createdAt      DateTime?        @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime?        @map("updated_at") @db.Timestamptz(6)
 
@@ -88,6 +146,8 @@ model StockPicking {
   returns    StockPicking[]  @relation("PickingReturn")
   moves      StockMove[]
   moveLines  StockMoveLine[]
+
+  stockPackageHistoryStockPickings StockPackageHistoryStockPicking[]
 
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
@@ -101,6 +161,7 @@ model StockPicking {
   @@index([locationId])
   @@index([locationDestId])
   @@index([userId])
+  @@index([batchId])
 }
 
 model StockMove {
@@ -115,13 +176,13 @@ model StockMove {
   productId            BigInt            @map("product_id")
   product              ProductVariant    @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   uomId                BigInt            @map("uom_id")
-  uom                  UnitOfMeasure     @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  uom                  UnitOfMeasure     @relation("StockMove_uomId", fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   locationId           BigInt            @map("location_id")
   location             StockLocation     @relation("MoveSource", fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   locationDestId       BigInt            @map("location_dest_id")
   locationDest         StockLocation     @relation("MoveDestination", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   partnerId            BigInt?           @map("partner_id")
-  partner              Partner?          @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  partner              Partner?          @relation("StockMove_partnerId", fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   pickingId            BigInt?           @map("picking_id")
   picking              StockPicking?     @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   pickingTypeId        BigInt?           @map("picking_type_id")
@@ -141,6 +202,26 @@ model StockMove {
   isInventory          Boolean?          @map("is_inventory")
   picked               Boolean?
   additional           Boolean?
+  delayAlertDate DateTime? @db.Timestamptz(6) @map("delay_alert_date")
+  descriptionPickingManual String? @map("description_picking_manual")
+  forecastedLocationId BigInt? @map("forecasted_location_id")
+  forecastedLocation StockLocation? @relation(fields: [forecastedLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  inventoryName String? @map("inventory_name")
+  nextSerial String? @map("next_serial")
+  nextSerialCount Int? @map("next_serial_count")
+  orderpointId BigInt? @map("orderpoint_id")
+  orderpoint StockWarehouseOrderpoint? @relation(fields: [orderpointId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  packagingUomId BigInt? @map("packaging_uom_id")
+  packagingUom UnitOfMeasure? @relation("StockMove_packagingUomId", fields: [packagingUomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  packagingUomQty Float? @map("packaging_uom_qty")
+  priceUnit Float? @map("price_unit")
+  propagateCancel Boolean? @map("propagate_cancel")
+  reservationDate DateTime? @db.Date @map("reservation_date")
+  restrictPartnerId BigInt? @map("restrict_partner_id")
+  restrictPartner Partner? @relation("StockMove_restrictPartnerId", fields: [restrictPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ruleId BigInt? @map("rule_id")
+  rule StockRule? @relation(fields: [ruleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  shouldReplenishScrapped Boolean? @map("should_replenish_scrapped")
   createdAt            DateTime?         @map("created_at") @db.Timestamptz(6)
   updatedAt            DateTime?         @map("updated_at") @db.Timestamptz(6)
 
@@ -148,6 +229,16 @@ model StockMove {
   returnedMoves    StockMove[]        @relation("ReturnedMove")
   originLinks      StockMoveMoveRel[] @relation("MoveOriginLink")
   destinationLinks StockMoveMoveRel[] @relation("MoveDestinationLink")
+
+  productValues ProductValue[]
+  stockMoveStockScrapReasonTags StockMoveStockScrapReasonTag[]
+  stockReferenceMoves StockReferenceMove[]
+  stockRouteMoves StockRouteMove[]
+  templateAttributeValueStockMoves TemplateAttributeValueStockMove[]
+  accountAnalyticLineStockMoves AccountAnalyticLineStockMove[]
+  accountMoveLineStockAccounts AccountMoveLineStockAccount[]
+  stockMoveStockAccount StockMoveStockAccount?
+  stockMoveMrp StockMoveMrp?
 
   @@index([companyId], map: "stock_move__company_id_index")
   @@index([date], map: "stock_move__date_index")
@@ -161,6 +252,11 @@ model StockMove {
   @@index([productId, locationId, locationDestId, companyId, state], map: "stock_move_product_location_index")
   @@index([uomId])
   @@index([warehouseId])
+  @@index([forecastedLocationId])
+  @@index([orderpointId])
+  @@index([packagingUomId])
+  @@index([restrictPartnerId])
+  @@index([ruleId])
 }
 
 model StockMoveLine {
@@ -194,11 +290,16 @@ model StockMoveLine {
   picked             Boolean?
   isEntirePack       Boolean?        @map("is_entire_pack")
   date               DateTime?       @db.Timestamptz(6)
+  packageHistoryId BigInt? @map("package_history_id")
+  packageHistory StockPackageHistory? @relation(fields: [packageHistoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   createdAt          DateTime?       @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime?       @map("updated_at") @db.Timestamptz(6)
 
   consumedLinks StockMoveLineConsumeRel[] @relation("ConsumedLineLink")
   producedLinks StockMoveLineConsumeRel[] @relation("ProducedLineLink")
+
+  stockMoveLineMrp StockMoveLineMrp?
+  stockMoveLineProductExpiry StockMoveLineProductExpiry?
 
   @@index([companyId], map: "stock_move_line__company_id_index")
   @@index([locationId], map: "stock_move_line__location_id_index")
@@ -211,6 +312,7 @@ model StockMoveLine {
   @@index([resultPackageId], where: raw("result_package_id IS NOT NULL"), map: "stock_move_line__result_package_id_index")
   @@index([uomId])
   @@index([packageId])
+  @@index([packageHistoryId])
 }
 
 model StockMoveMoveRel {

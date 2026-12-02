@@ -17,6 +17,13 @@ model ProductCategory {
   accountAnalyticApplicabilityAccounts AccountAnalyticApplicabilityAccount[]
   accountAnalyticDistributionModelAccounts AccountAnalyticDistributionModelAccount[]
 
+  stockPutawayRules StockPutawayRule[]
+  productCategoryStockPickingTypes ProductCategoryStockPickingType[]
+  stockRouteCategs StockRouteCateg[]
+  productCategoryStock ProductCategoryStock?
+  productCategoryStockAccount ProductCategoryStockAccount?
+  productCategoryPurchase ProductCategoryPurchase?
+
   @@index([parentId])
   @@index([parentPath])
   @@index([companyId])
@@ -114,6 +121,14 @@ model ProductTemplate {
   productTemplateAccount ProductTemplateAccount?
   productTemplateProductEmailTemplate ProductTemplateProductEmailTemplate?
 
+  mrpBoms MrpBom[]
+  mrpBomLines MrpBomLine[]
+  stockRouteProducts StockRouteProduct[]
+  productTemplateStock ProductTemplateStock?
+  productTemplateStockAccount ProductTemplateStockAccount?
+  productTemplatePurchase ProductTemplatePurchase?
+  productTemplateProductExpiry ProductTemplateProductExpiry?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -160,6 +175,19 @@ model ProductVariant {
   accountMoveLines AccountMoveLine[]
   accountAnalyticDistributionModelAccounts AccountAnalyticDistributionModelAccount[]
   accountAnalyticLineAccounts AccountAnalyticLineAccount[]
+
+  stockPutawayRules StockPutawayRule[]
+  stockStorageCategoryCapacities StockStorageCategoryCapacity[]
+  stockWarehouseOrderpoints StockWarehouseOrderpoint[]
+  productValues ProductValue[]
+  purchaseOrderLines PurchaseOrderLine[]
+  mrpBoms MrpBom[]
+  mrpBomByproducts MrpBomByproduct[]
+  mrpBomLines MrpBomLine[]
+  mrpProductions MrpProduction[]
+  mrpUnbuilds MrpUnbuild[]
+  mrpWorkcenterCapacities MrpWorkcenterCapacity[]
+  productVariantStock ProductVariantStock?
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])
@@ -286,6 +314,13 @@ model ProductTemplateAttributeValue {
   customValues   ProductAttributeCustomValue[]
   excludedBy     ProductTemplateAttributeExclusion[] @relation("OriginalValue")
   excludes       ProductTemplateAttributeExclusion[] @relation("ExcludedValue")
+
+  templateAttributeValueStockMoves TemplateAttributeValueStockMove[]
+  productTemplateAttributeValuePurchaseOrderLines ProductTemplateAttributeValuePurchaseOrderLine[]
+  mrpBomByproductProductTemplateAttributeValues MrpBomByproductProductTemplateAttributeValue[]
+  mrpBomLineProductTemplateAttributeValues MrpBomLineProductTemplateAttributeValue[]
+  mrpRoutingWorkcenterProductTemplateAttributeValues MrpRoutingWorkcenterProductTemplateAttributeValue[]
+  templateAttributeValueMrpProductions TemplateAttributeValueMrpProduction[]
 
   @@unique([lineId, valueId])
   @@index([valueId])

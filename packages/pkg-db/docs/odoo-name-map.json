@@ -2833,7 +2833,11 @@
       "prismaModel": "StockLocation",
       "prismaFile": "stock.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "next_inventory_date": "next_inventory_date",
+        "removal_strategy_id": "removal_strategy_id",
+        "replenish_location": "replenish_location"
+      },
       "columns": [
         "active",
         "barcode",
@@ -2845,7 +2849,10 @@
         "last_inventory_date",
         "location_id",
         "name",
+        "next_inventory_date",
         "parent_path",
+        "removal_strategy_id",
+        "replenish_location",
         "storage_category_id",
         "updated_at",
         "usage",
@@ -2856,12 +2863,15 @@
       "prismaModel": "StockLot",
       "prismaFile": "stock.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "lot_properties": "lot_properties"
+      },
       "columns": [
         "company_id",
         "created_at",
         "id",
         "location_id",
+        "lot_properties",
         "name",
         "note",
         "product_id",
@@ -2873,33 +2883,64 @@
       "prismaModel": "StockMove",
       "prismaFile": "stock_movement.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "delay_alert_date": "delay_alert_date",
+        "description_picking_manual": "description_picking_manual",
+        "forecasted_location_id": "forecasted_location_id",
+        "inventory_name": "inventory_name",
+        "next_serial": "next_serial",
+        "next_serial_count": "next_serial_count",
+        "orderpoint_id": "orderpoint_id",
+        "packaging_uom_id": "packaging_uom_id",
+        "packaging_uom_qty": "packaging_uom_qty",
+        "price_unit": "price_unit",
+        "propagate_cancel": "propagate_cancel",
+        "reservation_date": "reservation_date",
+        "restrict_partner_id": "restrict_partner_id",
+        "rule_id": "rule_id",
+        "should_replenish_scrapped": "should_replenish_scrapped"
+      },
       "columns": [
         "additional",
         "company_id",
         "created_at",
         "date",
         "date_deadline",
+        "delay_alert_date",
+        "description_picking_manual",
+        "forecasted_location_id",
         "id",
+        "inventory_name",
         "is_inventory",
         "is_scrap",
         "location_dest_id",
         "location_id",
+        "next_serial",
+        "next_serial_count",
+        "orderpoint_id",
         "origin",
         "origin_returned_move_id",
+        "packaging_uom_id",
+        "packaging_uom_qty",
         "partner_id",
         "picked",
         "picking_id",
         "picking_type_id",
+        "price_unit",
         "priority",
         "procure_method",
         "product_id",
         "product_qty",
         "product_uom_qty",
+        "propagate_cancel",
         "quantity",
         "quantity_product_uom",
         "reference",
+        "reservation_date",
+        "restrict_partner_id",
+        "rule_id",
         "sequence",
+        "should_replenish_scrapped",
         "state",
         "uom_id",
         "updated_at",
@@ -2910,7 +2951,9 @@
       "prismaModel": "StockMoveLine",
       "prismaFile": "stock_movement.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "package_history_id": "package_history_id"
+      },
       "columns": [
         "company_id",
         "created_at",
@@ -2923,6 +2966,7 @@
         "lot_name",
         "move_id",
         "owner_id",
+        "package_history_id",
         "package_id",
         "picked",
         "picking_id",
@@ -2982,14 +3026,20 @@
       "prismaModel": "StockPicking",
       "prismaFile": "stock_movement.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "batch_id": "batch_id",
+        "has_deadline_issue": "has_deadline_issue",
+        "picking_properties": "picking_properties"
+      },
       "columns": [
         "backorder_id",
+        "batch_id",
         "batch_sequence",
         "company_id",
         "created_at",
         "date_deadline",
         "date_done",
+        "has_deadline_issue",
         "id",
         "is_locked",
         "location_dest_id",
@@ -3000,6 +3050,7 @@
         "origin",
         "owner_id",
         "partner_id",
+        "picking_properties",
         "picking_type_id",
         "printed",
         "priority",
@@ -3016,11 +3067,64 @@
       "prismaModel": "StockPickingType",
       "prismaFile": "stock_movement.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "auto_batch": "auto_batch",
+        "auto_print_delivery_slip": "auto_print_delivery_slip",
+        "auto_print_lot_labels": "auto_print_lot_labels",
+        "auto_print_package_label": "auto_print_package_label",
+        "auto_print_packages": "auto_print_packages",
+        "auto_print_product_labels": "auto_print_product_labels",
+        "auto_print_reception_report": "auto_print_reception_report",
+        "auto_print_reception_report_labels": "auto_print_reception_report_labels",
+        "auto_print_return_slip": "auto_print_return_slip",
+        "auto_show_allocation_report": "auto_show_allocation_report",
+        "batch_auto_confirm": "batch_auto_confirm",
+        "batch_group_by_dest_loc": "batch_group_by_dest_loc",
+        "batch_group_by_destination": "batch_group_by_destination",
+        "batch_group_by_partner": "batch_group_by_partner",
+        "batch_group_by_src_loc": "batch_group_by_src_loc",
+        "batch_max_lines": "batch_max_lines",
+        "batch_max_pickings": "batch_max_pickings",
+        "batch_properties_definition": "batch_properties_definition",
+        "lot_label_format": "lot_label_format",
+        "package_label_to_print": "package_label_to_print",
+        "picking_properties_definition": "picking_properties_definition",
+        "print_label": "print_label",
+        "product_label_format": "product_label_format",
+        "reservation_days_before": "reservation_days_before",
+        "reservation_days_before_priority": "reservation_days_before_priority",
+        "set_package_type": "set_package_type",
+        "show_entire_packs": "show_entire_packs",
+        "use_create_lots": "use_create_lots",
+        "use_existing_lots": "use_existing_lots",
+        "wave_date_granularity": "wave_date_granularity",
+        "wave_group_by_category": "wave_group_by_category",
+        "wave_group_by_date": "wave_group_by_date",
+        "wave_group_by_location": "wave_group_by_location",
+        "wave_group_by_product": "wave_group_by_product"
+      },
       "columns": [
         "active",
         "allocated_location_id",
+        "auto_batch",
+        "auto_print_delivery_slip",
+        "auto_print_lot_labels",
+        "auto_print_package_label",
+        "auto_print_packages",
+        "auto_print_product_labels",
+        "auto_print_reception_report",
+        "auto_print_reception_report_labels",
+        "auto_print_return_slip",
+        "auto_show_allocation_report",
         "barcode",
+        "batch_auto_confirm",
+        "batch_group_by_dest_loc",
+        "batch_group_by_destination",
+        "batch_group_by_partner",
+        "batch_group_by_src_loc",
+        "batch_max_lines",
+        "batch_max_pickings",
+        "batch_properties_definition",
         "code",
         "color",
         "company_id",
@@ -3029,14 +3133,30 @@
         "default_location_dest_id",
         "default_location_src_id",
         "id",
+        "lot_label_format",
         "move_type",
         "name",
+        "package_label_to_print",
+        "picking_properties_definition",
+        "print_label",
+        "product_label_format",
+        "reservation_days_before",
+        "reservation_days_before_priority",
         "reservation_method",
         "return_picking_type_id",
         "sequence",
         "sequence_id",
+        "set_package_type",
+        "show_entire_packs",
         "updated_at",
-        "warehouse_id"
+        "use_create_lots",
+        "use_existing_lots",
+        "warehouse_id",
+        "wave_date_granularity",
+        "wave_group_by_category",
+        "wave_group_by_date",
+        "wave_group_by_location",
+        "wave_group_by_product"
       ]
     },
     "stock.quant": {
@@ -3083,25 +3203,48 @@
       "prismaModel": "StockWarehouse",
       "prismaFile": "stock_warehouse.prisma",
       "sourceMap": "schema-stock-map.md",
-      "fields": {},
+      "fields": {
+        "delivery_route_id": "delivery_route_id",
+        "in_type_id": "in_type_id",
+        "int_type_id": "int_type_id",
+        "mto_pull_id": "mto_pull_id",
+        "out_type_id": "out_type_id",
+        "pack_type_id": "pack_type_id",
+        "pick_type_id": "pick_type_id",
+        "qc_type_id": "qc_type_id",
+        "reception_route_id": "reception_route_id",
+        "store_type_id": "store_type_id",
+        "xdock_type_id": "xdock_type_id"
+      },
       "columns": [
         "active",
         "code",
         "company_id",
         "created_at",
+        "delivery_route_id",
         "delivery_steps",
         "id",
+        "in_type_id",
+        "int_type_id",
         "lot_stock_id",
+        "mto_pull_id",
         "name",
+        "out_type_id",
+        "pack_type_id",
         "partner_id",
+        "pick_type_id",
+        "qc_type_id",
+        "reception_route_id",
         "reception_steps",
         "sequence",
+        "store_type_id",
         "updated_at",
         "view_location_id",
         "wh_input_stock_loc_id",
         "wh_output_stock_loc_id",
         "wh_pack_stock_loc_id",
-        "wh_qc_stock_loc_id"
+        "wh_qc_stock_loc_id",
+        "xdock_type_id"
       ]
     },
     "stock_move_line_consume_rel": {
@@ -7911,6 +8054,1832 @@
         "unece_code": "unece_code"
       },
       "columns": ["unece_code", "unit_of_measure_id"]
+    },
+    "account_analytic_line_stock_move_rel": {
+      "prismaModel": "AccountAnalyticLineStockMove",
+      "prismaFile": "stock_account/stock_account.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["account_analytic_line_id", "stock_move_id"]
+    },
+    "account_move@stock_account": {
+      "prismaModel": "AccountMoveStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "account_move",
+      "fields": {
+        "closing_datetime": "closing_datetime"
+      },
+      "columns": ["account_move_id", "closing_datetime"]
+    },
+    "account_move_line@purchase": {
+      "prismaModel": "AccountMoveLinePurchase",
+      "prismaFile": "purchase/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "account_move_line",
+      "fields": {
+        "is_downpayment": "is_downpayment",
+        "purchase_line_id": "purchase_line_id"
+      },
+      "columns": ["account_move_line_id", "is_downpayment", "purchase_line_id"]
+    },
+    "account_move_line@stock_account": {
+      "prismaModel": "AccountMoveLineStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "account_move_line",
+      "fields": {
+        "stock_move_id": "stock_move_id"
+      },
+      "columns": ["account_move_line_id", "stock_move_id"]
+    },
+    "account_move_purchase_order_rel": {
+      "prismaModel": "AccountMovePurchaseOrder",
+      "prismaFile": "purchase/purchase.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["account_move_id", "purchase_order_id"]
+    },
+    "digest_digest@stock": {
+      "prismaModel": "DigestDigestStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "digest_digest",
+      "fields": {
+        "kpi_stock_delivery_count": "kpi_stock_delivery_count",
+        "kpi_stock_receipt_count": "kpi_stock_receipt_count"
+      },
+      "columns": ["digest_digest_id", "kpi_stock_delivery_count", "kpi_stock_receipt_count"]
+    },
+    "maintenance.equipment": {
+      "prismaModel": "MaintenanceEquipment",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "assign_date": "assign_date",
+        "category_id": "category_id",
+        "color": "color",
+        "cost": "cost",
+        "equipment_assign_to": "equipment_assign_to",
+        "equipment_properties": "equipment_properties",
+        "equipment_req_properties_definition": "equipment_req_properties_definition",
+        "model": "model",
+        "name": "name",
+        "note": "note",
+        "owner_user_id": "owner_user_id",
+        "partner_id": "partner_id",
+        "partner_ref": "partner_ref",
+        "scrap_date": "scrap_date",
+        "serial_no": "serial_no",
+        "technician_user_id": "technician_user_id",
+        "warranty_date": "warranty_date",
+        "company_id": "company_id",
+        "maintenance_team_id": "maintenance_team_id",
+        "maintenance_count": "maintenance_count",
+        "maintenance_open_count": "maintenance_open_count",
+        "expected_mtbf": "expected_mtbf",
+        "effective_date": "effective_date"
+      },
+      "columns": [
+        "active",
+        "assign_date",
+        "category_id",
+        "color",
+        "company_id",
+        "cost",
+        "created_at",
+        "effective_date",
+        "equipment_assign_to",
+        "equipment_properties",
+        "equipment_req_properties_definition",
+        "expected_mtbf",
+        "id",
+        "maintenance_count",
+        "maintenance_open_count",
+        "maintenance_team_id",
+        "model",
+        "name",
+        "note",
+        "owner_user_id",
+        "partner_id",
+        "partner_ref",
+        "scrap_date",
+        "serial_no",
+        "technician_user_id",
+        "updated_at",
+        "warranty_date"
+      ]
+    },
+    "maintenance.equipment.category": {
+      "prismaModel": "MaintenanceEquipmentCategory",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "color": "color",
+        "company_id": "company_id",
+        "equipment_properties_definition": "equipment_properties_definition",
+        "fold": "fold",
+        "name": "name",
+        "note": "note",
+        "technician_user_id": "technician_user_id"
+      },
+      "columns": [
+        "color",
+        "company_id",
+        "created_at",
+        "equipment_properties_definition",
+        "fold",
+        "id",
+        "name",
+        "note",
+        "technician_user_id",
+        "updated_at"
+      ]
+    },
+    "maintenance.request": {
+      "prismaModel": "MaintenanceRequest",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "category_id": "category_id",
+        "close_date": "close_date",
+        "color": "color",
+        "company_id": "company_id",
+        "description": "description",
+        "duration": "duration",
+        "equipment_id": "equipment_id",
+        "equipment_req_properties": "equipment_req_properties",
+        "instruction_text": "instruction_text",
+        "maintenance_team_id": "maintenance_team_id",
+        "maintenance_type": "maintenance_type",
+        "name": "name",
+        "owner_user_id": "owner_user_id",
+        "priority": "priority",
+        "recurring_maintenance": "recurring_maintenance",
+        "repeat_interval": "repeat_interval",
+        "repeat_type": "repeat_type",
+        "repeat_unit": "repeat_unit",
+        "repeat_until": "repeat_until",
+        "schedule_date": "schedule_date",
+        "schedule_end": "schedule_end",
+        "stage_id": "stage_id",
+        "state": "state"
+      },
+      "columns": [
+        "category_id",
+        "close_date",
+        "color",
+        "company_id",
+        "created_at",
+        "description",
+        "duration",
+        "equipment_id",
+        "equipment_req_properties",
+        "id",
+        "instruction_text",
+        "maintenance_team_id",
+        "maintenance_type",
+        "name",
+        "owner_user_id",
+        "priority",
+        "recurring_maintenance",
+        "repeat_interval",
+        "repeat_type",
+        "repeat_unit",
+        "repeat_until",
+        "schedule_date",
+        "schedule_end",
+        "stage_id",
+        "state",
+        "updated_at"
+      ]
+    },
+    "maintenance.stage": {
+      "prismaModel": "MaintenanceStage",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "fold": "fold",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["created_at", "fold", "id", "name", "sequence", "updated_at"]
+    },
+    "maintenance.team": {
+      "prismaModel": "MaintenanceTeam",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "alias_id": "alias_id",
+        "color": "color",
+        "company_id": "company_id",
+        "name": "name"
+      },
+      "columns": [
+        "active",
+        "alias_id",
+        "color",
+        "company_id",
+        "created_at",
+        "id",
+        "name",
+        "updated_at"
+      ]
+    },
+    "maintenance_equipment@stock_maintenance": {
+      "prismaModel": "MaintenanceEquipmentStockMaintenance",
+      "prismaFile": "stock_maintenance/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "maintenance_equipment",
+      "fields": {
+        "location_id": "location_id"
+      },
+      "columns": ["location_id", "maintenance_equipment_id"]
+    },
+    "maintenance_request_res_users_rel": {
+      "prismaModel": "MaintenanceRequestResUsers",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["maintenance_request_id", "res_users_id"]
+    },
+    "maintenance_stage_maintenance_team_rel": {
+      "prismaModel": "MaintenanceStageMaintenanceTeam",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["maintenance_stage_id", "maintenance_team_id"]
+    },
+    "maintenance_team_users_rel": {
+      "prismaModel": "MaintenanceTeamMember",
+      "prismaFile": "maintenance/maintenance.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["maintenance_team_id", "res_users_id"]
+    },
+    "mrp.bom": {
+      "prismaModel": "MrpBom",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "allow_operation_dependencies": "allow_operation_dependencies",
+        "batch_size": "batch_size",
+        "code": "code",
+        "company_id": "company_id",
+        "continuous": "continuous",
+        "days_to_prepare_mo": "days_to_prepare_mo",
+        "enable_batch_size": "enable_batch_size",
+        "note": "note",
+        "picking_type_id": "picking_type_id",
+        "produce_delay": "produce_delay",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "product_tmpl_id": "product_tmpl_id",
+        "ready_to_produce": "ready_to_produce",
+        "sequence": "sequence",
+        "type": "type",
+        "uom_id": "uom_id"
+      },
+      "columns": [
+        "active",
+        "allow_operation_dependencies",
+        "batch_size",
+        "code",
+        "company_id",
+        "continuous",
+        "created_at",
+        "days_to_prepare_mo",
+        "enable_batch_size",
+        "id",
+        "note",
+        "picking_type_id",
+        "produce_delay",
+        "product_id",
+        "product_qty",
+        "product_tmpl_id",
+        "ready_to_produce",
+        "sequence",
+        "type",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "mrp.bom.byproduct": {
+      "prismaModel": "MrpBomByproduct",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "bom_id": "bom_id",
+        "company_id": "company_id",
+        "cost_share": "cost_share",
+        "operation_id": "operation_id",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "sequence": "sequence",
+        "uom_id": "uom_id"
+      },
+      "columns": [
+        "bom_id",
+        "company_id",
+        "cost_share",
+        "created_at",
+        "id",
+        "operation_id",
+        "product_id",
+        "product_qty",
+        "sequence",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "mrp.bom.line": {
+      "prismaModel": "MrpBomLine",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "bom_id": "bom_id",
+        "company_id": "company_id",
+        "operation_id": "operation_id",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "product_tmpl_id": "product_tmpl_id",
+        "sequence": "sequence",
+        "uom_id": "uom_id"
+      },
+      "columns": [
+        "bom_id",
+        "company_id",
+        "created_at",
+        "id",
+        "operation_id",
+        "product_id",
+        "product_qty",
+        "product_tmpl_id",
+        "sequence",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "mrp.production": {
+      "prismaModel": "MrpProduction",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "allow_workorder_dependencies": "allow_workorder_dependencies",
+        "backorder_sequence": "backorder_sequence",
+        "bom_id": "bom_id",
+        "company_id": "company_id",
+        "date_deadline": "date_deadline",
+        "date_finished": "date_finished",
+        "date_start": "date_start",
+        "duration": "duration",
+        "duration_expected": "duration_expected",
+        "forecasted_location_id": "forecasted_location_id",
+        "is_locked": "is_locked",
+        "is_outdated_bom": "is_outdated_bom",
+        "is_planned": "is_planned",
+        "location_dest_id": "location_dest_id",
+        "location_src_id": "location_src_id",
+        "name": "name",
+        "note": "note",
+        "orderpoint_id": "orderpoint_id",
+        "origin": "origin",
+        "picking_type_id": "picking_type_id",
+        "previous_date_start": "previous_date_start",
+        "priority": "priority",
+        "product_description_variants": "product_description_variants",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "product_uom_qty": "product_uom_qty",
+        "production_group_id": "production_group_id",
+        "production_location_id": "production_location_id",
+        "propagate_cancel": "propagate_cancel",
+        "qty_producing": "qty_producing",
+        "reservation_state": "reservation_state",
+        "state": "state",
+        "uom_id": "uom_id",
+        "user_id": "user_id"
+      },
+      "columns": [
+        "allow_workorder_dependencies",
+        "backorder_sequence",
+        "bom_id",
+        "company_id",
+        "created_at",
+        "date_deadline",
+        "date_finished",
+        "date_start",
+        "duration",
+        "duration_expected",
+        "forecasted_location_id",
+        "id",
+        "is_locked",
+        "is_outdated_bom",
+        "is_planned",
+        "location_dest_id",
+        "location_src_id",
+        "name",
+        "note",
+        "orderpoint_id",
+        "origin",
+        "picking_type_id",
+        "previous_date_start",
+        "priority",
+        "product_description_variants",
+        "product_id",
+        "product_qty",
+        "product_uom_qty",
+        "production_group_id",
+        "production_location_id",
+        "propagate_cancel",
+        "qty_producing",
+        "reservation_state",
+        "state",
+        "uom_id",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "mrp.production.group": {
+      "prismaModel": "MrpProductionGroup",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "name": "name"
+      },
+      "columns": ["created_at", "id", "name", "updated_at"]
+    },
+    "mrp.routing.workcenter": {
+      "prismaModel": "MrpRoutingWorkcenter",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "bom_id": "bom_id",
+        "cost_mode": "cost_mode",
+        "name": "name",
+        "sequence": "sequence",
+        "time_cycle_manual": "time_cycle_manual",
+        "time_mode": "time_mode",
+        "time_mode_batch": "time_mode_batch",
+        "workcenter_id": "workcenter_id"
+      },
+      "columns": [
+        "active",
+        "bom_id",
+        "cost_mode",
+        "created_at",
+        "id",
+        "name",
+        "sequence",
+        "time_cycle_manual",
+        "time_mode",
+        "time_mode_batch",
+        "updated_at",
+        "workcenter_id"
+      ]
+    },
+    "mrp.unbuild": {
+      "prismaModel": "MrpUnbuild",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "bom_id": "bom_id",
+        "company_id": "company_id",
+        "location_dest_id": "location_dest_id",
+        "location_id": "location_id",
+        "mo_id": "mo_id",
+        "name": "name",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "state": "state",
+        "uom_id": "uom_id"
+      },
+      "columns": [
+        "bom_id",
+        "company_id",
+        "created_at",
+        "id",
+        "location_dest_id",
+        "location_id",
+        "mo_id",
+        "name",
+        "product_id",
+        "product_qty",
+        "state",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "mrp.workcenter": {
+      "prismaModel": "MrpWorkcenter",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "barcode": "barcode",
+        "code": "code",
+        "color": "color",
+        "costs_hour": "costs_hour",
+        "name": "name",
+        "note": "note",
+        "oee_target": "oee_target",
+        "resource_calendar_id": "resource_calendar_id",
+        "sequence": "sequence",
+        "time_efficiency": "time_efficiency",
+        "time_start": "time_start",
+        "time_stop": "time_stop",
+        "working_state": "working_state",
+        "resource_id": "resource_id",
+        "company_id": "company_id",
+        "analytic_distribution": "analytic_distribution"
+      },
+      "columns": [
+        "active",
+        "analytic_distribution",
+        "barcode",
+        "code",
+        "color",
+        "company_id",
+        "costs_hour",
+        "created_at",
+        "id",
+        "name",
+        "note",
+        "oee_target",
+        "resource_calendar_id",
+        "resource_id",
+        "sequence",
+        "time_efficiency",
+        "time_start",
+        "time_stop",
+        "updated_at",
+        "working_state"
+      ]
+    },
+    "mrp.workcenter.capacity": {
+      "prismaModel": "MrpWorkcenterCapacity",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "capacity": "capacity",
+        "product_id": "product_id",
+        "time_start": "time_start",
+        "time_stop": "time_stop",
+        "uom_id": "uom_id",
+        "workcenter_id": "workcenter_id"
+      },
+      "columns": [
+        "capacity",
+        "created_at",
+        "id",
+        "product_id",
+        "time_start",
+        "time_stop",
+        "uom_id",
+        "updated_at",
+        "workcenter_id"
+      ]
+    },
+    "mrp.workcenter.productivity": {
+      "prismaModel": "MrpWorkcenterProductivity",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "date_end": "date_end",
+        "date_start": "date_start",
+        "description": "description",
+        "duration": "duration",
+        "loss_id": "loss_id",
+        "user_id": "user_id",
+        "workcenter_id": "workcenter_id",
+        "workorder_id": "workorder_id"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "date_end",
+        "date_start",
+        "description",
+        "duration",
+        "id",
+        "loss_id",
+        "updated_at",
+        "user_id",
+        "workcenter_id",
+        "workorder_id"
+      ]
+    },
+    "mrp.workcenter.productivity.loss": {
+      "prismaModel": "MrpWorkcenterProductivityLoss",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "loss_id": "loss_id",
+        "manual": "manual",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["created_at", "id", "loss_id", "manual", "name", "sequence", "updated_at"]
+    },
+    "mrp.workcenter.productivity.loss.type": {
+      "prismaModel": "MrpWorkcenterProductivityLossType",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "loss_type": "loss_type"
+      },
+      "columns": ["created_at", "id", "loss_type", "updated_at"]
+    },
+    "mrp.workcenter.tag": {
+      "prismaModel": "MrpWorkcenterTag",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "color": "color",
+        "name": "name"
+      },
+      "columns": ["color", "created_at", "id", "name", "updated_at"]
+    },
+    "mrp.workorder": {
+      "prismaModel": "MrpWorkorder",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "barcode": "barcode",
+        "cost": "cost",
+        "cost_mode": "cost_mode",
+        "costs_hour": "costs_hour",
+        "date_finished": "date_finished",
+        "date_start": "date_start",
+        "duration": "duration",
+        "duration_expected": "duration_expected",
+        "duration_percent": "duration_percent",
+        "duration_unit": "duration_unit",
+        "leave_id": "leave_id",
+        "name": "name",
+        "operation_id": "operation_id",
+        "production_availability": "production_availability",
+        "production_date": "production_date",
+        "production_id": "production_id",
+        "properties": "properties",
+        "qty_produced": "qty_produced",
+        "qty_reported_from_previous_wo": "qty_reported_from_previous_wo",
+        "sequence": "sequence",
+        "state": "state",
+        "workcenter_id": "workcenter_id"
+      },
+      "columns": [
+        "barcode",
+        "cost",
+        "cost_mode",
+        "costs_hour",
+        "created_at",
+        "date_finished",
+        "date_start",
+        "duration",
+        "duration_expected",
+        "duration_percent",
+        "duration_unit",
+        "id",
+        "leave_id",
+        "name",
+        "operation_id",
+        "production_availability",
+        "production_date",
+        "production_id",
+        "properties",
+        "qty_produced",
+        "qty_reported_from_previous_wo",
+        "sequence",
+        "state",
+        "updated_at",
+        "workcenter_id"
+      ]
+    },
+    "mrp_bom_byproduct_product_template_attribute_value_rel": {
+      "prismaModel": "MrpBomByproductProductTemplateAttributeValue",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["mrp_bom_byproduct_id", "product_template_attribute_value_id"]
+    },
+    "mrp_bom_line_product_template_attribute_value_rel": {
+      "prismaModel": "MrpBomLineProductTemplateAttributeValue",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["mrp_bom_line_id", "product_template_attribute_value_id"]
+    },
+    "mrp_production_group_rel": {
+      "prismaModel": "MrpProductionGroupLink",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["child_group_id", "parent_group_id"]
+    },
+    "mrp_production_stock_lot_rel": {
+      "prismaModel": "MrpProductionStockLot",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["mrp_production_id", "stock_lot_id"]
+    },
+    "mrp_routing_workcenter_dependencies_rel": {
+      "prismaModel": "MrpRoutingWorkcenterDependencies",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["blocked_by_id", "operation_id"]
+    },
+    "mrp_routing_workcenter_product_template_attribute_value_rel": {
+      "prismaModel": "MrpRoutingWorkcenterProductTemplateAttributeValue",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["mrp_routing_workcenter_id", "product_template_attribute_value_id"]
+    },
+    "mrp_unbuild_stock_lot_rel": {
+      "prismaModel": "MrpUnbuildStockLot",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["mrp_unbuild_id", "stock_lot_id"]
+    },
+    "mrp_workcenter_alternative_rel": {
+      "prismaModel": "MrpWorkcenterAlternative",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["alternative_workcenter_id", "workcenter_id"]
+    },
+    "mrp_workcenter_mrp_workcenter_tag_rel": {
+      "prismaModel": "MrpWorkcenterMrpWorkcenterTag",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["mrp_workcenter_id", "mrp_workcenter_tag_id"]
+    },
+    "mrp_workorder_dependencies_rel": {
+      "prismaModel": "MrpWorkorderDependencies",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["blocked_by_id", "workorder_id"]
+    },
+    "picking_type_favorite_user_rel": {
+      "prismaModel": "PickingTypeFavoriteUser",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["picking_type_id", "user_id"]
+    },
+    "product.removal": {
+      "prismaModel": "ProductRemoval",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "method": "method",
+        "name": "name"
+      },
+      "columns": ["created_at", "id", "method", "name", "updated_at"]
+    },
+    "product.value": {
+      "prismaModel": "ProductValue",
+      "prismaFile": "stock_account/stock_account.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "account_move_id": "account_move_id",
+        "company_id": "company_id",
+        "date": "date",
+        "description": "description",
+        "lot_id": "lot_id",
+        "move_id": "move_id",
+        "new_cost": "new_cost",
+        "new_value": "new_value",
+        "old_cost": "old_cost",
+        "old_value": "old_value",
+        "product_id": "product_id",
+        "quantity": "quantity",
+        "user_id": "user_id",
+        "value": "value"
+      },
+      "columns": [
+        "account_move_id",
+        "company_id",
+        "created_at",
+        "date",
+        "description",
+        "id",
+        "lot_id",
+        "move_id",
+        "new_cost",
+        "new_value",
+        "old_cost",
+        "old_value",
+        "product_id",
+        "quantity",
+        "updated_at",
+        "user_id",
+        "value"
+      ]
+    },
+    "product_category@purchase": {
+      "prismaModel": "ProductCategoryPurchase",
+      "prismaFile": "purchase/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_category",
+      "fields": {
+        "property_account_billed_not_received_id": "property_account_billed_not_received_id",
+        "property_account_bills_to_receive_id": "property_account_bills_to_receive_id"
+      },
+      "columns": [
+        "product_category_id",
+        "property_account_billed_not_received_id",
+        "property_account_bills_to_receive_id"
+      ]
+    },
+    "product_category@stock": {
+      "prismaModel": "ProductCategoryStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_category",
+      "fields": {
+        "packaging_reserve_method": "packaging_reserve_method",
+        "removal_strategy_id": "removal_strategy_id"
+      },
+      "columns": ["packaging_reserve_method", "product_category_id", "removal_strategy_id"]
+    },
+    "product_category@stock_account": {
+      "prismaModel": "ProductCategoryStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_category",
+      "fields": {
+        "property_cost_method": "property_cost_method"
+      },
+      "columns": ["product_category_id", "property_cost_method"]
+    },
+    "product_category_stock_picking_type_rel": {
+      "prismaModel": "ProductCategoryStockPickingType",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["product_category_id", "stock_picking_type_id"]
+    },
+    "product_product@stock": {
+      "prismaModel": "ProductVariantStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_product",
+      "fields": {
+        "lot_properties_definition": "lot_properties_definition"
+      },
+      "columns": ["lot_properties_definition", "product_variant_id"]
+    },
+    "product_template@product_expiry": {
+      "prismaModel": "ProductTemplateProductExpiry",
+      "prismaFile": "product_expiry/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "alert_time": "alert_time",
+        "expiration_time": "expiration_time",
+        "removal_time": "removal_time",
+        "use_expiration_date": "use_expiration_date",
+        "use_time": "use_time"
+      },
+      "columns": [
+        "alert_time",
+        "expiration_time",
+        "product_template_id",
+        "removal_time",
+        "use_expiration_date",
+        "use_time"
+      ]
+    },
+    "product_template@purchase": {
+      "prismaModel": "ProductTemplatePurchase",
+      "prismaFile": "purchase/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "purchase_line_warn_msg": "purchase_line_warn_msg",
+        "purchase_method": "purchase_method"
+      },
+      "columns": ["product_template_id", "purchase_line_warn_msg", "purchase_method"]
+    },
+    "product_template@stock": {
+      "prismaModel": "ProductTemplateStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "description_picking": "description_picking",
+        "description_pickingin": "description_pickingin",
+        "description_pickingout": "description_pickingout",
+        "lot_sequence_id": "lot_sequence_id",
+        "property_stock_inventory": "property_stock_inventory",
+        "property_stock_production": "property_stock_production",
+        "responsible_id": "responsible_id",
+        "tracking": "tracking"
+      },
+      "columns": [
+        "description_picking",
+        "description_pickingin",
+        "description_pickingout",
+        "lot_sequence_id",
+        "product_template_id",
+        "property_stock_inventory",
+        "property_stock_production",
+        "responsible_id",
+        "tracking"
+      ]
+    },
+    "product_template@stock_account": {
+      "prismaModel": "ProductTemplateStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "lot_valuated": "lot_valuated"
+      },
+      "columns": ["lot_valuated", "product_template_id"]
+    },
+    "product_template_attribute_value_purchase_order_line_rel": {
+      "prismaModel": "ProductTemplateAttributeValuePurchaseOrderLine",
+      "prismaFile": "purchase/purchase.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["product_template_attribute_value_id", "purchase_order_line_id"]
+    },
+    "purchase.order": {
+      "prismaModel": "PurchaseOrder",
+      "prismaFile": "purchase/purchase.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "acknowledged": "acknowledged",
+        "amount_tax": "amount_tax",
+        "amount_total": "amount_total",
+        "amount_total_cc": "amount_total_cc",
+        "amount_untaxed": "amount_untaxed",
+        "company_id": "company_id",
+        "currency_id": "currency_id",
+        "currency_rate": "currency_rate",
+        "date_approve": "date_approve",
+        "date_calendar_start": "date_calendar_start",
+        "date_order": "date_order",
+        "date_planned": "date_planned",
+        "dest_address_id": "dest_address_id",
+        "document_tax_mode": "document_tax_mode",
+        "incoterm_id": "incoterm_id",
+        "incoterm_location": "incoterm_location",
+        "invoice_count": "invoice_count",
+        "invoice_status": "invoice_status",
+        "locked": "locked",
+        "name": "name",
+        "note": "note",
+        "origin": "origin",
+        "partner_id": "partner_id",
+        "partner_ref": "partner_ref",
+        "payment_term_id": "payment_term_id",
+        "priority": "priority",
+        "receipt_reminder_email": "receipt_reminder_email",
+        "receipt_status": "receipt_status",
+        "reminder_date_before_receipt": "reminder_date_before_receipt",
+        "state": "state",
+        "user_id": "user_id",
+        "access_token": "access_token"
+      },
+      "columns": [
+        "access_token",
+        "acknowledged",
+        "amount_tax",
+        "amount_total",
+        "amount_total_cc",
+        "amount_untaxed",
+        "company_id",
+        "created_at",
+        "currency_id",
+        "currency_rate",
+        "date_approve",
+        "date_calendar_start",
+        "date_order",
+        "date_planned",
+        "dest_address_id",
+        "document_tax_mode",
+        "id",
+        "incoterm_id",
+        "incoterm_location",
+        "invoice_count",
+        "invoice_status",
+        "locked",
+        "name",
+        "note",
+        "origin",
+        "partner_id",
+        "partner_ref",
+        "payment_term_id",
+        "priority",
+        "receipt_reminder_email",
+        "receipt_status",
+        "reminder_date_before_receipt",
+        "state",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "purchase.order.line": {
+      "prismaModel": "PurchaseOrderLine",
+      "prismaFile": "purchase/purchase.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "date_planned": "date_planned",
+        "discount": "discount",
+        "display_type": "display_type",
+        "is_downpayment": "is_downpayment",
+        "name": "name",
+        "non_deductible_tax": "non_deductible_tax",
+        "order_id": "order_id",
+        "partner_id": "partner_id",
+        "price_subtotal": "price_subtotal",
+        "price_tax": "price_tax",
+        "price_total": "price_total",
+        "price_unit": "price_unit",
+        "price_unit_product_uom": "price_unit_product_uom",
+        "product_id": "product_id",
+        "product_qty": "product_qty",
+        "product_uom_qty": "product_uom_qty",
+        "qty_invoiced": "qty_invoiced",
+        "qty_received": "qty_received",
+        "qty_received_manual": "qty_received_manual",
+        "qty_received_method": "qty_received_method",
+        "qty_to_invoice": "qty_to_invoice",
+        "qty_to_invoice_raw": "qty_to_invoice_raw",
+        "sequence": "sequence",
+        "technical_price_unit": "technical_price_unit",
+        "uom_id": "uom_id",
+        "analytic_distribution": "analytic_distribution"
+      },
+      "columns": [
+        "analytic_distribution",
+        "company_id",
+        "created_at",
+        "date_planned",
+        "discount",
+        "display_type",
+        "id",
+        "is_downpayment",
+        "name",
+        "non_deductible_tax",
+        "order_id",
+        "partner_id",
+        "price_subtotal",
+        "price_tax",
+        "price_total",
+        "price_unit",
+        "price_unit_product_uom",
+        "product_id",
+        "product_qty",
+        "product_uom_qty",
+        "qty_invoiced",
+        "qty_received",
+        "qty_received_manual",
+        "qty_received_method",
+        "qty_to_invoice",
+        "qty_to_invoice_raw",
+        "sequence",
+        "technical_price_unit",
+        "uom_id",
+        "updated_at"
+      ]
+    },
+    "purchase_order_line_accrual_move_rel": {
+      "prismaModel": "PurchaseOrderLineAccrualMove",
+      "prismaFile": "purchase/purchase.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["move_id", "order_line_id"]
+    },
+    "res_company@purchase": {
+      "prismaModel": "CompanyPurchase",
+      "prismaFile": "purchase/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "po_double_validation": "po_double_validation",
+        "po_double_validation_amount": "po_double_validation_amount",
+        "po_lock": "po_lock"
+      },
+      "columns": ["company_id", "po_double_validation", "po_double_validation_amount", "po_lock"]
+    },
+    "res_company@stock": {
+      "prismaModel": "CompanyStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "annual_inventory_day": "annual_inventory_day",
+        "annual_inventory_month": "annual_inventory_month",
+        "horizon_days": "horizon_days",
+        "internal_transit_location_id": "internal_transit_location_id",
+        "picking_policy": "picking_policy",
+        "stock_confirmation_type": "stock_confirmation_type",
+        "stock_mail_confirmation_template_id": "stock_mail_confirmation_template_id",
+        "stock_move_email_validation": "stock_move_email_validation",
+        "stock_text_confirmation": "stock_text_confirmation"
+      },
+      "columns": [
+        "annual_inventory_day",
+        "annual_inventory_month",
+        "company_id",
+        "horizon_days",
+        "internal_transit_location_id",
+        "picking_policy",
+        "stock_confirmation_type",
+        "stock_mail_confirmation_template_id",
+        "stock_move_email_validation",
+        "stock_text_confirmation"
+      ]
+    },
+    "res_company@stock_account": {
+      "prismaModel": "CompanyStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "account_production_wip_account_id": "account_production_wip_account_id",
+        "account_production_wip_overhead_account_id": "account_production_wip_overhead_account_id"
+      },
+      "columns": [
+        "account_production_wip_account_id",
+        "account_production_wip_overhead_account_id",
+        "company_id"
+      ]
+    },
+    "res_company@stock_sms": {
+      "prismaModel": "CompanyStockSms",
+      "prismaFile": "stock_sms/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "has_received_warning_stock_sms": "has_received_warning_stock_sms",
+        "stock_sms_confirmation_template_id": "stock_sms_confirmation_template_id"
+      },
+      "columns": [
+        "company_id",
+        "has_received_warning_stock_sms",
+        "stock_sms_confirmation_template_id"
+      ]
+    },
+    "res_partner@purchase": {
+      "prismaModel": "PartnerPurchase",
+      "prismaFile": "purchase/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "buyer_id": "buyer_id",
+        "property_purchase_currency_id": "property_purchase_currency_id",
+        "purchase_incoterm_id": "purchase_incoterm_id",
+        "purchase_incoterm_location": "purchase_incoterm_location",
+        "purchase_warn_msg": "purchase_warn_msg",
+        "receipt_reminder_email": "receipt_reminder_email",
+        "reminder_date_before_receipt": "reminder_date_before_receipt"
+      },
+      "columns": [
+        "buyer_id",
+        "partner_id",
+        "property_purchase_currency_id",
+        "purchase_incoterm_id",
+        "purchase_incoterm_location",
+        "purchase_warn_msg",
+        "receipt_reminder_email",
+        "reminder_date_before_receipt"
+      ]
+    },
+    "res_partner@stock": {
+      "prismaModel": "PartnerStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "res_partner",
+      "fields": {
+        "picking_warn_msg": "picking_warn_msg",
+        "property_stock_customer": "property_stock_customer",
+        "property_stock_supplier": "property_stock_supplier"
+      },
+      "columns": [
+        "partner_id",
+        "picking_warn_msg",
+        "property_stock_customer",
+        "property_stock_supplier"
+      ]
+    },
+    "stock.package.history": {
+      "prismaModel": "StockPackageHistory",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "location_dest_id": "location_dest_id",
+        "location_id": "location_id",
+        "outermost_dest_id": "outermost_dest_id",
+        "package_id": "package_id",
+        "package_name": "package_name",
+        "parent_dest_id": "parent_dest_id",
+        "parent_dest_name": "parent_dest_name",
+        "parent_orig_id": "parent_orig_id",
+        "parent_orig_name": "parent_orig_name"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "id",
+        "location_dest_id",
+        "location_id",
+        "outermost_dest_id",
+        "package_id",
+        "package_name",
+        "parent_dest_id",
+        "parent_dest_name",
+        "parent_orig_id",
+        "parent_orig_name",
+        "updated_at"
+      ]
+    },
+    "stock.picking.batch": {
+      "prismaModel": "StockPickingBatch",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "description": "description",
+        "is_wave": "is_wave",
+        "name": "name",
+        "picking_type_id": "picking_type_id",
+        "priority": "priority",
+        "properties": "properties",
+        "scheduled_date": "scheduled_date",
+        "state": "state",
+        "user_id": "user_id"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "description",
+        "id",
+        "is_wave",
+        "name",
+        "picking_type_id",
+        "priority",
+        "properties",
+        "scheduled_date",
+        "state",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "stock.putaway.rule": {
+      "prismaModel": "StockPutawayRule",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "category_id": "category_id",
+        "company_id": "company_id",
+        "location_in_id": "location_in_id",
+        "location_out_id": "location_out_id",
+        "product_id": "product_id",
+        "sequence": "sequence",
+        "storage_category_id": "storage_category_id",
+        "sublocation": "sublocation"
+      },
+      "columns": [
+        "active",
+        "category_id",
+        "company_id",
+        "created_at",
+        "id",
+        "location_in_id",
+        "location_out_id",
+        "product_id",
+        "sequence",
+        "storage_category_id",
+        "sublocation",
+        "updated_at"
+      ]
+    },
+    "stock.reference": {
+      "prismaModel": "StockReference",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "name": "name"
+      },
+      "columns": ["created_at", "id", "name", "updated_at"]
+    },
+    "stock.route": {
+      "prismaModel": "StockRoute",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "name": "name",
+        "package_type_selectable": "package_type_selectable",
+        "product_categ_selectable": "product_categ_selectable",
+        "product_selectable": "product_selectable",
+        "sequence": "sequence",
+        "supplied_wh_id": "supplied_wh_id",
+        "supplier_wh_id": "supplier_wh_id",
+        "warehouse_selectable": "warehouse_selectable"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "id",
+        "name",
+        "package_type_selectable",
+        "product_categ_selectable",
+        "product_selectable",
+        "sequence",
+        "supplied_wh_id",
+        "supplier_wh_id",
+        "updated_at",
+        "warehouse_selectable"
+      ]
+    },
+    "stock.rule": {
+      "prismaModel": "StockRule",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "action": "action",
+        "active": "active",
+        "auto": "auto",
+        "company_id": "company_id",
+        "delay": "delay",
+        "location_dest_from_rule": "location_dest_from_rule",
+        "location_dest_id": "location_dest_id",
+        "location_src_id": "location_src_id",
+        "name": "name",
+        "partner_address_id": "partner_address_id",
+        "picking_type_id": "picking_type_id",
+        "procure_method": "procure_method",
+        "propagate_cancel": "propagate_cancel",
+        "propagate_carrier": "propagate_carrier",
+        "push_domain": "push_domain",
+        "route_id": "route_id",
+        "route_sequence": "route_sequence",
+        "sequence": "sequence",
+        "warehouse_id": "warehouse_id"
+      },
+      "columns": [
+        "action",
+        "active",
+        "auto",
+        "company_id",
+        "created_at",
+        "delay",
+        "id",
+        "location_dest_from_rule",
+        "location_dest_id",
+        "location_src_id",
+        "name",
+        "partner_address_id",
+        "picking_type_id",
+        "procure_method",
+        "propagate_cancel",
+        "propagate_carrier",
+        "push_domain",
+        "route_id",
+        "route_sequence",
+        "sequence",
+        "updated_at",
+        "warehouse_id"
+      ]
+    },
+    "stock.scrap.reason.tag": {
+      "prismaModel": "StockScrapReasonTag",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "color": "color",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["color", "created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "stock.storage.category.capacity": {
+      "prismaModel": "StockStorageCategoryCapacity",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "package_type_id": "package_type_id",
+        "product_id": "product_id",
+        "quantity": "quantity",
+        "storage_category_id": "storage_category_id"
+      },
+      "columns": [
+        "created_at",
+        "id",
+        "package_type_id",
+        "product_id",
+        "quantity",
+        "storage_category_id",
+        "updated_at"
+      ]
+    },
+    "stock.warehouse.orderpoint": {
+      "prismaModel": "StockWarehouseOrderpoint",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {
+        "active": "active",
+        "company_id": "company_id",
+        "daily_demand": "daily_demand",
+        "deadline_date": "deadline_date",
+        "location_id": "location_id",
+        "min_max_based_on": "min_max_based_on",
+        "min_max_based_on_factor": "min_max_based_on_factor",
+        "name": "name",
+        "product_id": "product_id",
+        "product_max_qty": "product_max_qty",
+        "product_min_qty": "product_min_qty",
+        "qty_to_order_computed": "qty_to_order_computed",
+        "qty_to_order_manual": "qty_to_order_manual",
+        "replenishment_uom_id": "replenishment_uom_id",
+        "route_id": "route_id",
+        "snoozed_until": "snoozed_until",
+        "trigger": "trigger",
+        "warehouse_id": "warehouse_id"
+      },
+      "columns": [
+        "active",
+        "company_id",
+        "created_at",
+        "daily_demand",
+        "deadline_date",
+        "id",
+        "location_id",
+        "min_max_based_on",
+        "min_max_based_on_factor",
+        "name",
+        "product_id",
+        "product_max_qty",
+        "product_min_qty",
+        "qty_to_order_computed",
+        "qty_to_order_manual",
+        "replenishment_uom_id",
+        "route_id",
+        "snoozed_until",
+        "trigger",
+        "updated_at",
+        "warehouse_id"
+      ]
+    },
+    "stock_location@stock_account": {
+      "prismaModel": "StockLocationStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_location",
+      "fields": {
+        "valuation_account_id": "valuation_account_id"
+      },
+      "columns": ["stock_location_id", "valuation_account_id"]
+    },
+    "stock_location_stock_picking_type_rel": {
+      "prismaModel": "StockLocationStockPickingType",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["stock_location_id", "stock_picking_type_id"]
+    },
+    "stock_lot@product_expiry": {
+      "prismaModel": "StockLotProductExpiry",
+      "prismaFile": "product_expiry/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_lot",
+      "fields": {
+        "alert_date": "alert_date",
+        "expiration_date": "expiration_date",
+        "product_expiry_reminded": "product_expiry_reminded",
+        "removal_date": "removal_date",
+        "use_date": "use_date"
+      },
+      "columns": [
+        "alert_date",
+        "expiration_date",
+        "product_expiry_reminded",
+        "removal_date",
+        "stock_lot_id",
+        "use_date"
+      ]
+    },
+    "stock_lot@stock_account": {
+      "prismaModel": "StockLotStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_lot",
+      "fields": {
+        "standard_price": "standard_price"
+      },
+      "columns": ["standard_price", "stock_lot_id"]
+    },
+    "stock_move@mrp": {
+      "prismaModel": "StockMoveMrp",
+      "prismaFile": "mrp/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "bom_line_id": "bom_line_id",
+        "byproduct_id": "byproduct_id",
+        "consume_unbuild_id": "consume_unbuild_id",
+        "cost_share": "cost_share",
+        "created_production_id": "created_production_id",
+        "operation_id": "operation_id",
+        "production_group_id": "production_group_id",
+        "production_id": "production_id",
+        "raw_material_production_id": "raw_material_production_id",
+        "unbuild_id": "unbuild_id",
+        "unit_factor": "unit_factor",
+        "workorder_id": "workorder_id"
+      },
+      "columns": [
+        "bom_line_id",
+        "byproduct_id",
+        "consume_unbuild_id",
+        "cost_share",
+        "created_production_id",
+        "operation_id",
+        "production_group_id",
+        "production_id",
+        "raw_material_production_id",
+        "stock_move_id",
+        "unbuild_id",
+        "unit_factor",
+        "workorder_id"
+      ]
+    },
+    "stock_move@stock_account": {
+      "prismaModel": "StockMoveStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_move",
+      "fields": {
+        "account_move_id": "account_move_id",
+        "is_dropship": "is_dropship",
+        "is_in": "is_in",
+        "is_out": "is_out",
+        "to_refund": "to_refund",
+        "value": "value"
+      },
+      "columns": [
+        "account_move_id",
+        "is_dropship",
+        "is_in",
+        "is_out",
+        "stock_move_id",
+        "to_refund",
+        "value"
+      ]
+    },
+    "stock_move_line@mrp": {
+      "prismaModel": "StockMoveLineMrp",
+      "prismaFile": "mrp/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_move_line",
+      "fields": {
+        "production_id": "production_id",
+        "workorder_id": "workorder_id"
+      },
+      "columns": ["production_id", "stock_move_line_id", "workorder_id"]
+    },
+    "stock_move_line@product_expiry": {
+      "prismaModel": "StockMoveLineProductExpiry",
+      "prismaFile": "product_expiry/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_move_line",
+      "fields": {
+        "expiration_date": "expiration_date",
+        "removal_date": "removal_date"
+      },
+      "columns": ["expiration_date", "removal_date", "stock_move_line_id"]
+    },
+    "stock_move_stock_scrap_reason_tag_rel": {
+      "prismaModel": "StockMoveStockScrapReasonTag",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["stock_move_id", "stock_scrap_reason_tag_id"]
+    },
+    "stock_package_history@mrp": {
+      "prismaModel": "StockPackageHistoryMrp",
+      "prismaFile": "mrp/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_package_history",
+      "fields": {
+        "production_id": "production_id"
+      },
+      "columns": ["production_id", "stock_package_history_id"]
+    },
+    "stock_package_history_stock_picking_rel": {
+      "prismaModel": "StockPackageHistoryStockPicking",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["stock_package_history_id", "stock_picking_id"]
+    },
+    "stock_package_type_stock_putaway_rule_rel": {
+      "prismaModel": "StockPackageTypeStockPutawayRule",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["stock_package_type_id", "stock_putaway_rule_id"]
+    },
+    "stock_package_type_stock_route_rel": {
+      "prismaModel": "StockPackageTypeStockRoute",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["stock_package_type_id", "stock_route_id"]
+    },
+    "stock_picking_type@mrp": {
+      "prismaModel": "StockPickingTypeMrp",
+      "prismaFile": "mrp/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_picking_type",
+      "fields": {
+        "auto_confirm_production": "auto_confirm_production",
+        "auto_print_done_mrp_lot": "auto_print_done_mrp_lot",
+        "auto_print_done_mrp_product_labels": "auto_print_done_mrp_product_labels",
+        "auto_print_done_production_order": "auto_print_done_production_order",
+        "auto_print_generated_mrp_lot": "auto_print_generated_mrp_lot",
+        "auto_print_mrp_reception_report": "auto_print_mrp_reception_report",
+        "auto_print_mrp_reception_report_labels": "auto_print_mrp_reception_report_labels",
+        "done_mrp_lot_label_to_print": "done_mrp_lot_label_to_print",
+        "generated_mrp_lot_label_to_print": "generated_mrp_lot_label_to_print",
+        "mrp_product_label_to_print": "mrp_product_label_to_print",
+        "use_create_components_lots": "use_create_components_lots",
+        "wo_properties_definition": "wo_properties_definition"
+      },
+      "columns": [
+        "auto_confirm_production",
+        "auto_print_done_mrp_lot",
+        "auto_print_done_mrp_product_labels",
+        "auto_print_done_production_order",
+        "auto_print_generated_mrp_lot",
+        "auto_print_mrp_reception_report",
+        "auto_print_mrp_reception_report_labels",
+        "done_mrp_lot_label_to_print",
+        "generated_mrp_lot_label_to_print",
+        "mrp_product_label_to_print",
+        "stock_picking_type_id",
+        "use_create_components_lots",
+        "wo_properties_definition"
+      ]
+    },
+    "stock_quant@product_expiry": {
+      "prismaModel": "StockQuantProductExpiry",
+      "prismaFile": "product_expiry/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_quant",
+      "fields": {
+        "expiration_date": "expiration_date",
+        "removal_date": "removal_date"
+      },
+      "columns": ["expiration_date", "removal_date", "stock_quant_id"]
+    },
+    "stock_quant@stock_account": {
+      "prismaModel": "StockQuantStockAccount",
+      "prismaFile": "stock_account/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_quant",
+      "fields": {
+        "accounting_date": "accounting_date"
+      },
+      "columns": ["accounting_date", "stock_quant_id"]
+    },
+    "stock_reference_move_rel": {
+      "prismaModel": "StockReferenceMove",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["move_id", "reference_id"]
+    },
+    "stock_reference_production_rel": {
+      "prismaModel": "StockReferenceProduction",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["production_id", "reference_id"]
+    },
+    "stock_route_categ": {
+      "prismaModel": "StockRouteCateg",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["categ_id", "route_id"]
+    },
+    "stock_route_move": {
+      "prismaModel": "StockRouteMove",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["move_id", "route_id"]
+    },
+    "stock_route_product": {
+      "prismaModel": "StockRouteProduct",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["product_id", "route_id"]
+    },
+    "stock_route_warehouse": {
+      "prismaModel": "StockRouteWarehouse",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["route_id", "warehouse_id"]
+    },
+    "stock_warehouse@mrp": {
+      "prismaModel": "StockWarehouseMrp",
+      "prismaFile": "mrp/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_warehouse",
+      "fields": {
+        "manu_type_id": "manu_type_id",
+        "manufacture_mto_pull_id": "manufacture_mto_pull_id",
+        "manufacture_pull_id": "manufacture_pull_id",
+        "manufacture_steps": "manufacture_steps",
+        "pbm_loc_id": "pbm_loc_id",
+        "pbm_mto_pull_id": "pbm_mto_pull_id",
+        "pbm_route_id": "pbm_route_id",
+        "pbm_type_id": "pbm_type_id",
+        "sam_loc_id": "sam_loc_id",
+        "sam_rule_id": "sam_rule_id",
+        "sam_type_id": "sam_type_id"
+      },
+      "columns": [
+        "manu_type_id",
+        "manufacture_mto_pull_id",
+        "manufacture_pull_id",
+        "manufacture_steps",
+        "pbm_loc_id",
+        "pbm_mto_pull_id",
+        "pbm_route_id",
+        "pbm_type_id",
+        "sam_loc_id",
+        "sam_rule_id",
+        "sam_type_id",
+        "stock_warehouse_id"
+      ]
+    },
+    "stock_warehouse_orderpoint@mrp": {
+      "prismaModel": "StockWarehouseOrderpointMrp",
+      "prismaFile": "mrp/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "stock_warehouse_orderpoint",
+      "fields": {
+        "bom_id": "bom_id"
+      },
+      "columns": ["bom_id", "stock_warehouse_orderpoint_id"]
+    },
+    "stock_wh_resupply_table": {
+      "prismaModel": "StockWhResupplyTable",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["supplied_wh_id", "supplier_wh_id"]
+    },
+    "template_attribute_value_mrp_production_rel": {
+      "prismaModel": "TemplateAttributeValueMrpProduction",
+      "prismaFile": "mrp/mrp.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["production_id", "template_attribute_value_id"]
+    },
+    "template_attribute_value_stock_move_rel": {
+      "prismaModel": "TemplateAttributeValueStockMove",
+      "prismaFile": "stock/stock.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "fields": {},
+      "columns": ["move_id", "template_attribute_value_id"]
+    },
+    "uom_uom@stock": {
+      "prismaModel": "UnitOfMeasureStock",
+      "prismaFile": "stock/sidecars.prisma",
+      "sourceMap": "schema-inventory-mrp-map.md",
+      "sidecarOf": "uom_uom",
+      "fields": {
+        "package_type_id": "package_type_id"
+      },
+      "columns": ["package_type_id", "unit_of_measure_id"]
     }
   }
 }

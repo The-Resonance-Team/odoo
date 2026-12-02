@@ -23,6 +23,10 @@ model StockLocation {
   warehouse                StockWarehouse?       @relation("LocationWarehouse", fields: [warehouseId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   storageCategoryId        BigInt?               @map("storage_category_id")
   storageCategory          StockStorageCategory? @relation(fields: [storageCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  nextInventoryDate DateTime? @db.Date @map("next_inventory_date")
+  removalStrategyId BigInt? @map("removal_strategy_id")
+  removalStrategy ProductRemoval? @relation(fields: [removalStrategyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  replenishLocation Boolean? @map("replenish_location")
   createdAt                DateTime?             @map("created_at") @db.Timestamptz(6)
   updatedAt                DateTime?             @map("updated_at") @db.Timestamptz(6)
 
@@ -46,6 +50,27 @@ model StockLocation {
   sourceMoveLines          StockMoveLine[]    @relation("MoveLineSource")
   destinationMoveLines     StockMoveLine[]    @relation("MoveLineDestination")
 
+  stockPackageHistoryLocationDests StockPackageHistory[] @relation("StockPackageHistory_locationDestId")
+  stockPackageHistoryLocations StockPackageHistory[] @relation("StockPackageHistory_locationId")
+  stockPutawayRuleLocationIns StockPutawayRule[] @relation("StockPutawayRule_locationInId")
+  stockPutawayRuleLocationOuts StockPutawayRule[] @relation("StockPutawayRule_locationOutId")
+  stockRuleLocationDests StockRule[] @relation("StockRule_locationDestId")
+  stockRuleLocationSrcs StockRule[] @relation("StockRule_locationSrcId")
+  stockWarehouseOrderpoints StockWarehouseOrderpoint[]
+  mrpProductionForecastedLocations MrpProduction[] @relation("MrpProduction_forecastedLocationId")
+  mrpProductionLocationDests MrpProduction[] @relation("MrpProduction_locationDestId")
+  mrpProductionLocationSrcs MrpProduction[] @relation("MrpProduction_locationSrcId")
+  mrpProductionProductionLocations MrpProduction[] @relation("MrpProduction_productionLocationId")
+  mrpUnbuildLocationDests MrpUnbuild[] @relation("MrpUnbuild_locationDestId")
+  mrpUnbuildLocations MrpUnbuild[] @relation("MrpUnbuild_locationId")
+  stockLocationStockPickingTypes StockLocationStockPickingType[]
+  stockMoves StockMove[]
+  companyStocks CompanyStock[]
+  maintenanceEquipmentStockMaintenances MaintenanceEquipmentStockMaintenance[]
+  stockLocationStockAccount StockLocationStockAccount?
+  stockWarehouseMrpPbmLocs StockWarehouseMrp[] @relation("StockWarehouseMrp_pbmLocId")
+  stockWarehouseMrpSamLocs StockWarehouseMrp[] @relation("StockWarehouseMrp_samLocId")
+
   @@unique([barcode, companyId], map: "stock_location_barcode_company_uniq")
   @@index([companyId], map: "stock_location__company_id_index")
   @@index([locationId], map: "stock_location__location_id_index")
@@ -53,6 +78,7 @@ model StockLocation {
   @@index([storageCategoryId], where: raw("storage_category_id IS NOT NULL"), map: "stock_location__storage_category_id_index")
   @@index([parentPath, id], map: "stock_location_parent_path_id_idx")
   @@index([warehouseId])
+  @@index([removalStrategyId])
 }
 
 model StockLot {
@@ -66,12 +92,19 @@ model StockLot {
   locationId BigInt?        @map("location_id")
   location   StockLocation? @relation(fields: [locationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   note       String? // inert HTML text
+  lotProperties Json? @map("lot_properties")
   createdAt  DateTime?      @map("created_at") @db.Timestamptz(6)
   updatedAt  DateTime?      @map("updated_at") @db.Timestamptz(6)
 
   partnerLinks StockLotPartner[]
   quants       StockQuant[]
   moveLines    StockMoveLine[]
+
+  productValues ProductValue[]
+  mrpProductionStockLots MrpProductionStockLot[]
+  mrpUnbuildStockLots MrpUnbuildStockLot[]
+  stockLotStockAccount StockLotStockAccount?
+  stockLotProductExpiry StockLotProductExpiry?
 
   @@index([companyId], map: "stock_lot__company_id_index")
   @@index([productId], map: "stock_lot__product_id_index")

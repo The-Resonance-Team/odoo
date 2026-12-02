@@ -1,0 +1,53 @@
+// Sidecar for `product_category` columns declared by addon `purchase` (ADR 0006).
+model ProductCategoryPurchase {
+  productCategoryId                  BigInt          @id @map("product_category_id")
+  productCategory                    ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  propertyAccountBilledNotReceivedId Json?           @map("property_account_billed_not_received_id")
+  propertyAccountBillsToReceiveId    Json?           @map("property_account_bills_to_receive_id")
+}
+
+// Sidecar for `product_template` columns declared by addon `purchase` (ADR 0006).
+model ProductTemplatePurchase {
+  productTemplateId   BigInt          @id @map("product_template_id")
+  productTemplate     ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  purchaseLineWarnMsg String?         @map("purchase_line_warn_msg")
+  purchaseMethod      String?         @map("purchase_method") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `res_company` columns declared by addon `purchase` (ADR 0006).
+model CompanyPurchase {
+  companyId                BigInt   @id @map("company_id")
+  company                  Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  poDoubleValidation       String?  @map("po_double_validation") // closed selection, CHECK in the migration
+  poDoubleValidationAmount Decimal? @db.Decimal @map("po_double_validation_amount")
+  poLock                   String?  @map("po_lock") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `res_partner` columns declared by addon `purchase` (ADR 0006).
+model PartnerPurchase {
+  partnerId                  BigInt            @id @map("partner_id")
+  partner                    Partner           @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  buyerId                    BigInt?           @map("buyer_id")
+  buyer                      User?             @relation(fields: [buyerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  propertyPurchaseCurrencyId Json?             @map("property_purchase_currency_id")
+  purchaseIncotermId         BigInt?           @map("purchase_incoterm_id")
+  purchaseIncoterm           AccountIncoterms? @relation(fields: [purchaseIncotermId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  purchaseIncotermLocation   String?           @map("purchase_incoterm_location")
+  purchaseWarnMsg            String?           @map("purchase_warn_msg")
+  receiptReminderEmail       Json?             @map("receipt_reminder_email")
+  reminderDateBeforeReceipt  Json?             @map("reminder_date_before_receipt")
+
+  @@index([buyerId])
+  @@index([purchaseIncotermId])
+}
+
+// Sidecar for `account_move_line` columns declared by addon `purchase` (ADR 0006).
+model AccountMoveLinePurchase {
+  accountMoveLineId BigInt             @id @map("account_move_line_id")
+  accountMoveLine   AccountMoveLine    @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isDownpayment     Boolean?           @map("is_downpayment")
+  purchaseLineId    BigInt?            @map("purchase_line_id")
+  purchaseLine      PurchaseOrderLine? @relation(fields: [purchaseLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([purchaseLineId])
+}

@@ -111,6 +111,31 @@ model Company {
   companyAccount CompanyAccount?
   companyAccountCheckPrinting CompanyAccountCheckPrinting?
 
+  maintenanceEquipments MaintenanceEquipment[]
+  maintenanceEquipmentCategories MaintenanceEquipmentCategory[]
+  maintenanceRequests MaintenanceRequest[]
+  maintenanceTeams MaintenanceTeam[]
+  stockPackageHistories StockPackageHistory[]
+  stockPickingBatches StockPickingBatch[]
+  stockPutawayRules StockPutawayRule[]
+  stockRoutes StockRoute[]
+  stockRules StockRule[]
+  stockWarehouseOrderpoints StockWarehouseOrderpoint[]
+  productValues ProductValue[]
+  purchaseOrders PurchaseOrder[]
+  purchaseOrderLines PurchaseOrderLine[]
+  mrpBoms MrpBom[]
+  mrpBomByproducts MrpBomByproduct[]
+  mrpBomLines MrpBomLine[]
+  mrpProductions MrpProduction[]
+  mrpUnbuilds MrpUnbuild[]
+  mrpWorkcenters MrpWorkcenter[]
+  mrpWorkcenterProductivities MrpWorkcenterProductivity[]
+  companyStock CompanyStock?
+  companyStockAccount CompanyStockAccount?
+  companyPurchase CompanyPurchase?
+  companyStockSms CompanyStockSms?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -186,7 +211,7 @@ model Partner {
   ownedQuants           StockQuant[]
   pickings              StockPicking[]
   ownedPickings         StockPicking[]            @relation("PickingOwner")
-  stockMoves            StockMove[]
+  stockMoves            StockMove[] @relation("StockMove_partnerId")
   stockMoveLines        StockMoveLine[]
   migrationPartnerMappings MigrationPartnerMapping[]
   partnerAddressDetails    PartnerAddressDetail[]
@@ -234,6 +259,15 @@ model Partner {
   partnerAccount PartnerAccount?
   partnerAccountEdiUblCii PartnerAccountEdiUblCii?
   partnerSnailmailAccount PartnerSnailmailAccount?
+
+  maintenanceEquipments MaintenanceEquipment[]
+  stockRules StockRule[]
+  purchaseOrderDestAddresses PurchaseOrder[] @relation("PurchaseOrder_destAddressId")
+  purchaseOrderPartners PurchaseOrder[] @relation("PurchaseOrder_partnerId")
+  purchaseOrderLines PurchaseOrderLine[]
+  stockMovesRestricted StockMove[] @relation("StockMove_restrictPartnerId")
+  partnerStock PartnerStock?
+  partnerPurchase PartnerPurchase?
 
   @@index([companyId])
   @@index([parentId])

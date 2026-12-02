@@ -1,0 +1,566 @@
+// `mrp.bom` (table `mrp_bom`).
+model MrpBom {
+  id                           BigInt                        @id @default(autoincrement())
+  active                       Boolean?
+  allowOperationDependencies   Boolean?                      @map("allow_operation_dependencies")
+  batchSize                    Decimal?                      @db.Decimal @map("batch_size")
+  code                         String?
+  companyId                    BigInt?                       @map("company_id")
+  company                      Company?                      @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  continuous                   Boolean?
+  daysToPrepareMo              Int?                          @map("days_to_prepare_mo")
+  enableBatchSize              Boolean?                      @map("enable_batch_size")
+  note                         String?
+  pickingTypeId                BigInt?                       @map("picking_type_id")
+  pickingType                  StockPickingType?             @relation(fields: [pickingTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  produceDelay                 Int?                          @map("produce_delay")
+  productId                    BigInt?                       @map("product_id")
+  product                      ProductVariant?               @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productQty                   Decimal                       @db.Decimal @map("product_qty")
+  productTmplId                BigInt                        @map("product_tmpl_id")
+  productTmpl                  ProductTemplate               @relation(fields: [productTmplId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  readyToProduce               String                        @map("ready_to_produce") // closed selection, CHECK in the migration
+  sequence                     Int?
+  type                         String                         // open selection (extended by selection_add, or values built in code): no CHECK
+  uomId                        BigInt                        @map("uom_id")
+  uom                          UnitOfMeasure                 @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  mrpBomByproducts             MrpBomByproduct[]
+  mrpBomLines                  MrpBomLine[]
+  mrpProductions               MrpProduction[]
+  mrpRoutingWorkcenters        MrpRoutingWorkcenter[]
+  mrpUnbuilds                  MrpUnbuild[]
+  stockWarehouseOrderpointMrps StockWarehouseOrderpointMrp[]
+
+  @@index([companyId])
+  @@index([pickingTypeId])
+  @@index([productId])
+  @@index([productTmplId])
+  @@index([uomId])
+}
+
+// `mrp.bom.byproduct` (table `mrp_bom_byproduct`).
+model MrpBomByproduct {
+  id                                            BigInt                                         @id @default(autoincrement())
+  bomId                                         BigInt?                                        @map("bom_id")
+  bom                                           MrpBom?                                        @relation(fields: [bomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId                                     BigInt?                                        @map("company_id")
+  company                                       Company?                                       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  costShare                                     Decimal?                                       @db.Decimal @map("cost_share")
+  operationId                                   BigInt?                                        @map("operation_id")
+  operation                                     MrpRoutingWorkcenter?                          @relation(fields: [operationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productId                                     BigInt                                         @map("product_id")
+  product                                       ProductVariant                                 @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productQty                                    Decimal                                        @db.Decimal @map("product_qty")
+  sequence                                      Int?
+  uomId                                         BigInt                                         @map("uom_id")
+  uom                                           UnitOfMeasure                                  @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                                     DateTime?                                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                                     DateTime?                                      @map("updated_at") @db.Timestamptz(6)
+
+  mrpBomByproductProductTemplateAttributeValues MrpBomByproductProductTemplateAttributeValue[]
+  stockMoveMrps                                 StockMoveMrp[]
+
+  @@index([bomId])
+  @@index([companyId])
+  @@index([operationId])
+  @@index([productId])
+  @@index([uomId])
+}
+
+// `mrp.bom.line` (table `mrp_bom_line`).
+model MrpBomLine {
+  id                                       BigInt                                    @id @default(autoincrement())
+  bomId                                    BigInt                                    @map("bom_id")
+  bom                                      MrpBom                                    @relation(fields: [bomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId                                BigInt?                                   @map("company_id")
+  company                                  Company?                                  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  operationId                              BigInt?                                   @map("operation_id")
+  operation                                MrpRoutingWorkcenter?                     @relation(fields: [operationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productId                                BigInt                                    @map("product_id")
+  product                                  ProductVariant                            @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productQty                               Decimal                                   @db.Decimal @map("product_qty")
+  productTmplId                            BigInt?                                   @map("product_tmpl_id")
+  productTmpl                              ProductTemplate?                          @relation(fields: [productTmplId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                                 Int?
+  uomId                                    BigInt                                    @map("uom_id")
+  uom                                      UnitOfMeasure                             @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                                DateTime?                                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                                DateTime?                                 @map("updated_at") @db.Timestamptz(6)
+
+  mrpBomLineProductTemplateAttributeValues MrpBomLineProductTemplateAttributeValue[]
+  stockMoveMrps                            StockMoveMrp[]
+
+  @@index([bomId])
+  @@index([companyId])
+  @@index([operationId])
+  @@index([productId])
+  @@index([productTmplId])
+  @@index([uomId])
+}
+
+// `mrp.production` (table `mrp_production`).
+model MrpProduction {
+  id                                   BigInt                                @id @default(autoincrement())
+  allowWorkorderDependencies           Boolean?                              @map("allow_workorder_dependencies")
+  backorderSequence                    Int?                                  @map("backorder_sequence")
+  bomId                                BigInt?                               @map("bom_id")
+  bom                                  MrpBom?                               @relation(fields: [bomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                            BigInt                                @map("company_id")
+  company                              Company                               @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  dateDeadline                         DateTime?                             @db.Timestamptz(6) @map("date_deadline")
+  dateFinished                         DateTime?                             @db.Timestamptz(6) @map("date_finished")
+  dateStart                            DateTime                              @db.Timestamptz(6) @map("date_start")
+  duration                             Float?
+  durationExpected                     Float?                                @map("duration_expected")
+  forecastedLocationId                 BigInt?                               @map("forecasted_location_id")
+  forecastedLocation                   StockLocation?                        @relation("MrpProduction_forecastedLocationId", fields: [forecastedLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isLocked                             Boolean?                              @map("is_locked")
+  isOutdatedBom                        Boolean?                              @map("is_outdated_bom")
+  isPlanned                            Boolean?                              @map("is_planned")
+  locationDestId                       BigInt                                @map("location_dest_id")
+  locationDest                         StockLocation                         @relation("MrpProduction_locationDestId", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationSrcId                        BigInt                                @map("location_src_id")
+  locationSrc                          StockLocation                         @relation("MrpProduction_locationSrcId", fields: [locationSrcId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name                                 String?
+  note                                 String?
+  orderpointId                         BigInt?                               @map("orderpoint_id")
+  orderpoint                           StockWarehouseOrderpoint?             @relation(fields: [orderpointId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  origin                               String?
+  pickingTypeId                        BigInt                                @map("picking_type_id")
+  pickingType                          StockPickingType                      @relation(fields: [pickingTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  previousDateStart                    DateTime?                             @db.Timestamptz(6) @map("previous_date_start")
+  priority                             String?                                // open selection (extended by selection_add, or values built in code): no CHECK
+  productDescriptionVariants           String?                               @map("product_description_variants")
+  productId                            BigInt                                @map("product_id")
+  product                              ProductVariant                        @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productQty                           Decimal                               @db.Decimal @map("product_qty")
+  productUomQty                        Float?                                @map("product_uom_qty")
+  productionGroupId                    BigInt?                               @map("production_group_id")
+  productionGroup                      MrpProductionGroup?                   @relation(fields: [productionGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productionLocationId                 BigInt?                               @map("production_location_id")
+  productionLocation                   StockLocation?                        @relation("MrpProduction_productionLocationId", fields: [productionLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  propagateCancel                      Boolean?                              @map("propagate_cancel")
+  qtyProducing                         Decimal?                              @db.Decimal @map("qty_producing")
+  reservationState                     String?                               @map("reservation_state") // closed selection, CHECK in the migration
+  state                                String?                                // closed selection, CHECK in the migration
+  uomId                                BigInt                                @map("uom_id")
+  uom                                  UnitOfMeasure                         @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  userId                               BigInt?                               @map("user_id")
+  user                                 User?                                 @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                            DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  mrpUnbuilds                          MrpUnbuild[]
+  mrpWorkorders                        MrpWorkorder[]
+  mrpProductionStockLots               MrpProductionStockLot[]
+  stockReferenceProductions            StockReferenceProduction[]
+  templateAttributeValueMrpProductions TemplateAttributeValueMrpProduction[]
+  stockPackageHistoryMrps              StockPackageHistoryMrp[]
+  stockMoveMrpCreatedProductions       StockMoveMrp[]                        @relation("StockMoveMrp_createdProductionId")
+  stockMoveMrpProductions              StockMoveMrp[]                        @relation("StockMoveMrp_productionId")
+  stockMoveMrpRawMaterialProductions   StockMoveMrp[]                        @relation("StockMoveMrp_rawMaterialProductionId")
+  stockMoveLineMrps                    StockMoveLineMrp[]
+
+  @@unique([name, companyId], map: "mrp_production__name_uniq")
+  @@index([bomId])
+  @@index([companyId])
+  @@index([dateStart])
+  @@index([forecastedLocationId])
+  @@index([locationDestId])
+  @@index([locationSrcId])
+  @@index([orderpointId])
+  @@index([pickingTypeId])
+  @@index([productId])
+  @@index([productionGroupId])
+  @@index([productionLocationId])
+  @@index([reservationState])
+  @@index([state])
+  @@index([uomId])
+  @@index([userId])
+}
+
+// `mrp.production.group` (table `mrp_production_group`).
+model MrpProductionGroup {
+  id                                 BigInt                   @id @default(autoincrement())
+  name                               String
+  createdAt                          DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  mrpProductions                     MrpProduction[]
+  mrpProductionGroupLinkParentGroups MrpProductionGroupLink[] @relation("MrpProductionGroupLink_parentGroupId")
+  mrpProductionGroupLinkChildGroups  MrpProductionGroupLink[] @relation("MrpProductionGroupLink_childGroupId")
+  stockMoveMrps                      StockMoveMrp[]
+
+  @@index([name])
+}
+
+// `mrp.routing.workcenter` (table `mrp_routing_workcenter`).
+model MrpRoutingWorkcenter {
+  id                                                 BigInt                                              @id @default(autoincrement())
+  active                                             Boolean?
+  bomId                                              BigInt                                              @map("bom_id")
+  bom                                                MrpBom                                              @relation(fields: [bomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  costMode                                           String?                                             @map("cost_mode") // closed selection, CHECK in the migration
+  name                                               String
+  sequence                                           Int?
+  timeCycleManual                                    Float?                                              @map("time_cycle_manual")
+  timeMode                                           String?                                             @map("time_mode") // closed selection, CHECK in the migration
+  timeModeBatch                                      Int?                                                @map("time_mode_batch")
+  workcenterId                                       BigInt                                              @map("workcenter_id")
+  workcenter                                         MrpWorkcenter                                       @relation(fields: [workcenterId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                                          DateTime?                                           @map("created_at") @db.Timestamptz(6)
+  updatedAt                                          DateTime?                                           @map("updated_at") @db.Timestamptz(6)
+
+  mrpBomByproducts                                   MrpBomByproduct[]
+  mrpBomLines                                        MrpBomLine[]
+  mrpWorkorders                                      MrpWorkorder[]
+  mrpRoutingWorkcenterDependenciesOperations         MrpRoutingWorkcenterDependencies[]                  @relation("MrpRoutingWorkcenterDependencies_operationId")
+  mrpRoutingWorkcenterDependenciesBlockedBies        MrpRoutingWorkcenterDependencies[]                  @relation("MrpRoutingWorkcenterDependencies_blockedById")
+  mrpRoutingWorkcenterProductTemplateAttributeValues MrpRoutingWorkcenterProductTemplateAttributeValue[]
+  stockMoveMrps                                      StockMoveMrp[]
+
+  @@index([bomId])
+  @@index([workcenterId])
+}
+
+// `mrp.unbuild` (table `mrp_unbuild`).
+model MrpUnbuild {
+  id                          BigInt               @id @default(autoincrement())
+  bomId                       BigInt?              @map("bom_id")
+  bom                         MrpBom?              @relation(fields: [bomId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                   BigInt               @map("company_id")
+  company                     Company              @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationDestId              BigInt               @map("location_dest_id")
+  locationDest                StockLocation        @relation("MrpUnbuild_locationDestId", fields: [locationDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  locationId                  BigInt               @map("location_id")
+  location                    StockLocation        @relation("MrpUnbuild_locationId", fields: [locationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  moId                        BigInt?              @map("mo_id")
+  mo                          MrpProduction?       @relation(fields: [moId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                        String?
+  productId                   BigInt               @map("product_id")
+  product                     ProductVariant       @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  productQty                  Decimal              @db.Decimal @map("product_qty")
+  state                       String?               // closed selection, CHECK in the migration
+  uomId                       BigInt               @map("uom_id")
+  uom                         UnitOfMeasure        @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                   DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  mrpUnbuildStockLots         MrpUnbuildStockLot[]
+  stockMoveMrpConsumeUnbuilds StockMoveMrp[]       @relation("StockMoveMrp_consumeUnbuildId")
+  stockMoveMrpUnbuilds        StockMoveMrp[]       @relation("StockMoveMrp_unbuildId")
+
+  @@index([bomId])
+  @@index([companyId])
+  @@index([locationDestId])
+  @@index([locationId])
+  @@index([moId])
+  @@index([productId])
+  @@index([uomId])
+}
+
+// `mrp.workcenter` (table `mrp_workcenter`).
+model MrpWorkcenter {
+  id                                             BigInt                          @id @default(autoincrement())
+  active                                         Boolean?
+  barcode                                        String?
+  code                                           String?
+  color                                          Int?
+  costsHour                                      Float?                          @map("costs_hour")
+  name                                           String?
+  note                                           String?
+  oeeTarget                                      Float?                          @map("oee_target")
+  resourceCalendarId                             BigInt?                         @map("resource_calendar_id")
+  resourceCalendar                               ResourceCalendar?               @relation(fields: [resourceCalendarId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence                                       Int
+  timeEfficiency                                 Float?                          @map("time_efficiency")
+  timeStart                                      Float?                          @map("time_start")
+  timeStop                                       Float?                          @map("time_stop")
+  workingState                                   String?                         @map("working_state") // closed selection, CHECK in the migration
+  resourceId                                     BigInt                          @map("resource_id")
+  resource                                       ResourceResource                @relation(fields: [resourceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId                                      BigInt?                         @map("company_id")
+  company                                        Company?                        @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  analyticDistribution                           Json?                           @map("analytic_distribution")
+  createdAt                                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  mrpRoutingWorkcenters                          MrpRoutingWorkcenter[]
+  mrpWorkcenterCapacities                        MrpWorkcenterCapacity[]
+  mrpWorkcenterProductivities                    MrpWorkcenterProductivity[]
+  mrpWorkorders                                  MrpWorkorder[]
+  mrpWorkcenterAlternativeWorkcenters            MrpWorkcenterAlternative[]      @relation("MrpWorkcenterAlternative_workcenterId")
+  mrpWorkcenterAlternativeAlternativeWorkcenters MrpWorkcenterAlternative[]      @relation("MrpWorkcenterAlternative_alternativeWorkcenterId")
+  mrpWorkcenterMrpWorkcenterTags                 MrpWorkcenterMrpWorkcenterTag[]
+
+  @@unique([barcode, companyId], map: "mrp_workcenter__barcode_company_uniq")
+  @@index([resourceCalendarId])
+  @@index([resourceId])
+  @@index([companyId])
+}
+
+// `mrp.workcenter.capacity` (table `mrp_workcenter_capacity`).
+model MrpWorkcenterCapacity {
+  id           BigInt          @id @default(autoincrement())
+  capacity     Float?
+  productId    BigInt?         @map("product_id")
+  product      ProductVariant? @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  timeStart    Float?          @map("time_start")
+  timeStop     Float?          @map("time_stop")
+  uomId        BigInt          @map("uom_id")
+  uom          UnitOfMeasure   @relation(fields: [uomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  workcenterId BigInt          @map("workcenter_id")
+  workcenter   MrpWorkcenter   @relation(fields: [workcenterId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt    DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  @@index([productId])
+  @@index([uomId])
+  @@index([workcenterId])
+}
+
+// `mrp.workcenter.productivity` (table `mrp_workcenter_productivity`).
+model MrpWorkcenterProductivity {
+  id           BigInt                        @id @default(autoincrement())
+  companyId    BigInt                        @map("company_id")
+  company      Company                       @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  dateEnd      DateTime?                     @db.Timestamptz(6) @map("date_end")
+  dateStart    DateTime                      @db.Timestamptz(6) @map("date_start")
+  description  String?
+  duration     Float?
+  lossId       BigInt                        @map("loss_id")
+  loss         MrpWorkcenterProductivityLoss @relation(fields: [lossId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  userId       BigInt?                       @map("user_id")
+  user         User?                         @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  workcenterId BigInt                        @map("workcenter_id")
+  workcenter   MrpWorkcenter                 @relation(fields: [workcenterId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  workorderId  BigInt?                       @map("workorder_id")
+  workorder    MrpWorkorder?                 @relation(fields: [workorderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  @@index([companyId])
+  @@index([lossId])
+  @@index([userId])
+  @@index([workcenterId])
+  @@index([workorderId])
+}
+
+// `mrp.workcenter.productivity.loss` (table `mrp_workcenter_productivity_loss`).
+model MrpWorkcenterProductivityLoss {
+  id                          BigInt                             @id @default(autoincrement())
+  lossId                      BigInt?                            @map("loss_id")
+  loss                        MrpWorkcenterProductivityLossType? @relation(fields: [lossId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  manual                      Boolean?
+  name                        Json                                // translated
+  sequence                    Int?
+  createdAt                   DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  mrpWorkcenterProductivities MrpWorkcenterProductivity[]
+
+  @@index([lossId])
+}
+
+// `mrp.workcenter.productivity.loss.type` (table `mrp_workcenter_productivity_loss_type`).
+model MrpWorkcenterProductivityLossType {
+  id                              BigInt                          @id @default(autoincrement())
+  lossType                        String                          @map("loss_type") // closed selection, CHECK in the migration
+  createdAt                       DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  mrpWorkcenterProductivityLosses MrpWorkcenterProductivityLoss[]
+}
+
+// `mrp.workcenter.tag` (table `mrp_workcenter_tag`).
+model MrpWorkcenterTag {
+  id                             BigInt                          @id @default(autoincrement())
+  color                          Int?
+  name                           String
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  mrpWorkcenterMrpWorkcenterTags MrpWorkcenterMrpWorkcenterTag[]
+
+  @@unique([name], map: "mrp_workcenter_tag__tag_name_unique")
+}
+
+// `mrp.workorder` (table `mrp_workorder`).
+model MrpWorkorder {
+  id                                  BigInt                      @id @default(autoincrement())
+  barcode                             String?
+  cost                                Float?
+  costMode                            String?                     @map("cost_mode") // closed selection, CHECK in the migration
+  costsHour                           Float?                      @map("costs_hour")
+  dateFinished                        DateTime?                   @db.Timestamptz(6) @map("date_finished")
+  dateStart                           DateTime?                   @db.Timestamptz(6) @map("date_start")
+  duration                            Float?
+  durationExpected                    Decimal?                    @db.Decimal @map("duration_expected")
+  durationPercent                     Int?                        @map("duration_percent")
+  durationUnit                        Float?                      @map("duration_unit")
+  leaveId                             BigInt?                     @map("leave_id")
+  leave                               ResourceCalendarLeaves?     @relation(fields: [leaveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                                String
+  operationId                         BigInt?                     @map("operation_id")
+  operation                           MrpRoutingWorkcenter?       @relation(fields: [operationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productionAvailability              String?                     @map("production_availability") // open selection (extended by selection_add, or values built in code): no CHECK
+  productionDate                      DateTime?                   @db.Timestamptz(6) @map("production_date")
+  productionId                        BigInt                      @map("production_id")
+  production                          MrpProduction               @relation(fields: [productionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  properties                          Json?
+  qtyProduced                         Decimal?                    @db.Decimal @map("qty_produced")
+  qtyReportedFromPreviousWo           Decimal?                    @db.Decimal @map("qty_reported_from_previous_wo")
+  sequence                            Int?
+  state                               String?                      // closed selection, CHECK in the migration
+  workcenterId                        BigInt                      @map("workcenter_id")
+  workcenter                          MrpWorkcenter               @relation(fields: [workcenterId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                           DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  mrpWorkcenterProductivities         MrpWorkcenterProductivity[]
+  mrpWorkorderDependenciesWorkorders  MrpWorkorderDependencies[]  @relation("MrpWorkorderDependencies_workorderId")
+  mrpWorkorderDependenciesBlockedBies MrpWorkorderDependencies[]  @relation("MrpWorkorderDependencies_blockedById")
+  stockMoveMrps                       StockMoveMrp[]
+  stockMoveLineMrps                   StockMoveLineMrp[]
+
+  @@index([leaveId])
+  @@index([operationId])
+  @@index([productionId])
+  @@index([state])
+  @@index([workcenterId])
+}
+
+// Odoo relation table `mrp_bom_byproduct_product_template_attribute_value_rel` (mrp_bom_byproduct_id -> mrp.bom.byproduct, product_template_attribute_value_id -> product.template.attribute.value).
+model MrpBomByproductProductTemplateAttributeValue {
+  mrpBomByproductId               BigInt                        @map("mrp_bom_byproduct_id")
+  mrpBomByproduct                 MrpBomByproduct               @relation(fields: [mrpBomByproductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mrpBomByproductId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, mrpBomByproductId])
+}
+
+// Odoo relation table `mrp_bom_line_product_template_attribute_value_rel` (mrp_bom_line_id -> mrp.bom.line, product_template_attribute_value_id -> product.template.attribute.value).
+model MrpBomLineProductTemplateAttributeValue {
+  mrpBomLineId                    BigInt                        @map("mrp_bom_line_id")
+  mrpBomLine                      MrpBomLine                    @relation(fields: [mrpBomLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mrpBomLineId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, mrpBomLineId])
+}
+
+// Odoo relation table `mrp_production_group_rel` (parent_group_id -> mrp.production.group, child_group_id -> mrp.production.group).
+model MrpProductionGroupLink {
+  parentGroupId BigInt             @map("parent_group_id")
+  parentGroup   MrpProductionGroup @relation("MrpProductionGroupLink_parentGroupId", fields: [parentGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  childGroupId  BigInt             @map("child_group_id")
+  childGroup    MrpProductionGroup @relation("MrpProductionGroupLink_childGroupId", fields: [childGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([parentGroupId, childGroupId])
+  @@index([childGroupId, parentGroupId])
+}
+
+// Odoo relation table `mrp_production_stock_lot_rel` (mrp_production_id -> mrp.production, stock_lot_id -> stock.lot).
+model MrpProductionStockLot {
+  mrpProductionId BigInt        @map("mrp_production_id")
+  mrpProduction   MrpProduction @relation(fields: [mrpProductionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockLotId      BigInt        @map("stock_lot_id")
+  stockLot        StockLot      @relation(fields: [stockLotId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mrpProductionId, stockLotId])
+  @@index([stockLotId, mrpProductionId])
+}
+
+// Odoo relation table `mrp_routing_workcenter_dependencies_rel` (operation_id -> mrp.routing.workcenter, blocked_by_id -> mrp.routing.workcenter).
+model MrpRoutingWorkcenterDependencies {
+  operationId BigInt               @map("operation_id")
+  operation   MrpRoutingWorkcenter @relation("MrpRoutingWorkcenterDependencies_operationId", fields: [operationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  blockedById BigInt               @map("blocked_by_id")
+  blockedBy   MrpRoutingWorkcenter @relation("MrpRoutingWorkcenterDependencies_blockedById", fields: [blockedById], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([operationId, blockedById])
+  @@index([blockedById, operationId])
+}
+
+// Odoo relation table `mrp_routing_workcenter_product_template_attribute_value_rel` (mrp_routing_workcenter_id -> mrp.routing.workcenter, product_template_attribute_value_id -> product.template.attribute.value).
+model MrpRoutingWorkcenterProductTemplateAttributeValue {
+  mrpRoutingWorkcenterId          BigInt                        @map("mrp_routing_workcenter_id")
+  mrpRoutingWorkcenter            MrpRoutingWorkcenter          @relation(fields: [mrpRoutingWorkcenterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mrpRoutingWorkcenterId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, mrpRoutingWorkcenterId])
+}
+
+// Odoo relation table `mrp_unbuild_stock_lot_rel` (mrp_unbuild_id -> mrp.unbuild, stock_lot_id -> stock.lot).
+model MrpUnbuildStockLot {
+  mrpUnbuildId BigInt     @map("mrp_unbuild_id")
+  mrpUnbuild   MrpUnbuild @relation(fields: [mrpUnbuildId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockLotId   BigInt     @map("stock_lot_id")
+  stockLot     StockLot   @relation(fields: [stockLotId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mrpUnbuildId, stockLotId])
+  @@index([stockLotId, mrpUnbuildId])
+}
+
+// Odoo relation table `mrp_workcenter_alternative_rel` (workcenter_id -> mrp.workcenter, alternative_workcenter_id -> mrp.workcenter).
+model MrpWorkcenterAlternative {
+  workcenterId            BigInt        @map("workcenter_id")
+  workcenter              MrpWorkcenter @relation("MrpWorkcenterAlternative_workcenterId", fields: [workcenterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  alternativeWorkcenterId BigInt        @map("alternative_workcenter_id")
+  alternativeWorkcenter   MrpWorkcenter @relation("MrpWorkcenterAlternative_alternativeWorkcenterId", fields: [alternativeWorkcenterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([workcenterId, alternativeWorkcenterId])
+  @@index([alternativeWorkcenterId, workcenterId])
+}
+
+// Odoo relation table `mrp_workcenter_mrp_workcenter_tag_rel` (mrp_workcenter_id -> mrp.workcenter, mrp_workcenter_tag_id -> mrp.workcenter.tag).
+model MrpWorkcenterMrpWorkcenterTag {
+  mrpWorkcenterId    BigInt           @map("mrp_workcenter_id")
+  mrpWorkcenter      MrpWorkcenter    @relation(fields: [mrpWorkcenterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mrpWorkcenterTagId BigInt           @map("mrp_workcenter_tag_id")
+  mrpWorkcenterTag   MrpWorkcenterTag @relation(fields: [mrpWorkcenterTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mrpWorkcenterId, mrpWorkcenterTagId])
+  @@index([mrpWorkcenterTagId, mrpWorkcenterId])
+}
+
+// Odoo relation table `mrp_workorder_dependencies_rel` (workorder_id -> mrp.workorder, blocked_by_id -> mrp.workorder).
+model MrpWorkorderDependencies {
+  workorderId BigInt       @map("workorder_id")
+  workorder   MrpWorkorder @relation("MrpWorkorderDependencies_workorderId", fields: [workorderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  blockedById BigInt       @map("blocked_by_id")
+  blockedBy   MrpWorkorder @relation("MrpWorkorderDependencies_blockedById", fields: [blockedById], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([workorderId, blockedById])
+  @@index([blockedById, workorderId])
+}
+
+// Odoo relation table `stock_reference_production_rel` (reference_id -> stock.reference, production_id -> mrp.production).
+model StockReferenceProduction {
+  productionId BigInt         @map("production_id")
+  production   MrpProduction  @relation(fields: [productionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  referenceId  BigInt         @map("reference_id")
+  reference    StockReference @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productionId, referenceId])
+  @@index([referenceId, productionId])
+}
+
+// Odoo relation table `template_attribute_value_mrp_production_rel` (production_id -> mrp.production, template_attribute_value_id -> product.template.attribute.value).
+model TemplateAttributeValueMrpProduction {
+  productionId             BigInt                        @map("production_id")
+  production               MrpProduction                 @relation(fields: [productionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  templateAttributeValueId BigInt                        @map("template_attribute_value_id")
+  templateAttributeValue   ProductTemplateAttributeValue @relation(fields: [templateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productionId, templateAttributeValueId])
+  @@index([templateAttributeValueId, productionId])
+}

@@ -109,8 +109,8 @@ function runGate(dir: string, shared: string, extra: Record<string, string> = {}
       HOME: process.env.HOME ?? '',
       CI: 'true',
       TMPDIR: shared,
-      FAKE_MIGRATIONS: '438',
-      FAKE_APPLIED: '438|438',
+      FAKE_MIGRATIONS: '452',
+      FAKE_APPLIED: '452|452',
       ...extra,
     },
   });
@@ -125,8 +125,8 @@ function scenario(options: Scenario = {}) {
     writeFileSync(join(dir, 'mode'), options.mode ?? 'matching');
     if (options.network) writeFileSync(join(dir, 'network-mode'), options.network);
     const child = runGate(dir, shared, {
-      FAKE_MIGRATIONS: options.migrations ?? '438',
-      FAKE_APPLIED: options.applied ?? '438|438',
+      FAKE_MIGRATIONS: options.migrations ?? '452',
+      FAKE_APPLIED: options.applied ?? '452|452',
       DOCKER_HOST: 'tcp://127.0.0.1:1',
       DOCKER_CONTEXT: 'remote',
       ...options.extra,
@@ -274,7 +274,7 @@ test('the schema runner invokes the guard before writes and covers the exact sui
     )
     .sort();
   expect(files.sort()).toEqual(expected);
-  expect(files).toHaveLength(104);
+  expect(files).toHaveLength(106);
   const run = calls.find((call) => call.startsWith('--context default run ')) ?? '';
   expect(run).toContain('--network none');
   const dockerArgs = run.split(' postgres:19@', 1)[0] ?? '';

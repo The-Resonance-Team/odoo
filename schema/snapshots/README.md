@@ -7,11 +7,9 @@ Prisma Client.
 
 ## Provenance
 
-- `odoo_schema_temp-full.sql` / `.dump` — full `pg_dump`, schema **and data**, with `--no-owner
---no-privileges`.
 - `odoo_schema_temp-schema.sql` — `pg_dump --schema-only`.
-- `odoo_schema_temp-data.sql` — `pg_dump --data-only`. `odoo_schema_temp-data-warnings.log` records the
-  14 circular-foreign-key warnings; prefer the full dump for restore.
+- `odoo_schema_temp-data-warnings.log` — 14 `pg_dump` warnings about circular foreign keys; retained as
+  schema-restore evidence.
 - `catalog.sql` / `catalog.txt` — read-only `information_schema` and `pg_catalog` queries and their output.
 - `view-definitions.txt` — `pg_get_viewdef` for the two SQL views.
 - `prisma/schema.prisma` — output of `prisma db pull` with Prisma 7.10.1.
@@ -22,10 +20,14 @@ Prisma Client.
   migration was verified by `prisma migrate deploy` on a throwaway database; `migrate diff
 --from-migrations --to-schema --exit-code` returned 0. All throwaway databases were dropped.
 
+Data-bearing and full snapshot dumps (`odoo_schema_temp-data.sql`, `odoo_schema_temp-full.sql`,
+`odoo_schema_temp-full.dump`) were removed from public history during B-1 remediation. Public evidence is
+schema/catalog-only; do not reintroduce credential-bearing or row-data artifacts.
+
 See `CHECKSUMS.sha256` for integrity. Credentials are intentionally not stored here.
 
 ## Refresh rule
 
 Regenerate only from a freshly verified temporary Odoo 20.0 snapshot; never from an existing database.
 Update `SCHEMA-INVENTORY.md` and the checksums in the same commit. Do not hand-edit the Prisma introspection
-output or the dumps — hand edits belong in the migration file only.
+output or retained dumps — hand edits belong in the migration file only.

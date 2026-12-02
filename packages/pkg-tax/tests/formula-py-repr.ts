@@ -1,4 +1,4 @@
-// Python's `repr` of floats, imaginary numbers, str and bytes, as `ast.unparse` writes constants.
+// Test helper (the library version arrives with `ast.unparse`): Python's `repr` of floats, imaginary numbers, str and bytes, as `ast.unparse` writes constants.
 // `floatRepr` of the package is `%.*f` (Odoo's float_repr) and is not this.
 
 /** `repr(float)`: shortest digits that round-trip, `1e+16` and `1e-05` style exponents, `inf`, `nan`. */

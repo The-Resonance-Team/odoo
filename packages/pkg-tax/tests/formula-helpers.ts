@@ -1,15 +1,6 @@
 // Helpers of the formula parser tests: a compact text form of an AST, to assert structure in one line.
-import {
-  NODE_FIELDS,
-  parseFormula,
-  pyBytesRepr,
-  pyFloatRepr,
-  pyImagRepr,
-  pyStrRepr,
-  type AstNode,
-  type ConstantValue,
-  type FormulaErrorCode,
-} from '../formula';
+import { parseFormula, type AstNode, type ConstantValue, type FormulaErrorCode } from '../formula';
+import { pyBytesRepr, pyFloatRepr, pyImagRepr, pyStrRepr } from './formula-py-repr';
 
 function showConstant(value: ConstantValue): string {
   switch (value.type) {
@@ -42,7 +33,8 @@ function show(value: unknown): string {
     return node.kind === 'u' ? `u${showConstant(node.value)}` : showConstant(node.value);
   }
   if (node.type === 'Name') return node.ctx === 'Load' ? node.id : `${node.id}:${node.ctx}`;
-  const fields = NODE_FIELDS[node.type].filter((field) => field !== 'ctx' && field !== 'kind');
+  // Object keys are in Python's `_fields` order: the parser builds every node that way.
+  const fields = Object.keys(node).filter((key) => !['type', 'ctx', 'kind'].includes(key));
   const record = node as unknown as Record<string, unknown>;
   return `${node.type}(${fields.map((field) => show(record[field])).join(', ')})`;
 }

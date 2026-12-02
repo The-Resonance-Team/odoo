@@ -1,0 +1,209 @@
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Client } from 'pg';
+import {
+  FIXTURE_SESSION_OPTIONS,
+  createEmptyMigrationFixture,
+  fixtureCleanupFailure,
+  getOwnedDetails,
+  getOwnedEndpoint,
+  stopMigrationFixture,
+} from './fixture';
+import type { FixtureGrant } from './fixture';
+import { MigrationOwnershipError, MigrationPreflightError } from './errors';
+import { fixtureUrl } from './fixture-deploy';
+import { dockerEnv, runPrisma } from './fixture-docker';
+import { EXPECTED_MIGRATIONS, assertStagedLegacyHistory, historyThrough } from './inventory';
+import { verifyOwnedEndpoint } from './ownership';
+
+const MIGRATIONS = new URL('../prisma/migrations/', import.meta.url);
+const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const BEFORE = '20261129020000_analytic_plan_parent';
+const AFTER = [
+  '20261129030000_typed_migration_evidence',
+  '20261129040000_wide_migration_keys',
+  '20261129050000_res_currency_identity',
+  '20261129060000_res_partner_identity',
+] as const;
+
+async function withCleanup(
+  work: () => Promise<void>,
+  cleanup: () => void | Promise<void>,
+  message: string,
+): Promise<void> {
+  try {
+    await work();
+  } catch (error) {
+    try {
+      await cleanup();
+    } catch (cleanupError) {
+      throw new AggregateError([error, cleanupError], message, {
+        cause: cleanupError,
+      });
+    }
+    throw error;
+  }
+  await cleanup();
+}
+
+async function deploy(grant: FixtureGrant, staged?: string): Promise<void> {
+  const details = getOwnedDetails(grant);
+  await verifyOwnedEndpoint(details);
+  const endpoint = getOwnedEndpoint(grant);
+  const result = runPrisma(
+    details.containerId,
+    [
+      'migrate',
+      'deploy',
+      ...(staged ? ['--config', join(PACKAGE_ROOT, 'prisma.legacy.config.ts')] : []),
+    ],
+    {
+      ...dockerEnv(),
+      DATABASE_URL: fixtureUrl(endpoint.database, endpoint.password),
+      SHADOW_DATABASE_URL: 'postgresql://stub:stub@127.0.0.1:1/stub_shadow',
+      ...(staged ? { LEGACY_MIGRATIONS_DIR: staged } : {}),
+    },
+    PACKAGE_ROOT,
+  );
+  if (result.status !== 0) {
+    throw new MigrationPreflightError('could not deploy migrations to the owned legacy fixture');
+  }
+}
+
+async function deployHistory(grant: FixtureGrant, history: readonly string[]): Promise<void> {
+  const details = getOwnedDetails(grant);
+  await verifyOwnedEndpoint(details);
+  const temp = mkdtempSync(join(details.socket.shared, 'legacy-'));
+  await withCleanup(
+    async () => {
+      const staged = join(temp, 'migrations');
+      mkdirSync(staged);
+      history.forEach((name) => {
+        const directory = join(staged, name);
+        mkdirSync(directory);
+        copyFileSync(
+          fileURLToPath(new URL(`${name}/migration.sql`, MIGRATIONS)),
+          join(directory, 'migration.sql'),
+        );
+      });
+      copyFileSync(
+        fileURLToPath(new URL('migration_lock.toml', MIGRATIONS)),
+        join(staged, 'migration_lock.toml'),
+      );
+      assertStagedLegacyHistory(staged);
+      await deploy(grant, join('/fixture', basename(temp), 'migrations'));
+    },
+    () => rmSync(temp, { recursive: true, force: true }),
+    `legacy migration staging and cleanup failed; directory ${temp}`,
+  );
+}
+
+/** Create only the fixed pre-evidence history and upgrade it on an owned fixture. */
+export async function createLegacyEvidenceFixture(): Promise<FixtureGrant> {
+  const history = historyThrough(BEFORE);
+  if (
+    EXPECTED_MIGRATIONS.length !== history.length + AFTER.length ||
+    AFTER.some((name, index) => EXPECTED_MIGRATIONS[history.length + index] !== name)
+  ) {
+    throw new Error('legacy fixture migration history changed');
+  }
+  const grant = await createEmptyMigrationFixture();
+  try {
+    await deployHistory(grant, history);
+    const details = getOwnedDetails(grant);
+    await verifyOwnedEndpoint(details);
+    const endpoint = getOwnedEndpoint(grant);
+    const client = new Client({
+      host: endpoint.host,
+      port: endpoint.port,
+      database: endpoint.database,
+      user: 'postgres',
+      password: endpoint.password,
+      options: FIXTURE_SESSION_OPTIONS,
+      ssl: false,
+      sslnegotiation: 'postgres',
+      client_encoding: 'UTF8',
+    });
+    await withCleanup(
+      async () => {
+        await client.connect();
+        const owned = await details.client.$queryRaw<
+          Array<{ db: string; addr: string | null; port: number | null }>
+        >`SELECT current_database() AS db, inet_server_addr()::text AS addr, inet_server_port() AS port`;
+        const actual = await client.query<{
+          db: string;
+          addr: string | null;
+          port: number | null;
+          schema: string;
+          read_only: string;
+        }>(
+          `SELECT current_database() AS db, inet_server_addr()::text AS addr, inet_server_port() AS port,
+                current_schema() AS schema, current_setting('transaction_read_only') AS read_only`,
+        );
+        if (
+          owned.length !== 1 ||
+          actual.rows.length !== 1 ||
+          owned[0]?.db !== actual.rows[0]?.db ||
+          owned[0]?.addr !== actual.rows[0]?.addr ||
+          owned[0]?.port !== actual.rows[0]?.port ||
+          actual.rows[0]?.schema !== 'public' ||
+          actual.rows[0]?.read_only !== 'off'
+        ) {
+          throw new MigrationOwnershipError('legacy fixture endpoint changed');
+        }
+        await verifyOwnedEndpoint(details);
+        await client.query(
+          `INSERT INTO "MigrationUnresolvedReference"
+         (source_installation, source_model, source_record_id, source_value, scope)
+         VALUES ($1, $2, $3, $4, $5)`,
+          [
+            'legacy-upgrade',
+            'account.analytic.plan',
+            'legacy-plan',
+            'legacy-value',
+            'legacy-upgrade-scope',
+          ],
+        );
+        await verifyOwnedEndpoint(details);
+        const checkpoint = await client.query<{ id: string }>(
+          `INSERT INTO "MigrationCheckpoint"
+         (source_installation, scope, batch_key, source_version, addon_profile,
+          script_version, content_hash, mapped_count)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+          [
+            'legacy-upgrade',
+            'legacy-upgrade-scope',
+            'legacy-upgrade-batch',
+            '20.0',
+            'base',
+            'tracer-1',
+            'synthetic',
+            1,
+          ],
+        );
+        const checkpointId = checkpoint.rows[0]?.id;
+        if (!checkpointId) throw new Error('legacy fixture checkpoint was not created');
+        await verifyOwnedEndpoint(details);
+        await client.query(
+          `INSERT INTO "MigrationCheckpointIdentity"
+         (checkpoint_id, source_installation, source_model, source_record_id)
+         VALUES ($1, $2, $3, $4)`,
+          [checkpointId, 'legacy-upgrade', 'account.analytic.plan', 'legacy-plan'],
+        );
+        await deploy(grant);
+      },
+      () => client.end(),
+      'legacy fixture setup and client disconnect failed',
+    );
+    return grant;
+  } catch (error) {
+    const { containerId, runLabel, socket } = getOwnedDetails(grant);
+    try {
+      await stopMigrationFixture(grant);
+    } catch (cleanupError) {
+      throw fixtureCleanupFailure(error, cleanupError, containerId, runLabel, socket.root);
+    }
+    throw error;
+  }
+}

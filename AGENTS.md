@@ -8,6 +8,16 @@ Issues are tracked in this repo's GitHub Issues (`The-Resonance-Team/odoo`) via 
 
 The five canonical triage labels are used as-is (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
 
+### Client migration skills (`skills/`)
+
+Distributable client/operator skills live under `<root>/skills/` (with multi-agent
+plugin manifests in `plugin.json`, `.claude-plugin/`, and `.cursor-plugin/`).
+Keep them strictly self-contained with zero references to internal repository
+files, PRs, or CI history, because users install them on client devices without
+cloning this repository. Internal slice tracking belongs in `docs/DIFF.md` and
+`docs/ANALYTIC-MIGRATION-PLAN.md`; update `skills/migrate-to-new-odoo-era/` only
+when client-facing migration contracts or safety rules change.
+
 ### Domain docs
 
 `GLOSSARY-MAP.md` links the project and database glossaries. System-wide
@@ -23,7 +33,9 @@ Before changing behavior, schema, APIs, or integrations, read `docs/DIFF.md`. Re
 
 ## Toolchain
 
-This is a Bun-native repo (`packageManager: bun@1.4.6-canary.1`): use `bun install`, `bun fmt`, `bun lint`, and `bun check`. Turborepo runs the workspace tasks. CI installs the canary channel via `setup-bun`'s `bun-version: canary`.
+This is a Bun-native repo (`packageManager: bun@1.4.6-canary.1`): use `bun install`, `bun fmt`, `bun lint`, and `bun check`. Turborepo runs the workspace tasks. Both CI workflows install Bun with the SHA-pinned `oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` action and `bun-version: canary`; that explicit action input governs CI, not `packageManager`. The canary channel is floating: a future upstream release changes the CI runtime without this repo's approval. The retired exact-asset installer and the team version-file guidance conflict is recorded in `docs/DIFF.md`.
+
+Pre-commit runs `lint-staged` (lint-fix only) → `bun fmt --staged` → `bun run lint` → `bun run lint:boundaries` → `bun check`. The full test suite stays in CI.
 
 Pre-commit runs `lint-staged` (lint-fix only) → `bun fmt --staged` → `bun run lint` → `bun run lint:boundaries` → `bun check`. The full test suite stays in CI.
 

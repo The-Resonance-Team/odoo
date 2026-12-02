@@ -55,20 +55,6 @@ jobs:
       (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
     runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
-    services:
-      postgres:
-        image: postgres:19
-        env:
-          POSTGRES_USER: odoo
-          POSTGRES_PASSWORD: odoo
-          POSTGRES_DB: odoo_test
-        ports:
-          - 5432/tcp
-        options: >-
-          --health-cmd "pg_isready -U odoo -d odoo_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
       TURBO_UI: '0'
       CI: 'true'
@@ -102,15 +88,6 @@ jobs:
         run: bun run lint:boundaries
       - name: Typecheck
         run: bun run check
-      - name: Apply migrations and check schema drift
-        working-directory: packages/pkg-db
-        env:
-          DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
-          SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
-        run: |
-          docker exec ${{ job.services.postgres.id }} createdb -U odoo odoo_shadow
-          bunx --bun prisma migrate deploy
-          bunx --bun prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code
       - name: Test (worker cap on self-hosted runner)
         run: bunx turbo run test --concurrency=1 -- --maxWorkers=2
       # The runner owns a disposable PG19 container and never publishes a port.
@@ -119,23 +96,28 @@ jobs:
       - name: Isolated schema gate
         working-directory: packages/pkg-db
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bash scripts/isolated-schema-gate.sh
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
+            bash scripts/isolated-schema-gate.sh
       # These two suites create and remove their own uniquely labeled PG19
       # fixtures; they do not use the schema runner or an ambient URL.
       - name: Owned migration fixture suites
         working-directory: packages/pkg-db
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun test --no-env-file --check ./tests/migration-catalog.integration.ts ./tests/legacy-public-upgrade.integration.ts
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
+            bun test --no-env-file --check ./tests/migration-catalog.integration.ts ./tests/legacy-public-upgrade.integration.ts
 
       - name: Test analytic-plan fixture integration
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun --filter @odoo/addon-analytic test:integration --max-concurrency=2
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
+            bun --filter @odoo/addon-analytic test:integration --max-concurrency=2
       - name: Test currency fixture integration
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun --no-env-file --filter @odoo/addon-base test:integration --no-env-file --check --max-concurrency=2
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
+            bun --no-env-file --filter @odoo/addon-base test:integration --no-env-file --check --max-concurrency=2
       - name: Test partner fixture integration
         run: |
-          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp"             bun --no-env-file --filter @odoo/addon-base test:partner --no-env-file --check --max-concurrency=2
+          env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="/tmp/odoo-ci-tmp" \
+            bun --no-env-file --filter @odoo/addon-base test:partner --no-env-file --check --max-concurrency=2
       - name: Rust format
         if: hashFiles('workers/**/Cargo.toml') != ''
         run: cargo fmt --all --check

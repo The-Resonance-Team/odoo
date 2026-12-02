@@ -1,17 +1,17 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Prisma } from '@prisma/client';
-import { testDatabaseUrl } from './test-database';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back test data');
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 async function catalog(tx: Prisma.TransactionClient) {
@@ -72,19 +72,23 @@ test('a template requires a unit and a source-compatible numeric base count', as
         baseUnitCount: '0.0000000001',
       };
       await expect(
-        tx.productTemplate.create({
-          data: {
-            ...data,
-            uom: { connect: { id: unit.id } },
-          },
-        }),
+        Promise.resolve(
+          tx.productTemplate.create({
+            data: {
+              ...data,
+              uom: { connect: { id: unit.id } },
+            },
+          }),
+        ),
       ).resolves.toMatchObject({
         baseUnitCount: { toString: expect.any(Function) },
       });
       await expect(
-        tx.productTemplate.create({
-          data: data as unknown as Prisma.ProductTemplateCreateInput,
-        }),
+        Promise.resolve(
+          tx.productTemplate.create({
+            data: data as unknown as Prisma.ProductTemplateCreateInput,
+          }),
+        ),
       ).rejects.toMatchObject({
         name: 'PrismaClientValidationError',
       });

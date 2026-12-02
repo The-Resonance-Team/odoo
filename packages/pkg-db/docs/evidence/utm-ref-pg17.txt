@@ -1,0 +1,213 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+         name          | latest_version 
+-----------------------+----------------
+ api_doc               | 20.0.1.0
+ auth_passkey          | 20.0.1.1
+ auth_signup           | 20.0.1.0
+ auth_totp             | 20.0.1.0
+ auth_totp_mail        | 20.0.1.0
+ base                  | 20.0.1.3
+ base_import           | 20.0.2.0
+ base_import_module    | 20.0.1.0
+ base_install_request  | 20.0.1.0
+ base_report_wkhtmltox | 20.0.1.0
+ base_setup            | 20.0.1.0
+ bus                   | 20.0.1.0
+ google_gmail          | 20.0.1.2
+ html_editor           | 20.0.1.0
+ iap                   | 20.0.1.1
+ iap_mail              | 20.0.1.0
+ mail                  | 20.0.1.19
+ mail_bot              | 20.0.1.2
+ microsoft_outlook     | 20.0.1.1
+ mysubscription        | 20.0.1.0
+ partner_autocomplete  | 20.0.1.1
+ phone_validation      | 20.0.2.1
+ privacy_lookup        | 20.0.1.0
+ rpc                   | 20.0.1.0
+ sales_team            | 20.0.1.1
+ sms                   | 20.0.3.0
+ utm                   | 20.0.1.2
+ web                   | 20.0.1.0
+ web_tour              | 20.0.1.0
+ web_unsplash          | 20.0.1.1
+(30 rows)
+
+=== REGISTRY FIELDS ===
+    model     |       name       |   ttype   | relation  | store | required | readonly 
+--------------+------------------+-----------+-----------+-------+----------+----------
+ utm.campaign | active           | boolean   |           | t     | f        | f
+ utm.campaign | color            | integer   |           | t     | f        | f
+ utm.campaign | create_date      | datetime  |           | t     | f        | t
+ utm.campaign | create_uid       | many2one  | res.users | t     | f        | t
+ utm.campaign | display_name     | char      |           | f     | f        | t
+ utm.campaign | id               | integer   |           | t     | f        | t
+ utm.campaign | is_auto_campaign | boolean   |           | t     | f        | f
+ utm.campaign | name             | char      |           | t     | t        | f
+ utm.campaign | stage_id         | many2one  | utm.stage | t     | t        | f
+ utm.campaign | tag_ids          | many2many | utm.tag   | t     | f        | f
+ utm.campaign | title            | char      |           | t     | t        | f
+ utm.campaign | user_id          | many2one  | res.users | t     | t        | f
+ utm.campaign | write_date       | datetime  |           | t     | f        | t
+ utm.campaign | write_uid        | many2one  | res.users | t     | f        | t
+ utm.medium   | active           | boolean   |           | t     | f        | f
+ utm.medium   | create_date      | datetime  |           | t     | f        | t
+ utm.medium   | create_uid       | many2one  | res.users | t     | f        | t
+ utm.medium   | display_name     | char      |           | f     | f        | t
+ utm.medium   | id               | integer   |           | t     | f        | t
+ utm.medium   | name             | char      |           | t     | t        | f
+ utm.medium   | write_date       | datetime  |           | t     | f        | t
+ utm.medium   | write_uid        | many2one  | res.users | t     | f        | t
+ utm.source   | create_date      | datetime  |           | t     | f        | t
+ utm.source   | create_uid       | many2one  | res.users | t     | f        | t
+ utm.source   | display_name     | char      |           | f     | f        | t
+ utm.source   | id               | integer   |           | t     | f        | t
+ utm.source   | name             | char      |           | t     | t        | f
+ utm.source   | write_date       | datetime  |           | t     | f        | t
+ utm.source   | write_uid        | many2one  | res.users | t     | f        | t
+ utm.stage    | create_date      | datetime  |           | t     | f        | t
+ utm.stage    | create_uid       | many2one  | res.users | t     | f        | t
+ utm.stage    | display_name     | char      |           | f     | f        | t
+ utm.stage    | id               | integer   |           | t     | f        | t
+ utm.stage    | name             | char      |           | t     | t        | f
+ utm.stage    | sequence         | integer   |           | t     | f        | f
+ utm.stage    | write_date       | datetime  |           | t     | f        | t
+ utm.stage    | write_uid        | many2one  | res.users | t     | f        | t
+ utm.tag      | color            | integer   |           | t     | f        | f
+ utm.tag      | create_date      | datetime  |           | t     | f        | t
+ utm.tag      | create_uid       | many2one  | res.users | t     | f        | t
+ utm.tag      | display_name     | char      |           | f     | f        | t
+ utm.tag      | id               | integer   |           | t     | f        | t
+ utm.tag      | name             | char      |           | t     | t        | f
+ utm.tag      | write_date       | datetime  |           | t     | f        | t
+ utm.tag      | write_uid        | many2one  | res.users | t     | f        | t
+(45 rows)
+
+=== COLUMNS ===
+  table_name  |   column_name    |          data_type          | is_nullable |              column_default              
+--------------+------------------+-----------------------------+-------------+------------------------------------------
+ utm_campaign | id               | integer                     | NO          | nextval('utm_campaign_id_seq'::regclass)
+ utm_campaign | user_id          | integer                     | NO          | 
+ utm_campaign | stage_id         | integer                     | NO          | 
+ utm_campaign | color            | integer                     | YES         | 
+ utm_campaign | create_uid       | integer                     | YES         | 
+ utm_campaign | write_uid        | integer                     | YES         | 
+ utm_campaign | name             | character varying           | NO          | 
+ utm_campaign | title            | jsonb                       | NO          | 
+ utm_campaign | active           | boolean                     | YES         | 
+ utm_campaign | is_auto_campaign | boolean                     | YES         | 
+ utm_campaign | create_date      | timestamp without time zone | YES         | 
+ utm_campaign | write_date       | timestamp without time zone | YES         | 
+ utm_medium   | id               | integer                     | NO          | nextval('utm_medium_id_seq'::regclass)
+ utm_medium   | create_uid       | integer                     | YES         | 
+ utm_medium   | write_uid        | integer                     | YES         | 
+ utm_medium   | name             | character varying           | NO          | 
+ utm_medium   | active           | boolean                     | YES         | 
+ utm_medium   | create_date      | timestamp without time zone | YES         | 
+ utm_medium   | write_date       | timestamp without time zone | YES         | 
+ utm_source   | id               | integer                     | NO          | nextval('utm_source_id_seq'::regclass)
+ utm_source   | create_uid       | integer                     | YES         | 
+ utm_source   | write_uid        | integer                     | YES         | 
+ utm_source   | name             | character varying           | NO          | 
+ utm_source   | create_date      | timestamp without time zone | YES         | 
+ utm_source   | write_date       | timestamp without time zone | YES         | 
+ utm_stage    | id               | integer                     | NO          | nextval('utm_stage_id_seq'::regclass)
+ utm_stage    | sequence         | integer                     | YES         | 
+ utm_stage    | create_uid       | integer                     | YES         | 
+ utm_stage    | write_uid        | integer                     | YES         | 
+ utm_stage    | name             | jsonb                       | NO          | 
+ utm_stage    | create_date      | timestamp without time zone | YES         | 
+ utm_stage    | write_date       | timestamp without time zone | YES         | 
+ utm_tag      | id               | integer                     | NO          | nextval('utm_tag_id_seq'::regclass)
+ utm_tag      | color            | integer                     | YES         | 
+ utm_tag      | create_uid       | integer                     | YES         | 
+ utm_tag      | write_uid        | integer                     | YES         | 
+ utm_tag      | name             | jsonb                       | NO          | 
+ utm_tag      | create_date      | timestamp without time zone | YES         | 
+ utm_tag      | write_date       | timestamp without time zone | YES         | 
+ utm_tag_rel  | tag_id           | integer                     | NO          | 
+ utm_tag_rel  | campaign_id      | integer                     | NO          | 
+(41 rows)
+
+=== CONSTRAINTS ===
+  table_name  |           conname            |                              definition                              
+--------------+------------------------------+----------------------------------------------------------------------
+ utm_campaign | utm_campaign_create_uid_fkey | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_campaign | utm_campaign_pkey            | PRIMARY KEY (id)
+ utm_campaign | utm_campaign_stage_id_fkey   | FOREIGN KEY (stage_id) REFERENCES utm_stage(id) ON DELETE RESTRICT
+ utm_campaign | utm_campaign_unique_name     | UNIQUE (name)
+ utm_campaign | utm_campaign_user_id_fkey    | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE RESTRICT
+ utm_campaign | utm_campaign_write_uid_fkey  | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_tag_rel  | utm_tag_rel_campaign_id_fkey | FOREIGN KEY (campaign_id) REFERENCES utm_tag(id) ON DELETE CASCADE
+ utm_tag_rel  | utm_tag_rel_pkey             | PRIMARY KEY (tag_id, campaign_id)
+ utm_tag_rel  | utm_tag_rel_tag_id_fkey      | FOREIGN KEY (tag_id) REFERENCES utm_campaign(id) ON DELETE CASCADE
+ utm_medium   | utm_medium_create_uid_fkey   | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_medium   | utm_medium_pkey              | PRIMARY KEY (id)
+ utm_medium   | utm_medium_unique_name       | UNIQUE (name)
+ utm_medium   | utm_medium_write_uid_fkey    | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_source   | utm_source_create_uid_fkey   | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_source   | utm_source_pkey              | PRIMARY KEY (id)
+ utm_source   | utm_source_unique_name       | UNIQUE (name)
+ utm_source   | utm_source_write_uid_fkey    | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_stage    | utm_stage_create_uid_fkey    | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_stage    | utm_stage_pkey               | PRIMARY KEY (id)
+ utm_stage    | utm_stage_write_uid_fkey     | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_tag      | utm_tag_create_uid_fkey      | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ utm_tag      | utm_tag_name_uniq            | UNIQUE (name)
+ utm_tag      | utm_tag_pkey                 | PRIMARY KEY (id)
+ utm_tag      | utm_tag_write_uid_fkey       | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+(24 rows)
+
+=== INDEXES ===
+  tablename   |             indexname              |                                                indexdef                                                 
+--------------+------------------------------------+---------------------------------------------------------------------------------------------------------
+ utm_campaign | utm_campaign_pkey                  | CREATE UNIQUE INDEX utm_campaign_pkey ON public.utm_campaign USING btree (id)
+ utm_campaign | utm_campaign_unique_name           | CREATE UNIQUE INDEX utm_campaign_unique_name ON public.utm_campaign USING btree (name)
+ utm_medium   | utm_medium_pkey                    | CREATE UNIQUE INDEX utm_medium_pkey ON public.utm_medium USING btree (id)
+ utm_medium   | utm_medium_unique_name             | CREATE UNIQUE INDEX utm_medium_unique_name ON public.utm_medium USING btree (name)
+ utm_source   | utm_source_pkey                    | CREATE UNIQUE INDEX utm_source_pkey ON public.utm_source USING btree (id)
+ utm_source   | utm_source_unique_name             | CREATE UNIQUE INDEX utm_source_unique_name ON public.utm_source USING btree (name)
+ utm_stage    | utm_stage_pkey                     | CREATE UNIQUE INDEX utm_stage_pkey ON public.utm_stage USING btree (id)
+ utm_tag      | utm_tag_name_uniq                  | CREATE UNIQUE INDEX utm_tag_name_uniq ON public.utm_tag USING btree (name)
+ utm_tag      | utm_tag_pkey                       | CREATE UNIQUE INDEX utm_tag_pkey ON public.utm_tag USING btree (id)
+ utm_tag_rel  | utm_tag_rel_campaign_id_tag_id_idx | CREATE INDEX utm_tag_rel_campaign_id_tag_id_idx ON public.utm_tag_rel USING btree (campaign_id, tag_id)
+ utm_tag_rel  | utm_tag_rel_pkey                   | CREATE UNIQUE INDEX utm_tag_rel_pkey ON public.utm_tag_rel USING btree (tag_id, campaign_id)
+(11 rows)
+
+=== FOREIGN KEYS ===
+  table_name  | column_name | foreign_table_name | foreign_column_name | delete_rule 
+--------------+-------------+--------------------+---------------------+-------------
+ utm_campaign | create_uid  | res_users          | id                  | SET NULL
+ utm_campaign | stage_id    | utm_stage          | id                  | RESTRICT
+ utm_campaign | user_id     | res_users          | id                  | RESTRICT
+ utm_campaign | write_uid   | res_users          | id                  | SET NULL
+ utm_medium   | create_uid  | res_users          | id                  | SET NULL
+ utm_medium   | write_uid   | res_users          | id                  | SET NULL
+ utm_source   | create_uid  | res_users          | id                  | SET NULL
+ utm_source   | write_uid   | res_users          | id                  | SET NULL
+ utm_stage    | create_uid  | res_users          | id                  | SET NULL
+ utm_stage    | write_uid   | res_users          | id                  | SET NULL
+ utm_tag      | create_uid  | res_users          | id                  | SET NULL
+ utm_tag      | write_uid   | res_users          | id                  | SET NULL
+ utm_tag_rel  | campaign_id | utm_tag            | id                  | CASCADE
+ utm_tag_rel  | tag_id      | utm_campaign       | id                  | CASCADE
+(14 rows)
+
+=== RES_USERS SALE_TEAM_ID FK (physical) ===
+           conname           |                              definition                               
+-----------------------------+-----------------------------------------------------------------------
+ res_users_sale_team_id_fkey | FOREIGN KEY (sale_team_id) REFERENCES crm_team(id) ON DELETE SET NULL
+(1 row)
+
+=== COUNTS ===
+ count 
+-------
+   237
+(1 row)
+
+ count 
+-------
+  2250
+(1 row)
+

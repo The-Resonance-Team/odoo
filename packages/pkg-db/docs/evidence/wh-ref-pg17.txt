@@ -1,0 +1,170 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+           name            
+---------------------------
+ api_doc
+ auth_passkey
+ auth_passkey_portal
+ auth_signup
+ auth_totp
+ auth_totp_mail
+ auth_totp_portal
+ barcodes
+ barcodes_gs1_nomenclature
+ base
+ base_address_extended
+ base_import
+ base_import_module
+ base_install_request
+ base_report_wkhtmltox
+ base_setup
+ bus
+ digest
+ google_gmail
+ html_editor
+ http_routing
+ iap
+ iap_mail
+ mail
+ mail_bot
+ microsoft_outlook
+ mysubscription
+ partner_autocomplete
+ phone_validation
+ portal
+ portal_discuss
+ privacy_lookup
+ product
+ resource
+ resource_mail
+ rpc
+ sms
+ stock
+ stock_sms
+ uom
+ web
+ web_tour
+ web_unsplash
+(43 rows)
+
+=== COLUMNS ===
+       table_name       |      column_name       |          data_type          | is_nullable |                   column_default                   
+------------------------+------------------------+-----------------------------+-------------+----------------------------------------------------
+ stock_location         | warehouse_id           | integer                     | YES         | 
+ stock_location         | storage_category_id    | integer                     | YES         | 
+ stock_storage_category | id                     | integer                     | NO          | nextval('stock_storage_category_id_seq'::regclass)
+ stock_storage_category | company_id             | integer                     | YES         | 
+ stock_storage_category | create_uid             | integer                     | YES         | 
+ stock_storage_category | write_uid              | integer                     | YES         | 
+ stock_storage_category | name                   | character varying           | NO          | 
+ stock_storage_category | allow_new_product      | character varying           | NO          | 
+ stock_storage_category | max_weight             | numeric                     | YES         | 
+ stock_storage_category | create_date            | timestamp without time zone | YES         | 
+ stock_storage_category | write_date             | timestamp without time zone | YES         | 
+ stock_warehouse        | id                     | integer                     | NO          | nextval('stock_warehouse_id_seq'::regclass)
+ stock_warehouse        | company_id             | integer                     | NO          | 
+ stock_warehouse        | partner_id             | integer                     | YES         | 
+ stock_warehouse        | view_location_id       | integer                     | NO          | 
+ stock_warehouse        | lot_stock_id           | integer                     | NO          | 
+ stock_warehouse        | wh_input_stock_loc_id  | integer                     | YES         | 
+ stock_warehouse        | wh_qc_stock_loc_id     | integer                     | YES         | 
+ stock_warehouse        | wh_output_stock_loc_id | integer                     | YES         | 
+ stock_warehouse        | wh_pack_stock_loc_id   | integer                     | YES         | 
+ stock_warehouse        | mto_pull_id            | integer                     | YES         | 
+ stock_warehouse        | pick_type_id           | integer                     | YES         | 
+ stock_warehouse        | pack_type_id           | integer                     | YES         | 
+ stock_warehouse        | out_type_id            | integer                     | YES         | 
+ stock_warehouse        | in_type_id             | integer                     | YES         | 
+ stock_warehouse        | int_type_id            | integer                     | YES         | 
+ stock_warehouse        | qc_type_id             | integer                     | YES         | 
+ stock_warehouse        | store_type_id          | integer                     | YES         | 
+ stock_warehouse        | xdock_type_id          | integer                     | YES         | 
+ stock_warehouse        | reception_route_id     | integer                     | YES         | 
+ stock_warehouse        | delivery_route_id      | integer                     | YES         | 
+ stock_warehouse        | sequence               | integer                     | YES         | 
+ stock_warehouse        | create_uid             | integer                     | YES         | 
+ stock_warehouse        | write_uid              | integer                     | YES         | 
+ stock_warehouse        | name                   | character varying           | NO          | 
+ stock_warehouse        | code                   | character varying           | NO          | 
+ stock_warehouse        | reception_steps        | character varying           | NO          | 
+ stock_warehouse        | delivery_steps         | character varying           | NO          | 
+ stock_warehouse        | active                 | boolean                     | YES         | 
+ stock_warehouse        | create_date            | timestamp without time zone | YES         | 
+ stock_warehouse        | write_date             | timestamp without time zone | YES         | 
+(41 rows)
+
+=== CONSTRAINTS ===
+       table_name       |                   conname                   |                                      definition                                       
+------------------------+---------------------------------------------+---------------------------------------------------------------------------------------
+ stock_warehouse        | stock_warehouse_company_id_fkey             | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE RESTRICT
+ stock_warehouse        | stock_warehouse_create_uid_fkey             | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_delivery_route_id_fkey      | FOREIGN KEY (delivery_route_id) REFERENCES stock_route(id) ON DELETE RESTRICT
+ stock_warehouse        | stock_warehouse_in_type_id_fkey             | FOREIGN KEY (in_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_int_type_id_fkey            | FOREIGN KEY (int_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_lot_stock_id_fkey           | FOREIGN KEY (lot_stock_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_warehouse        | stock_warehouse_mto_pull_id_fkey            | FOREIGN KEY (mto_pull_id) REFERENCES stock_rule(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_out_type_id_fkey            | FOREIGN KEY (out_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_pack_type_id_fkey           | FOREIGN KEY (pack_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_partner_id_fkey             | FOREIGN KEY (partner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_pick_type_id_fkey           | FOREIGN KEY (pick_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_pkey                        | PRIMARY KEY (id)
+ stock_warehouse        | stock_warehouse_qc_type_id_fkey             | FOREIGN KEY (qc_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_reception_route_id_fkey     | FOREIGN KEY (reception_route_id) REFERENCES stock_route(id) ON DELETE RESTRICT
+ stock_warehouse        | stock_warehouse_store_type_id_fkey          | FOREIGN KEY (store_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_view_location_id_fkey       | FOREIGN KEY (view_location_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_warehouse        | stock_warehouse_warehouse_code_uniq         | UNIQUE (code, company_id)
+ stock_warehouse        | stock_warehouse_warehouse_name_uniq         | UNIQUE (name, company_id)
+ stock_warehouse        | stock_warehouse_wh_input_stock_loc_id_fkey  | FOREIGN KEY (wh_input_stock_loc_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_wh_output_stock_loc_id_fkey | FOREIGN KEY (wh_output_stock_loc_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_wh_pack_stock_loc_id_fkey   | FOREIGN KEY (wh_pack_stock_loc_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_wh_qc_stock_loc_id_fkey     | FOREIGN KEY (wh_qc_stock_loc_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_write_uid_fkey              | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_warehouse        | stock_warehouse_xdock_type_id_fkey          | FOREIGN KEY (xdock_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_storage_category | stock_storage_category_company_id_fkey      | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_storage_category | stock_storage_category_create_uid_fkey      | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_storage_category | stock_storage_category_pkey                 | PRIMARY KEY (id)
+ stock_storage_category | stock_storage_category_positive_max_weight  | CHECK ((max_weight >= (0)::numeric))
+ stock_storage_category | stock_storage_category_write_uid_fkey       | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+(29 rows)
+
+=== INDEXES ===
+       tablename        |                indexname                |                                                     indexdef                                                     
+------------------------+-----------------------------------------+------------------------------------------------------------------------------------------------------------------
+ stock_storage_category | stock_storage_category_pkey             | CREATE UNIQUE INDEX stock_storage_category_pkey ON public.stock_storage_category USING btree (id)
+ stock_warehouse        | stock_warehouse__view_location_id_index | CREATE INDEX stock_warehouse__view_location_id_index ON public.stock_warehouse USING btree (view_location_id)
+ stock_warehouse        | stock_warehouse_pkey                    | CREATE UNIQUE INDEX stock_warehouse_pkey ON public.stock_warehouse USING btree (id)
+ stock_warehouse        | stock_warehouse_warehouse_code_uniq     | CREATE UNIQUE INDEX stock_warehouse_warehouse_code_uniq ON public.stock_warehouse USING btree (code, company_id)
+ stock_warehouse        | stock_warehouse_warehouse_name_uniq     | CREATE UNIQUE INDEX stock_warehouse_warehouse_name_uniq ON public.stock_warehouse USING btree (name, company_id)
+(5 rows)
+
+=== FOREIGN KEYS ===
+       table_name       |      column_name       |   foreign_table_name   | delete_rule 
+------------------------+------------------------+------------------------+-------------
+ stock_location         | storage_category_id    | stock_storage_category | SET NULL
+ stock_location         | warehouse_id           | stock_warehouse        | SET NULL
+ stock_storage_category | company_id             | res_company            | SET NULL
+ stock_storage_category | create_uid             | res_users              | SET NULL
+ stock_storage_category | write_uid              | res_users              | SET NULL
+ stock_warehouse        | company_id             | res_company            | RESTRICT
+ stock_warehouse        | create_uid             | res_users              | SET NULL
+ stock_warehouse        | delivery_route_id      | stock_route            | RESTRICT
+ stock_warehouse        | in_type_id             | stock_picking_type     | SET NULL
+ stock_warehouse        | int_type_id            | stock_picking_type     | SET NULL
+ stock_warehouse        | lot_stock_id           | stock_location         | RESTRICT
+ stock_warehouse        | mto_pull_id            | stock_rule             | SET NULL
+ stock_warehouse        | out_type_id            | stock_picking_type     | SET NULL
+ stock_warehouse        | pack_type_id           | stock_picking_type     | SET NULL
+ stock_warehouse        | partner_id             | res_partner            | SET NULL
+ stock_warehouse        | pick_type_id           | stock_picking_type     | SET NULL
+ stock_warehouse        | qc_type_id             | stock_picking_type     | SET NULL
+ stock_warehouse        | reception_route_id     | stock_route            | RESTRICT
+ stock_warehouse        | store_type_id          | stock_picking_type     | SET NULL
+ stock_warehouse        | view_location_id       | stock_location         | RESTRICT
+ stock_warehouse        | wh_input_stock_loc_id  | stock_location         | SET NULL
+ stock_warehouse        | wh_output_stock_loc_id | stock_location         | SET NULL
+ stock_warehouse        | wh_pack_stock_loc_id   | stock_location         | SET NULL
+ stock_warehouse        | wh_qc_stock_loc_id     | stock_location         | SET NULL
+ stock_warehouse        | write_uid              | res_users              | SET NULL
+ stock_warehouse        | xdock_type_id          | stock_picking_type     | SET NULL
+(26 rows)
+

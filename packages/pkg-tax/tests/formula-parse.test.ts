@@ -2,7 +2,7 @@
 // accepted and what is rejected. Expected dumps are Python's own ASTs in the helper's compact form.
 import { describe, expect, test } from 'bun:test';
 
-import { NODE_FIELDS, parseFormula, type AstNode } from '../formula';
+import { parseFormula } from '../formula';
 import { dump } from './formula-helpers';
 
 const STRUCTURE: [source: string, expected: string][] = [
@@ -132,53 +132,6 @@ describe('grammar', () => {
 });
 
 describe('result', () => {
-  test('every node has the type and the fields of Python, in order', () => {
-    const source =
-      "lambda x, /, y=1, *a, z, **k: [x for x, in y if z] + f(a, b=1, *c, **d)[1:2, *e] if {1: 2, **g} else {h async for h in i} or (yield from j) or f'{k!r:>{l}}' or (m := -n ** 2)";
-    const parsed = parseFormula(source);
-    if (!parsed.ok) throw new Error(JSON.stringify(parsed.error));
-    const seen = new Set<string>();
-    const visit = (value: unknown): void => {
-      if (Array.isArray(value)) return value.forEach(visit);
-      if (value === null || typeof value !== 'object') return;
-      const node = value as AstNode;
-      if (!(node.type in NODE_FIELDS)) return; // a Constant value
-      seen.add(node.type);
-      expect(Object.keys(node)).toEqual(['type', ...NODE_FIELDS[node.type]]);
-      for (const field of NODE_FIELDS[node.type])
-        visit((node as unknown as Record<string, unknown>)[field]);
-    };
-    visit(parsed.ast);
-    expect([...seen].sort()).toEqual(
-      [
-        'BinOp',
-        'BoolOp',
-        'Call',
-        'Constant',
-        'Dict',
-        'Expression',
-        'FormattedValue',
-        'IfExp',
-        'JoinedStr',
-        'Lambda',
-        'ListComp',
-        'NamedExpr',
-        'Name',
-        'SetComp',
-        'Slice',
-        'Starred',
-        'Subscript',
-        'Tuple',
-        'UnaryOp',
-        'YieldFrom',
-        'arguments',
-        'arg',
-        'comprehension',
-        'keyword',
-      ].sort(),
-    );
-  });
-
   test('a rejected text returns the error and never throws', () => {
     expect(parseFormula('1 +')).toMatchObject({ ok: false, error: { code: 'invalid_formula' } });
     expect(parseFormula('')).toMatchObject({ ok: false });

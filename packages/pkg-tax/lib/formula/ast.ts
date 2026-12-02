@@ -248,39 +248,3 @@ export interface Expression {
 }
 
 export type AstNode = Expr | Expression | Comprehension | Keyword | Arg | Arguments;
-
-/** Fields of every node type in Python's `_fields` order (what `generic_visit` iterates). */
-export const NODE_FIELDS: Record<AstNode['type'], readonly string[]> = {
-  Expression: ['body'],
-  BoolOp: ['op', 'values'],
-  NamedExpr: ['target', 'value'],
-  BinOp: ['left', 'op', 'right'],
-  UnaryOp: ['op', 'operand'],
-  Lambda: ['args', 'body'],
-  IfExp: ['test', 'body', 'orelse'],
-  Dict: ['keys', 'values'],
-  Set: ['elts'],
-  ListComp: ['elt', 'generators'],
-  SetComp: ['elt', 'generators'],
-  DictComp: ['key', 'value', 'generators'],
-  GeneratorExp: ['elt', 'generators'],
-  Await: ['value'],
-  Yield: ['value'],
-  YieldFrom: ['value'],
-  Compare: ['left', 'ops', 'comparators'],
-  Call: ['func', 'args', 'keywords'],
-  FormattedValue: ['value', 'conversion', 'format_spec'],
-  JoinedStr: ['values'],
-  Constant: ['value', 'kind'],
-  Attribute: ['value', 'attr', 'ctx'],
-  Subscript: ['value', 'slice', 'ctx'],
-  Starred: ['value', 'ctx'],
-  Name: ['id', 'ctx'],
-  List: ['elts', 'ctx'],
-  Tuple: ['elts', 'ctx'],
-  Slice: ['lower', 'upper', 'step'],
-  comprehension: ['target', 'iter', 'ifs', 'is_async'],
-  keyword: ['arg', 'value'],
-  arg: ['arg'],
-  arguments: ['posonlyargs', 'args', 'vararg', 'kwonlyargs', 'kw_defaults', 'kwarg', 'defaults'],
-};

@@ -13,8 +13,6 @@ import { parseEvalSource } from './lib/formula/parser';
 
 export type { FormulaError, FormulaErrorCode, FormulaErrorParams } from './lib/formula/errors';
 export { FormulaEvaluationError } from './lib/formula/errors';
-export { pyBytesRepr, pyFloatRepr, pyImagRepr, pyStrRepr } from './lib/formula/py-repr';
-export { NODE_FIELDS } from './lib/formula/ast';
 export type * from './lib/formula/ast';
 
 export type ParseResult = { ok: true; ast: Expression } | { ok: false; error: FormulaError };

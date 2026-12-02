@@ -337,9 +337,56 @@ while len(cases) < meta['cases']:  # noqa: F821
         document_tax_mode=rng.choice([None, None, INC, EXC]), special_mode=rng.choice([False, False, 'total_excluded', 'total_included']),
         product_values=gen_product(), uom_values=gen_uom()))
 
+# Follow-up cases of the #72 review, appended after the random ones so that no earlier case changes (the random
+# stream is only consumed here after it was last used): the defaults of a missing product (`product and
+# product[field] or default`: the int 0 of an integer field, the float 0.0 of a float or monetary one) and
+# `min`/`max` of one dict (Python iterates the keys: the smallest or largest field name, or `ValueError` when the
+# dict is empty).
+FOLLOW_UP_FORMULAS = [
+    ('product.color', None, None), ('product.color + 1', None, None), ('product.color * 2.5', None, None),
+    ('product.sequence - 1', None, None), ('product.color / 4', None, None), ('product.color and 5', None, None),
+    ('product.color or 7', None, None), ('product.color or product.volume', None, None),
+    ('product.volume', None, None), ('product.volume and 5', None, None), ('product.volume or 7', None, None),
+    ('product.color + product.volume', None, None), ('max(product.color, 1)', None, None),
+    ('max(product.color, product.volume)', None, None), ('min(product.color, -1.5)', None, None),
+    ('uom.relative_factor', None, None), ('uom.relative_factor + 1', None, None), ('uom.factor * 2', None, None),
+    ('uom.relative_factor and 5', None, None), ('product.color * uom.relative_factor', None, None),
+    ('product.color', {'color': 0}, None), ('product.volume and 5', {'volume': 0.0}, None),
+    ('min(product)', None, None), ('max(product) or 7', None, None), ('min(uom)', None, None),
+    ('min(product) and 5', {'volume': 1.0}, None),
+    ('product.volume and min(product)', {'volume': 3.0}, None),
+    ('product.volume and product.weight and max(product)', {'volume': 3.0, 'weight': 4.0}, None),
+    ('product.volume and min(product) + 1', {'volume': 3.0}, None),
+    ('product.volume and -min(product)', {'volume': 3.0}, None),
+    ('product.volume and min(product) < 1', {'volume': 3.0}, None),
+    ('min(product) < product.volume', {'volume': 3.0}, None),
+    ('product.volume * 0 + product.weight * 0 + (min(product) < max(product))', {'volume': 3.0, 'weight': 4.0}, None),
+    ('product.volume * 0 + product.weight * 0 + (min(product) <= max(product))', {'volume': 3.0, 'weight': 4.0}, None),
+    ('product.volume * 0 + product.weight * 0 + (min(product) > max(product))', {'volume': 3.0, 'weight': 4.0}, None),
+    ('product.volume * 0 + product.weight * 0 + (max(product) >= min(product))', {'volume': 3.0, 'weight': 4.0}, None),
+    ('product.volume * 0 + (min(product) < max(product))', {'volume': 3.0}, None),
+    ('product.volume * 0 + (min(product) <= max(product))', {'volume': 3.0}, None),
+    ('product.volume * 0 + (min(min(product)) < max(max(product)))', {'volume': 3.0}, None),
+    ('product.volume * 0 + product.weight * 0 + uom.relative_factor * 0 + (min(min(product), max(product)) < max(uom))',
+     {'volume': 3.0, 'weight': 4.0}, {'relative_factor': 2.0}),
+    ('product.volume * 0 + (min(min(product), 1) < 2)', {'volume': 3.0}, None),
+    ('product.volume and min(min(product)) and 3', {'volume': 3.0}, None),
+    ('product.volume and (min(product) and 0.5)', {'volume': 3.0}, None),
+    ('product.volume * 0 + 1 and (min(product) or 7)', {'volume': 3.0}, None),
+    ('product.volume and uom.relative_factor and min(product, uom)', {'volume': 3.0}, {'relative_factor': 2.0}),
+    ('product.volume and min(product, product)', {'volume': 3.0}, None),
+    ('product.volume and min(product, 1)', {'volume': 3.0}, None),
+    ('uom.relative_factor and min(uom)', None, {'relative_factor': 2.0}),
+    ('uom.relative_factor and min(uom) and 5', None, {'relative_factor': 2.0}),
+]
+for formula, product_values, uom_values in FOLLOW_UP_FORMULAS:
+    n = len(cases)
+    cases.append(run_case(f'formula-eval-{n:03d}', 'follow-up', [spec_of('code', 1, None, True, False, formula)],
+                          rng.choice(PRICES), rng.choice(QUANTITIES), product_values=product_values, uom_values=uom_values))
+
 write_doc('formula-eval', GENERATOR, cases, {
     'version': 8, 'kind': 'formula-eval',
     'call': 'the body of account.tax.compute_all (account/models/account_tax.py:4930-4985) with product_uom_id, on taxes created '
             'with amount_type code; account.tax.compute_all itself when the case has no unit of measure',
-    'rng': {'name': 'random.Random(seed)', 'pinnedCases': len(PINNED_FORMULAS) + 16},
+    'rng': {'name': 'random.Random(seed)', 'pinnedCases': len(PINNED_FORMULAS) + 16, 'followUpCases': len(FOLLOW_UP_FORMULAS)},
 })

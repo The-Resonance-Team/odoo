@@ -49,13 +49,21 @@ export type ParseResult = { ok: true; ast: Expression } | { ok: false; error: Fo
 /**
  * `ast.parse(text, mode="eval")`: the text is parsed as is (no strip, as in Odoo's `check_formula`).
  * Never throws for bad input: a SyntaxError or ValueError of Python is `invalid_formula`, and a
- * `\N{NAME}` string escape, which pkg-tax cannot resolve, is `unsupported_escape`.
+ * `\N{NAME}` string escape, which pkg-tax cannot resolve, is `unsupported_escape`. This parse has no
+ * recursion bound (the limits of `checkFormula` come first elsewhere): an input nested so deeply that the
+ * JavaScript stack overflows is `invalid_formula` too (CPython raises `RecursionError` or `MemoryError`).
  */
 export function parseFormula(text: string): ParseResult {
   try {
     return { ok: true, ast: parseEvalSource(text) };
   } catch (error) {
     if (error instanceof FormulaFailure) return { ok: false, error: error.error };
+    if (error instanceof RangeError && /call stack/i.test(error.message)) {
+      return {
+        ok: false,
+        error: { code: 'invalid_formula', params: { reason: 'too deeply nested' } },
+      };
+    }
     throw error;
   }
 }

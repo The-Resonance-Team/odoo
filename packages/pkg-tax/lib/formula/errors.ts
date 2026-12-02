@@ -19,6 +19,7 @@ export type FormulaErrorCode =
   | 'nesting_too_deep'
   | 'evaluation_timeout'
   | 'type_error'
+  | 'value_error'
   | 'key_error'
   | 'overflow_error'
   | 'unsupported_field_type';

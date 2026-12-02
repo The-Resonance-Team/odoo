@@ -24,6 +24,8 @@ export function show(value: PyValue): string {
       return value.v ? 'bool:True' : 'bool:False';
     case 'none':
       return 'None';
+    case 'str':
+      return `str:${value.v}`;
     case 'dict':
       return `dict:${value.entries.size}`;
   }

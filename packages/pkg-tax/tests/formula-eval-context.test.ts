@@ -41,9 +41,21 @@ describe('product and uom maps', () => {
     expect(run("uom['relative_factor'] / 2 + uom.relative_factor", context)).toBe('float:63.0');
   });
 
-  test('no product: every field read is the float default 0.0', () => {
-    expect(run("product['volume'] + 1")).toBe('float:1.0');
-    expect(run("uom['relative_factor']")).toBe('float:0.0');
+  test('no product: the typed fields give their default, the int 0 or the float 0.0', () => {
+    const none: FormulaContext = {
+      ...CONTEXT,
+      product: { color: { type: 'integer', value: null }, volume: { type: 'float', value: null } },
+      uom: { relative_factor: { type: 'float', value: null } },
+    };
+    expect(run('product.color', none)).toBe('int:0');
+    expect(run('product.color + 1', none)).toBe('int:1');
+    expect(run('product.volume + 1', none)).toBe('float:1.0');
+    expect(run('uom.relative_factor', none)).toBe('float:0.0');
+  });
+
+  test('no map at all does not guess a type: a field read is key_error', () => {
+    expect(run("product['volume'] + 1")).toBe('error:key_error');
+    expect(run("uom['relative_factor']")).toBe('error:key_error');
   });
 
   test('a key the map does not have is key_error, also on the prototype names', () => {

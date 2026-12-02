@@ -8,6 +8,9 @@ An independent rewrite of Odoo Server 20.0. The domain language below is kept se
 A unit of Odoo functionality that groups data models, interface definitions, access rules, and scheduled jobs, and can be enabled or disabled independently.
 _Avoid_: module, app
 
+**Tenant**:
+One customer deployment with its own isolated data. A tenant can contain several companies.
+
 **[Odoo difference](docs/DIFF.md)**:
 An observed or explicitly planned difference between the rewrite and Odoo 20.
 

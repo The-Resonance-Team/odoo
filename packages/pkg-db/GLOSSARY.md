@@ -36,3 +36,15 @@ affected scope blocked without marking blocked items complete in a checkpoint.
 **Cutover**:
 The final switchover from a write-frozen **Source installation** to a verified
 rewrite database.
+
+**Core table**:
+A table defined by the base schema rather than by an addon.
+
+**Sidecar table**:
+A table owned by an addon that adds fields to one record of a core table, with at
+most one sidecar row per core row.
+
+**Addon tier**:
+A declared integer rank of an addon. An addon's tier is higher than the tier of
+every addon it depends on, and it sets the order in which addon schema changes
+apply.

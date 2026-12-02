@@ -1,17 +1,17 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { testDatabaseUrl } from './test-database';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 import { language, user } from './ui-test-helpers';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back menu/filter/export metadata');
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 test('menu, saved-filter and export metadata retain inert references and canonical relations', async () => {

@@ -4,10 +4,45 @@ This is the living ledger of known and intended differences between the rewrite 
 
 The physical schema and behavior inventory is **not yet complete**. The source manifest classification and remaining base tables are in `packages/pkg-db/docs/community-schema-scope.md`. The original snapshot covers a base installation; the separate profile in `packages/pkg-db/docs/odoo-reference-core.md` covers selected accounting, sales, and stock addons. Neither covers all Community addons or customer customizations. `packages/pkg-db/docs/SCHEMA-INVENTORY.md` describes the original snapshot at capture time; its notes about the rewrite's setup and CI may be stale. The source checkout referred to below is `odoo-old/`, a sibling of this repository.
 
-The historical snapshot artifacts contain sensitive data and are not included
-in the public PR. Claims based on them cannot be independently reproduced from
-the PR alone. The [contract map](CONTRACT-MAP.md) lists external boundaries and
-their current disposition; it does not establish behavioral parity.
+The historical `schema/snapshots/**` artifacts contain sensitive data and are
+not included in the public PR. Claims based only on them stay **reported and
+unverified**. Their reproduction path is a fresh isolated Odoo 20 profile on
+PostgreSQL 17 with the pinned source commit, followed by read-only catalog
+queries and, if needed, introspection into a disposable project. No existing
+database or snapshot may be used. See
+`packages/pkg-db/docs/evidence/README.md`.
+
+Sanitized metadata captures and synthetic oracle output are published in
+`packages/pkg-db/docs/evidence/`. Their checksums and reproduction results are
+in that directory. The [contract map](CONTRACT-MAP.md) lists external
+boundaries and their current disposition; it does not establish behavioral
+parity. Test-pass counts cited in this ledger are reports from earlier workers,
+not independently re-run here.
+
+The plan and handoff contract for issue #23 is in
+[PHASED-HANDOFF.md](PHASED-HANDOFF.md). The selected fixed analytic
+representation is in
+[ADR 0003](adr/0003-fixed-analytic-representation.md), with the phased
+[analytic and migration plan](ANALYTIC-MIGRATION-PLAN.md). The remaining open
+tax decision is in [DECISIONS-PENDING.md](DECISIONS-PENDING.md). None of these
+documents implements the behavior it describes.
+
+## Migration and changelog contract
+
+This ledger is also the migration map. Each item keeps four things: an
+identifiable difference from Odoo 20, a status, a migration disposition, and an
+evidence link. `Implemented or current` records present storage and gaps;
+`Approved target differences` records selected behavior; `Scope and open
+decisions` and `Compatibility decisions to verify` record what is blocked or
+unproven. Planned behavior stays planned. A stored row, passing catalog check,
+or successful script is not business parity.
+
+Each migration-relevant feature change adds or updates its entry here (and in
+`docs/ANALYTIC-MIGRATION-PLAN.md` when slice status changes) in the same PR. Do
+not bulk-remove existing evidence. Client-facing migration instructions live in
+the self-contained [migration skill](../skills/migrate-to-new-odoo-era/SKILL.md),
+which must not reference repository-internal paths, PRs, or CI history; update
+it only when client-facing migration contracts or safety rules change.
 
 ## Implemented or current
 
@@ -21,6 +56,35 @@ their current disposition; it does not establish behavioral parity.
 | File storage           | Attachments can use Odoo's filestore or database.                                                              | The API configures a private R2 storage disk. Attachment migration and behavior are not implemented.                                              | `odoo-old/odoo/addons/base/models/ir_attachment.py`; `apps/api/src/storage/storage.config.ts`.                                                                                                               |
 | Email                  | Odoo has transactional mail features.                                                                          | The current API writes mail to files for development. Sending email is not yet wired.                                                             | `apps/api/src/mail/mail.config.ts`. This is a current gap, not a decision to remove email from v1.                                                                                                           |
 | Authentication         | Odoo has users and authentication providers.                                                                   | The current API has authentication wiring but no credential provider or sign-in route.                                                            | `apps/api/src/app.module.ts`. This is a current gap.                                                                                                                                                         |
+
+### Database client initialization
+
+Odoo uses its Python ORM. The rewrite constructs a Prisma client when its
+provider needs one, rather than reading `DATABASE_URL` at module import. Each
+caller owns and disconnects its client; a missing or blank URL fails closed.
+Evidence: `packages/pkg-db/src/client.ts`,
+`packages/pkg-db/src/prisma.service.ts`, and
+`packages/pkg-db/tests/client.test.ts`. Status: infrastructure lifecycle
+difference; Odoo behavioral parity is not established.
+
+### Reference schema comparison
+
+The comparison tool reads catalog metadata from an explicitly selected Odoo
+reference profile and rewrite database. It maps twelve documented concepts
+between Odoo's `public` schema and the rewrite; unmapped relations remain
+unknown, even when their names match. It compares relation kind, column
+name/type/nullability and primary, unique and foreign-key definitions.
+Defaults, indexes, checks, triggers and other properties remain unexamined.
+
+Odoo uses standard `int4` record IDs; the rewrite uses generated `BigInt`
+identities with legacy resolution still unimplemented. Renamed fields and
+inheritance facets are documented physical differences, not parity claims.
+Evidence: `packages/pkg-db/comparison/`,
+`packages/pkg-db/docs/comparison/MAPPING-EVIDENCE.md`, and the focused
+synthetic fixture tests. Status: structural comparison only; import,
+authorization, business behavior and performance parity are not established.
+One isolated stock-profile comparison is summarized in
+`packages/pkg-db/docs/comparison/README.md`.
 
 ### Scheduled-action storage
 
@@ -183,7 +247,7 @@ Legacy `sale_team_id` resolution and import are not implemented and must fail
 closed. No team selection, membership synchronization, favorites UI,
 mail/chatter, access control, multi-company rule, or Sales behavior is
 implemented. Evidence: `odoo-old/addons/sales_team/models/`, isolated PG17
-`salesteam-ref-pg17.txt` and `utm-ref-pg17.txt`, migrations
+`packages/pkg-db/docs/evidence/salesteam-ref-pg17.txt` and `packages/pkg-db/docs/evidence/utm-ref-pg17.txt`, migrations
 `20261128310000_base_sales_team` and
 `20261128320000_sales_team_tag_unique_constraint`, and
 `tests/sales-team-upgrade.integration.ts` and
@@ -214,7 +278,7 @@ delete rules, nullability, and omission of SQL defaults are preserved;
 Python-only defaults and unique-name generation are not implemented. No
 tracking cookies, HTTP endpoints, marketing actions, legacy resolution,
 permissions, or Sales behavior is implemented. Evidence:
-`odoo-old/addons/utm/models/`, isolated PG17 `utm-ref-pg17.txt` (30 installed
+`odoo-old/addons/utm/models/`, isolated PG17 `packages/pkg-db/docs/evidence/utm-ref-pg17.txt` (30 installed
 addons), migrations `20261128330000_base_utm` and
 `20261128340000_utm_semantic_join_columns`, and
 `tests/utm-upgrade.integration.ts` plus
@@ -279,8 +343,8 @@ reservations, moves, pickings, valuation, authorization, and import remain
 deferred. Evidence: `odoo-old/addons/stock/models/{stock_location,stock_lot,
 stock_warehouse,stock_storage_category,stock_package,stock_package_type,
 stock_quant}.py`, three isolated PG17 `stock` profiles with 43 recorded
-installed addons each (not stock-only), `stock-ref-pg17.txt`,
-`wh-ref-pg17.txt`, `quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
+installed addons each (not stock-only), `packages/pkg-db/docs/evidence/stock-ref-pg17.txt`,
+`packages/pkg-db/docs/evidence/wh-ref-pg17.txt`, `packages/pkg-db/docs/evidence/quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
 `20261128360000_base_stock_warehouse`, and `20261128370000_base_stock_package_quant`,
 plus the stock/warehouse/package-quant upgrade tests; see
 `packages/pkg-db/docs/schema-stock-map.md`.
@@ -302,7 +366,7 @@ physical row. Odoo's `Many2many` column1 refers to the current record, so
 physical `consume_line_id` holds the produced/finished line and
 `produce_line_id` holds the consumed/raw line (`stock_move_line.py:87-88`,
 `fields_relational.py:1247-1251`, `mrp/tests/test_traceability.py:290-303`). A
-fresh isolated PG17 capture (`direction-synthetic-results.txt`) confirmed row
+fresh isolated PG17 capture (`packages/pkg-db/docs/evidence/direction-synthetic-results.txt`) confirmed row
 `consume_line_id=2, produce_line_id=1` for raw line 1 and finished line 2. The
 target API now maps semantic `produced` to `consume_line_id` and `consumed`
 to `produce_line_id`, with `producedLinks`/`consumedLinks` traversal; PK and
@@ -313,13 +377,20 @@ pre-existing rewrite rows are ambiguous: **no persistent database was read or
 mutated in this correction**, and an explicit fail-closed audit/reconciliation
 is required before interpreting old links. Numeric ID equality must never be
 used to guess direction. A reproducible synthetic Odoo oracle
-(`oracle-synthetic.py`, `oracle-synthetic-results.txt`) observed a 5-unit
+(`packages/pkg-db/docs/evidence/oracle-synthetic.py`, `packages/pkg-db/docs/evidence/oracle-synthetic-results.txt`) observed a 5-unit
 receipt creating a 5.0 quant and a 2-unit delivery leaving 3.0; this is a
-future comparison target, not an implemented rewrite behavior. No balance,
-reservation, valuation, transfer execution, hierarchy maintenance,
-authorization, import, or addon installation is implemented. Evidence:
+future comparison target, not an implemented rewrite behavior. The cited
+results file was empty at capture time. Its exact output was recovered from the
+recorded run log in the same directory and re-verified in a fresh, uniquely
+named disposable PG17 container; see
+`packages/pkg-db/docs/evidence/README.md` and
+`packages/pkg-db/docs/evidence/REPRODUCTION.md`. The
+red-then-green test result is a report from an earlier worker and was not
+re-run here. No balance, reservation, valuation, transfer execution, hierarchy
+maintenance, authorization, import, or addon installation is implemented.
+Evidence:
 `odoo-old/addons/stock/models/{stock_picking_type,stock_picking,stock_move,
-stock_move_line}.py` and one combined PG17 capture `move-ref-pg17.txt` (43
+stock_move_line}.py` and one combined PG17 capture `packages/pkg-db/docs/evidence/move-ref-pg17.txt` (43
 installed addons, not stock-only); see `packages/pkg-db/docs/schema-stock-map.md`. This is
 partial storage, not addon parity.
 
@@ -354,7 +425,7 @@ execute Python compute or domain expressions, install addons, create runtime
 custom fields, resolve legacy IDs, or grant permissions. Evidence:
 `odoo-old/odoo/addons/base/models/ir_model.py`,
 `ir_config_parameter.py`, `ir_access.py`, and
-`schema/snapshots/prisma/schema.prisma`; see
+`schema/snapshots/prisma/schema.prisma` (reported, unverified; not published); see
 `packages/pkg-db/docs/schema-technical-metadata-map.md`. Registry reflection, migration,
 access, and behavioral parity are not implemented.
 
@@ -427,8 +498,8 @@ Import and behavioral parity are not implemented. Sources:
 
 ### SQL naming and country-code check
 
-- **Implemented naming difference:** Odoo uses tables such as `res_partner` and columns such as `create_date`, `write_date`, `vat`, `zip`, and `company_id` on `res_users`. The rewrite keeps its existing quoted PascalCase table names and maps camelCase Prisma scalar fields to snake_case SQL columns, for example `created_at`, `updated_at`, `tax_identifier`, `postal_code`, and `default_company_id`. Other renamed concepts follow the rewrite field name, not necessarily the Odoo column name. Relation fields are not SQL columns. Evidence: `schema/snapshots/prisma/schema.prisma` and `packages/pkg-db/prisma/models/`; the snake_case and corrective migrations rename or relax columns in place without changing the public Prisma field names.
-- **Implemented database check, validated by migration `20261128390000_modern_base_core`:** Odoo's `res_country.py` declares `CHECK (length(code) = 2 and upper(code) = code)`. The rewrite added the same expression to `Country.code` as `NOT VALID` in `20261128130000_snake_case`. The base-core migration fails loudly if any row violates it, then runs `VALIDATE CONSTRAINT`, so the check now covers all rows. The expression does not restrict codes to alphabetic characters. Odoo's ORM also uppercases country codes on create and write; the rewrite does not implement that normalization, so lowercase Prisma writes fail instead. `NOT ENFORCED` was evaluated and not adopted: it would stop checking new rows, while the check must keep rejecting them. Prisma migration drift checks do not verify PostgreSQL CHECK expressions. Evidence: `packages/pkg-db/tests/base-core-modern.integration.ts` and `base-core-modern-upgrade.integration.ts`. Status: implemented and tested.
+- **Implemented naming difference:** Odoo uses tables such as `res_partner` and columns such as `create_date`, `write_date`, `vat`, `zip`, and `company_id` on `res_users`. The rewrite keeps its existing quoted PascalCase table names and maps camelCase Prisma scalar fields to snake_case SQL columns, for example `created_at`, `updated_at`, `tax_identifier`, `postal_code`, and `default_company_id`. Other renamed concepts follow the rewrite field name, not necessarily the Odoo column name. Relation fields are not SQL columns. Evidence: `schema/snapshots/prisma/schema.prisma` (reported, unverified; not published) and `packages/pkg-db/prisma/models/`; the snake_case and corrective migrations rename or relax columns in place without changing the public Prisma field names.
+- **Implemented database check, validation pending:** Odoo's `res_country.py` declares `CHECK (length(code) = 2 and upper(code) = code)`. The rewrite adds the same expression to `Country.code` as `NOT VALID`. New or updated rows must pass; pre-existing rows remain until reviewed and repaired. An update to any pre-existing invalid row can fail even if the update does not change its code. Validate the check only after that review. This expression does not restrict codes to alphabetic characters. Odoo's ORM also uppercases country codes on create and write; the rewrite does not implement that normalization, so lowercase Prisma writes fail instead. Prisma migration drift checks do not verify PostgreSQL CHECK expressions.
 - **Corrected access-note mapping:** Odoo's `ir.access.note` is non-translated
   `fields.Html` stored as text in the base snapshot. The rewrite now uses
   `AccessRule.note String?`; migration `20261128210000_source_mapping_fixes`
@@ -440,6 +511,897 @@ Import and behavioral parity are not implemented. Sources:
   uncommitted invalid insert cannot commit between preflight and conversion.
   Access domains and notes remain inert metadata and do not grant permission.
 - **Unknown or deferred:** The base snapshot has an unbounded `res_currency.name` column, while Odoo's source declares `size=3` for the ORM field. A three-character SQL limit is not added: legacy stored values and ORM input conversion need further evidence. ORM defaults, cross-table rules, and hierarchy rules are not inferred as new SQL constraints. Selections that no addon extends are checked by the modern-rewrite migrations below; selections that addons extend stay open. Existing optional columns stay nullable. See `packages/pkg-db/docs/schema-foundation-map.md`.
+
+### Analytic-plan source identity and checkpoint tracer (M1 slice, partial)
+
+A narrow vertical tracer creates real `AnalyticPlan` rows through one concrete,
+data-driven operation and maps legacy identities to their generated `BigInt`
+identities. A legacy identity is source installation + Odoo model + source
+record ID (text); an empty record ID is refused before any write. The validated
+request item is the only source of a plan name: it is hashed and persisted,
+with no second names array. `MigrationSourceMapping.planId` is a real FK to
+`AnalyticPlan.id` with `ON DELETE RESTRICT`. At the initial M1 milestone only
+root `account.analytic.plan` inputs were accepted; the later child tracer below
+extends that case. Unsupported models, empty names or ids, and a changed name
+on an existing mapping fail closed. Additive
+migration `20261129000000_source_identity_checkpoint` holds the new storage;
+all 29 historical migration files are byte-identical to base `82247fd`.
+
+`MigrationCheckpointIdentity` records every identity a checkpoint claims
+complete; a checkpoint records one individual batch. `MigrationBlockedScope`
+separately records the actual per-identity scope provenance: evidence locations,
+the current scope of a plain replay carrying an identity with evidence
+elsewhere, and the scopes of checkpoints that claimed the identity, never a
+Cartesian product. Late evidence invalidates only the completed checkpoints
+whose identity rows claim the unresolved identity; an independent completed
+batch in the same scope keeps its checkpoint, mapping, and business row, while
+the affected scopes stay blocked for future work. A surviving batch checkpoint
+does not mean the blocked scope or the cutover is complete.
+`readMigrationCatalog.blockedScopesFor` is the named catalog observation of
+that provenance. All work for one installation is serialized by an advisory
+lock, capping throughput to one batch per installation; the lock prevents
+cross-scope races, and any finer-grained design is deferred to measured need
+with the safety invariant preserved (tracking: #30). Source version and addon
+profile are fixed per installation, script version per scope; completed batches
+hash every written field with code-unit ordering.
+
+**Historical fixture proof, now retired:** an earlier fixture took a loopback
+port from an inspected container and used it for a host connection. That method
+allowed a later process to rebind the port and is unsafe. The current fixture
+has no published port: it exposes a Unix socket through a fresh owner-only
+directory, and database creation and Prisma deploy/diff run inside the verified
+container. Ownership is not a database marker, a caller description, or a
+readable label. A grant is an opaque object in a module-private registry.
+Fixture creation first proves Docker uses the local `default` unix socket, then
+starts the locally available `postgres:19` image pinned by digest. Every
+operation re-inspects the live container and endpoint before use. Bootstrap is
+checked before the first write: the full Docker id and per-run label from
+`docker run` must match a live `inspectOwnership` result before database creation or
+`prisma migrate deploy`. A failed bootstrap inspection leaves the
+container untouched; cleanup and stop require a fresh proof.
+`checkMigrationDrift` proves the owned endpoint before creating its shadow
+database. The bootstrap regression drives the public fixture entrypoint in an
+isolated child with a fake Docker that opens no socket; no real database is
+contacted and no existing baseline is touched. Cross-process resume is
+implemented only through a test-owned IPC harness: a committed static child
+sends source/batch data (bigint ids as decimal strings), never a target, URL,
+client, transaction, container description, or callback; the grant-owning
+parent constructs the target and is the sole database executor. A deterministic
+test kills the child after the parent commits and before its reply, then a new
+child replays and continues; the test compares mapped plan IDs and asserts no
+duplicate mappings or checkpoints, not mapping/checkpoint row IDs.
+A child without the authority is refused while the fixture is still live, and
+loss of the parent grant refuses work. Interruption of the parent/database
+executor itself remains unproven and blocked.
+
+No production importer, HTTP endpoint, business access checks, authorization, full hierarchy,
+distributions, applicability, other-domain atomicity, or real cutover is
+implemented in this plan tracer slice. The synthetic account tracer recorded in
+the next entry is fixture-only and does not implement full analytic-account
+behavior. M1 and M2 remain incomplete and parity stays unknown.
+
+Evidence: public-seam tests in `packages/pkg-db/tests/migration-ownership.test.ts`,
+`packages/pkg-db/tests/migration-preflight.test.ts`,
+`packages/pkg-db/tests/migration-catalog.integration.ts`,
+`packages/pkg-db/tests/migration-fixture-bootstrap.test.ts`, and
+`packages/pkg-db/tests/migration-history-guard.test.ts` (4 pre-existing); plus
+`packages/addon-analytic/tests/migration.integration.ts`,
+`packages/addon-analytic/tests/migration-quarantine.integration.ts`,
+`packages/addon-analytic/tests/migration-integrity.integration.ts`,
+`packages/addon-analytic/tests/migration-quarantine-durability.integration.ts`,
+`packages/addon-analytic/tests/migration-checkpoint-history.integration.ts`,
+`packages/addon-analytic/tests/migration-input-validation.integration.ts`,
+`packages/addon-analytic/tests/migration-ipc.integration.ts`, and
+`packages/addon-analytic/tests/migration-safety.integration.ts`.
+An earlier targeted run under the exact canary
+(`bun` 1.4.6-canary.1+e3bbc3fc3), before the checkpoint-history suite was added,
+reported 49 tests in 11 files and 151 runtime `expect()` calls, 0 failures; 45
+were slice-specific and 4 were pre-existing history guard. That historical run
+does not cover the later tests. Red was actually observed: with record-ID
+validation and per-identity provenance temporarily disabled, two tests failed;
+with the current-scope association missing, one test failed; with blocked-scope
+checking disabled earlier one test failed; with the checkpoint-identity lookup
+and installation lock disabled two tests failed; and the first IPC run timed out
+before the child exit fix. All were restored and re-run green. With scope-wide
+checkpoint invalidation restored, the two new regression tests failed (before
+they were split into their own file) because an independent completed checkpoint
+and an earlier valid batch were deleted. After the batch-scoped fix, the new
+checkpoint-history file alone reported 3 pass / 22 assertions in 1 file, and it
+together with the durability file reported 7 pass / 43 assertions in 2 files,
+both with 0 failures. The bootstrap ownership regression was red at 1 pass /
+2 fail with 13 assertions before the startup check and green at 3 pass / 0 fail
+with 24 assertions after it; its fake Docker opened no socket and contacted no
+real database. The real owned-fixture catalog suite passed 4 pass / 0 fail with
+6 assertions, including migration apply and drift check exit 0.
+`bun fmt`, root `bun run lint` (including `generate:check`),
+`bun run check`, `bun run lint:boundaries`, the pre-commit hook, additive
+migration apply and drift check all pass under the canary, as does the pkg-db
+integration suite at 158 pass / 0 fail in 51 files. `.github/workflows/ci.yml`
+now runs the addon integration suite after the pkg-db constraints job through
+`env -i PATH="$PATH" HOME="$HOME" CI=true TMPDIR="${RUNNER_TEMP:-/tmp}" bun
+--filter @odoo/addon-analytic test:integration --max-concurrency=2`, so runner
+secrets and unrelated variables are not inherited and test concurrency is
+capped for the self-hosted runner. The addon tests create their own uniquely
+labeled PG19 fixtures and do not use the service database. That exact command
+was run locally with isolated canary: 35 pass / 0 fail in 7 files, 120
+assertions before the checkpoint-history suite was added, and the current addon
+run, in the recorded order, is 38 pass / 0 fail in 8 files with 153 assertions.
+The earlier 49-test run, these addon runs, and the pkg-db 158-test suite are
+separate runs, not one combined total. The simultaneous quarantine/valid test
+now accepts either lock order: it checks that the result, mapping, and
+checkpoint agree for S2, that the scope is blocked for later work, and that the
+source value stays in evidence. No `.github/tests` workflow guard exists in
+this repository, so the rule's guard command has no matching files here. GitHub
+Actions had not run at the time of that local record; PR #31 later passed CI at
+`2e76ca2`. The
+step assumes the existing self-hosted Linux runner has a local Docker daemon
+with the default context, which the fixture seam verifies and otherwise
+refuses. Successful fixture tests used newly created owned containers; no
+existing baseline or stable database was touched. No real data was migrated; cutover
+remains blocked.
+
+### Analytic-account source identity and checkpoint tracer (M2 slice, partial)
+
+A narrow vertical tracer creates real `AnalyticAccount` rows only for synthetic
+`account.analytic.account` source rows whose source plan is an **already mapped
+root analytic plan** and whose source company is **explicitly null**. The
+validated source account name is the only name written (stored under `en_US`);
+translations, remaining source fields, and actual source inventory are not
+claimed preserved. The account's generated `BigInt` identity is a real FK target
+for a distinct source-installation/model/record-ID mapping in
+`MigrationAccountMapping`; its `plan_id` is a real FK to the mapped
+`AnalyticPlan`. The account row, its mapping, and one completed batch checkpoint
+commit in one transaction. A rerun reuses the account, mapping, and checkpoint.
+An expected canonical account id verifies only an existing mapping; an equal
+generated number on a new row is refused, as is a source plan reference matched
+by numeric equality rather than its source identity and mapping.
+
+The source plan reference is resolved only through the existing mapping for the
+same installation and Odoo model, never inferred from equal numbers. A missing
+or unmapped plan reference is preserved as quarantine evidence against the
+affected **account identity and its source plan reference**, not against the
+plan record: it blocks the account scope without a completed checkpoint, and an
+independently valid plan import in another scope still succeeds. There is no
+input for fabricating evidence about a different plan: an unsupported account
+field is rejected before any mapping or checkpoint, and genuine plan evidence
+comes only from the plan entrypoint, in either lock order. An absent or ambiguous company
+field fails closed rather than becoming null. A non-null legacy company
+reference is preserved as unresolved evidence, blocks its scope, and never
+writes a raw legacy id into the canonical company FK (which stays SQL NULL;
+there is no company identity importer). The plan identity an account checkpoint
+depends on is recorded in `MigrationCheckpointIdentity`: later quarantine of
+that plan invalidates only the dependent account checkpoints and blocks those
+scopes, while unrelated batch checkpoints survive. Quarantine of an account does
+not quarantine its otherwise independent plan. Existing quarantine,
+installation/source/profile/script-version, replay-hash, opaque-grant,
+installation-lock, rollback, and per-identity scope-provenance invariants are
+reused from the M1 seam. All work for one installation remains serialized by the
+advisory lock, so both quarantine orders and a concurrent replay converge.
+
+Additive migration `20261129010000_analytic_account_identity` holds the new
+tables, indexes, and restrictive FKs. All 30 migrations already in `8269582`
+are byte-identical to that commit (sha256 comparison of every pinned
+`migration.sql`); the 31-migration deploy produced `APPLIED_MIGRATIONS 31`,
+`20261129010000_analytic_account_identity true`, and a fresh drift check
+returned status 0 with `No difference detected`. The named catalog observation
+`accountRelationContract` now reads both FK targets and both separate delete
+rules from `pg_constraint`: `MigrationAccountMapping` → `AnalyticAccount` with
+`ON DELETE RESTRICT` and `AnalyticAccount` → `AnalyticPlan` with `ON DELETE
+RESTRICT`. `checkpointDependenciesFor` resolves the full
+installation/scope/batch checkpoint key rather than an arbitrary first row with
+the same batch key.
+
+Evidence: public-seam tests in `packages/addon-analytic/tests/migration-account.integration.ts`,
+`packages/addon-analytic/tests/migration-account-quarantine.integration.ts`, and
+`packages/addon-analytic/tests/migration-account-race.integration.ts`, and
+`packages/addon-analytic/tests/migration-diagnostics.integration.ts`, and
+`packages/addon-analytic/tests/migration-item-shape.integration.ts`, and
+`packages/addon-analytic/tests/migration-proxy-input.integration.ts`, and
+`packages/addon-analytic/tests/migration-mode-preflight.integration.ts`, added
+to the existing `test:integration` package script (the CI workflow is unchanged). Actual red/green under the isolated canary
+`1.4.6-canary.1+e3bbc3fc3`: cycle 1 was red at 0 pass / 1 fail
+(`migrateAnalyticAccountBatch is not a function`) before implementation and
+green at 1 pass / 0 fail with 6 assertions after the minimum positive seam;
+the added regression suite was red at 11 pass / 2 fail because two new tests
+queried the wrong identity and batch key, and green after correcting those
+assertions at 13 pass / 0 fail with 57 assertions in 2 files. The provenance follow-up was red at 3 pass / 4 fail before the fix (plan evidence wrongly claimed by a missing account reference, a fabricated plan reference voiding another plan's checkpoint, and inaccurate scope provenance in both lock orders), then red at 15 pass / 1 fail when one scope-provenance assertion still expected the wrong identity, and green at 16 pass / 0 fail with 82 assertions in 2 files. The unknown-input follow-up was red at 7 pass / 2 fail: an unsupported account field still completed a checkpoint, and an already-mapped plan quarantined before the account call recorded different scope provenance; it was red again at 17 pass / 1 fail when an assertion still expected account-side evidence for a mapped plan, and green at 18 pass / 0 fail with 100 assertions in 3 focused files. Unsupported account fields now fail closed before any mapping or checkpoint, with static error text that reflects neither field names nor source values. The diagnostics follow-up was red at 1 pass / 8 fail: unsupported field names and model values were echoed by both addon wrappers and both underlying public operations, and unknown plan-item fields still completed a checkpoint; it was green at 9 pass / 0 fail with 36 assertions after all validation messages became static and a type-checked per-item key guard was added to both PLAN and ACCOUNT seams. The own-key follow-up was red at 9 pass / 5 fail because inherited-name keys set as own properties allowed both a plan and an account checkpoint to complete; it was green at 14 pass / 0 fail with 60 assertions after both guards switched to `Reflect.ownKeys` plus `Object.hasOwn`, so unsupported own keys are rejected even when they are non-enumerable, symbols, or names such as `constructor` and `__proto__`, while the exhaustive type-checked key records and static diagnostics are retained. The stated input contract rejects all unsupported own item keys; it does not rely on prototype inheritance or untyped success casts. The supported request shape is now explicit: source, target, batch, and every item must be plain data objects with `Object.prototype` or a null prototype, own data descriptors only, supported primitive field values, and explicit own required fields (`model`, `recordId`, `sourcePlanName` for plans; `model`, `recordId`, `sourceAccountName`, `planRef`, `companyRef` for accounts). Accessor-backed fields are rejected without invoking the getter. The addon wrappers delegate directly to the underlying public pkg-db operations; only those concrete operations take a frozen data snapshot before the first `await` and use that one snapshot for validation, version checks, replay hashing, source-plan resolution, checkpoint dependency identities, quarantine and row writes, so caller mutation after invocation cannot change any of them. The item-shape follow-up was red at 2 pass / 5 fail (inherited company null and inherited required PLAN/ACCOUNT fields completed checkpoints) and red again at 7 pass / 3 fail when own accessors and post-invocation mutation still changed persisted values; it was green at 10 pass / 0 fail with 52 assertions in its file, and the five account-focused files together reached 42 pass / 0 fail with 212 assertions. The proxy and public-snapshot follow-up was red at 3 pass / 5 fail because proxy traps were invoked and a trap marker leaked into exposed errors; it was green at 8 pass / 0 fail with 47 assertions after `types.isProxy` from `node:util` rejects proxies on request, source, target, batch, item, and items-array objects before any reflective operation. The package no longer exports a snapshot utility: the addon wrappers delegate model validation to the concrete pkg-db operations, which snapshot once internally, and the snapshot module constructs fully typed values without unsafe type assertions. The six account-focused files reached 50 pass / 0 fail with 259 assertions, including target/batch/source metadata mutation after invocation. The tested contract does not claim arbitrary exotic-object safety beyond these checks. A runtime-mode regression was independently reproduced with `bun test --check ./tests/migration-ownership.test.ts ./tests/migration-preflight.test.ts`: 4 pass / 2 fail / 6 assertions, because the snapshot mode boundary raised `MigrationValidationError` instead of the expected `MigrationPreflightError`. The snapshot now throws the static `MigrationPreflightError('only disposable-fixture execution is allowed')` for any mode outside the supported union before any grant lookup; explicit `real-cutover` still reaches the same preflight refusal and no mode value is echoed. The corrected repro reported 6 pass / 0 fail / 6 assertions. New red-first mode tests were red at 2 pass / 4 fail across both public seams and green at 6 pass / 0 fail with 36 assertions. The complete pkg-db generic unit suite (`bun --filter @odoo/pkg-db test`) reported 96 pass / 0 fail with 247 assertions in 15 files. Synthetic probe strings are confined to test code and are not written to logs, errors, or this ledger. One real `Promise.all` race between the public PLAN and ACCOUNT operations on a previously mapped plan settles with no dependent account checkpoint, genuine plan evidence and affected scopes recorded, and independent plan/account checkpoints surviving; assertions hold for either lock winner and do not assume scheduling. Deterministic plan-first and account-first ordering tests remain; the single
+concurrent run does not claim exhaustive interleaving. A named catalog regression reuses one batch key across distinct scopes and installations and returns each full installation/scope/batch dependency set. The full analytic integration suite in a clean,
+pinned-canary environment (`env -i PATH=... HOME=... CI=true TMPDIR=<fresh>`,
+concurrency 2) reported 94 pass / 0 fail with 448 assertions in 15 files; the
+migration-history guard reported 4 pass / 0 fail with 19 assertions. Intentional
+physical differences from Odoo 20 are the generated `BigInt` account identity
+instead of an `int4` id, a fixed `AnalyticAccount` table with a nullable canonical
+company FK instead of plan-generated `x_` fields, and a JSONB name carrying only
+the supplied synthetic string under `en_US`. No test contacts a
+real or ambient database; each uses a newly owned, inspection-verified PG19
+fixture created only through the approved fixture seam. At that local evidence
+milestone GitHub Actions had not run; PR #31 later passed CI at `2e76ca2`.
+
+No account hierarchy migration, reparent, company change, analytic line, distribution,
+authorization, general business-write callback, arbitrary database client, real
+importer, or real cutover is implemented; unsupported changes fail closed. M1
+and M2 remain partial. Company mapping, translations, full analytic-account
+behavior, and Odoo parity stay unknown; real cutover remains blocked.
+
+### Analytic-plan child identity and checkpoint tracer (M2 slice, partial)
+
+Odoo 20 `account.analytic.plan.parent_id` references another plan and uses
+`ondelete='cascade'`; its `root_id` is computed from the ancestor path
+(`addons/analytic/models/analytic_plan.py:27-40,124-130`, source commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`). This fixture-only extension
+creates one child level under an already mapped root. The supplied source
+parent record ID is resolved only through an existing plan mapping for the same
+installation and model. The generated `BigInt` parent identity is stored in a
+fixed self-referencing FK; equal source and target numbers do not establish a
+mapping. Additive migration `20261129020000_analytic_plan_parent` uses
+`ON DELETE RESTRICT`, an intentional physical difference from Odoo's cascade;
+no plan-delete behavior or equivalence is claimed.
+
+The existing fixture request contract treats an omitted or blank `parentRef` as
+an assertion that the source plan is a root, not as an unknown reference.
+There is no production extractor that proves source-field completeness; a future
+extractor must not turn an unread parent into this root assertion.
+
+Child rows, mappings, their batch checkpoint, and links to both source
+identities commit atomically. Reruns reuse the row. Missing or foreign-source
+parents, a parent first appearing in the same batch, deeper hierarchy, and
+reparenting retain the unconverted source value as evidence against the child
+and block its scope. An omitted root reference on an attempted promotion is
+recorded as `{"parentRef":null}`; a supplied blank string stays exact.
+Conflicting duplicate source identities retain every distinct proposed parent
+value, with an explicit kind for an omitted root assertion. Distinct blank root
+assertions for the same source identity also retain both raw values and block
+the scope, even though each individual blank asserts a root.
+Later quarantine of the parent invalidates its dependent child checkpoints;
+it does not quarantine the child identity or an unrelated checkpoint. The
+installation lock serializes the operations; deterministic tests cover both
+orders and one simultaneous run does not prove all interleavings.
+
+The account tracer still accepts only mapped root plans: a child reference is
+preserved against the account and blocked, pending full ancestor dependency
+tracking. No root-id field, plan reparent or line movement, multi-level
+hierarchy, production importer, authorization, or real cutover is implemented.
+M1 and M2 remain incomplete and Odoo parity remains unknown.
+
+Evidence: the first public-seam child test was red with
+`MigrationValidationError: plan hierarchy is not supported`, then green at
+1 pass / 0 fail. A duplicate-parent evidence regression was red at 0 / 1 when
+the first proposed value was lost, then green at 1 / 0. The parent-FK catalog
+test was red before its named observation and probe existed, then green with
+`RESTRICT` and Prisma `P2003`. Tests are in
+`packages/addon-analytic/tests/migration-plan-child*.integration.ts` and
+`packages/pkg-db/tests/migration-catalog.integration.ts`. All 31 migrations
+published before this child slice remain unchanged.
+
+### Migration text input validation (M1/M2 partial)
+
+PostgreSQL text and JSONB cannot safely represent a zero byte, and UTF-8
+encoding can silently replace an unpaired JavaScript surrogate. Migration
+metadata, plan inputs, and account inputs containing those invalid strings now
+fail before a database write, using static `MigrationPreflightError` or
+`MigrationValidationError` diagnostics without echoing the input. No
+unrepresentable value is replaced or marked complete; its source remains
+untouched. Well-formed Unicode names still round-trip. The public-seam
+`migration-text-input.integration.ts` sweep first reported 1 pass / 16 fail for
+zero-byte cases, then 17 pass / 0 fail after the guard; a source identity with
+an unpaired surrogate also reproduced a false successful checkpoint before its
+guard. The final sweep passed 25 / 25 with 85 assertions. The source identity
+was synthetic and the fixture disposable.
+
+### Typed unresolved source evidence (M1/M2 partial)
+
+Additive migration `20261129030000_typed_migration_evidence` adds a separate
+typed-evidence table without changing or copying the existing untyped evidence
+rows. Discovery reads both tables, so earlier untyped evidence remains blocking;
+its missing kind is reported as `legacy-untyped`, not invented. New rows retain
+the exact source value and a kind that distinguishes an omitted root assertion,
+a literal parent reference, an account plan reference, an account company
+reference, and general source evidence. In particular, the literal string
+`{"parentRef":null}` is not conflated with an omitted parent.
+
+The new typed table does not put raw evidence text in a B-tree index, so a long
+PostgreSQL-representable value is retained rather than causing an index-size
+failure before checkpoint invalidation. The old table and its index stay
+unchanged. Exact value-and-kind deduplication is performed under the existing
+installation-wide transaction lock. Unlike the old table's indexed constraint,
+the new table has no database-level uniqueness constraint on that unbounded
+text; the guarantee applies to the concrete public operations that take the
+lock, not arbitrary direct SQL. Empty and whitespace-only unresolved values
+are preserved as evidence rather than treated as absent.
+
+Independent reviews found that the initial child candidate could lose evidence
+for a 16 KiB parent value, conflate a literal sentinel with an omitted root, or
+drop an earlier blank variant. The three public-seam regressions were red at
+0 / 3 and green after this change. The follow-up suite also checks concurrent
+identical replay and equal account plan/company values with distinct kinds.
+Evidence is in
+`packages/addon-analytic/tests/migration-parent-evidence.integration.ts` and
+`packages/addon-analytic/tests/migration-evidence-review.integration.ts`. The
+owned upgrade fixture checks the complete pinned migration inventory, deploys
+the first 32 migrations with Prisma from an owned temporary staging directory,
+inserts synthetic old evidence and a checkpoint, then deploys the remaining
+migrations. `packages/pkg-db/tests/legacy-public-upgrade.integration.ts` checks
+the Prisma migration ledger and verifies the upgraded row blocks the public
+migration operation and invalidates its old checkpoint.
+
+**Fixture safety rework; independent review findings resolved:** the earlier
+loopback-port design allowed a later connection to reach a rebound port. The
+regression in `packages/pkg-db/tests/migration-unowned-socket.test.ts`
+reproduced a `CREATE DATABASE` attempt against a fake socket before the fix. The
+migration fixture now runs a local Linux container with no network and no
+published port. PostgreSQL exposes a Unix socket through a fresh, owner-only
+parent directory. Database creation and Prisma deploy/diff run inside the
+verified container; Prisma uses the caller's Bun executable, mounted read-only
+with the project. The host Prisma client and legacy seeder use the private Unix
+socket. The fake socket receives no connection; fake-Docker tests refuse
+changed socket or runtime mounts, network, directory permissions, or socket
+directory before database creation. Both runtime bind mounts now use
+`bind-recursive=readonly,bind-propagation=rprivate`, which Docker applies on
+kernels that support it and refuses otherwise. Fake-Docker regressions in
+`packages/pkg-db/tests/migration-fixture-bootstrap.test.ts` refuse a rejected
+recursive mount or a changed read-only/propagation state before database
+creation.
+
+This boundary assumes the current OS user and local Docker daemon are trusted:
+it does not defend against another process with the same user or Docker access.
+The comparison fixture now creates its two synthetic databases and runs its
+seven cases through `@odoo/pkg-db/comparison` inside a verified container with
+no network or published port. Its fake-Docker regressions refuse a non-isolated
+network, a writable project mount, an unsupported recursive mount, and a changed
+read-only/propagation state before database creation. The former host-TCP schema
+gate is retired. The committed
+`packages/pkg-db/scripts/isolated-schema-gate.sh` owns a fresh PG19 container,
+checks the local default Docker context, container identity, network isolation,
+absence of published ports, and recursive read-only mounts before any write. It
+requires exactly 34 applied migrations and drift 0, then runs the 50 ordinary
+schema suites inside that container. The two self-owning suites run separately
+in CI. These fixture changes are still limited to the documented trust boundary
+and are not proven on other operating systems.
+
+The endpoint check requires the named database, `public` schema, Unix socket,
+and writable session. A child test supplies hostile PostgreSQL session, TLS,
+encoding, and URL environment values. Replication mode is refused before Docker
+runs. Bootstrap and upgrade cleanup failures preserve both errors and report
+the container identity, run label, and directory for ownership-checked recovery.
+Prisma subprocesses use an environment allowlist and disable automatic `.env`
+loading. The pinned inventory checks SQL contents for the first 34 migrations,
+and the staged legacy history is checked again before deploy.
+
+### Wide migration keys and evidence batches (M1/M2 partial)
+
+Additive migration `20261129040000_wide_migration_keys` replaces the tracer's
+full text-key B-tree indexes with partial indexes. The partial indexes retain
+database uniqueness when the indexed text totals at most 2,000 bytes. Longer
+source identities, installations, scopes, and batch keys stay exact in their
+columns; named fixture operations compare them under the installation-wide
+transaction lock. For keys outside the partial indexes, uniqueness is an
+application guarantee of these operations, not a database constraint. Direct
+SQL or a writer that bypasses the lock can create duplicate long keys; this
+design is not approved for a production importer.
+
+The old untyped evidence table and all 33 prior migration files stay unchanged.
+Distinct parent proposals are collected once per source identity; evidence is
+deduplicated by complete value and kind and inserted in bounded groups inside
+the same transaction. No hash or truncation substitutes for source text.
+Public-seam regressions first reproduced PostgreSQL index-size errors for a
+16 KiB scope and source ID, the rejection of empty evidence, completion for
+distinct blank root assertions, and transaction timeout for large conflicting
+batches. Tests now cover 40,000 distinct plan and account references, 30,000
+repeated valid replays, 5,000 new valid mappings, concurrent wide-key replays,
+and checkpoint invalidation. The operations read an installation's mappings,
+evidence identities, and checkpoint identities for exact in-memory comparison,
+instead of issuing an unbounded parameter list or one indexed lookup per item.
+This costs memory and scans that are unmeasured on large installations. Bulk
+writes are chunked inside a `ReadCommitted` transaction with a 30-second
+timeout; the installation lock remains in force. An execution error is a failed
+run; a prior checkpoint alone does not prove that a later failed attempt or
+cutover is complete. The tested quarantine cases include 40,000 distinct source
+identities in one batch.
+
+An expected plan or account ID must match a mapping that existed before the
+batch; a duplicate later in the same batch cannot validate an ID by coincidence.
+The two public-seam cases in
+`packages/addon-analytic/tests/migration-expected-identity.integration.ts` were
+red before the guard and passed after it. Both passed again on the isolated
+socket fixture; the fixture rework still awaits independent review.
+
+At earlier commit `ce7e95e`, under Bun `1.4.6-canary.1+618c2546e`, the analytic
+integration suite passed 152 / 152 with 683 assertions in 22 files, and the
+database integration suite passed 160 / 160 with 778 assertions in 52 files.
+All 34 migrations deployed on
+an owned disposable PG19 fixture and schema drift exited 0. Format, lint,
+boundaries, uncached typecheck, unit tests, and build passed. CI for this
+follow-up has not been observed. No real data was migrated. M1 and M2 remain
+partial; production import, executor-crash recovery, and cutover remain blocked.
+
+After the session, ledger, and large-batch fixes, the same local gates passed:
+159 / 159 analytic integration tests with 713 assertions in 23 files;
+161 / 161 database integration tests with 718 assertions in 52 files; and
+100 / 100 `pkg-db` unit tests. The fixture again deployed all 34 migrations
+with drift 0. CI for these later fixes has not been observed.
+
+On the current socket candidate, 161 / 161 analytic integration tests passed
+with 721 assertions in 24 files. A fresh isolated schema gate deployed all 34
+migrations, found no schema drift, and passed 154 / 154 tests with 702
+assertions in 50 files. The separate migration catalog and staged legacy upgrade
+suites passed 7 / 7 with 16 assertions in two files. The isolated comparison
+fixture passed all seven cases. CI and independent review remain open.
+
+### Isolated schema-test runner and recursive read-only fixture mounts
+
+Odoo 20 has no equivalent test harness; this entry records a test-only safety
+difference, not a product-behavior claim. The old `SCHEMA_TEST_DATABASE_URL`
+guard accepted a plain loopback TCP URL without proof, and CI deployed schema
+history over an unowned, host-published service port that a later process could
+rebind. That path is closed. `packages/pkg-db/tests/test-database.ts` now
+requires a runner-issued proof bound to the full container id, fixture password,
+and port. It also requires the process to run as root from `/fixture-bun`, with
+the container hostname, PostgreSQL PID 1, and `POSTGRES_PASSWORD` matching that
+proof. It refuses `localhost`, remote hosts, URL options, and non-`odoo_test`
+databases, and is used only by tests. The runner invokes this real guard after
+ownership inspection and before `createdb`; matching caller-supplied strings on
+the host fail before a client is constructed. The retired local gate at
+`/tmp/opencode/odoo-isolated-schema-gate.sh` and its local candidate now refuse
+to run; the committed runner is
+`packages/pkg-db/scripts/isolated-schema-gate.sh`.
+
+The runner creates a fresh disposable PG19 container, checks the local default
+Docker context and unix socket, checks the full container id, run label,
+`none` network, empty port bindings, and recursive read-only runtime mounts, and
+then creates the shadow database. Prisma deploy must report exactly 36
+migrations and a complete, non-rolled-back ledger of 36 before `migrate diff`
+runs; drift must report `No difference detected`. The runner derives its test
+inventory from `package.json`, requires that it equal the on-disk integration
+suite set, excludes exactly the two self-owning fixture suites, and requires the
+remaining 50 suites. It runs deploy, diff, and those 50 suites inside the
+verified container. The two omitted suites run separately in CI through their
+owned fixture seam. The runner removes its owned scratch directory on success
+and failure. No production API changed, no host-published port is used,
+and no fixture grant, database URL, or host endpoint is exposed to a caller.
+
+The direct-invocation boundary trusts the current OS user and local Docker
+administrator. The kernel checks refuse an ordinary host process even when its
+URL, proof, and password strings match, but they do not claim to resist a
+malicious same-user actor or Docker administrator who can reproduce the
+container context. Docker inspection and use are separate operations, so a
+trusted administrator changing ownership, network, ports, or mounts after an
+inspection remains a time-of-check/time-of-use risk. Missing runtime facts,
+unsupported recursive mount propagation, a changed container identity or
+label, a published port, or a non-isolated network all fail closed before
+`createdb`, migration deploy, or suite writes.
+
+**Retired 30 Nov 2026 — historical evidence below.** The exact first-party asset
+installer described in this dated entry was replaced by the SHA-pinned
+`oven-sh/setup-bun` `canary` channel; see
+[Canary CI runtime switch](#canary-ci-runtime-switch-30-nov-2026). Asset
+`806649343` now returns HTTP 404. The digests, revisions, counts, and claims in
+this section remain evidence of the earlier slice, not statements about current
+CI.
+
+The migration and comparison fixture inspectors require both `RW=false` and
+`Propagation=rprivate`, matching their requested mounts; fake inspect data with
+shared propagation is refused before database creation. At the time of that
+slice, both CI workflows installed Bun with
+`.github/scripts/install-pinned-bun.sh` instead of following the floating canary
+channel or passing a strict semver to `setup-bun`.
+
+At the pinned `oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6`,
+`src/download-url.ts` maps a strict semver to release tag `bun-v${version}`. The
+GitHub release API and direct download URL both returned 404 for
+`bun-v1.4.6-canary.1+618c2546e` and `bun-v1.4.6-canary.1`; npm registry queries
+for that version of `bun` and `@oven/bun-linux-x64` also returned 404. The
+upstream `canary` tag currently points at a different git commit, so restoring
+it would not be an exact pin. The first-party GitHub release asset
+`806649343` (`bun-linux-x64.zip`) has API digest
+`sha256:72009759babe8da9005b05a477e68434eb8c3efc1b53c7d5bc7c07b0bc806523` and
+currently contains the exact build. The installer pins that asset id plus the
+archive digest, extracted binary digest
+`b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`, and full
+revision `1.4.6-canary.1+618c2546e`. It refuses any mismatch before adding the
+binary to `GITHUB_PATH`. Those four literals are readonly in the script; no
+`PINNED_BUN_*` environment value can replace the asset id, digests, or revision
+in the CI installation contract. A negative regression supplies hostile override
+values and proves the real asset and revision still govern. Digest and revision
+enforcement is tested with a temporary script copy whose literals are substituted,
+so fake-curl and fake-unzip tests need no mutable production pin values. The
+mutable canary release remains the upstream source; the pin is the immutable asset
+id and content digests, and CI fails closed if upstream replaces or retires that
+asset. The `ci.yml` change filter now includes `.github/scripts/**`; a regression
+checks that an installer-only change still selects the gates job. This is CI-only
+infrastructure; no production contract or `packageManager` value changed.
+
+Status: implemented and locally verified; CI workflow was updated but CI itself
+was not observed. Migration disposition: test-only infrastructure, no real data
+migrated, no cutover approved. Evidence under pinned Bun
+`1.4.6-canary.1+618c2546e` in a clean environment: the committed runner reported
+`34 migrations found`, `APPLIED_MIGRATIONS 34`, `No difference detected`, and
+154 pass / 0 fail with 702 assertions in 50 files; the two separate suites
+reported 7 pass / 0 fail with 16 assertions; the comparison live suite and
+bootstrap regressions reported 6 pass / 0 fail; the migration bootstrap and
+socket regressions reported 16 pass / 0 fail; the schema URL guard reported
+15 pass / 0 fail; the nine fake-Docker runner regressions reported 9 pass / 0
+fail. The local Python gate harness reported 6 pass / 0 fail against the
+committed runner. Red was observed for the comparison recursive-mount regression
+before its implementation, for the migration recursive-mount regression before
+its implementation, for the URL proof guard against the old implementation, and
+for rejected recursive mounts, wrong migration counts, incomplete ledgers, and
+untrusted temporary parents in the fake-Docker loops. All 34 `migration.sql`
+files remain byte-for-byte identical to `ce7e95e`; the concatenated sha256 is
+`41a704e5998fab4bf37eeaf37f9ca80e6774eb53eb9d5edc44610daaf9b00dfc` in both
+trees. The final follow-up's combined guard, runner and fixture regressions passed
+47 / 47 with 166 assertions; it also verified scratch removal on success,
+owned setup failure, and changed mount state. A fresh runner-like installation
+with `env -i PATH=/usr/local/bin:/usr/bin:/bin` downloaded first-party asset
+`806649343`, verified both digests, wrote a fresh `GITHUB_PATH`, and executed
+both `bun --revision` and `bunx --revision` as
+`1.4.6-canary.1+618c2546e`. A second fresh install supplied hostile
+`PINNED_BUN_*` values and still installed asset `806649343` at that revision.
+The installer creates `bunx` and `bunpm` symlinks;
+without `bunx`, the clean-PATH `bun run lint` generated-client check was red with
+`prisma generate failed: undefined`, and it became green after the symlinks. Seven
+pinned-installer and workflow regressions passed 7 / 0 with 35 assertions,
+including hostile environment override refusal, archive-digest and
+binary-digest refusal, full-revision refusal, substituted-literal enforcement,
+and installer-only path-filter selection.
+Limits: other operating systems, real cutover, production import,
+executor-crash recovery, Odoo parity, and CI execution remain unknown or blocked;
+if upstream retires the pinned asset, CI fails closed and needs re-approval.
+
+Direct-invocation guard follow-up (30 Nov 2026): the host regression drives the
+real `connectTestClient` path in a child process with a mocked client factory.
+It first went red at 13 pass / 1 fail: matching synthetic URL and proof strings
+reached the factory. After the guard change, the same seam refused before the
+factory ran; the final focused guard and fake-Docker runner regressions passed
+27 / 27 with 81 assertions. The fake-Docker cases cover changed container id,
+label, network, published port, writable or shared-propagation mounts, rejected
+recursive mounts, migration count and ledger gaps, and guard-before-write
+ordering. The real committed runner then created a fresh ownership-verified
+PG19 container with no published port, applied 35 migrations, reported drift 0,
+and passed 154 / 154 tests with 702 assertions in the retained 50 ordinary
+suites. The two self-owning suites passed 7 / 7 with 16 assertions, all pkg-db
+unit tests passed 140 / 140 with 404 assertions, analytic integration passed
+161 / 161 with 721 assertions, and currency integration passed 44 / 44 with 436
+assertions. All 35 baseline `migration.sql` files are byte-identical to
+`bb3c6d6df590c43b0d4b4e21cf6b9f5da135c633`.
+
+These runs used the pre-existing pinned Bun binary
+`1.4.6-canary.1+618c2546e` with SHA-256
+`b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`; the
+first-party asset endpoint currently returned 404, so no replacement artifact
+was accepted. An initial owned-runner attempt stopped at test typechecking
+because the generated Prisma client was absent; generation with placeholder
+URLs fixed the local setup without a database connection. No host or unowned
+database was contacted, no GitHub Actions run was observed, and no production
+import or cutover was performed.
+
+### res.currency source identity and checkpoint tracer (fixture-only, partial)
+
+Odoo 20 stores `res.currency.name` as the required unique ISO code and a required `symbol`. Its ORM computes `decimal_places`, applies defaults, and manages rates and multi-company behavior. This fixture-only slice is an intentional physical difference, not Odoo parity: a real target `Currency` row receives only the exact supplied `sourceCode` and `sourceSymbol`, with no normalization, Odoo default, rate, company, partner, label, computed field, or business behavior. Source: `odoo-old/odoo/addons/base/models/res_currency.py:51-94`; target: `packages/pkg-db/prisma/models/locale.prisma`. Status: implemented for synthetic data only; omitted source fields stay unclaimed.
+
+A distinct legacy identity is source installation + Odoo model + source record ID. Additive migration `20261129050000_res_currency_identity` adds `MigrationCurrencyMapping` with a real generated-`BigInt` FK to `Currency` under `ON DELETE RESTRICT`. It carries the same partial identity/uniqueness and source-scope index pattern as the existing tracers, so long keys remain exact and are compared under the installation lock; that is a fixture trust boundary, not a production uniqueness design. The currency row, mapping, checkpoint, and checkpoint-identity links commit in one transaction. An expected canonical id verifies only a mapping that existed before the batch; an equal generated number on a new row or on a different legacy identity is refused. A code collision with an unrelated currency, a conflicting duplicate source identity, and every unresolved source value are retained as exact evidence, block the affected scope, and invalidate only checkpoints claiming that identity. No numeric equality infers identity. The owned-fixture grant, disposable-mode preflight, installation lock, version checks, replay hash, quarantine, and blocked-scope provenance are reused. A second transaction-scoped currency lock permits one fixture currency batch per database at a time, even across installations, so cooperating tracers cannot race on a code. This limits throughput and does not protect writers outside this fixture operation. Approved public seams are `commitResCurrencyBatch` and its request/result types at `@odoo/pkg-db/migration`, and `migrateResCurrencyBatch` at the new `@odoo/addon-base` entrypoint. The only catalog additions are the named observations `currencyMappingFor`, `currencyFor`, and `currencyRelationContract`; no raw client, transaction, callback, resolver, company importer, or generic database access is exposed.
+
+Evidence under pinned Bun `1.4.6-canary.1+618c2546e`: the first public-seam run was red at 0 pass / 1 fail before the seam existed; an intermediate run was red at 15 pass / 1 fail because the test expected rejection while a code collision returned a quarantined result. Before the follow-up fixes the focused suite passed 18 / 0 with 101 assertions in 3 files. The committed isolated schema runner reported 35 migrations, `APPLIED_MIGRATIONS 35`, drift 0, and 154 pass / 0 fail with 702 assertions in the retained 50 ordinary suites; the two self-owning fixtures reported 7 pass / 0 fail with 16 assertions; the unchanged analytic integration suite reported 161 pass / 0 fail with 721 assertions in 24 files. `bun fmt`, `bun run lint`, `bun run lint:boundaries`, and `bun check` passed. Every one of the 34 prior `migration.sql` files remains byte-identical to base `3e5a69ab`; the 35-file checksum is `c22a9f68dcdb29b40104394190c3da1cc5b89315b8ef64cbff70b11db14d4343`. Database-backed integration and schema runs used newly created, ownership-verified disposable PG19 fixtures with no published host port; static checks did not use PostgreSQL fixtures. No ambient URL, existing database, snapshot, real data, production import, or cutover was touched. Migration disposition: fixture-only script needed and implemented inside approved seams; no real data migrated. Cutover remains blocked pending rewrite readiness, an approved cutover, verified backup/restore, explicit source and target validation, and a freeze of writes to the old system. The addon-base integration command ran locally; no GitHub Actions run was observed and no workflow change had yet been made.
+
+Follow-up fixture evidence: the first regression run was red at 1 pass / 9 fail; changed mapped code or symbol was checkpointed, collision evidence lost the supplied symbol (including when code and symbol text matched), and a cross-installation code race raised a uniqueness error. Duplicate cases from that run were consolidated. A same-batch numeric-coincidence test was also red (0 pass / 1 fail) when the pre-batch mapping guard was temporarily replaced with a same-batch lookup; the guard was restored. The test derives its expected ID from a fresh fixture and verifies sequence advancement after rollback. The five-file currency suite then passed 28 / 0 with 170 assertions; after adding mapping-preservation checks it passed 28 / 0 with 172 assertions. It covers independent code and symbol changes, typed evidence and replay, preserving an unrelated owner, code races between installations, late checkpoint invalidation, and the numeric coincidence. Changed mapped content takes quarantine precedence over the replay hash check; an unrelated change to a completed batch still requires verification. A later public-seam regression found that empty or whitespace-only supplied code and symbol were rejected before changed-value evidence could be written. The guard now accepts representable text unchanged, including blank strings, while rejecting zero bytes and unpaired surrogates before writes; changed blank values are retained as typed evidence. The corresponding blank-change tests were red at 0 / 2 before the fix; the final five-file currency gate passed 32 / 0 with 192 assertions under the pinned Bun revision. On the final code, the isolated schema gate applied 35 migrations with drift 0 and passed 154 / 0 tests; the two self-owning fixture suites passed 7 / 0, and the analytic suite passed 161 / 0 in 24 files. Odoo behavior for blank code or symbol remains unknown. Fixture results do not establish Odoo parity, external-writer concurrency safety, or cutover readiness.
+
+CI wiring follow-up: `.github/workflows/ci.yml` now runs all currency integration suites with `env -i`, no ambient database URL, `--no-env-file`, `--check`, and a concurrency cap of two. The suites use newly owned, network-isolated PG19 fixtures with no published host port. The approved runner-seam regression in `packages/pkg-db/tests/currency-ci.test.ts` parses the workflow, executes the actual step with a stub and synthetic ambient settings, and checks the suite inventory. It was red at 1 pass / 1 fail before the step existed, then green at 2 pass / 0 fail. These are local results; no GitHub Actions run was observed.
+
+Currency review follow-up: conflicting proposals now retain each exact code/symbol pair as a JSON array in additional `currency-conflict` evidence alongside the individual typed values. Duplicate identical pairs remain idempotent; distinct pairings, special characters, blank strings, prior mappings, and checkpoint invalidation are covered through the existing fixture seam. A new identity whose code or symbol is empty or whitespace-only is now quarantined without creating a currency, mapping, or completed checkpoint; changed blank values on an existing mapping remain evidence rather than a validation error. This conservative fixture policy supersedes the earlier blank-creation behavior described above; Odoo's exact blank behavior is unknown. Collision detection now queries only submitted distinct codes in parameterized chunks of at most 500 while retaining the installation and database-wide fixture locks and the transaction timeout. The paired-provenance regression was red at 0 pass / 1 fail before paired evidence was added; the blank-creation regressions also failed before quarantine was added. A large-input case covers collisions in three chunks, duplicate proposals, exact near-matches, and wide text; it passed before and after the bounded-query change, so it is behavioral coverage, not a red test of query shape.
+
+Final local verification of this follow-up used pinned Bun `1.4.6-canary.1+618c2546e`: the exact currency CI command passed 38 / 0 with 330 assertions in five files; the CI/runner regressions passed 11 / 0 with 50 assertions; all pkg-db unit tests, including those regressions, passed 137 / 0 with 383 assertions; the isolated schema runner applied all 35 migrations with drift 0 and passed 154 / 0 with 702 assertions in 50 files; the two self-owning suites passed 7 / 0 with 16 assertions; and analytic integration passed 161 / 0 with 721 assertions in 24 files. The formerly order-dependent expected-ID and collision cases each passed when selected alone (1 / 0 each). Database-backed integration and schema runs used newly owned, network-isolated fixtures without an ambient database URL. The CI/runner guards used stubs or file inspection, not PostgreSQL fixtures; formatting, lint, dependency boundaries, and type checking also used no PostgreSQL fixtures and passed. All 34 pre-existing migration SQL files were compared byte-for-byte against `3e5a69ab`; the 35-migration inventory checksum remains `c22a9f68dcdb29b40104394190c3da1cc5b89315b8ef64cbff70b11db14d4343`. These fixture results do not establish Odoo parity or external-writer safety; no GitHub Actions run, production import, or cutover is claimed.
+
+
+Wide-code and quarantine-replay review: a redacted owned-PG19 probe of a 12,000-byte high-entropy code observed a Prisma `P2039` program-limit/index-row error with no mapping, checkpoint, or typed evidence; a 3,000-byte high-entropy code produced a 3,016-byte row against the 2,704-byte maximum for the `Currency_code_key` B-tree index. A 2,600-byte high-entropy code and a compressible 12,000-byte code succeeded in that probe, so byte length alone is a conservative policy, not the database's exact acceptance rule or an Odoo length limit. New synthetic identities with codes over 2,000 UTF-8 bytes are now quarantined before creation, retaining their exact code, symbol, and JSON pair; no code is truncated or normalized. An already mapped, unchanged identity is not rejected solely by this new-identity policy. Odoo's corresponding length and blank behavior remain unknown.
+
+When recorded evidence already identifies a submitted currency as quarantined, a replay now also records its newly supplied exact code, symbol, and pair in the submitted scope. Scope-wide blocking alone does not attach evidence or blocked-scope provenance to unrelated identities. Same- and cross-scope replay, duplicate and identical pairs, blank and wide values, escaped control text, unaffected identities and checkpoints, and idempotence are covered at the existing fixture seam.
+
+Both mapping and code lookups now select only submitted identities or codes in sequential parameterized groups of at most 500 values and 64,000 bytes measured over their individual JSON-encoded strings. A single larger value is sent intact in its own group; installation parameters and SQL framing are not included in that byte budget. This bounds individual lookup groups, not total input, process memory, evidence/JSON expansion, or the shared installation-wide evidence and checkpoint scans. The fixture-wide lock still serializes one currency batch per database and cannot protect external writers. Resource exhaustion, the transaction timeout, or PostgreSQL text limits can still prevent evidence persistence; failed transactions must not be described as successful quarantine or cutover readiness.
+
+Local red-green evidence under pinned Bun `1.4.6-canary.1+618c2546e`: the oversized-code test was red at 0 pass / 1 fail with zero evidence before the guard, including a deterministic high-entropy recheck with the new guard temporarily disabled; the same- and cross-scope replay tests were red at 0 / 2 before recorded-identity preservation, and the escaped multi-item replay was red at 0 / 1 with only three of six expected evidence rows. The focused new suites passed 6 / 0 with 106 assertions. The updated CI integration command now runs seven currency files and passed 44 / 0 with 436 assertions; the CI/runner guards passed 11 / 0 with 50 assertions; pkg-db unit tests passed 137 / 0 with 383 assertions; the 50-suite isolated schema gate applied 35 migrations with drift 0 and passed 154 / 0 with 702 assertions; the two self-owning suites passed 7 / 0 with 16 assertions; and analytic integration passed 161 / 0 with 721 assertions in 24 files. Format, lint, dependency boundaries, and type checking passed. All 35 migration SQL files remain byte-identical to `81c9c7e`, including all 34 files from base `3e5a69ab`; the 35-file inventory checksum remains `c22a9f68dcdb29b40104394190c3da1cc5b89315b8ef64cbff70b11db14d4343`. Database-backed integration and schema runs used newly owned, network-isolated fixtures without an ambient database URL. The CI/runner guards used stubs or file inspection, not PostgreSQL fixtures; formatting, lint, dependency boundaries, and type checking also used no PostgreSQL fixtures. No GitHub Actions run, real import, or cutover is claimed.
+
+### res.partner source identity tracer (fixture-only, partial)
+
+Odoo 20 defines partner name, type, active, company, hierarchy, location,
+industry, and salesperson fields in `odoo/addons/base/models/res_partner.py:301-375`.
+Its commercial partner is computed and, for a root, is the partner itself
+(`res_partner.py:395-398,602-608`; pinned source commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`). This slice is only a synthetic
+projection, not an implementation or proof of that Odoo behavior. It accepts
+only an explicitly nonblank name, type `contact`, explicit boolean-or-null
+`isCompany` and `active`, null company, parent, country, state, industry and
+salesperson references, a commercial reference equal to the same source record
+ID, and an empty deferred list. Supplied scalar values, including nulls, are
+written exactly; no Odoo or target default is inferred. Unrepresented fields are
+not claimed migrated: callers must supply deferred evidence for any such known
+value. In particular, a non-null company reference is quarantined, not replaced
+with null. Odoo's full partner behavior and a future jointly owned
+company/partner cycle remain unknown; no company importer or resolver is added.
+
+Additive migration `20261129060000_res_partner_identity` adds a legacy identity
+mapping from source installation, model, and record ID to the real generated
+`Partner.id` with `ON DELETE RESTRICT`. The fixture-only partial indexes and
+exact, installation-locked comparisons follow the existing identity tracer;
+the canonical Partner schema is not redesigned. The partner insert and its
+generated self-FK update, mapping, checkpoint, and dependency identity commit
+in one transaction, or all roll back. An expected partner ID verifies only a
+mapping present before that batch; names and equal numbers never infer identity.
+Only the named public migration operations and partner catalog observations are
+added; no raw client, transaction, callback, importer, or resolver is exposed.
+
+Unsupported or changed scalar and reference values, and every deferred field,
+are retained as typed evidence with field/encoding and whole-item provenance;
+affected identities and scopes are blocked and dependent checkpoints are
+invalidated. Deferred `raw` is a string with the explicitly supplied
+`json-text` or `base64-bytes` encoding. The snapshot retains its exact raw
+representation, deferred order and repeated elements; malformed encodings,
+missing fields, zero bytes and unpaired surrogates are refused before writes
+with static diagnostics. A supplied expected BigInt in a quarantined whole-item
+snapshot is tagged and recorded as decimal text. Evidence rows that are exact
+duplicates are idempotent, while distinct item pairings and duplicate elements
+inside a source item remain in its whole-item snapshot. Replay records new
+snapshots for an already quarantined identity, even in a different scope;
+scope-wide blocking alone does not attach evidence to unrelated identities.
+
+Red/green evidence: the first public-seam root/self-FK test was red at 0 pass /
+1 fail because `migrateResPartnerBatch` was absent, then green at 1 pass / 0
+fail with 7 assertions. The red was a missing-interface test, not a live Odoo
+oracle or a pre-implementation SQL failure. The owned PostgreSQL fixture tests
+observe the mapping FK's `RESTRICT` rule through the read-only catalog, not a
+delete probe; rollback tests inspect the absence of rows, mappings and
+checkpoints after a later expected-ID failure. A later regression for three
+conflicting items with two expected-ID associations was red at 0 / 1 with
+only two item snapshots, then green at 1 / 0 with five assertions; the conflict
+path now retains all distinct whole-item associations. The isolated schema runner
+applied all 36 migrations, reported drift 0, and passed 154 / 0 tests with 702
+assertions in the 50 ordinary suites.
+
+Final local gates used Bun `1.4.6-canary.1+618c2546e`: the partner integration
+command passed 24 / 0 with 223 assertions in five files; currency passed 44 / 0
+with 436 assertions in seven files; analytic passed 161 / 0 with 721 assertions
+in 24 files; and the two separately owned schema suites passed 7 / 0 with 16
+assertions. The pkg-db unit command passed 139 / 0 with 391 assertions in 21
+files. The partner/currency CI and schema-runner guards passed 13 / 0 with 58
+assertions. Format, lint including generated-client check, package boundaries,
+and uncached typecheck passed. All 35 earlier `migration.sql` files matched
+`bb3c6d6df590c43b0d4b4e21cf6b9f5da135c633` byte-for-byte; the 36-migration
+inventory checksum is `d0bee6c265bd692fc6535e48fb92c9fa37c80963a8044515ef744895a69ef44b`.
+
+Database-backed integration and schema tests used newly created, ownership-
+verified PG19 fixtures with no network or host-published port and no ambient
+database URL. The pkg-db unit command also includes an owned isolated comparison
+fixture, in addition to stubbed and static tests. The CI/runner guard tests use
+file inspection and stubs, not PostgreSQL. The workflow explicitly names all
+partner suites under an isolated environment and concurrency cap, and its guard
+checks the on-disk suite inventory and executes the workflow step with a stub.
+These are local results; no GitHub Actions run, real import, or cutover is claimed.
+
+One self-owning schema-suite attempt timed out at the default five-second limit
+during fixture cleanup (6 pass / 1 fail). Docker subsequently reported container
+`f37623fd73f681ddd899eb1d47638663d82390cd0bc00c0c86a479550ab57772` absent.
+Its private scratch root `/tmp/opencode/odoo-pg-HPXCRx` remained with inodes
+`13707390` through `13707394`; a socket and its lock remained below it, but no
+PostgreSQL data files were found. On 30 Nov 2026, a separate worker removed the
+path through fresh ownership-checked recovery after verifying the empty/stale
+socket artifacts, the absent container, no `fuser` holders, and no matching
+`lsof +L1` entries. The original inode ownership proof from the stopped test was
+lost and was not recovered. This cleanup trusts the current OS user and local
+Docker administrator; it does not prove that a same-user actor was prevented.
+The stopped-grant case then passed alone (1 / 0), and both self-owning suites
+passed at concurrency one (7 / 0). This is a local timeout and cleanup
+limitation, not a CI result.
+
+During final checks the default `bun` changed to stable `1.4.4+38afee6c8`, and
+one lint attempt recursively invoked the package script until `E2BIG`. The
+checks were repeated with a private copy of the exact pinned binary, verified
+against SHA-256 `b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`
+and its full revision. The global Bun installation was not changed by this task.
+
+Limitations: each installation is serialized by the fixture advisory lock.
+Submitted mapping lookups use groups of at most 500 values and 64,000 bytes of
+individual JSON-encoded strings; one larger value is sent intact. Installation
+parameters and SQL framing are outside that budget. Evidence and checkpoint
+scans, total input, memory, JSON expansion and throughput remain unbounded or
+unmeasured, and the transaction timeout is 30 seconds. The partial indexes do
+not protect long keys against external writers; resource exhaustion, timeout or
+PostgreSQL text limits can prevent evidence persistence, in which case the
+transaction fails rather than reporting quarantine. No 2,000-byte currency
+code policy is applied to unindexed Partner.name. The fixture boundary trusts
+the current OS user and local Docker daemon. Real import, executor recovery,
+Odoo parity and production cutover are not established. A real cutover stays
+blocked until rewrite readiness, an approved cutover, verified backup/restore,
+source and target validation, and a freeze of source writes.
+
+### Integrated feature branch verification (30 Nov 2026)
+
+This branch combines the independently accepted partner tracer
+(`91600c780bfccd3056a1cf896d9586102d93cd1b`) and schema proof guard
+(`97127f737996c1181cf5e8abf33c603c65266e97`) with no new public contract,
+schema design, test seam, or behavior. Four files overlapped. The guard's
+fake-Docker regressions and guard-before-write ordering in
+`packages/pkg-db/tests/schema-gate.test.ts` were retained, with the fake
+inventory set to 36 migrations and the wrong-history cases set to 35 so they
+still fail before drift. The runner keeps the guard call before `createdb`
+and the 36-migration deploy, ledger, and `APPLIED_MIGRATIONS` checks. The
+coverage map and this ledger keep both features; current-state counts say 36,
+while earlier 34/35 counts stay as historical evidence of prior slices.
+
+Integrated local gates used the pre-existing pinned Bun binary at
+`/tmp/opencode/partner-bun.LuT2tl8L/bun`, revision
+`1.4.6-canary.1+618c2546e`, SHA-256
+`b813d051a32ddfc78b2828ea56383e00b5302beb068167ef8c6c56fb7980de77`. The
+first-party asset endpoint still returned 404, so no replacement artifact was
+accepted and the global Bun installation was not changed. Dependencies were
+installed from the local cache with `bun install --frozen-lockfile --offline`;
+Prisma client generation used placeholder URLs only, with no database
+connection. `bun run format:check` (227 files), `bun run lint` plus the
+generated-client check, `bun run lint:boundaries` (208 modules, 729
+dependencies), `bunx turbo run check --force` (6/6 packages, zero cached),
+and `git diff --check HEAD` all passed. No new `ponytail:` marker was
+introduced.
+
+The focused CI/runner guard command over `partner-ci`, `schema-gate`,
+`test-database`, `currency-ci`, `pinned-bun`,
+`migration-history-guard`, and `generate-check` passed 49 / 49 with 154
+assertions in seven files. All `@odoo/pkg-db` unit tests passed 142 / 142 with
+412 assertions in 21 files. The committed isolated runner, invoked with an
+`env -i` allowlist and a disposable ownership-verified PG19 container with no
+published host port, reported `36 migrations found`, `APPLIED_MIGRATIONS 36`,
+`No difference detected`, and 154 / 154 tests with 702 assertions in the
+retained 50 ordinary suites. The two self-owning suites passed 7 / 7 with 16
+assertions at concurrency one. Partner integration passed 24 / 24 with 223
+assertions in five files, currency integration 44 / 44 with 436 assertions in
+seven files, and analytic integration 161 / 161 with 721 assertions in 24
+files.
+
+All 35 earlier `migration.sql` files stayed byte-identical to
+`bb3c6d6df590c43b0d4b4e21cf6b9f5da135c633`; the 36th partner migration
+matches its accepted commit, and the 36-file inventory checksum remains
+`d0bee6c265bd692fc6535e48fb92c9fa37c80963a8044515ef744895a69ef44b`.
+Every database-backed command used a newly owned, network-isolated fixture
+with no host-published port and no ambient database URL; no unowned database
+was contacted. These are local results only: no GitHub Actions run, Odoo
+parity, production import, or cutover is claimed. The runner boundary still
+trusts the current OS user and local Docker administrator, and inspection and
+use remain separate operations.
+
+### Canary CI runtime switch (30 Nov 2026)
+
+Odoo 20 has no Bun CI bootstrap. Status: implemented and locally verified on the
+new canary revision; actual GitHub Actions execution has not been observed.
+Migration disposition: CI-only infrastructure, no real data migrated, no
+production contract, packageManager, or lockfile change, and no cutover.
+
+**Decision and rule conflict, recorded truthfully.** Mandatory team
+`github-actions` rule #1 requires a Bun-native `ci.yml` to provision with
+`oven-sh/setup-bun@v2` and `bun-version-file: package.json`, so the runtime
+comes from `packageManager`/`devEngines` and never a hand-typed tag. For this
+task the user decided to override that version-file guidance and pass the
+`canary` channel explicitly through the action. No rule patch was proposed, no
+human approval exists, and the team rule was not changed. The action itself
+remains full-SHA pinned with a trailing version comment, per the supply-chain
+rule.
+
+**Why the old pin was retired.** The first-party asset `806649343` recorded in
+the dated pin entry above now returns HTTP 404 (verified directly against the
+GitHub release asset API). The current canary release exposes asset
+`810423529`: archive SHA-256
+`7d037c686ae2a7c02c29dc196d36a5f50d9be4b4064687d8b48bf95edb138b3d`, extracted
+binary SHA-256
+`6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`,
+`bun --version` `1.4.6`, and `bun --revision`
+`1.4.6-canary.1+1099a5e1a`. That revision is newer and different than the
+`1.4.6-canary.1+618c2546e` used for every earlier gate; cross-revision parity
+is not assumed.
+
+**Changed files.** Both `.github/workflows/ci.yml` and
+`.github/workflows/force-gate.yml` now install Bun with
+`uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` and
+`bun-version: canary`; timeouts, env allowlists, checkout pinning, isolated
+fixture steps, and the uncached force gate are unchanged. The explicit action
+input governs CI, not `packageManager`. `.github/scripts/install-pinned-bun.sh`
+and its seven now-false tests in `packages/pkg-db/tests/pinned-bun.test.ts`
+were removed. The new approved-seam regression
+`packages/pkg-db/tests/setup-bun-ci.test.ts` parses both workflows and refuses
+a missing SHA pin, missing `# v2` comment, strict semver, version file, mutable
+action tag, or any installer path; `schema-gate.test.ts` was updated to require
+the setup-bun pin. The `ci.yml` code filter already contains
+`.github/workflows/**`, so workflow changes still select gates; no filter edit
+was needed. The regression was red before the workflow change at 14 pass / 3
+fail (72 assertions), then green at 17 pass / 0 fail (96 assertions) in the two
+files.
+
+**Floating-channel tradeoff.** setup-bun `canary` is a floating channel: a
+future upstream release changes the CI runtime without this repository's
+approval. Exact reproducibility from the retired asset/revision pin is
+intentionally traded for channel availability; this is not a claim of an
+immutable pin. Local gates were rerun with the newly verified canary binary,
+not the retired one; a GitHub Actions run with this input has not yet been
+observed.
+
+**Gate evidence on the new revision** (binary SHA-256
+`6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`,
+`bun --revision` `1.4.6-canary.1+1099a5e1a`; every command used an `env -i`
+PATH/HOME/CI/TMPDIR allowlist with a new disposable directory and no ambient
+database URL): `bun install --frozen-lockfile --offline`, Prisma generation
+with placeholder URLs, `bun run format:check` (227 files),
+`bun run lint` plus the generated-client check (197 files),
+`bun run lint:boundaries` (208 modules, 726 dependencies), and
+`bunx turbo run check --force` (6/6 packages, zero cached) all passed.
+The focused CI/runner guards over `partner-ci`, `schema-gate`,
+`test-database`, `currency-ci`, `setup-bun-ci`, `migration-history-guard`,
+and `generate-check` passed 46 / 0 with 150 assertions in seven files; all
+`pkg-db` unit tests passed 139 / 0 with 408 assertions in 21 files. The
+committed isolated runner, using a newly owned, ownership-verified PG19
+container with `none` network, recursively read-only mounts, and no published
+host port, reported `36 migrations found`, `APPLIED_MIGRATIONS 36`,
+`No difference detected`, and 154 / 0 tests with 702 assertions in the 50
+ordinary suites. The two self-owning suites passed 7 / 0 with 16 assertions;
+partner integration 24 / 0 with 223 assertions in five files; currency
+integration 44 / 0 with 436 assertions in seven files; and analytic integration
+161 / 0 with 721 assertions in 24 files. `git diff --check HEAD` passed. All
+35 earlier `migration.sql` files remain byte-identical to base `bb3c6d6` by
+git blob id (concatenated SHA-256
+`a2cd2ca25f03e3da69c4f74828325340812a359849a1f7ccd80ac2c2272218b9`
+in both trees); the 36th matches accepted commit `8919965`, and the
+36-file inventory concatenation hashes to
+`36a74bc2db326667b9a45d91ad087c9c644d7934a826ee9b915c099d0e58af32`.
+Every database-backed command created and removed its own fixture; no unowned
+database, ambient URL, real source data, snapshot, credential, production
+import, or cutover was used.
+
+Limits: GitHub Actions execution on the canary channel, other operating
+systems, Odoo parity, external-writer concurrency, and real cutover remain
+unobserved or blocked.
+
+### CI trusted temp root follow-up (30 Nov 2026)
+
+Odoo 20 has no equivalent CI harness. Status: implemented and locally verified;
+CI has not yet been rerun green. Migration disposition: CI-only infrastructure,
+no real data migrated, no production contract change, and no cutover.
+
+PR #31 run `46339360025`, job `141587163173`, failed at `Isolated schema gate`
+with `Refusing an untrusted temporary directory.` The workflow set
+`TMPDIR="${RUNNER_TEMP:-/tmp}"`. On runner-8,
+`RUNNER_TEMP=/home/xiro/github-runners/runner-8/_work/_temp`; its parent
+`/home/xiro/github-runners/runner-8/_work` was mode `0775`, uid `1000`, and
+group-writable without the sticky bit. The trusted-temp guard walked that parent
+and correctly rejected it. Bun canary `1.4.6-canary.1+1099a5e1a` was installed
+correctly; this was not a Bun installation failure.
+
+The gates job now creates `/tmp/odoo-ci-tmp` with `install -d -m 0700` and all
+five isolated `env -i` steps (schema gate, two owned suites, analytic, currency,
+and partner) set `TMPDIR="/tmp/odoo-ci-tmp"` instead of inheriting
+`RUNNER_TEMP`. The guard is unchanged. The 36-migration runner, 50 ordinary
+suites, two owned suites, no published port, recursive read-only mounts,
+ownership rechecks, SHA-pinned setup-bun canary action, and timeouts are
+unchanged.
+
+The approved CI/runner regression in
+`packages/pkg-db/tests/ci-temp.test.ts` parses the workflow and executes every
+isolated step with command stubs under a fake runner tree whose `_work` parent
+is mode `0775` and non-sticky. It was red at 6 fail / 14 pass across the new CI
+temp tests and existing schema-runner tests, then green at 28 / 0 with the
+partner, currency, and setup-bun guards. The negative schema-runner case still
+refuses a private temp directory below a group-writable non-sticky parent before
+Docker runs.
+
+Local evidence used Bun `1.4.6-canary.1+1099a5e1a` (binary SHA-256
+`6707122743ff51ffb2afa1ae9d1afafa594d90029ccee1cc5a6f1a4bb4e91d58`) and
+`env -i PATH=/home/xiro/.bun/bin:/usr/local/bin:/usr/bin:/bin HOME=... CI=true
+TMPDIR=/tmp/odoo-ci-tmp`; the temp root was newly created mode `0700`, uid
+`1000`. Format check passed on 228 files, lint and generated-client check on
+198 files, boundaries on 209 modules / 732 dependencies, and typecheck on all
+six packages. The focused CI/runner and fixture guards passed 53 / 0 with 181
+assertions in eight files; all pkg-db unit tests passed 146 / 0 with 439
+assertions in 22 files. The committed runner reported 36 migrations,
+`APPLIED_MIGRATIONS 36`, `No difference detected`, and 154 / 0 tests with 702
+assertions in the 50 ordinary suites. The two owned suites passed 7 / 0 with 16
+assertions; partner passed 24 / 0 with 223 assertions; currency passed 44 / 0
+with 436 assertions; and analytic passed 161 / 0 with 721 assertions. Every
+database-backed command used a newly owned, network-isolated PG19 fixture with
+no published host port and no ambient database URL. `git diff --check` passed,
+all 35 prior migration SQL files stayed byte-identical to base `bb3c6d6`, and
+the diff added no new Ponytail debt marker. No GitHub Actions success is claimed.
 
 ### Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)
 
@@ -456,21 +1418,21 @@ upgraded). Every change below is a rewrite decision, not Odoo behavior. The migr
 is non-destructive and fails before changing anything when a preflight finds rows
 the new constraints would reject.
 
-| Area                            | Odoo 20                                                                                                                                     | Rewrite                                                                                                                                                                                                                                                                                                                                                                                            | Status and evidence                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identity feasibility pilot      | `id` is an `int4` serial column.                                                                                                            | A scratch migration converted `Currency.id` to `GENERATED ALWAYS AS IDENTITY`; `prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code` on PostgreSQL 19.0 with Prisma 7.10.1 reported no difference. The scratch migration was deleted.                                                                                                                           | Passed, so identity is adopted for slices 1-6. See the next row.                                                                                                                                                                                                                                                                                                          |
-| Generated ids                   | Serial column with an owned sequence.                                                                                                       | Every `id` column in this slice is `GENERATED ALWAYS AS IDENTITY`. The migration drops the default and the owned sequence and restarts the identity after the larger of `max(id)+1` and the old sequence position, so ids that were handed out and later deleted are not reused. The Prisma schema keeps `BigInt @default(autoincrement())`. An explicit `id` now needs `OVERRIDING SYSTEM VALUE`. | Implemented and tested (identity flag, rejection with SQLSTATE `428C9`, counter ahead of seeded data). Tests that created rows with explicit ids through Prisma now insert those rows with raw SQL. Existing deployments importing legacy ids must use `OVERRIDING SYSTEM VALUE`.                                                                                         |
-| Timestamps                      | Naive UTC `timestamp` columns.                                                                                                              | All `created_at` and `updated_at` columns in the slice are `timestamptz(6)`. Existing values are read as UTC (`AT TIME ZONE 'UTC'`), so each instant is preserved.                                                                                                                                                                                                                                 | Implemented and tested (column types, round trip under a non-UTC session zone, upgrade preserves instants).                                                                                                                                                                                                                                                               |
-| Closed selections               | Python selection, stored as `varchar`, checked by the ORM only.                                                                             | `CHECK (col IN (...))`, added `NOT VALID` and validated in the same migration after a preflight. NULL stays allowed. Columns: `Country.name_position`, `Country.postal_requirement`, `Currency.position`, `Language.direction`, `Language.time_format`, `Language.week_start`, `Language.grouping`, `RecordSequence.implementation`.                                                               | Implemented and tested. Closed means no `selection_add` for that field in `odoo-old/addons` (scanner output `scripts/scan-odoo-addons.py --all`). Odoo does not enforce these in SQL, so data written by custom code can now be rejected. The test helper `ui-test-helpers.ts` used `'HH:mm:ss'` and `'3'` for a language; it now uses Odoo's `'%H:%M:%S'` and `'[3,0]'`. |
-| Open selections left as strings | `Partner.type` is extended by `l10n_es_edi_facturae`; `ir.access` `operation` has no static value list; `Language.date_format` is computed. | No CHECK on `Partner.type`, `AccessRule.operation`, `Language.date_format`.                                                                                                                                                                                                                                                                                                                        | Evaluated, not adopted: addons extend or compute the values. Evidence: scanner output.                                                                                                                                                                                                                                                                                    |
-| `Country.code`                  | `CHECK (length(code) = 2 and upper(code) = code)`                                                                                           | The `NOT VALID` check is validated after a preflight.                                                                                                                                                                                                                                                                                                                                              | Implemented and tested. See "SQL naming and country-code check". `NOT ENFORCED` evaluated, not adopted.                                                                                                                                                                                                                                                                   |
-| Sequence date ranges            | `UNIQUE(sequence_id, date_from, date_to)` only. `ir_sequence.py` has no overlap or order check.                                             | `EXCLUDE USING gist (sequence_id WITH =, daterange(date_from, date_to, '[]') WITH &&)` (needs `btree_gist`) and `CHECK (date_from <= date_to)`. The migration aborts if existing ranges overlap or are reversed.                                                                                                                                                                                   | Intentional stricter rule, implemented and tested; `prisma migrate diff` stays clean with the exclusion constraint. PostgreSQL 18 `WITHOUT OVERLAPS` needs one range column, so it does not apply to two date columns. Odoo behavior for overlapping ranges: unknown (it picks the first match with `limit=1`).                                                           |
-| `CurrencyRate`                  | `_unique_name_per_day` is `UNIQUE (currency_id, company_id, name) NULLS NOT DISTINCT` (`res_currency.py:433`).                              | `CurrencyRate_scope_date_key` already is `UNIQUE (currency_id, company_id, effective_date) NULLS NOT DISTINCT` (since `20261128070000_foundation`) and is unchanged. The table stores one `effective_date`, not a range, so `WITHOUT OVERLAPS` does not apply.                                                                                                                                     | Evaluated, no change needed. Odoo's second index (`name DESC`) is a physical duplicate and is not mirrored.                                                                                                                                                                                                                                                               |
-| Foreign-key indexes added       | Not compared index by index.                                                                                                                | Added: `User.sale_team_id`, `Country.currency_id`, `CurrencyRate.company_id`, `ClearingLabel.country_id`, `PartnerBankAccount.region_id`, `PartnerBankAccount.clearing_label_id`, `Company.currency_id`, `Partner.industry_id`.                                                                                                                                                                    | Implemented; these columns are used by `ON DELETE` actions and joins. `prisma migrate diff` and an index-name test cover them. No query-plan measurement was made.                                                                                                                                                                                                        |
-| Redundant indexes               | n/a                                                                                                                                         | None found in this slice.                                                                                                                                                                                                                                                                                                                                                                          | Reviewed.                                                                                                                                                                                                                                                                                                                                                                 |
-| `NOT NULL` and invariant checks | Many columns are nullable in Odoo, including `active`, `create_date`, `write_date`.                                                         | Unchanged.                                                                                                                                                                                                                                                                                                                                                                                         | Considered, not applied: the Prisma schema, the reference profile (`odoo-reference-core.md`) and existing tests keep these nullable, and none proves a safe `NOT NULL`.                                                                                                                                                                                                   |
-| `NOT ENFORCED` constraints      | n/a                                                                                                                                         | Not used.                                                                                                                                                                                                                                                                                                                                                                                          | Evaluated, not adopted: no rule in this slice must be documented without enforcement.                                                                                                                                                                                                                                                                                     |
-| Test-only changes               | n/a                                                                                                                                         | Tests that created `ProductVariant` rows with explicit ids through Prisma (a table converted by the next migration) now insert them with raw SQL and `OVERRIDING SYSTEM VALUE`.                                                                                                                                                                                                                    | `stock.integration.ts`, `package-quant.integration.ts`, `stock-movement.integration.ts`.                                                                                                                                                                                                                                                                                  |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Identity feasibility pilot | `id` is an `int4` serial column. | A scratch migration converted `Currency.id` to `GENERATED ALWAYS AS IDENTITY`; `prisma migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code` on PostgreSQL 19.0 with Prisma 7.10.1 reported no difference. The scratch migration was deleted. | Passed, so identity is adopted for slices 1-6. See the next row. |
+| Generated ids | Serial column with an owned sequence. | Every `id` column in this slice is `GENERATED ALWAYS AS IDENTITY`. The migration drops the default and the owned sequence and restarts the identity after the larger of `max(id)+1` and the old sequence position, so ids that were handed out and later deleted are not reused. The Prisma schema keeps `BigInt @default(autoincrement())`. An explicit `id` now needs `OVERRIDING SYSTEM VALUE`. | Implemented and tested (identity flag, rejection with SQLSTATE `428C9`, counter ahead of seeded data). Tests that created rows with explicit ids through Prisma now insert those rows with raw SQL. Existing deployments importing legacy ids must use `OVERRIDING SYSTEM VALUE`. |
+| Timestamps | Naive UTC `timestamp` columns. | All `created_at` and `updated_at` columns in the slice are `timestamptz(6)`. Existing values are read as UTC (`AT TIME ZONE 'UTC'`), so each instant is preserved. | Implemented and tested (column types, round trip under a non-UTC session zone, upgrade preserves instants). |
+| Closed selections | Python selection, stored as `varchar`, checked by the ORM only. | `CHECK (col IN (...))`, added `NOT VALID` and validated in the same migration after a preflight. NULL stays allowed. Columns: `Country.name_position`, `Country.postal_requirement`, `Currency.position`, `Language.direction`, `Language.time_format`, `Language.week_start`, `Language.grouping`, `RecordSequence.implementation`. | Implemented and tested. Closed means no `selection_add` for that field in `odoo-old/addons` (scanner output `scripts/scan-odoo-addons.py --all`). Odoo does not enforce these in SQL, so data written by custom code can now be rejected. The test helper `ui-test-helpers.ts` used `'HH:mm:ss'` and `'3'` for a language; it now uses Odoo's `'%H:%M:%S'` and `'[3,0]'`. |
+| Open selections left as strings | `Partner.type` is extended by `l10n_es_edi_facturae`; `ir.access` `operation` has no static value list; `Language.date_format` is computed. | No CHECK on `Partner.type`, `AccessRule.operation`, `Language.date_format`. | Evaluated, not adopted: addons extend or compute the values. Evidence: scanner output. |
+| `Country.code` | `CHECK (length(code) = 2 and upper(code) = code)` | The `NOT VALID` check is validated after a preflight. | Implemented and tested. See "SQL naming and country-code check". `NOT ENFORCED` evaluated, not adopted. |
+| Sequence date ranges | `UNIQUE(sequence_id, date_from, date_to)` only. `ir_sequence.py` has no overlap or order check. | `EXCLUDE USING gist (sequence_id WITH =, daterange(date_from, date_to, '[]') WITH &&)` (needs `btree_gist`) and `CHECK (date_from <= date_to)`. The migration aborts if existing ranges overlap or are reversed. | Intentional stricter rule, implemented and tested; `prisma migrate diff` stays clean with the exclusion constraint. PostgreSQL 18 `WITHOUT OVERLAPS` needs one range column, so it does not apply to two date columns. Odoo behavior for overlapping ranges: unknown (it picks the first match with `limit=1`). |
+| `CurrencyRate` | `_unique_name_per_day` is `UNIQUE (currency_id, company_id, name) NULLS NOT DISTINCT` (`res_currency.py:433`). | `CurrencyRate_scope_date_key` already is `UNIQUE (currency_id, company_id, effective_date) NULLS NOT DISTINCT` (since `20261128070000_foundation`) and is unchanged. The table stores one `effective_date`, not a range, so `WITHOUT OVERLAPS` does not apply. | Evaluated, no change needed. Odoo's second index (`name DESC`) is a physical duplicate and is not mirrored. |
+| Foreign-key indexes added | Not compared index by index. | Added: `User.sale_team_id`, `Country.currency_id`, `CurrencyRate.company_id`, `ClearingLabel.country_id`, `PartnerBankAccount.region_id`, `PartnerBankAccount.clearing_label_id`, `Company.currency_id`, `Partner.industry_id`. | Implemented; these columns are used by `ON DELETE` actions and joins. `prisma migrate diff` and an index-name test cover them. No query-plan measurement was made. |
+| Redundant indexes | n/a | None found in this slice. | Reviewed. |
+| `NOT NULL` and invariant checks | Many columns are nullable in Odoo, including `active`, `create_date`, `write_date`. | Unchanged. | Considered, not applied: the Prisma schema, the reference profile (`odoo-reference-core.md`) and existing tests keep these nullable, and none proves a safe `NOT NULL`. |
+| `NOT ENFORCED` constraints | n/a | Not used. | Evaluated, not adopted: no rule in this slice must be documented without enforcement. |
+| Test-only changes | n/a | Tests that created `ProductVariant` rows with explicit ids through Prisma (a table converted by the next migration) now insert them with raw SQL and `OVERRIDING SYSTEM VALUE`. | `stock.integration.ts`, `package-quant.integration.ts`, `stock-movement.integration.ts`. |
 
 ### Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)
 
@@ -482,84 +1444,84 @@ Covers the models in `technical_metadata`, `attachments`, `units`, `products` an
 `20261128390000_modern_base_core`, then upgraded). Same preflight and non-destructive
 rules as the base-core migration.
 
-| Area                            | Odoo 20                                                                                                                                                                                                                                                                   | Rewrite                                                                                                                                                                                                                                                                                                                                   | Status and evidence                                                                                                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Generated ids                   | Serial column.                                                                                                                                                                                                                                                            | `GENERATED ALWAYS AS IDENTITY` for every `id` column in the slice, with the same restart rule as the base-core migration.                                                                                                                                                                                                                 | Implemented and tested. Identity pilot result is recorded in the base-core section.                                                                                  |
-| Timestamps                      | Naive UTC.                                                                                                                                                                                                                                                                | `created_at`, `updated_at` and `ProductPricelistItem.start_date`/`end_date` are `timestamptz(6)`; values are read as UTC. `ProductSupplierInfo` `start_date`/`end_date` stay `date`.                                                                                                                                                      | Implemented and tested.                                                                                                                                              |
-| Closed selections               | ORM-only check.                                                                                                                                                                                                                                                           | CHECK added for `ModelMetadata.state`, `ModelFieldMetadata.state`, `ModelFieldMetadata.translate`, `ModelFieldMetadata.on_delete`, `ProductTemplate.type`, `ProductAttribute.create_variant`, `ProductAttribute.display_type`, `ProductPricelistItem.applied_on`, `ProductPricelistItem.base`, `ProductPricelistItem.compute_price`.      | Implemented and tested. Each has no `selection_add` in `odoo-old/addons` (scanner output).                                                                           |
-| Open selections left as strings | `ProductTemplate.service_tracking` is extended by `sale_project`, `event_product`, `repair` and others; `Attachment.attachment_type` by `cloud_storage`; `ModelFieldMetadata.field_type` (`ttype`) by `base_sparse_field`; `ModelFieldMetadata.index` has no static list. | No CHECK.                                                                                                                                                                                                                                                                                                                                 | Evaluated, not adopted. Evidence: scanner output; `technical-product-modern.integration.ts` inserts an extended value into `service_tracking` and `attachment_type`. |
-| `ProductPricelistItem` dates    | `date_start`/`date_end` are datetimes.                                                                                                                                                                                                                                    | The rewrite columns are timestamps and become `timestamptz(6)`. The rewrite adds no range constraint. Odoo's `_check_date_range` rejects `date_start >= date_end` in the ORM (`product_pricelist_item.py:382`); that rule is not added.                                                                                                   | Considered, not applied: not proven safe for existing data.                                                                                                          |
-| Redundant indexes dropped       | n/a                                                                                                                                                                                                                                                                       | Dropped `ModelFieldMetadata_technical_model_name_idx` (prefix of the unique key `technical_model_name, name`), `ModelFieldSelection_field_id_idx` (prefix of `field_id, value`), `ProductTemplateAttributeValue_line_id_idx` (prefix of `line_id, value_id`), and `ProductUnit_barcode_idx` (partial copy of the unique `barcode` index). | Implemented; reads covered by the unique indexes keep their plan. No query-plan measurement was made.                                                                |
-| Foreign-key indexes added       | n/a                                                                                                                                                                                                                                                                       | Added `ProductCategory.company_id` and `ProductTemplate.currency_id`.                                                                                                                                                                                                                                                                     | Implemented.                                                                                                                                                         |
-| `NOT NULL` and invariant checks | Nullable in Odoo.                                                                                                                                                                                                                                                         | Unchanged.                                                                                                                                                                                                                                                                                                                                | Considered, not applied (same reason as base core).                                                                                                                  |
-| `NULLS NOT DISTINCT`            | n/a                                                                                                                                                                                                                                                                       | No unique key in this slice changed.                                                                                                                                                                                                                                                                                                      | Considered, not applied: NULL semantics of each Odoo unique definition in this slice were not re-verified; behavior is unchanged.                                    |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for every `id` column in the slice, with the same restart rule as the base-core migration. | Implemented and tested. Identity pilot result is recorded in the base-core section. |
+| Timestamps | Naive UTC. | `created_at`, `updated_at` and `ProductPricelistItem.start_date`/`end_date` are `timestamptz(6)`; values are read as UTC. `ProductSupplierInfo` `start_date`/`end_date` stay `date`. | Implemented and tested. |
+| Closed selections | ORM-only check. | CHECK added for `ModelMetadata.state`, `ModelFieldMetadata.state`, `ModelFieldMetadata.translate`, `ModelFieldMetadata.on_delete`, `ProductTemplate.type`, `ProductAttribute.create_variant`, `ProductAttribute.display_type`, `ProductPricelistItem.applied_on`, `ProductPricelistItem.base`, `ProductPricelistItem.compute_price`. | Implemented and tested. Each has no `selection_add` in `odoo-old/addons` (scanner output). |
+| Open selections left as strings | `ProductTemplate.service_tracking` is extended by `sale_project`, `event_product`, `repair` and others; `Attachment.attachment_type` by `cloud_storage`; `ModelFieldMetadata.field_type` (`ttype`) by `base_sparse_field`; `ModelFieldMetadata.index` has no static list. | No CHECK. | Evaluated, not adopted. Evidence: scanner output; `technical-product-modern.integration.ts` inserts an extended value into `service_tracking` and `attachment_type`. |
+| `ProductPricelistItem` dates | `date_start`/`date_end` are datetimes. | The rewrite columns are timestamps and become `timestamptz(6)`. The rewrite adds no range constraint. Odoo's `_check_date_range` rejects `date_start >= date_end` in the ORM (`product_pricelist_item.py:382`); that rule is not added. | Considered, not applied: not proven safe for existing data. |
+| Redundant indexes dropped | n/a | Dropped `ModelFieldMetadata_technical_model_name_idx` (prefix of the unique key `technical_model_name, name`), `ModelFieldSelection_field_id_idx` (prefix of `field_id, value`), `ProductTemplateAttributeValue_line_id_idx` (prefix of `line_id, value_id`), and `ProductUnit_barcode_idx` (partial copy of the unique `barcode` index). | Implemented; reads covered by the unique indexes keep their plan. No query-plan measurement was made. |
+| Foreign-key indexes added | n/a | Added `ProductCategory.company_id` and `ProductTemplate.currency_id`. | Implemented. |
+| `NOT NULL` and invariant checks | Nullable in Odoo. | Unchanged. | Considered, not applied (same reason as base core). |
+| `NULLS NOT DISTINCT` | n/a | No unique key in this slice changed. | Considered, not applied: NULL semantics of each Odoo unique definition in this slice were not re-verified; behavior is unchanged. |
 
 ### Modern schema rewrite: UI and actions (migration `20261128410000_modern_ui_actions`)
 
 Covers the models in `actions`, `cron`, `defaults`, `embedded_actions`, `filters_exports`, `menus`, `views` and `report_paperformat` (16 models with an `id`; facet and relation tables keyed by `action_id` or composite keys keep their keys). Storage maps: `schema-actions-map.md`, `schema-cron-map.md`, `schema-ui-report-filter-export-map.md`, `schema-embedded-actions-defaults-map.md`. Tests: `ui-actions-modern.integration.ts` and `ui-actions-modern-upgrade.integration.ts` (replayed to `20261128400000_modern_technical_product`, then upgraded). Same preflight and non-destructive rules as the base-core migration.
 
-| Area                            | Odoo 20                                                                                                                                                                                                                                                                                                                                                                         | Rewrite                                                                                                                                                                                                                                                                               | Status and evidence                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Generated ids                   | Serial column.                                                                                                                                                                                                                                                                                                                                                                  | `GENERATED ALWAYS AS IDENTITY` for the 16 `id` columns, restart rule as in base core. Facet tables (`ActionWindow`, `ActionServer` etc.) use `action_id` as key and have no `id`.                                                                                                     | Implemented and tested. Prisma drift check clean (see base-core pilot).                                                                                                                                                                                                                                                              |
-| Timestamps                      | Naive UTC.                                                                                                                                                                                                                                                                                                                                                                      | Every `created_at`, `updated_at`, `CronJob.next_call`, `last_call`, `first_failure_date` and `CronTrigger.call_at` is `timestamptz(6)`; values are read as UTC.                                                                                                                       | Implemented and tested (`ui-actions-modern-upgrade` checks `next_call`, `last_call`, `call_at`).                                                                                                                                                                                                                                     |
-| Closed selections               | ORM-only check.                                                                                                                                                                                                                                                                                                                                                                 | CHECK added for `Action.binding_type`, `ActionWindow.target`, `ActionUrl.target`, `ActionClient.target`, `ActionServer.update_m2m_operation`, `.update_boolean_value`, `.evaluation_type`, `ActionTodo.state`, `CronJob.interval_type`, `View.mode`, `ReportPaperFormat.orientation`. | Implemented and tested. None has `selection_add` in `odoo-old/addons` (scanner output over all addon dirs; `mail` re-declares `ir.cron.interval_type` and `ir.actions.server.evaluation_type` with `tracking=True` only).                                                                                                            |
-| Open selections left as strings | `ActionServer.state` (extended by `mail`, `sms`), `ActionServer.usage` (`base_automation`), `ActionReport.report_type` (`base_report_wkhtmltox`, `base_report_paper_muncher`), `View.type` (`mail`, `web_hierarchy`), `View.technical_usage` (`mail`, `mass_mailing`), `ActionWindowView.view_mode` (`mail`, `web_hierarchy`). `ReportPaperFormat.format` uses a callable list. | No CHECK.                                                                                                                                                                                                                                                                             | Evaluated, not adopted. Evidence: scanner output; `ui-actions-modern.integration.ts` inserts extended values for `View.type`, `View.technical_usage` and `ActionReport.report_type`.                                                                                                                                                 |
-| ADR 0002 facet invariant        | `Action.type` names the one concrete facet.                                                                                                                                                                                                                                                                                                                                     | Unchanged. The rule "exactly one facet row matching `type`" spans two tables, so it is not a per-row expression. `Action.type` stays open because addons add action classes.                                                                                                          | Considered, not applied. Stays in the service layer (ADR 0002).                                                                                                                                                                                                                                                                      |
-| Translated JSON shape           | Translated `Char`/`Html`/`Text` are stored as a jsonb language dictionary.                                                                                                                                                                                                                                                                                                      | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `Action.name`, `Action.help`, `ActionReport.print_report_name`, `EmbeddedAction.name`, `Menu.name`, `View.arch_db`. Other Json columns in the slice: none.                                                                     | Implemented and tested (`ui-actions-modern` rejects string and array values; upgrade test fails loudly on a string name). Source: `translate=True`/`xml_translate` in `ir_actions.py`, `ir_ui_menu.py`, `ir_ui_view.py`, `ir_embedded_actions.py`, `ir_actions_report.py`. Does not check keys or value types inside the dictionary. |
-| Redundant index dropped         | n/a                                                                                                                                                                                                                                                                                                                                                                             | `ActionWindowView_action_id_idx` (prefix of unique `action_id, view_mode`).                                                                                                                                                                                                           | Implemented; no query-plan measurement.                                                                                                                                                                                                                                                                                              |
-| Foreign-key indexes added       | n/a                                                                                                                                                                                                                                                                                                                                                                             | `SavedFilter.action_id` (the existing composite starts with `model_name`), `ViewCustom.view_id` (the existing composite starts with `user_id`).                                                                                                                                       | Implemented.                                                                                                                                                                                                                                                                                                                         |
-| `NOT NULL` and invariant checks | Nullable in Odoo or ORM-only.                                                                                                                                                                                                                                                                                                                                                   | Unchanged, for example `CronJob.active`, `ActionServer.sequence`, `View.type`.                                                                                                                                                                                                        | Considered, not applied: the reference profiles do not show the columns as `NOT NULL`, and existing upgrade seeds omit them.                                                                                                                                                                                                         |
-| `NULLS NOT DISTINCT`            | n/a                                                                                                                                                                                                                                                                                                                                                                             | No unique key changed. `Action.path` stays NULLS DISTINCT: many actions have no path.                                                                                                                                                                                                 | Considered, not applied.                                                                                                                                                                                                                                                                                                             |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for the 16 `id` columns, restart rule as in base core. Facet tables (`ActionWindow`, `ActionServer` etc.) use `action_id` as key and have no `id`. | Implemented and tested. Prisma drift check clean (see base-core pilot). |
+| Timestamps | Naive UTC. | Every `created_at`, `updated_at`, `CronJob.next_call`, `last_call`, `first_failure_date` and `CronTrigger.call_at` is `timestamptz(6)`; values are read as UTC. | Implemented and tested (`ui-actions-modern-upgrade` checks `next_call`, `last_call`, `call_at`). |
+| Closed selections | ORM-only check. | CHECK added for `Action.binding_type`, `ActionWindow.target`, `ActionUrl.target`, `ActionClient.target`, `ActionServer.update_m2m_operation`, `.update_boolean_value`, `.evaluation_type`, `ActionTodo.state`, `CronJob.interval_type`, `View.mode`, `ReportPaperFormat.orientation`. | Implemented and tested. None has `selection_add` in `odoo-old/addons` (scanner output over all addon dirs; `mail` re-declares `ir.cron.interval_type` and `ir.actions.server.evaluation_type` with `tracking=True` only). |
+| Open selections left as strings | `ActionServer.state` (extended by `mail`, `sms`), `ActionServer.usage` (`base_automation`), `ActionReport.report_type` (`base_report_wkhtmltox`, `base_report_paper_muncher`), `View.type` (`mail`, `web_hierarchy`), `View.technical_usage` (`mail`, `mass_mailing`), `ActionWindowView.view_mode` (`mail`, `web_hierarchy`). `ReportPaperFormat.format` uses a callable list. | No CHECK. | Evaluated, not adopted. Evidence: scanner output; `ui-actions-modern.integration.ts` inserts extended values for `View.type`, `View.technical_usage` and `ActionReport.report_type`. |
+| ADR 0002 facet invariant | `Action.type` names the one concrete facet. | Unchanged. The rule "exactly one facet row matching `type`" spans two tables, so it is not a per-row expression. `Action.type` stays open because addons add action classes. | Considered, not applied. Stays in the service layer (ADR 0002). |
+| Translated JSON shape | Translated `Char`/`Html`/`Text` are stored as a jsonb language dictionary. | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `Action.name`, `Action.help`, `ActionReport.print_report_name`, `EmbeddedAction.name`, `Menu.name`, `View.arch_db`. Other Json columns in the slice: none. | Implemented and tested (`ui-actions-modern` rejects string and array values; upgrade test fails loudly on a string name). Source: `translate=True`/`xml_translate` in `ir_actions.py`, `ir_ui_menu.py`, `ir_ui_view.py`, `ir_embedded_actions.py`, `ir_actions_report.py`. Does not check keys or value types inside the dictionary. |
+| Redundant index dropped | n/a | `ActionWindowView_action_id_idx` (prefix of unique `action_id, view_mode`). | Implemented; no query-plan measurement. |
+| Foreign-key indexes added | n/a | `SavedFilter.action_id` (the existing composite starts with `model_name`), `ViewCustom.view_id` (the existing composite starts with `user_id`). | Implemented. |
+| `NOT NULL` and invariant checks | Nullable in Odoo or ORM-only. | Unchanged, for example `CronJob.active`, `ActionServer.sequence`, `View.type`. | Considered, not applied: the reference profiles do not show the columns as `NOT NULL`, and existing upgrade seeds omit them. |
+| `NULLS NOT DISTINCT` | n/a | No unique key changed. `Action.path` stays NULLS DISTINCT: many actions have no path. | Considered, not applied. |
 
 ### Modern schema rewrite: mail (migration `20261128420000_modern_mail`)
 
 Covers `mail`, `mail_activity`, `mail_notification` and `mail_relations` (8 models with an `id`; relation tables keep composite keys). Storage maps: `schema-mail-foundation-map.md` and the notification/activity sections of `docs/DIFF.md`. `Role` (res.groups) and `MailRole` (`res.role` from the mail addon) stay separate tables; nothing here links them. Tests: `mail-modern.integration.ts` and `mail-modern-upgrade.integration.ts` (replayed to `20261128410000_modern_ui_actions`, then upgraded).
 
-| Area                            | Odoo 20                                                                                                                                                                                                                                                                                                                                            | Rewrite                                                                                                                                                                                                                                                        | Status and evidence                                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Generated ids                   | Serial column.                                                                                                                                                                                                                                                                                                                                     | `GENERATED ALWAYS AS IDENTITY` for `MailMessageSubtype`, `MailMessage`, `MailFollower`, `MailMail`, `MailRole`, `MailActivityType`, `MailActivity`, `MailNotification`.                                                                                        | Implemented and tested.                                                                                                                                                                                                                       |
-| Timestamps                      | Naive UTC.                                                                                                                                                                                                                                                                                                                                         | `created_at`, `updated_at`, `MailMessage.date`, `MailMail.scheduled_date` and `MailNotification.read_date` are `timestamptz(6)`; read as UTC. `MailActivity.date_deadline` and `date_done` stay `date`.                                                        | Implemented and tested.                                                                                                                                                                                                                       |
-| Closed selections               | ORM-only check.                                                                                                                                                                                                                                                                                                                                    | CHECK on `MailActivityType.delay_unit`, `.delay_from`, `.decoration_type`, `.kpi_provider_visibility`, `MailMail.failure_type` and `MailNotification.notification_status`.                                                                                     | Implemented and tested. No `selection_add` for these in `odoo-old/addons` (scanner output). `mail.mail.failure_type` is not extended; `sms`, `sms_twilio` and `snailmail` extend `mail.notification.failure_type`, not the mail one.          |
-| Open selections left as strings | `MailMessage.message_type` (`sms`, `snailmail`), `MailNotification.notification_type` (`sms`, `snail`) and `.failure_type` (`sms`, `sms_twilio`, `snailmail`), `MailActivityType.category` (`calendar`), `MailActivity.technical_usage` (`hr`). `MailMail.state`, all `res_model`/`model` columns and `priority`-like fields are open by decision. | No CHECK.                                                                                                                                                                                                                                                      | Evaluated, not adopted. `MailMail.state` has no `selection_add` in `odoo-old/addons` but stays open because the plan keeps mail `state` extensible for addons outside the scanned tree. `mail-modern.integration.ts` inserts extended values. |
-| Translated JSON shape           | Translated fields are jsonb language dictionaries.                                                                                                                                                                                                                                                                                                 | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `MailMessageSubtype.name`, `.description` and `MailActivityType.name`, `.summary`, `.default_note`.                                                                                                     | Implemented and tested. Source: `translate=True` in `mail_message_subtype.py`, `mail_activity_type.py`.                                                                                                                                       |
-| `Role` vs `MailRole`            | Two models.                                                                                                                                                                                                                                                                                                                                        | Unchanged and separate.                                                                                                                                                                                                                                        | Unchanged; see "Notification, activity, and mail role storage".                                                                                                                                                                               |
-| Redundant indexes dropped       | n/a                                                                                                                                                                                                                                                                                                                                                | `mail_message_model_res_id_idx` (prefix of `model, res_id, id`), `mail_followers__res_model_index` (prefix of the unique `res_model, res_id, partner_id`), `mail_notification__res_partner_id_index` (prefix of the composite starting with `res_partner_id`). | Implemented; no query-plan measurement.                                                                                                                                                                                                       |
-| Foreign-key indexes added       | n/a                                                                                                                                                                                                                                                                                                                                                | `MailMessage.record_company_id`, `MailActivityType.suggested_next_type_id`, `.default_user_id`, `.default_role_id`, `MailNotification.author_id` (the existing author index is partial on failure statuses).                                                   | Implemented.                                                                                                                                                                                                                                  |
-| `NOT NULL` and invariants       | Nullable in Odoo or ORM-only.                                                                                                                                                                                                                                                                                                                      | Unchanged. Existing CHECKs on `MailNotification` and `MailActivity` stay.                                                                                                                                                                                      | Considered, not applied.                                                                                                                                                                                                                      |
-| `NULLS NOT DISTINCT`            | n/a                                                                                                                                                                                                                                                                                                                                                | `MailFollower` unique `res_model, res_id, partner_id` stays NULLS DISTINCT: Odoo's SQL unique treats NULL `res_id` as distinct and `0` is the valid sentinel.                                                                                                  | Considered, not applied.                                                                                                                                                                                                                      |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for `MailMessageSubtype`, `MailMessage`, `MailFollower`, `MailMail`, `MailRole`, `MailActivityType`, `MailActivity`, `MailNotification`. | Implemented and tested. |
+| Timestamps | Naive UTC. | `created_at`, `updated_at`, `MailMessage.date`, `MailMail.scheduled_date` and `MailNotification.read_date` are `timestamptz(6)`; read as UTC. `MailActivity.date_deadline` and `date_done` stay `date`. | Implemented and tested. |
+| Closed selections | ORM-only check. | CHECK on `MailActivityType.delay_unit`, `.delay_from`, `.decoration_type`, `.kpi_provider_visibility`, `MailMail.failure_type` and `MailNotification.notification_status`. | Implemented and tested. No `selection_add` for these in `odoo-old/addons` (scanner output). `mail.mail.failure_type` is not extended; `sms`, `sms_twilio` and `snailmail` extend `mail.notification.failure_type`, not the mail one. |
+| Open selections left as strings | `MailMessage.message_type` (`sms`, `snailmail`), `MailNotification.notification_type` (`sms`, `snail`) and `.failure_type` (`sms`, `sms_twilio`, `snailmail`), `MailActivityType.category` (`calendar`), `MailActivity.technical_usage` (`hr`). `MailMail.state`, all `res_model`/`model` columns and `priority`-like fields are open by decision. | No CHECK. | Evaluated, not adopted. `MailMail.state` has no `selection_add` in `odoo-old/addons` but stays open because the plan keeps mail `state` extensible for addons outside the scanned tree. `mail-modern.integration.ts` inserts extended values. |
+| Translated JSON shape | Translated fields are jsonb language dictionaries. | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `MailMessageSubtype.name`, `.description` and `MailActivityType.name`, `.summary`, `.default_note`. | Implemented and tested. Source: `translate=True` in `mail_message_subtype.py`, `mail_activity_type.py`. |
+| `Role` vs `MailRole` | Two models. | Unchanged and separate. | Unchanged; see "Notification, activity, and mail role storage". |
+| Redundant indexes dropped | n/a | `mail_message_model_res_id_idx` (prefix of `model, res_id, id`), `mail_followers__res_model_index` (prefix of the unique `res_model, res_id, partner_id`), `mail_notification__res_partner_id_index` (prefix of the composite starting with `res_partner_id`). | Implemented; no query-plan measurement. |
+| Foreign-key indexes added | n/a | `MailMessage.record_company_id`, `MailActivityType.suggested_next_type_id`, `.default_user_id`, `.default_role_id`, `MailNotification.author_id` (the existing author index is partial on failure statuses). | Implemented. |
+| `NOT NULL` and invariants | Nullable in Odoo or ORM-only. | Unchanged. Existing CHECKs on `MailNotification` and `MailActivity` stay. | Considered, not applied. |
+| `NULLS NOT DISTINCT` | n/a | `MailFollower` unique `res_model, res_id, partner_id` stays NULLS DISTINCT: Odoo's SQL unique treats NULL `res_id` as distinct and `0` is the valid sentinel. | Considered, not applied. |
 
 ### Modern schema rewrite: sales team and UTM (migration `20261128430000_modern_sales_utm`)
 
 Covers `sales_team` and `utm` (8 models with an `id`: `SalesTeam`, `CrmTeamMember`, `CrmTag`, `UtmCampaign`, `UtmStage`, `UtmMedium`, `UtmSource`, `UtmTag`; `TeamFavoriteUser` and `UtmTagRel` keep composite keys). Storage maps: `schema-sales-team-map.md`, `schema-utm-map.md`. Tests: `sales-utm-modern.integration.ts` and `sales-utm-modern-upgrade.integration.ts`; the `sales-team-tag-constraint` tests are unchanged and pass.
 
-| Area                      | Odoo 20                                                       | Rewrite                                                                                                                                      | Status and evidence                                                                                                               |
-| ------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Generated ids             | Serial column.                                                | `GENERATED ALWAYS AS IDENTITY` for the 8 `id` columns, restart rule as in base core.                                                         | Implemented and tested. Prisma drift check clean.                                                                                 |
-| Timestamps                | Naive UTC.                                                    | `created_at` and `updated_at` are `timestamptz(6)`; values are read as UTC.                                                                  | Implemented and tested (`sales-utm-modern-upgrade`).                                                                              |
-| Closed selections         | n/a                                                           | None: neither addon declares a stored selection column in the mapped models.                                                                 | Nothing to apply.                                                                                                                 |
-| Translated JSON shape     | Translated fields are jsonb language dictionaries.            | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `SalesTeam.name`, `CrmTag.name`, `UtmCampaign.title`, `UtmStage.name`, `UtmTag.name`. | Implemented and tested. Source: `translate=True` in `crm_team.py`, `crm_tag.py`, `utm_campaign.py`, `utm_stage.py`, `utm_tag.py`. |
-| Foreign-key indexes added | n/a                                                           | `SalesTeam.user_id`, `UtmCampaign.user_id`, `UtmCampaign.stage_id`.                                                                          | Implemented.                                                                                                                      |
-| Redundant indexes dropped | n/a                                                           | None found.                                                                                                                                  | Checked by prefix comparison of all indexes and keys.                                                                             |
-| `NOT NULL` and invariants | Nullable in Odoo or ORM-only (`active`, `sequence`, `color`). | Unchanged.                                                                                                                                   | Considered, not applied: reference profiles show them nullable and upgrade seeds omit them.                                       |
-| `NULLS NOT DISTINCT`      | n/a                                                           | No unique key changed.                                                                                                                       | Considered, not applied.                                                                                                          |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for the 8 `id` columns, restart rule as in base core. | Implemented and tested. Prisma drift check clean. |
+| Timestamps | Naive UTC. | `created_at` and `updated_at` are `timestamptz(6)`; values are read as UTC. | Implemented and tested (`sales-utm-modern-upgrade`). |
+| Closed selections | n/a | None: neither addon declares a stored selection column in the mapped models. | Nothing to apply. |
+| Translated JSON shape | Translated fields are jsonb language dictionaries. | CHECK `col IS NULL OR jsonb_typeof(col) = 'object'` on `SalesTeam.name`, `CrmTag.name`, `UtmCampaign.title`, `UtmStage.name`, `UtmTag.name`. | Implemented and tested. Source: `translate=True` in `crm_team.py`, `crm_tag.py`, `utm_campaign.py`, `utm_stage.py`, `utm_tag.py`. |
+| Foreign-key indexes added | n/a | `SalesTeam.user_id`, `UtmCampaign.user_id`, `UtmCampaign.stage_id`. | Implemented. |
+| Redundant indexes dropped | n/a | None found. | Checked by prefix comparison of all indexes and keys. |
+| `NOT NULL` and invariants | Nullable in Odoo or ORM-only (`active`, `sequence`, `color`). | Unchanged. | Considered, not applied: reference profiles show them nullable and upgrade seeds omit them. |
+| `NULLS NOT DISTINCT` | n/a | No unique key changed. | Considered, not applied. |
 
 ### Modern schema rewrite: stock (migration `20261128440000_modern_stock`)
 
 Covers `stock`, `stock_warehouse`, `stock_quant` and `stock_movement` (11 models with an `id`: `StockLocation`, `StockLot`, `StockWarehouse`, `StockStorageCategory`, `StockPackageType`, `StockPackage`, `StockQuant`, `StockPickingType`, `StockPicking`, `StockMove`, `StockMoveLine`; the three relation tables keep composite keys). Storage maps: `schema-stock-map.md`. Tests: `stock-modern.integration.ts` and `stock-modern-upgrade.integration.ts`; the move-line consume-direction and uniqueness tests are unchanged in intent and pass.
 
-| Area                            | Odoo 20                                                                                                                                                                         | Rewrite                                                                                                                                                                                                                                                                                                                                                                                                                                | Status and evidence                                                                                                                                                                                                                              |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Generated ids                   | Serial column.                                                                                                                                                                  | `GENERATED ALWAYS AS IDENTITY` for the 11 `id` columns, restart rule as in base core.                                                                                                                                                                                                                                                                                                                                                  | Implemented and tested. Prisma drift check clean.                                                                                                                                                                                                |
-| Timestamps                      | Naive UTC.                                                                                                                                                                      | Every `created_at`, `updated_at`, `StockQuant.in_date`, `StockPicking.scheduled_date`, `.date_deadline`, `.date_done`, `StockMove.date`, `.date_deadline` and `StockMoveLine.date` is `timestamptz(6)`; read as UTC. `date` columns (`StockLocation.last_inventory_date`, `StockPackage.pack_date`, `StockQuant.inventory_date`) are unchanged.                                                                                        | Implemented and tested (`stock-modern-upgrade`).                                                                                                                                                                                                 |
-| Closed selections               | ORM-only check.                                                                                                                                                                 | CHECK on `StockLocation.usage`, `StockWarehouse.reception_steps` and `.delivery_steps`, `StockStorageCategory.allow_new_product`, `StockPackageType.package_use`, `StockPickingType.move_type`, `.create_backorder` and `.reservation_method`, `StockPicking.move_type`, `StockMove.procure_method`.                                                                                                                                   | Implemented and tested. None has `selection_add` in `odoo-old/addons` (grep of `selection_add` for these field names). Values copied from `stock/models/*.py`. A future addon that extends one of them must drop its CHECK in its own migration. |
-| Open selections left as strings | `StockPickingType.code` (extended by `mrp`, `repair`, `stock_dropshipping`), `StockPicking.state`, `StockMove.state`, `StockMoveLine.state`, `.priority` on pickings and moves. | No CHECK.                                                                                                                                                                                                                                                                                                                                                                                                                              | Open by decision for state and priority; `code` has `selection_add` in `odoo-old/addons`. Tested (`open stock selections stay unconstrained`).                                                                                                   |
-| Translated JSON shape           | Translated fields are jsonb language dictionaries.                                                                                                                              | CHECK on `StockPickingType.name`.                                                                                                                                                                                                                                                                                                                                                                                                      | Implemented and tested.                                                                                                                                                                                                                          |
-| Quantity and dimension types    | `numeric` quantities, `float8` package dimensions.                                                                                                                              | Unchanged: quantity columns stay unbounded `numeric`, `StockPackageType` dimensions and `StockPackage.shipping_weight` stay `float8`.                                                                                                                                                                                                                                                                                                  | Kept as in the base stock migrations; asserted in `stock-modern.integration.ts`.                                                                                                                                                                 |
-| Redundant indexes dropped       | n/a                                                                                                                                                                             | `stock_location__parent_path_index` (prefix of `stock_location_parent_path_id_idx`), `stock_move__product_id_index` (prefix of `stock_move_product_location_index`).                                                                                                                                                                                                                                                                   | Implemented; no query-plan measurement.                                                                                                                                                                                                          |
-| Foreign-key indexes added       | n/a                                                                                                                                                                             | `StockLocation.warehouse_id`, `StockLot.location_id`, `StockWarehouse` company, partner, stock/input/QC/output/pack location, `StockStorageCategory.company_id`, `StockPackageType.sequence_id`, `StockQuant.user_id`, `StockPickingType` source/destination/allocated location, warehouse, sequence, `StockPicking` source/destination location and user, `StockMove.uom_id`, `.warehouse_id`, `StockMoveLine.uom_id`, `.package_id`. | Implemented. Each speeds the parent-delete FK check (`RESTRICT`/`SET NULL`/`CASCADE`); costs write overhead on those tables.                                                                                                                     |
-| `NULLS NOT DISTINCT` on quants  | Odoo creates no unique key on `stock.quant` (`quant-ref-pg17.txt`): duplicates are allowed and the quant uniqueness is enforced by code.                                        | No unique key added.                                                                                                                                                                                                                                                                                                                                                                                                                   | Unknown whether a NULLS NOT DISTINCT key would match Odoo's quant merge rules (lot, package and owner NULL handling); not applied. Other unique keys (`barcode, company_id`, `name, company_id`) keep NULLS DISTINCT: unchanged behavior.        |
-| `NOT NULL` and invariants       | Nullable in Odoo or ORM-only (`active`, `sequence`, `state`).                                                                                                                   | Unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                             | Considered, not applied: the reference profile shows them nullable and existing seeds omit them.                                                                                                                                                 |
-| Test-only changes               | n/a                                                                                                                                                                             | Tests that created rows with explicit ids through Prisma now relax the identity column inside their own rolled-back transaction (`tests/explicit-ids.ts`); warehouse tests use the valid `ship_only` delivery step; the `stock.integration.ts` catalog test no longer lists the dropped index.                                                                                                                                         | Test-only.                                                                                                                                                                                                                                       |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| Generated ids | Serial column. | `GENERATED ALWAYS AS IDENTITY` for the 11 `id` columns, restart rule as in base core. | Implemented and tested. Prisma drift check clean. |
+| Timestamps | Naive UTC. | Every `created_at`, `updated_at`, `StockQuant.in_date`, `StockPicking.scheduled_date`, `.date_deadline`, `.date_done`, `StockMove.date`, `.date_deadline` and `StockMoveLine.date` is `timestamptz(6)`; read as UTC. `date` columns (`StockLocation.last_inventory_date`, `StockPackage.pack_date`, `StockQuant.inventory_date`) are unchanged. | Implemented and tested (`stock-modern-upgrade`). |
+| Closed selections | ORM-only check. | CHECK on `StockLocation.usage`, `StockWarehouse.reception_steps` and `.delivery_steps`, `StockStorageCategory.allow_new_product`, `StockPackageType.package_use`, `StockPickingType.move_type`, `.create_backorder` and `.reservation_method`, `StockPicking.move_type`, `StockMove.procure_method`. | Implemented and tested. None has `selection_add` in `odoo-old/addons` (grep of `selection_add` for these field names). Values copied from `stock/models/*.py`. A future addon that extends one of them must drop its CHECK in its own migration. |
+| Open selections left as strings | `StockPickingType.code` (extended by `mrp`, `repair`, `stock_dropshipping`), `StockPicking.state`, `StockMove.state`, `StockMoveLine.state`, `.priority` on pickings and moves. | No CHECK. | Open by decision for state and priority; `code` has `selection_add` in `odoo-old/addons`. Tested (`open stock selections stay unconstrained`). |
+| Translated JSON shape | Translated fields are jsonb language dictionaries. | CHECK on `StockPickingType.name`. | Implemented and tested. |
+| Quantity and dimension types | `numeric` quantities, `float8` package dimensions. | Unchanged: quantity columns stay unbounded `numeric`, `StockPackageType` dimensions and `StockPackage.shipping_weight` stay `float8`. | Kept as in the base stock migrations; asserted in `stock-modern.integration.ts`. |
+| Redundant indexes dropped | n/a | `stock_location__parent_path_index` (prefix of `stock_location_parent_path_id_idx`), `stock_move__product_id_index` (prefix of `stock_move_product_location_index`). | Implemented; no query-plan measurement. |
+| Foreign-key indexes added | n/a | `StockLocation.warehouse_id`, `StockLot.location_id`, `StockWarehouse` company, partner, stock/input/QC/output/pack location, `StockStorageCategory.company_id`, `StockPackageType.sequence_id`, `StockQuant.user_id`, `StockPickingType` source/destination/allocated location, warehouse, sequence, `StockPicking` source/destination location and user, `StockMove.uom_id`, `.warehouse_id`, `StockMoveLine.uom_id`, `.package_id`. | Implemented. Each speeds the parent-delete FK check (`RESTRICT`/`SET NULL`/`CASCADE`); costs write overhead on those tables. |
+| `NULLS NOT DISTINCT` on quants | Odoo creates no unique key on `stock.quant` (`quant-ref-pg17.txt`): duplicates are allowed and the quant uniqueness is enforced by code. | No unique key added. | Unknown whether a NULLS NOT DISTINCT key would match Odoo's quant merge rules (lot, package and owner NULL handling); not applied. Other unique keys (`barcode, company_id`, `name, company_id`) keep NULLS DISTINCT: unchanged behavior. |
+| `NOT NULL` and invariants | Nullable in Odoo or ORM-only (`active`, `sequence`, `state`). | Unchanged. | Considered, not applied: the reference profile shows them nullable and existing seeds omit them. |
+| Test-only changes | n/a | Tests that created rows with explicit ids through Prisma now relax the identity column inside their own rolled-back transaction (`tests/explicit-ids.ts`); warehouse tests use the valid `ship_only` delivery step; the `stock.integration.ts` catalog test no longer lists the dropped index. | Test-only. |
 
 ### Port stack: slice S1, kernel and platform (migrations `t0_base__*` to `t3_*`)
 
@@ -618,23 +1580,24 @@ Covers 43 S2 addons; 29 of them get a model folder and migration. 104 tables arr
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.
 
-| Area                                                                       | Odoo 20                                                                                                              | Rewrite                                                                                  | Status and evidence                                                                                                                                                                                                           |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ALTER TABLE ... ALTER CONSTRAINT ... [NOT] ENFORCED` on CHECK constraints | CHECK constraints are always enforced; Odoo adds them at install with no staged enforcement.                         | Not used. A later migration could add a CHECK `NOT ENFORCED`, backfill, then `ENFORCED`. | Planned, not implemented. Executed once on `postgres:19.0` against a scratch table. Prisma 7.10.1 drift behavior for `NOT ENFORCED` constraints is unknown. The current `NOT VALID` plus `VALIDATE CONSTRAINT` pattern stays. |
-| `INSERT ... ON CONFLICT (...) DO SELECT`                                   | Odoo's ORM does get-or-create in Python (`search` then `create`) and uses `ON CONFLICT DO NOTHING` for some inserts. | Not used. Could return the existing row on conflict without a no-op `DO UPDATE`.         | Planned, not implemented. Executed once on `postgres:19.0` against a scratch table. Prisma 7.10.1 cannot emit it, so it needs raw SQL. Odoo parity for the get-or-create paths is unknown.                                    |
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| ---- | ------- | ------- | ------------------- |
+| `ALTER TABLE ... ALTER CONSTRAINT ... [NOT] ENFORCED` on CHECK constraints | CHECK constraints are always enforced; Odoo adds them at install with no staged enforcement. | Not used. A later migration could add a CHECK `NOT ENFORCED`, backfill, then `ENFORCED`. | Planned, not implemented. Executed once on `postgres:19.0` against a scratch table. Prisma 7.10.1 drift behavior for `NOT ENFORCED` constraints is unknown. The current `NOT VALID` plus `VALIDATE CONSTRAINT` pattern stays. |
+| `INSERT ... ON CONFLICT (...) DO SELECT` | Odoo's ORM does get-or-create in Python (`search` then `create`) and uses `ON CONFLICT DO NOTHING` for some inserts. | Not used. Could return the existing row on conflict without a no-op `DO UPDATE`. | Planned, not implemented. Executed once on `postgres:19.0` against a scratch table. Prisma 7.10.1 cannot emit it, so it needs raw SQL. Odoo parity for the get-or-create paths is unknown. |
 
 ## Approved target differences
 
-| Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Database and IDs   | Odoo's standard record ID column is `int4`.                                                                   | Use a separate PostgreSQL 19 database and generated 64-bit IDs. Keep legacy model/ID mappings for the future import; do not promise the same public IDs without a separate contract decision. | Foundation models use `BigInt`; import and legacy-ID mapping are not implemented. Source: `odoo-old/odoo/orm/fields_misc.py:88`.              |
-| Imported passwords | Existing accounts have Odoo password credentials.                                                             | Preserve user identity but require password reset rather than copying old password hashes.                                                                                                    | Decided; migration and reset flow are not implemented.                                                                                        |
-| Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                    |
-| Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Storage, import, and behavioral equivalence are not designed or tested. See `packages/pkg-db/docs/odoo-reference-core.md`.                    |
-| Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.       |
-| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are the selected direction. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors require a separate tracked decision.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                            |
-| Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                        |
-| Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete. |
+| Area               | Odoo 20                                                                                                       | Rewrite decision                                                                                                                                                                              | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Database and IDs   | Odoo's standard record ID column is `int4`.                                                                   | Use a separate PostgreSQL 19 database and generated 64-bit IDs. Keep legacy model/ID mappings for the future import; do not promise the same public IDs without a separate contract decision. | Foundation models use `BigInt`; the tracer maps synthetic source identities, but no production importer or general legacy-ID mapping exists. Source: `odoo-old/odoo/orm/fields_misc.py:88`.                                                                                                                                                                                                                                                                                                                      |
+| Imported passwords | Existing accounts have Odoo password credentials.                                                             | Preserve user identity. Preserve credentials only when secure compatibility is verified; otherwise propose a reset or re-login and obtain user approval before cutover.                       | Decision selected; implementation and status are `unknown`. No reset flow or credential conversion is implemented.                                                                                                                                                                                                                                                                                                                                                                                               |
+| Addon schema       | Odoo loads addons and can add models and fields at runtime.                                                   | Use a build-time addon set and Prisma schema. Runtime addon installation, per-tenant addon activation, and runtime custom `x_` models or fields are outside the chosen static-first design.   | Decided; addon implementation is in future slices. Source: `odoo-old/odoo/addons/base/models/ir_model.py`.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Analytic plans     | Odoo's own `analytic` addon creates plan-dependent `x_` fields at runtime.                                    | Preserve analytic plan behavior without runtime schema mutation. The `x_` prefix alone does not mean the business feature is a customer customization.                                        | Fixed relational representation selected in [ADR 0003](adr/0003-fixed-analytic-representation.md); synthetic tracers store roots and one child level with source-scoped mappings. A production importer, full hierarchy and analytic behavior, and equivalence remain unimplemented or unverified. Synthetic accounts require mapped root plans and explicitly-null companies; company mapping, translations, full account behavior, and parity stay unknown. See `packages/pkg-db/docs/odoo-reference-core.md`. |
+| Access rules       | Odoo 20 evaluates `ir.access` domain expressions, including expressions using the current user and companies. | Preserve verified access behavior through a new TypeScript mechanism and convert legacy rules rather than executing their Python expressions unchanged. Unconverted rules must fail closed.   | Decided; the evaluator, conversion, and equivalence tests are not implemented. Source: `odoo-old/odoo/addons/base/models/ir_access.py`.                                                                                                                                                                                                                                                                                                                                                                          |
+| API and views      | Odoo exposes its own RPC and metadata-driven view interfaces.                                                 | Typed REST and a Next.js BFF are selected. JSON-RPC/XML-RPC compatibility and OWL/QWeb view descriptors are deferred pending inventory and contract tests.                                    | Deferred; compatibility is not established. Existing contract inventory: issue #1.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Scheduled work     | Odoo uses `ir.cron` and related server actions.                                                               | The API is intended to schedule work against a database-owned job table; no worker package is planned for the initial slice.                                                                  | Decided; job implementation and behavioral parity are not established.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Test-only addons   | Some source addons exist solely to exercise Odoo.                                                             | Preserve their test purpose as tests instead of shipping each as a production addon. Classify every source addon, including non-installable ones; do not silently omit it.                    | Source manifests are classified in `packages/pkg-db/docs/community-schema-scope.md`; test-purpose ports and installed schemas are incomplete.                                                                                                                                                                                                                                                                                                                                                                    |
+
 
 ## Database design decisions
 
@@ -698,8 +1661,12 @@ These decisions are approved and **none is implemented**. No schema or migration
 ## Scope and open decisions
 
 - V1 targets all discoverable Community addons, including country localizations, in verified slices. The approximately 670 discovered addons are a scope inventory, **not** a claim that they are implemented or can all be installed together.
-- Enterprise capabilities are planned for v2 as an independent implementation. Their full inventory and requirements are not verified from the Community checkout.
-- Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` conflicts with that requirement. A proposed exception was rejected for lack of `rules:write`; no approval or pull request exists. Tax configuration remains blocked.
+- Enterprise capabilities are planned for v2 as an independent implementation. Their full inventory and requirements are not verified from the Community checkout. Migration must inventory Enterprise dependencies and block the affected cutover when support is absent; the v2 scope is not silently changed.
+- Migration covers the entire source system: historical records, files, users and access, configuration, integrations, and custom addons. Where automation cannot prove equivalence, record a manual rewrite or design, write and test an explicit script within approved scope; a documentation-only, no-op, or blocked slice needs no new script. No capability is silently discarded.
+- Typed REST and a Next.js BFF remain selected. RPC and OWL/QWeb stay deferred, not dropped. Live integration dependencies must be inventoried and the affected cutover blocked until an adapter or tested client migration exists.
+- The NestJS `forRootAsync` `providers: []` rule needs a proposed correction and human approval through the rules workflow. The `rules:write` scope was unavailable, so no patch exists and no team rule was changed.
+- Mandatory team `github-actions` rule #1 requires `bun-version-file: package.json` in Bun-native CI. For this task the user chose the floating `setup-bun` canary channel instead, overriding that guidance only for this change; see [Canary CI runtime switch](#canary-ci-runtime-switch-30-nov-2026). No rule patch, approval, or team rule change is claimed.
+- Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` conflicts with that requirement. The user selected separation of editable company policy from the statutory ledger without waiving the rule. Submission of any exception proposal was blocked by the missing `rules:write` scope; no approval, rule patch, or pull request exists. Tax configuration remains blocked.
 - Existing Odoo deployments may contain custom addons, fields, data, and PostgreSQL objects not represented by the base snapshot. Their compatibility is unknown until inventoried.
 
 ## Compatibility decisions to verify

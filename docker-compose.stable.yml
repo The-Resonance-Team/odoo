@@ -1,0 +1,20 @@
+services:
+  postgres:
+    container_name: odoo-rewrite-stable
+    environment:
+      POSTGRES_USER: ${OD_STABLE_DB_USER:?Set OD_STABLE_DB_USER}
+      POSTGRES_PASSWORD: ${OD_STABLE_DB_PASSWORD:?Set OD_STABLE_DB_PASSWORD}
+      POSTGRES_DB: odoo_rewrite_stable
+    ports: !override
+      - '127.0.0.1:55432:5432'
+    volumes: !override
+      - odoo-rewrite-stable-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  odoo-rewrite-stable-data:
+    name: odoo-rewrite-stable-pg19-data

@@ -1,23 +1,24 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { connectTestClient, disconnectTestClient } from './test-client';
+import type { TestPrisma } from './test-client';
 import { allowExplicitIds } from './explicit-ids';
-import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
-let prisma: typeof import('@odoo/pkg-db/client').prisma;
+let prisma: TestPrisma;
 const rollback = new Error('roll back utm storage');
 
 beforeAll(async () => {
-  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
-  ({ prisma } = await import('@odoo/pkg-db/client'));
+  prisma = connectTestClient();
 });
 
 afterAll(async () => {
-  await prisma?.$disconnect();
+  await disconnectTestClient(prisma);
 });
 
 test('utm rows keep source nullability, translated types and the swapped tag join', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'New' } },
@@ -70,6 +71,7 @@ test('utm rows keep source nullability, translated types and the swapped tag joi
 test('utm unique names and RESTRICT delete rules follow the captured constraint set', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
+      await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
       const owner = await user(tx);
       const stage = await tx.utmStage.create({
         data: { name: { en_US: 'Stage' } },
@@ -104,6 +106,7 @@ test('utm unique names and RESTRICT delete rules follow the captured constraint 
     creators.map((create) =>
       expect(
         prisma.$transaction(async (tx) => {
+          await allowExplicitIds(tx, ['UtmCampaign', 'UtmTag']);
           await create(tx);
           await create(tx);
         }),

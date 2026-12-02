@@ -1576,6 +1576,25 @@ Covers 43 S2 addons; 29 of them get a model folder and migration. 104 tables arr
 | Tax-blocked tables | None in S2. | None skipped. | Nothing in S2 touches `account_tax`, `account_tax_group` or `account_fiscal_position`. |
 | Behavior | Discuss, mail gateway, templates, calendars, payments, automation, dashboards. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 
+### Port stack: slice S3, product catalog (migrations `t2_barcodes__*`, `t3_barcodes_gs1_nomenclature__*`, `t5_product__*`)
+
+Covers the 4 S3 addons (`uom`, `barcodes`, `barcodes_gs1_nomenclature`, `product`). Most of the catalog was ported before the stack; S3 adds 4 tables (2 with an `id`, 2 relation tables) and 3 sidecar tables. Storage map: `schema-product-catalog-map.md`. Tests: `product-catalog-s3.integration.ts`, `product-catalog-s3-upgrade.integration.ts`, `addon-tiers.test.ts`. Counts and open decisions: `.agents/tasks/port-stack/s3/counts.md` and `decisions.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| New tables | 4 reported missing for S3: `barcode_nomenclature`, `barcode_rule`, `product_attribute_product_template_rel`, `product_product_uom_uom_rel`. | 4 ported, plus 3 sidecars (`BarcodeNomenclatureGs1`, `BarcodeRuleGs1`, `CompanyBarcodes`). None is tax-blocked. | Implemented and tested (`product-catalog-s3.integration.ts`). |
+| Columns the report lists as missing on existing tables | 28 columns of S3 addons on existing product, unit and partner tables. | None added. All 28 are stored under renamed physical names (for example `product_pricelist_item.product_tmpl_id` is `template_id`, `product_product.lst_price` is `list_price`, `res_partner.specific_property_product_pricelist` is `PartnerProductPricelist.pricelist_id`). | Checked column by column against the live test schema. Whether the per-company storage of `qty_available` and `standard_price` matches Odoo semantics is unknown; not re-verified. |
+| `res_company.nomenclature_id` | Column on `res_company` added by `barcodes`. | Sidecar `CompanyBarcodes` keyed by the company id, `ON DELETE CASCADE`; the nomenclature FK is `ON DELETE SET NULL`. | Implemented and tested. A missing sidecar row means "no nomenclature chosen"; Odoo defaults to the first nomenclature via `_get_default_nomenclature`, which is not implemented. |
+| `barcode_nomenclature.upc_ean_conv` | Selection built from the module constant `UPC_EAN_CONVERSIONS`, required, default `always`. | CHECK on `none`, `ean2upc`, `upc2ean`, `always`; `NOT NULL`. | Implemented and tested. The constant was read from source, not evaluated. This closes one selection that S2 would have left open. |
+| `barcode_rule.encoding` and `.type` | Selections that `barcodes_gs1_nomenclature` extends (`gs1-128`, nine rule types). | Open strings, `NOT NULL`, no CHECK. | Conservative. A CHECK would have to live in the GS1 migration and replace the base one, which this slice does not do. |
+| `gs1_content_type` | Closed selection, four values. | CHECK on `date`, `measure`, `identifier`, `alpha`. | Implemented and tested. |
+| Renamed column | `barcode_nomenclature.gs1_separator_fnc1`. | `BarcodeNomenclatureGs1.gs1_separator_fnc_1`. | Implemented. `tests/prisma-mapping.test.ts` requires the physical column to equal the snake_case of the Prisma field, which splits a trailing digit (`Fnc1` becomes `fnc_1`). The Odoo name is kept in `odoo-name-map.json` `fields`. |
+| Defaults | `upc_ean_conv` default `always`, `encoding` default `any`, `type` default `product`, `pattern` default `.*`, `alias` default `0`, `gs1_separator_fnc1` default `(Alt029\|#\|\x1D)`. | No column defaults; the service sets them. | Same stance as the earlier slices. Unknown whether a service-less insert must work. |
+| Source constraints | `@api.constrains('pattern')` on `barcode.rule` (regex validity), `@api.constrains('gs1_separator_fnc1')` on the nomenclature. | Not ported (ORM-only). | Not implemented; invalid regexes can be stored. |
+| Relation tables | `product.attribute.product_tmpl_ids` (stored compute), `product.product.extra_uom_ids`. | Composite primary key, reverse index, both ends `ON DELETE CASCADE`. | Implemented and tested. Odoo keeps `product_attribute_product_template_rel` in sync through `_compute_products`; the rewrite stores rows only. |
+| Tax-blocked tables | `product_taxes_rel`, `product_supplier_taxes_rel` belong to `account`. | Not in S3. | Left to S4 where the tax-config rule applies. |
+| Behavior | Barcode parsing, GS1 decoding, price computation, variant generation. | Storage only. | Not implemented. |
+
 ### Planned PostgreSQL 19 syntax
 
 No migration uses these. They are recorded so a later slice can adopt them deliberately. Both execute on `postgres:19.0` (checked in the FEAT-005 report step); neither is exercised by a repository test. See `packages/pkg-db/docs/schema-rewrite-report.md`, section 3.

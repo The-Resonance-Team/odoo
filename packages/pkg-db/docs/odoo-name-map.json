@@ -6003,6 +6003,89 @@
       "sourceMap": "schema-communication-platform-map.md",
       "fields": {},
       "columns": ["res_users_id", "spreadsheet_dashboard_id"]
+    },
+    "barcode.nomenclature": {
+      "prismaModel": "BarcodeNomenclature",
+      "prismaFile": "barcodes/barcodes.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "fields": {
+        "name": "name",
+        "upc_ean_conv": "upc_ean_conv"
+      },
+      "columns": ["created_at", "id", "name", "upc_ean_conv", "updated_at"]
+    },
+    "barcode.rule": {
+      "prismaModel": "BarcodeRule",
+      "prismaFile": "barcodes/barcodes.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "fields": {
+        "alias": "alias",
+        "barcode_nomenclature_id": "barcode_nomenclature_id",
+        "encoding": "encoding",
+        "name": "name",
+        "pattern": "pattern",
+        "sequence": "sequence",
+        "type": "type"
+      },
+      "columns": [
+        "alias",
+        "barcode_nomenclature_id",
+        "created_at",
+        "encoding",
+        "id",
+        "name",
+        "pattern",
+        "sequence",
+        "type",
+        "updated_at"
+      ]
+    },
+    "barcode_nomenclature@barcodes_gs1_nomenclature": {
+      "prismaModel": "BarcodeNomenclatureGs1",
+      "prismaFile": "barcodes_gs1_nomenclature/sidecars.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "sidecarOf": "barcode_nomenclature",
+      "fields": {
+        "gs1_separator_fnc1": "gs1_separator_fnc_1",
+        "is_gs1_nomenclature": "is_gs1_nomenclature"
+      },
+      "columns": ["barcode_nomenclature_id", "gs1_separator_fnc_1", "is_gs1_nomenclature"]
+    },
+    "barcode_rule@barcodes_gs1_nomenclature": {
+      "prismaModel": "BarcodeRuleGs1",
+      "prismaFile": "barcodes_gs1_nomenclature/sidecars.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "sidecarOf": "barcode_rule",
+      "fields": {
+        "associated_uom_id": "associated_uom_id",
+        "gs1_content_type": "gs1_content_type",
+        "gs1_decimal_usage": "gs1_decimal_usage"
+      },
+      "columns": ["associated_uom_id", "barcode_rule_id", "gs1_content_type", "gs1_decimal_usage"]
+    },
+    "product_attribute_product_template_rel": {
+      "prismaModel": "ProductAttributeTemplate",
+      "prismaFile": "product/product.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "fields": {},
+      "columns": ["product_attribute_id", "product_template_id"]
+    },
+    "product_product_uom_uom_rel": {
+      "prismaModel": "ProductVariantUnit",
+      "prismaFile": "product/product.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "fields": {},
+      "columns": ["product_product_id", "uom_uom_id"]
+    },
+    "res_company@barcodes": {
+      "prismaModel": "CompanyBarcodes",
+      "prismaFile": "barcodes/sidecars.prisma",
+      "sourceMap": "schema-product-catalog-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "nomenclature_id": "nomenclature_id"
+      },
+      "columns": ["company_id", "nomenclature_id"]
     }
   }
 }

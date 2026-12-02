@@ -1,0 +1,31 @@
+// `barcode.nomenclature` (table `barcode_nomenclature`).
+model BarcodeNomenclature {
+  id         BigInt    @id @default(autoincrement())
+  name       String
+  upcEanConv String    @map("upc_ean_conv") // closed selection (module constant UPC_EAN_CONVERSIONS), CHECK in the migration
+  createdAt  DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  barcodeRules           BarcodeRule[]
+  companies              CompanyBarcodes[]
+  barcodeNomenclatureGs1 BarcodeNomenclatureGs1?
+}
+
+// `barcode.rule` (table `barcode_rule`).
+model BarcodeRule {
+  id                    BigInt               @id @default(autoincrement())
+  alias                 String
+  barcodeNomenclatureId BigInt?              @map("barcode_nomenclature_id")
+  barcodeNomenclature   BarcodeNomenclature? @relation(fields: [barcodeNomenclatureId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  encoding              String // open selection (extended by selection_add, or values built in code): no CHECK
+  name                  String
+  pattern               String
+  sequence              Int?
+  type                  String // closed selection (module constant UPC_EAN_CONVERSIONS), CHECK in the migration
+  createdAt             DateTime?            @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?            @map("updated_at") @db.Timestamptz(6)
+
+  barcodeRuleGs1 BarcodeRuleGs1?
+
+  @@index([barcodeNomenclatureId])
+}

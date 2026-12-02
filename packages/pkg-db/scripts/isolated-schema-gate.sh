@@ -199,7 +199,7 @@ ledger=$(dc exec "$cid" psql -X -A -t -v ON_ERROR_STOP=1 \
   printf 'Unexpected migration ledger.\n' >&2
   exit 1
 }
-printf 'APPLIED_MIGRATIONS 36\n'
+printf 'APPLIED_MIGRATIONS 42\n'
 
 if ! fixture_bun "$cli" migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code >"$scratch/drift.log" 2>&1; then
   printf 'Schema drift check failed on the owned fixture.\n' >&2

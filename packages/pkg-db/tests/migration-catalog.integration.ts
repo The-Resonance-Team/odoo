@@ -14,7 +14,7 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 30_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);

@@ -22,6 +22,10 @@ model MailNotification {
   failureType        String?     @map("failure_type")
   failureReason      String?     @map("failure_reason")
 
+  smsTrackers               SmsTracker[]
+  mailNotificationSms       MailNotificationSms?
+  mailNotificationSnailmail MailNotificationSnailmail?
+
   @@unique([mailMessageId, resPartnerId], where: raw("res_partner_id IS NOT NULL"), map: "mail_notification_unique_mail_message_id_res_partner_id_")
   @@index([resPartnerId, isRead, notificationStatus, mailMessageId], map: "mail_notification_res_partner_id_is_read_notification__e5e0b7fb")
   @@index([authorId, notificationStatus], where: raw("notification_status = ANY (ARRAY['bounce'::text, 'exception'::text])"), map: "mail_notification_author_id_notification_status_failure")

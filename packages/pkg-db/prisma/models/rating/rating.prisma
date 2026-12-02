@@ -1,0 +1,41 @@
+// `rating.rating` (table `rating_rating`).
+model RatingRating {
+  id                BigInt         @id @default(autoincrement())
+  accessToken       String?        @map("access_token")
+  consumed          Boolean?
+  feedback          String?
+  isInternal        Boolean?       @map("is_internal")
+  messageId         BigInt?        @map("message_id")
+  message           MailMessage?   @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentResId       BigInt?        @map("parent_res_id") // polymorphic id, no FK
+  parentResModel    String?        @map("parent_res_model")
+  parentResModelId  BigInt?        @map("parent_res_model_id")
+  parentResModelRel ModelMetadata? @relation("RatingRating_parentResModelId", fields: [parentResModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentResName     String?        @map("parent_res_name")
+  partnerId         BigInt?        @map("partner_id")
+  partner           Partner?       @relation("RatingRating_partnerId", fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  ratedOn           DateTime?      @map("rated_on") @db.Timestamptz(6)
+  ratedPartnerId    BigInt?        @map("rated_partner_id")
+  ratedPartner      Partner?       @relation("RatingRating_ratedPartnerId", fields: [ratedPartnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  rating            Float?
+  ratingText        String?        @map("rating_text") // open selection (extended by selection_add, or values built in code): no CHECK
+  resId             BigInt         @map("res_id") // polymorphic id, no FK
+  resModel          String?        @map("res_model")
+  resModelId        BigInt?        @map("res_model_id")
+  resModelRel       ModelMetadata? @relation("RatingRating_resModelId", fields: [resModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resName           String?        @map("res_name")
+  createdAt         DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  ratingRatingPortalRating RatingRatingPortalRating?
+
+  @@index([resModel, resId, updatedAt], where: raw("consumed IS TRUE"))
+  @@index([parentResModel, parentResId, updatedAt], where: raw("consumed IS TRUE"))
+  @@index([messageId])
+  @@index([parentResId])
+  @@index([parentResModelId])
+  @@index([partnerId])
+  @@index([ratedPartnerId])
+  @@index([resId])
+  @@index([resModelId])
+}

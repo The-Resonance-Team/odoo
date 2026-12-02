@@ -1,0 +1,24 @@
+// `mail.tracking.value` (table `mail_tracking_value`).
+model MailTrackingValue {
+  id               BigInt              @id @default(autoincrement())
+  fieldId          BigInt?             @map("field_id")
+  field            ModelFieldMetadata? @relation(fields: [fieldId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fieldInfo        Json?               @map("field_info")
+  mailMessageId    BigInt              @map("mail_message_id")
+  mailMessage      MailMessage         @relation(fields: [mailMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  newValueChar     String?             @map("new_value_char")
+  newValueDatetime DateTime?           @map("new_value_datetime") @db.Timestamptz(6)
+  newValueFloat    Float?              @map("new_value_float")
+  newValueInteger  Int?                @map("new_value_integer")
+  newValueText     String?             @map("new_value_text")
+  oldValueChar     String?             @map("old_value_char")
+  oldValueDatetime DateTime?           @map("old_value_datetime") @db.Timestamptz(6)
+  oldValueFloat    Float?              @map("old_value_float")
+  oldValueInteger  Int?                @map("old_value_integer")
+  oldValueText     String?             @map("old_value_text")
+  createdAt        DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  @@index([fieldId])
+  @@index([mailMessageId])
+}

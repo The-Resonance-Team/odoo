@@ -1,0 +1,227 @@
+// `calendar.alarm` (table `calendar_alarm`).
+model CalendarAlarm {
+  id                BigInt        @id @default(autoincrement())
+  alarmType         String        @map("alarm_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  body              String?
+  duration          Int
+  durationMinutes   Int?          @map("duration_minutes")
+  interval          String // open selection (extended by selection_add, or values built in code): no CHECK
+  mailTemplateId    BigInt?       @map("mail_template_id")
+  mailTemplate      MailTemplate? @relation(fields: [mailTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name              Json // translated
+  notifyResponsible Boolean?      @map("notify_responsible")
+  createdAt         DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  calendarEventAlarms      CalendarEventAlarm[]
+  calendarAlarmCalendarSms CalendarAlarmCalendarSms?
+
+  @@index([mailTemplateId])
+}
+
+// `calendar.attendee` (table `calendar_attendee`).
+model CalendarAttendee {
+  id           BigInt        @id @default(autoincrement())
+  accessToken  String?       @map("access_token")
+  availability String? // closed selection, CHECK in the migration
+  commonName   String?       @map("common_name")
+  eventId      BigInt        @map("event_id")
+  event        CalendarEvent @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnerId    BigInt        @map("partner_id")
+  partner      Partner       @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  state        String? // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@index([eventId])
+  @@index([partnerId])
+}
+
+// `calendar.calendar` (table `calendar_calendar`).
+model CalendarCalendar {
+  id                     BigInt    @id @default(autoincrement())
+  calendarDefaultPrivacy String    @map("calendar_default_privacy") // closed selection, CHECK in the migration
+  name                   String?
+  createdAt              DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  calendarEvents                 CalendarEvent[]
+  calendarUsers                  CalendarUser[]
+  userCalendars                  UserCalendar[]
+  calendarCalendarGoogleCalendar CalendarCalendarGoogleCalendar?
+}
+
+// `calendar.event` (table `calendar_event`).
+model CalendarEvent {
+  id                 BigInt              @id @default(autoincrement())
+  accessToken        String?             @map("access_token")
+  active             Boolean?
+  allday             Boolean?
+  calendarId         BigInt?             @map("calendar_id")
+  calendar           CalendarCalendar?   @relation(fields: [calendarId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  description        String?
+  duration           Float?
+  followRecurrence   Boolean?            @map("follow_recurrence")
+  isDraft            Boolean?            @map("is_draft")
+  location           String?
+  name               String
+  notes              String?
+  privacy            String? // closed selection, CHECK in the migration
+  recurrenceId       BigInt?             @map("recurrence_id")
+  recurrence         CalendarRecurrence? @relation("CalendarEvent_recurrenceId", fields: [recurrenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  recurrency         Boolean?
+  resId              BigInt?             @map("res_id") // polymorphic id, no FK
+  resModel           String?             @map("res_model")
+  resModelId         BigInt?             @map("res_model_id")
+  resModelRel        ModelMetadata?      @relation(fields: [resModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  showAs             String              @map("show_as") // closed selection, CHECK in the migration
+  start              DateTime            @db.Timestamptz(6)
+  startDate          DateTime?           @map("start_date") @db.Date
+  stop               DateTime            @db.Timestamptz(6)
+  stopDate           DateTime?           @map("stop_date") @db.Date
+  userId             BigInt?             @map("user_id")
+  user               User?               @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  videocallChannelId BigInt?             @map("videocall_channel_id")
+  videocallChannel   DiscussChannel?     @relation(fields: [videocallChannelId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  videocallLocation  String?             @map("videocall_location")
+  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  calendarAttendees              CalendarAttendee[]
+  calendarRecurrenceBaseEvents   CalendarRecurrence[]            @relation("CalendarRecurrence_baseEventId")
+  calendarEventAlarms            CalendarEventAlarm[]
+  calendarEventPartners          CalendarEventPartner[]
+  calendarEventTypeLinks         CalendarEventTypeLink[]
+  calendarEventGoogleCalendar    CalendarEventGoogleCalendar?
+  calendarEventMicrosoftCalendar CalendarEventMicrosoftCalendar?
+  mailActivityCalendars          MailActivityCalendar[]
+
+  @@unique([accessToken], map: "calendar_event__access_token_unique")
+  @@index([calendarId])
+  @@index([recurrenceId])
+  @@index([resModelId])
+  @@index([start])
+  @@index([userId])
+  @@index([videocallChannelId])
+}
+
+// `calendar.event.type` (table `calendar_event_type`).
+model CalendarEventType {
+  id        BigInt    @id @default(autoincrement())
+  color     Int?
+  name      String
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  calendarEventTypeLinks CalendarEventTypeLink[]
+
+  @@unique([name], map: "calendar_event_type__name_uniq")
+}
+
+// `calendar.filters` (table `calendar_filters`).
+model CalendarFilters {
+  id        BigInt    @id @default(autoincrement())
+  active    Boolean?
+  partnerId BigInt    @map("partner_id")
+  partner   Partner   @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  userId    BigInt    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, partnerId], map: "calendar_filters__user_id_partner_id_unique")
+  @@index([partnerId])
+}
+
+// `calendar.recurrence` (table `calendar_recurrence`).
+model CalendarRecurrence {
+  id          BigInt         @id @default(autoincrement())
+  baseEventId BigInt?        @map("base_event_id")
+  baseEvent   CalendarEvent? @relation("CalendarRecurrence_baseEventId", fields: [baseEventId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  byday       String? // open selection (extended by selection_add, or values built in code): no CHECK
+  count       Int?
+  day         Int?
+  endType     String?        @map("end_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  eventTz     String?        @map("event_tz") // open selection (extended by selection_add, or values built in code): no CHECK
+  fri         Boolean?
+  interval    Int?
+  mon         Boolean?
+  monthBy     String?        @map("month_by") // open selection (extended by selection_add, or values built in code): no CHECK
+  name        String?
+  rrule       String?
+  rruleType   String?        @map("rrule_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  sat         Boolean?
+  sun         Boolean?
+  thu         Boolean?
+  triggerId   BigInt?        @map("trigger_id")
+  trigger     CronTrigger?   @relation(fields: [triggerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  tue         Boolean?
+  until       DateTime?      @db.Date
+  wed         Boolean?
+  weekday     String? // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt   DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  calendarEventRecurrences            CalendarEvent[]                      @relation("CalendarEvent_recurrenceId")
+  calendarRecurrenceMicrosoftCalendar CalendarRecurrenceMicrosoftCalendar?
+  calendarRecurrenceGoogleCalendar    CalendarRecurrenceGoogleCalendar?
+
+  @@index([baseEventId])
+  @@index([triggerId])
+}
+
+// `calendar.user` (table `calendar_user`).
+model CalendarUser {
+  id              BigInt           @id @default(autoincrement())
+  accessRole      String           @map("access_role") // open selection (extended by selection_add, or values built in code): no CHECK
+  calendarId      BigInt           @map("calendar_id")
+  calendar        CalendarCalendar @relation(fields: [calendarId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  filterColor     Int?             @map("filter_color")
+  isFilterActive  Boolean?         @map("is_filter_active")
+  isFilterChecked Boolean?         @map("is_filter_checked")
+  isPrimary       Boolean?         @map("is_primary")
+  name            String?
+  userId          BigInt           @map("user_id")
+  user            User             @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt       DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  calendarUserGoogleCalendar CalendarUserGoogleCalendar?
+
+  @@unique([userId, calendarId], map: "calendar_user__unique_user_per_calendar")
+  @@unique([userId], where: raw("is_primary"), map: "calendar_user__single_primary_calendar_per_user")
+  @@index([calendarId])
+}
+
+// Odoo relation table `calendar_alarm_calendar_event_rel` (calendar_event_id -> calendar.event, calendar_alarm_id -> calendar.alarm).
+model CalendarEventAlarm {
+  calendarEventId BigInt        @map("calendar_event_id")
+  calendarEvent   CalendarEvent @relation(fields: [calendarEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  calendarAlarmId BigInt        @map("calendar_alarm_id")
+  calendarAlarm   CalendarAlarm @relation(fields: [calendarAlarmId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([calendarEventId, calendarAlarmId])
+  @@index([calendarAlarmId, calendarEventId])
+}
+
+// Odoo relation table `calendar_event_res_partner_rel` (res_partner_id -> res.partner, calendar_event_id -> calendar.event).
+model CalendarEventPartner {
+  resPartnerId    BigInt        @map("res_partner_id")
+  resPartner      Partner       @relation(fields: [resPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  calendarEventId BigInt        @map("calendar_event_id")
+  calendarEvent   CalendarEvent @relation(fields: [calendarEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([resPartnerId, calendarEventId])
+  @@index([calendarEventId, resPartnerId])
+}
+
+// Odoo relation table `meeting_category_rel` (event_id -> calendar.event, type_id -> calendar.event.type).
+model CalendarEventTypeLink {
+  eventId BigInt            @map("event_id")
+  event   CalendarEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  typeId  BigInt            @map("type_id")
+  type    CalendarEventType @relation(fields: [typeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([eventId, typeId])
+  @@index([typeId, eventId])
+}

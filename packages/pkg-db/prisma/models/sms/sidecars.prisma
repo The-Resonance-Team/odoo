@@ -1,0 +1,33 @@
+// Sidecar for `ir_act_server` columns declared by addon `sms` (ADR 0006).
+model ActionServerSms {
+  actionId      BigInt       @id @map("action_id")
+  action        ActionServer @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  smsTemplateId BigInt?      @map("sms_template_id")
+  smsTemplate   SmsTemplate? @relation(fields: [smsTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([smsTemplateId])
+}
+
+// Sidecar for `iap_account` columns declared by addon `sms` (ADR 0006).
+model IapAccountSms {
+  iapAccountId BigInt     @id @map("iap_account_id")
+  iapAccount   IapAccount @relation(fields: [iapAccountId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  senderName   String?    @map("sender_name")
+}
+
+// Sidecar for `mail_scheduled_message` columns declared by addon `sms` (ADR 0006).
+model MailScheduledMessageSms {
+  mailScheduledMessageId BigInt               @id @map("mail_scheduled_message_id")
+  mailScheduledMessage   MailScheduledMessage @relation(fields: [mailScheduledMessageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sendMethod             String               @map("send_method") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `mail_notification` columns declared by addon `sms` (ADR 0006).
+model MailNotificationSms {
+  mailNotificationId BigInt           @id @map("mail_notification_id")
+  mailNotification   MailNotification @relation(fields: [mailNotificationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  smsIdInt           Int?             @map("sms_id_int")
+  smsNumber          String?          @map("sms_number")
+
+  @@index([smsIdInt])
+}

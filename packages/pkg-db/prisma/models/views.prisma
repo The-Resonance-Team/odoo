@@ -28,6 +28,13 @@ model View {
   countryAddressViews  Country[]          @relation("CountryAddressView")
   reportLayouts        ReportLayout[]
 
+  paymentProviderExpressCheckoutFormViews PaymentProvider[]         @relation("PaymentProvider_expressCheckoutFormViewId")
+  paymentProviderInlineFormViews          PaymentProvider[]         @relation("PaymentProvider_inlineFormViewId")
+  paymentProviderRedirectFormViews        PaymentProvider[]         @relation("PaymentProvider_redirectFormViewId")
+  paymentProviderTokenInlineFormViews     PaymentProvider[]         @relation("PaymentProvider_tokenInlineFormViewId")
+  viewPortal                              ViewPortal?
+  mailMessageMailTrackings                MailMessageMailTracking[]
+
   @@index([modelName])
   @@index([key], where: raw("key IS NOT NULL"))
   @@index([inheritId])

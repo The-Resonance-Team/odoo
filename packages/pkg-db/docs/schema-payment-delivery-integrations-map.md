@@ -57,7 +57,7 @@ is a sidecar column (ADR 0006). Column counts exclude the key column. Provider c
 - `payment_provider.code` (23 report rows, one per provider addon): the column already exists in `PaymentProvider`; each addon only
   adds a `selection_add` value, so the selection stays open and unchecked.
 - Tier 10 addons `pos_adyen`, `pos_mollie`, `pos_stripe` (9 columns on `pos_config` and `pos_payment_method`) and
-  `account_payment_custom` (no column): deferred because `t10_` sorts before `t1_` (S2 decision 2, still open).
+  `account_payment_custom` (no column): deferred; the tier-number problem was resolved in S11 by zero-padded tiers.
 - Tax-blocked tables and FK-dependent join tables: none in S9. The tax rule text was not found and is not guessed.
 - Columns that are not stored (computed or related): none reported for S9.
 

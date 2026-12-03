@@ -119,7 +119,7 @@ Column counts include `id` and the audit pair for tables with an `id`, and exclu
 | `maintenance_equipment` | `MaintenanceEquipmentStockMaintenance` | stock_maintenance (9) | Sidecar, 1 columns |
 | `res_company` | `CompanyStockSms` | stock_sms (9) | Sidecar, 2 columns |
 
-### Columns added to existing stock tables (addon `stock`, migration `t8_stock__inventory`)
+### Columns added to existing stock tables (addon `stock`, migration `t08_stock__inventory`)
 
 These tables already had a Prisma model (earlier hand-written files). The columns the `stock` addon declares and the
 rewrite did not store yet are added in place; columns of other addons go to sidecars (ADR 0006).
@@ -137,6 +137,8 @@ rewrite did not store yet are added in place; columns of other addons go to side
 ## Not ported
 
 ### Deferred: tier 10 and above addons (20 tables)
+
+Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred until they are ported.
 
 Migration directory names sort as text, so `t10_...` sorts before `t1_...` and Prisma would apply it before its
 dependencies (S2 decision 2, S4 decision 1, still open). These addons wait for the tier-number decision, with their

@@ -3,7 +3,8 @@
 Odoo builds its schema with DDL when an addon is installed. The rewrite keeps one
 Prisma project and one migration history, and community addons are compiled into
 a build. Each addon owns a model folder `packages/pkg-db/prisma/models/<addon>/`
-and migration directories named `t<tier>_<addon>__<name>`. The tier is a declared
+and migration directories named `t<NN>_<addon>__<name>`, where `<NN>` is the declared tier
+zero-padded to two digits (`t01_`, `t09_`, `t10_`; text order then equals tier order up to tier 99). The tier is a declared
 integer, and a check validates it against the addon's declared dependencies (a
 dependency must have a lower tier). There is no runtime DDL and no schema per
 addon.

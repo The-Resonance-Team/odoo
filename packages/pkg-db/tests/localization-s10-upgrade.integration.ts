@@ -5,26 +5,28 @@ import { EXPECTED_MIGRATIONS, assertMigrationInventory, migrationSql } from './m
 
 // Slice S10 migrations replay on top of the pinned history and the earlier slices, and keep existing rows unchanged.
 const cutoff = '20261128440000_modern_stock';
-const addonMigrations = EXPECTED_MIGRATIONS.filter((name) => /^t\d+_/.test(name));
+const addonMigrations = EXPECTED_MIGRATIONS.filter(
+  (name) => /^t\d+_/.test(name) && !name.endsWith('__odoo_column_names'),
+);
 const s10Migrations = [
-  't1_l10n_fr__sidecars',
-  't3_l10n_us__county',
-  't9_l10n_account_withholding_tax__sidecars',
-  't9_l10n_au__sidecars',
-  't9_l10n_ca__sidecars',
-  't9_l10n_cn__balance_deduction',
-  't9_l10n_din5008__sidecars',
-  't9_l10n_eu_account_vies__sidecars',
-  't9_l10n_gcc_invoice__sidecars',
-  't9_l10n_id__qris',
-  't9_l10n_ke__item_code',
-  't9_l10n_kr__sidecars',
-  't9_l10n_latam_check__check',
-  't9_l10n_mx__sidecars',
-  't9_l10n_rs__sidecars',
-  't9_l10n_sk__sidecars',
-  't9_l10n_tr__tax_office',
-  't9_l10n_us_account__sidecars',
+  't01_l10n_fr__sidecars',
+  't03_l10n_us__county',
+  't09_l10n_account_withholding_tax__sidecars',
+  't09_l10n_au__sidecars',
+  't09_l10n_ca__sidecars',
+  't09_l10n_cn__balance_deduction',
+  't09_l10n_din5008__sidecars',
+  't09_l10n_eu_account_vies__sidecars',
+  't09_l10n_gcc_invoice__sidecars',
+  't09_l10n_id__qris',
+  't09_l10n_ke__item_code',
+  't09_l10n_kr__sidecars',
+  't09_l10n_latam_check__check',
+  't09_l10n_mx__sidecars',
+  't09_l10n_rs__sidecars',
+  't09_l10n_sk__sidecars',
+  't09_l10n_tr__tax_office',
+  't09_l10n_us_account__sidecars',
 ];
 
 async function applyAll(client: Client, names: readonly string[]) {
@@ -54,7 +56,7 @@ test('slice S10 migrations are pinned and ordered by tier', () => {
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   // Text order is tier order, so no tier above 9 is used (open decision, see s10/decisions.md).
-  expect(s10Migrations.every((name) => /^t\d_/.test(name))).toBe(true);
+  expect(s10Migrations.every((name) => /^t\d{2}_/.test(name))).toBe(true);
 });
 
 test('slice S10 migrations leave existing rows untouched and start empty', async () => {

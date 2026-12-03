@@ -1,7 +1,7 @@
 # Localization storage map (slice S10)
 
 Slice S10 of the port stack covers the 237 localization addons (`l10n_*` and a few helpers). Only the 58 addons at tier 9 and below
-are mapped here. The other 179 sit at tier 10 and above and are deferred (S2 decision 2, still open: `t10_` sorts before `t1_`).
+are mapped here. The other 179 sit at tier 10 and above and are deferred (S2 decision 2, resolved in S11 by zero-padded tiers).
 The slice stores data only. It does not compute taxes, load charts of accounts, build e-invoice documents, call government
 services or validate national identifiers. A mapped field does not establish import support or Odoo behavior parity.
 

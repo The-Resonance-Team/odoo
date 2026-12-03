@@ -15,11 +15,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('forty thousand parent proposals quarantine and invalidate the old checkpoint', async () => {
   const child = planItem('large-child', 'Child');

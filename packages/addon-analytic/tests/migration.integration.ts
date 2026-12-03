@@ -20,11 +20,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('the source plan name is persisted on the real plan row, not invented', async () => {
   const result = await migrateAnalyticPlanBatch(

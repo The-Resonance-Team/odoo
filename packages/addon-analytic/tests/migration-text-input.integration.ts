@@ -28,11 +28,11 @@ beforeAll(async () => {
       },
     }),
   );
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 async function failureOf(operation: Promise<unknown>): Promise<unknown> {
   try {

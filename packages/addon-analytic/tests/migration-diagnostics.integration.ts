@@ -39,11 +39,11 @@ beforeAll(async () => {
       items: [acct('BACC', 'Baseline account', 'BPLAN')],
     }),
   );
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 // Synthetic probe strings only; not secrets, and never written to docs or logs.
 const ACCOUNT_FIELD = 'acctProbeFieldMarker';

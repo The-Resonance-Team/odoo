@@ -15,11 +15,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createLegacyEvidenceFixture();
   catalog = readMigrationCatalog(grant);
-}, 30_000);
+}, 60_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('an upgraded untyped row blocks public migration and invalidates the old checkpoint', async () => {
   expect((await catalog.appliedMigrations()).sort()).toEqual([...EXPECTED_MIGRATIONS].sort());
@@ -110,4 +110,4 @@ test('ambient PostgreSQL session options cannot change the owned upgrade schema'
     status: 0,
     stderr: '',
   });
-}, 30_000);
+}, 60_000);

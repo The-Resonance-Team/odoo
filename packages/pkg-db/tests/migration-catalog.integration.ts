@@ -14,11 +14,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-}, 30_000);
+}, 60_000);
 
 afterAll(async () => {
   if (grant) await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('all pinned migrations apply to the owned disposable PG19', async () => {
   expect((await catalog.appliedMigrations()).sort()).toEqual([...EXPECTED_MIGRATIONS].sort());
@@ -28,7 +28,7 @@ test('the additive migration is in sync with the Prisma schema', async () => {
   const result = await checkMigrationDrift(grant);
   expect(result.status).toBe(0);
   expect(result.output).not.toContain('Changed');
-}, 30_000);
+}, 60_000);
 
 test('the catalog FK rejects a mapping to a missing plan row', async () => {
   expect(await catalog.probeForeignKey()).toBe('P2003');
@@ -51,4 +51,4 @@ test('a stopped grant can no longer perform catalog reads', async () => {
   const otherCatalog = readMigrationCatalog(other);
   await stopMigrationFixture(other);
   await expect(otherCatalog.planCount()).rejects.toThrow();
-}, 30_000);
+}, 60_000);

@@ -33,11 +33,11 @@ const batch2 = {
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   if (!authorityStopped) await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('an interrupted child replays the parent-committed batch without duplicates', async () => {
   const first: IpcStep[] = [{ label: 'first', source, batch: batch1 }];

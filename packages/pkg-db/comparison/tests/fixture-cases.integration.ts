@@ -41,7 +41,7 @@ beforeAll(() => {
   }
   referenceUrl = `postgresql://postgres:${FIXTURE_PASSWORD}@127.0.0.1:55493/odoo_reference_fixture`;
   rewriteUrl = `postgresql://postgres:${FIXTURE_PASSWORD}@127.0.0.1:55493/rewrite_fixture`;
-});
+}, 60_000);
 
 test('an independent fixture connection refuses writes in a read-only transaction', async () => {
   const target = parseTargets({

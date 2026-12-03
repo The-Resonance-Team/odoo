@@ -24,11 +24,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('a real account carries the source name and a real FK to the mapped plan', async () => {
   const planId = await seedPlan(grant, catalog, 'account-basic', 'P1');

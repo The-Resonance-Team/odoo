@@ -2,7 +2,7 @@
 
 Ten stacked PRs port the missing Odoo tables and columns into `packages/pkg-db`. Nothing is merged. The stack sits on
 `docs/db-design-decisions` (PR #36) on `schema-rewrite` (PR #34) on `docs/canary-rule-exception` (PR #33) on `main`.
-Sources for every number: `.agents/tasks/port-stack/sN/counts.md`, `decisions.md`, `review.md`, `pr.json`, and the
+Sources for every number: `sN/counts.md` (local workflow notes, not committed), `decisions.md`, `review.md`, `pr.json`, and the
 `gh pr view` / `gh pr checks` output of the day this report was written.
 
 ## 1. Pull requests
@@ -158,7 +158,7 @@ The committed result is ordinary hand-owned Prisma and SQL, and the existing dri
 S1 measured about 5 repeated lines per model (about 4,000 lines over S2 to S10). Sidecars and link tables rose from 15 of 57 models in S1 to 74 of 148 in S2.
 Reasons not to commit a generator: its inputs (`odoo-old`, the live capture) are not in the repository, so CI cannot rerun it; files are edited by hand after porting;
 Prisma already generates the SQL; it would add a build step and a Python toolchain question under `packages/README.md`.
-The tool lives in `.agents/tasks/port-stack/tools/`, each slice keeps its judgment in `sN/overrides.py`. Unverified: no unit test for the tool; selections built from constants are emitted open.
+The tool lives in `tools/` (local workflow notes, not committed), each slice keeps its judgment in `sN/overrides.py`. Unverified: no unit test for the tool; selections built from constants are emitted open.
 Revisit if a slice shows under about 40% mechanical output, or the inputs move into the repository.
 
 ## 9. CI at report time
@@ -167,7 +167,7 @@ All ten PRs passed. The report commit lands on the S10 branch (PR #46); its own 
 
 ## Port stack part 2: tier 10 and above
 
-Sources: `.agents/tasks/port-stack-2/sNN/counts.md`, `pr.json` and `decisions.md` for S14 to S24. Totals are sums of the per-slice tables. Part 1 is sections 1 to 9 above.
+Sources: `sNN/counts.md` (local workflow notes, not committed), `pr.json` and `decisions.md` for S14 to S24. Totals are sums of the per-slice tables. Part 1 is sections 1 to 9 above.
 The report commit lands on the S24 branch (`slice/s24-l10n-asia-middle-east-africa`, PR #61). Its own CI result is recorded in the PR checks, not in this file.
 
 ### 1. Pull requests
@@ -302,4 +302,4 @@ Each stage added one section to `docs/DIFF.md`, headed `Port stack: slice SNN, <
 
 ### 7. Verification
 
-The S24 gate (`test:integration` 391 pass, `test` 27 pass) is recorded in `.agents/tasks/port-stack-2/s24`. The gate result of this docs-only commit is in its commit message.
+The S24 gate (`test:integration` 391 pass, `test` 27 pass) is recorded in `s24` (local workflow notes, not committed). The gate result of this docs-only commit is in its commit message.

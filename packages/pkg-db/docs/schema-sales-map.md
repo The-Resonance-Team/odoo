@@ -10,8 +10,8 @@ the physical name; tax-linked tables and columns stay skipped (Q6).
 
 ## Evidence profile
 
-- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`.
-- Scope: the 20 addons of family s15 in `.agents/tasks/port-stack-2/families.json` (tiers 10 to 14).
+- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
+- Scope: the 20 addons of family s15 in `families.json` (local workflow notes, not committed) (tiers 10 to 14).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 

@@ -16,8 +16,8 @@ Vietnam therefore has no stored data in this slice, which is an open decision (s
 
 ## Evidence profile
 
-- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `.agents/tasks/db-design/captures/c2-columns.csv`.
-- Scope: S10 rows of `.agents/tasks/db-design/05-addon-order.csv`.
+- Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
+- Scope: S10 rows of `05-addon-order.csv` (local workflow notes, not committed).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; no S10 addon is in
   the reference profile.
 

@@ -41,6 +41,7 @@ export const HISTORY_TIER_10_UP = [
   't10_l10n_my__sidecars',
   't10_l10n_my_ubl_pint__sidecars',
   't10_l10n_nl__sidecars',
+  't10_l10n_ph__discount_privilege',
   't10_l10n_ph__sidecars',
   't10_l10n_pl__tables',
   't10_l10n_pt__sidecars',

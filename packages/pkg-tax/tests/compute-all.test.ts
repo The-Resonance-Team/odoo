@@ -1,9 +1,9 @@
-// Unit tests for the price-included computation graph. Expected numbers are copied from cases
-// captured from Odoo 20 (tests/vectors/price-included.json, case names in each title) or from the
-// Odoo docstrings; none is computed by hand.
+// Unit tests for the computation graph. Expected numbers are copied from cases captured from
+// Odoo 20 (tests/vectors/*.json, case names in each title) or from the Odoo docstrings; none is
+// computed by hand.
 import { describe, expect, test } from 'bun:test';
 
-import { computeAll, isPriceIncluded, type TaxInput } from '@odoo/pkg-tax';
+import { computeAll, isPriceIncluded, type GroupTaxInput, type TaxInput } from '@odoo/pkg-tax';
 
 const tax = (
   id: number,
@@ -267,13 +267,15 @@ describe('unsupported scope throws clear errors', () => {
       computeAll({ ...base, taxes: [tax(1, 'percent', 10, { hasNegativeFactor: true })] }),
     ).toThrow(/reverse-charge.*#70/);
   });
-  test('a group tax', () => {
-    const group = { id: 1, sequence: 1, amount: 0, amountType: 'group', includeBaseAmount: false };
-    expect(() => computeAll({ ...base, taxes: [group as unknown as TaxInput] })).toThrow(/group/);
+  test('a group inside a group', () => {
+    const inner = { id: 2, sequence: 1, amountType: 'group', children: [] };
+    const outer = { id: 1, sequence: 1, amountType: 'group', children: [inner] };
+    expect(() => computeAll({ ...base, taxes: [outer as unknown as GroupTaxInput] })).toThrow(
+      /Nested group/,
+    );
   });
-  test('include_base_amount', () => {
-    expect(() =>
-      computeAll({ ...base, taxes: [tax(1, 'percent', 10, { includeBaseAmount: true })] }),
-    ).toThrow(/include_base_amount/);
+  test('an unknown amount type', () => {
+    const code = { ...tax(1, 'percent', 10), amountType: 'code' };
+    expect(() => computeAll({ ...base, taxes: [code as unknown as TaxInput] })).toThrow(/code/);
   });
 });

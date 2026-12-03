@@ -2,26 +2,25 @@
 // Tables keep Odoo's field names and shapes; `taxes_data` tuples are (base, tax_amount).
 // Like `compare_taxes_computation_values`, every number is compared after `float_round` at 0.01.
 //
-// Ported (`round_per_line` sub-cases only): test_taxes_filtering (:49), test_random_case_1 to _7
-//   (:66-:459) and test_random_case_9 (:480).
-// Deferred, see docs/DIFF.md "Tax package computation graph (#68)":
-//   test_taxes_ordering (:11), test_random_case_8 (:459) and
-//     test_fixed_tax_price_included_affect_base_on_0 (:530): group taxes or include_base_amount,
-//     not built yet in #68.
+// Ported (`round_per_line` sub-cases only): test_taxes_filtering (:49), test_taxes_ordering (:11),
+//   test_random_case_1 to _9 (:66-:480) and test_fixed_tax_price_included_affect_base_on_0 (:530).
+// Deferred, see docs/DIFF.md "Tax package groups and base propagation (#68, second slice)":
 //   every `round_globally` sub-case and the special-mode symmetry checks, which Odoo runs only for
-//     round_globally (#69).
+//   round_globally (#69).
 //   test_random_case_10_reverse_charge (:496, #70); the l10n tests (:545-:1092, round_globally, #69);
 //     test_adapt_price_unit_to_another_taxes (:1092, product and fiscal position, #71).
 //   `_run_js_tests()`: the JS mirror is not executed.
 import { describe, expect, test } from 'bun:test';
 
 import { floatRound } from '@odoo/pkg-currency/float-round';
-import { computeAll, type TaxInput } from '@odoo/pkg-tax';
+import { computeAll, type GroupTaxInput, type TaxInput } from '@odoo/pkg-tax';
 
 interface OdooCase {
   name: string;
   // percent_tax / division_tax helpers: [id, amount, price_include_override]. Odoo gives every new tax a sequence of 1.
-  taxes: [id: number, amount: number, price_include_override?: 'tax_included'][];
+  taxes?: [id: number, amount: number, price_include_override?: 'tax_included'][];
+  // Replaces `taxes` when the case needs sequences, include_base_amount, fixed taxes or groups.
+  inputs?: readonly (TaxInput | GroupTaxInput)[];
   amount_type?: 'division';
   price_unit: number;
   quantity?: number;
@@ -34,24 +33,14 @@ interface OdooCase {
   };
 }
 
-const percentTax = (
+// percent_tax / division_tax / fixed_tax / group_of_taxes helpers: every new tax has sequence 1.
+const leaf = (
   id: number,
+  amountType: TaxInput['amountType'],
   amount: number,
-  priceIncludeOverride?: 'tax_included',
-): TaxInput => ({
-  id,
-  sequence: 1,
-  amount,
-  amountType: 'percent',
-  priceIncludeOverride,
-  includeBaseAmount: false,
-});
-
-const divisionTax = (
-  id: number,
-  amount: number,
-  priceIncludeOverride?: 'tax_included',
-): TaxInput => ({ ...percentTax(id, amount, priceIncludeOverride), amountType: 'division' });
+  extra: Partial<TaxInput> = {},
+): TaxInput => ({ id, sequence: 1, amount, amountType, includeBaseAmount: false, ...extra });
+const INCLUDED = { priceIncludeOverride: 'tax_included' } as const;
 
 const cases: OdooCase[] = [
   {
@@ -191,6 +180,81 @@ const cases: OdooCase[] = [
     price_unit: 100.0,
     expected: { total_included: 100.0, total_excluded: 0.0, taxes_data: [[0.0, 100.0]] },
   },
+  {
+    name: 'test_taxes_ordering (group and division)',
+    inputs: [
+      {
+        id: 4,
+        sequence: 4,
+        amountType: 'group',
+        children: [
+          leaf(2, 'fixed', 10.0, { sequence: 2 }),
+          leaf(3, 'percent', 10.0, { sequence: 3 }),
+        ],
+      },
+      leaf(1, 'division', 10.0),
+    ],
+    price_unit: 200.0,
+    expected: {
+      total_included: 252.22,
+      total_excluded: 200.0,
+      taxes_data: [
+        [200.0, 22.22],
+        [200.0, 10.0],
+        [200.0, 20.0],
+      ],
+    },
+  },
+  {
+    name: 'test_taxes_ordering (two groups, price included)',
+    inputs: [
+      {
+        id: 3,
+        sequence: 5,
+        amountType: 'group',
+        children: [leaf(1, 'percent', 0.0, INCLUDED)],
+      },
+      {
+        id: 4,
+        sequence: 6,
+        amountType: 'group',
+        children: [leaf(2, 'percent', 8.0, INCLUDED)],
+      },
+    ],
+    price_unit: 124.4,
+    expected: {
+      total_included: 124.4,
+      total_excluded: 115.19,
+      taxes_data: [
+        [115.19, 0.0],
+        [115.19, 9.21],
+      ],
+    },
+  },
+  {
+    name: 'test_random_case_8',
+    inputs: [
+      leaf(1, 'percent', -20.0),
+      leaf(2, 'percent', 4.0, { includeBaseAmount: true }),
+      leaf(3, 'percent', 22.0),
+    ],
+    price_unit: 50.0,
+    expected: {
+      total_included: 53.44,
+      total_excluded: 50.0,
+      taxes_data: [
+        [50.0, -10.0],
+        [50.0, 2.0],
+        [52.0, 11.44],
+      ],
+    },
+  },
+  {
+    name: 'test_fixed_tax_price_included_affect_base_on_0',
+    inputs: [leaf(1, 'fixed', 0.05, { ...INCLUDED, includeBaseAmount: true })],
+    price_unit: 0.0,
+    expected: { total_included: 0.0, total_excluded: -0.05, taxes_data: [[-0.05, 0.05]] },
+  },
 ];
 
 describe('ported from account/tests/test_taxes_computation.py', () => {
@@ -199,11 +263,11 @@ describe('ported from account/tests/test_taxes_computation.py', () => {
       const result = computeAll({
         priceUnit: c.price_unit,
         quantity: c.quantity ?? 1,
-        taxes: c.taxes.map(([id, amount, override]) =>
-          c.amount_type === 'division'
-            ? divisionTax(id, amount, override)
-            : percentTax(id, amount, override),
-        ),
+        taxes:
+          c.inputs ??
+          (c.taxes ?? []).map(([id, amount, override]) =>
+            leaf(id, c.amount_type ?? 'percent', amount, { priceIncludeOverride: override }),
+          ),
         precisionRounding: c.precision_rounding,
         roundingMethod: 'round_per_line',
         excludedTaxIds: c.excluded_tax_ids,

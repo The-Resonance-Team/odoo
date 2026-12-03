@@ -10,6 +10,10 @@ a canonical `YYYY-MM-DD` day string, and a nullable `number` rate.
 `company: null` means a global rate. `lib/select.ts`, `lib/types.ts` are
 private; tests import only `../index`.
 
+A second entry point, `float-round.ts` (`@odoo/pkg-currency/float-round`),
+exports `floatRound`, `floatCompare`, `floatIsZero` and the `Precision` and
+`RoundingMethod` types; code moved unchanged from `addon-uom`.
+
 This is not a database adapter, service, or public API. The caller must
 establish currency and company identities, check access, resolve the root
 company, and validate the day. No rounding mode is added.

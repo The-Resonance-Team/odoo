@@ -34,8 +34,9 @@ const s15Migrations = [
   't14_crm_sale_project__crm_project_sidecars',
 ];
 // Migrations of tier 10 and above that other slices pinned before this one (S14). They are tables this slice's sidecars point at.
+const laterSlices = /^t1\d_(delivery|repair|sale_gelato|stock_delivery)__/; // S16 sidecars point at S15 tables, so they replay after this slice
 const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t1\d_/.test(name) && !s15Migrations.includes(name),
+  (name) => /^t1\d_/.test(name) && !s15Migrations.includes(name) && !laterSlices.test(name),
 );
 
 async function applyAll(client: Client, names: readonly string[]) {

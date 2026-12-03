@@ -217,6 +217,10 @@ model Company {
   companySaleStock CompanySaleStock?
   companyPartnership CompanyPartnership?
 
+  deliveryCarriers DeliveryCarrier[]
+  repairOrders RepairOrder[]
+  companySaleGelato CompanySaleGelato?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -411,6 +415,10 @@ model Partner {
   customerProductReferences CustomerProductReference[]
   partnerSale PartnerSale?
   partnerPartnership PartnerPartnership?
+
+  repairOrders RepairOrder[]
+  partnerDelivery PartnerDelivery?
+  partnerStockDelivery PartnerStockDelivery?
 
   @@index([companyId])
   @@index([parentId])

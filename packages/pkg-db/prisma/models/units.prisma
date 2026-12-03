@@ -52,6 +52,9 @@ model UnitOfMeasure {
   saleOrderTemplateLineProductUoms SaleOrderTemplateLine[] @relation("SaleOrderTemplateLine_productUomId")
   saleOrderTemplateLineSectionUoms SaleOrderTemplateLine[] @relation("SaleOrderTemplateLine_sectionUomId")
 
+  repairOrders RepairOrder[]
+  repairServiceLines RepairServiceLine[]
+
   @@index([relativeUnitId])
   @@index([parentPath])
 }

@@ -1,0 +1,74 @@
+// Sidecar for `sale_order_line` columns declared by addon `repair` (ADR 0006).
+model SaleOrderLineRepair {
+  saleOrderLineId     BigInt             @id @map("sale_order_line_id")
+  saleOrderLine       SaleOrderLine      @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairServiceLineId BigInt?            @map("repair_service_line_id")
+  repairServiceLine   RepairServiceLine? @relation(fields: [repairServiceLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([repairServiceLineId])
+}
+
+// Sidecar for `account_move` columns declared by addon `repair` (ADR 0006).
+model AccountMoveRepair {
+  accountMoveId BigInt       @id @map("account_move_id")
+  accountMove   AccountMove  @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairOrderId BigInt?      @map("repair_order_id")
+  repairOrder   RepairOrder? @relation(fields: [repairOrderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([repairOrderId])
+}
+
+// Sidecar for `account_move_line` columns declared by addon `repair` (ADR 0006).
+model AccountMoveLineRepair {
+  accountMoveLineId   BigInt             @id @map("account_move_line_id")
+  accountMoveLine     AccountMoveLine    @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairServiceLineId BigInt?            @map("repair_service_line_id")
+  repairServiceLine   RepairServiceLine? @relation(fields: [repairServiceLineId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([repairServiceLineId])
+}
+
+// Sidecar for `stock_move` columns declared by addon `repair` (ADR 0006).
+model StockMoveRepair {
+  stockMoveId    BigInt       @id @map("stock_move_id")
+  stockMove      StockMove    @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairId       BigInt?      @map("repair_id")
+  repair         RepairOrder? @relation(fields: [repairId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairLineType String?      @map("repair_line_type") // closed selection, CHECK in the migration
+
+  @@index([repairId])
+  @@index([repairLineType])
+}
+
+// Sidecar for `stock_picking_type` columns declared by addon `repair` (ADR 0006).
+model StockPickingTypeRepair {
+  stockPickingTypeId           BigInt           @id @map("stock_picking_type_id")
+  stockPickingType             StockPickingType @relation(fields: [stockPickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  defaultProductLocationDestId BigInt?          @map("default_product_location_dest_id")
+  defaultProductLocationDest   StockLocation?   @relation("StockPickingTypeRepair_defaultProductLocationDestId", fields: [defaultProductLocationDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultProductLocationSrcId  BigInt?          @map("default_product_location_src_id")
+  defaultProductLocationSrc    StockLocation?   @relation("StockPickingTypeRepair_defaultProductLocationSrcId", fields: [defaultProductLocationSrcId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultRecycleLocationDestId BigInt?          @map("default_recycle_location_dest_id")
+  defaultRecycleLocationDest   StockLocation?   @relation("StockPickingTypeRepair_defaultRecycleLocationDestId", fields: [defaultRecycleLocationDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  defaultRemoveLocationDestId  BigInt?          @map("default_remove_location_dest_id")
+  defaultRemoveLocationDest    StockLocation?   @relation("StockPickingTypeRepair_defaultRemoveLocationDestId", fields: [defaultRemoveLocationDestId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  repairPropertiesDefinition   Json?            @map("repair_properties_definition")
+
+  @@index([defaultProductLocationDestId])
+  @@index([defaultProductLocationSrcId])
+  @@index([defaultRecycleLocationDestId])
+  @@index([defaultRemoveLocationDestId])
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `repair` (ADR 0006).
+model StockWarehouseRepair {
+  stockWarehouseId BigInt            @id @map("stock_warehouse_id")
+  stockWarehouse   StockWarehouse    @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  repairMtoPullId  BigInt?           @map("repair_mto_pull_id")
+  repairMtoPull    StockRule?        @relation(fields: [repairMtoPullId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  repairTypeId     BigInt?           @map("repair_type_id")
+  repairType       StockPickingType? @relation(fields: [repairTypeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([repairMtoPullId])
+  @@index([repairTypeId])
+}

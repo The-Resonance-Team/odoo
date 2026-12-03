@@ -62,3 +62,4 @@ fails if the client is missing or stale.
 - [Localization (slice S10)](schema-localization-map.md)
 - [Purchase, MRP and stock accounting (slice S14)](schema-purchase-mrp-stock-accounting-map.md)
 - [Sales (slice S15)](schema-sales-map.md)
+- [Delivery and repair (slice S16)](schema-delivery-repair-map.md)

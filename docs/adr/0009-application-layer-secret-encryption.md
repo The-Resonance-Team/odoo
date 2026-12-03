@@ -25,7 +25,7 @@ item 2). This ADR closes it for the schema. It decides column shapes only; the e
    key set are supplied by deployment configuration; the application refuses to start without the active key. There is one key set per tenant
    database (ADR 0007). Rotation: add the new key, make it active, then re-encrypt rows whose value does not start with `enc:v1:<active id>:`
    in a background job, then retire the old key. Decrypted values and keys must not appear in logs, error messages, query logs or audit rows.
-7. **Which columns.** 67 columns in 38 addons, listed below. The rule: a credential the server must read back to use (send mail, call a provider,
+7. **Which columns.** 69 columns in 39 addons, listed below. The rule: a credential the server must read back to use (send mail, call a provider,
    sign a webhook). Excluded:
    - Hashes: API key `key` and TOTP `key` (already one-way).
    - Public identifiers: publishable, client and public keys, merchant and account ids, `client_id`s.
@@ -53,11 +53,12 @@ item 2). This ADR closes it for the schema. It decides column shapes only; the e
 - `website_address_autocomplete`: `google_places_api_key`
 - `account_edi_proxy_client`: `AccountEdiProxyClientUser.refresh_token`
 - `account_peppol`: `CompanyAccountPeppol.account_peppol_migration_key` (sent to the Peppol proxy, read with `sudo()`, cleared after use)
+- `sale_gelato`: `CompanySaleGelato.gelato_api_key` (sent to the Gelato API, read with `sudo()`) and `gelato_webhook_secret` (compared with the webhook signature)
 - `l10n_id`: `PartnerBankAccountL10nId.l10n_id_qris_api_key`
 - 22 payment provider addons (`payment_adyen` to `payment_xendit`): API keys, secret keys, HMAC keys, webhook secrets, access and refresh tokens,
   hash keys and salts on the provider sidecars, plus `payment_toss_payments_payment_secret` on the transaction sidecar.
 
-The authoritative list is the 67 `ciphertext (ADR 0009)` comments in `packages/pkg-db/prisma/models/` and the 38 `*__z_secret_ciphertext` migrations
+The authoritative list is the 69 `ciphertext (ADR 0009)` comments in `packages/pkg-db/prisma/models/` and the 39 `*__z_secret_ciphertext` migrations
 (`z_` makes each sort after the other migrations of its addon, which create the tables).
 
 ## Considered options

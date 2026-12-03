@@ -55,6 +55,9 @@ model Country {
   paymentProviderPaymentMercadoPagos PaymentProviderPaymentMercadoPago[]
   paymentProviderPaymentPaymobs PaymentProviderPaymentPaymob[]
 
+  deliveryCarrierCountries DeliveryCarrierCountry[]
+  productVariantStockDeliveries ProductVariantStockDelivery[]
+
   @@index([currencyId])
   @@index([addressViewId])
 }
@@ -82,6 +85,8 @@ model CountryRegion {
 
   l10nTrTaxOffices L10nTrTaxOffice[]
   l10nUsResCounties L10nUsResCounty[]
+
+  deliveryCarrierStates DeliveryCarrierState[]
 
   @@unique([countryId, code])
 }

@@ -1,0 +1,35 @@
+// Sidecar for `product_product` columns declared by addon `sale_gelato` (ADR 0006).
+model ProductVariantSaleGelato {
+  productVariantId BigInt         @id @map("product_variant_id")
+  productVariant   ProductVariant @relation(fields: [productVariantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gelatoProductUid String?        @map("gelato_product_uid")
+}
+
+// Sidecar for `product_document` columns declared by addon `sale_gelato` (ADR 0006).
+model ProductDocumentSaleGelato {
+  productDocumentId BigInt          @id @map("product_document_id")
+  productDocument   ProductDocument @relation(fields: [productDocumentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isGelato          Boolean?        @map("is_gelato")
+}
+
+// Sidecar for `product_template` columns declared by addon `sale_gelato` (ADR 0006).
+model ProductTemplateSaleGelato {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gelatoTemplateRef String?         @map("gelato_template_ref")
+}
+
+// Sidecar for `res_company` columns declared by addon `sale_gelato` (ADR 0006).
+model CompanySaleGelato {
+  companyId           BigInt  @id @map("company_id")
+  company             Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gelatoApiKey        String? @map("gelato_api_key") // ciphertext (ADR 0009)
+  gelatoWebhookSecret String? @map("gelato_webhook_secret") // ciphertext (ADR 0009)
+}
+
+// Sidecar for `delivery_carrier` columns declared by addon `sale_gelato` (ADR 0006).
+model DeliveryCarrierSaleGelato {
+  deliveryCarrierId         BigInt          @id @map("delivery_carrier_id")
+  deliveryCarrier           DeliveryCarrier @relation(fields: [deliveryCarrierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gelatoShippingServiceType String          @map("gelato_shipping_service_type") // closed selection, CHECK in the migration
+}

@@ -183,6 +183,14 @@ model ProductTemplate {
   productTemplateL10nPl ProductTemplateL10nPl?
   productTemplateL10nRoEdi ProductTemplateL10nRoEdi?
 
+  productTemplateL10nAeUblPint ProductTemplateL10nAeUblPint?
+  productTemplateL10nIdEfakturCoretax ProductTemplateL10nIdEfakturCoretax?
+  productTemplateL10nIn ProductTemplateL10nIn?
+  productTemplateL10nMy ProductTemplateL10nMy?
+  productTemplateL10nMyEdi ProductTemplateL10nMyEdi?
+  productTemplateL10nPkEdi ProductTemplateL10nPkEdi?
+  productTemplateL10nPkEdiPos ProductTemplateL10nPkEdiPos?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -294,6 +302,9 @@ model ProductVariant {
 
   eventBoothCategoryEventBoothSales EventBoothCategoryEventBoothSale[]
   slideChannelWebsiteSaleSlideses SlideChannelWebsiteSaleSlides[]
+
+  posConfigL10nPkEdiPoses PosConfigL10nPkEdiPos[]
+  productVariantL10nEgEdiEta ProductVariantL10nEgEdiEta?
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

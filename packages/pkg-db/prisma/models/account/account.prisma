@@ -89,6 +89,8 @@ model AccountAccount {
 
   accountAccountL10nAr AccountAccountL10nAr?
 
+  accountAccountL10nIn AccountAccountL10nIn?
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -357,6 +359,14 @@ model AccountJournal {
   accountJournalL10nBr AccountJournalL10nBr?
   accountJournalL10nEc AccountJournalL10nEc?
 
+  myinvoisDocuments MyinvoisDocument[]
+  l10nSaEdiDocuments L10nSaEdiDocument[]
+  accountJournalL10nEgEdiEta AccountJournalL10nEgEdiEta?
+  accountJournalL10nIn AccountJournalL10nIn?
+  accountJournalL10nSaEdi AccountJournalL10nSaEdi?
+  companyL10nIns CompanyL10nIn[]
+  companyL10nMyEdis CompanyL10nMyEdi[]
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -589,6 +599,26 @@ model AccountMove {
   accountMoveL10nDo AccountMoveL10nDo?
   accountMoveL10nEc AccountMoveL10nEc?
 
+  l10nEgEdiEtaSubmissions L10nEgEdiEtaSubmission[]
+  l10nInEwaybills L10nInEwaybill[]
+  l10nThTaxInvoiceInvoiceMoves L10nThTaxInvoice[] @relation("L10nThTaxInvoice_invoiceMoveId")
+  l10nThTaxInvoicePaymentMoves L10nThTaxInvoice[] @relation("L10nThTaxInvoice_paymentMoveId")
+  accountMoveL10nAeTransactionTypes AccountMoveL10nAeTransactionType[]
+  myinvoisDocumentInvoices MyinvoisDocumentInvoice[]
+  accountMoveL10nSaEdiTransactionTypes AccountMoveL10nSaEdiTransactionType[]
+  accountMoveL10nAeUblPint AccountMoveL10nAeUblPint?
+  accountMoveL10nEgEdiEta AccountMoveL10nEgEdiEta?
+  accountMoveL10nIdEfakturCoretax AccountMoveL10nIdEfakturCoretax?
+  accountMoveL10nIn AccountMoveL10nIn?
+  accountMoveL10nInEdi AccountMoveL10nInEdi?
+  accountMoveL10nJoEdi AccountMoveL10nJoEdi?
+  accountMoveL10nKeEdiTremol AccountMoveL10nKeEdiTremol?
+  accountMoveL10nMyEdi AccountMoveL10nMyEdi?
+  accountMoveL10nPkEdi AccountMoveL10nPkEdi?
+  accountMoveL10nSa AccountMoveL10nSa?
+  accountMoveL10nSg AccountMoveL10nSg?
+  accountMoveL10nTwEdiEcpay AccountMoveL10nTwEdiEcpay?
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -727,6 +757,12 @@ model AccountMoveLine {
 
   accountMoveLineL10nLatamInvoiceDocument AccountMoveLineL10nLatamInvoiceDocument?
 
+  accountMoveLineL10nAeUblPint AccountMoveLineL10nAeUblPint?
+  accountMoveLineL10nIn AccountMoveLineL10nIn?
+  accountMoveLineL10nMyEdi AccountMoveLineL10nMyEdi?
+  accountMoveLineL10nPkEdi AccountMoveLineL10nPkEdi?
+  accountMoveLineL10nTwEdiEcpay AccountMoveLineL10nTwEdiEcpay?
+
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
   @@index([accountId, partnerId], where: raw("reconciled IS NOT TRUE"), map: "account_move_line_unreconciled_index")
@@ -852,6 +888,8 @@ model AccountPayment {
 
   accountPaymentL10nPl AccountPaymentL10nPl?
 
+  accountPaymentL10nTh AccountPaymentL10nTh?
+
   @@index([journalId, companyId], map: "account_payment_journal_id_company_id_idx")
   @@index([journalId, companyId], where: raw("is_matched IS NOT TRUE"), map: "account_payment_unmatched_idx")
   @@index([commercialPartnerId])
@@ -940,6 +978,8 @@ model AccountPaymentTerm {
   purchaseOrders PurchaseOrder[]
 
   saleOrders SaleOrder[]
+
+  accountPaymentTermL10nAeUblPint AccountPaymentTermL10nAeUblPint?
 
   @@index([companyId])
 }

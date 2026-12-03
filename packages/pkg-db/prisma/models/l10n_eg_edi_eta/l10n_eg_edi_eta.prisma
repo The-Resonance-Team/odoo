@@ -1,0 +1,60 @@
+// `l10n_eg_edi.activity.type` (table `l10n_eg_edi_activity_type`).
+model L10nEgEdiActivityType {
+  id                          BigInt                       @id @default(autoincrement())
+  code                        String
+  name                        Json                          // translated
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  accountJournalL10nEgEdiEtas AccountJournalL10nEgEdiEta[]
+
+  @@map("l10n_eg_edi_activity_type")
+}
+
+// `l10n_eg_edi.eta.submission` (table `l10n_eg_edi_eta_submission`).
+model L10nEgEdiEtaSubmission {
+  id                BigInt       @id @default(autoincrement())
+  etaDocumentLongid String?      @map("eta_document_longid")
+  etaDocumentUuid   String?      @map("eta_document_uuid")
+  etaJsonFilename   String?      @map("eta_json_filename")
+  etaSubmissionId   String?      @map("eta_submission_id")
+  message           String?
+  moveId            BigInt?      @map("move_id")
+  move              AccountMove? @relation(fields: [moveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  state             String?       // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt         DateTime?    @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?    @map("updated_at") @db.Timestamptz(6)
+
+  @@index([moveId])
+  @@map("l10n_eg_edi_eta_submission")
+}
+
+// `l10n_eg_edi.thumb.drive` (table `l10n_eg_edi_thumb_drive`).
+model L10nEgEdiThumbDrive {
+  id          BigInt    @id @default(autoincrement())
+  accessToken String    @map("access_token") // ciphertext (ADR 0009)
+  companyId   BigInt    @map("company_id")
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  pin         String // ciphertext (ADR 0009)
+  userId      BigInt    @map("user_id")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, companyId], map: "l10n_eg_edi_thumb_drive__user_drive_uniq")
+  @@index([companyId])
+  @@map("l10n_eg_edi_thumb_drive")
+}
+
+// `l10n_eg_edi.uom.code` (table `l10n_eg_edi_uom_code`).
+model L10nEgEdiUomCode {
+  id                         BigInt                      @id @default(autoincrement())
+  code                       String
+  name                       Json                         // translated
+  createdAt                  DateTime?                   @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime?                   @map("updated_at") @db.Timestamptz(6)
+
+  unitOfMeasureL10nEgEdiEtas UnitOfMeasureL10nEgEdiEta[]
+
+  @@map("l10n_eg_edi_uom_code")
+}

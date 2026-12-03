@@ -1,0 +1,30 @@
+// `l10n_pk_edi.sro` (table `l10n_pk_edi_sro`).
+model L10nPkEdiSro {
+  id                        BigInt                     @id @default(autoincrement())
+  l10n_pk_edi_sale_type         String                     @map("l10n_pk_edi_sale_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  name                      String?
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  l10nPkEdiSroItems         L10nPkEdiSroItem[]
+  accountMoveLineL10nPkEdis AccountMoveLineL10nPkEdi[]
+  productTemplateL10nPkEdis ProductTemplateL10nPkEdi[]
+
+  @@map("l10n_pk_edi_sro")
+}
+
+// `l10n_pk_edi.sro.item` (table `l10n_pk_edi_sro_item`).
+model L10nPkEdiSroItem {
+  id                        BigInt                     @id @default(autoincrement())
+  name                      String?
+  sroId                     BigInt?                    @map("sro_id")
+  sro                       L10nPkEdiSro?              @relation(fields: [sroId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveLineL10nPkEdis AccountMoveLineL10nPkEdi[]
+  productTemplateL10nPkEdis ProductTemplateL10nPkEdi[]
+
+  @@index([sroId])
+  @@map("l10n_pk_edi_sro_item")
+}

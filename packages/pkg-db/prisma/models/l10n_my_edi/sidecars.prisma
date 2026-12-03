@@ -1,0 +1,48 @@
+// Sidecar for `account_move` columns declared by addon `l10n_my_edi` (ADR 0006).
+model AccountMoveL10nMyEdi {
+  accountMoveId                BigInt      @id @map("account_move_id")
+  accountMove                  AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_my_edi_custom_form_reference String?     @map("l10n_my_edi_custom_form_reference")
+  l10n_my_edi_exemption_reason     String?     @map("l10n_my_edi_exemption_reason")
+  l10n_my_edi_state               String?     @map("l10n_my_edi_state") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `account_move_line` columns declared by addon `l10n_my_edi` (ADR 0006).
+model AccountMoveLineL10nMyEdi {
+  accountMoveLineId           BigInt          @id @map("account_move_line_id")
+  accountMoveLine             AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_my_edi_classification_code String?         @map("l10n_my_edi_classification_code") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_my_edi` (ADR 0006).
+model ProductTemplateL10nMyEdi {
+  productTemplateId           BigInt          @id @map("product_template_id")
+  productTemplate             ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_my_edi_classification_code String?         @map("l10n_my_edi_classification_code") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_my_edi` (ADR 0006).
+model PartnerL10nMyEdi {
+  partnerId                            BigInt                           @id @map("partner_id")
+  partner                              Partner                          @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_my_edi_industrial_classification    BigInt?                          @map("l10n_my_edi_industrial_classification")
+  l10nMyEdiIndustrialClassificationRel L10nMyEdiIndustryClassification? @relation(fields: [l10n_my_edi_industrial_classification], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_my_edi_malaysian_tin                String?                          @map("l10n_my_edi_malaysian_tin")
+  l10n_my_identification_number           String?                          @map("l10n_my_identification_number")
+  l10n_my_identification_type             String?                          @map("l10n_my_identification_type") // closed selection, CHECK in the migration
+  l10n_my_tin_validation_state             String?                          @map("l10n_my_tin_validation_state") // closed selection, CHECK in the migration
+
+  @@index([l10n_my_edi_industrial_classification])
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_my_edi` (ADR 0006).
+model CompanyL10nMyEdi {
+  companyId                       BigInt          @id @map("company_id")
+  company                         Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_my_edi_default_import_journal_id BigInt?         @map("l10n_my_edi_default_import_journal_id")
+  l10nMyEdiDefaultImportJournal   AccountJournal? @relation(fields: [l10n_my_edi_default_import_journal_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_my_edi_is_sole_proprietor       Boolean?        @map("l10n_my_edi_is_sole_proprietor")
+  l10n_my_edi_mode                   String?         @map("l10n_my_edi_mode") // closed selection, CHECK in the migration
+
+  @@index([l10n_my_edi_default_import_journal_id])
+}

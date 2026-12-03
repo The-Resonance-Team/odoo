@@ -1,0 +1,15 @@
+// Sidecar for `res_partner` columns declared by addon `l10n_ph` (ADR 0006).
+model PartnerL10nPh {
+  partnerId        BigInt  @id @map("partner_id")
+  partner          Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ph_branch_code String? @map("l10n_ph_branch_code")
+  l10n_ph_entity_type String? @map("l10n_ph_entity_type") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `res_company` columns declared by addon `l10n_ph` (ADR 0006).
+model CompanyL10nPh {
+  companyId             BigInt   @id @map("company_id")
+  company               Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_ph_is_vat_registered Boolean? @map("l10n_ph_is_vat_registered")
+  l10n_ph_rdo             String?  @map("l10n_ph_rdo")
+}

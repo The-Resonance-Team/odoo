@@ -71,7 +71,10 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't5_auth_signup__partner_signup_sidecar',
   't5_calendar__calendar_events',
   't5_data_recycle__recycle_rules',
+  't5_fleet__fleet',
+  't5_gamification__gamification',
   't5_google_gmail__fetchmail_tokens',
+  't5_lunch__lunch',
   't5_mail_bot__user_bot_sidecar',
   't5_mail_tracking__message_source_sidecar',
   't5_maintenance__maintenance',
@@ -82,6 +85,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't5_rating__ratings',
   't6_auth_oauth__oauth_providers',
   't6_auth_timeout__group_timeouts',
+  't6_fleet_maintenance__fleet_sidecars',
   't6_google_calendar__sync_sidecars',
   't6_microsoft_calendar__sync_sidecars',
   't6_partner_autocomplete__company_enrich_sidecar',
@@ -98,8 +102,10 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't8_account__accounting',
   't8_base_automation__automation_rules',
   't8_crm__crm',
+  't8_hr__hr',
   't8_im_livechat__livechat',
   't8_payment_custom__custom_sidecars',
+  't8_project__project',
   't8_spreadsheet_dashboard__dashboards',
   't8_stock__inventory',
   't9_account_check_printing__check_sidecars',
@@ -107,18 +113,31 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't9_account_edi__edi',
   't9_account_edi_proxy_client__edi_proxy',
   't9_account_edi_ubl_cii__ubl_sidecars',
+  't9_account_fleet__fleet_sidecars',
   't9_account_payment__payment_links',
   't9_account_test__assert_test',
   't9_crm_livechat__crm_livechat_sidecars',
+  't9_hr_address_extended__address_sidecars',
+  't9_hr_expense__expense',
+  't9_hr_fleet__fleet_sidecars',
+  't9_hr_gamification__gamification_sidecars',
+  't9_hr_maintenance__maintenance_sidecars',
+  't9_hr_recruitment__recruitment',
+  't9_hr_skills__skills',
+  't9_hr_timesheet__timesheet_sidecars',
+  't9_hr_work_entry__work_entry',
   't9_iap_crm__iap_sidecars',
   't9_loyalty__loyalty',
   't9_mrp__manufacturing',
   't9_point_of_sale__point_of_sale',
   't9_product_email_template__template_sidecar',
   't9_product_expiry__expiry_sidecars',
+  't9_project_sms__sms_sidecars',
+  't9_project_stock__stock_sidecars',
   't9_purchase__purchasing',
   't9_snailmail_account__invoice_sending',
   't9_stock_account__valuation_sidecars',
+  't9_stock_fleet__fleet_sidecars',
   't9_stock_maintenance__maintenance_sidecars',
   't9_stock_sms__sms_sidecars',
 ] as const);
@@ -126,8 +145,8 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 118;
-const HISTORY_CHECKSUM = '77ceee702151f38d5448568446e0cdb511641e3f3640ce8b5b2f60ce62f67632';
+const HISTORY_COUNT = 137;
+const HISTORY_CHECKSUM = '5b93f687f07311b9650ad18ae7bb32cc3dfa1676374cc48e11430b4fba5dc5b2';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

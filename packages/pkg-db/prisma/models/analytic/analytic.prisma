@@ -17,6 +17,8 @@ model AccountAnalyticAccount {
 
   accountAnalyticLines AccountAnalyticLine[]
 
+  projectProjects ProjectProject[]
+
   @@index([code])
   @@index([companyId])
   @@index([partnerId])
@@ -89,6 +91,8 @@ model AccountAnalyticLine {
   accountAnalyticLineAccount AccountAnalyticLineAccount?
 
   accountAnalyticLineStockMoves AccountAnalyticLineStockMove[]
+
+  accountAnalyticLineHrTimesheet AccountAnalyticLineHrTimesheet?
 
   @@index([companyId])
   @@index([currencyId])

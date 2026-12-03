@@ -1,0 +1,250 @@
+// `lunch.alert` (table `lunch_alert`).
+model LunchAlert {
+  id                       BigInt                    @id @default(autoincrement())
+  active                   Boolean?
+  cronId                   BigInt                    @map("cron_id")
+  cron                     CronJob                   @relation(fields: [cronId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  fri                      Boolean?
+  message                  Json                       // translated
+  mode                     String?                    // closed selection, CHECK in the migration
+  mon                      Boolean?
+  name                     Json                       // translated
+  notificationTime         Float?                    @map("notification_time")
+  recipients               String?                    // closed selection, CHECK in the migration
+  sat                      Boolean?
+  sun                      Boolean?
+  thu                      Boolean?
+  tue                      Boolean?
+  tz                       String                     // open selection (extended by selection_add, or values built in code): no CHECK
+  until                    DateTime?                 @db.Date
+  wed                      Boolean?
+  createdAt                DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  lunchAlertLunchLocations LunchAlertLunchLocation[]
+
+  @@index([cronId])
+}
+
+// `lunch.cashmove` (table `lunch_cashmove`).
+model LunchCashmove {
+  id          BigInt    @id @default(autoincrement())
+  amount      Float
+  currencyId  BigInt    @map("currency_id")
+  currency    Currency  @relation(fields: [currencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  date        DateTime  @db.Date
+  description String?
+  userId      BigInt?   @map("user_id")
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt   DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([currencyId])
+  @@index([userId])
+}
+
+// `lunch.location` (table `lunch_location`).
+model LunchLocation {
+  id                          BigInt                       @id @default(autoincrement())
+  address                     String?
+  companyId                   BigInt?                      @map("company_id")
+  company                     Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                        String
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  lunchOrders                 LunchOrder[]
+  lunchAlertLunchLocations    LunchAlertLunchLocation[]
+  lunchLocationLunchSuppliers LunchLocationLunchSupplier[]
+  userLunches                 UserLunch[]
+
+  @@index([companyId])
+}
+
+// `lunch.order` (table `lunch_order`).
+model LunchOrder {
+  id                 BigInt                @id @default(autoincrement())
+  active             Boolean?
+  categoryId         BigInt?               @map("category_id")
+  category           LunchProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId          BigInt?               @map("company_id")
+  company            Company?              @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  currencyId         BigInt?               @map("currency_id")
+  currency           Currency?             @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  date               DateTime              @db.Date
+  displayToppings    String?               @map("display_toppings")
+  lunchLocationId    BigInt?               @map("lunch_location_id")
+  lunchLocation      LunchLocation?        @relation(fields: [lunchLocationId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  note               String?
+  notified           Boolean?
+  price              Decimal?              @db.Decimal
+  productId          BigInt                @map("product_id")
+  product            LunchProduct          @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  quantity           Float
+  state              String?                // closed selection, CHECK in the migration
+  supplierId         BigInt?               @map("supplier_id")
+  supplier           LunchSupplier?        @relation(fields: [supplierId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  userId             BigInt?               @map("user_id")
+  user               User?                 @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt          DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  lunchOrderToppings LunchOrderTopping[]
+
+  @@index([userId, productId, date], map: "lunch_order__user_product_date")
+  @@index([categoryId])
+  @@index([companyId])
+  @@index([currencyId])
+  @@index([lunchLocationId])
+  @@index([productId])
+  @@index([state])
+  @@index([supplierId])
+}
+
+// `lunch.product` (table `lunch_product`).
+model LunchProduct {
+  id                        BigInt                     @id @default(autoincrement())
+  active                    Boolean?
+  categoryId                BigInt                     @map("category_id")
+  category                  LunchProductCategory       @relation(fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId                 BigInt?                    @map("company_id")
+  company                   Company?                   @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  description               Json?                       // translated
+  name                      Json                        // translated
+  newUntil                  DateTime?                  @db.Date @map("new_until")
+  price                     Decimal                    @db.Decimal
+  supplierId                BigInt                     @map("supplier_id")
+  supplier                  LunchSupplier              @relation(fields: [supplierId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  lunchOrders               LunchOrder[]
+  lunchProductFavoriteUsers LunchProductFavoriteUser[]
+
+  @@index([categoryId])
+  @@index([companyId])
+  @@index([supplierId])
+}
+
+// `lunch.product.category` (table `lunch_product_category`).
+model LunchProductCategory {
+  id            BigInt         @id @default(autoincrement())
+  active        Boolean?
+  companyId     BigInt?        @map("company_id")
+  company       Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name          Json            // translated
+  createdAt     DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  lunchOrders   LunchOrder[]
+  lunchProducts LunchProduct[]
+
+  @@index([companyId])
+}
+
+// `lunch.supplier` (table `lunch_supplier`).
+model LunchSupplier {
+  id                          BigInt                       @id @default(autoincrement())
+  active                      Boolean?
+  automaticEmailTime          Float                        @map("automatic_email_time")
+  companyId                   BigInt?                      @map("company_id")
+  company                     Company?                     @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  cronId                      BigInt                       @map("cron_id")
+  cron                        CronJob                      @relation(fields: [cronId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  delivery                    String?                       // closed selection, CHECK in the migration
+  fri                         Boolean?
+  mon                         Boolean?
+  partnerId                   BigInt                       @map("partner_id")
+  partner                     Partner                      @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  recurrencyEndDate           DateTime?                    @db.Date @map("recurrency_end_date")
+  responsibleId               BigInt?                      @map("responsible_id")
+  responsible                 User?                        @relation(fields: [responsibleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sat                         Boolean?
+  sendBy                      String?                      @map("send_by") // closed selection, CHECK in the migration
+  sun                         Boolean?
+  thu                         Boolean?
+  toppingLabel1               String                       @map("topping_label_1")
+  toppingLabel2               String                       @map("topping_label_2")
+  toppingLabel3               String                       @map("topping_label_3")
+  toppingQuantity1            String                       @map("topping_quantity_1") // closed selection, CHECK in the migration
+  toppingQuantity2            String                       @map("topping_quantity_2") // closed selection, CHECK in the migration
+  toppingQuantity3            String                       @map("topping_quantity_3") // closed selection, CHECK in the migration
+  tue                         Boolean?
+  tz                          String                        // open selection (extended by selection_add, or values built in code): no CHECK
+  wed                         Boolean?
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  lunchOrders                 LunchOrder[]
+  lunchProducts               LunchProduct[]
+  lunchToppings               LunchTopping[]
+  lunchLocationLunchSuppliers LunchLocationLunchSupplier[]
+
+  @@index([companyId])
+  @@index([cronId])
+  @@index([partnerId])
+  @@index([responsibleId])
+}
+
+// `lunch.topping` (table `lunch_topping`).
+model LunchTopping {
+  id                 BigInt              @id @default(autoincrement())
+  companyId          BigInt?             @map("company_id")
+  company            Company?            @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name               String
+  price              Decimal             @db.Decimal
+  supplierId         BigInt?             @map("supplier_id")
+  supplier           LunchSupplier?      @relation(fields: [supplierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  toppingCategory    Int                 @map("topping_category")
+  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  lunchOrderToppings LunchOrderTopping[]
+
+  @@index([companyId])
+  @@index([supplierId])
+}
+
+// Odoo relation table `lunch_alert_lunch_location_rel` (lunch_alert_id -> lunch.alert, lunch_location_id -> lunch.location).
+model LunchAlertLunchLocation {
+  lunchAlertId    BigInt        @map("lunch_alert_id")
+  lunchAlert      LunchAlert    @relation(fields: [lunchAlertId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lunchLocationId BigInt        @map("lunch_location_id")
+  lunchLocation   LunchLocation @relation(fields: [lunchLocationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([lunchAlertId, lunchLocationId])
+  @@index([lunchLocationId, lunchAlertId])
+}
+
+// Odoo relation table `lunch_location_lunch_supplier_rel` (lunch_supplier_id -> lunch.supplier, lunch_location_id -> lunch.location).
+model LunchLocationLunchSupplier {
+  lunchSupplierId BigInt        @map("lunch_supplier_id")
+  lunchSupplier   LunchSupplier @relation(fields: [lunchSupplierId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  lunchLocationId BigInt        @map("lunch_location_id")
+  lunchLocation   LunchLocation @relation(fields: [lunchLocationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([lunchSupplierId, lunchLocationId])
+  @@index([lunchLocationId, lunchSupplierId])
+}
+
+// Odoo relation table `lunch_order_topping` (order_id -> lunch.order, topping_id -> lunch.topping).
+model LunchOrderTopping {
+  orderId   BigInt       @map("order_id")
+  order     LunchOrder   @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  toppingId BigInt       @map("topping_id")
+  topping   LunchTopping @relation(fields: [toppingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([orderId, toppingId])
+  @@index([toppingId, orderId])
+}
+
+// Odoo relation table `lunch_product_favorite_user_rel` (product_id -> lunch.product, user_id -> res.users).
+model LunchProductFavoriteUser {
+  productId BigInt       @map("product_id")
+  product   LunchProduct @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId    BigInt       @map("user_id")
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productId, userId])
+  @@index([userId, productId])
+}

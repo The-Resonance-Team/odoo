@@ -394,6 +394,106 @@
     "iot_webserial": {
       "tier": 2,
       "depends": ["web"]
+    },
+    "account_fleet": {
+      "tier": 9,
+      "depends": ["fleet", "account"]
+    },
+    "fleet": {
+      "tier": 5,
+      "depends": ["base", "mail"]
+    },
+    "fleet_maintenance": {
+      "tier": 6,
+      "depends": ["fleet", "maintenance"]
+    },
+    "gamification": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "hr": {
+      "tier": 8,
+      "depends": [
+        "auth_signup",
+        "base_setup",
+        "digest",
+        "phone_validation",
+        "resource_mail",
+        "web_hierarchy"
+      ]
+    },
+    "resource_mail": {
+      "tier": 5,
+      "depends": ["resource", "mail"]
+    },
+    "hr_address_extended": {
+      "tier": 9,
+      "depends": ["hr", "base_address_extended"]
+    },
+    "hr_expense": {
+      "tier": 9,
+      "depends": ["account", "web_tour", "hr"]
+    },
+    "hr_fleet": {
+      "tier": 9,
+      "depends": ["hr", "fleet"]
+    },
+    "hr_gamification": {
+      "tier": 9,
+      "depends": ["gamification", "hr"]
+    },
+    "hr_maintenance": {
+      "tier": 9,
+      "depends": ["hr", "maintenance"]
+    },
+    "hr_recruitment": {
+      "tier": 9,
+      "depends": ["hr", "calendar", "utm", "attachment_indexation", "web_tour", "digest"]
+    },
+    "attachment_indexation": {
+      "tier": 2,
+      "depends": ["web"]
+    },
+    "hr_skills": {
+      "tier": 9,
+      "depends": ["hr"]
+    },
+    "hr_timesheet": {
+      "tier": 9,
+      "depends": ["hr", "analytic", "project", "uom"]
+    },
+    "project": {
+      "tier": 8,
+      "depends": [
+        "analytic",
+        "base_setup",
+        "mail",
+        "portal_rating",
+        "resource",
+        "web",
+        "web_tour",
+        "digest"
+      ]
+    },
+    "hr_work_entry": {
+      "tier": 9,
+      "depends": ["hr"]
+    },
+    "lunch": {
+      "tier": 5,
+      "depends": ["mail"]
+    },
+    "project_sms": {
+      "tier": 9,
+      "depends": ["project", "sms"]
+    },
+    "project_stock": {
+      "tier": 9,
+      "depends": ["stock", "project"]
+    },
+    "stock_fleet": {
+      "tier": 9,
+      "depends": ["stock", "fleet"]
     }
   }
 }

@@ -23,6 +23,9 @@ model UtmCampaign {
 
   crmLeads CrmLead[]
 
+  hrApplicants HrApplicant[]
+  hrRecruitmentSources HrRecruitmentSource[]
+
   @@index([userId])
   @@index([stageId])
 }
@@ -45,6 +48,9 @@ model UtmMedium {
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   crmLeads CrmLead[]
+
+  hrApplicants HrApplicant[]
+  hrRecruitmentSources HrRecruitmentSource[]
 }
 
 model UtmSource {
@@ -54,6 +60,9 @@ model UtmSource {
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
 
   crmLeads CrmLead[]
+
+  hrApplicants HrApplicant[]
+  hrRecruitmentSources HrRecruitmentSource[]
 }
 
 model UtmTag {

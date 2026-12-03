@@ -27,9 +27,27 @@ export async function withHistory(
     await run(client);
   } finally {
     await client.query('ROLLBACK').catch(() => undefined);
-    if (created) await client.query(`DROP SCHEMA "${schema}" CASCADE`);
+    if (created) await dropSchema(client, schema);
     await client.end();
   }
+}
+
+// DROP SCHEMA ... CASCADE takes one lock per table, index and constraint in a single transaction. With the full
+// migration history that exceeds the default `max_locks_per_transaction` (64) times `max_connections` (100) of a
+// stock PostgreSQL, so the tables are dropped one transaction each first.
+async function dropSchema(client: Client, schema: string) {
+  const tables = (
+    await client.query<{ relname: string }>(
+      `SELECT c.relname FROM pg_class c WHERE c.relnamespace = $1::regnamespace AND c.relkind IN ('r', 'p')
+         AND NOT c.relispartition ORDER BY c.relname`,
+      [`"${schema}"`],
+    )
+  ).rows;
+  await tables.reduce(async (prior, { relname }) => {
+    await prior;
+    await client.query(`DROP TABLE IF EXISTS "${schema}"."${relname}" CASCADE`);
+  }, Promise.resolve());
+  await client.query(`DROP SCHEMA "${schema}" CASCADE`);
 }
 
 // Runs `run` inside a transaction on the fully migrated test database and

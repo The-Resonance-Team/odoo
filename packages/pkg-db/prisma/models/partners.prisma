@@ -148,6 +148,39 @@ model Company {
   loyaltyRules LoyaltyRule[]
   companyPointOfSale CompanyPointOfSale?
 
+  fleetServiceTypes FleetServiceType[]
+  fleetVehicles FleetVehicle[]
+  fleetVehicleLogContracts FleetVehicleLogContract[]
+  fleetVehicleLogServiceses FleetVehicleLogServices[]
+  fleetVehicleModels FleetVehicleModel[]
+  projectProjects ProjectProject[]
+  projectProjectStages ProjectProjectStage[]
+  projectTasks ProjectTask[]
+  hrDepartments HrDepartment[]
+  hrEmployees HrEmployee[]
+  hrEmployeeTypes HrEmployeeType[]
+  hrJobs HrJob[]
+  hrVersions HrVersion[]
+  hrWorkLocations HrWorkLocation[]
+  hrTimeRules HrTimeRule[]
+  hrExpenses HrExpense[]
+  hrApplicants HrApplicant[]
+  hrRecruitmentStages HrRecruitmentStage[]
+  hrTalentPools HrTalentPool[]
+  lunchLocations LunchLocation[]
+  lunchOrders LunchOrder[]
+  lunchProducts LunchProduct[]
+  lunchProductCategories LunchProductCategory[]
+  lunchSuppliers LunchSupplier[]
+  lunchToppings LunchTopping[]
+  accountPaymentMethodLineResCompanies AccountPaymentMethodLineResCompany[]
+  companyHr CompanyHr?
+  companyHrWorkEntry CompanyHrWorkEntry?
+  companyHrExpense CompanyHrExpense?
+  companyHrRecruitment CompanyHrRecruitment?
+  companyHrTimesheet CompanyHrTimesheet?
+  companyLunch CompanyLunch?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -292,6 +325,27 @@ model Partner {
   imLivechatMemberHistoryCustomerChannels ImLivechatMemberHistoryCustomerChannel[]
   loyaltyProgramResPartners LoyaltyProgramResPartner[]
 
+  fleetVehicleDrivers FleetVehicle[] @relation("FleetVehicle_driverId")
+  fleetVehicleFutureDrivers FleetVehicle[] @relation("FleetVehicle_futureDriverId")
+  fleetVehicleAssignationLogs FleetVehicleAssignationLog[]
+  fleetVehicleLogContracts FleetVehicleLogContract[]
+  fleetVehicleLogServicesPurchasers FleetVehicleLogServices[] @relation("FleetVehicleLogServices_purchaserId")
+  fleetVehicleLogServicesVendors FleetVehicleLogServices[] @relation("FleetVehicleLogServices_vendorId")
+  fleetVehicleOdometers FleetVehicleOdometer[]
+  projectCollaborators ProjectCollaborator[]
+  projectProjects ProjectProject[]
+  projectTasks ProjectTask[]
+  hrEmployees HrEmployee[]
+  hrVersions HrVersion[]
+  hrWorkLocations HrWorkLocation[]
+  hrExpenses HrExpense[]
+  hrApplicants HrApplicant[]
+  lunchSuppliers LunchSupplier[]
+  fleetVehicleModelVendorses FleetVehicleModelVendors[]
+  partnerHr PartnerHr?
+  stockPickingBatchStockFleets StockPickingBatchStockFleet[]
+  hrJobHrRecruitments HrJobHrRecruitment[]
+
   @@index([companyId])
   @@index([parentId])
   @@index([commercialPartnerId])
@@ -339,4 +393,6 @@ model PartnerIndustry {
   createdAt DateTime? @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
   partners  Partner[]
+
+  hrJobHrRecruitments HrJobHrRecruitment[]
 }

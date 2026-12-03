@@ -35,6 +35,9 @@ model Attachment {
   accountEdiDocuments AccountEdiDocument[]
   accountBankStatementAttachments AccountBankStatementAttachment[]
 
+  projectTasks ProjectTask[]
+  hrEmployees HrEmployee[]
+
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))
   @@index([storedFilename])

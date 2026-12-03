@@ -164,7 +164,13 @@ addons, 1 FK-dependent join table and 1 column that points at a blocked table ar
 Slice S6 (sales, CRM, point of sale: `crm`, `im_livechat`, `loyalty`, `point_of_sale` and 5 small addons) maps storage for
 69 more tables and 23 sidecar tables. The 63 tables of the tier 10 and above addons (`sale`, `delivery`, `repair`,
 `pos_restaurant` and others), 1 tax-blocked join table and 1 FK-dependent join table are not mapped. See
-`packages/pkg-db/docs/schema-sales-crm-pos-map.md`. Slices S7 to S10 are not mapped yet.
+`packages/pkg-db/docs/schema-sales-crm-pos-map.md`.
+
+Slice S7 (people, projects, operations: `fleet`, `gamification`, `lunch`, `hr`, `project`, `hr_expense`, `hr_recruitment`,
+`hr_skills`, `hr_work_entry`, `hr_timesheet` and 9 small addons) maps storage for 109 more tables and 42 sidecar tables.
+The 17 tables of the tier 10 and above addons (`hr_holidays`, `hr_attendance`, `pos_hr`, `sale_timesheet`), 1 FK-dependent
+join table and 2 tables the live capture does not have are not mapped. See
+`packages/pkg-db/docs/schema-people-project-operations-map.md`. Slices S8 to S10 are not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

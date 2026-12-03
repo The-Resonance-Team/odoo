@@ -61,6 +61,9 @@ model AccountAccount {
   posPaymentMethodReceivableAccounts PosPaymentMethod[] @relation("PosPaymentMethod_receivableAccountId")
   accountPaymentPointOfSales AccountPaymentPointOfSale[]
 
+  hrExpenses HrExpense[]
+  accountAccountAccountFleet AccountAccountAccountFleet?
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -288,6 +291,8 @@ model AccountJournal {
   posOrders PosOrder[]
   posPaymentMethods PosPaymentMethod[]
 
+  companyHrExpenses CompanyHrExpense[]
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -451,6 +456,9 @@ model AccountMove {
   posOrderRefundedInvoiceOriginalAccountMoveRels PosOrderRefundedInvoice[] @relation("PosOrderRefundedInvoice_originalAccountMove")
   accountMovePointOfSale AccountMovePointOfSale?
 
+  hrExpenseAccountMoves HrExpense[] @relation("HrExpense_accountMoveId")
+  hrExpenseExistingBills HrExpense[] @relation("HrExpense_existingBillId")
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -564,6 +572,10 @@ model AccountMoveLine {
   accountMoveLinePurchase AccountMoveLinePurchase?
 
   accountMoveLinePointOfSale AccountMoveLinePointOfSale?
+
+  accountMoveLineAccountFleet AccountMoveLineAccountFleet?
+  accountMoveLineHrExpense AccountMoveLineHrExpense?
+  fleetVehicleLogServicesAccountFleets FleetVehicleLogServicesAccountFleet[]
 
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
@@ -730,6 +742,9 @@ model AccountPaymentMethodLine {
   accountPayments                        AccountPayment[]
   accountCashRoundingPaymentMethodLines  AccountCashRoundingPaymentMethodLine[]
   accountPaymentMethodLineAccountPayment AccountPaymentMethodLineAccountPayment?
+
+  hrExpenses HrExpense[]
+  accountPaymentMethodLineResCompanies AccountPaymentMethodLineResCompany[]
 
   @@index([journalId])
   @@index([paymentAccountId])

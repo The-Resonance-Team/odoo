@@ -1,0 +1,35 @@
+// Sidecar for `stock_picking_type` columns declared by addon `stock_fleet` (ADR 0006).
+model StockPickingTypeStockFleet {
+  stockPickingTypeId BigInt           @id @map("stock_picking_type_id")
+  stockPickingType   StockPickingType @relation(fields: [stockPickingTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  autoPrintCmrReport Boolean?         @map("auto_print_cmr_report")
+  dispatchManagement Boolean?         @map("dispatch_management")
+}
+
+// Sidecar for `stock_picking_batch` columns declared by addon `stock_fleet` (ADR 0006).
+model StockPickingBatchStockFleet {
+  stockPickingBatchId BigInt                     @id @map("stock_picking_batch_id")
+  stockPickingBatch   StockPickingBatch          @relation(fields: [stockPickingBatchId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  dockId              BigInt?                    @map("dock_id")
+  dock                StockLocation?             @relation(fields: [dockId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  driverId            BigInt?                    @map("driver_id")
+  driver              Partner?                   @relation(fields: [driverId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  endDate             DateTime?                  @db.Timestamptz(6) @map("end_date")
+  vehicleCategoryId   BigInt?                    @map("vehicle_category_id")
+  vehicleCategory     FleetVehicleModelCategory? @relation(fields: [vehicleCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  vehicleId           BigInt?                    @map("vehicle_id")
+  vehicle             FleetVehicle?              @relation(fields: [vehicleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([dockId])
+  @@index([driverId])
+  @@index([vehicleCategoryId])
+  @@index([vehicleId])
+}
+
+// Sidecar for `fleet_vehicle_model_category` columns declared by addon `stock_fleet` (ADR 0006).
+model FleetVehicleModelCategoryStockFleet {
+  fleetVehicleModelCategoryId BigInt                    @id @map("fleet_vehicle_model_category_id")
+  fleetVehicleModelCategory   FleetVehicleModelCategory @relation(fields: [fleetVehicleModelCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  volumeCapacity              Float?                    @map("volume_capacity")
+  weightCapacity              Float?                    @map("weight_capacity")
+}

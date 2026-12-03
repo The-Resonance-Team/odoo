@@ -39,6 +39,12 @@ model UnitOfMeasure {
 
   unitOfMeasurePointOfSale UnitOfMeasurePointOfSale?
 
+  hrExpenses HrExpense[]
+  companyHrTimesheetProjectTimeModes CompanyHrTimesheet[] @relation("CompanyHrTimesheet_projectTimeModeId")
+  companyHrTimesheetTimesheetEncodeUoms CompanyHrTimesheet[] @relation("CompanyHrTimesheet_timesheetEncodeUomId")
+  unitOfMeasureHrTimesheet UnitOfMeasureHrTimesheet?
+  projectUpdateHrTimesheets ProjectUpdateHrTimesheet[]
+
   @@index([relativeUnitId])
   @@index([parentPath])
 }

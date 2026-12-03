@@ -56,3 +56,4 @@ fails if the client is missing or stale.
 - [Accounting and analytic (slice S4)](schema-accounting-analytic-map.md)
 - [Inventory, procurement, manufacturing (slice S5)](schema-inventory-mrp-map.md)
 - [Sales, CRM and point of sale (slice S6)](schema-sales-crm-pos-map.md)
+- [People, projects and operations (slice S7)](schema-people-project-operations-map.md)

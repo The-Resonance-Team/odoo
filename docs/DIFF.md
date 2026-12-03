@@ -1867,3 +1867,18 @@ Closes the S2 decision 6 skip: no migration enabled `pg_trgm`, so S2 to S8 did n
 | Other expression indexes | `mrp_workcenter_capacity (workcenter_id, COALESCE(product_id, 0), uom_id)` unique. | Still not ported (S5 decision 6). | Open. Not a trigram index. |
 | Test schemas | Not applicable. | Upgrade tests replay migrations in a temporary schema with `search_path` set to `"<schema>", public` so the extension installed in `public` resolves `gin_trgm_ops`. | Test-only change. Migrations call `CREATE EXTENSION` without a schema, so a deployment must install the extension where the application's `search_path` finds the operator class. |
 
+### Port stack: Q2 secrets encrypted at the application layer (migrations `*__z_secret_ciphertext`, ADR 0009)
+
+Closes the open secret-storage decision (port-stack report section 6 item 2). Supersedes the "Secrets" rows of the S1, S2 and S9 sections above. Tests: `secret-ciphertext.integration.ts`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| Storage of credentials | `smtp_pass`, `ldap_password`, OAuth and refresh tokens, provider keys, certificate passwords, IAP `account_token` are plain columns. | 66 columns hold only `enc:v1:<key id>:<base64url>` AES-256-GCM ciphertext. A CHECK `<column>_ciphertext_check` rejects anything else. | Schema and CHECK implemented, 37 migrations. The encrypt and decrypt code is not written (planned `packages/pkg-secrets`, ADR 0009), so no application path writes a valid value yet. Tested with direct SQL on `IapAccount` (text) and `MailServer` (bytea), plus a count of 66 constraints. |
+| Key management | Not applicable (no encryption). | Keys from environment or vault, one key set per tenant database, key id inside each value, rotation by background re-encryption. | Decided only. Not implemented or tested. |
+| `iap_account.account_token` | `varchar(43)`. | `text`. | Implemented. An envelope is longer than 43 characters. |
+| Different behavior | SQL can filter and compare these columns; `groups=` hides some fields in the UI only. | SQL cannot read them. Odoo code that searches a secret column needs a rewrite. Importing plaintext from Odoo needs an encrypt step first. | Different by design. |
+| Lookup tokens | `access_token` (portal links, `mail_guest`, calendar attendees, survey, POS, website visitor) and `invite_token` are plain and matched by equality. | Left plain. | Open. Randomized encryption cannot be searched; a verify-only HMAC digest or a blind index needs its own decision. |
+| Hash-only keys | API-key and TOTP `key` hold a hash. | Unchanged. | Unchanged from Odoo. |
+| Existing plaintext | Not applicable. | CHECK is not `NOT VALID`; a database with plaintext in these columns fails the migration. | Intended. No deployed database exists in the stack. |
+| Other credentials not found | Not applicable. | Columns were found by name pattern over the ported schema, not by a catalog capture. | Unknown: secrets in columns whose names do not match, and in `ir_config_parameter` values (not ported as secrets). |
+

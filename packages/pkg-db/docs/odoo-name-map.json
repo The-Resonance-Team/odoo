@@ -20332,6 +20332,776 @@
         "repair_type_id": "repair_type_id"
       },
       "columns": ["repair_mto_pull_id", "repair_type_id", "stock_warehouse_id"]
+    },
+    "account_analytic_line@project_timesheet_holidays": {
+      "prismaModel": "AccountAnalyticLineProjectTimesheetHolidays",
+      "prismaFile": "project_timesheet_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "account_analytic_line",
+      "fields": {
+        "global_leave_id": "global_leave_id",
+        "holiday_id": "holiday_id"
+      },
+      "columns": ["account_analytic_line_id", "global_leave_id", "holiday_id"]
+    },
+    "account_analytic_line@sale_timesheet": {
+      "prismaModel": "AccountAnalyticLineSaleTimesheet",
+      "prismaFile": "sale_timesheet/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "account_analytic_line",
+      "fields": {
+        "is_so_line_edited": "is_so_line_edited",
+        "product_id": "product_id"
+      },
+      "columns": ["account_analytic_line_id", "is_so_line_edited", "product_id"]
+    },
+    "hr.applicant.skill": {
+      "prismaModel": "HrApplicantSkill",
+      "table": "hr_applicant_skill",
+      "prismaFile": "hr_recruitment_skills/hr_recruitment_skills.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "applicant_id": "applicant_id",
+        "skill_id": "skill_id",
+        "skill_level_id": "skill_level_id",
+        "skill_type_id": "skill_type_id",
+        "valid_from": "valid_from",
+        "valid_to": "valid_to",
+        "display_warning_message": "display_warning_message"
+      },
+      "columns": [
+        "applicant_id",
+        "created_at",
+        "display_warning_message",
+        "id",
+        "skill_id",
+        "skill_level_id",
+        "skill_type_id",
+        "updated_at",
+        "valid_from",
+        "valid_to"
+      ]
+    },
+    "hr.attendance": {
+      "prismaModel": "HrAttendance",
+      "table": "hr_attendance",
+      "prismaFile": "hr_attendance/hr_attendance.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "break_duration": "break_duration",
+        "check_in": "check_in",
+        "check_out": "check_out",
+        "date": "date",
+        "day_of_date": "day_of_date",
+        "employee_id": "employee_id",
+        "in_browser": "in_browser",
+        "in_ip_address": "in_ip_address",
+        "in_latitude": "in_latitude",
+        "in_location": "in_location",
+        "in_longitude": "in_longitude",
+        "in_mode": "in_mode",
+        "out_browser": "out_browser",
+        "out_ip_address": "out_ip_address",
+        "out_latitude": "out_latitude",
+        "out_location": "out_location",
+        "out_longitude": "out_longitude",
+        "out_mode": "out_mode",
+        "source_attendance_id": "source_attendance_id",
+        "source_stale": "source_stale",
+        "state": "state",
+        "time_rule_id": "time_rule_id",
+        "work_entry_type_id": "work_entry_type_id",
+        "worked_hours": "worked_hours"
+      },
+      "columns": [
+        "break_duration",
+        "check_in",
+        "check_out",
+        "created_at",
+        "date",
+        "day_of_date",
+        "employee_id",
+        "id",
+        "in_browser",
+        "in_ip_address",
+        "in_latitude",
+        "in_location",
+        "in_longitude",
+        "in_mode",
+        "out_browser",
+        "out_ip_address",
+        "out_latitude",
+        "out_location",
+        "out_longitude",
+        "out_mode",
+        "source_attendance_id",
+        "source_stale",
+        "state",
+        "time_rule_id",
+        "updated_at",
+        "work_entry_type_id",
+        "worked_hours"
+      ]
+    },
+    "hr.leave": {
+      "prismaModel": "HrLeave",
+      "table": "hr_leave",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "company_id": "company_id",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "department_id": "department_id",
+        "employee_company_id": "employee_company_id",
+        "employee_id": "employee_id",
+        "first_approver_id": "first_approver_id",
+        "is_time_rule_trimmed": "is_time_rule_trimmed",
+        "meeting_id": "meeting_id",
+        "notes": "notes",
+        "number_of_days": "number_of_days",
+        "number_of_hours": "number_of_hours",
+        "private_name": "private_name",
+        "request_date_from": "request_date_from",
+        "request_date_from_period": "request_date_from_period",
+        "request_date_to": "request_date_to",
+        "request_date_to_period": "request_date_to_period",
+        "request_duration": "request_duration",
+        "request_hour_from": "request_hour_from",
+        "request_hour_to": "request_hour_to",
+        "resource_calendar_id": "resource_calendar_id",
+        "second_approver_id": "second_approver_id",
+        "source_leave_id": "source_leave_id",
+        "state": "state",
+        "time_rule_id": "time_rule_id",
+        "user_id": "user_id",
+        "work_entry_type_id": "work_entry_type_id",
+        "message_main_attachment_id": "message_main_attachment_id"
+      },
+      "columns": [
+        "company_id",
+        "created_at",
+        "date_from",
+        "date_to",
+        "department_id",
+        "employee_company_id",
+        "employee_id",
+        "first_approver_id",
+        "id",
+        "is_time_rule_trimmed",
+        "meeting_id",
+        "message_main_attachment_id",
+        "notes",
+        "number_of_days",
+        "number_of_hours",
+        "private_name",
+        "request_date_from",
+        "request_date_from_period",
+        "request_date_to",
+        "request_date_to_period",
+        "request_duration",
+        "request_hour_from",
+        "request_hour_to",
+        "resource_calendar_id",
+        "second_approver_id",
+        "source_leave_id",
+        "state",
+        "time_rule_id",
+        "updated_at",
+        "user_id",
+        "work_entry_type_id"
+      ]
+    },
+    "hr.leave.accrual.level": {
+      "prismaModel": "HrLeaveAccrualLevel",
+      "table": "hr_leave_accrual_level",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "accrual_plan_id": "accrual_plan_id",
+        "accrual_validity": "accrual_validity",
+        "accrual_validity_count": "accrual_validity_count",
+        "accrual_validity_type": "accrual_validity_type",
+        "action_with_unused_accruals": "action_with_unused_accruals",
+        "added_value": "added_value",
+        "added_value_type": "added_value_type",
+        "cap_accrued_time": "cap_accrued_time",
+        "cap_accrued_time_yearly": "cap_accrued_time_yearly",
+        "carryover_options": "carryover_options",
+        "first_day": "first_day",
+        "first_month": "first_month",
+        "first_month_day": "first_month_day",
+        "frequency": "frequency",
+        "max_carriedover_duration": "max_carriedover_duration",
+        "maximum_leave": "maximum_leave",
+        "maximum_leave_yearly": "maximum_leave_yearly",
+        "milestone_date": "milestone_date",
+        "second_day": "second_day",
+        "second_month": "second_month",
+        "second_month_day": "second_month_day",
+        "sequence": "sequence",
+        "start_count": "start_count",
+        "start_type": "start_type",
+        "week_day": "week_day",
+        "yearly_day": "yearly_day",
+        "yearly_month": "yearly_month"
+      },
+      "columns": [
+        "accrual_plan_id",
+        "accrual_validity",
+        "accrual_validity_count",
+        "accrual_validity_type",
+        "action_with_unused_accruals",
+        "added_value",
+        "added_value_type",
+        "cap_accrued_time",
+        "cap_accrued_time_yearly",
+        "carryover_options",
+        "created_at",
+        "first_day",
+        "first_month",
+        "first_month_day",
+        "frequency",
+        "id",
+        "max_carriedover_duration",
+        "maximum_leave",
+        "maximum_leave_yearly",
+        "milestone_date",
+        "second_day",
+        "second_month",
+        "second_month_day",
+        "sequence",
+        "start_count",
+        "start_type",
+        "updated_at",
+        "week_day",
+        "yearly_day",
+        "yearly_month"
+      ]
+    },
+    "hr.leave.accrual.plan": {
+      "prismaModel": "HrLeaveAccrualPlan",
+      "table": "hr_leave_accrual_plan",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "accrued_gain_time": "accrued_gain_time",
+        "active": "active",
+        "added_value_type": "added_value_type",
+        "can_be_carryover": "can_be_carryover",
+        "carryover_date": "carryover_date",
+        "carryover_day": "carryover_day",
+        "carryover_month": "carryover_month",
+        "company_id": "company_id",
+        "is_based_on_worked_time": "is_based_on_worked_time",
+        "name": "name",
+        "transition_mode": "transition_mode",
+        "work_entry_type_id": "work_entry_type_id"
+      },
+      "columns": [
+        "accrued_gain_time",
+        "active",
+        "added_value_type",
+        "can_be_carryover",
+        "carryover_date",
+        "carryover_day",
+        "carryover_month",
+        "company_id",
+        "created_at",
+        "id",
+        "is_based_on_worked_time",
+        "name",
+        "transition_mode",
+        "updated_at",
+        "work_entry_type_id"
+      ]
+    },
+    "hr.leave.allocation": {
+      "prismaModel": "HrLeaveAllocation",
+      "table": "hr_leave_allocation",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "accrual_plan_id": "accrual_plan_id",
+        "approver_id": "approver_id",
+        "carried_over_days_expiration_date": "carried_over_days_expiration_date",
+        "date_from": "date_from",
+        "date_to": "date_to",
+        "department_id": "department_id",
+        "employee_company_id": "employee_company_id",
+        "employee_id": "employee_id",
+        "last_accrual": "last_accrual",
+        "lastcall": "lastcall",
+        "manager_id": "manager_id",
+        "name": "name",
+        "nextcall": "nextcall",
+        "notes": "notes",
+        "number_of_days": "number_of_days",
+        "number_of_hours": "number_of_hours",
+        "previous_carryover_number_of_days": "previous_carryover_number_of_days",
+        "second_approver_id": "second_approver_id",
+        "state": "state",
+        "work_entry_type_id": "work_entry_type_id",
+        "yearly_accrued_days": "yearly_accrued_days"
+      },
+      "columns": [
+        "accrual_plan_id",
+        "approver_id",
+        "carried_over_days_expiration_date",
+        "created_at",
+        "date_from",
+        "date_to",
+        "department_id",
+        "employee_company_id",
+        "employee_id",
+        "id",
+        "last_accrual",
+        "lastcall",
+        "manager_id",
+        "name",
+        "nextcall",
+        "notes",
+        "number_of_days",
+        "number_of_hours",
+        "previous_carryover_number_of_days",
+        "second_approver_id",
+        "state",
+        "updated_at",
+        "work_entry_type_id",
+        "yearly_accrued_days"
+      ]
+    },
+    "hr.leave.mandatory.day": {
+      "prismaModel": "HrLeaveMandatoryDay",
+      "table": "hr_leave_mandatory_day",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "color": "color",
+        "company_id": "company_id",
+        "end_date": "end_date",
+        "name": "name",
+        "resource_calendar_id": "resource_calendar_id",
+        "start_date": "start_date"
+      },
+      "columns": [
+        "color",
+        "company_id",
+        "created_at",
+        "end_date",
+        "id",
+        "name",
+        "resource_calendar_id",
+        "start_date",
+        "updated_at"
+      ]
+    },
+    "hr.time.rule.allocation.log": {
+      "prismaModel": "HrTimeRuleAllocationLog",
+      "table": "hr_time_rule_allocation_log",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "allocation_id": "allocation_id",
+        "days": "days",
+        "res_id": "res_id",
+        "res_model": "res_model"
+      },
+      "columns": ["allocation_id", "created_at", "days", "id", "res_id", "res_model", "updated_at"]
+    },
+    "hr_applicant@hr_recruitment_skills": {
+      "prismaModel": "HrApplicantHrRecruitmentSkills",
+      "prismaFile": "hr_recruitment_skills/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_applicant",
+      "fields": {
+        "degree_score": "degree_score",
+        "matching_score": "matching_score",
+        "skills_score": "skills_score"
+      },
+      "columns": ["degree_score", "hr_applicant_id", "matching_score", "skills_score"]
+    },
+    "hr_applicant_hr_skill_rel": {
+      "prismaModel": "HrApplicantHrSkill",
+      "table": "hr_applicant_hr_skill_rel",
+      "prismaFile": "hr_recruitment_skills/hr_recruitment_skills.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {},
+      "columns": ["hr_applicant_id", "hr_skill_id"]
+    },
+    "hr_department_hr_leave_mandatory_day_rel": {
+      "prismaModel": "HrDepartmentHrLeaveMandatoryDay",
+      "table": "hr_department_hr_leave_mandatory_day_rel",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {},
+      "columns": ["hr_department_id", "hr_leave_mandatory_day_id"]
+    },
+    "hr_employee@hr_attendance": {
+      "prismaModel": "HrEmployeeHrAttendance",
+      "prismaFile": "hr_attendance/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_employee",
+      "fields": {
+        "attendance_manager_id": "attendance_manager_id",
+        "last_attendance_id": "last_attendance_id",
+        "last_check_in": "last_check_in",
+        "last_check_out": "last_check_out"
+      },
+      "columns": [
+        "attendance_manager_id",
+        "hr_employee_id",
+        "last_attendance_id",
+        "last_check_in",
+        "last_check_out"
+      ]
+    },
+    "hr_employee@hr_holidays": {
+      "prismaModel": "HrEmployeeHrHolidays",
+      "prismaFile": "hr_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_employee",
+      "fields": {
+        "leave_manager_id": "leave_manager_id"
+      },
+      "columns": ["hr_employee_id", "leave_manager_id"]
+    },
+    "hr_employee@hr_presence": {
+      "prismaModel": "HrEmployeeHrPresence",
+      "prismaFile": "hr_presence/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_employee",
+      "fields": {
+        "email_sent": "email_sent",
+        "ip_connected": "ip_connected",
+        "manually_set_presence": "manually_set_presence",
+        "manually_set_present": "manually_set_present"
+      },
+      "columns": [
+        "email_sent",
+        "hr_employee_id",
+        "ip_connected",
+        "manually_set_presence",
+        "manually_set_present"
+      ]
+    },
+    "hr_job@hr_recruitment_survey": {
+      "prismaModel": "HrJobHrRecruitmentSurvey",
+      "prismaFile": "hr_recruitment_survey/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_job",
+      "fields": {
+        "survey_id": "survey_id"
+      },
+      "columns": ["hr_job_id", "survey_id"]
+    },
+    "hr_job_hr_leave_mandatory_day_rel": {
+      "prismaModel": "HrJobHrLeaveMandatoryDay",
+      "table": "hr_job_hr_leave_mandatory_day_rel",
+      "prismaFile": "hr_holidays/hr_holidays.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {},
+      "columns": ["hr_job_id", "hr_leave_mandatory_day_id"]
+    },
+    "hr_resume_line@hr_skills_event": {
+      "prismaModel": "HrResumeLineHrSkillsEvent",
+      "prismaFile": "hr_skills_event/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_resume_line",
+      "fields": {
+        "event_id": "event_id"
+      },
+      "columns": ["event_id", "hr_resume_line_id"]
+    },
+    "hr_resume_line@hr_skills_survey": {
+      "prismaModel": "HrResumeLineHrSkillsSurvey",
+      "prismaFile": "hr_skills_survey/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_resume_line",
+      "fields": {
+        "expiration_status": "expiration_status",
+        "survey_id": "survey_id"
+      },
+      "columns": ["expiration_status", "hr_resume_line_id", "survey_id"]
+    },
+    "hr_time_rule@hr_holidays": {
+      "prismaModel": "HrTimeRuleHrHolidays",
+      "prismaFile": "hr_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_time_rule",
+      "fields": {
+        "allocation_type_id": "allocation_type_id",
+        "leave_compensation_rate": "leave_compensation_rate"
+      },
+      "columns": ["allocation_type_id", "hr_time_rule_id", "leave_compensation_rate"]
+    },
+    "hr_version@hr_attendance": {
+      "prismaModel": "HrVersionHrAttendance",
+      "prismaFile": "hr_attendance/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_version",
+      "fields": {
+        "attendance_based": "attendance_based"
+      },
+      "columns": ["attendance_based", "hr_version_id"]
+    },
+    "hr_version@hr_holidays": {
+      "prismaModel": "HrVersionHrHolidays",
+      "prismaFile": "hr_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_version",
+      "fields": {
+        "allocation_from_working_schedule_id": "allocation_from_working_schedule_id"
+      },
+      "columns": ["allocation_from_working_schedule_id", "hr_version_id"]
+    },
+    "hr_work_entry_type@hr_holidays": {
+      "prismaModel": "HrWorkEntryTypeHrHolidays",
+      "prismaFile": "hr_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "hr_work_entry_type",
+      "fields": {
+        "allocation_notif_subtype_id": "allocation_notif_subtype_id",
+        "allocation_validation_type": "allocation_validation_type",
+        "allow_request_on_top": "allow_request_on_top",
+        "allows_negative": "allows_negative",
+        "count_days_as": "count_days_as",
+        "create_calendar_meeting": "create_calendar_meeting",
+        "elligible_for_accrual_rate": "elligible_for_accrual_rate",
+        "employee_requests": "employee_requests",
+        "hide_on_dashboard": "hide_on_dashboard",
+        "include_public_holidays_in_duration": "include_public_holidays_in_duration",
+        "leave_notif_subtype_id": "leave_notif_subtype_id",
+        "leave_validation_type": "leave_validation_type",
+        "max_allowed_negative": "max_allowed_negative",
+        "request_unit": "request_unit",
+        "requires_allocation": "requires_allocation",
+        "support_document": "support_document",
+        "time_off_selectable": "time_off_selectable",
+        "unit_of_measure": "unit_of_measure",
+        "unpaid": "unpaid"
+      },
+      "columns": [
+        "allocation_notif_subtype_id",
+        "allocation_validation_type",
+        "allow_request_on_top",
+        "allows_negative",
+        "count_days_as",
+        "create_calendar_meeting",
+        "elligible_for_accrual_rate",
+        "employee_requests",
+        "hide_on_dashboard",
+        "hr_work_entry_type_id",
+        "include_public_holidays_in_duration",
+        "leave_notif_subtype_id",
+        "leave_validation_type",
+        "max_allowed_negative",
+        "request_unit",
+        "requires_allocation",
+        "support_document",
+        "time_off_selectable",
+        "unit_of_measure",
+        "unpaid"
+      ]
+    },
+    "product_template@sale_timesheet": {
+      "prismaModel": "ProductTemplateSaleTimesheet",
+      "prismaFile": "sale_timesheet/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "project_id": "project_id",
+        "project_template_id": "project_template_id",
+        "service_type": "service_type",
+        "service_upsell_threshold": "service_upsell_threshold"
+      },
+      "columns": [
+        "product_template_id",
+        "project_id",
+        "project_template_id",
+        "service_type",
+        "service_upsell_threshold"
+      ]
+    },
+    "project.sale.line.employee.map": {
+      "prismaModel": "ProjectSaleLineEmployeeMap",
+      "table": "project_sale_line_employee_map",
+      "prismaFile": "sale_timesheet/sale_timesheet.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "fields": {
+        "cost": "cost",
+        "currency_id": "currency_id",
+        "employee_id": "employee_id",
+        "is_cost_changed": "is_cost_changed",
+        "price_unit": "price_unit",
+        "project_id": "project_id",
+        "sale_line_id": "sale_line_id"
+      },
+      "columns": [
+        "cost",
+        "created_at",
+        "currency_id",
+        "employee_id",
+        "id",
+        "is_cost_changed",
+        "price_unit",
+        "project_id",
+        "sale_line_id",
+        "updated_at"
+      ]
+    },
+    "project_project@sale_timesheet": {
+      "prismaModel": "ProjectProjectSaleTimesheet",
+      "prismaFile": "sale_timesheet/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "project_project",
+      "fields": {
+        "allocated_hours": "allocated_hours",
+        "billing_type": "billing_type",
+        "timesheet_product_id": "timesheet_product_id"
+      },
+      "columns": ["allocated_hours", "billing_type", "project_project_id", "timesheet_product_id"]
+    },
+    "res_company@hr_attendance": {
+      "prismaModel": "CompanyHrAttendance",
+      "prismaFile": "hr_attendance/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "absence_management": "absence_management",
+        "attendance_barcode_source": "attendance_barcode_source",
+        "attendance_based": "attendance_based",
+        "attendance_break_management": "attendance_break_management",
+        "attendance_capture_check_in": "attendance_capture_check_in",
+        "attendance_device_tracking": "attendance_device_tracking",
+        "attendance_from_systray": "attendance_from_systray",
+        "attendance_kiosk_delay": "attendance_kiosk_delay",
+        "attendance_kiosk_key": "attendance_kiosk_key",
+        "attendance_kiosk_mode": "attendance_kiosk_mode",
+        "attendance_kiosk_use_pin": "attendance_kiosk_use_pin",
+        "attendance_validation": "attendance_validation",
+        "attendance_validation_tolerance": "attendance_validation_tolerance",
+        "attendance_work_entry_type_id": "attendance_work_entry_type_id",
+        "auto_check_out": "auto_check_out",
+        "auto_check_out_mode": "auto_check_out_mode",
+        "auto_check_out_specific_time": "auto_check_out_specific_time",
+        "auto_check_out_tolerance": "auto_check_out_tolerance",
+        "single_check_in": "single_check_in"
+      },
+      "columns": [
+        "absence_management",
+        "attendance_barcode_source",
+        "attendance_based",
+        "attendance_break_management",
+        "attendance_capture_check_in",
+        "attendance_device_tracking",
+        "attendance_from_systray",
+        "attendance_kiosk_delay",
+        "attendance_kiosk_key",
+        "attendance_kiosk_mode",
+        "attendance_kiosk_use_pin",
+        "attendance_validation",
+        "attendance_validation_tolerance",
+        "attendance_work_entry_type_id",
+        "auto_check_out",
+        "auto_check_out_mode",
+        "auto_check_out_specific_time",
+        "auto_check_out_tolerance",
+        "company_id",
+        "single_check_in"
+      ]
+    },
+    "res_company@hr_holidays_attendance": {
+      "prismaModel": "CompanyHrHolidaysAttendance",
+      "prismaFile": "hr_holidays_attendance/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "attendance_work_entry_type_id": "attendance_work_entry_type_id"
+      },
+      "columns": ["attendance_work_entry_type_id", "company_id"]
+    },
+    "res_company@hr_presence": {
+      "prismaModel": "CompanyHrPresence",
+      "prismaFile": "hr_presence/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "hr_presence_last_compute_date": "hr_presence_last_compute_date"
+      },
+      "columns": ["company_id", "hr_presence_last_compute_date"]
+    },
+    "res_company@project_timesheet_holidays": {
+      "prismaModel": "CompanyProjectTimesheetHolidays",
+      "prismaFile": "project_timesheet_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "leave_timesheet_task_id": "leave_timesheet_task_id"
+      },
+      "columns": ["company_id", "leave_timesheet_task_id"]
+    },
+    "res_users_log@hr_presence": {
+      "prismaModel": "UserLogHrPresence",
+      "prismaFile": "hr_presence/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "res_users_log",
+      "fields": {
+        "ip": "ip"
+      },
+      "columns": ["ip", "user_log_id"]
+    },
+    "resource_calendar@hr_holidays": {
+      "prismaModel": "ResourceCalendarHrHolidays",
+      "prismaFile": "hr_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "resource_calendar",
+      "fields": {
+        "leave_accrual_plan_id": "leave_accrual_plan_id"
+      },
+      "columns": ["leave_accrual_plan_id", "resource_calendar_id"]
+    },
+    "resource_calendar_leaves@hr_holidays": {
+      "prismaModel": "ResourceCalendarLeavesHrHolidays",
+      "prismaFile": "hr_holidays/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "resource_calendar_leaves",
+      "fields": {
+        "elligible_for_accrual_rate": "elligible_for_accrual_rate",
+        "holiday_id": "holiday_id"
+      },
+      "columns": ["elligible_for_accrual_rate", "holiday_id", "resource_calendar_leaves_id"]
+    },
+    "sale_order_line@sale_timesheet": {
+      "prismaModel": "SaleOrderLineSaleTimesheet",
+      "prismaFile": "sale_timesheet/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "sale_order_line",
+      "fields": {
+        "has_displayed_warning_upsell": "has_displayed_warning_upsell",
+        "remaining_hours": "remaining_hours"
+      },
+      "columns": ["has_displayed_warning_upsell", "remaining_hours", "sale_order_line_id"]
+    },
+    "survey_survey@hr_skills_survey": {
+      "prismaModel": "SurveySurveyHrSkillsSurvey",
+      "prismaFile": "hr_skills_survey/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "survey_survey",
+      "fields": {
+        "certification_validity_months": "certification_validity_months"
+      },
+      "columns": ["certification_validity_months", "survey_survey_id"]
+    },
+    "survey_user_input@hr_recruitment_survey": {
+      "prismaModel": "SurveyUserInputHrRecruitmentSurvey",
+      "prismaFile": "hr_recruitment_survey/sidecars.prisma",
+      "sourceMap": "schema-hr-time-skills-map.md",
+      "sidecarOf": "survey_user_input",
+      "fields": {
+        "applicant_id": "applicant_id"
+      },
+      "columns": ["applicant_id", "survey_user_input_id"]
     }
   }
 }

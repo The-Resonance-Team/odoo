@@ -38,6 +38,10 @@ model HrTimeRule {
 
   hrTimeRuleConditionWorkEntryTypes HrTimeRuleConditionWorkEntryType[]
 
+  hrAttendances HrAttendance[]
+  hrLeaves HrLeave[]
+  hrTimeRuleHrHolidays HrTimeRuleHrHolidays?
+
   @@index([companyId])
   @@index([countryId])
   @@index([resourceCalendarId])
@@ -83,6 +87,15 @@ model HrWorkEntryType {
   hrTimeRuleConditionWorkEntryTypes       HrTimeRuleConditionWorkEntryType[]
   resourceCalendarAttendanceHrWorkEntries ResourceCalendarAttendanceHrWorkEntry[]
   resourceCalendarLeavesHrWorkEntries     ResourceCalendarLeavesHrWorkEntry[]
+
+  hrAttendances HrAttendance[]
+  hrLeaves HrLeave[]
+  hrLeaveAccrualPlans HrLeaveAccrualPlan[]
+  hrLeaveAllocations HrLeaveAllocation[]
+  companyHrAttendances CompanyHrAttendance[]
+  companyHrHolidaysAttendances CompanyHrHolidaysAttendance[]
+  hrTimeRuleHrHolidayses HrTimeRuleHrHolidays[]
+  hrWorkEntryTypeHrHolidays HrWorkEntryTypeHrHolidays?
 
   @@index([countryId])
 }

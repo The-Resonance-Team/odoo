@@ -1,0 +1,25 @@
+{
+  "name": "ticket-implementer",
+  "description": "Implements one GitHub ticket as stacked PRs split by domain: worktree per branch, code, gate, review loop, push, CI watch.",
+  "prompt": "file://./ticket-implementer.md",
+  "tools": ["read", "write", "grep", "glob", "shell"],
+  "allowedTools": ["read", "grep", "glob"],
+  "toolsSettings": {
+    "shell": {
+      "deniedCommands": [
+        "gh pr merge.*",
+        "gh pr close.*",
+        "gh issue close.*",
+        "gh api .*pulls/.*/merge.*",
+        "git .*push .*(--force|-f( |$)|\\+[^ ]+).*"
+      ]
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://docs/DIFF.md",
+    "file://packages/README.md",
+    "file://packages/pkg-db/docs/README.md"
+  ],
+  "includeMcpJson": false
+}

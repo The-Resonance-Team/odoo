@@ -72,12 +72,11 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
       [names.flatMap((name) => [name, `"${name}"`])],
     );
     expect(links.rows).toEqual([]);
-    // the five tax-linked tables and every column an addon adds to the blocked tax tables stay out
+    // the three tax-linked relation tables and every column an addon adds to the blocked tax tables stay out
     const skipped = await client.query(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema()
-         AND table_name IN ('l10n_ph_discount_privilege', 'l10n_ph_discount_privilege_product_category_rel',
-                            'account_tax_stock_move_rel', 'account_move_line_l10n_ph_original_tax_rel',
+         AND table_name IN ('account_tax_stock_move_rel', 'account_move_line_l10n_ph_original_tax_rel',
                             'sale_order_line_l10n_ph_original_tax_rel')`,
     );
     expect(skipped.rows).toEqual([]);
@@ -86,6 +85,12 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
        WHERE table_schema = current_schema() AND table_name = 'l10n_in_ewaybill' AND column_name = 'fiscal_position_id'`,
     );
     expect(fiscalPosition.rows).toEqual([]);
+    // the discount privilege table is ported without its tax-linked column
+    const privilegeFiscalPosition = await client.query(
+      `SELECT column_name FROM information_schema.columns
+       WHERE table_schema = current_schema() AND table_name = 'l10n_ph_discount_privilege' AND column_name = 'fiscal_position_id'`,
+    );
+    expect(privilegeFiscalPosition.rows).toEqual([]);
     const taxColumns = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name ~* '^account_(tax|fiscal)' AND column_name LIKE 'l10n\\_%'`,
@@ -154,6 +159,33 @@ test('unique keys, the copied CHECKs and selection CHECKs hold', async () => {
     expect(await state(upi('2', `'a@upi'`))).toBe('23505');
     expect(await state(upi('3', 'NULL'))).toBeNull();
     expect(await state(upi('4', 'NULL'))).toBeNull();
+  });
+});
+
+test('l10n_ph_discount_privilege: unique (name, company_id), closed discount type, category link', async () => {
+  await inRolledBackTransaction(async (client) => {
+    await client.query(`SET LOCAL session_replication_role = replica`); // FK targets are not seeded
+    const state = (sql: string) => sqlState(client, sql);
+    const privilege = (name: string, company: string, type = 'pwd') =>
+      insert('l10n_ph_discount_privilege', {
+        name: `'${name}'`,
+        company_id: company,
+        account_id: '1',
+        discount_type: `'${type}'`,
+        discount_amount: '0.2',
+      });
+    expect(await state(privilege('PWD', '1'))).toBeNull();
+    expect(await state(privilege('PWD', '1'))).toBe('23505');
+    expect(await state(privilege('PWD', '2'))).toBeNull();
+    expect(await state(privilege('SC', '1', 'sc'))).toBeNull();
+    expect(await state(privilege('Other', '1', 'senior'))).toBe('23514');
+    const link = (privilegeId: string, category: string) =>
+      insert('l10n_ph_discount_privilege_product_category_rel', {
+        l10n_ph_discount_privilege_id: privilegeId,
+        product_category_id: category,
+      });
+    expect(await state(link('1', '1'))).toBeNull();
+    expect(await state(link('1', '1'))).toBe('23505');
   });
 });
 

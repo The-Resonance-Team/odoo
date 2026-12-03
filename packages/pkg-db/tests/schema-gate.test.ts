@@ -109,8 +109,8 @@ function runGate(dir: string, shared: string, extra: Record<string, string> = {}
       HOME: process.env.HOME ?? '',
       CI: 'true',
       TMPDIR: shared,
-      FAKE_MIGRATIONS: '500',
-      FAKE_APPLIED: '500|500',
+      FAKE_MIGRATIONS: '501',
+      FAKE_APPLIED: '501|501',
       ...extra,
     },
   });
@@ -125,8 +125,8 @@ function scenario(options: Scenario = {}) {
     writeFileSync(join(dir, 'mode'), options.mode ?? 'matching');
     if (options.network) writeFileSync(join(dir, 'network-mode'), options.network);
     const child = runGate(dir, shared, {
-      FAKE_MIGRATIONS: options.migrations ?? '500',
-      FAKE_APPLIED: options.applied ?? '500|500',
+      FAKE_MIGRATIONS: options.migrations ?? '501',
+      FAKE_APPLIED: options.applied ?? '501|501',
       DOCKER_HOST: 'tcp://127.0.0.1:1',
       DOCKER_CONTEXT: 'remote',
       ...options.extra,

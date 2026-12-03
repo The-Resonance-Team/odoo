@@ -208,6 +208,15 @@ model Company {
   companyMrpSubcontracting CompanyMrpSubcontracting?
   companyMrpSubcontractingDropshipping CompanyMrpSubcontractingDropshipping?
 
+  saleOrders SaleOrder[]
+  saleOrderLines SaleOrderLine[]
+  saleOrderTemplates SaleOrderTemplate[]
+  saleOrderTemplateLines SaleOrderTemplateLine[]
+  resPartnerGrades ResPartnerGrade[]
+  companySale CompanySale?
+  companySaleStock CompanySaleStock?
+  companyPartnership CompanyPartnership?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -394,6 +403,14 @@ model Partner {
   partnerPurchaseStock PartnerPurchaseStock?
   partnerMrpSubcontracting PartnerMrpSubcontracting?
   mrpProductionMrpSubcontractings MrpProductionMrpSubcontracting[]
+
+  saleOrderPartners SaleOrder[] @relation("SaleOrder_partnerId")
+  saleOrderPartnerInvoices SaleOrder[] @relation("SaleOrder_partnerInvoiceId")
+  saleOrderPartnerShippings SaleOrder[] @relation("SaleOrder_partnerShippingId")
+  saleOrderLines SaleOrderLine[]
+  customerProductReferences CustomerProductReference[]
+  partnerSale PartnerSale?
+  partnerPartnership PartnerPartnership?
 
   @@index([companyId])
   @@index([parentId])

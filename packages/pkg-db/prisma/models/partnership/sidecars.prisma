@@ -1,0 +1,26 @@
+// Sidecar for `product_template` columns declared by addon `partnership` (ADR 0006).
+model ProductTemplatePartnership {
+  productTemplateId BigInt           @id @map("product_template_id")
+  productTemplate   ProductTemplate  @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gradeId           BigInt?          @map("grade_id")
+  grade             ResPartnerGrade? @relation(fields: [gradeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([gradeId])
+}
+
+// Sidecar for `res_company` columns declared by addon `partnership` (ADR 0006).
+model CompanyPartnership {
+  companyId        BigInt  @id @map("company_id")
+  company          Company @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  partnershipLabel Json?   @map("partnership_label") // translated
+}
+
+// Sidecar for `res_partner` columns declared by addon `partnership` (ADR 0006).
+model PartnerPartnership {
+  partnerId BigInt           @id @map("partner_id")
+  partner   Partner          @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  gradeId   BigInt?          @map("grade_id")
+  grade     ResPartnerGrade? @relation(fields: [gradeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([gradeId])
+}

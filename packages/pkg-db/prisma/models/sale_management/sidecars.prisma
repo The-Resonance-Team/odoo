@@ -1,0 +1,33 @@
+// Sidecar for `product_attribute_custom_value` columns declared by addon `sale_management` (ADR 0006).
+model ProductAttributeCustomValueSaleManagement {
+  productAttributeCustomValueId BigInt                      @id @map("product_attribute_custom_value_id")
+  productAttributeCustomValue   ProductAttributeCustomValue @relation(fields: [productAttributeCustomValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderTemplateLineId       BigInt?                     @map("sale_order_template_line_id")
+  saleOrderTemplateLine         SaleOrderTemplateLine?      @relation(fields: [saleOrderTemplateLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([saleOrderTemplateLineId])
+}
+
+// Sidecar for `digest_digest` columns declared by addon `sale_management` (ADR 0006).
+model DigestDigestSaleManagement {
+  digestDigestId  BigInt       @id @map("digest_digest_id")
+  digestDigest    DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiAllSaleTotal Boolean?     @map("kpi_all_sale_total")
+}
+
+// Sidecar for `sale_order` columns declared by addon `sale_management` (ADR 0006).
+model SaleOrderSaleManagement {
+  saleOrderId         BigInt             @id @map("sale_order_id")
+  saleOrder           SaleOrder          @relation(fields: [saleOrderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  saleOrderTemplateId BigInt?            @map("sale_order_template_id")
+  saleOrderTemplate   SaleOrderTemplate? @relation(fields: [saleOrderTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([saleOrderTemplateId])
+}
+
+// Sidecar for `sale_order_line` columns declared by addon `sale_management` (ADR 0006).
+model SaleOrderLineSaleManagement {
+  saleOrderLineId BigInt        @id @map("sale_order_line_id")
+  saleOrderLine   SaleOrderLine @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isOptional      Boolean?      @map("is_optional")
+}

@@ -35,6 +35,11 @@ model UtmCampaign {
   utmCampaignMassMailingCrm UtmCampaignMassMailingCrm?
   utmCampaignMassMailingSms UtmCampaignMassMailingSms?
 
+  saleOrders SaleOrder[]
+  accountMoveSales AccountMoveSale[]
+  utmCampaignMassMailingSale UtmCampaignMassMailingSale?
+  utmCampaignMassMailingSaleSms UtmCampaignMassMailingSaleSms?
+
   @@index([userId])
   @@index([stageId])
 }
@@ -64,6 +69,9 @@ model UtmMedium {
   eventRegistrations EventRegistration[]
   linkTrackers LinkTracker[]
   mailingMailings MailingMailing[]
+
+  saleOrders SaleOrder[]
+  accountMoveSales AccountMoveSale[]
 }
 
 model UtmSource {
@@ -80,6 +88,9 @@ model UtmSource {
   eventRegistrations EventRegistration[]
   linkTrackers LinkTracker[]
   mailingMailings MailingMailing[]
+
+  saleOrders SaleOrder[]
+  accountMoveSales AccountMoveSale[]
 }
 
 model UtmTag {

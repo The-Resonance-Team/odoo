@@ -109,6 +109,8 @@ model PaymentProvider {
   paymentProviderPaymentWorldline PaymentProviderPaymentWorldline?
   paymentProviderPaymentXendit PaymentProviderPaymentXendit?
 
+  paymentProviderSale PaymentProviderSale?
+
   @@index([companyId])
   @@index([expressCheckoutFormViewId])
   @@index([inlineFormViewId])
@@ -203,6 +205,8 @@ model PaymentTransaction {
 
   paymentTransactionPaymentPaypal PaymentTransactionPaymentPaypal?
   paymentTransactionPaymentTossPayments PaymentTransactionPaymentTossPayments?
+
+  saleOrderTransactions SaleOrderTransaction[]
 
   @@unique([reference], map: "payment_transaction__reference_uniq")
   @@index([companyId])

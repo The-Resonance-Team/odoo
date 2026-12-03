@@ -18,25 +18,14 @@ const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) =>
 
 // Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text), the join table
 // of the blocked fiscal position configuration and the join tables whose foreign key would point at the blocked
-// `account_tax`. They are listed and checked as absent. The sales tables of S6 are ported by S15, the delivery and repair tables by S16.
+// `account_tax`. They are listed and checked as absent. The sales tables of S6 are ported by S15, the delivery and repair tables by S16, the lead mining tables by S19.
 const pascal = (name: string) =>
   name
     .split(/[._]/)
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
-const deferred = [
-  'crm_iap_lead_helpers',
-  'crm_iap_lead_industry',
-  'crm_iap_lead_industry_crm_iap_lead_mining_request_rel',
-  'crm_iap_lead_industry_division',
-  'crm_iap_lead_mining_request',
-  'crm_iap_lead_mining_request_crm_tag_rel',
-  'crm_iap_lead_mining_request_res_country_rel',
-  'crm_iap_lead_mining_request_res_country_state_rel',
-  'crm_iap_lead_role',
-  'crm_iap_lead_seniority',
-];
+const deferred: string[] = [];
 const blocked = ['account_fiscal_position_pos_config_rel'];
 const fkDependents = [
   'account_tax_pos_order_line_rel',
@@ -48,7 +37,7 @@ test('slice S6 table counts match the storage map', () => {
   expect(idTables.length).toBe(34);
   expect(linkTables.length).toBe(35);
   expect(sidecars.length).toBe(23);
-  expect(deferred.length + blocked.length + fkDependents.length).toBe(14);
+  expect(deferred.length + blocked.length + fkDependents.length).toBe(4);
 });
 
 test('slice S6 tables exist, ids are identity and no timestamp is naive', async () => {

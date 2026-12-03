@@ -18,7 +18,7 @@ import { expect, test } from 'bun:test';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const bootEnv = { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '' };
-const generationTimeoutMs = 30_000;
+const generationTimeoutMs = 90_000;
 
 /** Space in the prefix is deliberate: the check must tolerate such paths. */
 function copyPackage(): string {

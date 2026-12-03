@@ -1,0 +1,306 @@
+// `product.attribute.category` (table `product_attribute_category`).
+model ProductAttributeCategory {
+  id                           BigInt                        @id @default(autoincrement())
+  name                         Json                           // translated
+  sequence                     Int?
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  productAttributeWebsiteSales ProductAttributeWebsiteSale[]
+
+  @@index([sequence])
+  @@map("product_attribute_category")
+}
+
+// `product.feed` (table `product_feed`).
+model ProductFeed {
+  id                                 BigInt                             @id @default(autoincrement())
+  accessToken                        String                             @map("access_token")
+  cacheExpiry                        DateTime                           @db.Timestamptz(6) @map("cache_expiry")
+  langId                             BigInt                             @map("lang_id")
+  lang                               Language                           @relation(fields: [langId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lastNotificationDate               DateTime?                          @db.Date @map("last_notification_date")
+  name                               String
+  pricelistId                        BigInt?                            @map("pricelist_id")
+  pricelist                          ProductPricelist?                  @relation(fields: [pricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  target                             String                              // closed selection, CHECK in the migration
+  websiteId                          BigInt                             @map("website_id")
+  website                            Website                            @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt                          DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  productFeedProductPublicCategories ProductFeedProductPublicCategory[]
+
+  @@index([langId])
+  @@index([pricelistId])
+  @@index([websiteId])
+  @@map("product_feed")
+}
+
+// `product.image` (table `product_image`).
+model ProductImage {
+  id                          BigInt                       @id @default(autoincrement())
+  canImage1024BeZoomed        Boolean?                     @map("can_image_1024_be_zoomed")
+  hasAttributeValue           Boolean?                     @map("has_attribute_value")
+  name                        String
+  productTmplId               BigInt?                      @map("product_tmpl_id")
+  productTmpl                 ProductTemplate?             @relation(fields: [productTmplId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                    Int?
+  type                        String?                       // closed selection, CHECK in the migration
+  videoUrl                    String?                      @map("video_url")
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  productImageAttributeValues ProductImageAttributeValue[]
+  productProductImages        ProductProductImage[]
+
+  @@index([productTmplId])
+  @@map("product_image")
+}
+
+// `product.public.category` (table `product_public_category`).
+model ProductPublicCategory {
+  id                                    BigInt                                 @id @default(autoincrement())
+  name                                  Json                                    // translated
+  notInShop                             Boolean?                               @map("not_in_shop")
+  parentId                              BigInt?                                @map("parent_id")
+  parent                                ProductPublicCategory?                 @relation("ProductPublicCategory_parentId", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentPath                            String?                                @map("parent_path")
+  sequence                              Int?
+  websiteDescription                    Json?                                  @map("website_description") // translated
+  websiteFooter                         Json?                                  @map("website_footer") // translated
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  productPublicCategoryParents          ProductPublicCategory[]                @relation("ProductPublicCategory_parentId")
+  productFeedProductPublicCategories    ProductFeedProductPublicCategory[]
+  productPublicCategoryProductTemplates ProductPublicCategoryProductTemplate[]
+  productPublicCategoryWebsites         ProductPublicCategoryWebsite[]
+  websiteExtraStepCategories            WebsiteExtraStepCategory[]
+
+  @@index([parentId])
+  @@index([parentPath])
+  @@index([sequence])
+  @@map("product_public_category")
+}
+
+// `product.ribbon` (table `product_ribbon`).
+model ProductRibbon {
+  id                          BigInt                       @id @default(autoincrement())
+  assign                      String                        // closed selection, CHECK in the migration
+  bgColor                     String                       @map("bg_color")
+  name                        Json                          // translated
+  newPeriod                   Int?                         @map("new_period")
+  position                    String                        // closed selection, CHECK in the migration
+  sequence                    Int?
+  style                       String                        // closed selection, CHECK in the migration
+  textColor                   String                       @map("text_color")
+  createdAt                   DateTime?                    @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime?                    @map("updated_at") @db.Timestamptz(6)
+
+  productVariantWebsiteSales  ProductVariantWebsiteSale[]
+  productTemplateWebsiteSales ProductTemplateWebsiteSale[]
+
+  @@map("product_ribbon")
+}
+
+// `product.stock.notification` (table `product_stock_notification_rel`).
+model ProductStockNotification {
+  id        BigInt         @id @default(autoincrement())
+  partnerId BigInt         @map("partner_id")
+  partner   Partner        @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId BigInt         @map("product_id")
+  product   ProductVariant @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId BigInt         @map("website_id")
+  website   Website        @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([productId, websiteId, partnerId], map: "product_stock_notification_rel__stock_notification_unique")
+  @@index([partnerId])
+  @@index([websiteId])
+  @@map("product_stock_notification_rel")
+}
+
+// `product.wishlist` (table `product_wishlist`).
+model ProductWishlist {
+  id          BigInt            @id @default(autoincrement())
+  active      Boolean
+  partnerId   BigInt?           @map("partner_id")
+  partner     Partner?          @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  price       Decimal?          @db.Decimal
+  pricelistId BigInt?           @map("pricelist_id")
+  pricelist   ProductPricelist? @relation(fields: [pricelistId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  productId   BigInt            @map("product_id")
+  product     ProductVariant    @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  websiteId   BigInt            @map("website_id")
+  website     Website           @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt   DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([productId, partnerId], map: "product_wishlist__product_unique_partner_id")
+  @@index([partnerId])
+  @@index([pricelistId])
+  @@index([websiteId])
+  @@map("product_wishlist")
+}
+
+// `website.checkout.step` (table `website_checkout_step`).
+model WebsiteCheckoutStep {
+  id               BigInt    @id @default(autoincrement())
+  backButtonLabel  Json?     @map("back_button_label") // translated
+  mainButtonLabel  Json?     @map("main_button_label") // translated
+  name             Json       // translated
+  sequence         Int?
+  showInBreadcrumb Boolean?  @map("show_in_breadcrumb")
+  stepHref         String    @map("step_href")
+  websiteId        BigInt?   @map("website_id")
+  website          Website?  @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt        DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([websiteId])
+  @@map("website_checkout_step")
+}
+
+// `website.sale.extra.field` (table `website_sale_extra_field`).
+model WebsiteSaleExtraField {
+  id        BigInt             @id @default(autoincrement())
+  fieldId   BigInt             @map("field_id")
+  field     ModelFieldMetadata @relation(fields: [fieldId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence  Int?
+  websiteId BigInt?            @map("website_id")
+  website   Website?           @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  @@index([fieldId])
+  @@index([websiteId])
+  @@map("website_sale_extra_field")
+}
+
+// `withdrawal.request` (table `withdrawal_request`).
+model WithdrawalRequest {
+  id                                  BigInt                               @id @default(autoincrement())
+  email                               String
+  logMessage                          String?                              @map("log_message")
+  orderId                             BigInt                               @map("order_id")
+  order                               SaleOrder                            @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  orderReference                      String?                              @map("order_reference")
+  recipientEmails                     String?                              @map("recipient_emails")
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  withdrawalRequestWebsiteSaleProject WithdrawalRequestWebsiteSaleProject?
+
+  @@index([orderId])
+  @@map("withdrawal_request")
+}
+
+// Odoo relation table `product_accessory_rel` (src_id -> product.template, dest_id -> product.product).
+model ProductAccessory {
+  srcId  BigInt          @map("src_id")
+  src    ProductTemplate @relation(fields: [srcId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  destId BigInt          @map("dest_id")
+  dest   ProductVariant  @relation(fields: [destId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([srcId, destId])
+  @@index([destId, srcId])
+  @@map("product_accessory_rel")
+}
+
+// Odoo relation table `product_alternative_rel` (src_id -> product.template, dest_id -> product.template).
+model ProductAlternative {
+  srcId  BigInt          @map("src_id")
+  src    ProductTemplate @relation("ProductAlternative_srcId", fields: [srcId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  destId BigInt          @map("dest_id")
+  dest   ProductTemplate @relation("ProductAlternative_destId", fields: [destId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([srcId, destId])
+  @@index([destId, srcId])
+  @@map("product_alternative_rel")
+}
+
+// Odoo relation table `product_feed_product_public_category_rel` (product_feed_id -> product.feed, product_public_category_id -> product.public.category).
+model ProductFeedProductPublicCategory {
+  productFeedId           BigInt                @map("product_feed_id")
+  productFeed             ProductFeed           @relation(fields: [productFeedId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productPublicCategoryId BigInt                @map("product_public_category_id")
+  productPublicCategory   ProductPublicCategory @relation(map: "product_feed_product_public_category_rel_product_publ_18a039a6f", fields: [productPublicCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productFeedId, productPublicCategoryId])
+  @@index([productPublicCategoryId, productFeedId])
+  @@map("product_feed_product_public_category_rel")
+}
+
+// Odoo relation table `product_image_attribute_value_rel` (product_image_id -> product.image, product_template_attribute_value_id -> product.template.attribute.value).
+model ProductImageAttributeValue {
+  productImageId                  BigInt                        @map("product_image_id")
+  productImage                    ProductImage                  @relation(fields: [productImageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateAttributeValueId BigInt                        @map("product_template_attribute_value_id")
+  productTemplateAttributeValue   ProductTemplateAttributeValue @relation(map: "product_image_attribute_value_rel_product_template_at_515870531", fields: [productTemplateAttributeValueId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productImageId, productTemplateAttributeValueId])
+  @@index([productTemplateAttributeValueId, productImageId])
+  @@map("product_image_attribute_value_rel")
+}
+
+// Odoo relation table `product_product_image_rel` (product_product_id -> product.product, product_image_id -> product.image).
+model ProductProductImage {
+  productProductId BigInt         @map("product_product_id")
+  productProduct   ProductVariant @relation(fields: [productProductId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productImageId   BigInt         @map("product_image_id")
+  productImage     ProductImage   @relation(fields: [productImageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productProductId, productImageId])
+  @@index([productImageId, productProductId])
+  @@map("product_product_image_rel")
+}
+
+// Odoo relation table `product_public_category_product_template_rel` (product_public_category_id -> product.public.category, product_template_id -> product.template).
+model ProductPublicCategoryProductTemplate {
+  productPublicCategoryId BigInt                @map("product_public_category_id")
+  productPublicCategory   ProductPublicCategory @relation(map: "product_public_category_product_template_rel_product__a2282ecee", fields: [productPublicCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productTemplateId       BigInt                @map("product_template_id")
+  productTemplate         ProductTemplate       @relation(map: "product_public_category_product_template_rel_product__b1919d482", fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([productPublicCategoryId, productTemplateId])
+  @@index([productTemplateId, productPublicCategoryId])
+  @@map("product_public_category_product_template_rel")
+}
+
+// Odoo relation table `product_public_category_website_rel` (website_id -> website, product_public_category_id -> product.public.category).
+model ProductPublicCategoryWebsite {
+  websiteId               BigInt                @map("website_id")
+  website                 Website               @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productPublicCategoryId BigInt                @map("product_public_category_id")
+  productPublicCategory   ProductPublicCategory @relation(map: "product_public_category_website_rel_product_public_ca_c633cb5ab", fields: [productPublicCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([websiteId, productPublicCategoryId])
+  @@index([productPublicCategoryId, websiteId])
+  @@map("product_public_category_website_rel")
+}
+
+// Odoo relation table `uom_uom_website_rel` (website_id -> website, uom_uom_id -> uom.uom).
+model UomUomWebsite {
+  websiteId BigInt        @map("website_id")
+  website   Website       @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uomUomId  BigInt        @map("uom_uom_id")
+  uomUom    UnitOfMeasure @relation(fields: [uomUomId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([websiteId, uomUomId])
+  @@index([uomUomId, websiteId])
+  @@map("uom_uom_website_rel")
+}
+
+// Odoo relation table `website_extra_step_category_rel` (website_id -> website, product_public_category_id -> product.public.category).
+model WebsiteExtraStepCategory {
+  websiteId               BigInt                @map("website_id")
+  website                 Website               @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productPublicCategoryId BigInt                @map("product_public_category_id")
+  productPublicCategory   ProductPublicCategory @relation(fields: [productPublicCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([websiteId, productPublicCategoryId])
+  @@index([productPublicCategoryId, websiteId])
+  @@map("website_extra_step_category_rel")
+}

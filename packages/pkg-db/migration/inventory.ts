@@ -108,7 +108,30 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't8_hr__hr',
   't8_im_livechat__livechat',
   't8_mass_mailing__mass_mailing',
+  't8_payment_adyen__sidecars',
+  't8_payment_aps__sidecars',
+  't8_payment_asiapay__sidecars',
+  't8_payment_authorize__sidecars',
+  't8_payment_buckaroo__sidecars',
   't8_payment_custom__custom_sidecars',
+  't8_payment_demo__sidecars',
+  't8_payment_dpo__sidecars',
+  't8_payment_ecpay__sidecars',
+  't8_payment_flutterwave__sidecars',
+  't8_payment_iyzico__sidecars',
+  't8_payment_mercado_pago__sidecars',
+  't8_payment_mollie__sidecars',
+  't8_payment_nuvei__sidecars',
+  't8_payment_paymob__sidecars',
+  't8_payment_paypal__sidecars',
+  't8_payment_payu__sidecars',
+  't8_payment_qfpay__sidecars',
+  't8_payment_razorpay__sidecars',
+  't8_payment_redsys__sidecars',
+  't8_payment_stripe__sidecars',
+  't8_payment_toss_payments__sidecars',
+  't8_payment_worldline__sidecars',
+  't8_payment_xendit__sidecars',
   't8_project__project',
   't8_spreadsheet_dashboard__dashboards',
   't8_stock__inventory',
@@ -121,6 +144,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't9_account_edi_ubl_cii__ubl_sidecars',
   't9_account_fleet__fleet_sidecars',
   't9_account_payment__payment_links',
+  't9_account_qr_code_emv__sidecars',
   't9_account_test__assert_test',
   't9_crm_livechat__crm_livechat_sidecars',
   't9_event_booth__booth',
@@ -164,8 +188,8 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 156;
-const HISTORY_CHECKSUM = 'd84fdd112c7668f9f3b20ec21bdfb6a1725e17d5034f5010a5ac5979a097ac70';
+const HISTORY_COUNT = 180;
+const HISTORY_CHECKSUM = '28013fd8f7e97bf027037d8d9062ce6a811b16549288c4f2806fbd2678f553ba';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

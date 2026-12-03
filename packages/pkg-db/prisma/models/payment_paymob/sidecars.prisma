@@ -1,0 +1,13 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_paymob` (ADR 0006).
+model PaymentProviderPaymentPaymob {
+  paymentProviderId      BigInt          @id @map("payment_provider_id")
+  paymentProvider        PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  paymobAccountCountryId BigInt?         @map("paymob_account_country_id")
+  paymobAccountCountry   Country?        @relation(fields: [paymobAccountCountryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymobApiKey           String?         @map("paymob_api_key")
+  paymobHmacKey          String?         @map("paymob_hmac_key")
+  paymobPublicKey        String?         @map("paymob_public_key")
+  paymobSecretKey        String?         @map("paymob_secret_key")
+
+  @@index([paymobAccountCountryId])
+}

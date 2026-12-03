@@ -175,7 +175,10 @@ Slice S8 (website, marketing, events: `link_tracker`, `event`, `mass_mailing`, `
 `event_product`, `marketing_card` and 10 small addons) maps storage for 76 more tables and 44 sidecar tables. The 84 tables
 of the tier 10 and above addons (`website_sale`, `website_slides`, `website_forum`, `website_blog`, `website_event_track`,
 `pos_self_order`) are not mapped. No S8 table is tax-blocked. See `packages/pkg-db/docs/schema-website-marketing-events-map.md`.
-Slices S9 and S10 are not mapped yet.
+Slice S9 (payment and delivery integrations: 23 payment provider addons and `account_qr_code_emv`) adds no table and maps 97
+columns on `payment_provider`, `payment_token`, `payment_transaction` and `res_partner_bank` into 32 sidecar tables. The tier 10 addons
+`pos_adyen`, `pos_mollie` and `pos_stripe` (9 columns) are not mapped. See `packages/pkg-db/docs/schema-payment-delivery-integrations-map.md`.
+Slice S10 is not mapped yet.
 Coverage is a storage statement, not a claim about runtime support.
 
 ## Next slices and stop lines

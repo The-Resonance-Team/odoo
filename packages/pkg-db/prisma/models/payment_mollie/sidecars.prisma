@@ -1,0 +1,13 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_mollie` (ADR 0006).
+model PaymentProviderPaymentMollie {
+  paymentProviderId BigInt          @id @map("payment_provider_id")
+  paymentProvider   PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mollieApiKey      String?         @map("mollie_api_key")
+}
+
+// Sidecar for `payment_token` columns declared by addon `payment_mollie` (ADR 0006).
+model PaymentTokenPaymentMollie {
+  paymentTokenId   BigInt       @id @map("payment_token_id")
+  paymentToken     PaymentToken @relation(fields: [paymentTokenId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mollieCustomerId String?      @map("mollie_customer_id")
+}

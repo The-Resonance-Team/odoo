@@ -1,0 +1,24 @@
+// Sidecar for `payment_provider` columns declared by addon `payment_paypal` (ADR 0006).
+model PaymentProviderPaymentPaypal {
+  paymentProviderId        BigInt          @id @map("payment_provider_id")
+  paymentProvider          PaymentProvider @relation(fields: [paymentProviderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  paypalAccessToken        String?         @map("paypal_access_token")
+  paypalAccessTokenExpiry  DateTime?       @db.Timestamptz(6) @map("paypal_access_token_expiry")
+  paypalAccountId          String?         @map("paypal_account_id")
+  paypalClientId           String?         @map("paypal_client_id")
+  paypalClientSecret       String?         @map("paypal_client_secret")
+  paypalEmailAccount       String?         @map("paypal_email_account")
+  paypalEmailConfirmed     Boolean?        @map("paypal_email_confirmed")
+  paypalIsOauthOnboarded   Boolean?        @map("paypal_is_oauth_onboarded")
+  paypalPaymentsReceivable Boolean?        @map("paypal_payments_receivable")
+  paypalSellerNonce        String?         @map("paypal_seller_nonce")
+  paypalWebhookId          String?         @map("paypal_webhook_id")
+}
+
+// Sidecar for `payment_transaction` columns declared by addon `payment_paypal` (ADR 0006).
+model PaymentTransactionPaymentPaypal {
+  paymentTransactionId BigInt             @id @map("payment_transaction_id")
+  paymentTransaction   PaymentTransaction @relation(fields: [paymentTransactionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  paypalSetupTokenRef  String?            @map("paypal_setup_token_ref")
+  paypalType           String?            @map("paypal_type")
+}

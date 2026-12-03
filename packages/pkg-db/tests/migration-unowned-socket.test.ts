@@ -59,7 +59,7 @@ test('a rebound port cannot receive bootstrap database writes', async () => {
     let buffer = Buffer.alloc(0);
     socket.on('error', () => {});
     socket.on('data', (data) => {
-      buffer = Buffer.concat([buffer, data]);
+      buffer = Buffer.concat([buffer, typeof data === 'string' ? Buffer.from(data) : data]);
       while (buffer.length >= (startup ? 4 : 5)) {
         const size = buffer.readInt32BE(startup ? 0 : 1);
         const total = size + (startup ? 0 : 1);

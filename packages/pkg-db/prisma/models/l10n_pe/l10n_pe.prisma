@@ -1,0 +1,15 @@
+// `l10n_pe.res.city.district` (table `l10n_pe_res_city_district`).
+model L10nPeResCityDistrict {
+  id             BigInt          @id @default(autoincrement())
+  cityId         BigInt?         @map("city_id")
+  city           City?           @relation(fields: [cityId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  code           String?
+  name           Json?            // translated
+  createdAt      DateTime?       @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?       @map("updated_at") @db.Timestamptz(6)
+
+  partnerL10nPes PartnerL10nPe[]
+
+  @@index([cityId])
+  @@map("l10n_pe_res_city_district")
+}

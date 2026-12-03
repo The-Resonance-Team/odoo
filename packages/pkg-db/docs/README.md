@@ -69,3 +69,4 @@ fails if the client is missing or stale.
 - [Website community and events (slice S20)](schema-website-community-events-map.md)
 - [Vietnam localization (slice S21)](schema-l10n-vietnam-map.md)
 - [European localization (slice S22)](schema-l10n-europe-map.md)
+- [Americas localization (slice S23)](schema-l10n-americas-map.md)

@@ -1,0 +1,40 @@
+// Sidecar for `res_country` columns declared by addon `l10n_cl` (ADR 0006).
+model CountryL10nCl {
+  countryId                 BigInt  @id @map("country_id")
+  country                   Country @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_cl_customs_abbreviation String? @map("l10n_cl_customs_abbreviation")
+  l10n_cl_customs_code         String? @map("l10n_cl_customs_code")
+  l10n_cl_customs_name         String? @map("l10n_cl_customs_name")
+}
+
+// Sidecar for `res_currency` columns declared by addon `l10n_cl` (ADR 0006).
+model CurrencyL10nCl {
+  currencyId         BigInt   @id @map("currency_id")
+  currency           Currency @relation(fields: [currencyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_cl_currency_code Json?    @map("l10n_cl_currency_code") // translated
+  l10n_cl_short_name    Json?    @map("l10n_cl_short_name") // translated
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_cl` (ADR 0006).
+model PartnerL10nCl {
+  partnerId                 BigInt  @id @map("partner_id")
+  partner                   Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_cl_activity_description String? @map("l10n_cl_activity_description")
+  l10n_cl_sii_taxpayer_type     String? @map("l10n_cl_sii_taxpayer_type") // closed selection, CHECK in the migration
+
+  @@index([l10n_cl_sii_taxpayer_type])
+}
+
+// Sidecar for `uom_uom` columns declared by addon `l10n_cl` (ADR 0006).
+model UnitOfMeasureL10nCl {
+  unitOfMeasureId BigInt        @id @map("unit_of_measure_id")
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_cl_sii_code   String?       @map("l10n_cl_sii_code")
+}
+
+// Sidecar for `l10n_latam_document_type` columns declared by addon `l10n_cl` (ADR 0006).
+model L10nLatamDocumentTypeL10nCl {
+  l10n_latam_document_type_id BigInt                @id @map("l10n_latam_document_type_id")
+  l10nLatamDocumentType   L10nLatamDocumentType @relation(fields: [l10n_latam_document_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_cl_active            Boolean?              @map("l10n_cl_active")
+}

@@ -14,6 +14,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_hr_skills_survey__survey_sidecars', // S17
   't10_l10n_bg_ledger__sidecars', // S22
   't10_l10n_ch__sidecars', // S22
+  't10_l10n_co__sidecars', // S23
   't10_l10n_cz__tables', // S22
   't10_l10n_de__sidecars', // S22
   't10_l10n_dk__tables', // S22
@@ -25,6 +26,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_l10n_hu_edi__sidecars', // S22
   't10_l10n_hu_edi__trigram_indexes', // S22
   't10_l10n_hu_edi__z_secret_ciphertext', // S22
+  't10_l10n_latam_invoice_document__tables', // S23
   't10_l10n_nl__sidecars', // S22
   't10_l10n_pl__tables', // S22
   't10_l10n_pt__sidecars', // S22
@@ -90,7 +92,13 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_delivery__carriers', // S16
   't11_hr_holidays_attendance__attendance_sidecars', // S17
   't11_hr_presence__presence_sidecars', // S17
+  't11_l10n_ar__tables', // S23
+  't11_l10n_ar__trigram_indexes', // S23
+  't11_l10n_br__tables', // S23
+  't11_l10n_cl__sidecars', // S23
   't11_l10n_dk_fik__sidecars', // S22
+  't11_l10n_do__sidecars', // S23
+  't11_l10n_ec__tables', // S23
   't11_l10n_es_edi_facturae__tables', // S22
   't11_l10n_es_edi_sii__tables', // S22
   't11_l10n_es_edi_tbai__tables', // S22
@@ -104,6 +112,8 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_l10n_gr_edi__tables', // S22
   't11_l10n_gr_edi__z_secret_ciphertext', // S22
   't11_l10n_it_edi__tables', // S22
+  't11_l10n_pa__tables', // S23
+  't11_l10n_pe__tables', // S23
   't11_l10n_pl_edi__sidecars', // S22
   't11_l10n_pl_edi__z_secret_ciphertext', // S22
   't11_l10n_ro_edi__tables', // S22
@@ -133,6 +143,9 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_website_slides__z_secret_ciphertext', // S20
   't12_event_sale__sidecars', // S20
   't12_hr_skills_slides__sidecars', // S20
+  't12_l10n_ar_stock__sidecars', // S23
+  't12_l10n_ar_withholding__tables', // S23
+  't12_l10n_ec_sale__sidecars', // S23
   't12_l10n_es_edi_tbai_pos__sidecars', // S22
   't12_l10n_es_edi_verifactu_pos__sidecars', // S22
   't12_l10n_fr_pdp_penalty_rate__tables', // S22
@@ -169,6 +182,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_website_slides_forum__sidecars', // S20
   't12_website_slides_survey__surveys', // S20
   't13_event_booth_sale__booth_sales', // S20
+  't13_l10n_ar_website_sale__sidecars', // S23
   't13_l10n_es_website_sale__sidecars', // S22
   't13_l10n_gr_edi_e_invoo_bridge__sidecars', // S22
   't13_l10n_gr_edi_e_invoo_bridge__z_secret_ciphertext', // S22

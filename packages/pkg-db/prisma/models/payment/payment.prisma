@@ -37,6 +37,8 @@ model PaymentMethod {
   paymentMethodCountries             PaymentMethodCountry[]
   paymentMethodCurrencies            PaymentMethodCurrency[]
 
+  paymentMethodL10nEcSale PaymentMethodL10nEcSale?
+
   @@unique([providerId, code], map: "payment_method__provider_id_code_uniq")
   @@index([primaryPaymentMethodId])
 }

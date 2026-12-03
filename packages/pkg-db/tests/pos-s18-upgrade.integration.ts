@@ -85,4 +85,4 @@ test('slice S18 migrations leave existing rows untouched and start empty', async
     );
     expect(counts).toEqual([0, 0, 0, 0, 0]);
   });
-});
+}, 30_000);

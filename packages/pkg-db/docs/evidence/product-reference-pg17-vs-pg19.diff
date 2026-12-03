@@ -1,0 +1,150 @@
+--- /tmp/opencode/odoo-community-inventory.7J7Y1m/product-reference.txt	2026-11-28 10:26:46.344858322 +0700
++++ /tmp/opencode/odoo-community-inventory.7J7Y1m/product-reference-pg17.txt	2026-11-28 11:22:08.360759300 +0700
+@@ -719,92 +719,58 @@
+ 
+              conrelid             |                             conname                             |                                                    pg_get_constraintdef                                                     
+ ----------------------------------+-----------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------
+- product_template                 | product_template_base_unit_count_not_null                       | NOT NULL base_unit_count
+  product_template                 | product_template_base_unit_id_fkey                              | FOREIGN KEY (base_unit_id) REFERENCES product_base_unit(id) ON DELETE SET NULL
+  product_template                 | product_template_categ_id_fkey                                  | FOREIGN KEY (categ_id) REFERENCES product_category(id) ON DELETE SET NULL
+  product_template                 | product_template_company_id_fkey                                | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_template                 | product_template_create_uid_fkey                                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_template                 | product_template_id_not_null                                    | NOT NULL id
+- product_template                 | product_template_name_not_null                                  | NOT NULL name
+  product_template                 | product_template_pkey                                           | PRIMARY KEY (id)
+- product_template                 | product_template_service_tracking_not_null                      | NOT NULL service_tracking
+- product_template                 | product_template_type_not_null                                  | NOT NULL type
+  product_template                 | product_template_uom_id_fkey                                    | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE RESTRICT
+- product_template                 | product_template_uom_id_not_null                                | NOT NULL uom_id
+  product_template                 | product_template_write_uid_fkey                                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_product                  | product_product_base_unit_count_not_null                        | NOT NULL base_unit_count
+  product_product                  | product_product_base_unit_id_fkey                               | FOREIGN KEY (base_unit_id) REFERENCES product_base_unit(id) ON DELETE SET NULL
+  product_product                  | product_product_create_uid_fkey                                 | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_product                  | product_product_id_not_null                                     | NOT NULL id
+  product_product                  | product_product_pkey                                            | PRIMARY KEY (id)
+  product_product                  | product_product_product_tmpl_id_fkey                            | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+- product_product                  | product_product_product_tmpl_id_not_null                        | NOT NULL product_tmpl_id
+  product_product                  | product_product_write_uid_fkey                                  | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_attribute                | product_attribute_check_multi_checkbox_no_variant               | CHECK ((((display_type)::text <> 'multi'::text) OR ((create_variant)::text = 'no_variant'::text)))
+  product_attribute                | product_attribute_create_uid_fkey                               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_attribute                | product_attribute_create_variant_not_null                       | NOT NULL create_variant
+- product_attribute                | product_attribute_display_type_not_null                         | NOT NULL display_type
+- product_attribute                | product_attribute_id_not_null                                   | NOT NULL id
+- product_attribute                | product_attribute_name_not_null                                 | NOT NULL name
+  product_attribute                | product_attribute_pkey                                          | PRIMARY KEY (id)
+  product_attribute                | product_attribute_write_uid_fkey                                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_attribute_custom_value   | product_attribute_custom_va_custom_product_template_at_not_null | NOT NULL custom_product_template_attribute_value_id
+  product_attribute_custom_value   | product_attribute_custom_valu_custom_product_template_attr_fkey | FOREIGN KEY (custom_product_template_attribute_value_id) REFERENCES product_template_attribute_value(id) ON DELETE RESTRICT
+  product_attribute_custom_value   | product_attribute_custom_value_create_uid_fkey                  | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_attribute_custom_value   | product_attribute_custom_value_id_not_null                      | NOT NULL id
+  product_attribute_custom_value   | product_attribute_custom_value_pkey                             | PRIMARY KEY (id)
+  product_attribute_custom_value   | product_attribute_custom_value_write_uid_fkey                   | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_attribute_value          | product_attribute_value_attribute_id_fkey                       | FOREIGN KEY (attribute_id) REFERENCES product_attribute(id) ON DELETE CASCADE
+- product_attribute_value          | product_attribute_value_attribute_id_not_null                   | NOT NULL attribute_id
+  product_attribute_value          | product_attribute_value_create_uid_fkey                         | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_attribute_value          | product_attribute_value_id_not_null                             | NOT NULL id
+- product_attribute_value          | product_attribute_value_name_not_null                           | NOT NULL name
+  product_attribute_value          | product_attribute_value_pkey                                    | PRIMARY KEY (id)
+  product_attribute_value          | product_attribute_value_write_uid_fkey                          | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_base_unit                | product_base_unit_create_uid_fkey                               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_base_unit                | product_base_unit_id_not_null                                   | NOT NULL id
+- product_base_unit                | product_base_unit_name_not_null                                 | NOT NULL name
+  product_base_unit                | product_base_unit_pkey                                          | PRIMARY KEY (id)
+  product_base_unit                | product_base_unit_write_uid_fkey                                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_category                 | product_category_company_id_fkey                                | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_category                 | product_category_create_uid_fkey                                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_category                 | product_category_id_not_null                                    | NOT NULL id
+- product_category                 | product_category_name_not_null                                  | NOT NULL name
+  product_category                 | product_category_parent_id_fkey                                 | FOREIGN KEY (parent_id) REFERENCES product_category(id) ON DELETE CASCADE
+  product_category                 | product_category_pkey                                           | PRIMARY KEY (id)
+  product_category                 | product_category_write_uid_fkey                                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_combo                    | product_combo_company_id_fkey                                   | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_combo                    | product_combo_create_uid_fkey                                   | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_combo                    | product_combo_id_not_null                                       | NOT NULL id
+- product_combo                    | product_combo_name_not_null                                     | NOT NULL name
+  product_combo                    | product_combo_pkey                                              | PRIMARY KEY (id)
+  product_combo                    | product_combo_write_uid_fkey                                    | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_combo_item               | product_combo_item_combo_id_fkey                                | FOREIGN KEY (combo_id) REFERENCES product_combo(id) ON DELETE CASCADE
+- product_combo_item               | product_combo_item_combo_id_not_null                            | NOT NULL combo_id
+  product_combo_item               | product_combo_item_company_id_fkey                              | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_combo_item               | product_combo_item_create_uid_fkey                              | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_combo_item               | product_combo_item_id_not_null                                  | NOT NULL id
+  product_combo_item               | product_combo_item_pkey                                         | PRIMARY KEY (id)
+  product_combo_item               | product_combo_item_product_id_fkey                              | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE RESTRICT
+- product_combo_item               | product_combo_item_product_id_not_null                          | NOT NULL product_id
+  product_combo_item               | product_combo_item_write_uid_fkey                               | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_pricelist                | product_pricelist_company_id_fkey                               | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_pricelist                | product_pricelist_create_uid_fkey                               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_pricelist                | product_pricelist_currency_id_fkey                              | FOREIGN KEY (currency_id) REFERENCES res_currency(id) ON DELETE RESTRICT
+- product_pricelist                | product_pricelist_currency_id_not_null                          | NOT NULL currency_id
+- product_pricelist                | product_pricelist_id_not_null                                   | NOT NULL id
+- product_pricelist                | product_pricelist_name_not_null                                 | NOT NULL name
+  product_pricelist                | product_pricelist_pkey                                          | PRIMARY KEY (id)
+  product_pricelist                | product_pricelist_write_uid_fkey                                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_pricelist_item           | product_pricelist_item_applied_on_not_null                      | NOT NULL applied_on
+- product_pricelist_item           | product_pricelist_item_base_not_null                            | NOT NULL base
+  product_pricelist_item           | product_pricelist_item_base_pricelist_id_fkey                   | FOREIGN KEY (base_pricelist_id) REFERENCES product_pricelist(id) ON DELETE SET NULL
+  product_pricelist_item           | product_pricelist_item_categ_id_fkey                            | FOREIGN KEY (categ_id) REFERENCES product_category(id) ON DELETE CASCADE
+  product_pricelist_item           | product_pricelist_item_company_id_fkey                          | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+- product_pricelist_item           | product_pricelist_item_compute_price_not_null                   | NOT NULL compute_price
+  product_pricelist_item           | product_pricelist_item_create_uid_fkey                          | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_pricelist_item           | product_pricelist_item_currency_id_fkey                         | FOREIGN KEY (currency_id) REFERENCES res_currency(id) ON DELETE SET NULL
+- product_pricelist_item           | product_pricelist_item_id_not_null                              | NOT NULL id
+  product_pricelist_item           | product_pricelist_item_pkey                                     | PRIMARY KEY (id)
+  product_pricelist_item           | product_pricelist_item_pricelist_id_fkey                        | FOREIGN KEY (pricelist_id) REFERENCES product_pricelist(id) ON DELETE CASCADE
+  product_pricelist_item           | product_pricelist_item_product_id_fkey                          | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE CASCADE
+@@ -814,54 +780,35 @@
+  product_supplierinfo             | product_supplierinfo_company_id_fkey                            | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_supplierinfo             | product_supplierinfo_create_uid_fkey                            | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_supplierinfo             | product_supplierinfo_currency_id_fkey                           | FOREIGN KEY (currency_id) REFERENCES res_currency(id) ON DELETE RESTRICT
+- product_supplierinfo             | product_supplierinfo_currency_id_not_null                       | NOT NULL currency_id
+- product_supplierinfo             | product_supplierinfo_delay_not_null                             | NOT NULL delay
+- product_supplierinfo             | product_supplierinfo_id_not_null                                | NOT NULL id
+- product_supplierinfo             | product_supplierinfo_min_qty_not_null                           | NOT NULL min_qty
+  product_supplierinfo             | product_supplierinfo_partner_id_fkey                            | FOREIGN KEY (partner_id) REFERENCES res_partner(id) ON DELETE CASCADE
+- product_supplierinfo             | product_supplierinfo_partner_id_not_null                        | NOT NULL partner_id
+  product_supplierinfo             | product_supplierinfo_pkey                                       | PRIMARY KEY (id)
+  product_supplierinfo             | product_supplierinfo_product_id_fkey                            | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE SET NULL
+  product_supplierinfo             | product_supplierinfo_product_tmpl_id_fkey                       | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+- product_supplierinfo             | product_supplierinfo_product_tmpl_id_not_null                   | NOT NULL product_tmpl_id
+  product_supplierinfo             | product_supplierinfo_uom_id_fkey                                | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE RESTRICT
+- product_supplierinfo             | product_supplierinfo_uom_id_not_null                            | NOT NULL uom_id
+  product_supplierinfo             | product_supplierinfo_write_uid_fkey                             | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_tag                      | product_tag_create_uid_fkey                                     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_tag                      | product_tag_id_not_null                                         | NOT NULL id
+- product_tag                      | product_tag_name_not_null                                       | NOT NULL name
+  product_tag                      | product_tag_name_uniq                                           | UNIQUE (name)
+  product_tag                      | product_tag_pkey                                                | PRIMARY KEY (id)
+  product_tag                      | product_tag_write_uid_fkey                                      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+  product_template_attribute_line  | product_template_attribute_line_attribute_id_fkey               | FOREIGN KEY (attribute_id) REFERENCES product_attribute(id) ON DELETE RESTRICT
+- product_template_attribute_line  | product_template_attribute_line_attribute_id_not_null           | NOT NULL attribute_id
+  product_template_attribute_line  | product_template_attribute_line_create_uid_fkey                 | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_template_attribute_line  | product_template_attribute_line_id_not_null                     | NOT NULL id
+  product_template_attribute_line  | product_template_attribute_line_pkey                            | PRIMARY KEY (id)
+  product_template_attribute_line  | product_template_attribute_line_product_tmpl_id_fkey            | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE CASCADE
+- product_template_attribute_line  | product_template_attribute_line_product_tmpl_id_not_null        | NOT NULL product_tmpl_id
+  product_template_attribute_line  | product_template_attribute_line_write_uid_fkey                  | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_template_attribute_value | product_template_attribute__product_attribute_value_id_not_null | NOT NULL product_attribute_value_id
+  product_template_attribute_value | product_template_attribute_valu_product_attribute_value_id_fkey | FOREIGN KEY (product_attribute_value_id) REFERENCES product_attribute_value(id) ON DELETE CASCADE
+  product_template_attribute_value | product_template_attribute_value_attribute_id_fkey              | FOREIGN KEY (attribute_id) REFERENCES product_attribute(id) ON DELETE SET NULL
+  product_template_attribute_value | product_template_attribute_value_attribute_line_id_fkey         | FOREIGN KEY (attribute_line_id) REFERENCES product_template_attribute_line(id) ON DELETE CASCADE
+- product_template_attribute_value | product_template_attribute_value_attribute_line_id_not_null     | NOT NULL attribute_line_id
+  product_template_attribute_value | product_template_attribute_value_attribute_value_unique         | UNIQUE (attribute_line_id, product_attribute_value_id)
+  product_template_attribute_value | product_template_attribute_value_create_uid_fkey                | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_template_attribute_value | product_template_attribute_value_id_not_null                    | NOT NULL id
+  product_template_attribute_value | product_template_attribute_value_pkey                           | PRIMARY KEY (id)
+  product_template_attribute_value | product_template_attribute_value_product_tmpl_id_fkey           | FOREIGN KEY (product_tmpl_id) REFERENCES product_template(id) ON DELETE SET NULL
+  product_template_attribute_value | product_template_attribute_value_write_uid_fkey                 | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_uom                      | product_uom_barcode_not_null                                    | NOT NULL barcode
+  product_uom                      | product_uom_barcode_uniq                                        | UNIQUE (barcode)
+  product_uom                      | product_uom_company_id_fkey                                     | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+  product_uom                      | product_uom_create_uid_fkey                                     | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+- product_uom                      | product_uom_id_not_null                                         | NOT NULL id
+  product_uom                      | product_uom_pkey                                                | PRIMARY KEY (id)
+  product_uom                      | product_uom_product_id_fkey                                     | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE CASCADE
+- product_uom                      | product_uom_product_id_not_null                                 | NOT NULL product_id
+  product_uom                      | product_uom_uom_id_fkey                                         | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE CASCADE
+- product_uom                      | product_uom_uom_id_not_null                                     | NOT NULL uom_id
+  product_uom                      | product_uom_write_uid_fkey                                      | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ 
+                             indexname                            |                                                                                      indexdef                                                                                      

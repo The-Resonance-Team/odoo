@@ -1,14 +1,26 @@
 // Comparator for the differential vectors captured from Odoo 20 (see scripts/capture.sh).
 // Every number is compared with Object.is: no tolerance, and -0 differs from 0.
-import { computeAll, type ComputeAllResult, type PercentTax } from '@odoo/pkg-tax';
+import {
+  computeAll,
+  isPriceIncluded,
+  type ComputeAllResult,
+  type SpecialMode,
+  type TaxInput,
+  type TaxMode,
+} from '@odoo/pkg-tax';
 
 export interface VectorTax {
   id: number;
   sequence: number;
   amount: number;
-  amountType: 'percent';
-  priceInclude: false;
-  includeBaseAmount: false;
+  amountType: 'percent' | 'division' | 'fixed';
+  /** Version 1 only: always false, which `capture.py` set as `price_include_override = 'tax_excluded'`. */
+  priceInclude?: false;
+  /** Version 2: the override, and the derived `price_include` field read back from the record. */
+  priceIncludeOverride?: TaxMode | null;
+  priceIncludeField?: boolean;
+  includeBaseAmount: boolean;
+  isBaseAffected?: boolean;
 }
 
 export interface VectorCase {
@@ -18,6 +30,9 @@ export interface VectorCase {
     baseLine: { priceUnit: number; quantity: number };
     currency: { name: string; rounding: number };
     roundingMethod: 'round_per_line';
+    companyPriceInclude?: TaxMode;
+    documentTaxMode?: TaxMode | null;
+    specialMode?: SpecialMode;
   };
   output: {
     totalExcluded: number;
@@ -29,6 +44,8 @@ export interface VectorCase {
       amount: number;
       base: number;
       priceInclude: boolean;
+      /** Version 2: local id of the parent group, 0 when none. */
+      group?: number;
     }[];
   };
 }
@@ -51,11 +68,25 @@ export interface VectorFile {
   cases: VectorCase[];
 }
 
-export const SUPPORTED_VERSION = 1;
+export const SUPPORTED_VERSIONS = [1, 2];
 
 /** Prints a double so that -0 and values differing in the last bit are visible. */
 export function show(value: number): string {
   return Object.is(value, -0) ? '-0' : String(value);
+}
+
+function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxInput {
+  return {
+    id: tax.id,
+    sequence: tax.sequence,
+    amount: tax.amount,
+    amountType: tax.amountType,
+    priceIncludeOverride:
+      tax.priceIncludeOverride ?? (tax.priceInclude === false ? 'tax_excluded' : null),
+    companyPriceInclude,
+    includeBaseAmount: tax.includeBaseAmount,
+    isBaseAffected: tax.isBaseAffected,
+  };
 }
 
 export function runCase(
@@ -63,13 +94,15 @@ export function runCase(
   overrides: { precisionRounding?: number } = {},
 ): ComputeAllResult {
   const { input } = vectorCase;
-  const taxes: PercentTax[] = input.taxes.map((t) => ({ ...t }));
+  const taxes: TaxInput[] = input.taxes.map((t) => toTaxInput(t, input.companyPriceInclude));
   return computeAll({
     priceUnit: input.baseLine.priceUnit,
     quantity: input.baseLine.quantity,
     taxes,
     precisionRounding: overrides.precisionRounding ?? input.currency.rounding,
     roundingMethod: input.roundingMethod,
+    specialMode: input.specialMode,
+    documentTaxMode: input.documentTaxMode,
   });
 }
 
@@ -109,13 +142,22 @@ export function compareCase(vectorCase: VectorCase, result: ComputeAllResult): s
     );
     num(`taxes[${i}].base`, want.base, got.baseAmount);
     num(`taxes[${i}].amount`, want.amount, got.taxAmount);
-    // pkg-tax does not return priceInclude; computeAll accepts only price-excluded taxes, so the
-    // value it used is the input tax's flag. Compared in both directions, `false` included.
-    const gotPriceInclude = input.taxes.find((t) => t.id === got.taxId)?.priceInclude;
-    if (!Object.is(want.priceInclude, gotPriceInclude)) {
+    if (!Object.is(want.priceInclude, got.priceInclude)) {
       diffs.push(
-        `${vectorCase.name} taxes[${i}].priceInclude: expected ${String(want.priceInclude)}, got ${String(gotPriceInclude)}`,
+        `${vectorCase.name} taxes[${i}].priceInclude: expected ${String(want.priceInclude)}, got ${String(got.priceInclude)}`,
       );
+    }
+    // No group taxes in this scope: Odoo reports no parent group.
+    num(`taxes[${i}].group`, want.group ?? 0, 0);
+    // The derived `price_include` field read from the record must agree with `isPriceIncluded`.
+    const inputTax = input.taxes.find((t) => t.id === got.taxId);
+    if (inputTax?.priceIncludeField !== undefined) {
+      const derived = isPriceIncluded(toTaxInput(inputTax, input.companyPriceInclude));
+      if (derived !== inputTax.priceIncludeField) {
+        diffs.push(
+          `${vectorCase.name} taxes[${i}] price_include field: expected ${String(inputTax.priceIncludeField)}, got ${String(derived)}`,
+        );
+      }
     }
     totalVoid += got.taxAmount;
   });

@@ -1,11 +1,22 @@
 # Differential capture for pkg-tax
 
-`capture.sh` builds a Docker image, starts a disposable PostgreSQL, installs Odoo 20 `account` in an empty database and runs `capture.py` in `odoo-bin shell`. The output is `tests/vectors/tracer.json`. It is not run in CI.
+`capture.sh` builds a Docker image, starts a disposable PostgreSQL, installs Odoo 20 `account` in an empty database and runs `capture.py` in `odoo-bin shell`. The output is `tests/vectors/<scope>.json`. It is not run in CI.
 
 ```
-ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture.sh
+ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture.sh [scope...]
 bun fmt
 ```
+
+## Scopes
+
+`capture.sh` takes scope names (`tracer` by default, or `all`). The image is built and `account` is installed once; each scope then runs against the same database and rolls back.
+
+| Scope            | Scripts piped to `odoo-bin shell`          | Generator              | Seed     | Output                           |
+| ---------------- | ------------------------------------------ | ---------------------- | -------- | -------------------------------- |
+| `tracer`         | `capture.py`                               | `tracer-random-v1`     | 20260101 | `tests/vectors/tracer.json`      |
+| `price-included` | `capture-common.py`, `capture-price-included.py` | `price-included-random-v1` | 20260168 | `tests/vectors/price-included.json` |
+
+`tracer` is version 1; later scopes are version 2. Each seed is fixed once and recorded in the header. `SEED` overrides it for a one-off experiment, not for committed vectors. In the later scopes the company's `account_price_include` is set before each case's taxes are created, because the `price_include` field is a non-stored compute that does not depend on the company.
 
 ## What is pinned
 

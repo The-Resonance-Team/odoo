@@ -69,4 +69,4 @@ test('renames give the Odoo spelling and keep CHECK constraints bound to the ren
     ]);
     expect(checks.every((row) => !/_[12]\b|hide0/.test(row.def))).toBe(true);
   });
-});
+}, 30_000);

@@ -101,6 +101,11 @@ model CrmLead {
   @@index([teamId])
   @@index([type])
   @@index([utmReference])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "crm_lead_name_index")
+  @@index([contactName(ops: raw("gin_trgm_ops"))], type: Gin, map: "crm_lead_contact_name_index")
+  @@index([partnerName(ops: raw("gin_trgm_ops"))], type: Gin, map: "crm_lead_partner_name_index")
+  @@index([emailFrom(ops: raw("gin_trgm_ops"))], type: Gin, map: "crm_lead_email_from_index")
+  @@index([emailNormalized(ops: raw("gin_trgm_ops"))], type: Gin, map: "crm_lead_email_normalized_index")
 }
 
 // `crm.lead.scoring.frequency` (table `crm_lead_scoring_frequency`).

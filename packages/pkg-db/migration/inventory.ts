@@ -46,6 +46,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   '20261129050000_res_currency_identity',
   '20261129060000_res_partner_identity',
   't00_base__kernel_registry_support',
+  't00_base__pg_trgm',
   't01_base_sparse_field__field_serialization',
   't01_l10n_fr__sidecars',
   't01_populate__populate_jobs',
@@ -72,7 +73,9 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't03_l10n_us__county',
   't03_microsoft_account__user_tokens',
   't04_mail__discuss_templates_aliases',
+  't04_mail__trigram_indexes',
   't05_analytic__analytic_accounting',
+  't05_analytic__trigram_indexes',
   't05_auth_signup__partner_signup_sidecar',
   't05_calendar__calendar_events',
   't05_data_recycle__recycle_rules',
@@ -108,11 +111,15 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't07_sms_twilio__twilio_numbers',
   't08_account__accounting',
   't08_account__odoo_column_names',
+  't08_account__trigram_indexes',
   't08_base_automation__automation_rules',
   't08_crm__crm',
+  't08_crm__trigram_indexes',
   't08_event__event',
+  't08_event__trigram_indexes',
   't08_hr__hr',
   't08_hr__odoo_column_names',
+  't08_hr__trigram_indexes',
   't08_im_livechat__livechat',
   't08_mass_mailing__mass_mailing',
   't08_payment_adyen__sidecars',
@@ -140,6 +147,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't08_payment_worldline__sidecars',
   't08_payment_xendit__sidecars',
   't08_project__project',
+  't08_project__trigram_indexes',
   't08_spreadsheet_dashboard__dashboards',
   't08_stock__inventory',
   't08_survey__survey',
@@ -163,6 +171,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't09_hr_gamification__gamification_sidecars',
   't09_hr_maintenance__maintenance_sidecars',
   't09_hr_recruitment__recruitment',
+  't09_hr_recruitment__trigram_indexes',
   't09_hr_skills__skills',
   't09_hr_timesheet__timesheet_sidecars',
   't09_hr_work_entry__work_entry',
@@ -196,6 +205,7 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
   't09_project_sms__sms_sidecars',
   't09_project_stock__stock_sidecars',
   't09_purchase__purchasing',
+  't09_purchase__trigram_indexes',
   't09_snailmail_account__invoice_sending',
   't09_stock_account__valuation_sidecars',
   't09_stock_fleet__fleet_sidecars',
@@ -212,8 +222,8 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 204;
-const HISTORY_CHECKSUM = 'ff5406bebdb9864fd73d8ec8187b75ee434ba5e9e221e8e00001d4271b94c652';
+const HISTORY_COUNT = 214;
+const HISTORY_CHECKSUM = 'd49448a1951b3755242926b8b8171e2dd590ceabfd8f7c132906cbfc622ac4ff';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

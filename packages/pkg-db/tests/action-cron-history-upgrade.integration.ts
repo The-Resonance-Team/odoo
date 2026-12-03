@@ -89,7 +89,7 @@ test('real action/cron migration history preserves populated rows through the co
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
     created = true;
-    await client.query(`SET search_path TO "${schema}"`);
+    await client.query(`SET search_path TO "${schema}", public`);
     await applyHistory(client);
     await client.query(`
       INSERT INTO "Partner" (id, name) VALUES (1, 'User partner'), (2, 'Company partner');

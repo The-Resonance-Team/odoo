@@ -269,9 +269,9 @@ test('package/quant catalog matches source constraints, types, indexes and delet
     { column_name: 'product_id', target: 'ProductVariant', rule: 'r' },
     { column_name: 'user_id', target: 'User', rule: 'n' },
   ]);
-  const packageTrigram = await prisma.$queryRaw<Array<{ count: bigint }>>`
-    SELECT count(*)::bigint AS count FROM pg_indexes
-    WHERE schemaname = current_schema() AND tablename = 'StockPackage' AND indexdef ILIKE '%trgm%'
+  const packageTrigram = await prisma.$queryRaw<Array<{ indexname: string }>>`
+    SELECT indexname FROM pg_indexes
+    WHERE schemaname = current_schema() AND tablename = 'StockPackage' AND indexdef ILIKE '%gin_trgm_ops%'
   `;
-  expect(packageTrigram[0]?.count).toBe(0n);
+  expect(packageTrigram).toEqual([{ indexname: 'stock_package_name_index' }]);
 });

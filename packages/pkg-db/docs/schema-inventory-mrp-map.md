@@ -188,3 +188,5 @@ The tax-configuration rule text was not found, so the rule is not guessed. S5 ow
   `mrp_workcenter_tag`, `stock_scrap_reason_tag`, `stock_storage_category_capacity` (2), `stock_warehouse_orderpoint`.
 - `@api.constrains` rules are not ported.
 - Constraints that later slices' addons declare on S5 tables arrive with that slice.
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

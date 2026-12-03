@@ -232,3 +232,5 @@ No S7 column points at a blocked table.
 - 3 explicit indexes beyond foreign key indexes: `project_task (is_template) WHERE is_template IS TRUE`,
   `hr_applicant (job_id, stage_id) WHERE active IS TRUE`, `lunch_order (user_id, product_id, date)`.
 - `@api.constrains` rules are not ported.
+
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".

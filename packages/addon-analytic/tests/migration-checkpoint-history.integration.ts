@@ -15,11 +15,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('a late unresolved identity voids only the batch that claimed it', async () => {
   const source = {

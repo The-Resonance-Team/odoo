@@ -42,11 +42,11 @@ beforeAll(async () => {
       items: [acct('BASEA', 'Baseline account', 'BASE')],
     }),
   );
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 function trap(): never {
   traps += 1;

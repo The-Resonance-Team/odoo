@@ -64,6 +64,14 @@ model AccountAccount {
   hrExpenses HrExpense[]
   accountAccountAccountFleet AccountAccountAccountFleet?
 
+  l10nCnBalanceDeductions L10nCnBalanceDeduction[]
+  companyL10nAccountWithholdingTaxes CompanyL10nAccountWithholdingTax[]
+  companyL10nCns CompanyL10nCn[]
+  companyL10nMxL10nMxIncomeReInvoicingAccounts CompanyL10nMx[] @relation("CompanyL10nMx_l10nMxIncomeReInvoicingAccountId")
+  companyL10nMxL10nMxIncomeReturnDiscountAccounts CompanyL10nMx[] @relation("CompanyL10nMx_l10nMxIncomeReturnDiscountAccountId")
+  accountJournalL10nTrs AccountJournalL10nTr[]
+  accountMoveLineL10nCns AccountMoveLineL10nCn[]
+
   @@index([accountStockExpenseId])
   @@index([accountStockVariationId])
   @@index([accountType])
@@ -293,6 +301,10 @@ model AccountJournal {
 
   companyHrExpenses CompanyHrExpense[]
 
+  l10nLatamChecks L10nLatamCheck[]
+  companyL10nCns CompanyL10nCn[]
+  accountJournalL10nTr AccountJournalL10nTr?
+
   @@unique([companyId, code], map: "account_journal__code_company_uniq")
   @@index([bankAccountId])
   @@index([currencyId])
@@ -459,6 +471,15 @@ model AccountMove {
   hrExpenseAccountMoves HrExpense[] @relation("HrExpense_accountMoveId")
   hrExpenseExistingBills HrExpense[] @relation("HrExpense_existingBillId")
 
+  accountMoveL10nIdQrisTransactions AccountMoveL10nIdQrisTransaction[]
+  accountMoveL10nAccountWithholdingTax AccountMoveL10nAccountWithholdingTax?
+  accountMoveL10nCnL10nCnOutputVatOffsetOrigins AccountMoveL10nCn[] @relation("AccountMoveL10nCn_l10nCnOutputVatOffsetOriginId")
+  accountMoveL10nCn AccountMoveL10nCn? @relation("AccountMoveL10nCn_accountMoveId")
+  accountMoveL10nKe AccountMoveL10nKe?
+  accountMoveL10nKr AccountMoveL10nKr?
+  accountMoveL10nRs AccountMoveL10nRs?
+  accountMoveLineL10nCns AccountMoveLineL10nCn[]
+
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -577,6 +598,10 @@ model AccountMoveLine {
   accountMoveLineHrExpense AccountMoveLineHrExpense?
   fleetVehicleLogServicesAccountFleets FleetVehicleLogServicesAccountFleet[]
 
+  l10nLatamChecks L10nLatamCheck[]
+  l10nCnBalanceDeductions L10nCnBalanceDeduction[]
+  accountMoveLineL10nCn AccountMoveLineL10nCn?
+
   @@index([partnerId, ref], map: "account_move_line_partner_id_ref_idx")
   @@index([date(sort: Desc), moveName(sort: Desc), id], map: "account_move_line_date_name_id_idx")
   @@index([accountId, partnerId], where: raw("reconciled IS NOT TRUE"), map: "account_move_line_unreconciled_index")
@@ -692,6 +717,10 @@ model AccountPayment {
 
   accountPaymentPointOfSale AccountPaymentPointOfSale?
 
+  l10nLatamChecks L10nLatamCheck[]
+  l10nLatamCheckAccountPayments L10nLatamCheckAccountPayment[]
+  accountPaymentL10nAccountWithholdingTax AccountPaymentL10nAccountWithholdingTax?
+
   @@index([journalId, companyId], map: "account_payment_journal_id_company_id_idx")
   @@index([journalId, companyId], where: raw("is_matched IS NOT TRUE"), map: "account_payment_unmatched_idx")
   @@index([commercialPartnerId])
@@ -745,6 +774,8 @@ model AccountPaymentMethodLine {
 
   hrExpenses HrExpense[]
   accountPaymentMethodLineResCompanies AccountPaymentMethodLineResCompany[]
+
+  l10nLatamChecks L10nLatamCheck[]
 
   @@index([journalId])
   @@index([paymentAccountId])

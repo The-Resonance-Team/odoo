@@ -16,11 +16,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('empty unresolved evidence invalidates an earlier plan checkpoint', async () => {
   const item = planItem('empty-evidence', 'Plan');

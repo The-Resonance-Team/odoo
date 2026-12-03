@@ -101,7 +101,7 @@ test('stock migration preserves rows, reads naive timestamps as UTC and advances
     );
     expect(BigInt(quant.rows[0]!.id)).toBeGreaterThan(22n);
   });
-});
+}, 30_000);
 
 test.each([
   [

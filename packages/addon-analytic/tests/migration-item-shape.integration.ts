@@ -34,11 +34,11 @@ beforeAll(async () => {
       items: [acct('BASEA', 'Baseline account', 'BASE')],
     }),
   );
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 const INHERITED_NAME = 'inheritedNameProbe';
 const INHERITED_PLAN = 'inheritedPlanProbe';

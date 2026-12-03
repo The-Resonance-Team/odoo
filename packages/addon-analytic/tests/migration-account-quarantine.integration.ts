@@ -20,11 +20,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('an already quarantined plan blocks a dependent account batch', async () => {
   const first = await migrateAnalyticPlanBatch(

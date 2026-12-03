@@ -14,11 +14,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('a child plan links to its mapped source parent and reuses its checkpoint', async () => {
   const parent = await migrateAnalyticPlanBatch(

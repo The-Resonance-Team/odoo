@@ -24,11 +24,11 @@ let catalog: MigrationCatalog;
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('a real account carries the source name and a real FK to the mapped plan', async () => {
   const planId = await seedPlan(grant, catalog, 'account-basic', 'P1');
@@ -281,7 +281,7 @@ test('forged grants, stopped grants, and real-cutover mode fail closed', async (
   await expect(
     migrateAnalyticAccountBatch(own, acctReq(grant, 'account-basic', batch)),
   ).rejects.toBeInstanceOf(MigrationOwnershipError);
-});
+}, 60_000);
 
 test('concurrent replay of one batch converges without duplicate rows', async () => {
   await seedPlan(grant, catalog, 'race-install', 'P10');

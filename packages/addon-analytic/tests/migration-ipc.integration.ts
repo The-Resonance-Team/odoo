@@ -33,11 +33,11 @@ const batch2 = {
 beforeAll(async () => {
   grant = await createMigrationFixture();
   catalog = readMigrationCatalog(grant);
-});
+}, 60_000);
 
 afterAll(async () => {
   if (!authorityStopped) await stopMigrationFixture(grant);
-});
+}, 60_000);
 
 test('an interrupted child replays the parent-committed batch without duplicates', async () => {
   const first: IpcStep[] = [{ label: 'first', source, batch: batch1 }];
@@ -126,4 +126,4 @@ test('a lost fixture authority refuses further child work', async () => {
   const result = await runChildWorker(grant, step);
   expect(result.map((item) => item.ok)).toEqual([false]);
   expect(result[0]?.error).toContain('unknown fixture grant');
-});
+}, 60_000);

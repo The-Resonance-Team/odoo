@@ -67,3 +67,4 @@ fails if the client is missing or stale.
 - [Point of sale (slice S18)](schema-pos-map.md)
 - [Website commerce (slice S19)](schema-website-commerce-map.md)
 - [Website community and events (slice S20)](schema-website-community-events-map.md)
+- [Vietnam localization (slice S21)](schema-l10n-vietnam-map.md)

@@ -1,0 +1,51 @@
+// Sidecar for `res_company` columns declared by addon `l10n_vn_edi_viettel_stock` (ADR 0006).
+model CompanyL10nVnEdiViettelStock {
+  companyId                             BigInt                          @id @map("company_id")
+  company                               Company                         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_edi_send_transfer_note             Boolean?                        @map("l10n_vn_edi_send_transfer_note")
+  l10n_vn_edi_stock_default_sinvoice_symbol_id BigInt?                         @map("l10n_vn_edi_stock_default_sinvoice_symbol_id")
+  l10nVnEdiStockDefaultSinvoiceSymbol   L10nVnEdiViettelSinvoiceSymbol? @relation(fields: [l10n_vn_edi_stock_default_sinvoice_symbol_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_vn_edi_stock_default_sinvoice_symbol_id])
+}
+
+// Sidecar for `stock_move` columns declared by addon `l10n_vn_edi_viettel_stock` (ADR 0006).
+model StockMoveL10nVnEdiViettelStock {
+  stockMoveId        BigInt    @id @map("stock_move_id")
+  stockMove          StockMove @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_edi_unit_price Float?    @map("l10n_vn_edi_unit_price")
+}
+
+// Sidecar for `stock_picking` columns declared by addon `l10n_vn_edi_viettel_stock` (ADR 0006).
+model StockPickingL10nVnEdiViettelStock {
+  stockPickingId             BigInt                          @id @map("stock_picking_id")
+  stockPicking               StockPicking                    @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_edi_invoice_number     String?                         @map("l10n_vn_edi_invoice_number")
+  l10n_vn_edi_is_sent            Boolean?                        @map("l10n_vn_edi_is_sent")
+  l10n_vn_edi_issue_date         DateTime?                       @db.Timestamptz(6) @map("l10n_vn_edi_issue_date")
+  l10n_vn_edi_reservation_code   String?                         @map("l10n_vn_edi_reservation_code")
+  l10n_vn_edi_sinvoice_file_id    BigInt?                         @map("l10n_vn_edi_sinvoice_file_id")
+  l10nVnEdiSinvoiceFile      Attachment?                     @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoiceFileId", fields: [l10n_vn_edi_sinvoice_file_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_vn_edi_sinvoice_pdf_file_id BigInt?                         @map("l10n_vn_edi_sinvoice_pdf_file_id")
+  l10nVnEdiSinvoicePdfFile   Attachment?                     @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoicePdfFileId", fields: [l10n_vn_edi_sinvoice_pdf_file_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_vn_edi_sinvoice_xml_file_id BigInt?                         @map("l10n_vn_edi_sinvoice_xml_file_id")
+  l10nVnEdiSinvoiceXmlFile   Attachment?                     @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoiceXmlFileId", fields: [l10n_vn_edi_sinvoice_xml_file_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_vn_edi_symbol_id          BigInt?                         @map("l10n_vn_edi_symbol_id")
+  l10nVnEdiSymbol            L10nVnEdiViettelSinvoiceSymbol? @relation(fields: [l10n_vn_edi_symbol_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_vn_edi_transaction_id     String?                         @map("l10n_vn_edi_transaction_id")
+
+  @@index([l10n_vn_edi_sinvoice_file_id])
+  @@index([l10n_vn_edi_sinvoice_pdf_file_id])
+  @@index([l10n_vn_edi_sinvoice_xml_file_id])
+  @@index([l10n_vn_edi_symbol_id])
+}
+
+// Sidecar for `stock_warehouse` columns declared by addon `l10n_vn_edi_viettel_stock` (ADR 0006).
+model StockWarehouseL10nVnEdiViettelStock {
+  stockWarehouseId          BigInt                          @id @map("stock_warehouse_id")
+  stockWarehouse            StockWarehouse                  @relation(fields: [stockWarehouseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_vn_edi_sinvoice_symbol_id BigInt?                         @map("l10n_vn_edi_sinvoice_symbol_id")
+  l10nVnEdiSinvoiceSymbol   L10nVnEdiViettelSinvoiceSymbol? @relation(fields: [l10n_vn_edi_sinvoice_symbol_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_vn_edi_sinvoice_symbol_id])
+}

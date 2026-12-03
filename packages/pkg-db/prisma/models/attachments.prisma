@@ -48,6 +48,10 @@ model Attachment {
   irAttachmentPosConfigs IrAttachmentPosConfig[]
   posSelfOrderBackgroundRelses PosSelfOrderBackgroundRels[]
 
+  stockPickingL10nVnEdiViettelStockL10nVnEdiSinvoiceFiles StockPickingL10nVnEdiViettelStock[] @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoiceFileId")
+  stockPickingL10nVnEdiViettelStockL10nVnEdiSinvoicePdfFiles StockPickingL10nVnEdiViettelStock[] @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoicePdfFileId")
+  stockPickingL10nVnEdiViettelStockL10nVnEdiSinvoiceXmlFiles StockPickingL10nVnEdiViettelStock[] @relation("StockPickingL10nVnEdiViettelStock_l10nVnEdiSinvoiceXmlFileId")
+
   @@index([companyId])
   @@index([url], where: raw("url IS NOT NULL"))
   @@index([storedFilename])

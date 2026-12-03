@@ -1,0 +1,24 @@
+// `l10n_vn_edi_viettel.sinvoice.symbol` (table `l10n_vn_edi_viettel_sinvoice_symbol`).
+model L10nVnEdiViettelSinvoiceSymbol {
+  id                                   BigInt                                @id @default(autoincrement())
+  active                               Boolean?
+  companyId                            BigInt                                @map("company_id")
+  company                              Company                               @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  invoiceTemplateCode                  String                                @map("invoice_template_code")
+  name                                 String
+  createdAt                            DateTime?                             @map("created_at") @db.Timestamptz(6)
+  updatedAt                            DateTime?                             @map("updated_at") @db.Timestamptz(6)
+
+  accountMoveL10nVnEdiViettels         AccountMoveL10nVnEdiViettel[]
+  accountJournalL10nVnEdiViettels      AccountJournalL10nVnEdiViettel[]
+  companyL10nVnEdiViettels             CompanyL10nVnEdiViettel[]
+  companyL10nVnEdiViettelPoses         CompanyL10nVnEdiViettelPos[]
+  companyL10nVnEdiViettelStocks        CompanyL10nVnEdiViettelStock[]
+  posConfigL10nVnEdiViettelPoses       PosConfigL10nVnEdiViettelPos[]
+  stockPickingL10nVnEdiViettelStocks   StockPickingL10nVnEdiViettelStock[]
+  stockWarehouseL10nVnEdiViettelStocks StockWarehouseL10nVnEdiViettelStock[]
+
+  @@unique([name, invoiceTemplateCode, companyId], map: "l10n_vn_edi_viettel_sinvoice_symbol__name_template_uniq")
+  @@index([companyId])
+  @@map("l10n_vn_edi_viettel_sinvoice_symbol")
+}

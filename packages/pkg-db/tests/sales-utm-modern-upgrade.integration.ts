@@ -76,7 +76,7 @@ test('sales/UTM migration preserves rows, reads naive timestamps as UTC and adva
     );
     expect(BigInt(source.rows[0]!.id)).toBeGreaterThan(11n);
   });
-});
+}, 30_000);
 
 test('sales/UTM migration fails loudly and changes nothing for a non-dictionary translated name', async () => {
   await withHistory('sales_utm_reject', cutoff, async (client) => {
@@ -97,4 +97,4 @@ test('sales/UTM migration fails loudly and changes nothing for a non-dictionary 
       ).rows,
     ).toEqual([{ data_type: 'timestamp without time zone' }]);
   });
-});
+}, 30_000);

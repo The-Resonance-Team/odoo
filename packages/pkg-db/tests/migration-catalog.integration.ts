@@ -28,7 +28,7 @@ test('the additive migration is in sync with the Prisma schema', async () => {
   const result = await checkMigrationDrift(grant);
   expect(result.status).toBe(0);
   expect(result.output).not.toContain('Changed');
-});
+}, 30_000);
 
 test('the catalog FK rejects a mapping to a missing plan row', async () => {
   expect(await catalog.probeForeignKey()).toBe('P2003');

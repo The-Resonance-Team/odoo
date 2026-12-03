@@ -1,0 +1,349 @@
+// `theme.ir.asset` (table `theme_ir_asset`).
+model ThemeIrAsset {
+  id            BigInt         @id @default(autoincrement())
+  active        Boolean?
+  bundle        String
+  directive     String?         // open selection (extended by selection_add, or values built in code): no CHECK
+  key           String?
+  name          String
+  path          String
+  sequence      Int
+  target        String?
+  createdAt     DateTime?      @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?      @map("updated_at") @db.Timestamptz(6)
+
+  assetWebsites AssetWebsite[]
+}
+
+// `theme.ir.attachment` (table `theme_ir_attachment`).
+model ThemeIrAttachment {
+  id                 BigInt              @id @default(autoincrement())
+  key                String
+  name               String
+  url                String?
+  createdAt          DateTime?           @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime?           @map("updated_at") @db.Timestamptz(6)
+
+  attachmentWebsites AttachmentWebsite[]
+}
+
+// `theme.ir.ui.view` (table `theme_ir_ui_view`).
+model ThemeIrUiView {
+  id                BigInt             @id @default(autoincrement())
+  active            Boolean?
+  arch              Json?               // translated
+  archFs            String?            @map("arch_fs")
+  customizeShow     Boolean?           @map("customize_show")
+  inheritId         String?            @map("inherit_id")
+  key               String?
+  mode              String?             // closed selection, CHECK in the migration
+  name              String
+  priority          Int
+  type              String?
+  createdAt         DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  themeWebsitePages ThemeWebsitePage[]
+  viewWebsites      ViewWebsite[]
+}
+
+// `theme.website.menu` (table `theme_website_menu`).
+model ThemeWebsiteMenu {
+  id                      BigInt             @id @default(autoincrement())
+  megaMenuClasses         String?            @map("mega_menu_classes")
+  megaMenuContent         String?            @map("mega_menu_content")
+  name                    Json                // translated
+  newWindow               Boolean?           @map("new_window")
+  pageId                  BigInt?            @map("page_id")
+  page                    ThemeWebsitePage?  @relation(fields: [pageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentId                BigInt?            @map("parent_id")
+  parent                  ThemeWebsiteMenu?  @relation("ThemeWebsiteMenu_parentId", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                Int?
+  url                     String?
+  useMainMenuAsParent     Boolean?           @map("use_main_menu_as_parent")
+  createdAt               DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  themeWebsiteMenuParents ThemeWebsiteMenu[] @relation("ThemeWebsiteMenu_parentId")
+  websiteMenus            WebsiteMenu[]
+
+  @@index([pageId])
+  @@index([parentId])
+}
+
+// `theme.website.page` (table `theme_website_page`).
+model ThemeWebsitePage {
+  id                  BigInt             @id @default(autoincrement())
+  isNewPageTemplate   Boolean?           @map("is_new_page_template")
+  isPublished         Boolean?           @map("is_published")
+  url                 Json?               // translated
+  viewId              BigInt             @map("view_id")
+  view                ThemeIrUiView      @relation(fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteIndexed      Boolean?           @map("website_indexed")
+  headerColor         String?            @map("header_color")
+  headerTextColor     String?            @map("header_text_color")
+  breadcrumbColor     String?            @map("breadcrumb_color")
+  breadcrumbTextColor String?            @map("breadcrumb_text_color")
+  headerVisible       Boolean?           @map("header_visible")
+  footerVisible       Boolean?           @map("footer_visible")
+  breadcrumbVisible   Boolean?           @map("breadcrumb_visible")
+  headerOverlay       Boolean?           @map("header_overlay")
+  breadcrumbOverlay   Boolean?           @map("breadcrumb_overlay")
+  createdAt           DateTime?          @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?          @map("updated_at") @db.Timestamptz(6)
+
+  themeWebsiteMenus   ThemeWebsiteMenu[]
+  websitePages        WebsitePage[]
+
+  @@index([viewId])
+}
+
+// `website.configurator.feature` (table `website_configurator_feature`).
+model WebsiteConfiguratorFeature {
+  id                        BigInt    @id @default(autoincrement())
+  description               Json?      // translated
+  featureUrl                String?   @map("feature_url")
+  iapPageCode               String?   @map("iap_page_code")
+  icon                      String?
+  iconClass                 String?   @map("icon_class")
+  menuCompany               Boolean?  @map("menu_company")
+  menuSequence              Int?      @map("menu_sequence")
+  moduleId                  BigInt?   @map("module_id")
+  module                    Addon?    @relation(fields: [moduleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                      Json?      // translated
+  pageViewId                BigInt?   @map("page_view_id")
+  pageView                  View?     @relation(fields: [pageViewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence                  Int?
+  websiteConfigPreselection String?   @map("website_config_preselection")
+  createdAt                 DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([moduleId])
+  @@index([pageViewId])
+}
+
+// `website.controller.page` (table `website_controller_page`).
+model WebsiteControllerPage {
+  id            BigInt        @id @default(autoincrement())
+  defaultLayout String?       @map("default_layout") // closed selection, CHECK in the migration
+  name          String
+  nameSlugified String?       @map("name_slugified")
+  recordDomain  String?       @map("record_domain")
+  recordViewId  BigInt?       @map("record_view_id")
+  recordView    View?         @relation("WebsiteControllerPage_recordViewId", fields: [recordViewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  viewId        BigInt        @map("view_id")
+  view          View          @relation("WebsiteControllerPage_viewId", fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId     BigInt?       @map("website_id")
+  website       Website?      @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isPublished   Boolean?      @map("is_published")
+  publishOn     DateTime?     @db.Timestamptz(6) @map("publish_on")
+  publishedDate DateTime?     @db.Timestamptz(6) @map("published_date")
+  createdAt     DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  websiteMenus  WebsiteMenu[]
+
+  @@unique([nameSlugified], map: "website_controller_page__unique_name_slugified")
+  @@index([recordViewId])
+  @@index([viewId])
+  @@index([websiteId])
+  @@index([isPublished])
+}
+
+// `website.menu` (table `website_menu`).
+model WebsiteMenu {
+  id                    BigInt                 @id @default(autoincrement())
+  controllerPageId      BigInt?                @map("controller_page_id")
+  controllerPage        WebsiteControllerPage? @relation(fields: [controllerPageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  manualUrl             String?                @map("manual_url")
+  megaMenuClasses       String?                @map("mega_menu_classes")
+  megaMenuContent       Json?                  @map("mega_menu_content") // translated
+  name                  Json                    // translated
+  newWindow             Boolean?               @map("new_window")
+  pageId                BigInt?                @map("page_id")
+  page                  WebsitePage?           @relation(fields: [pageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentId              BigInt?                @map("parent_id")
+  parent                WebsiteMenu?           @relation("WebsiteMenu_parentId", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parentPath            String?                @map("parent_path")
+  sequence              Int?
+  themeTemplateId       BigInt?                @map("theme_template_id")
+  themeTemplate         ThemeWebsiteMenu?      @relation(fields: [themeTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteId             BigInt?                @map("website_id")
+  website               Website?               @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt             DateTime?              @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  websiteMenuParents    WebsiteMenu[]          @relation("WebsiteMenu_parentId")
+  resGroupsWebsiteMenus ResGroupsWebsiteMenu[]
+
+  @@index([controllerPageId])
+  @@index([pageId])
+  @@index([parentId])
+  @@index([parentPath])
+  @@index([themeTemplateId])
+  @@index([websiteId])
+}
+
+// `website.page` (table `website_page`).
+model WebsitePage {
+  id                  BigInt            @id @default(autoincrement())
+  isNewPageTemplate   Boolean?          @map("is_new_page_template")
+  name                Json?              // translated
+  parentId            BigInt?           @map("parent_id")
+  parent              WebsitePage?      @relation("WebsitePage_parentId", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  themeTemplateId     BigInt?           @map("theme_template_id")
+  themeTemplate       ThemeWebsitePage? @relation(fields: [themeTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  url                 Json               // translated
+  viewId              BigInt            @map("view_id")
+  view                View              @relation(fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId           BigInt?           @map("website_id")
+  website             Website?          @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  websiteIndexed      Boolean?          @map("website_indexed")
+  headerColor         String?           @map("header_color")
+  headerTextColor     String?           @map("header_text_color")
+  breadcrumbColor     String?           @map("breadcrumb_color")
+  breadcrumbTextColor String?           @map("breadcrumb_text_color")
+  headerVisible       Boolean?          @map("header_visible")
+  footerVisible       Boolean?          @map("footer_visible")
+  breadcrumbVisible   Boolean?          @map("breadcrumb_visible")
+  headerOverlay       Boolean?          @map("header_overlay")
+  breadcrumbOverlay   Boolean?          @map("breadcrumb_overlay")
+  isPublished         Boolean?          @map("is_published")
+  publishOn           DateTime?         @db.Timestamptz(6) @map("publish_on")
+  publishedDate       DateTime?         @db.Timestamptz(6) @map("published_date")
+  createdAt           DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  websiteMenus        WebsiteMenu[]
+  websitePageParents  WebsitePage[]     @relation("WebsitePage_parentId")
+  websiteTracks       WebsiteTrack[]
+  websiteWebsites     WebsiteWebsite[]
+
+  @@index([parentId])
+  @@index([themeTemplateId])
+  @@index([viewId])
+  @@index([websiteId])
+  @@index([isPublished])
+}
+
+// `website.rewrite` (table `website_rewrite`).
+model WebsiteRewrite {
+  id           BigInt        @id @default(autoincrement())
+  active       Boolean?
+  name         String?
+  redirectType String        @map("redirect_type") // closed selection, CHECK in the migration
+  routeId      BigInt?       @map("route_id")
+  route        WebsiteRoute? @relation(fields: [routeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence     Int?
+  urlFrom      String        @map("url_from")
+  urlTo        String?       @map("url_to")
+  websiteId    BigInt?       @map("website_id")
+  website      Website?      @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt    DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@index([routeId])
+  @@index([urlFrom])
+  @@index([websiteId])
+}
+
+// `website.route` (table `website_route`).
+model WebsiteRoute {
+  id              BigInt           @id @default(autoincrement())
+  path            String?
+  createdAt       DateTime?        @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime?        @map("updated_at") @db.Timestamptz(6)
+
+  websiteRewrites WebsiteRewrite[]
+}
+
+// `website.snippet.filter` (table `website_snippet_filter`).
+model WebsiteSnippetFilter {
+  id             BigInt        @id @default(autoincrement())
+  actionServerId BigInt?       @map("action_server_id")
+  actionServer   ActionServer? @relation(fields: [actionServerId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  fieldNames     String        @map("field_names")
+  filterId       BigInt?       @map("filter_id")
+  filter         SavedFilter?  @relation(fields: [filterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  help           Json?          // translated
+  limit          Int
+  name           Json           // translated
+  websiteId      BigInt?       @map("website_id")
+  website        Website?      @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isPublished    Boolean?      @map("is_published")
+  publishOn      DateTime?     @db.Timestamptz(6) @map("publish_on")
+  publishedDate  DateTime?     @db.Timestamptz(6) @map("published_date")
+  createdAt      DateTime?     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?     @map("updated_at") @db.Timestamptz(6)
+
+  @@index([actionServerId])
+  @@index([filterId])
+  @@index([websiteId])
+  @@index([isPublished])
+}
+
+// `website.track` (table `website_track`).
+model WebsiteTrack {
+  id            BigInt         @id @default(autoincrement())
+  pageId        BigInt?        @map("page_id")
+  page          WebsitePage?   @relation(fields: [pageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  url           String?
+  visitDatetime DateTime       @db.Timestamptz(6) @map("visit_datetime")
+  visitorId     BigInt         @map("visitor_id")
+  visitor       WebsiteVisitor @relation(fields: [visitorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([pageId])
+  @@index([url])
+  @@index([visitorId])
+}
+
+// `website.visitor` (table `website_visitor`).
+model WebsiteVisitor {
+  id                             BigInt                          @id @default(autoincrement())
+  accessToken                    String                          @map("access_token")
+  countryId                      BigInt?                         @map("country_id")
+  country                        Country?                        @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  langId                         BigInt?                         @map("lang_id")
+  lang                           Language?                       @relation(fields: [langId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  lastConnectionDatetime         DateTime?                       @db.Timestamptz(6) @map("last_connection_datetime")
+  partnerId                      BigInt?                         @map("partner_id")
+  partner                        Partner?                        @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  timezone                       String?                          // open selection (extended by selection_add, or values built in code): no CHECK
+  visitCount                     Int?                            @map("visit_count")
+  websiteId                      BigInt?                         @map("website_id")
+  website                        Website?                        @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                      DateTime?                       @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime?                       @map("updated_at") @db.Timestamptz(6)
+
+  websiteTracks                  WebsiteTrack[]
+  crmLeadWebsiteVisitors         CrmLeadWebsiteVisitor[]
+  discussChannelWebsiteLivechats DiscussChannelWebsiteLivechat[]
+
+  @@unique([accessToken], map: "website_visitor__access_token_unique")
+  @@index([countryId])
+  @@index([langId])
+  @@index([partnerId])
+  @@index([websiteId])
+}
+
+// Odoo relation table `res_groups_website_menu_rel` (website_menu_id -> website.menu, res_groups_id -> res.groups).
+model ResGroupsWebsiteMenu {
+  websiteMenuId BigInt      @map("website_menu_id")
+  websiteMenu   WebsiteMenu @relation(fields: [websiteMenuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resGroupsId   BigInt      @map("res_groups_id")
+  resGroups     Role        @relation(fields: [resGroupsId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([websiteMenuId, resGroupsId])
+  @@index([resGroupsId, websiteMenuId])
+}
+
+// Odoo relation table `website_lang_rel` (website_id -> website, lang_id -> res.lang).
+model WebsiteLang {
+  websiteId BigInt   @map("website_id")
+  website   Website  @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  langId    BigInt   @map("lang_id")
+  lang      Language @relation(fields: [langId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([websiteId, langId])
+  @@index([langId, websiteId])
+}

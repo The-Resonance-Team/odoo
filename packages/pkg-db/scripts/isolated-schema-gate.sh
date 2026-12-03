@@ -186,7 +186,7 @@ if ! fixture_bun "$cli" migrate deploy >"$scratch/deploy.log" 2>&1; then
   printf 'Prisma deployment failed on the owned fixture.\n' >&2
   exit 1
 fi
-grep -Fx '137 migrations found in prisma/migrations' "$scratch/deploy.log"
+grep -Fx '156 migrations found in prisma/migrations' "$scratch/deploy.log"
 grep -Fx 'All migrations have been successfully applied.' "$scratch/deploy.log"
 verify_owner || {
   printf 'Fixture ownership changed after deployment.\n' >&2
@@ -195,11 +195,11 @@ verify_owner || {
 ledger=$(dc exec "$cid" psql -X -A -t -v ON_ERROR_STOP=1 \
   -h /var/run/postgresql -p "$port" -U odoo_test -d odoo_test \
   -c 'SELECT count(*) FILTER (WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL)::text || '"'"'|'"'"' || count(*)::text FROM "_prisma_migrations"')
-[[ "$ledger" == '137|137' ]] || {
+[[ "$ledger" == '156|156' ]] || {
   printf 'Unexpected migration ledger.\n' >&2
   exit 1
 }
-printf 'APPLIED_MIGRATIONS 137\n'
+printf 'APPLIED_MIGRATIONS 156\n'
 
 if ! fixture_bun "$cli" migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code >"$scratch/drift.log" 2>&1; then
   printf 'Schema drift check failed on the owned fixture.\n' >&2
@@ -228,11 +228,11 @@ const excluded = [
 ];
 if (!excluded.every((name) => sorted.includes(name))) throw new Error("Owned fixture suite missing from inventory.");
 const files = sorted.filter((name) => !excluded.includes(name));
-if (files.length !== 77) throw new Error("Unexpected schema test inventory.");
+if (files.length !== 79) throw new Error("Unexpected schema test inventory.");
 console.log(files.join("\n"));
 ' >"$scratch/files"
 mapfile -t files <"$scratch/files"
-[[ "${#files[@]}" == 77 ]] || {
+[[ "${#files[@]}" == 79 ]] || {
   printf 'Unexpected test inventory.\n' >&2
   exit 1
 }

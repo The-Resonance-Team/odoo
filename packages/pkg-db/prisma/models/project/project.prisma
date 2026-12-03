@@ -197,6 +197,8 @@ model ProjectTask {
   accountAnalyticLineHrTimesheetTasks       AccountAnalyticLineHrTimesheet[] @relation("AccountAnalyticLineHrTimesheet_taskId")
   projectTaskHrTimesheet                    ProjectTaskHrTimesheet?
 
+  projectTaskWebsiteProject ProjectTaskWebsiteProject?
+
   @@index([isTemplate], where: raw("is_template IS TRUE"), map: "project_task__is_template_idx")
   @@index([companyId])
   @@index([dateDeadline])

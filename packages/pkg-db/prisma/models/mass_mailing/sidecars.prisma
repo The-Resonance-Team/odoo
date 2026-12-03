@@ -1,0 +1,55 @@
+// Sidecar for `mail_blacklist` columns declared by addon `mass_mailing` (ADR 0006).
+model MailBlacklistMassMailing {
+  mailBlacklistId BigInt                     @id @map("mail_blacklist_id")
+  mailBlacklist   MailBlacklist              @relation(fields: [mailBlacklistId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  optOutReasonId  BigInt?                    @map("opt_out_reason_id")
+  optOutReason    MailingSubscriptionOptout? @relation(fields: [optOutReasonId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([optOutReasonId])
+}
+
+// Sidecar for `mail_mail` columns declared by addon `mass_mailing` (ADR 0006).
+model MailMailMassMailing {
+  mailMailId BigInt          @id @map("mail_mail_id")
+  mailMail   MailMail        @relation(fields: [mailMailId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingId  BigInt?         @map("mailing_id")
+  mailing    MailingMailing? @relation(fields: [mailingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([mailingId])
+}
+
+// Sidecar for `utm_campaign` columns declared by addon `mass_mailing` (ADR 0006).
+model UtmCampaignMassMailing {
+  utmCampaignId             BigInt          @id @map("utm_campaign_id")
+  utmCampaign               UtmCampaign     @relation(fields: [utmCampaignId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  abTestingCompleted        Boolean?        @map("ab_testing_completed")
+  abTestingScheduleDatetime DateTime?       @db.Timestamptz(6) @map("ab_testing_schedule_datetime")
+  abTestingWinnerMailingId  BigInt?         @map("ab_testing_winner_mailing_id")
+  abTestingWinnerMailing    MailingMailing? @relation(fields: [abTestingWinnerMailingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  abTestingWinnerSelection  String?         @map("ab_testing_winner_selection") // open selection (extended by selection_add, or values built in code): no CHECK
+
+  @@index([abTestingWinnerMailingId])
+}
+
+// Sidecar for `link_tracker` columns declared by addon `mass_mailing` (ADR 0006).
+model LinkTrackerMassMailing {
+  linkTrackerId BigInt          @id @map("link_tracker_id")
+  linkTracker   LinkTracker     @relation(fields: [linkTrackerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  massMailingId BigInt?         @map("mass_mailing_id")
+  massMailing   MailingMailing? @relation(fields: [massMailingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([massMailingId])
+}
+
+// Sidecar for `link_tracker_click` columns declared by addon `mass_mailing` (ADR 0006).
+model LinkTrackerClickMassMailing {
+  linkTrackerClickId BigInt           @id @map("link_tracker_click_id")
+  linkTrackerClick   LinkTrackerClick @relation(fields: [linkTrackerClickId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingTraceId     BigInt?          @map("mailing_trace_id")
+  mailingTrace       MailingTrace?    @relation(fields: [mailingTraceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  massMailingId      BigInt?          @map("mass_mailing_id")
+  massMailing        MailingMailing?  @relation(fields: [massMailingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([mailingTraceId])
+  @@index([massMailingId])
+}

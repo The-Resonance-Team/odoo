@@ -1,0 +1,232 @@
+// `mailing.contact` (table `mailing_contact`).
+model MailingContact {
+  id                                 BigInt                             @id @default(autoincrement())
+  companyName                        String?                            @map("company_name")
+  countryId                          BigInt?                            @map("country_id")
+  country                            Country?                           @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  email                              String?
+  firstName                          String?                            @map("first_name")
+  lastClickedDatetime                DateTime?                          @db.Timestamptz(6) @map("last_clicked_datetime")
+  lastName                           String?                            @map("last_name")
+  lastOpenedDatetime                 DateTime?                          @db.Timestamptz(6) @map("last_opened_datetime")
+  lastRepliedDatetime                DateTime?                          @db.Timestamptz(6) @map("last_replied_datetime")
+  name                               String?
+  partnerId                          BigInt?                            @map("partner_id")
+  partner                            Partner?                           @relation(fields: [partnerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                          DateTime?                          @map("created_at") @db.Timestamptz(6)
+  updatedAt                          DateTime?                          @map("updated_at") @db.Timestamptz(6)
+
+  mailingSubscriptions               MailingSubscription[]
+  mailingContactResPartnerCategories MailingContactResPartnerCategory[]
+  mailingContactMassMailingSms       MailingContactMassMailingSms?
+
+  @@index([countryId])
+  @@index([partnerId])
+}
+
+// `mailing.filter` (table `mailing_filter`).
+model MailingFilter {
+  id                     BigInt                  @id @default(autoincrement())
+  active                 Boolean?
+  color                  Int?
+  mailingDomain          String                  @map("mailing_domain")
+  mailingModelId         BigInt                  @map("mailing_model_id")
+  mailingModel           ModelMetadata           @relation(fields: [mailingModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                   String
+  createdAt              DateTime?               @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?               @map("updated_at") @db.Timestamptz(6)
+
+  mailMassMailingFilters MailMassMailingFilter[]
+
+  @@index([mailingModelId])
+}
+
+// `mailing.list` (table `mailing_list`).
+model MailingList {
+  id                   BigInt                @id @default(autoincrement())
+  active               Boolean?
+  color                Int?
+  isPublic             Boolean?              @map("is_public")
+  name                 String
+  createdAt            DateTime?             @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime?             @map("updated_at") @db.Timestamptz(6)
+
+  mailingSubscriptions MailingSubscription[]
+  mailMassMailingLists MailMassMailingList[]
+}
+
+// `mailing.mailing` (table `mailing_mailing`).
+model MailingMailing {
+  id                                  BigInt                               @id @default(autoincrement())
+  abTestingEnabled                    Boolean?                             @map("ab_testing_enabled")
+  abTestingPc                         Int?                                 @map("ab_testing_pc")
+  abTestingVersionName                String?                              @map("ab_testing_version_name")
+  active                              Boolean?
+  bodyArch                            String?                              @map("body_arch")
+  bodyHtml                            String?                              @map("body_html")
+  calendarDate                        DateTime?                            @db.Timestamptz(6) @map("calendar_date")
+  campaignId                          BigInt?                              @map("campaign_id")
+  campaign                            UtmCampaign?                         @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color                               Int?
+  emailFrom                           String?                              @map("email_from")
+  isTemplate                          Boolean?                             @map("is_template")
+  keepArchives                        Boolean?                             @map("keep_archives")
+  kpiMailRequired                     Boolean?                             @map("kpi_mail_required")
+  mailServerId                        BigInt?                              @map("mail_server_id")
+  mailServer                          MailServer?                          @relation(fields: [mailServerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mailingDomain                       String?                              @map("mailing_domain")
+  mailingModelId                      BigInt                               @map("mailing_model_id")
+  mailingModel                        ModelMetadata                        @relation(fields: [mailingModelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingType                         String                               @map("mailing_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  mediumId                            BigInt?                              @map("medium_id")
+  medium                              UtmMedium?                           @relation(fields: [mediumId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  preview                             String?
+  replyTo                             String?                              @map("reply_to")
+  replyToMode                         String?                              @map("reply_to_mode") // closed selection, CHECK in the migration
+  scheduleDate                        DateTime?                            @db.Timestamptz(6) @map("schedule_date")
+  scheduleType                        String                               @map("schedule_type") // closed selection, CHECK in the migration
+  sentDate                            DateTime?                            @db.Timestamptz(6) @map("sent_date")
+  sourceId                            BigInt?                              @map("source_id")
+  source                              UtmSource?                           @relation(fields: [sourceId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  state                               String                                // closed selection, CHECK in the migration
+  subject                             String
+  useExclusionList                    Boolean?                             @map("use_exclusion_list")
+  userId                              BigInt?                              @map("user_id")
+  user                                User?                                @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt                           DateTime?                            @map("created_at") @db.Timestamptz(6)
+  updatedAt                           DateTime?                            @map("updated_at") @db.Timestamptz(6)
+
+  mailingTraces                       MailingTrace[]
+  mailMassMailingFilters              MailMassMailingFilter[]
+  mailMassMailingLists                MailMassMailingList[]
+  massMailingIrAttachmentses          MassMailingIrAttachments[]
+  mailMailMassMailings                MailMailMassMailing[]
+  utmCampaignMassMailings             UtmCampaignMassMailing[]
+  mailMessageMailTrackingMassMailings MailMessageMailTrackingMassMailing[]
+  smsSmsMassMailingSmses              SmsSmsMassMailingSms[]
+  linkTrackerMassMailings             LinkTrackerMassMailing[]
+  linkTrackerClickMassMailings        LinkTrackerClickMassMailing[]
+  mailingMailingMarketingCard         MailingMailingMarketingCard?
+  mailingMailingMassMailingSms        MailingMailingMassMailingSms?
+
+  @@index([campaignId])
+  @@index([mailServerId])
+  @@index([mailingModelId])
+  @@index([mediumId])
+  @@index([sourceId])
+  @@index([userId])
+}
+
+// `mailing.subscription` (table `mailing_subscription`).
+model MailingSubscription {
+  id             BigInt                     @id @default(autoincrement())
+  contactId      BigInt                     @map("contact_id")
+  contact        MailingContact             @relation(fields: [contactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  listId         BigInt                     @map("list_id")
+  list           MailingList                @relation(fields: [listId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  optOut         Boolean?                   @map("opt_out")
+  optOutDatetime DateTime?                  @db.Timestamptz(6) @map("opt_out_datetime")
+  optOutReasonId BigInt?                    @map("opt_out_reason_id")
+  optOutReason   MailingSubscriptionOptout? @relation(fields: [optOutReasonId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt      DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([contactId, listId], map: "mailing_subscription__unique_contact_list")
+  @@index([listId])
+  @@index([optOutReasonId])
+}
+
+// `mailing.subscription.optout` (table `mailing_subscription_optout`).
+model MailingSubscriptionOptout {
+  id                        BigInt                     @id @default(autoincrement())
+  isFeedback                Boolean?                   @map("is_feedback")
+  name                      Json?                       // translated
+  sequence                  Int?
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  mailingSubscriptions      MailingSubscription[]
+  mailBlacklistMassMailings MailBlacklistMassMailing[]
+}
+
+// `mailing.trace` (table `mailing_trace`).
+model MailingTrace {
+  id                           BigInt                        @id @default(autoincrement())
+  campaignId                   BigInt?                       @map("campaign_id")
+  campaign                     UtmCampaign?                  @relation(fields: [campaignId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  email                        String?
+  failureReason                String?                       @map("failure_reason")
+  failureType                  String?                       @map("failure_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  isTestTrace                  Boolean?                      @map("is_test_trace")
+  linksClickDatetime           DateTime?                     @db.Timestamptz(6) @map("links_click_datetime")
+  mailMailId                   BigInt?                       @map("mail_mail_id")
+  mailMail                     MailMail?                     @relation(fields: [mailMailId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  mailMailIdInt                Int?                          @map("mail_mail_id_int")
+  massMailingId                BigInt?                       @map("mass_mailing_id")
+  massMailing                  MailingMailing?               @relation(fields: [massMailingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  messageId                    String?                       @map("message_id")
+  model                        String
+  openDatetime                 DateTime?                     @db.Timestamptz(6) @map("open_datetime")
+  replyDatetime                DateTime?                     @db.Timestamptz(6) @map("reply_datetime")
+  resId                        BigInt?                       @map("res_id") // polymorphic id, no FK
+  sentDatetime                 DateTime?                     @db.Timestamptz(6) @map("sent_datetime")
+  traceStatus                  String?                       @map("trace_status") // closed selection, CHECK in the migration
+  traceType                    String                        @map("trace_type") // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt                    DateTime?                     @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  smsTrackerMassMailingSmses   SmsTrackerMassMailingSms[]
+  linkTrackerClickMassMailings LinkTrackerClickMassMailing[]
+  mailingTraceMassMailingSms   MailingTraceMassMailingSms?
+
+  @@index([campaignId])
+  @@index([mailMailId])
+  @@index([mailMailIdInt])
+  @@index([massMailingId])
+  @@index([model])
+  @@index([resId])
+}
+
+// Odoo relation table `mail_mass_mailing_filter_rel` (mailing_mailing_id -> mailing.mailing, mailing_filter_id -> mailing.filter).
+model MailMassMailingFilter {
+  mailingMailingId BigInt         @map("mailing_mailing_id")
+  mailingMailing   MailingMailing @relation(fields: [mailingMailingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingFilterId  BigInt         @map("mailing_filter_id")
+  mailingFilter    MailingFilter  @relation(fields: [mailingFilterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailingMailingId, mailingFilterId])
+  @@index([mailingFilterId, mailingMailingId])
+}
+
+// Odoo relation table `mail_mass_mailing_list_rel` (mailing_list_id -> mailing.list, mailing_mailing_id -> mailing.mailing).
+model MailMassMailingList {
+  mailingListId    BigInt         @map("mailing_list_id")
+  mailingList      MailingList    @relation(fields: [mailingListId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mailingMailingId BigInt         @map("mailing_mailing_id")
+  mailingMailing   MailingMailing @relation(fields: [mailingMailingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailingListId, mailingMailingId])
+  @@index([mailingMailingId, mailingListId])
+}
+
+// Odoo relation table `mailing_contact_res_partner_category_rel` (mailing_contact_id -> mailing.contact, res_partner_category_id -> res.partner.category).
+model MailingContactResPartnerCategory {
+  mailingContactId     BigInt          @map("mailing_contact_id")
+  mailingContact       MailingContact  @relation(fields: [mailingContactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  resPartnerCategoryId BigInt          @map("res_partner_category_id")
+  resPartnerCategory   PartnerCategory @relation(fields: [resPartnerCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([mailingContactId, resPartnerCategoryId])
+  @@index([resPartnerCategoryId, mailingContactId])
+}
+
+// Odoo relation table `mass_mailing_ir_attachments_rel` (mass_mailing_id -> mailing.mailing, attachment_id -> ir.attachment).
+model MassMailingIrAttachments {
+  massMailingId BigInt         @map("mass_mailing_id")
+  massMailing   MailingMailing @relation(fields: [massMailingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  attachmentId  BigInt         @map("attachment_id")
+  attachment    Attachment     @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([massMailingId, attachmentId])
+  @@index([attachmentId, massMailingId])
+}

@@ -1,0 +1,193 @@
+// Sidecar for `digest_digest` columns declared by addon `website` (ADR 0006).
+model DigestDigestWebsite {
+  digestDigestId         BigInt       @id @map("digest_digest_id")
+  digestDigest           DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiWebsiteTrackCount   Boolean?     @map("kpi_website_track_count")
+  kpiWebsiteVisitorCount Boolean?     @map("kpi_website_visitor_count")
+}
+
+// Sidecar for `res_company` columns declared by addon `website` (ADR 0006).
+model CompanyWebsite {
+  companyId BigInt   @id @map("company_id")
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId BigInt?  @map("website_id")
+  website   Website? @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([websiteId])
+}
+
+// Sidecar for `ir_act_server` columns declared by addon `website` (ADR 0006).
+model ActionServerWebsite {
+  actionId         BigInt       @id @map("action_id")
+  action           ActionServer @relation(fields: [actionId], references: [actionId], onDelete: Cascade, onUpdate: NoAction)
+  websitePath      String?      @map("website_path")
+  websitePublished Boolean?     @map("website_published")
+}
+
+// Sidecar for `ir_asset` columns declared by addon `website` (ADR 0006).
+model AssetWebsite {
+  assetId         BigInt        @id @map("asset_id")
+  asset           Asset         @relation(fields: [assetId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  key             String?
+  themeTemplateId BigInt?       @map("theme_template_id")
+  themeTemplate   ThemeIrAsset? @relation(fields: [themeTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteId       BigInt?       @map("website_id")
+  website         Website?      @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([themeTemplateId])
+  @@index([websiteId])
+}
+
+// Sidecar for `ir_attachment` columns declared by addon `website` (ADR 0006).
+model AttachmentWebsite {
+  attachmentId    BigInt             @id @map("attachment_id")
+  attachment      Attachment         @relation(fields: [attachmentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  key             String?
+  themeTemplateId BigInt?            @map("theme_template_id")
+  themeTemplate   ThemeIrAttachment? @relation(fields: [themeTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteId       BigInt?            @map("website_id")
+  website         Website?           @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([themeTemplateId])
+  @@index([websiteId])
+}
+
+// Sidecar for `ir_model` columns declared by addon `website` (ADR 0006).
+model ModelMetadataWebsite {
+  modelMetadataId           BigInt              @id @map("model_metadata_id")
+  modelMetadata             ModelMetadata       @relation(fields: [modelMetadataId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteFormAccess         Boolean?            @map("website_form_access")
+  websiteFormDefaultFieldId BigInt?             @map("website_form_default_field_id")
+  websiteFormDefaultField   ModelFieldMetadata? @relation(fields: [websiteFormDefaultFieldId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteFormKey            String?             @map("website_form_key")
+  websiteFormLabel          Json?               @map("website_form_label") // translated
+
+  @@index([websiteFormDefaultFieldId])
+}
+
+// Sidecar for `ir_model_fields` columns declared by addon `website` (ADR 0006).
+model ModelFieldMetadataWebsite {
+  modelFieldMetadataId   BigInt             @id @map("model_field_metadata_id")
+  modelFieldMetadata     ModelFieldMetadata @relation(fields: [modelFieldMetadataId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteFormBlacklisted Boolean?           @map("website_form_blacklisted")
+
+  @@index([websiteFormBlacklisted])
+}
+
+// Sidecar for `ir_ui_view` columns declared by addon `website` (ADR 0006).
+model ViewWebsite {
+  viewId             BigInt         @id @map("view_id")
+  view               View           @relation(fields: [viewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  themeTemplateId    BigInt?        @map("theme_template_id")
+  themeTemplate      ThemeIrUiView? @relation(fields: [themeTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  track              Boolean?
+  visibility         String          // closed selection, CHECK in the migration
+  visibilityPassword String?        @map("visibility_password")
+  websiteId          BigInt?        @map("website_id")
+  website            Website?       @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([themeTemplateId])
+  @@index([websiteId])
+}
+
+// Sidecar for `res_users` columns declared by addon `website` (ADR 0006).
+model UserWebsite {
+  userId    BigInt   @id @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId BigInt?  @map("website_id")
+  website   Website? @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([websiteId])
+}
+
+// Sidecar for `website` columns declared by addon `website` (ADR 0006).
+model WebsiteWebsite {
+  websiteId                      BigInt       @id @map("website_id")
+  website                        Website      @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  authSignupUninvited            String?      @map("auth_signup_uninvited") // closed selection, CHECK in the migration
+  autoRedirectLang               Boolean?     @map("auto_redirect_lang")
+  blockThirdPartyDomains         Boolean?     @map("block_third_party_domains")
+  cdnActivated                   Boolean?     @map("cdn_activated")
+  cdnFilters                     String?      @map("cdn_filters")
+  cdnUrl                         String?      @map("cdn_url")
+  configuratorDone               Boolean?     @map("configurator_done")
+  cookiePolicyId                 BigInt?      @map("cookie_policy_id")
+  cookiePolicy                   WebsitePage? @relation(fields: [cookiePolicyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  cookiesBar                     Boolean?     @map("cookies_bar")
+  customBlockedThirdPartyDomains String?      @map("custom_blocked_third_party_domains")
+  customCodeFooter               String?      @map("custom_code_footer")
+  customCodeHead                 String?      @map("custom_code_head")
+  defaultLangId                  BigInt       @map("default_lang_id")
+  defaultLang                    Language     @relation(fields: [defaultLangId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  googleAnalyticsKey             String?      @map("google_analytics_key")
+  googleMapsApiKey               String?      @map("google_maps_api_key")
+  googleSearchConsole            String?      @map("google_search_console")
+  hasSocialDefaultImage          Boolean?     @map("has_social_default_image")
+  headerSearchLimit              Int?         @map("header_search_limit")
+  headerSearchOrderBy            String       @map("header_search_order_by")
+  headerSearchType               String       @map("header_search_type")
+  homepageUrl                    String?      @map("homepage_url")
+  llmsTxt                        String?      @map("llms_txt")
+  plausibleSharedKey             String?      @map("plausible_shared_key")
+  plausibleSite                  String?      @map("plausible_site")
+  robotsTxt                      String?      @map("robots_txt")
+  specificUserAccount            Boolean?     @map("specific_user_account")
+  themeId                        BigInt?      @map("theme_id")
+  theme                          Addon?       @relation(fields: [themeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([cookiePolicyId])
+  @@index([defaultLangId])
+  @@index([themeId])
+}
+
+// Sidecar for `event_event` columns declared by addon `website` (ADR 0006).
+model EventEventWebsite {
+  eventEventId           BigInt     @id @map("event_event_id")
+  eventEvent             EventEvent @relation(fields: [eventEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId              BigInt?    @map("website_id")
+  website                Website?   @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  websiteMetaOgImg       String?    @map("website_meta_og_img")
+  websiteMetaTitle       Json?      @map("website_meta_title") // translated
+  websiteMetaDescription Json?      @map("website_meta_description") // translated
+  websiteMetaKeywords    Json?      @map("website_meta_keywords") // translated
+  seoName                Json?      @map("seo_name") // translated
+  coverProperties        String?    @map("cover_properties")
+  headerVisible          Boolean?   @map("header_visible")
+  footerVisible          Boolean?   @map("footer_visible")
+  breadcrumbVisible      Boolean?   @map("breadcrumb_visible")
+  isPublished            Boolean?   @map("is_published")
+  isSeoOptimized         Boolean?   @map("is_seo_optimized")
+  publishOn              DateTime?  @db.Timestamptz(6) @map("publish_on")
+  publishedDate          DateTime?  @db.Timestamptz(6) @map("published_date")
+
+  @@index([websiteId])
+  @@index([isPublished])
+}
+
+// Sidecar for `event_tag` columns declared by addon `website` (ADR 0006).
+model EventTagWebsite {
+  eventTagId    BigInt    @id @map("event_tag_id")
+  eventTag      EventTag  @relation(fields: [eventTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId     BigInt?   @map("website_id")
+  website       Website?  @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isPublished   Boolean?  @map("is_published")
+  publishOn     DateTime? @db.Timestamptz(6) @map("publish_on")
+  publishedDate DateTime? @db.Timestamptz(6) @map("published_date")
+
+  @@index([websiteId])
+  @@index([isPublished])
+}
+
+// Sidecar for `event_tag_category` columns declared by addon `website` (ADR 0006).
+model EventTagCategoryWebsite {
+  eventTagCategoryId BigInt           @id @map("event_tag_category_id")
+  eventTagCategory   EventTagCategory @relation(fields: [eventTagCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteId          BigInt?          @map("website_id")
+  website            Website?         @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isPublished        Boolean?         @map("is_published")
+  publishOn          DateTime?        @db.Timestamptz(6) @map("publish_on")
+  publishedDate      DateTime?        @db.Timestamptz(6) @map("published_date")
+
+  @@index([websiteId])
+  @@index([isPublished])
+}

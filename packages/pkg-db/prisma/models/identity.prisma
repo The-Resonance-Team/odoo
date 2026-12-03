@@ -132,6 +132,15 @@ model User {
   userLunch UserLunch?
   hrEmployeeHrExpenses HrEmployeeHrExpense[]
 
+  eventEvents EventEvent[]
+  eventLeadRules EventLeadRule[]
+  surveySurveys SurveySurvey[]
+  mailingMailings MailingMailing[]
+  cardCampaigns CardCampaign[]
+  resUsersSurveySurveys ResUsersSurveySurvey[]
+  userWebsite UserWebsite?
+  websiteWebsiteCrms WebsiteWebsiteCrm[]
+
   @@index([partnerId])
   @@index([defaultCompanyId])
   @@index([saleTeamId])
@@ -182,6 +191,8 @@ model Role {
 
   posConfigGroupPosManagers PosConfig[] @relation("PosConfig_groupPosManagerId")
   posConfigGroupPosUsers PosConfig[] @relation("PosConfig_groupPosUserId")
+
+  resGroupsWebsiteMenus ResGroupsWebsiteMenu[]
 
   @@index([privilegeId])
 }

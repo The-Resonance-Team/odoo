@@ -17,6 +17,8 @@ model SavedFilter {
 
   users SavedFilterUser[]
 
+  websiteSnippetFilters WebsiteSnippetFilter[]
+
   @@index([actionId])
   @@index([modelName, actionId, embeddedActionId, embeddedParentRecordId], map: "SavedFilter_get_filters_idx")
   @@index([embeddedActionId], where: raw("embedded_action_id IS NOT NULL"), map: "SavedFilter_embedded_action_id_idx")

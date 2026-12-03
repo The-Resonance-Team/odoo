@@ -57,3 +57,4 @@ fails if the client is missing or stale.
 - [Inventory, procurement, manufacturing (slice S5)](schema-inventory-mrp-map.md)
 - [Sales, CRM and point of sale (slice S6)](schema-sales-crm-pos-map.md)
 - [People, projects and operations (slice S7)](schema-people-project-operations-map.md)
+- [Website, marketing and events (slice S8)](schema-website-marketing-events-map.md)

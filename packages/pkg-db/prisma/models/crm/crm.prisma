@@ -76,6 +76,11 @@ model CrmLead {
   crmLeadIapCrm                   CrmLeadIapCrm?
   crmLeadCrmLivechat              CrmLeadCrmLivechat?
 
+  crmLeadEventRegistrations CrmLeadEventRegistration[]
+  crmLeadWebsiteVisitors CrmLeadWebsiteVisitor[]
+  crmLeadEventCrm CrmLeadEventCrm?
+  surveyUserInputSurveyCrms SurveyUserInputSurveyCrm[]
+
   @@index([userId, teamId, type])
   @@index([createdAt, teamId])
   @@index([priority(sort: Desc), id(sort: Desc)], where: raw("active IS TRUE"), map: "crm_lead__default_order_idx")

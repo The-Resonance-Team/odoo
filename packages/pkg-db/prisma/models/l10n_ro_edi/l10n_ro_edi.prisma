@@ -1,0 +1,33 @@
+// `l10n_ro.cpv.code` (table `l10n_ro_cpv_code`).
+model L10nRoCpvCode {
+  id                        BigInt                     @id @default(autoincrement())
+  code                      String
+  name                      String
+  createdAt                 DateTime?                  @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime?                  @map("updated_at") @db.Timestamptz(6)
+
+  productTemplateL10nRoEdis ProductTemplateL10nRoEdi[]
+
+  @@unique([code], map: "l10n_ro_cpv_code__code_uniq")
+  @@map("l10n_ro_cpv_code")
+}
+
+// `l10n_ro_edi.document` (table `l10n_ro_edi_document`).
+model L10nRoEdiDocument {
+  id                              BigInt                           @id @default(autoincrement())
+  datetime                        DateTime                         @db.Timestamptz(6)
+  invoiceId                       BigInt?                          @map("invoice_id")
+  invoice                         AccountMove?                     @relation(fields: [invoiceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  keyCertificate                  String?                          @map("key_certificate")
+  keyDownload                     String?                          @map("key_download")
+  keySignature                    String?                          @map("key_signature")
+  message                         String?
+  state                           String                            // open selection (extended by selection_add, or values built in code): no CHECK
+  createdAt                       DateTime?                        @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime?                        @map("updated_at") @db.Timestamptz(6)
+
+  l10nRoEdiDocumentL10nRoEdiStock L10nRoEdiDocumentL10nRoEdiStock?
+
+  @@index([invoiceId])
+  @@map("l10n_ro_edi_document")
+}

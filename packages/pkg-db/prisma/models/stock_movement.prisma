@@ -110,6 +110,8 @@ model StockPickingType {
   posConfigPosStocks PosConfigPosStock[]
   stockWarehousePosStocks StockWarehousePosStock[]
 
+  stockPickingTypeL10nItStockDdt StockPickingTypeL10nItStockDdt?
+
   @@index([companyId], map: "stock_picking_type__company_id_index")
   @@index([returnPickingTypeId], where: raw("return_picking_type_id IS NOT NULL"), map: "stock_picking_type__return_picking_type_id_index")
   @@index([defaultLocationSrcId])
@@ -182,6 +184,13 @@ model StockPicking {
   stockPickingWebsiteSaleStock StockPickingWebsiteSaleStock?
 
   stockPickingL10nVnEdiViettelStock StockPickingL10nVnEdiViettelStock?
+
+  l10nEsDecaPickingAttachments L10nEsDecaPickingAttachment[]
+  stockPickingL10nGrEdiDeliveryNote StockPickingL10nGrEdiDeliveryNote?
+  stockPickingL10nItStockDdt StockPickingL10nItStockDdt?
+  stockPickingL10nRoEdiStock StockPickingL10nRoEdiStock?
+  l10nGrEdiDocumentL10nGrEdiDeliveryNotes L10nGrEdiDocumentL10nGrEdiDeliveryNote[]
+  l10nRoEdiDocumentL10nRoEdiStocks L10nRoEdiDocumentL10nRoEdiStock[]
 
   @@unique([name, companyId], map: "stock_picking_name_uniq")
   @@index([backorderId], where: raw("backorder_id IS NOT NULL"), map: "stock_picking__backorder_id_index")
@@ -289,6 +298,8 @@ model StockMove {
   stockMoveStockDelivery StockMoveStockDelivery?
 
   stockMoveL10nVnEdiViettelStock StockMoveL10nVnEdiViettelStock?
+
+  stockMoveL10nGrEdiDeliveryNote StockMoveL10nGrEdiDeliveryNote?
 
   @@index([companyId], map: "stock_move__company_id_index")
   @@index([date], map: "stock_move__date_index")

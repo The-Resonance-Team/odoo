@@ -1,0 +1,15 @@
+// Sidecar for `res_company` columns declared by addon `l10n_cz` (ADR 0006).
+model CompanyL10nCz {
+  companyId                          BigInt           @id @map("company_id")
+  company                            Company          @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_cz_economic_activity_code         String?          @map("l10n_cz_economic_activity_code") // closed selection, CHECK in the migration
+  l10n_cz_person_authorized             BigInt?          @map("l10n_cz_person_authorized")
+  l10nCzPersonAuthorizedRel          Partner?         @relation(fields: [l10n_cz_person_authorized], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_cz_relationship_person_authorized String?          @map("l10n_cz_relationship_person_authorized")
+  l10n_cz_tax_office_id                  BigInt?          @map("l10n_cz_tax_office_id")
+  l10nCzTaxOffice                    L10nCzTaxOffice? @relation(fields: [l10n_cz_tax_office_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  tradeRegistry                      String?          @map("trade_registry")
+
+  @@index([l10n_cz_person_authorized])
+  @@index([l10n_cz_tax_office_id])
+}

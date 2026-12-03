@@ -1,0 +1,42 @@
+// Sidecar for `res_company` columns declared by addon `l10n_pl` (ADR 0006).
+model CompanyL10nPl {
+  companyId                BigInt                 @id @map("company_id")
+  company                  Company                @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_reports_tax_office_id BigInt?                @map("l10n_pl_reports_tax_office_id")
+  l10nPlReportsTaxOffice   L10nPlL10nPlTaxOffice? @relation(fields: [l10n_pl_reports_tax_office_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_pl_reports_tax_office_id])
+}
+
+// Sidecar for `account_move` columns declared by addon `l10n_pl` (ADR 0006).
+model AccountMoveL10nPl {
+  accountMoveId         BigInt      @id @map("account_move_id")
+  accountMove           AccountMove @relation(fields: [accountMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_vat_b_mpv_prowizja Boolean?    @map("l10n_pl_vat_b_mpv_prowizja")
+  l10n_pl_vat_b_spv         Boolean?    @map("l10n_pl_vat_b_spv")
+  l10n_pl_vat_b_spv_dostawa  Boolean?    @map("l10n_pl_vat_b_spv_dostawa")
+}
+
+// Sidecar for `res_partner` columns declared by addon `l10n_pl` (ADR 0006).
+model PartnerL10nPl {
+  partnerId               BigInt   @id @map("partner_id")
+  partner                 Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_links_with_customer Boolean? @map("l10n_pl_links_with_customer")
+}
+
+// Sidecar for `product_template` columns declared by addon `l10n_pl` (ADR 0006).
+model ProductTemplateL10nPl {
+  productTemplateId BigInt          @id @map("product_template_id")
+  productTemplate   ProductTemplate @relation(fields: [productTemplateId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_vat_gtu      String?         @map("l10n_pl_vat_gtu") // closed selection, CHECK in the migration
+}
+
+// Sidecar for `account_payment` columns declared by addon `l10n_pl` (ADR 0006).
+model AccountPaymentL10nPl {
+  accountPaymentId     BigInt                         @id @map("account_payment_id")
+  accountPayment       AccountPayment                 @relation(fields: [accountPaymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_pl_verification_id BigInt?                        @map("l10n_pl_verification_id")
+  l10nPlVerification   L10nPlBankAccountVerification? @relation(fields: [l10n_pl_verification_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10n_pl_verification_id])
+}

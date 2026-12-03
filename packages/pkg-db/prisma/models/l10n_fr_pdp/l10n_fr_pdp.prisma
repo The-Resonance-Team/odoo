@@ -1,0 +1,43 @@
+// `l10n.fr.pdp.reports.flow` (table `l10n_fr_pdp_reports_flow`).
+model L10nFrPdpReportsFlow {
+  id                               BigInt                   @id @default(autoincrement())
+  companyId                        BigInt                   @map("company_id")
+  company                          Company                  @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  duePeriodEnd                     DateTime                 @db.Date @map("due_period_end")
+  duePeriodStart                   DateTime                 @db.Date @map("due_period_start")
+  errorMoveMessage                 String?                  @map("error_move_message")
+  initialFlowId                    BigInt?                  @map("initial_flow_id")
+  initialFlow                      L10nFrPdpReportsFlow?    @relation("L10nFrPdpReportsFlow_initialFlowId", fields: [initialFlowId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                             String?
+  operationType                    String                   @map("operation_type") // closed selection, CHECK in the migration
+  pdpFlowId                        String?                  @map("pdp_flow_id")
+  periodEnd                        DateTime                 @db.Date @map("period_end")
+  periodStart                      DateTime                 @db.Date @map("period_start")
+  periodicityCode                  String?                  @map("periodicity_code")
+  reportType                       String                   @map("report_type") // closed selection, CHECK in the migration
+  state                            String                    // open selection (extended by selection_add, or values built in code): no CHECK
+  transportMessage                 String?                  @map("transport_message")
+  transportStatus                  String?                  @map("transport_status")
+  createdAt                        DateTime?                @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                @map("updated_at") @db.Timestamptz(6)
+
+  l10nFrPdpReportsFlowInitialFlows L10nFrPdpReportsFlow[]   @relation("L10nFrPdpReportsFlow_initialFlowId")
+  sentAccountMovePdpFlows          SentAccountMovePdpFlow[]
+  accountMoveL10nFrPdps            AccountMoveL10nFrPdp[]
+
+  @@index([companyId])
+  @@index([initialFlowId])
+  @@map("l10n_fr_pdp_reports_flow")
+}
+
+// Odoo relation table `sent_account_move__pdp_flow` (flow_id -> l10n.fr.pdp.reports.flow, move_id -> account.move).
+model SentAccountMovePdpFlow {
+  flowId BigInt               @map("flow_id")
+  flow   L10nFrPdpReportsFlow @relation(fields: [flowId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  moveId BigInt               @map("move_id")
+  move   AccountMove          @relation(fields: [moveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([flowId, moveId])
+  @@index([moveId, flowId])
+  @@map("sent_account_move__pdp_flow")
+}

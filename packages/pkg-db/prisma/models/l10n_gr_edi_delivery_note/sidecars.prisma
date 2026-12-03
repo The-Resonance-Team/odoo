@@ -1,0 +1,39 @@
+// Sidecar for `stock_move` columns declared by addon `l10n_gr_edi_delivery_note` (ADR 0006).
+model StockMoveL10nGrEdiDeliveryNote {
+  stockMoveId              BigInt    @id @map("stock_move_id")
+  stockMove                StockMove @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_measurement_unit String?   @map("l10n_gr_edi_measurement_unit") // open selection (extended by selection_add, or values built in code): no CHECK
+}
+
+// Sidecar for `stock_picking` columns declared by addon `l10n_gr_edi_delivery_note` (ADR 0006).
+model StockPickingL10nGrEdiDeliveryNote {
+  stockPickingId                 BigInt       @id @map("stock_picking_id")
+  stockPicking                   StockPicking @relation(fields: [stockPickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10n_gr_edi_attachment_id          BigInt?      @map("l10n_gr_edi_attachment_id")
+  l10nGrEdiAttachment            Attachment?  @relation(fields: [l10n_gr_edi_attachment_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10n_gr_edi_delivery_address_city   String?      @map("l10n_gr_edi_delivery_address_city")
+  l10n_gr_edi_delivery_address_number String?      @map("l10n_gr_edi_delivery_address_number")
+  l10n_gr_edi_delivery_address_street String?      @map("l10n_gr_edi_delivery_address_street")
+  l10n_gr_edi_delivery_address_zip    String?      @map("l10n_gr_edi_delivery_address_zip")
+  l10n_gr_edi_loading_address_city    String?      @map("l10n_gr_edi_loading_address_city")
+  l10n_gr_edi_loading_address_number  String?      @map("l10n_gr_edi_loading_address_number")
+  l10n_gr_edi_loading_address_street  String?      @map("l10n_gr_edi_loading_address_street")
+  l10n_gr_edi_loading_address_zip     String?      @map("l10n_gr_edi_loading_address_zip")
+  l10n_gr_edi_mark                  String?      @map("l10n_gr_edi_mark")
+  l10n_gr_edi_move_purpose           String?      @map("l10n_gr_edi_move_purpose") // closed selection, CHECK in the migration
+  l10n_gr_edi_other_move_purpose      String?      @map("l10n_gr_edi_other_move_purpose")
+  l10n_gr_edi_state                 String?      @map("l10n_gr_edi_state") // closed selection, CHECK in the migration
+  l10n_gr_edi_vehicle_number         String?      @map("l10n_gr_edi_vehicle_number")
+
+  @@index([l10n_gr_edi_attachment_id])
+}
+
+// Sidecar for `l10n_gr_edi_document` columns declared by addon `l10n_gr_edi_delivery_note` (ADR 0006).
+model L10nGrEdiDocumentL10nGrEdiDeliveryNote {
+  l10n_gr_edi_document_id BigInt            @id @map("l10n_gr_edi_document_id")
+  l10nGrEdiDocument   L10nGrEdiDocument @relation(fields: [l10n_gr_edi_document_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  pickingId           BigInt?           @map("picking_id")
+  picking             StockPicking?     @relation(fields: [pickingId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([pickingId])
+}

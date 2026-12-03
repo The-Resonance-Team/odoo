@@ -50,8 +50,10 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
   const taxesData: TaxData[] = sortedTaxes.map((tax) => ({
     taxId: tax.id,
     baseAmount: rawBase + extraBase,
-    // `raw_base * self.amount / 100.0`, left to right.
-    taxAmount: floatRound(((rawBase + extraBase) * tax.amount) / 100.0, { precisionRounding }),
+    // `raw_base * self.amount / 100.0`, left to right. The trailing `+ 0` is Odoo's
+    // `tax_rep_data[...] += amounts_to_distribute` (account_tax.py:2490-2510), which turns -0 into +0
+    // in the amount compute_all returns.
+    taxAmount: floatRound(((rawBase + extraBase) * tax.amount) / 100.0, { precisionRounding }) + 0,
   }));
 
   let totalExcluded: number;

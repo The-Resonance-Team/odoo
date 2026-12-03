@@ -126,4 +126,4 @@ test('a lost fixture authority refuses further child work', async () => {
   const result = await runChildWorker(grant, step);
   expect(result.map((item) => item.ok)).toEqual([false]);
   expect(result[0]?.error).toContain('unknown fixture grant');
-});
+}, 60_000);

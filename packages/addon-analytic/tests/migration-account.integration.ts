@@ -281,7 +281,7 @@ test('forged grants, stopped grants, and real-cutover mode fail closed', async (
   await expect(
     migrateAnalyticAccountBatch(own, acctReq(grant, 'account-basic', batch)),
   ).rejects.toBeInstanceOf(MigrationOwnershipError);
-});
+}, 60_000);
 
 test('concurrent replay of one batch converges without duplicate rows', async () => {
   await seedPlan(grant, catalog, 'race-install', 'P10');

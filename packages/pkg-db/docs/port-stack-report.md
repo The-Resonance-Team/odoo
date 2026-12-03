@@ -1,5 +1,7 @@
 # Port stack report: Odoo database layer, slices S1 to S10
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Ten stacked PRs port the missing Odoo tables and columns into `packages/pkg-db`. Nothing is merged. The stack sits on
 `docs/db-design-decisions` (PR #36) on `schema-rewrite` (PR #34) on `docs/canary-rule-exception` (PR #33) on `main`.
 Sources for every number: `sN/counts.md` (local workflow notes, not committed), `decisions.md`, `review.md`, `pr.json`, and the

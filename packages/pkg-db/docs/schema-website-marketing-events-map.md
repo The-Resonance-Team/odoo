@@ -1,5 +1,7 @@
 # Website, marketing and events storage map (slice S8)
 
+> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+
 Slice S8 of the port stack: `link_tracker`, `event`, `mass_mailing`, `survey`, `website`, `event_booth`, `event_crm`,
 `event_product`, `marketing_card` and the small addons that extend them, up to tier 9. It stores data only. It does not
 render pages, send mailings, track clicks, score surveys or sell tickets. A mapped field does not establish import

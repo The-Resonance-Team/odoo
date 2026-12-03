@@ -774,7 +774,7 @@ The earlier scope document reports 2,601 extension declarations (all 670 manifes
 
 ### Tax configuration block
 
-Editable statutory tax configuration (account tax, tax groups, fiscal positions) is blocked by `rule:prisma:no-runtime-statutory-config`; a proposed exception was rejected for lack of `rules:write`. No `account` or `l10n_*` storage is mapped. See [DIFF.md](../../../docs/DIFF.md) "Scope and open decisions".
+Tax configuration (account tax, tax groups, fiscal positions) was blocked at the time of this report by `rule:prisma:no-runtime-statutory-config`. That rule does not apply to this repository ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). No `account` or `l10n_*` storage was mapped by this report. See [DIFF.md](../../../docs/DIFF.md) "Scope and open decisions".
 
 ### Other open items
 
@@ -788,7 +788,7 @@ Editable statutory tax configuration (account tax, tax groups, fiscal positions)
 2. **Prisma 8.** Prisma 7.10.1 is pinned. Evaluate Prisma 8 for native support of identity, `timestamptz`, exclusion constraints, and PG19 syntax before relying on raw SQL migrations. Not evaluated yet.
 3. **Merge approval.** The branch `schema-rewrite` is local, unpushed, and not merged into your checkout. Merge needs your approval.
 4. **Extension strategy** for the 2358 extension declarations (section 5).
-5. **Tax configuration.** Whether to request the exception to `rule:prisma:no-runtime-statutory-config`.
+5. **Tax configuration.** Resolved: the rule does not apply ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)); no exception is requested.
 6. **Planned PG19 syntax.** Whether to adopt `ENFORCED`/`NOT ENFORCED` staging and `ON CONFLICT DO SELECT` once the service layer exists.
 
 ## 7. Rerun

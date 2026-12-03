@@ -1,0 +1,34 @@
+// Sidecar for `digest_digest` columns declared by addon `website_slides` (ADR 0006).
+model DigestDigestWebsiteSlides {
+  digestDigestId             BigInt       @id @map("digest_digest_id")
+  digestDigest               DigestDigest @relation(fields: [digestDigestId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  kpiNbrOfCertifiedAttendees Boolean?     @map("kpi_nbr_of_certified_attendees")
+  kpiNbrOfNewAttendees       Boolean?     @map("kpi_nbr_of_new_attendees")
+}
+
+// Sidecar for `mail_activity` columns declared by addon `website_slides` (ADR 0006).
+model MailActivityWebsiteSlides {
+  mailActivityId   BigInt       @id @map("mail_activity_id")
+  mailActivity     MailActivity @relation(fields: [mailActivityId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  requestPartnerId BigInt?      @map("request_partner_id")
+  requestPartner   Partner?     @relation(fields: [requestPartnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([requestPartnerId])
+}
+
+// Sidecar for `website` columns declared by addon `website_slides` (ADR 0006).
+model WebsiteWebsiteSlides {
+  websiteId                BigInt  @id @map("website_id")
+  website                  Website @relation(fields: [websiteId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  websiteSlideGoogleAppKey String? @map("website_slide_google_app_key") // ciphertext (ADR 0009)
+}
+
+// Sidecar for `website_track` columns declared by addon `website_slides` (ADR 0006).
+model WebsiteTrackWebsiteSlides {
+  websiteTrackId BigInt        @id @map("website_track_id")
+  websiteTrack   WebsiteTrack  @relation(fields: [websiteTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  slideChannelId BigInt?       @map("slide_channel_id")
+  slideChannel   SlideChannel? @relation(fields: [slideChannelId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([slideChannelId])
+}

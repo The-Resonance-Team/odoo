@@ -1,0 +1,119 @@
+// `blog.blog` (table `blog_blog`).
+model BlogBlog {
+  id                     BigInt     @id @default(autoincrement())
+  active                 Boolean?
+  content                Json?       // translated
+  name                   Json        // translated
+  sequence               Int?
+  subtitle               Json?       // translated
+  websiteId              BigInt?    @map("website_id")
+  website                Website?   @relation(fields: [websiteId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  websiteMetaOgImg       String?    @map("website_meta_og_img")
+  websiteMetaTitle       Json?      @map("website_meta_title") // translated
+  websiteMetaDescription Json?      @map("website_meta_description") // translated
+  websiteMetaKeywords    Json?      @map("website_meta_keywords") // translated
+  seoName                Json?      @map("seo_name") // translated
+  coverProperties        String?    @map("cover_properties")
+  isSeoOptimized         Boolean?   @map("is_seo_optimized")
+  createdAt              DateTime?  @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?  @map("updated_at") @db.Timestamptz(6)
+
+  blogPosts              BlogPost[]
+
+  @@index([websiteId])
+  @@map("blog_blog")
+}
+
+// `blog.post` (table `blog_post`).
+model BlogPost {
+  id                           BigInt                    @id @default(autoincrement())
+  active                       Boolean?
+  authorId                     BigInt?                   @map("author_id")
+  author                       Partner?                  @relation(fields: [authorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  authorName                   String?                   @map("author_name")
+  blogId                       BigInt                    @map("blog_id")
+  blog                         BlogBlog                  @relation(fields: [blogId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  content                      Json?                      // translated
+  name                         Json                       // translated
+  recommendedNextPostId        BigInt?                   @map("recommended_next_post_id")
+  recommendedNextPost          BlogPost?                 @relation("BlogPost_recommendedNextPostId", fields: [recommendedNextPostId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  subtitle                     Json?                      // translated
+  teaserManual                 Json?                     @map("teaser_manual") // translated
+  visits                       Int?
+  websiteId                    BigInt?                   @map("website_id")
+  website                      Website?                  @relation(fields: [websiteId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  websiteMetaOgImg             String?                   @map("website_meta_og_img")
+  websiteMetaTitle             Json?                     @map("website_meta_title") // translated
+  websiteMetaDescription       Json?                     @map("website_meta_description") // translated
+  websiteMetaKeywords          Json?                     @map("website_meta_keywords") // translated
+  seoName                      Json?                     @map("seo_name") // translated
+  coverProperties              String?                   @map("cover_properties")
+  headerVisible                Boolean?                  @map("header_visible")
+  footerVisible                Boolean?                  @map("footer_visible")
+  breadcrumbVisible            Boolean?                  @map("breadcrumb_visible")
+  isPublished                  Boolean?                  @map("is_published")
+  isSeoOptimized               Boolean?                  @map("is_seo_optimized")
+  publishOn                    DateTime?                 @db.Timestamptz(6) @map("publish_on")
+  publishedDate                DateTime?                 @db.Timestamptz(6) @map("published_date")
+  createdAt                    DateTime?                 @map("created_at") @db.Timestamptz(6)
+  updatedAt                    DateTime?                 @map("updated_at") @db.Timestamptz(6)
+
+  blogPostRecommendedNextPosts BlogPost[]                @relation("BlogPost_recommendedNextPostId")
+  blogPostBlogTags             BlogPostBlogTag[]
+  websiteTrackWebsiteBlogs     WebsiteTrackWebsiteBlog[]
+
+  @@index([authorId])
+  @@index([blogId])
+  @@index([recommendedNextPostId])
+  @@index([websiteId])
+  @@index([isPublished])
+  @@map("blog_post")
+}
+
+// `blog.tag` (table `blog_tag`).
+model BlogTag {
+  id                     BigInt            @id @default(autoincrement())
+  categoryId             BigInt?           @map("category_id")
+  category               BlogTagCategory?  @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  color                  Int?
+  name                   Json               // translated
+  websiteMetaOgImg       String?           @map("website_meta_og_img")
+  websiteMetaTitle       Json?             @map("website_meta_title") // translated
+  websiteMetaDescription Json?             @map("website_meta_description") // translated
+  websiteMetaKeywords    Json?             @map("website_meta_keywords") // translated
+  seoName                Json?             @map("seo_name") // translated
+  isSeoOptimized         Boolean?          @map("is_seo_optimized")
+  createdAt              DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  blogPostBlogTags       BlogPostBlogTag[]
+
+  @@unique([name], map: "blog_tag__name_uniq")
+  @@index([categoryId])
+  @@map("blog_tag")
+}
+
+// `blog.tag.category` (table `blog_tag_category`).
+model BlogTagCategory {
+  id        BigInt    @id @default(autoincrement())
+  name      Json       // translated
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  blogTags  BlogTag[]
+
+  @@unique([name], map: "blog_tag_category__name_uniq")
+  @@map("blog_tag_category")
+}
+
+// Odoo relation table `blog_post_blog_tag_rel` (blog_tag_id -> blog.tag, blog_post_id -> blog.post).
+model BlogPostBlogTag {
+  blogTagId  BigInt   @map("blog_tag_id")
+  blogTag    BlogTag  @relation(fields: [blogTagId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  blogPostId BigInt   @map("blog_post_id")
+  blogPost   BlogPost @relation(fields: [blogPostId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([blogTagId, blogPostId])
+  @@index([blogPostId, blogTagId])
+  @@map("blog_post_blog_tag_rel")
+}

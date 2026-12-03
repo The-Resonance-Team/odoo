@@ -1,0 +1,52 @@
+// `event.quiz` (table `event_quiz`).
+model EventQuiz {
+  id                               BigInt                            @id @default(autoincrement())
+  eventId                          BigInt?                           @map("event_id")
+  event                            EventEvent?                       @relation(fields: [eventId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  eventTrackId                     BigInt?                           @map("event_track_id")
+  eventTrack                       EventTrack?                       @relation(fields: [eventTrackId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  name                             Json                               // translated
+  repeatable                       Boolean?
+  createdAt                        DateTime?                         @map("created_at") @db.Timestamptz(6)
+  updatedAt                        DateTime?                         @map("updated_at") @db.Timestamptz(6)
+
+  eventQuizQuestions               EventQuizQuestion[]
+  eventTrackWebsiteEventTrackQuizs EventTrackWebsiteEventTrackQuiz[]
+
+  @@index([eventId])
+  @@index([eventTrackId])
+  @@map("event_quiz")
+}
+
+// `event.quiz.answer` (table `event_quiz_answer`).
+model EventQuizAnswer {
+  id            BigInt            @id @default(autoincrement())
+  awardedPoints Int?              @map("awarded_points")
+  comment       Json?              // translated
+  isCorrect     Boolean?          @map("is_correct")
+  questionId    BigInt            @map("question_id")
+  question      EventQuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence      Int?
+  textValue     Json              @map("text_value") // translated
+  createdAt     DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  @@index([questionId])
+  @@map("event_quiz_answer")
+}
+
+// `event.quiz.question` (table `event_quiz_question`).
+model EventQuizQuestion {
+  id               BigInt            @id @default(autoincrement())
+  name             Json               // translated
+  quizId           BigInt            @map("quiz_id")
+  quiz             EventQuiz         @relation(fields: [quizId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sequence         Int?
+  createdAt        DateTime?         @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime?         @map("updated_at") @db.Timestamptz(6)
+
+  eventQuizAnswers EventQuizAnswer[]
+
+  @@index([quizId])
+  @@map("event_quiz_question")
+}

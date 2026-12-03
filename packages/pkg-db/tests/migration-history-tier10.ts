@@ -61,6 +61,8 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_purchase_stock__purchase_receipts', // S14
   't10_sale__sales_orders', // S15
   't10_sale__trigram_indexes', // S15
+  't10_website_blog__blog', // S20
+  't10_website_event__events', // S20
   't10_website_hr_recruitment__sidecars', // S19
   't10_website_payment__sidecars', // S19
   't10_website_profile__sidecars', // S19
@@ -82,6 +84,14 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_sale_stock__stock_sidecars', // S15
   't11_stock_landed_costs__landed_costs', // S14
   't11_website_crm_iap_reveal__reveal', // S19
+  't11_website_event_booth__sidecars', // S20
+  't11_website_event_exhibitor__sponsors', // S20
+  't11_website_event_track__tracks', // S20
+  't11_website_forum__forum', // S20
+  't11_website_slides__slides', // S20
+  't11_website_slides__z_secret_ciphertext', // S20
+  't12_event_sale__sidecars', // S20
+  't12_hr_skills_slides__sidecars', // S20
   't12_mass_mailing_sale_sms__sms_sidecars', // S15
   't12_mrp_landed_costs__production_links', // S14
   't12_mrp_subcontracting_purchase__production_sidecar', // S14
@@ -98,18 +108,26 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_sale_pdf_quote_builder__quote_builder', // S15
   't12_sale_service__service_sidecars', // S15
   't12_stock_delivery__shipping_routes', // S16
+  't12_website_event_booth_exhibitor__sidecars', // S20
+  't12_website_event_track_live__sidecars', // S20
+  't12_website_event_track_quiz__quizzes', // S20
   't12_website_sale__commerce', // S19
   't12_website_sale__trigram_indexes', // S19
+  't12_website_slides_forum__sidecars', // S20
+  't12_website_slides_survey__surveys', // S20
+  't13_event_booth_sale__booth_sales', // S20
   't13_sale_expense_margin__expense_margin_sidecars', // S15
   't13_sale_project__project_sidecars', // S15
   't13_website_crm_partner_assign__partner_assign', // S19
   't13_website_sale_loyalty__sidecars', // S19
   't13_website_sale_mass_mailing__sidecars', // S19
   't13_website_sale_project__sidecars', // S19
+  't13_website_sale_slides__sidecars', // S20
   't13_website_sale_stock__sidecars', // S19
   't14_crm_sale_project__crm_project_sidecars', // S15
   't14_mrp_subcontracting_dropshipping__dropshipping_sidecars', // S14
   't14_sale_timesheet__timesheet_billing', // S17
   't14_website_customer__partner_tags', // S19
   't14_website_sale_collect__sidecars', // S19
+  't15_website_event_booth_sale_exhibitor__sidecars', // S20
 ] as const;

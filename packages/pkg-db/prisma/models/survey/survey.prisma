@@ -139,6 +139,8 @@ model SurveySurvey {
   surveySurveyHrSkillsSurvey SurveySurveyHrSkillsSurvey?
   hrResumeLineHrSkillsSurveys HrResumeLineHrSkillsSurvey[]
 
+  slideSlideWebsiteSlidesSurveys SlideSlideWebsiteSlidesSurvey[]
+
   @@unique([accessToken], map: "survey_survey__access_token_unique")
   @@unique([sessionCode], map: "survey_survey__session_code_unique")
   @@unique([certificationBadgeId], map: "survey_survey__badge_uniq")
@@ -180,6 +182,8 @@ model SurveyUserInput {
   surveyUserInputSurveyCrm       SurveyUserInputSurveyCrm?
 
   surveyUserInputHrRecruitmentSurvey SurveyUserInputHrRecruitmentSurvey?
+
+  surveyUserInputWebsiteSlidesSurvey SurveyUserInputWebsiteSlidesSurvey?
 
   @@unique([accessToken], map: "survey_user_input__unique_token")
   @@index([langId])

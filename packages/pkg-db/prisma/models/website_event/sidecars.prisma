@@ -1,0 +1,46 @@
+// Sidecar for `event_registration` columns declared by addon `website_event` (ADR 0006).
+model EventRegistrationWebsiteEvent {
+  eventRegistrationId BigInt            @id @map("event_registration_id")
+  eventRegistration   EventRegistration @relation(fields: [eventRegistrationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  visitorId           BigInt?           @map("visitor_id")
+  visitor             WebsiteVisitor?   @relation(fields: [visitorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([visitorId])
+}
+
+// Sidecar for `website_track` columns declared by addon `website_event` (ADR 0006).
+model WebsiteTrackWebsiteEvent {
+  websiteTrackId BigInt       @id @map("website_track_id")
+  websiteTrack   WebsiteTrack @relation(fields: [websiteTrackId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  eventId        BigInt?      @map("event_id")
+  event          EventEvent?  @relation(fields: [eventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([eventId])
+}
+
+// Sidecar for `event_event` columns declared by addon `website_event` (ADR 0006).
+model EventEventWebsiteEvent {
+  eventEventId      BigInt       @id @map("event_event_id")
+  eventEvent        EventEvent   @relation(fields: [eventEventId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  communityMenu     Boolean?     @map("community_menu")
+  introductionMenu  Boolean?     @map("introduction_menu")
+  isPublished       Boolean?     @map("is_published")
+  menuId            BigInt?      @map("menu_id")
+  menu              WebsiteMenu? @relation(fields: [menuId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  publishOn         DateTime?    @db.Timestamptz(6) @map("publish_on")
+  registerMenu      Boolean?     @map("register_menu")
+  subtitle          Json?         // translated
+  websiteMenu       Boolean?     @map("website_menu")
+  websiteVisibility String       @map("website_visibility") // closed selection, CHECK in the migration
+
+  @@index([isPublished])
+  @@index([menuId])
+}
+
+// Sidecar for `event_type` columns declared by addon `website_event` (ADR 0006).
+model EventTypeWebsiteEvent {
+  eventTypeId   BigInt    @id @map("event_type_id")
+  eventType     EventType @relation(fields: [eventTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  communityMenu Boolean?  @map("community_menu")
+  websiteMenu   Boolean?  @map("website_menu")
+}

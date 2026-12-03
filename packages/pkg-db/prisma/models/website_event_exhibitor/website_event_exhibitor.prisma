@@ -1,0 +1,50 @@
+// `event.sponsor` (table `event_sponsor`).
+model EventSponsor {
+  id                                    BigInt                                 @id @default(autoincrement())
+  active                                Boolean?
+  email                                 String?
+  eventId                               BigInt                                 @map("event_id")
+  event                                 EventEvent                             @relation(fields: [eventId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  exhibitorType                         String?                                @map("exhibitor_type") // closed selection, CHECK in the migration
+  hourFrom                              Float?                                 @map("hour_from")
+  hourTo                                Float?                                 @map("hour_to")
+  name                                  String?
+  partnerId                             BigInt                                 @map("partner_id")
+  partner                               Partner                                @relation(fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  phone                                 String?
+  sequence                              Int?
+  showOnTicket                          Boolean?                               @map("show_on_ticket")
+  sponsorTypeId                         BigInt                                 @map("sponsor_type_id")
+  sponsorType                           EventSponsorType                       @relation(fields: [sponsorTypeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  subtitle                              String?
+  url                                   String?
+  websiteDescription                    Json?                                  @map("website_description") // translated
+  isPublished                           Boolean?                               @map("is_published")
+  publishOn                             DateTime?                              @db.Timestamptz(6) @map("publish_on")
+  publishedDate                         DateTime?                              @db.Timestamptz(6) @map("published_date")
+  createdAt                             DateTime?                              @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime?                              @map("updated_at") @db.Timestamptz(6)
+
+  eventBoothWebsiteEventBoothExhibitors EventBoothWebsiteEventBoothExhibitor[]
+
+  @@index([eventId])
+  @@index([partnerId])
+  @@index([sponsorTypeId])
+  @@index([isPublished])
+  @@map("event_sponsor")
+}
+
+// `event.sponsor.type` (table `event_sponsor_type`).
+model EventSponsorType {
+  id                                            BigInt                                         @id @default(autoincrement())
+  displayRibbonStyle                            String?                                        @map("display_ribbon_style") // closed selection, CHECK in the migration
+  name                                          Json                                            // translated
+  sequence                                      Int?
+  createdAt                                     DateTime?                                      @map("created_at") @db.Timestamptz(6)
+  updatedAt                                     DateTime?                                      @map("updated_at") @db.Timestamptz(6)
+
+  eventSponsors                                 EventSponsor[]
+  eventBoothCategoryWebsiteEventBoothExhibitors EventBoothCategoryWebsiteEventBoothExhibitor[]
+
+  @@map("event_sponsor_type")
+}

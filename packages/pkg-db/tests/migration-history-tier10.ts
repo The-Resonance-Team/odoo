@@ -12,6 +12,44 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_hr_skills_survey__survey_sidecars', // S17
   't10_mrp_account__wip_analytic', // S14
   't10_mrp_subcontracting__subcontracting', // S14
+  't10_pos_adyen__sidecars', // S18
+  't10_pos_adyen__z_secret_ciphertext', // S18
+  't10_pos_bancontact_pay__sidecars', // S18
+  't10_pos_bancontact_pay__z_secret_ciphertext', // S18
+  't10_pos_cashdro__sidecars', // S18
+  't10_pos_cashdro__z_secret_ciphertext', // S18
+  't10_pos_cashmatic__sidecars', // S18
+  't10_pos_cashmatic__z_secret_ciphertext', // S18
+  't10_pos_discount__sidecars', // S18
+  't10_pos_dpopay__sidecars', // S18
+  't10_pos_dpopay__z_secret_ciphertext', // S18
+  't10_pos_event__sidecars', // S18
+  't10_pos_glory_cash__sidecars', // S18
+  't10_pos_glory_cash__z_secret_ciphertext', // S18
+  't10_pos_hr__employees', // S18
+  't10_pos_loyalty__loyalty_config', // S18
+  't10_pos_mercado_pago__sidecars', // S18
+  't10_pos_mercado_pago__z_secret_ciphertext', // S18
+  't10_pos_mollie__sidecars', // S18
+  't10_pos_online_payment__online_payment', // S18
+  't10_pos_pine_labs__sidecars', // S18
+  't10_pos_pine_labs__z_secret_ciphertext', // S18
+  't10_pos_qfpay__sidecars', // S18
+  't10_pos_qfpay__z_secret_ciphertext', // S18
+  't10_pos_razorpay__sidecars', // S18
+  't10_pos_razorpay__z_secret_ciphertext', // S18
+  't10_pos_restaurant__restaurant', // S18
+  't10_pos_safaricom__mpesa', // S18
+  't10_pos_safaricom__z_secret_ciphertext', // S18
+  't10_pos_sms__sidecars', // S18
+  't10_pos_stock__stock', // S18
+  't10_pos_stripe__sidecars', // S18
+  't10_pos_sumup__sidecars', // S18
+  't10_pos_sumup__z_secret_ciphertext', // S18
+  't10_pos_viva_com__sidecars', // S18
+  't10_pos_viva_com__z_secret_ciphertext', // S18
+  't10_pos_worldline__sidecars', // S18
+  't10_pos_worldline__z_secret_ciphertext', // S18
   't10_project_mrp__project_sidecars', // S14
   't10_project_purchase__order_sidecar', // S14
   't10_project_stock_account__picking_type_sidecar', // S14
@@ -25,6 +63,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't11_hr_presence__presence_sidecars', // S17
   't11_mass_mailing_sale__mailing_sidecars', // S15
   't11_partnership__partner_grades', // S15
+  't11_pos_self_order__self_order', // S18
   't11_project_timesheet_holidays__timesheet_sidecars', // S17
   't11_purchase_mrp__bom_line_sidecar', // S14
   't11_purchase_requisition_stock__requisition_sidecars', // S14
@@ -39,6 +78,9 @@ export const MIGRATIONS_TIER_10_UP = [
   't12_mass_mailing_sale_sms__sms_sidecars', // S15
   't12_mrp_landed_costs__production_links', // S14
   't12_mrp_subcontracting_purchase__production_sidecar', // S14
+  't12_pos_online_payment_self_order__sidecars', // S18
+  't12_pos_sale__sidecars', // S18
+  't12_pos_self_order_sms__sidecars', // S18
   't12_repair__repair_orders', // S16
   't12_repair__trigram_indexes', // S16
   't12_sale_expense__expense_sidecars', // S15

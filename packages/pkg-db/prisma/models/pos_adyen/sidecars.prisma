@@ -1,0 +1,17 @@
+// Sidecar for `pos_config` columns declared by addon `pos_adyen` (ADR 0006).
+model PosConfigPosAdyen {
+  posConfigId            BigInt    @id @map("pos_config_id")
+  posConfig              PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  adyenAskCustomerForTip Boolean?  @map("adyen_ask_customer_for_tip")
+}
+
+// Sidecar for `pos_payment_method` columns declared by addon `pos_adyen` (ADR 0006).
+model PosPaymentMethodPosAdyen {
+  posPaymentMethodId      BigInt           @id @map("pos_payment_method_id")
+  posPaymentMethod        PosPaymentMethod @relation(fields: [posPaymentMethodId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  adyenApiKey             String?          @map("adyen_api_key") // ciphertext (ADR 0009)
+  adyenLatestResponse     String?          @map("adyen_latest_response")
+  adyenMerchantAccount    String?          @map("adyen_merchant_account")
+  adyenTerminalIdentifier String?          @map("adyen_terminal_identifier")
+  adyenTestMode           Boolean?         @map("adyen_test_mode")
+}

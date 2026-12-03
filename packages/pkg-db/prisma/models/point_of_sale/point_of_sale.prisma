@@ -29,6 +29,8 @@ model PosCategory {
   posCategoryProductTemplates PosCategoryProductTemplate[]
   printerCategories           PrinterCategory[]
 
+  posCategoryPosRestaurant PosCategoryPosRestaurant?
+
   @@index([parentId])
 }
 
@@ -143,6 +145,25 @@ model PosConfig {
   posConfigTrustLinkIsTrustedRels               PosConfigTrustLink[]                           @relation("PosConfigTrustLink_isTrusted")
   posPaymentMethodConfigFastValidationRelations PosPaymentMethodConfigFastValidationRelation[]
 
+  posConfigRestaurantFloors PosConfigRestaurantFloor[]
+  irAttachmentPosConfigs IrAttachmentPosConfig[]
+  posConfigPosSelfOrderCustomLinks PosConfigPosSelfOrderCustomLink[]
+  posConfigResLangs PosConfigResLang[]
+  posSelfOrderBackgroundRelses PosSelfOrderBackgroundRels[]
+  posHrCashierEmployeeHrEmployees PosHrCashierEmployeeHrEmployee[]
+  posHrManagerEmployeeHrEmployees PosHrManagerEmployeeHrEmployee[]
+  posHrRestrictiveEmployeeHrEmployees PosHrRestrictiveEmployeeHrEmployee[]
+  posHrSupervisedEmployeeHrEmployees PosHrSupervisedEmployeeHrEmployee[]
+  loyaltyProgramPosConfigs LoyaltyProgramPosConfig[]
+  posConfigPosRestaurant PosConfigPosRestaurant?
+  posConfigPosSale PosConfigPosSale?
+  posConfigPosSelfOrder PosConfigPosSelfOrder?
+  posConfigPosDiscount PosConfigPosDiscount?
+  posConfigPosAdyen PosConfigPosAdyen?
+  posConfigPosStock PosConfigPosStock?
+  posConfigPosOnlinePaymentSelfOrder PosConfigPosOnlinePaymentSelfOrder?
+  posConfigPosSms PosConfigPosSms?
+
   @@index([closingJournalId])
   @@index([companyId])
   @@index([currencyId])
@@ -234,6 +255,21 @@ model PosOrder {
   posPrepOrders           PosPrepOrder[]
   accountMovePointOfSales AccountMovePointOfSale[]
 
+  restaurantOrderCourses RestaurantOrderCourse[]
+  stockReferencePosOrders StockReferencePosOrder[]
+  posOrderPosRestaurant PosOrderPosRestaurant?
+  posOrderPosSale PosOrderPosSale?
+  posOrderPosSelfOrder PosOrderPosSelfOrder?
+  posOrderPosHr PosOrderPosHr?
+  posOrderPosLoyalty PosOrderPosLoyalty?
+  posOrderPosStock PosOrderPosStock?
+  posOrderPosOnlinePayment PosOrderPosOnlinePayment?
+  posOrderPosOnlinePaymentSelfOrder PosOrderPosOnlinePaymentSelfOrder?
+  loyaltyCardPosLoyalties LoyaltyCardPosLoyalty[]
+  stockPickingPosStocks StockPickingPosStock[]
+  accountPaymentPosOnlinePayments AccountPaymentPosOnlinePayment[]
+  paymentTransactionPosOnlinePayments PaymentTransactionPosOnlinePayment[]
+
   @@unique([uuid], map: "pos_order__unique_uuid")
   @@index([accountMove])
   @@index([companyId])
@@ -292,6 +328,14 @@ model PosOrderLine {
   accountMoveLinePointOfSales                AccountMoveLinePointOfSale[]
   productAttributeCustomValuePointOfSales    ProductAttributeCustomValuePointOfSale[]
 
+  posPackOperationLots PosPackOperationLot[]
+  posOrderLinePosRestaurant PosOrderLinePosRestaurant?
+  posOrderLinePosSale PosOrderLinePosSale?
+  posOrderLinePosSelfOrder PosOrderLinePosSelfOrder?
+  posOrderLinePosEvent PosOrderLinePosEvent?
+  posOrderLinePosLoyalty PosOrderLinePosLoyalty?
+  eventRegistrationPosEvents EventRegistrationPosEvent[]
+
   @@unique([uuid], map: "pos_order_line__unique_uuid")
   @@index([comboItemId])
   @@index([comboParentId])
@@ -338,6 +382,15 @@ model PosPayment {
   createdAt                DateTime?        @map("created_at") @db.Timestamptz(6)
   updatedAt                DateTime?        @map("updated_at") @db.Timestamptz(6)
 
+  posPaymentPosBancontactPay PosPaymentPosBancontactPay?
+  posPaymentPosDpopay PosPaymentPosDpopay?
+  posPaymentPosHr PosPaymentPosHr?
+  posPaymentPosOnlinePayment PosPaymentPosOnlinePayment?
+  posPaymentPosPineLabs PosPaymentPosPineLabs?
+  posPaymentPosRazorpay PosPaymentPosRazorpay?
+  posPaymentPosSafaricom PosPaymentPosSafaricom?
+  posPaymentPosVivaCom PosPaymentPosVivaCom?
+
   @@unique([uuid], map: "pos_payment__unique_uuid")
   @@index([accountMoveId])
   @@index([companyId])
@@ -375,6 +428,25 @@ model PosPaymentMethod {
   posPaymentMethodConfigFastValidationRelations PosPaymentMethodConfigFastValidationRelation[]
   posPaymentMethodResCurrencies                 PosPaymentMethodResCurrency[]
   accountPaymentPointOfSales                    AccountPaymentPointOfSale[]
+
+  paymentProviderPosPaymentMethods PaymentProviderPosPaymentMethod[]
+  posConfigPosOnlinePaymentSelfOrders PosConfigPosOnlinePaymentSelfOrder[]
+  posPaymentMethodPosAdyen PosPaymentMethodPosAdyen?
+  posPaymentMethodPosBancontactPay PosPaymentMethodPosBancontactPay?
+  posPaymentMethodPosCashdro PosPaymentMethodPosCashdro?
+  posPaymentMethodPosCashmatic PosPaymentMethodPosCashmatic?
+  posPaymentMethodPosDpopay PosPaymentMethodPosDpopay?
+  posPaymentMethodPosGloryCash PosPaymentMethodPosGloryCash?
+  posPaymentMethodPosMercadoPago PosPaymentMethodPosMercadoPago?
+  posPaymentMethodPosMollie PosPaymentMethodPosMollie?
+  posPaymentMethodPosPineLabs PosPaymentMethodPosPineLabs?
+  posPaymentMethodPosQfpay PosPaymentMethodPosQfpay?
+  posPaymentMethodPosRazorpay PosPaymentMethodPosRazorpay?
+  posPaymentMethodPosSafaricom PosPaymentMethodPosSafaricom?
+  posPaymentMethodPosStripe PosPaymentMethodPosStripe?
+  posPaymentMethodPosSumup PosPaymentMethodPosSumup?
+  posPaymentMethodPosVivaCom PosPaymentMethodPosVivaCom?
+  posPaymentMethodPosWorldline PosPaymentMethodPosWorldline?
 
   @@index([accountBankStatementId])
   @@index([companyId])
@@ -450,6 +522,10 @@ model PosPreset {
   posOrders           PosOrder[]
   posConfigPosPresets PosConfigPosPreset[]
 
+  posPresetPosRestaurant PosPresetPosRestaurant?
+  posPresetPosSelfOrder PosPresetPosSelfOrder?
+  posPresetPosSelfOrderSms PosPresetPosSelfOrderSms?
+
   @@index([pricelistId])
   @@index([resourceCalendarId])
   @@index([serviceFeeProductId])
@@ -501,6 +577,11 @@ model PosSession {
   accountMovePointOfSalePosSessionSaleses     AccountMovePointOfSale[]              @relation("AccountMovePointOfSale_posSessionSalesId")
   accountBankStatementLinePointOfSales        AccountBankStatementLinePointOfSale[]
   accountPaymentPointOfSales                  AccountPaymentPointOfSale[]
+
+  hrEmployeePosSessions HrEmployeePosSession[]
+  posSessionPosHr PosSessionPosHr?
+  posSessionPosStock PosSessionPosStock?
+  stockPickingPosStocks StockPickingPosStock[]
 
   @@index([bankStatementId])
   @@index([configId])

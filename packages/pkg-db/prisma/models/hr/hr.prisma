@@ -173,6 +173,16 @@ model HrEmployee {
   hrEmployeeHrHolidays HrEmployeeHrHolidays?
   hrEmployeeHrPresence HrEmployeeHrPresence?
 
+  hrEmployeePosSessions HrEmployeePosSession[]
+  posHrCashierEmployeeHrEmployees PosHrCashierEmployeeHrEmployee[]
+  posHrManagerEmployeeHrEmployees PosHrManagerEmployeeHrEmployee[]
+  posHrRestrictiveEmployeeHrEmployees PosHrRestrictiveEmployeeHrEmployee[]
+  posHrSupervisedEmployeeHrEmployees PosHrSupervisedEmployeeHrEmployee[]
+  posOrderPosHrs PosOrderPosHr[]
+  posPaymentPosHrs PosPaymentPosHr[]
+  accountBankStatementLinePosHrs AccountBankStatementLinePosHr[]
+  posSessionPosHrs PosSessionPosHr[]
+
   @@unique([barcode], map: "hr_employee__barcode_uniq")
   @@unique([userId, companyId], map: "hr_employee__user_uniq")
   @@index([coachId])

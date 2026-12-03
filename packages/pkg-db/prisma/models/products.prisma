@@ -168,6 +168,8 @@ model ProductTemplate {
 
   productTemplateSaleTimesheet ProductTemplateSaleTimesheet?
 
+  productTemplatePosSelfOrder ProductTemplatePosSelfOrder?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -264,6 +266,11 @@ model ProductVariant {
 
   accountAnalyticLineSaleTimesheets AccountAnalyticLineSaleTimesheet[]
   projectProjectSaleTimesheets ProjectProjectSaleTimesheet[]
+
+  posConfigPosSaleDefaultProducts PosConfigPosSale[] @relation("PosConfigPosSale_defaultProductId")
+  posConfigPosSaleDownPaymentProducts PosConfigPosSale[] @relation("PosConfigPosSale_downPaymentProductId")
+  posConfigPosDiscounts PosConfigPosDiscount[]
+  posPresetPosSelfOrders PosPresetPosSelfOrder[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

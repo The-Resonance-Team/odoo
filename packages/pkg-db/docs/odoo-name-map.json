@@ -21102,6 +21102,1173 @@
         "applicant_id": "applicant_id"
       },
       "columns": ["applicant_id", "survey_user_input_id"]
+    },
+    "account_bank_statement_line@pos_hr": {
+      "prismaModel": "AccountBankStatementLinePosHr",
+      "prismaFile": "pos_hr/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "account_bank_statement_line",
+      "fields": {
+        "employee_id": "employee_id"
+      },
+      "columns": ["account_bank_statement_line_id", "employee_id"]
+    },
+    "account_payment@pos_online_payment": {
+      "prismaModel": "AccountPaymentPosOnlinePayment",
+      "prismaFile": "pos_online_payment/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "account_payment",
+      "fields": {
+        "pos_order_id": "pos_order_id"
+      },
+      "columns": ["account_payment_id", "pos_order_id"]
+    },
+    "event_registration@pos_event": {
+      "prismaModel": "EventRegistrationPosEvent",
+      "prismaFile": "pos_event/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "event_registration",
+      "fields": {
+        "pos_order_line_id": "pos_order_line_id",
+        "uuid": "uuid"
+      },
+      "columns": ["event_registration_id", "pos_order_line_id", "uuid"]
+    },
+    "event_registration_answer@pos_event": {
+      "prismaModel": "EventRegistrationAnswerPosEvent",
+      "prismaFile": "pos_event/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "event_registration_answer",
+      "fields": {
+        "uuid": "uuid"
+      },
+      "columns": ["event_registration_answer_id", "uuid"]
+    },
+    "hr_employee_pos_session_rel": {
+      "prismaModel": "HrEmployeePosSession",
+      "table": "hr_employee_pos_session_rel",
+      "prismaFile": "pos_hr/pos_hr.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["hr_employee_id", "pos_session_id"]
+    },
+    "ir_attachment_pos_config_rel": {
+      "prismaModel": "IrAttachmentPosConfig",
+      "table": "ir_attachment_pos_config_rel",
+      "prismaFile": "pos_self_order/pos_self_order.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["ir_attachment_id", "pos_config_id"]
+    },
+    "loyalty_card@pos_loyalty": {
+      "prismaModel": "LoyaltyCardPosLoyalty",
+      "prismaFile": "pos_loyalty/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "loyalty_card",
+      "fields": {
+        "source_pos_order_id": "source_pos_order_id"
+      },
+      "columns": ["loyalty_card_id", "source_pos_order_id"]
+    },
+    "loyalty_mail@pos_loyalty": {
+      "prismaModel": "LoyaltyMailPosLoyalty",
+      "prismaFile": "pos_loyalty/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "loyalty_mail",
+      "fields": {
+        "pos_report_print_id": "pos_report_print_id"
+      },
+      "columns": ["loyalty_mail_id", "pos_report_print_id"]
+    },
+    "loyalty_program@pos_loyalty": {
+      "prismaModel": "LoyaltyProgramPosLoyalty",
+      "prismaFile": "pos_loyalty/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "loyalty_program",
+      "fields": {
+        "pos_ok": "pos_ok"
+      },
+      "columns": ["loyalty_program_id", "pos_ok"]
+    },
+    "loyalty_program_pos_config_rel": {
+      "prismaModel": "LoyaltyProgramPosConfig",
+      "table": "loyalty_program_pos_config_rel",
+      "prismaFile": "pos_loyalty/pos_loyalty.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["loyalty_program_id", "pos_config_id"]
+    },
+    "loyalty_rule@pos_loyalty": {
+      "prismaModel": "LoyaltyRulePosLoyalty",
+      "prismaFile": "pos_loyalty/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "loyalty_rule",
+      "fields": {
+        "promo_barcode": "promo_barcode"
+      },
+      "columns": ["loyalty_rule_id", "promo_barcode"]
+    },
+    "payment_provider_pos_payment_method_rel": {
+      "prismaModel": "PaymentProviderPosPaymentMethod",
+      "table": "payment_provider_pos_payment_method_rel",
+      "prismaFile": "pos_online_payment/pos_online_payment.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["payment_provider_id", "pos_payment_method_id"]
+    },
+    "payment_transaction@pos_online_payment": {
+      "prismaModel": "PaymentTransactionPosOnlinePayment",
+      "prismaFile": "pos_online_payment/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "payment_transaction",
+      "fields": {
+        "pos_order_id": "pos_order_id"
+      },
+      "columns": ["payment_transaction_id", "pos_order_id"]
+    },
+    "pos.course": {
+      "prismaModel": "PosCourse",
+      "table": "pos_course",
+      "prismaFile": "pos_restaurant/pos_restaurant.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": ["created_at", "id", "name", "sequence", "updated_at"]
+    },
+    "pos.pack.operation.lot": {
+      "prismaModel": "PosPackOperationLot",
+      "table": "pos_pack_operation_lot",
+      "prismaFile": "pos_stock/pos_stock.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "lot_name": "lot_name",
+        "pos_order_line_id": "pos_order_line_id"
+      },
+      "columns": ["created_at", "id", "lot_name", "pos_order_line_id", "updated_at"]
+    },
+    "pos_category@pos_restaurant": {
+      "prismaModel": "PosCategoryPosRestaurant",
+      "prismaFile": "pos_restaurant/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_category",
+      "fields": {
+        "course_id": "course_id"
+      },
+      "columns": ["course_id", "pos_category_id"]
+    },
+    "pos_config@pos_adyen": {
+      "prismaModel": "PosConfigPosAdyen",
+      "prismaFile": "pos_adyen/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "adyen_ask_customer_for_tip": "adyen_ask_customer_for_tip"
+      },
+      "columns": ["adyen_ask_customer_for_tip", "pos_config_id"]
+    },
+    "pos_config@pos_discount": {
+      "prismaModel": "PosConfigPosDiscount",
+      "prismaFile": "pos_discount/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "discount_pc": "discount_pc",
+        "discount_product_id": "discount_product_id",
+        "iface_discount": "iface_discount"
+      },
+      "columns": ["discount_pc", "discount_product_id", "iface_discount", "pos_config_id"]
+    },
+    "pos_config@pos_online_payment_self_order": {
+      "prismaModel": "PosConfigPosOnlinePaymentSelfOrder",
+      "prismaFile": "pos_online_payment_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "self_order_online_payment_method_id": "self_order_online_payment_method_id"
+      },
+      "columns": ["pos_config_id", "self_order_online_payment_method_id"]
+    },
+    "pos_config@pos_restaurant": {
+      "prismaModel": "PosConfigPosRestaurant",
+      "prismaFile": "pos_restaurant/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "default_screen": "default_screen",
+        "floor_plan_settings": "floor_plan_settings",
+        "use_course_allocation": "use_course_allocation",
+        "use_show_items_on_course_ticket": "use_show_items_on_course_ticket"
+      },
+      "columns": [
+        "default_screen",
+        "floor_plan_settings",
+        "pos_config_id",
+        "use_course_allocation",
+        "use_show_items_on_course_ticket"
+      ]
+    },
+    "pos_config@pos_sale": {
+      "prismaModel": "PosConfigPosSale",
+      "prismaFile": "pos_sale/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "crm_team_id": "crm_team_id",
+        "default_product_id": "default_product_id",
+        "down_payment_product_id": "down_payment_product_id"
+      },
+      "columns": ["crm_team_id", "default_product_id", "down_payment_product_id", "pos_config_id"]
+    },
+    "pos_config@pos_self_order": {
+      "prismaModel": "PosConfigPosSelfOrder",
+      "prismaFile": "pos_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "has_paper": "has_paper",
+        "self_ordering_default_language_id": "self_ordering_default_language_id",
+        "self_ordering_default_user_id": "self_ordering_default_user_id",
+        "self_ordering_image_brand_name": "self_ordering_image_brand_name",
+        "self_ordering_mode": "self_ordering_mode",
+        "self_ordering_pay_after": "self_ordering_pay_after",
+        "self_ordering_primary_color": "self_ordering_primary_color",
+        "self_ordering_service_mode": "self_ordering_service_mode"
+      },
+      "columns": [
+        "has_paper",
+        "pos_config_id",
+        "self_ordering_default_language_id",
+        "self_ordering_default_user_id",
+        "self_ordering_image_brand_name",
+        "self_ordering_mode",
+        "self_ordering_pay_after",
+        "self_ordering_primary_color",
+        "self_ordering_service_mode"
+      ]
+    },
+    "pos_config@pos_sms": {
+      "prismaModel": "PosConfigPosSms",
+      "prismaFile": "pos_sms/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "sms_receipt_template_id": "sms_receipt_template_id"
+      },
+      "columns": ["pos_config_id", "sms_receipt_template_id"]
+    },
+    "pos_config@pos_stock": {
+      "prismaModel": "PosConfigPosStock",
+      "prismaFile": "pos_stock/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_config",
+      "fields": {
+        "picking_policy": "picking_policy",
+        "picking_type_id": "picking_type_id",
+        "route_id": "route_id",
+        "ship_later": "ship_later",
+        "warehouse_id": "warehouse_id"
+      },
+      "columns": [
+        "picking_policy",
+        "picking_type_id",
+        "pos_config_id",
+        "route_id",
+        "ship_later",
+        "warehouse_id"
+      ]
+    },
+    "pos_config_pos_self_order_custom_link_rel": {
+      "prismaModel": "PosConfigPosSelfOrderCustomLink",
+      "table": "pos_config_pos_self_order_custom_link_rel",
+      "prismaFile": "pos_self_order/pos_self_order.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "pos_self_order_custom_link_id"]
+    },
+    "pos_config_res_lang_rel": {
+      "prismaModel": "PosConfigResLang",
+      "table": "pos_config_res_lang_rel",
+      "prismaFile": "pos_self_order/pos_self_order.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "res_lang_id"]
+    },
+    "pos_config_restaurant_floor_rel": {
+      "prismaModel": "PosConfigRestaurantFloor",
+      "table": "pos_config_restaurant_floor_rel",
+      "prismaFile": "pos_restaurant/pos_restaurant.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["pos_config_id", "restaurant_floor_id"]
+    },
+    "pos_hr_cashier_employee_hr_employee": {
+      "prismaModel": "PosHrCashierEmployeeHrEmployee",
+      "table": "pos_hr_cashier_employee_hr_employee",
+      "prismaFile": "pos_hr/pos_hr.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["hr_employee_id", "pos_config_id"]
+    },
+    "pos_hr_manager_employee_hr_employee": {
+      "prismaModel": "PosHrManagerEmployeeHrEmployee",
+      "table": "pos_hr_manager_employee_hr_employee",
+      "prismaFile": "pos_hr/pos_hr.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["hr_employee_id", "pos_config_id"]
+    },
+    "pos_hr_restrictive_employee_hr_employee": {
+      "prismaModel": "PosHrRestrictiveEmployeeHrEmployee",
+      "table": "pos_hr_restrictive_employee_hr_employee",
+      "prismaFile": "pos_hr/pos_hr.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["hr_employee_id", "pos_config_id"]
+    },
+    "pos_hr_supervised_employee_hr_employee": {
+      "prismaModel": "PosHrSupervisedEmployeeHrEmployee",
+      "table": "pos_hr_supervised_employee_hr_employee",
+      "prismaFile": "pos_hr/pos_hr.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["hr_employee_id", "pos_config_id"]
+    },
+    "pos_order@pos_hr": {
+      "prismaModel": "PosOrderPosHr",
+      "prismaFile": "pos_hr/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "cashier": "cashier",
+        "employee_id": "employee_id"
+      },
+      "columns": ["cashier", "employee_id", "pos_order_id"]
+    },
+    "pos_order@pos_loyalty": {
+      "prismaModel": "PosOrderPosLoyalty",
+      "prismaFile": "pos_loyalty/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "active_payment_programs": "active_payment_programs",
+        "active_rewards": "active_rewards",
+        "applied_codes": "applied_codes",
+        "disabled_program_ids": "disabled_program_ids"
+      },
+      "columns": [
+        "active_payment_programs",
+        "active_rewards",
+        "applied_codes",
+        "disabled_program_ids",
+        "pos_order_id"
+      ]
+    },
+    "pos_order@pos_online_payment": {
+      "prismaModel": "PosOrderPosOnlinePayment",
+      "prismaFile": "pos_online_payment/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "next_online_payment_amount": "next_online_payment_amount"
+      },
+      "columns": ["next_online_payment_amount", "pos_order_id"]
+    },
+    "pos_order@pos_online_payment_self_order": {
+      "prismaModel": "PosOrderPosOnlinePaymentSelfOrder",
+      "prismaFile": "pos_online_payment_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "use_self_order_online_payment": "use_self_order_online_payment"
+      },
+      "columns": ["pos_order_id", "use_self_order_online_payment"]
+    },
+    "pos_order@pos_restaurant": {
+      "prismaModel": "PosOrderPosRestaurant",
+      "prismaFile": "pos_restaurant/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "customer_count": "customer_count",
+        "table_id": "table_id"
+      },
+      "columns": ["customer_count", "pos_order_id", "table_id"]
+    },
+    "pos_order@pos_sale": {
+      "prismaModel": "PosOrderPosSale",
+      "prismaFile": "pos_sale/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "crm_team_id": "crm_team_id"
+      },
+      "columns": ["crm_team_id", "pos_order_id"]
+    },
+    "pos_order@pos_self_order": {
+      "prismaModel": "PosOrderPosSelfOrder",
+      "prismaFile": "pos_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "self_ordering_table_id": "self_ordering_table_id",
+        "table_stand_number": "table_stand_number"
+      },
+      "columns": ["pos_order_id", "self_ordering_table_id", "table_stand_number"]
+    },
+    "pos_order@pos_stock": {
+      "prismaModel": "PosOrderPosStock",
+      "prismaFile": "pos_stock/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order",
+      "fields": {
+        "shipping_date": "shipping_date"
+      },
+      "columns": ["pos_order_id", "shipping_date"]
+    },
+    "pos_order_line@pos_event": {
+      "prismaModel": "PosOrderLinePosEvent",
+      "prismaFile": "pos_event/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order_line",
+      "fields": {
+        "event_ticket_id": "event_ticket_id"
+      },
+      "columns": ["event_ticket_id", "pos_order_line_id"]
+    },
+    "pos_order_line@pos_loyalty": {
+      "prismaModel": "PosOrderLinePosLoyalty",
+      "prismaFile": "pos_loyalty/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order_line",
+      "fields": {
+        "card_id": "card_id",
+        "gift_card_vals": "gift_card_vals",
+        "is_reward_line": "is_reward_line",
+        "points_cost": "points_cost",
+        "reward_id": "reward_id"
+      },
+      "columns": [
+        "card_id",
+        "gift_card_vals",
+        "is_reward_line",
+        "points_cost",
+        "pos_order_line_id",
+        "reward_id"
+      ]
+    },
+    "pos_order_line@pos_restaurant": {
+      "prismaModel": "PosOrderLinePosRestaurant",
+      "prismaFile": "pos_restaurant/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order_line",
+      "fields": {
+        "course_id": "course_id"
+      },
+      "columns": ["course_id", "pos_order_line_id"]
+    },
+    "pos_order_line@pos_sale": {
+      "prismaModel": "PosOrderLinePosSale",
+      "prismaFile": "pos_sale/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order_line",
+      "fields": {
+        "down_payment_details": "down_payment_details",
+        "qty_delivered": "qty_delivered",
+        "sale_order_line_id": "sale_order_line_id",
+        "sale_order_origin_id": "sale_order_origin_id"
+      },
+      "columns": [
+        "down_payment_details",
+        "pos_order_line_id",
+        "qty_delivered",
+        "sale_order_line_id",
+        "sale_order_origin_id"
+      ]
+    },
+    "pos_order_line@pos_self_order": {
+      "prismaModel": "PosOrderLinePosSelfOrder",
+      "prismaFile": "pos_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_order_line",
+      "fields": {
+        "combo_id": "combo_id"
+      },
+      "columns": ["combo_id", "pos_order_line_id"]
+    },
+    "pos_payment@pos_bancontact_pay": {
+      "prismaModel": "PosPaymentPosBancontactPay",
+      "prismaFile": "pos_bancontact_pay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "bancontact_id": "bancontact_id"
+      },
+      "columns": ["bancontact_id", "pos_payment_id"]
+    },
+    "pos_payment@pos_dpopay": {
+      "prismaModel": "PosPaymentPosDpopay",
+      "prismaFile": "pos_dpopay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "dpopay_mobile_money_phone": "dpopay_mobile_money_phone",
+        "dpopay_rrn": "dpopay_rrn",
+        "dpopay_transaction_ref": "dpopay_transaction_ref"
+      },
+      "columns": [
+        "dpopay_mobile_money_phone",
+        "dpopay_rrn",
+        "dpopay_transaction_ref",
+        "pos_payment_id"
+      ]
+    },
+    "pos_payment@pos_hr": {
+      "prismaModel": "PosPaymentPosHr",
+      "prismaFile": "pos_hr/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "employee_id": "employee_id"
+      },
+      "columns": ["employee_id", "pos_payment_id"]
+    },
+    "pos_payment@pos_online_payment": {
+      "prismaModel": "PosPaymentPosOnlinePayment",
+      "prismaFile": "pos_online_payment/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "online_account_payment_id": "online_account_payment_id"
+      },
+      "columns": ["online_account_payment_id", "pos_payment_id"]
+    },
+    "pos_payment@pos_pine_labs": {
+      "prismaModel": "PosPaymentPosPineLabs",
+      "prismaFile": "pos_pine_labs/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "pine_labs_plutus_transaction_ref": "pine_labs_plutus_transaction_ref"
+      },
+      "columns": ["pine_labs_plutus_transaction_ref", "pos_payment_id"]
+    },
+    "pos_payment@pos_razorpay": {
+      "prismaModel": "PosPaymentPosRazorpay",
+      "prismaFile": "pos_razorpay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "razorpay_p2p_request_id": "razorpay_p2p_request_id",
+        "razorpay_reverse_ref_no": "razorpay_reverse_ref_no"
+      },
+      "columns": ["pos_payment_id", "razorpay_p2p_request_id", "razorpay_reverse_ref_no"]
+    },
+    "pos_payment@pos_safaricom": {
+      "prismaModel": "PosPaymentPosSafaricom",
+      "prismaFile": "pos_safaricom/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "safaricom_transaction_id": "safaricom_transaction_id"
+      },
+      "columns": ["pos_payment_id", "safaricom_transaction_id"]
+    },
+    "pos_payment@pos_viva_com": {
+      "prismaModel": "PosPaymentPosVivaCom",
+      "prismaFile": "pos_viva_com/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment",
+      "fields": {
+        "viva_com_session_id": "viva_com_session_id"
+      },
+      "columns": ["pos_payment_id", "viva_com_session_id"]
+    },
+    "pos_payment_method@pos_adyen": {
+      "prismaModel": "PosPaymentMethodPosAdyen",
+      "prismaFile": "pos_adyen/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "adyen_api_key": "adyen_api_key",
+        "adyen_latest_response": "adyen_latest_response",
+        "adyen_merchant_account": "adyen_merchant_account",
+        "adyen_terminal_identifier": "adyen_terminal_identifier",
+        "adyen_test_mode": "adyen_test_mode"
+      },
+      "columns": [
+        "adyen_api_key",
+        "adyen_latest_response",
+        "adyen_merchant_account",
+        "adyen_terminal_identifier",
+        "adyen_test_mode",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_bancontact_pay": {
+      "prismaModel": "PosPaymentMethodPosBancontactPay",
+      "prismaFile": "pos_bancontact_pay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "bancontact_api_key": "bancontact_api_key",
+        "bancontact_ppid": "bancontact_ppid",
+        "bancontact_test_mode": "bancontact_test_mode",
+        "bancontact_usage": "bancontact_usage"
+      },
+      "columns": [
+        "bancontact_api_key",
+        "bancontact_ppid",
+        "bancontact_test_mode",
+        "bancontact_usage",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_cashdro": {
+      "prismaModel": "PosPaymentMethodPosCashdro",
+      "prismaFile": "pos_cashdro/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "cashdro_ip": "cashdro_ip",
+        "cashdro_password": "cashdro_password",
+        "cashdro_use_lna": "cashdro_use_lna",
+        "cashdro_username": "cashdro_username"
+      },
+      "columns": [
+        "cashdro_ip",
+        "cashdro_password",
+        "cashdro_use_lna",
+        "cashdro_username",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_cashmatic": {
+      "prismaModel": "PosPaymentMethodPosCashmatic",
+      "prismaFile": "pos_cashmatic/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "cashmatic_ip": "cashmatic_ip",
+        "cashmatic_password": "cashmatic_password",
+        "cashmatic_use_lna": "cashmatic_use_lna",
+        "cashmatic_username": "cashmatic_username"
+      },
+      "columns": [
+        "cashmatic_ip",
+        "cashmatic_password",
+        "cashmatic_use_lna",
+        "cashmatic_username",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_dpopay": {
+      "prismaModel": "PosPaymentMethodPosDpopay",
+      "prismaFile": "pos_dpopay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "dpopay_bearer_token": "dpopay_bearer_token",
+        "dpopay_chain_id": "dpopay_chain_id",
+        "dpopay_client_id": "dpopay_client_id",
+        "dpopay_client_secret": "dpopay_client_secret",
+        "dpopay_mid": "dpopay_mid",
+        "dpopay_payment_mode": "dpopay_payment_mode",
+        "dpopay_test_mode": "dpopay_test_mode",
+        "dpopay_tid": "dpopay_tid"
+      },
+      "columns": [
+        "dpopay_bearer_token",
+        "dpopay_chain_id",
+        "dpopay_client_id",
+        "dpopay_client_secret",
+        "dpopay_mid",
+        "dpopay_payment_mode",
+        "dpopay_test_mode",
+        "dpopay_tid",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_glory_cash": {
+      "prismaModel": "PosPaymentMethodPosGloryCash",
+      "prismaFile": "pos_glory_cash/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "glory_password": "glory_password",
+        "glory_use_lna": "glory_use_lna",
+        "glory_username": "glory_username",
+        "glory_websocket_address": "glory_websocket_address"
+      },
+      "columns": [
+        "glory_password",
+        "glory_use_lna",
+        "glory_username",
+        "glory_websocket_address",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_mercado_pago": {
+      "prismaModel": "PosPaymentMethodPosMercadoPago",
+      "prismaFile": "pos_mercado_pago/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "mp_bearer_token": "mp_bearer_token",
+        "mp_id_point_smart": "mp_id_point_smart",
+        "mp_id_point_smart_complet": "mp_id_point_smart_complet",
+        "mp_webhook_secret_key": "mp_webhook_secret_key"
+      },
+      "columns": [
+        "mp_bearer_token",
+        "mp_id_point_smart",
+        "mp_id_point_smart_complet",
+        "mp_webhook_secret_key",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_mollie": {
+      "prismaModel": "PosPaymentMethodPosMollie",
+      "prismaFile": "pos_mollie/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "mollie_payment_provider_id": "mollie_payment_provider_id",
+        "mollie_terminal_id": "mollie_terminal_id"
+      },
+      "columns": ["mollie_payment_provider_id", "mollie_terminal_id", "pos_payment_method_id"]
+    },
+    "pos_payment_method@pos_pine_labs": {
+      "prismaModel": "PosPaymentMethodPosPineLabs",
+      "prismaFile": "pos_pine_labs/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "pine_labs_allowed_payment_mode": "pine_labs_allowed_payment_mode",
+        "pine_labs_client": "pine_labs_client",
+        "pine_labs_merchant": "pine_labs_merchant",
+        "pine_labs_security_token": "pine_labs_security_token",
+        "pine_labs_store": "pine_labs_store",
+        "pine_labs_test_mode": "pine_labs_test_mode"
+      },
+      "columns": [
+        "pine_labs_allowed_payment_mode",
+        "pine_labs_client",
+        "pine_labs_merchant",
+        "pine_labs_security_token",
+        "pine_labs_store",
+        "pine_labs_test_mode",
+        "pos_payment_method_id"
+      ]
+    },
+    "pos_payment_method@pos_qfpay": {
+      "prismaModel": "PosPaymentMethodPosQfpay",
+      "prismaFile": "pos_qfpay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "qfpay_latest_response": "qfpay_latest_response",
+        "qfpay_notification_key": "qfpay_notification_key",
+        "qfpay_payment_type": "qfpay_payment_type",
+        "qfpay_pos_key": "qfpay_pos_key",
+        "qfpay_terminal_ip_address": "qfpay_terminal_ip_address"
+      },
+      "columns": [
+        "pos_payment_method_id",
+        "qfpay_latest_response",
+        "qfpay_notification_key",
+        "qfpay_payment_type",
+        "qfpay_pos_key",
+        "qfpay_terminal_ip_address"
+      ]
+    },
+    "pos_payment_method@pos_razorpay": {
+      "prismaModel": "PosPaymentMethodPosRazorpay",
+      "prismaFile": "pos_razorpay/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "razorpay_allowed_payment_modes": "razorpay_allowed_payment_modes",
+        "razorpay_api_key": "razorpay_api_key",
+        "razorpay_test_mode": "razorpay_test_mode",
+        "razorpay_tid": "razorpay_tid",
+        "razorpay_username": "razorpay_username"
+      },
+      "columns": [
+        "pos_payment_method_id",
+        "razorpay_allowed_payment_modes",
+        "razorpay_api_key",
+        "razorpay_test_mode",
+        "razorpay_tid",
+        "razorpay_username"
+      ]
+    },
+    "pos_payment_method@pos_safaricom": {
+      "prismaModel": "PosPaymentMethodPosSafaricom",
+      "prismaFile": "pos_safaricom/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "business_short_code": "business_short_code",
+        "consumer_key": "consumer_key",
+        "consumer_secret": "consumer_secret",
+        "passkey": "passkey",
+        "safaricom_identifier_type": "safaricom_identifier_type",
+        "safaricom_paybill_number": "safaricom_paybill_number",
+        "safaricom_payment_type": "safaricom_payment_type",
+        "safaricom_test_mode": "safaricom_test_mode",
+        "safaricom_till_number": "safaricom_till_number"
+      },
+      "columns": [
+        "business_short_code",
+        "consumer_key",
+        "consumer_secret",
+        "passkey",
+        "pos_payment_method_id",
+        "safaricom_identifier_type",
+        "safaricom_paybill_number",
+        "safaricom_payment_type",
+        "safaricom_test_mode",
+        "safaricom_till_number"
+      ]
+    },
+    "pos_payment_method@pos_stripe": {
+      "prismaModel": "PosPaymentMethodPosStripe",
+      "prismaFile": "pos_stripe/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "stripe_serial_number": "stripe_serial_number"
+      },
+      "columns": ["pos_payment_method_id", "stripe_serial_number"]
+    },
+    "pos_payment_method@pos_sumup": {
+      "prismaModel": "PosPaymentMethodPosSumup",
+      "prismaFile": "pos_sumup/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "sumup_api_key": "sumup_api_key",
+        "sumup_merchant_code": "sumup_merchant_code",
+        "sumup_pairing_code": "sumup_pairing_code",
+        "sumup_terminal_id": "sumup_terminal_id"
+      },
+      "columns": [
+        "pos_payment_method_id",
+        "sumup_api_key",
+        "sumup_merchant_code",
+        "sumup_pairing_code",
+        "sumup_terminal_id"
+      ]
+    },
+    "pos_payment_method@pos_viva_com": {
+      "prismaModel": "PosPaymentMethodPosVivaCom",
+      "prismaFile": "pos_viva_com/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "viva_com_api_key": "viva_com_api_key",
+        "viva_com_bearer_token": "viva_com_bearer_token",
+        "viva_com_client_id": "viva_com_client_id",
+        "viva_com_client_secret": "viva_com_client_secret",
+        "viva_com_merchant_id": "viva_com_merchant_id",
+        "viva_com_terminal_id": "viva_com_terminal_id",
+        "viva_com_test_mode": "viva_com_test_mode",
+        "viva_com_webhook_verification_key": "viva_com_webhook_verification_key"
+      },
+      "columns": [
+        "pos_payment_method_id",
+        "viva_com_api_key",
+        "viva_com_bearer_token",
+        "viva_com_client_id",
+        "viva_com_client_secret",
+        "viva_com_merchant_id",
+        "viva_com_terminal_id",
+        "viva_com_test_mode",
+        "viva_com_webhook_verification_key"
+      ]
+    },
+    "pos_payment_method@pos_worldline": {
+      "prismaModel": "PosPaymentMethodPosWorldline",
+      "prismaFile": "pos_worldline/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_payment_method",
+      "fields": {
+        "worldline_api_key": "worldline_api_key",
+        "worldline_merchant_id": "worldline_merchant_id",
+        "worldline_terminal_id": "worldline_terminal_id",
+        "worldline_test_mode": "worldline_test_mode"
+      },
+      "columns": [
+        "pos_payment_method_id",
+        "worldline_api_key",
+        "worldline_merchant_id",
+        "worldline_terminal_id",
+        "worldline_test_mode"
+      ]
+    },
+    "pos_preset@pos_restaurant": {
+      "prismaModel": "PosPresetPosRestaurant",
+      "prismaFile": "pos_restaurant/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_preset",
+      "fields": {
+        "use_guest": "use_guest"
+      },
+      "columns": ["pos_preset_id", "use_guest"]
+    },
+    "pos_preset@pos_self_order": {
+      "prismaModel": "PosPresetPosSelfOrder",
+      "prismaFile": "pos_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_preset",
+      "fields": {
+        "available_in_self": "available_in_self",
+        "delivery_distance_unit": "delivery_distance_unit",
+        "delivery_from_address": "delivery_from_address",
+        "delivery_from_city": "delivery_from_city",
+        "delivery_from_country_id": "delivery_from_country_id",
+        "delivery_from_latitude": "delivery_from_latitude",
+        "delivery_from_longitude": "delivery_from_longitude",
+        "delivery_from_state_id": "delivery_from_state_id",
+        "delivery_from_street": "delivery_from_street",
+        "delivery_from_zip": "delivery_from_zip",
+        "delivery_max_distance_km": "delivery_max_distance_km",
+        "delivery_product_id": "delivery_product_id",
+        "delivery_product_price": "delivery_product_price",
+        "free_delivery_min_amount": "free_delivery_min_amount",
+        "mail_template_id": "mail_template_id",
+        "service_at": "service_at"
+      },
+      "columns": [
+        "available_in_self",
+        "delivery_distance_unit",
+        "delivery_from_address",
+        "delivery_from_city",
+        "delivery_from_country_id",
+        "delivery_from_latitude",
+        "delivery_from_longitude",
+        "delivery_from_state_id",
+        "delivery_from_street",
+        "delivery_from_zip",
+        "delivery_max_distance_km",
+        "delivery_product_id",
+        "delivery_product_price",
+        "free_delivery_min_amount",
+        "mail_template_id",
+        "pos_preset_id",
+        "service_at"
+      ]
+    },
+    "pos_preset@pos_self_order_sms": {
+      "prismaModel": "PosPresetPosSelfOrderSms",
+      "prismaFile": "pos_self_order_sms/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_preset",
+      "fields": {
+        "sms_receipt_template_id": "sms_receipt_template_id"
+      },
+      "columns": ["pos_preset_id", "sms_receipt_template_id"]
+    },
+    "pos_self_order.custom_link": {
+      "prismaModel": "PosSelfOrderCustomLink",
+      "table": "pos_self_order_custom_link",
+      "prismaFile": "pos_self_order/pos_self_order.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "link_html": "link_html",
+        "name": "name",
+        "sequence": "sequence",
+        "style": "style",
+        "url": "url"
+      },
+      "columns": ["created_at", "id", "link_html", "name", "sequence", "style", "updated_at", "url"]
+    },
+    "pos_self_order_background_rels": {
+      "prismaModel": "PosSelfOrderBackgroundRels",
+      "table": "pos_self_order_background_rels",
+      "prismaFile": "pos_self_order/pos_self_order.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["ir_attachment_id", "pos_config_id"]
+    },
+    "pos_session@pos_hr": {
+      "prismaModel": "PosSessionPosHr",
+      "prismaFile": "pos_hr/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_session",
+      "fields": {
+        "employee_id": "employee_id"
+      },
+      "columns": ["employee_id", "pos_session_id"]
+    },
+    "pos_session@pos_stock": {
+      "prismaModel": "PosSessionPosStock",
+      "prismaFile": "pos_stock/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "pos_session",
+      "fields": {
+        "update_stock_at_closing": "update_stock_at_closing"
+      },
+      "columns": ["pos_session_id", "update_stock_at_closing"]
+    },
+    "product_template@pos_self_order": {
+      "prismaModel": "ProductTemplatePosSelfOrder",
+      "prismaFile": "pos_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "product_template",
+      "fields": {
+        "self_order_available": "self_order_available"
+      },
+      "columns": ["product_template_id", "self_order_available"]
+    },
+    "res_company@pos_stock": {
+      "prismaModel": "CompanyPosStock",
+      "prismaFile": "pos_stock/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "res_company",
+      "fields": {
+        "point_of_sale_update_stock_quantities": "point_of_sale_update_stock_quantities"
+      },
+      "columns": ["company_id", "point_of_sale_update_stock_quantities"]
+    },
+    "restaurant.floor": {
+      "prismaModel": "RestaurantFloor",
+      "table": "restaurant_floor",
+      "prismaFile": "pos_restaurant/pos_restaurant.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "active": "active",
+        "floor_plan_layout": "floor_plan_layout",
+        "name": "name",
+        "sequence": "sequence"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "floor_plan_layout",
+        "id",
+        "name",
+        "sequence",
+        "updated_at"
+      ]
+    },
+    "restaurant.order.course": {
+      "prismaModel": "RestaurantOrderCourse",
+      "table": "restaurant_order_course",
+      "prismaFile": "pos_restaurant/pos_restaurant.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "course_id": "course_id",
+        "fired": "fired",
+        "fired_date": "fired_date",
+        "index": "index",
+        "name": "name",
+        "order_id": "order_id",
+        "uuid": "uuid"
+      },
+      "columns": [
+        "course_id",
+        "created_at",
+        "fired",
+        "fired_date",
+        "id",
+        "index",
+        "name",
+        "order_id",
+        "updated_at",
+        "uuid"
+      ]
+    },
+    "restaurant.table": {
+      "prismaModel": "RestaurantTable",
+      "table": "restaurant_table",
+      "prismaFile": "pos_restaurant/pos_restaurant.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "active": "active",
+        "floor_id": "floor_id",
+        "floor_plan_layout": "floor_plan_layout",
+        "parent_id": "parent_id",
+        "parent_side": "parent_side",
+        "seats": "seats",
+        "table_number": "table_number"
+      },
+      "columns": [
+        "active",
+        "created_at",
+        "floor_id",
+        "floor_plan_layout",
+        "id",
+        "parent_id",
+        "parent_side",
+        "seats",
+        "table_number",
+        "updated_at"
+      ]
+    },
+    "restaurant_table@pos_self_order": {
+      "prismaModel": "RestaurantTablePosSelfOrder",
+      "prismaFile": "pos_self_order/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "restaurant_table",
+      "fields": {
+        "identifier": "identifier"
+      },
+      "columns": ["identifier", "restaurant_table_id"]
+    },
+    "stock_picking@pos_stock": {
+      "prismaModel": "StockPickingPosStock",
+      "prismaFile": "pos_stock/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "stock_picking",
+      "fields": {
+        "pos_order_id": "pos_order_id",
+        "pos_session_id": "pos_session_id"
+      },
+      "columns": ["pos_order_id", "pos_session_id", "stock_picking_id"]
+    },
+    "stock_reference_pos_order_rel": {
+      "prismaModel": "StockReferencePosOrder",
+      "table": "stock_reference_pos_order_rel",
+      "prismaFile": "pos_stock/pos_stock.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {},
+      "columns": ["pos_order_id", "reference_id"]
+    },
+    "stock_warehouse@pos_stock": {
+      "prismaModel": "StockWarehousePosStock",
+      "prismaFile": "pos_stock/sidecars.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "sidecarOf": "stock_warehouse",
+      "fields": {
+        "pos_type_id": "pos_type_id"
+      },
+      "columns": ["pos_type_id", "stock_warehouse_id"]
+    },
+    "transaction.lipa.na.mpesa": {
+      "prismaModel": "TransactionLipaNaMpesa",
+      "table": "transaction_lipa_na_mpesa",
+      "prismaFile": "pos_safaricom/pos_safaricom.prisma",
+      "sourceMap": "schema-pos-map.md",
+      "fields": {
+        "amount": "amount",
+        "name": "name",
+        "number": "number",
+        "received_at": "received_at",
+        "trans_id": "trans_id"
+      },
+      "columns": [
+        "amount",
+        "created_at",
+        "id",
+        "name",
+        "number",
+        "received_at",
+        "trans_id",
+        "updated_at"
+      ]
     }
   }
 }

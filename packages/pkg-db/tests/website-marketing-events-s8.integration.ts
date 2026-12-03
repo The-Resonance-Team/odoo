@@ -64,11 +64,6 @@ const deferred = [
   'forum_tag',
   'forum_tag_follower_rel',
   'forum_tag_rel',
-  'ir_attachment_pos_config_rel',
-  'pos_config_pos_self_order_custom_link_rel',
-  'pos_config_res_lang_rel',
-  'pos_self_order_background_rels',
-  'pos_self_order_custom_link',
   'product_accessory_rel',
   'product_alternative_rel',
   'product_attribute_category',
@@ -115,7 +110,7 @@ test('slice S8 table counts match the storage map', () => {
   expect(idTables.length).toBe(54);
   expect(linkTables.length).toBe(22);
   expect(sidecars.length).toBe(44);
-  expect(deferred.length).toBe(84);
+  expect(deferred.length).toBe(79);
 });
 
 test('slice S8 tables exist, ids are identity and no timestamp is naive', async () => {

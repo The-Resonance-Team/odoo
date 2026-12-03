@@ -198,6 +198,16 @@ model Company {
   companyL10nMx CompanyL10nMx?
   companyL10nSk CompanyL10nSk?
 
+  stockLandedCosts StockLandedCost[]
+  purchaseRequisitions PurchaseRequisition[]
+  purchaseRequisitionLines PurchaseRequisitionLine[]
+  companyAccountPaymentInterco CompanyAccountPaymentInterco?
+  companyAccountPeppol CompanyAccountPeppol?
+  companyPurchaseStock CompanyPurchaseStock?
+  companyStockLandedCosts CompanyStockLandedCosts?
+  companyMrpSubcontracting CompanyMrpSubcontracting?
+  companyMrpSubcontractingDropshipping CompanyMrpSubcontractingDropshipping?
+
   @@index([partnerId])
   @@index([parentId])
   @@index([currencyId])
@@ -377,6 +387,13 @@ model Partner {
   partnerL10nKr PartnerL10nKr?
   partnerL10nSk PartnerL10nSk?
   partnerL10nTr PartnerL10nTr?
+
+  purchaseRequisitions PurchaseRequisition[]
+  mrpBomSubcontractors MrpBomSubcontractor[]
+  partnerAccountPeppol PartnerAccountPeppol?
+  partnerPurchaseStock PartnerPurchaseStock?
+  partnerMrpSubcontracting PartnerMrpSubcontracting?
+  mrpProductionMrpSubcontractings MrpProductionMrpSubcontracting[]
 
   @@index([companyId])
   @@index([parentId])

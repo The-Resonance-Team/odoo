@@ -3,14 +3,18 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { HISTORY_TIER_0_TO_9 } from './inventory-history';
+import { HISTORY_TIER_10_UP } from './inventory-history-tier10';
 
-export const EXPECTED_MIGRATIONS = Object.freeze([...HISTORY_TIER_0_TO_9] as const);
+export const EXPECTED_MIGRATIONS = Object.freeze([
+  ...HISTORY_TIER_0_TO_9,
+  ...HISTORY_TIER_10_UP,
+] as const);
 
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 251;
-const HISTORY_CHECKSUM = 'f2b44de0a3e3589f20403679ce5469a9721ffe83b9e8230299b922761f44b47b';
+const HISTORY_COUNT = 268;
+const HISTORY_CHECKSUM = 'bd4793da18fc8135478e37586433fb571d8f47111cd389e3e8bd1ad325c24d61';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

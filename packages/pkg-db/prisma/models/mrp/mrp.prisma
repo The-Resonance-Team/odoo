@@ -34,6 +34,11 @@ model MrpBom {
   mrpUnbuilds                  MrpUnbuild[]
   stockWarehouseOrderpointMrps StockWarehouseOrderpointMrp[]
 
+  accountAnalyticAccountMrpBoms AccountAnalyticAccountMrpBom[]
+  mrpBomSubcontractors MrpBomSubcontractor[]
+  mrpBomMrpAccount MrpBomMrpAccount?
+  mrpBomProjectMrp MrpBomProjectMrp?
+
   @@index([companyId])
   @@index([pickingTypeId])
   @@index([productId])
@@ -92,6 +97,8 @@ model MrpBomLine {
 
   mrpBomLineProductTemplateAttributeValues MrpBomLineProductTemplateAttributeValue[]
   stockMoveMrps                            StockMoveMrp[]
+
+  mrpBomLinePurchaseMrp MrpBomLinePurchaseMrp?
 
   @@index([bomId])
   @@index([companyId])
@@ -163,6 +170,14 @@ model MrpProduction {
   stockMoveMrpProductions              StockMoveMrp[]                        @relation("StockMoveMrp_productionId")
   stockMoveMrpRawMaterialProductions   StockMoveMrp[]                        @relation("StockMoveMrp_rawMaterialProductionId")
   stockMoveLineMrps                    StockMoveLineMrp[]
+
+  accountAnalyticAccountMrpProductions AccountAnalyticAccountMrpProduction[]
+  wipMoveProductions WipMoveProduction[]
+  mrpProductionStockLandedCosts MrpProductionStockLandedCost[]
+  mrpProductionMrpAccount MrpProductionMrpAccount?
+  mrpProductionMrpSubcontracting MrpProductionMrpSubcontracting?
+  mrpProductionMrpSubcontractingPurchase MrpProductionMrpSubcontractingPurchase?
+  mrpProductionProjectMrp MrpProductionProjectMrp?
 
   @@unique([name, companyId], map: "mrp_production__name_uniq")
   @@index([bomId])
@@ -296,6 +311,9 @@ model MrpWorkcenter {
   mrpWorkcenterAlternativeAlternativeWorkcenters MrpWorkcenterAlternative[]      @relation("MrpWorkcenterAlternative_alternativeWorkcenterId")
   mrpWorkcenterMrpWorkcenterTags                 MrpWorkcenterMrpWorkcenterTag[]
 
+  accountAnalyticAccountMrpWorkcenters AccountAnalyticAccountMrpWorkcenter[]
+  mrpWorkcenterMrpAccount MrpWorkcenterMrpAccount?
+
   @@unique([barcode, companyId], map: "mrp_workcenter__barcode_company_uniq")
   @@index([resourceCalendarId])
   @@index([resourceId])
@@ -341,6 +359,8 @@ model MrpWorkcenterProductivity {
   workorder    MrpWorkorder?                 @relation(fields: [workorderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   createdAt    DateTime?                     @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime?                     @map("updated_at") @db.Timestamptz(6)
+
+  mrpWorkcenterProductivityMrpAccount MrpWorkcenterProductivityMrpAccount?
 
   @@index([companyId])
   @@index([lossId])
@@ -425,6 +445,9 @@ model MrpWorkorder {
   mrpWorkorderDependenciesBlockedBies MrpWorkorderDependencies[]  @relation("MrpWorkorderDependencies_blockedById")
   stockMoveMrps                       StockMoveMrp[]
   stockMoveLineMrps                   StockMoveLineMrp[]
+
+  mrpWorkorderMoAnalytics MrpWorkorderMoAnalytic[]
+  mrpWorkorderWcAnalytics MrpWorkorderWcAnalytic[]
 
   @@index([leaveId])
   @@index([operationId])

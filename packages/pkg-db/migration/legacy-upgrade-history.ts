@@ -1,7 +1,9 @@
+import { LEGACY_UPGRADE_TIER_10_UP } from './legacy-upgrade-history-tier10';
+
 // Migrations the legacy evidence fixture applies after its pre-evidence cutoff,
 // in Prisma apply order. Kept apart from legacy-fixture.ts so the list can grow
 // with each slice; it must equal the tail of EXPECTED_MIGRATIONS exactly.
-export const LEGACY_UPGRADE_MIGRATIONS = [
+const LEGACY_UPGRADE_TIER_0_TO_9 = [
   '20261129030000_typed_migration_evidence',
   '20261129040000_wide_migration_keys',
   '20261129050000_res_currency_identity',
@@ -215,4 +217,9 @@ export const LEGACY_UPGRADE_MIGRATIONS = [
   't09_website_livechat__livechat_sidecars',
   't09_website_partner__partner_sidecars',
   't09_website_project__project_sidecars',
+] as const;
+
+export const LEGACY_UPGRADE_MIGRATIONS = [
+  ...LEGACY_UPGRADE_TIER_0_TO_9,
+  ...LEGACY_UPGRADE_TIER_10_UP,
 ] as const;

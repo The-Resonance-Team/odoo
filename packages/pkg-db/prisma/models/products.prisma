@@ -27,6 +27,8 @@ model ProductCategory {
   loyaltyRewards LoyaltyReward[]
   loyaltyRules LoyaltyRule[]
 
+  productCategoryMrpAccount ProductCategoryMrpAccount?
+
   @@index([parentId])
   @@index([parentPath])
   @@index([companyId])
@@ -147,6 +149,9 @@ model ProductTemplate {
 
   productTemplateL10nTr ProductTemplateL10nTr?
 
+  productProductProductTemplates ProductProductProductTemplate[]
+  productTemplateStockLandedCosts ProductTemplateStockLandedCosts?
+
   @@index([categId])
   @@index([companyId])
   @@index([uomId])
@@ -223,6 +228,12 @@ model ProductVariant {
   eventTypeTicketProductProducts EventTypeTicketProductProduct[]
   eventEventTicketEventProducts EventEventTicketEventProduct[]
   eventTypeTicketEventProducts EventTypeTicketEventProduct[]
+
+  stockLandedCostLineses StockLandedCostLines[]
+  stockValuationAdjustmentLineses StockValuationAdjustmentLines[]
+  purchaseRequisitionLines PurchaseRequisitionLine[]
+  productProductProductTemplates ProductProductProductTemplate[]
+  productProductStockLandedCostLineses ProductProductStockLandedCostLines[]
 
   @@unique([templateId, combinationIndices], where: raw("active IS TRUE"))
   @@index([templateId])

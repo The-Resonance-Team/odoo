@@ -10,7 +10,7 @@ import {
 export const FPOS_VERSION = 6;
 
 type Id = string;
-type Header = {
+export type FposHeader = {
   version: number;
   kind: string;
   scope: string;
@@ -46,7 +46,7 @@ export type AccountMapCase = {
 };
 
 export type FposMappingCase = TaxMapCase | AccountMapCase;
-export type FposMappingFile = Header & { cases: FposMappingCase[] };
+export type FposMappingFile = FposHeader & { cases: FposMappingCase[] };
 
 export const isTaxCase = (c: FposMappingCase): c is TaxMapCase => 'destTaxes' in c.input;
 

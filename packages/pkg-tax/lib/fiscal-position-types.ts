@@ -30,3 +30,47 @@ export interface AccountLineInput {
   readonly srcId: OpaqueId;
   readonly destId: OpaqueId;
 }
+
+/**
+ * A fiscal position as the matching reads it (`account.fiscal.position`). Empty values are `null`, `''` or
+ * `[]`; Odoo treats `False` and `''` alike. The caller passes active positions only.
+ */
+export interface FiscalPositionMatchInput {
+  readonly id: OpaqueId;
+  readonly sequence: number;
+  /** `company_id` (required in Odoo). */
+  readonly companyId: OpaqueId;
+  /** `company_id.parent_ids`: the company and its ancestors; only the count (depth) is read here. */
+  readonly companyParentIds: readonly OpaqueId[];
+  readonly autoApply: boolean;
+  readonly vatRequired: boolean;
+  readonly zipFrom: string | null;
+  readonly zipTo: string | null;
+  readonly stateIds: readonly OpaqueId[];
+  readonly countryId: OpaqueId | null;
+  readonly countryGroupId: OpaqueId | null;
+  /** `country_group_id.exclude_state_ids`. */
+  readonly countryGroupExcludeStateIds: readonly OpaqueId[];
+}
+
+/** A partner as the matching reads it. The caller reads the records and the company-dependent property. */
+export interface FiscalPartnerInput {
+  readonly countryId: OpaqueId | null;
+  readonly stateId: OpaqueId | null;
+  readonly zip: string | null;
+  readonly vat: string | null;
+  /** Ids of the country groups that contain `countryId`; pkg-tax does not derive membership. */
+  readonly countryGroupIds: readonly OpaqueId[];
+  /** `with_company(company).property_account_position_id`; returned first whatever it is. */
+  readonly manualFiscalPositionId: OpaqueId | null;
+}
+
+/** The company of `env.company` as `_get_fiscal_position` reads it. */
+export interface FiscalCompanyInput {
+  readonly countryId: OpaqueId | null;
+  readonly vat: string | null;
+  /** `parent_ids` of the company, itself included: the companies whose positions are visible. */
+  readonly parentIds: readonly OpaqueId[];
+  /** `res.country.code` of the countries of `base.europe`. */
+  readonly euCountryCodes: readonly string[];
+}

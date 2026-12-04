@@ -45,8 +45,13 @@ test('attribute values, template values, and variant combinations retain separat
         },
       });
       const value = await tx.productAttributeValue.create({
-        data: { attributeId: attribute.id, name: { en_US: 'Large' } },
+        data: {
+          attributeId: attribute.id,
+          name: { en_US: 'Large' },
+          defaultExtraPrice: 2.25,
+        },
       });
+      expect(value.defaultExtraPrice).toBe(2.25);
       const line = await tx.productTemplateAttributeLine.create({
         data: { templateId: template.id, attributeId: attribute.id },
       });

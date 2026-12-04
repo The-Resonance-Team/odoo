@@ -14,9 +14,6 @@ function assertSupported(tax: TaxInput): void {
   if (amountType !== 'percent' && amountType !== 'division' && amountType !== 'fixed') {
     throw new Error(`pkg-tax does not support amount type ${amountType} (tax ${tax.id})`);
   }
-  if (tax.hasNegativeFactor) {
-    throw new Error(`pkg-tax does not support reverse-charge taxes yet (tax ${tax.id}, #70)`);
-  }
 }
 
 // sort_key in `_flatten_taxes_and_sort_them`: (sequence, id).

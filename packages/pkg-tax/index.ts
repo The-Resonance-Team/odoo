@@ -4,8 +4,9 @@
  *
  * Scope: tax totals summary with cash rounding, percent, division and fixed taxes, price included or excluded, special modes,
  * groups, `include_base_amount`, `is_base_affected`, `round_per_line` and `round_globally` (document
- * tax details with the delta distribution), in the document and company currencies. Reverse charge
- * throws a clear error until its ticket lands.
+ * tax details with the delta distribution), in the document and company currencies. `computeAll` also
+ * returns the repartition lines (accounts, tags, reverse charge) of each tax. A reverse-charge tax in a
+ * document (`computeBaseLinesTaxDetails`) throws a clear error until its ticket lands.
  */
 
 import {
@@ -43,6 +44,8 @@ import type {
   ComputeAllInput,
   ComputeAllResult,
   GroupTaxInput,
+  OpaqueId,
+  RepartitionLineInput,
   RoundingMethodInput,
   SpecialMode,
   TaxData,
@@ -64,6 +67,8 @@ export type {
   GroupingFunction,
   GroupingKey,
   LineAggregate,
+  OpaqueId,
+  RepartitionLineInput,
   RoundingMethodInput,
   TaxDetails,
   TaxDetailsTaxData,

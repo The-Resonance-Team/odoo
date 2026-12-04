@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Recapture the pkg-tax differential vectors from a disposable Odoo 20 (not run in CI).
 #
-#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, or all;
+#   packages/pkg-tax/scripts/capture.sh [scope...]  # scopes: tracer (default), price-included, groups, base-propagation, round-globally, multi-currency, tax-totals, cash-rounding, repartition, reverse-charge, tags, or all;
 #                                                   # writes packages/pkg-tax/tests/vectors/<scope>.json; then run `bun fmt`
 #
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository or its worktree parent).
@@ -18,7 +18,7 @@ CASES=${CASES:-200}
 
 # Scope -> default seed (SEED overrides it) and the scripts piped to `odoo-bin shell`.
 # Each seed is fixed once and written to the vector header; do not change it to make a result pass.
-SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding)
+SCOPES_ALL=(tracer price-included groups base-propagation round-globally multi-currency tax-totals cash-rounding repartition reverse-charge tags)
 scope_seed() {
   case "$1" in
     tracer) echo 20260101 ;;
@@ -29,6 +29,9 @@ scope_seed() {
     multi-currency) echo 20260172 ;;
     tax-totals) echo 20260173 ;;
     cash-rounding) echo 20260174 ;;
+    repartition) echo 20260175 ;;
+    reverse-charge) echo 20260176 ;;
+    tags) echo 20260177 ;;
   esac
 }
 scope_scripts() {
@@ -36,6 +39,7 @@ scope_scripts() {
     tracer) echo "capture.py" ;;
     round-globally | multi-currency) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-$1.py" ;;
     tax-totals | cash-rounding) echo "capture-common.py capture-document-common.py capture-document-generators.py capture-totals-common.py capture-$1.py" ;;
+    repartition | reverse-charge | tags) echo "capture-common.py capture-accounting-common.py capture-$1.py" ;;
     *) echo "capture-common.py capture-$1.py" ;;
   esac
 }

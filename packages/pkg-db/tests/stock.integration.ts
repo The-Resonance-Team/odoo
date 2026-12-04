@@ -1,18 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { connectTestClient, disconnectTestClient } from './test-client';
-import type { TestPrisma } from './test-client';
 import { allowExplicitIds } from './explicit-ids';
+import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
-let prisma: TestPrisma;
+let prisma: typeof import('@odoo/pkg-db/client').prisma;
 const rollback = new Error('roll back stock storage');
 
 beforeAll(async () => {
-  prisma = connectTestClient();
+  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
+  ({ prisma } = await import('@odoo/pkg-db/client'));
 });
 
 afterAll(async () => {
-  await disconnectTestClient(prisma);
+  await prisma?.$disconnect();
 });
 
 async function variant(tx: import('@prisma/client').Prisma.TransactionClient, id?: bigint) {
@@ -29,15 +29,15 @@ async function variant(tx: import('@prisma/client').Prisma.TransactionClient, id
       listPrice: '1',
     },
   });
-  return tx.productVariant.create({
-    data: { id, templateId: template.id, baseUnitCount: '1', listPrice: '1' },
-  });
+  await tx.$executeRaw`INSERT INTO "ProductVariant" (id, template_id, base_unit_count, list_price)
+    OVERRIDING SYSTEM VALUE VALUES (${id}, ${template.id}, 1, 1)`;
+  return tx.productVariant.findUniqueOrThrow({ where: { id } });
 }
 
 test('stock locations and lots reuse canonical identities with source NULL semantics', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
+      await allowExplicitIds(tx, ['StockLocation', 'StockLot']);
       const owner = await user(tx);
       const product = await variant(tx, 22n);
       const parent = await tx.stockLocation.create({
@@ -103,7 +103,6 @@ test('stock locations and lots reuse canonical identities with source NULL seman
 test('barcode/company uniqueness allows NULL company and rejects real duplicates', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       await tx.stockLocation.create({
         data: { name: 'A', usage: 'internal', barcode: 'BC-1' },
@@ -123,7 +122,6 @@ test('barcode/company uniqueness allows NULL company and rejects real duplicates
 
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       await tx.stockLocation.create({
         data: {
@@ -148,7 +146,6 @@ test('barcode/company uniqueness allows NULL company and rejects real duplicates
 test('stock rejects negative inventory frequency and protects products from deletion', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       await tx.stockLocation.create({
         data: { name: 'Bad', usage: 'internal', cyclicInventoryFrequency: -1 },
       });
@@ -156,7 +153,6 @@ test('stock rejects negative inventory frequency and protects products from dele
   ).rejects.toThrow();
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['ProductVariant', 'StockLocation', 'StockLot']);
       const owner = await user(tx);
       const product = await variant(tx);
       await tx.stockLot.create({

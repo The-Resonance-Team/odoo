@@ -1,6 +1,5 @@
 // The accounting vector files cover the buckets their generators promise (scripts/capture-repartition.py,
-// capture-reverse-charge.py, capture-tags.py,
-// capture-cash-basis.py), so a recapture with another seed or a generator change
+// capture-reverse-charge.py, capture-tags.py), so a recapture with another seed or a generator change
 // cannot silently drop a case kind.
 import { describe, expect, test } from 'bun:test';
 
@@ -46,7 +45,6 @@ const files = {
   'repartition.json': { generator: 'repartition-random-v1', seed: 20260175 },
   'reverse-charge.json': { generator: 'reverse-charge-random-v1', seed: 20260176 },
   'tags.json': { generator: 'tags-random-v1', seed: 20260177 },
-  'cash-basis.json': { generator: 'cash-basis-random-v1', seed: 20260178 },
 };
 
 for (const [name, expected] of Object.entries(files)) {
@@ -110,26 +108,5 @@ describe('bucket of each scope', () => {
       }),
     );
     expect(subsequent.length).toBeGreaterThan(30);
-  });
-  test('cash-basis: transition accounts and both values of include_caba_tags', () => {
-    const cases = loadAccounting('cash-basis.json').cases;
-    const onPayment = (c: AccountingCase): boolean =>
-      c.output.taxes.some((e) => e.taxExigibility === 'on_payment');
-    // The account of an entry differs from its repartition line's: the transition account swap.
-    const swapped = (c: AccountingCase): boolean =>
-      c.output.taxes.some((e) => {
-        const line = leaves(c)
-          .find((t) => t.id === e.id)
-          ?.repartitionLines?.find((l) => l.id === e.taxRepartitionLineId);
-        return line !== undefined && e.accountId !== (line.accountId ?? null);
-      });
-    expect(cases.filter((c) => onPayment(c) && !c.input.includeCabaTags).length).toBeGreaterThan(
-      50,
-    );
-    expect(cases.filter((c) => onPayment(c) && c.input.includeCabaTags).length).toBeGreaterThan(30);
-    expect(cases.filter(swapped).length).toBeGreaterThan(50);
-    expect(
-      cases.filter((c) => c.output.taxes.some((e) => e.isReverseCharge)).length,
-    ).toBeGreaterThan(30);
   });
 });

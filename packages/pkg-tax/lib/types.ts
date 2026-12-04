@@ -1,12 +1,7 @@
 // Fields of `account.tax` that the computation reads. A group tax carries its children inline;
 // a group inside a group is rejected with a clear error, as Odoo rejects it on write.
 
-import type { FormulaDecodedInfo } from './formula/check';
-import type { FormulaFieldMap } from './formula/context';
-
 export type TaxMode = 'tax_included' | 'tax_excluded';
-
-export type TaxExigibility = 'on_invoice' | 'on_payment';
 
 export type RoundingMethodInput = 'round_per_line' | 'round_globally';
 
@@ -47,14 +42,7 @@ export interface TaxInput {
   readonly sequence: number;
   /** Amount as in Odoo's `amount` (10 means 10%; for `fixed` the amount per unit). */
   readonly amount: number;
-  readonly amountType: 'percent' | 'division' | 'fixed' | 'code';
-  /** `formula` of an `amountType: 'code'` tax (`account_tax_python`). Absent or empty is Odoo's `0.0`. */
-  readonly formula?: string | null;
-  /**
-   * `formula_decoded_info` of a `code` tax, when the caller has it. Absent: computed from `formula` with no
-   * field predicate. `pyFormula` is the text that is evaluated, `productFields` and `productUomFields` the fields read.
-   */
-  readonly formulaDecodedInfo?: FormulaDecodedInfo;
+  readonly amountType: 'percent' | 'division' | 'fixed';
   /** `price_include_override`: forces the mode of this tax. Null or absent means "follow the document or company". */
   readonly priceIncludeOverride?: TaxMode | null;
   /** `company_id.account_price_include`, which feeds the derived `price_include`. Odoo's default is `tax_excluded`. */
@@ -65,12 +53,6 @@ export interface TaxInput {
   readonly taxGroup?: TaxGroupInput;
   /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
-  /** `analytic`: the tax line keeps the analytic distribution of the base line. Odoo's default is false. */
-  readonly analytic?: boolean;
-  /** `tax_exigibility`. `on_payment` is cash basis. Odoo's default is `on_invoice`. */
-  readonly taxExigibility?: TaxExigibility;
-  /** `cash_basis_transition_account_id`: the account of the tax lines of a cash-basis tax until it is paid. */
-  readonly cashBasisTransitionAccountId?: OpaqueId | null;
   /**
    * `invoice_repartition_line_ids` and `refund_repartition_line_ids`. Absent means Odoo's default: a base and
    * a tax line of 100%, per document type, with no account and no tags. `has_negative_factor` is derived
@@ -113,22 +95,11 @@ export interface ComputeAllInput {
   readonly isRefund?: boolean;
   /** `product.account_tag_ids`, added to the base tags and to the tags of every tax line. */
   readonly productTagIds?: readonly OpaqueId[];
-  /** `include_caba_tags`: the tags and the own account of cash-basis taxes count as for `on_invoice` taxes. */
-  readonly includeCabaTags?: boolean;
   /**
    * `rounding` of the company currency. In `compute_all` it only rounds the company-currency amounts of the
    * repartition lines, which break sort ties. Defaults to `precisionRounding` (the line currency).
    */
   readonly companyPrecisionRounding?: number;
-  /**
-   * The product of the line as the fields of `code` taxes read it (`value or default`): each entry has the Odoo
-   * field type and the stored value, null when the product has none. Absent means no product: fields read as 0.0.
-   */
-  readonly product?: FormulaFieldMap;
-  /** The unit of measure of the line, like `product`. */
-  readonly productUom?: FormulaFieldMap;
-  /** Milliseconds for the evaluation time limit of `code` taxes. pkg-tax never reads the clock; absent means no time limit. */
-  readonly formulaClock?: () => number;
 }
 
 /** One repartition line of one tax: an entry of `compute_all`'s `taxes`. */
@@ -140,14 +111,12 @@ export interface TaxData {
   readonly priceInclude: boolean;
   /** The group this tax came from (`group_per_tax`), or null. A child in two groups reports the last one in sort order. */
   readonly groupTaxId: number | null;
-  /** The account of the line, or the transition account of a cash-basis tax (`_get_aml_target_tax_account`). Null when there is none. */
+  /** `account_id` of the repartition line (an account is never replaced by a default in `compute_all`'s output). */
   readonly accountId: OpaqueId | null;
   /** The repartition line id, or null for the default lines of a tax without `repartitionLines`. */
   readonly taxRepartitionLineId: number | null;
   readonly useInTaxClosing: boolean;
   readonly isReverseCharge: boolean;
-  /** `tax_exigibility` of the tax. */
-  readonly taxExigibility: TaxExigibility;
   /** `tag_ids`: product tags, the line's tags and the base tags of the taxes that include the base amount. */
   readonly tagIds: readonly OpaqueId[];
   /** `tax_ids`: the taxes whose base this tax's amount joins. */

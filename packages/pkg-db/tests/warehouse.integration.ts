@@ -1,18 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { connectTestClient, disconnectTestClient } from './test-client';
-import type { TestPrisma } from './test-client';
 import { allowExplicitIds } from './explicit-ids';
+import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
-let prisma: TestPrisma;
+let prisma: typeof import('@odoo/pkg-db/client').prisma;
 const rollback = new Error('roll back warehouse storage');
 
 beforeAll(async () => {
-  prisma = connectTestClient();
+  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
+  ({ prisma } = await import('@odoo/pkg-db/client'));
 });
 
 afterAll(async () => {
-  await disconnectTestClient(prisma);
+  await prisma?.$disconnect();
 });
 
 test('warehouses reference canonical locations and locations point back losslessly', async () => {
@@ -87,7 +87,6 @@ test('warehouses reference canonical locations and locations point back lossless
 test('warehouse unique keys and category weight check follow source SQL constraints', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: { name: 'V2', usage: 'view' },
@@ -122,7 +121,6 @@ test('warehouse unique keys and category weight check follow source SQL constrai
 
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['StockLocation']);
       await tx.stockStorageCategory.create({
         data: { name: 'Bad', allowNewProduct: 'mixed', maxWeight: '-1' },
       });
@@ -131,7 +129,6 @@ test('warehouse unique keys and category weight check follow source SQL constrai
 
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, ['StockLocation']);
       const owner = await user(tx);
       const view = await tx.stockLocation.create({
         data: { name: 'V3', usage: 'view' },

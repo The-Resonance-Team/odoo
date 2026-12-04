@@ -13,7 +13,6 @@ import { roundWith } from './base-line-details';
 import { distributeDeltaAmountSmoothly } from './distribute-delta';
 
 import type { BaseLineTaxData, CompanyInput, CurrencyInput, WorkBaseLine } from './document-types';
-import type { RoundingMode } from './hooks';
 
 type Suffix = '' | 'Currency';
 type Writable = Record<string, number>;
@@ -41,7 +40,6 @@ interface TaxGroupingKey extends GroupingKey {
 export function roundTaxDetailsTaxAmounts(
   baseLines: readonly WorkBaseLine[],
   company: CompanyInput,
-  mode: RoundingMode,
 ): void {
   const aggregated = aggregateBaseLines<TaxGroupingKey>(baseLines, (baseLine, taxData) => {
     if (!taxData) return null;
@@ -94,7 +92,7 @@ export function roundTaxDetailsTaxAmounts(
       // Base amount.
       const rawTotalBaseAmount = amount('target', 'baseAmount');
       let deltaTotalBaseAmount: number;
-      if (mode === 'mixed' && priceInclude) {
+      if (priceInclude) {
         const rawTotalAmount = rawTotalBaseAmount + rawTotalTaxAmount;
         const roundedRawTotalAmount = roundWith(deltaCurrency, rawTotalAmount);
         const totalAmount = amount('', 'baseAmount') + totalTaxAmount + deltaTotalTaxAmount;
@@ -117,7 +115,6 @@ interface LineGroupingKey extends GroupingKey {
 export function roundTaxDetailsBaseLines(
   baseLines: readonly WorkBaseLine[],
   company: CompanyInput,
-  mode: RoundingMode,
 ): void {
   const aggregated = aggregateBaseLines<LineGroupingKey>(baseLines, (baseLine) => ({
     key: [baseLine.currency.id, baseLine.isRefund ?? false].join('|'),
@@ -126,7 +123,7 @@ export function roundTaxDetailsBaseLines(
   for (const values of aggregated.values()) {
     // Mode 'mixed': price-included rounding unless a taxed amount of the group is price excluded.
     let included = true;
-    for (const [baseLine, taxesData] of mode === 'mixed' ? values.baseLineXTaxesData : []) {
+    for (const [baseLine, taxesData] of values.baseLineXTaxesData) {
       const excluded = taxesData.some(
         (taxData: BaseLineTaxData) =>
           !taxData.priceInclude &&

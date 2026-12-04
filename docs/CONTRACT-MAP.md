@@ -3,7 +3,12 @@
 This file answers GitHub issue #1: which externally observable boundaries must
 the rewrite preserve, and what is the complete `CONTRACT-MAP`. It is an
 inventory of boundaries. It is not proof that a boundary is ported, tested, or
-implemented.
+implemented, and it is not proof of a complete per-addon contract.
+
+The phased handoff contract is in [PHASED-HANDOFF.md](PHASED-HANDOFF.md). The
+open analytic-plan and tax decisions are in
+[DECISIONS-PENDING.md](DECISIONS-PENDING.md). Neither document changes a
+classification in this inventory.
 
 ## Scope and evidence rules
 
@@ -322,8 +327,11 @@ secondary classes. The primary class is the disposition of the whole surface.
   `odoo/orm/models.py:493,3989,4232`. This merged access model is an observed
   structure; do not assume the older split ACL/rule tables.
 - Decision: convert access rules to a TypeScript mechanism, with unconverted
-  rules failing closed (`docs/DIFF.md:412`). Imported users keep identity but
-  require password reset (`docs/DIFF.md:409`).
+  rules failing closed (`docs/DIFF.md:412`). Imported users keep identity.
+  Preserve credentials only when secure compatibility is verified; otherwise
+  propose a reset or re-login and obtain user approval before cutover. See
+  [Imported passwords](DIFF.md#approved-target-differences); implementation and
+  status stay `unknown`.
 - Current: `apps/api/src/app.module.ts:23-37` wires authentication and
   authorization modules with session cookies. `docs/DIFF.md:18` records no
   credential provider or sign-in route.

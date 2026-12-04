@@ -14,4 +14,4 @@ Agents and workflows for the pkg-db schema rewrite. Run everything from the sche
 
 Ticket driver: `scripts/ticket-driver.sh` (`init`, `status`, `check <N>`, `record <N> <pr>... --tip <branch>`) keeps local state in `.agents/tasks/ticket-driver/state.json` (gitignored, never committed). It handles one ticket and stops; the next ticket needs the user's go-ahead. Green is read from the plain `gh pr checks <n>` rows (gh 2.45 has no `--json`; `Devin Review` ignored, no checks = not green; gh errors are shown, not hidden). Ported means the issue has PR(s) in the stack with green CI; closure is not required.
 
-Gate: `bash scripts/pkg-db-gate.sh` (needs docker and `postgres:19`; `GATE_PORT` overrides port 5434).
+Gate: `bash scripts/pkg-db-gate.sh` (needs docker and `postgres:19`; mirrors CI through `packages/pkg-db/scripts/isolated-schema-gate.sh`).

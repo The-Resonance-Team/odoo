@@ -3,8 +3,12 @@
 // Identity is the canonical bigint id; factor is an already-resolved float.
 // ORM concerns (recordsets, cache, access, defaults, hierarchy) are absent.
 
-import { floatCompare, floatIsZero, floatRound } from '@odoo/pkg-currency/float-round';
-import type { RoundingMethod } from '@odoo/pkg-currency/float-round';
+import {
+  floatCompare,
+  floatIsZero,
+  floatRound,
+  type RoundingMethod,
+} from '@odoo/pkg-currency/float-round';
 
 export interface UnitOfMeasure {
   // Canonical 64-bit identity, matching packages/pkg-db UnitOfMeasure.id.

@@ -86,7 +86,7 @@ test('technical/product migration preserves rows, reads naive timestamps as UTC 
     );
     expect(BigInt(inserted.rows[0]!.id)).toBeGreaterThan(6n);
   });
-}, 30_000);
+});
 
 test.each([
   [

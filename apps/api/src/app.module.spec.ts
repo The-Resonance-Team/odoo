@@ -1,6 +1,5 @@
 import 'reflect-metadata';
-import { OBSERVE_OPTIONS } from '@nestjs/observe';
-import type { ObserveOptions } from '@nestjs/observe';
+import { OBSERVE_OPTIONS, type ObserveOptions } from '@nestjs/observe';
 import { Test } from '@nestjs/testing';
 import { afterEach, describe, expect, test } from 'bun:test';
 

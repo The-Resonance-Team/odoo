@@ -1,18 +1,14 @@
 # Database
 
-Terms for Odoo identities, references and database baselines.
+Terms for identifying Odoo records and their references in the rewrite.
 
 ## Language
 
-**Source installation**:
-An Odoo installation whose records may be imported into the rewrite.
-
 **Source record**:
-A record in a source installation.
+A record in the Odoo installation from which data may be imported.
 
 **Legacy identity**:
-The identity of a source record within its source installation, consisting of
-its Odoo model and record ID.
+The identity of a source record, consisting of its Odoo model and record ID.
 
 **Canonical identity**:
 The single identity used for the same entity across the rewrite's addons.
@@ -21,21 +17,22 @@ The single identity used for the same entity across the rewrite's addons.
 A source reference whose intended canonical identity has not been established
 unambiguously.
 
-**Reference profile**:
-An isolated Odoo installation identified by its source version and addon set,
-used to observe Odoo behavior without changing a source deployment.
+**Identity column**:
+A `bigint` `id` declared `GENERATED ALWAYS AS IDENTITY`. The database rejects an
+explicit `id` unless the insert says `OVERRIDING SYSTEM VALUE`. The Prisma
+schema still declares `@default(autoincrement())`.
 
-**Rewrite baseline**:
-The recorded migration state of a rewrite database used as a reference for
-assessing later changes.
+**timestamptz**:
+`timestamp with time zone`, stored as an instant. Odoo stores naive UTC, so
+migrations read existing values as UTC.
 
-**Quarantine**:
-Append-only retention of unresolved or invalid source values that keeps the
-affected scope blocked without marking blocked items complete in a checkpoint.
+**Closed selection**:
+A selection column whose value set no addon extends with `selection_add`. It
+gets a `CHECK (col IN (...))` constraint.
 
-**Cutover**:
-The final switchover from a write-frozen **Source installation** to a verified
-rewrite database.
+**Open selection**:
+A selection column that an addon may extend, or that is open by decision (for
+example `state` and `priority`). It stays a plain string with no `CHECK`.
 
 **Core table**:
 A table defined by the base schema rather than by an addon.

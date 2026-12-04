@@ -1,18 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { connectTestClient, disconnectTestClient } from './test-client';
-import type { TestPrisma } from './test-client';
 import { allowExplicitIds } from './explicit-ids';
+import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
-let prisma: TestPrisma;
+let prisma: typeof import('@odoo/pkg-db/client').prisma;
 const rollback = new Error('roll back direction regression');
 
 beforeAll(async () => {
-  prisma = connectTestClient();
+  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
+  ({ prisma } = await import('@odoo/pkg-db/client'));
 });
 
 afterAll(async () => {
-  await disconnectTestClient(prisma);
+  await prisma?.$disconnect();
 });
 
 test('one-way consume link follows Odoo physical direction', async () => {

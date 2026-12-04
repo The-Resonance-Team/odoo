@@ -1,9 +1,5 @@
-function validatedDatabaseUrl(
-  value: string | undefined,
-  variable: string,
-  pathPattern: RegExp,
-): string {
-  if (!value) throw new Error(`${variable} is required`);
+export function testDatabaseUrl(value: string | undefined): string {
+  if (!value) throw new Error('SCHEMA_TEST_DATABASE_URL is required');
 
   let url: URL;
   try {
@@ -15,19 +11,13 @@ function validatedDatabaseUrl(
   if (
     !['postgres:', 'postgresql:'].includes(url.protocol) ||
     !['127.0.0.1', 'localhost'].includes(url.hostname) ||
-    !pathPattern.test(url.pathname) ||
+    !/^\/odoo_test(?:_[a-z0-9_]+)?$/.test(url.pathname) ||
     url.search ||
     url.hash
   ) {
-    throw new Error(`${variable} must be an explicit local test database without URL options`);
+    throw new Error(
+      'Schema tests require an explicit local odoo_test database without URL options',
+    );
   }
   return value;
-}
-
-export function testDatabaseUrl(value: string | undefined): string {
-  return validatedDatabaseUrl(value, 'SCHEMA_TEST_DATABASE_URL', /^\/odoo_test(?:_[a-z0-9_]+)?$/);
-}
-
-export function replayDatabaseUrl(value: string | undefined): string {
-  return validatedDatabaseUrl(value, 'SCHEMA_REPLAY_DATABASE_URL', /^\/odoo_test_[a-z0-9_]+$/);
 }

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
-import { Client } from 'pg';
-import { testDatabaseUrl } from './test-database';
+import type { Client } from 'pg';
+import { migrationSql } from './migration-history';
+import { withHistory } from './modern-test-helpers';
 
 const tables = [
   'Company',
@@ -17,13 +18,6 @@ const tables = [
   'CountryRegion',
   'Currency',
   'CurrencyRate',
-];
-
-const migrations = [
-  '20261128063000_init',
-  '20261128070000_foundation',
-  '20261128120000_partner_classification',
-  '20261128130000_snake_case',
 ];
 
 function snake(name: string): string {
@@ -110,23 +104,7 @@ async function rejectSql(client: Client, sql: string, code: string) {
 }
 
 test('snake_case upgrade retains populated columns, objects, relations and constraints', async () => {
-  const client = new Client({
-    connectionString: testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL),
-  });
-  const schema = `upgrade_${crypto.randomUUID().replaceAll('-', '')}`;
-  let created = false;
-  await client.connect();
-  try {
-    await client.query(`CREATE SCHEMA "${schema}"`);
-    created = true;
-    await client.query(`SET search_path TO "${schema}", public`);
-    const history = await Promise.all(
-      migrations.slice(0, -1).map((migration) => {
-        const path = new URL(`../prisma/migrations/${migration}/migration.sql`, import.meta.url);
-        return Bun.file(path).text();
-      }),
-    );
-    await client.query(history.join('\n'));
+  await withHistory('upgrade', '20261128120000_partner_classification', async (client) => {
     await client.query(await Bun.file(new URL('./upgrade-seed.sql', import.meta.url)).text());
 
     const beforeColumns = await columns(client);
@@ -136,11 +114,7 @@ test('snake_case upgrade retains populated columns, objects, relations and const
     expect(tables.every((table) => beforeRows[table]?.length)).toBe(true);
     expect(beforeColumns.some((column) => /[A-Z]/.test(column.name))).toBe(true);
 
-    const path = new URL(
-      `../prisma/migrations/${migrations.at(-1)}/migration.sql`,
-      import.meta.url,
-    );
-    await client.query(await Bun.file(path).text());
+    await client.query(await migrationSql('20261128130000_snake_case'));
 
     expect(await columns(client)).toEqual(
       beforeColumns.map((column) => ({ ...column, name: snake(column.name) })),
@@ -220,11 +194,5 @@ test('snake_case upgrade retains populated columns, objects, relations and const
     await client.query(`UPDATE "Country" SET code = 'XX' WHERE id = 102`);
     await client.query(`ALTER TABLE "Country" VALIDATE CONSTRAINT "Country_code_check"`);
     await client.query('ROLLBACK');
-  } finally {
-    if (created) {
-      await client.query('ROLLBACK');
-      await client.query(`DROP SCHEMA "${schema}" CASCADE`);
-    }
-    await client.end();
-  }
+  });
 });

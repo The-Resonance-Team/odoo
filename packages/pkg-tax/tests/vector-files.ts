@@ -2,11 +2,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import type { DocumentVectorFile } from './document-compare';
 import type { VectorFile } from './vector-compare';
 
 export const vectorsDir = join(import.meta.dir, 'vectors');
+// Version 3 files hold whole documents and are read by document-compare.ts, not by the compute_all loop.
+export const documentFiles = ['round-globally.json'];
 export const files = readdirSync(vectorsDir)
-  .filter((name) => name.endsWith('.json'))
+  .filter((name) => name.endsWith('.json') && !documentFiles.includes(name))
   .sort();
 
 const f64 = new Float64Array(1);
@@ -26,6 +29,10 @@ export function nextAwayFromZero(value: number): number {
 
 export function load(name: string): VectorFile {
   return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as VectorFile;
+}
+
+export function loadDocument(name: string): DocumentVectorFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as DocumentVectorFile;
 }
 
 export type Case = VectorFile['cases'][number];

@@ -183,7 +183,7 @@ Legacy `sale_team_id` resolution and import are not implemented and must fail
 closed. No team selection, membership synchronization, favorites UI,
 mail/chatter, access control, multi-company rule, or Sales behavior is
 implemented. Evidence: `odoo-old/addons/sales_team/models/`, isolated PG17
-`salesteam-ref-pg17.txt` and `utm-ref-pg17.txt`, migrations
+`packages/pkg-db/docs/evidence/salesteam-ref-pg17.txt` and `packages/pkg-db/docs/evidence/utm-ref-pg17.txt`, migrations
 `20261128310000_base_sales_team` and
 `20261128320000_sales_team_tag_unique_constraint`, and
 `tests/sales-team-upgrade.integration.ts` and
@@ -214,7 +214,7 @@ delete rules, nullability, and omission of SQL defaults are preserved;
 Python-only defaults and unique-name generation are not implemented. No
 tracking cookies, HTTP endpoints, marketing actions, legacy resolution,
 permissions, or Sales behavior is implemented. Evidence:
-`odoo-old/addons/utm/models/`, isolated PG17 `utm-ref-pg17.txt` (30 installed
+`odoo-old/addons/utm/models/`, isolated PG17 `packages/pkg-db/docs/evidence/utm-ref-pg17.txt` (30 installed
 addons), migrations `20261128330000_base_utm` and
 `20261128340000_utm_semantic_join_columns`, and
 `tests/utm-upgrade.integration.ts` plus
@@ -279,8 +279,8 @@ reservations, moves, pickings, valuation, authorization, and import remain
 deferred. Evidence: `odoo-old/addons/stock/models/{stock_location,stock_lot,
 stock_warehouse,stock_storage_category,stock_package,stock_package_type,
 stock_quant}.py`, three isolated PG17 `stock` profiles with 43 recorded
-installed addons each (not stock-only), `stock-ref-pg17.txt`,
-`wh-ref-pg17.txt`, `quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
+installed addons each (not stock-only), `packages/pkg-db/docs/evidence/stock-ref-pg17.txt`,
+`packages/pkg-db/docs/evidence/wh-ref-pg17.txt`, `packages/pkg-db/docs/evidence/quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
 `20261128360000_base_stock_warehouse`, and `20261128370000_base_stock_package_quant`,
 plus the stock/warehouse/package-quant upgrade tests; see
 `packages/pkg-db/docs/schema-stock-map.md`.
@@ -302,7 +302,7 @@ physical row. Odoo's `Many2many` column1 refers to the current record, so
 physical `consume_line_id` holds the produced/finished line and
 `produce_line_id` holds the consumed/raw line (`stock_move_line.py:87-88`,
 `fields_relational.py:1247-1251`, `mrp/tests/test_traceability.py:290-303`). A
-fresh isolated PG17 capture (`direction-synthetic-results.txt`) confirmed row
+fresh isolated PG17 capture (`packages/pkg-db/docs/evidence/direction-synthetic-results.txt`) confirmed row
 `consume_line_id=2, produce_line_id=1` for raw line 1 and finished line 2. The
 target API now maps semantic `produced` to `consume_line_id` and `consumed`
 to `produce_line_id`, with `producedLinks`/`consumedLinks` traversal; PK and
@@ -313,13 +313,13 @@ pre-existing rewrite rows are ambiguous: **no persistent database was read or
 mutated in this correction**, and an explicit fail-closed audit/reconciliation
 is required before interpreting old links. Numeric ID equality must never be
 used to guess direction. A reproducible synthetic Odoo oracle
-(`oracle-synthetic.py`, `oracle-synthetic-results.txt`) observed a 5-unit
+(`packages/pkg-db/docs/evidence/oracle-synthetic.py`, `packages/pkg-db/docs/evidence/oracle-synthetic-results.txt`) observed a 5-unit
 receipt creating a 5.0 quant and a 2-unit delivery leaving 3.0; this is a
 future comparison target, not an implemented rewrite behavior. No balance,
 reservation, valuation, transfer execution, hierarchy maintenance,
 authorization, import, or addon installation is implemented. Evidence:
 `odoo-old/addons/stock/models/{stock_picking_type,stock_picking,stock_move,
-stock_move_line}.py` and one combined PG17 capture `move-ref-pg17.txt` (43
+stock_move_line}.py` and one combined PG17 capture `packages/pkg-db/docs/evidence/move-ref-pg17.txt` (43
 installed addons, not stock-only); see `packages/pkg-db/docs/schema-stock-map.md`. This is
 partial storage, not addon parity.
 
@@ -562,7 +562,7 @@ Covers `stock`, `stock_warehouse`, `stock_quant` and `stock_movement` (11 models
 | Quantity and dimension types    | `numeric` quantities, `float8` package dimensions.                                                                                                                              | Unchanged: quantity columns stay unbounded `numeric`, `StockPackageType` dimensions and `StockPackage.shipping_weight` stay `float8`.                                                                                                                                                                                                                                                                                                  | Kept as in the base stock migrations; asserted in `stock-modern.integration.ts`.                                                                                                                                                                 |
 | Redundant indexes dropped       | n/a                                                                                                                                                                             | `stock_location__parent_path_index` (prefix of `stock_location_parent_path_id_idx`), `stock_move__product_id_index` (prefix of `stock_move_product_location_index`).                                                                                                                                                                                                                                                                   | Implemented; no query-plan measurement.                                                                                                                                                                                                          |
 | Foreign-key indexes added       | n/a                                                                                                                                                                             | `StockLocation.warehouse_id`, `StockLot.location_id`, `StockWarehouse` company, partner, stock/input/QC/output/pack location, `StockStorageCategory.company_id`, `StockPackageType.sequence_id`, `StockQuant.user_id`, `StockPickingType` source/destination/allocated location, warehouse, sequence, `StockPicking` source/destination location and user, `StockMove.uom_id`, `.warehouse_id`, `StockMoveLine.uom_id`, `.package_id`. | Implemented. Each speeds the parent-delete FK check (`RESTRICT`/`SET NULL`/`CASCADE`); costs write overhead on those tables.                                                                                                                     |
-| `NULLS NOT DISTINCT` on quants  | Odoo creates no unique key on `stock.quant` (`quant-ref-pg17.txt`): duplicates are allowed and the quant uniqueness is enforced by code.                                        | No unique key added.                                                                                                                                                                                                                                                                                                                                                                                                                   | Unknown whether a NULLS NOT DISTINCT key would match Odoo's quant merge rules (lot, package and owner NULL handling); not applied. Other unique keys (`barcode, company_id`, `name, company_id`) keep NULLS DISTINCT: unchanged behavior.        |
+| `NULLS NOT DISTINCT` on quants  | Odoo creates no unique key on `stock.quant` (`packages/pkg-db/docs/evidence/quant-ref-pg17.txt`): duplicates are allowed and the quant uniqueness is enforced by code.                                        | No unique key added.                                                                                                                                                                                                                                                                                                                                                                                                                   | Unknown whether a NULLS NOT DISTINCT key would match Odoo's quant merge rules (lot, package and owner NULL handling); not applied. Other unique keys (`barcode, company_id`, `name, company_id`) keep NULLS DISTINCT: unchanged behavior.        |
 | `NOT NULL` and invariants       | Nullable in Odoo or ORM-only (`active`, `sequence`, `state`).                                                                                                                   | Unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                             | Considered, not applied: the reference profile shows them nullable and existing seeds omit them.                                                                                                                                                 |
 | Test-only changes               | n/a                                                                                                                                                                             | Tests that created rows with explicit ids through Prisma now relax the identity column inside their own rolled-back transaction (`tests/explicit-ids.ts`); warehouse tests use the valid `ship_only` delivery step; the `stock.integration.ts` catalog test no longer lists the dropped index.                                                                                                                                         | Test-only.                                                                                                                                                                                                                                       |
 

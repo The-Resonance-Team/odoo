@@ -31,8 +31,8 @@ or addon parity; stored names, notes, and selections are inert.
   `rpc`, `sms`, `stock`, `stock_sms`, `uom`, `web`, `web_tour`,
   `web_unsplash`. Extensions such as `stock_sms` and `portal_discuss` are not
   attributed to `stock` without evidence.
-- Sanitized evidence: `stock-ref.sql` and `stock-ref-pg17.txt` in
-  `/tmp/opencode/odoo-community-inventory.7J7Y1m/` — addon list, selected
+- Sanitized evidence: `stock-ref.sql` and `packages/pkg-db/docs/evidence/stock-ref-pg17.txt` in
+  `packages/pkg-db/docs/evidence/` — addon list, selected
   registry fields, columns, named constraints, indexes, FKs, extensions and
   counts only. No data dump, authentication record, personal data, or
   credential.
@@ -65,7 +65,7 @@ created. Future `stock.quant`, move, picking, and valuation models must
 reference these same identities.
 
 A second fresh isolated PG17 `stock` profile supplied warehouse/category
-evidence in `wh-ref-pg17.txt` (`wh-ref.sql`): exactly 43 installed addons, not
+evidence in `packages/pkg-db/docs/evidence/wh-ref-pg17.txt` (`wh-ref.sql`): exactly 43 installed addons, not
 warehouse-only. Source columns are mapped mechanically, including
 `viewLocationId` -> `view_location_id`, `lotStockId` -> `lot_stock_id`,
 `whInputStockLocId` -> `wh_input_stock_loc_id`, `whQcStockLocId` ->
@@ -78,7 +78,7 @@ is preserved exactly: warehouse view/stock locations are required and
 and no ORM default was turned into an SQL default.
 
 A third fresh isolated PG17 `stock` profile supplied package/quant evidence in
-`quant-ref-pg17.txt` (`quant-ref.sql`), again with exactly 43 installed addons
+`packages/pkg-db/docs/evidence/quant-ref-pg17.txt` (`quant-ref.sql`), again with exactly 43 installed addons
 and not stock-only. Quant `quantity`, `reserved_quantity`,
 `inventory_quantity`, and `inventory_diff_quantity` are unbounded PostgreSQL
 `numeric` in the source, so they map to Prisma `Decimal` with `@db.Decimal`
@@ -98,7 +98,7 @@ extension or index is created here, and scoped tests allow unrelated trigram
 indexes elsewhere.
 
 One further fresh isolated PG17 `stock` profile supplied all movement models in
-a **single** capture (`move-ref.sql`, `move-ref-pg17.txt`), again with exactly
+a **single** capture (`move-ref.sql`, `packages/pkg-db/docs/evidence/move-ref-pg17.txt`), again with exactly
 43 installed addons and not stock-only. Source return links and the
 self/many-to-many move relations keep direction: `moveOrigId` always points to
 an origin move and `moveDestId` to a destination move. The consume/produce line
@@ -108,7 +108,7 @@ the ORM's column1 is the current record, so physical `consume_line_id` holds the
 **produced/finished** line and `produce_line_id` holds the **consumed/raw** line.
 The MRP traceability tests confirm finished lines' `consume_line_ids` are raw
 lines and raw lines' `produce_line_ids` are finished lines. A fresh isolated
-PG17 capture (`direction-synthetic.py`, `direction-synthetic-results.txt`)
+PG17 capture (`packages/pkg-db/docs/evidence/direction-synthetic.py`, `packages/pkg-db/docs/evidence/direction-synthetic-results.txt`)
 created raw line 1 and finished line 2, linked them via
 `finished.consume_line_ids = [(4, raw.id)]`, and observed physical row
 `consume_line_id=2, produce_line_id=1` with no real data or secrets.
@@ -138,7 +138,7 @@ domains, print/batch/wave settings, properties, package history, routes,
 picking batches, and all operational behavior are deferred.
 
 A reproducible **synthetic** Odoo behavioral oracle was explored in that
-isolated profile (`oracle-synthetic.py`, `oracle-synthetic-results.txt`): a
+isolated profile (`packages/pkg-db/docs/evidence/oracle-synthetic.py`, `packages/pkg-db/docs/evidence/oracle-synthetic-results.txt`): a
 receipt of 5 units produced one quant of 5.0, and a following delivery of 2
 left 3.0, with both transfers reaching `done`. This is a future comparison
 target only; the rewrite implements no receiving/delivery operation, balance

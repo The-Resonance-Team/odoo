@@ -80,19 +80,26 @@ def compute_all_output(result, local):
 
 def run_document(name, specs, lines, currency_name='USD', rounding_method='round_globally',
                  company_price_include='tax_excluded', document_tax_mode=None, special_mode=False,
-                 with_compute_all=False):
+                 with_compute_all=False, company_currency_name=None, read_rate=False):
     """Create the taxes of `specs`, build one base line per entry of `lines` and return the case document.
 
     A line is a dict with `priceUnit`, `quantity`, `discount`, `isRefund` and `passed`: the indices of the
     specs passed as `tax_ids`, in that order (groups are passed, their children are not). The document
-    currency is also the company currency and the rate is 1.0, as `init_document` defaults. An exception
-    raised by Odoo is recorded as `output.error` (the exception class name)."""
+    currency is also the company currency (unless `company_currency_name` is given) and the rate is 1.0,
+    as `init_document` defaults. With `read_rate` the rate is the effective rate Odoo computes for the
+    document currency against the company currency (`res.currency.rate` rows, `_compute_current_rate`),
+    read back after the company currency is set. An exception raised by Odoo is recorded as `output.error`
+    (the exception class name)."""
     currency = CURRENCIES[currency_name]
-    company.currency_id = currency
+    company_currency = CURRENCIES[company_currency_name] if company_currency_name else currency
+    company.currency_id = company_currency
     company.tax_calculation_rounding_method = rounding_method
     created = create_taxes(name, specs, company_price_include)
     local = {tax.id: i + 1 for i, tax in enumerate(created)}
     rate = 1.0
+    if read_rate:
+        env.invalidate_all()  # noqa: F821
+        rate = currency.rate
     extra_line_values = {'special_mode': special_mode, 'document_tax_mode': document_tax_mode}
 
     base_lines, line_inputs = [], []
@@ -131,7 +138,7 @@ def run_document(name, specs, lines, currency_name='USD', rounding_method='round
         'name': name,
         'input': {
             'currency': currency_input(currency),
-            'company': {'currency': currency_input(currency), 'taxCalculationRoundingMethod': rounding_method},
+            'company': {'currency': currency_input(company_currency), 'taxCalculationRoundingMethod': rounding_method},
             'companyPriceInclude': company_price_include,
             'documentTaxMode': document_tax_mode,
             'specialMode': special_mode,

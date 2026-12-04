@@ -51,6 +51,7 @@ Root scripts are the canonical entrypoints for the whole workspace:
 - `bun run lint` — lint all files.
 - `bun run check` — typecheck via Turbo (`bun check` per package).
 - `bun run test` — run package tests via Turbo.
+- `bun run test:integration` — run integration tests via Turbo (packages that define `test:integration`).
 
 Do not add per-package `format`/`format:check`/`lint` scripts; root already covers them.
 Keep per-package scripts only when a tool/orchestrator needs them:
@@ -59,5 +60,7 @@ Keep per-package scripts only when a tool/orchestrator needs them:
 - `test`: package test command (required for Turbo `test` task).
 - `build`: only when the package has a real build or must participate in Turbo build graph.
 - Package-specific scripts are fine when unique (e.g. `test:integration`, `generate`, `generate:check`, app `dev/start`).
+
+- `test:integration`: use a glob pattern (e.g. `bun test --check ./tests/*.integration.ts`), not an explicit file list.
 
 For a new package, start minimal: `check` + `test` (+ `build` only if needed) and any package-specific scripts.

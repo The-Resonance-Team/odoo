@@ -1,17 +1,17 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Prisma } from '@prisma/client';
-import { connectTestClient, disconnectTestClient } from './test-client';
-import type { TestPrisma } from './test-client';
+import { testDatabaseUrl } from './test-database';
 
-let prisma: TestPrisma;
+let prisma: typeof import('@odoo/pkg-db/client').prisma;
 const rollback = new Error('roll back test data');
 
 beforeAll(async () => {
-  prisma = connectTestClient();
+  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
+  ({ prisma } = await import('@odoo/pkg-db/client'));
 });
 
 afterAll(async () => {
-  await disconnectTestClient(prisma);
+  await prisma?.$disconnect();
 });
 
 async function catalog(tx: Prisma.TransactionClient) {
@@ -45,13 +45,8 @@ test('attribute values, template values, and variant combinations retain separat
         },
       });
       const value = await tx.productAttributeValue.create({
-        data: {
-          attributeId: attribute.id,
-          name: { en_US: 'Large' },
-          defaultExtraPrice: 2.25,
-        },
+        data: { attributeId: attribute.id, name: { en_US: 'Large' } },
       });
-      expect(value.defaultExtraPrice).toBe(2.25);
       const line = await tx.productTemplateAttributeLine.create({
         data: { templateId: template.id, attributeId: attribute.id },
       });

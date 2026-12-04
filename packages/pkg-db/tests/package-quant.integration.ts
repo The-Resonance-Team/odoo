@@ -1,18 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { connectTestClient, disconnectTestClient } from './test-client';
-import type { TestPrisma } from './test-client';
 import { allowExplicitIds } from './explicit-ids';
+import { testDatabaseUrl } from './test-database';
 import { user } from './ui-test-helpers';
 
-let prisma: TestPrisma;
+let prisma: typeof import('@odoo/pkg-db/client').prisma;
 const rollback = new Error('roll back package/quant storage');
 
 beforeAll(async () => {
-  prisma = connectTestClient();
+  process.env.DATABASE_URL = testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL);
+  ({ prisma } = await import('@odoo/pkg-db/client'));
 });
 
 afterAll(async () => {
-  await disconnectTestClient(prisma);
+  await prisma?.$disconnect();
 });
 
 async function product(tx: import('@prisma/client').Prisma.TransactionClient, id?: bigint) {
@@ -29,18 +29,18 @@ async function product(tx: import('@prisma/client').Prisma.TransactionClient, id
       listPrice: '1',
     },
   });
-  return tx.productVariant.create({
-    data: { id, templateId: template.id, baseUnitCount: '1', listPrice: '1' },
-  });
+  await tx.$executeRaw`INSERT INTO "ProductVariant" (id, template_id, base_unit_count, list_price)
+    OVERRIDING SYSTEM VALUE VALUES (${id}, ${template.id}, 1, 1)`;
+  return tx.productVariant.findUniqueOrThrow({ where: { id } });
 }
 
 test('quant reuses canonical identities and round-trips negative fractional values', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
       await allowExplicitIds(tx, [
-        'ProductVariant',
         'StockLocation',
         'StockLot',
+        'StockPackageType',
         'StockPackage',
         'StockQuant',
       ]);
@@ -152,13 +152,6 @@ test('quant reuses canonical identities and round-trips negative fractional valu
 test('package type unique barcode and non-negative checks follow source SQL constraints', async () => {
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, [
-        'ProductVariant',
-        'StockLocation',
-        'StockLot',
-        'StockPackage',
-        'StockQuant',
-      ]);
       await tx.stockPackageType.create({
         data: { name: 'A', packageUse: 'reusable', barcode: 'BC-PKG' },
       });
@@ -170,13 +163,6 @@ test('package type unique barcode and non-negative checks follow source SQL cons
 
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, [
-        'ProductVariant',
-        'StockLocation',
-        'StockLot',
-        'StockPackage',
-        'StockQuant',
-      ]);
       await tx.stockPackageType.create({
         data: { name: 'C', packageUse: 'reusable', height: -1 },
       });
@@ -185,13 +171,6 @@ test('package type unique barcode and non-negative checks follow source SQL cons
 
   await expect(
     prisma.$transaction(async (tx) => {
-      await allowExplicitIds(tx, [
-        'ProductVariant',
-        'StockLocation',
-        'StockLot',
-        'StockPackage',
-        'StockQuant',
-      ]);
       const created = await tx.stockPackageType.create({
         data: { name: 'D', packageUse: 'reusable', baseWeight: -1 },
       });

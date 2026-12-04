@@ -10,7 +10,6 @@
 // `+=` (not `sum()`); `delta_total_excluded` starts at 0.0.
 
 import { addTaxDetailsInBaseLine, roundWith } from './base-line-details';
-import { defaultHooks, type RoundingMode, type TaxComputationHooks } from './hooks';
 import { roundTaxDetailsBaseLines, roundTaxDetailsTaxAmounts } from './round-deltas';
 
 import type {
@@ -20,11 +19,7 @@ import type {
   WorkBaseLine,
 } from './document-types';
 
-function roundBaseLinesTaxDetails(
-  baseLines: readonly WorkBaseLine[],
-  company: CompanyInput,
-  mode: RoundingMode,
-): void {
+function roundBaseLinesTaxDetails(baseLines: readonly WorkBaseLine[], company: CompanyInput): void {
   // Raw rounding: the document currency for `_currency`, the company currency otherwise.
   for (const baseLine of baseLines) {
     const details = baseLine.taxDetails;
@@ -48,8 +43,24 @@ function roundBaseLinesTaxDetails(
     details.totalIncluded = details.totalExcluded;
     for (const taxData of details.taxesData) details.totalIncluded += taxData.taxAmount;
   }
-  roundTaxDetailsTaxAmounts(baseLines, company, mode);
-  roundTaxDetailsBaseLines(baseLines, company, mode);
+  roundTaxDetailsTaxAmounts(baseLines, company);
+  roundTaxDetailsBaseLines(baseLines, company);
+}
+
+// `_prepare_base_line_for_taxes_computation` loads each field with `extra_values[field] or fallback`
+// (account_tax.py:1583-1584), so a falsy value (0, -0) becomes the fallback: +0.0 for the price unit,
+// the quantity and the discount, 1.0 for the rate. Python's NaN is truthy, hence `!== 0`.
+const orFallback = (value: number | undefined, fallback: number): number =>
+  value !== undefined && value !== 0 ? value : fallback;
+
+function prepareBaseLine(baseLine: BaseLineInput): BaseLineInput {
+  return {
+    ...baseLine,
+    priceUnit: orFallback(baseLine.priceUnit, 0.0),
+    quantity: orFallback(baseLine.quantity, 0.0),
+    discount: orFallback(baseLine.discount, 0.0),
+    rate: orFallback(baseLine.rate, 1.0),
+  };
 }
 
 /**
@@ -57,25 +68,14 @@ function roundBaseLinesTaxDetails(
  * amounts of every base line (after the normalization of `_prepare_base_line_for_taxes_computation`), in the document currency and the company currency, with the
  * `round_globally` deltas distributed. The input lines are not modified.
  */
-export function computeBaseLinesTaxDetailsWith(
+export function computeBaseLinesTaxDetails(
   baseLines: readonly BaseLineInput[],
   company: CompanyInput,
-  hooks: TaxComputationHooks,
 ): BaseLineWithDetails[] {
-  if (hooks.roundingMode !== 'mixed') {
-    throw new Error(
-      `pkg-tax only ports the 'mixed' rounding mode, not '${String(hooks.roundingMode)}'`,
-    );
-  }
   const work: WorkBaseLine[] = baseLines.map((input) => {
-    const baseLine = hooks.prepareBaseLine(input);
-    return { ...baseLine, taxDetails: addTaxDetailsInBaseLine(baseLine, company, hooks) };
+    const baseLine = prepareBaseLine(input);
+    return { ...baseLine, taxDetails: addTaxDetailsInBaseLine(baseLine, company) };
   });
-  roundBaseLinesTaxDetails(work, company, hooks.roundingMode);
+  roundBaseLinesTaxDetails(work, company);
   return work;
 }
-
-export const computeBaseLinesTaxDetails = (
-  baseLines: readonly BaseLineInput[],
-  company: CompanyInput,
-): BaseLineWithDetails[] => computeBaseLinesTaxDetailsWith(baseLines, company, defaultHooks);

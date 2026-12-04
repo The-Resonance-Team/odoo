@@ -1,11 +1,7 @@
 import { expect, test } from 'bun:test';
 import { Client } from 'pg';
 import { testDatabaseUrl } from './test-database';
-import {
-  assertMigrationInventory,
-  historyThrough,
-  migrationSql,
-} from '@odoo/pkg-db/migration-fixture';
+import { assertMigrationInventory, historyThrough, migrationSql } from './migration-history';
 
 const cutoff = '20261128370000_base_stock_package_quant';
 const migration = '20261128380000_base_stock_movement';

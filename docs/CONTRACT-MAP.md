@@ -402,7 +402,7 @@ boundary. It needs no new addon storage and it unblocks every later surface:
    adding business routes to `apps/api/`.
 4. Inventory addon hooks and routes only for the addons in that slice. Mark all
    other addons `unknown`.
-5. Record each verified difference in `docs/diff/` (see `docs/diff/INDEX.md`) with status and evidence.
+5. Record each verified difference in `docs/DIFF.md` with status and evidence.
    A schema or migration alone never proves behavior.
 
 ## Limits

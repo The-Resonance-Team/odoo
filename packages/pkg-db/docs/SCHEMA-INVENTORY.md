@@ -1,8 +1,8 @@
 # SCHEMA-INVENTORY.md — ticket #5
 
-> Data-bearing and full snapshot dumps were removed from public history during
-> B-1 remediation. Public evidence is schema/catalog-only; credentials and row
-> data must not be reintroduced into repository artifacts.
+> The historical full and data-only dumps contain temporary password hashes
+> and an Odoo database secret. They are not sanitized evidence and the
+> snapshot artifacts are not included in the public PR.
 
 Complete inventory of the **verified temporary Odoo Server 20.0 + PostgreSQL snapshot**, not of the whole
 Odoo product. Every number below was measured from the historical local
@@ -33,8 +33,11 @@ Snapshot artifact checksums were recorded locally in `schema/snapshots/CHECKSUMS
 
 | Artifact                                                                        | Contents                                                                                                 |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `schema/snapshots/odoo_schema_temp-full.sql`                                    | full `pg_dump` — **schema + data** (37,123 lines)                                                        |
+| `schema/snapshots/odoo_schema_temp-full.dump`                                   | same full dump, custom format (restorable with `pg_restore`)                                             |
 | `schema/snapshots/odoo_schema_temp-schema.sql`                                  | schema-only `pg_dump` (18,698 lines — matches the supplied baseline except the random `\restrict` token) |
-| `schema/snapshots/odoo_schema_temp-data-warnings.log`                           | 14 `pg_dump` warnings about circular foreign keys (12 tables); retained as schema-restore evidence       |
+| `schema/snapshots/odoo_schema_temp-data.sql`                                    | data-only `pg_dump` (18,452 lines)                                                                       |
+| `schema/snapshots/odoo_schema_temp-data-warnings.log`                           | 14 `pg_dump` warnings about circular foreign keys (12 tables)                                            |
 | `schema/snapshots/catalog.sql` / `catalog.txt`                                  | exact read-only `information_schema` + `pg_catalog` queries and their recorded output                    |
 | `schema/snapshots/view-definitions.txt`                                         | definitions of the two SQL views                                                                         |
 | `schema/snapshots/prisma/schema.prisma`                                         | Prisma 7 introspection output: 136 models, 0 views, 0 enums                                              |
@@ -173,9 +176,11 @@ artifacts are not included in the public PR.
 ```sh
 # Snapshot (read-only against the verified temp DB)
 PGPASSWORD=<temp-password> pg_dump -h localhost -p 5433 -U <user> -d odoo_schema_temp \
+  --no-owner --no-privileges -Fp -f odoo_schema_temp-full.sql
+PGPASSWORD=<temp-password> pg_dump -h localhost -p 5433 -U <user> -d odoo_schema_temp \
   --no-owner --no-privileges -Fp --schema-only -f odoo_schema_temp-schema.sql
-
-# Data-bearing/full dumps are not public evidence after B-1 remediation.
+PGPASSWORD=<temp-password> pg_dump -h localhost -p 5433 -U <user> -d odoo_schema_temp \
+  --no-owner --no-privileges -Fp --data-only -f odoo_schema_temp-data.sql
 
 # Catalog
 PGPASSWORD=<temp-password> psql -h localhost -p 5433 -U <user> -d odoo_schema_temp \

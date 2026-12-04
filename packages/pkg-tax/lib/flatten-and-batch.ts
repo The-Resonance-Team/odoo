@@ -11,12 +11,7 @@ function assertSupported(tax: TaxInput): void {
   if (amountType === 'group') {
     throw new Error(`Nested group of taxes are not allowed (tax ${tax.id})`);
   }
-  if (
-    amountType !== 'percent' &&
-    amountType !== 'division' &&
-    amountType !== 'fixed' &&
-    amountType !== 'code'
-  ) {
+  if (amountType !== 'percent' && amountType !== 'division' && amountType !== 'fixed') {
     throw new Error(`pkg-tax does not support amount type ${amountType} (tax ${tax.id})`);
   }
 }

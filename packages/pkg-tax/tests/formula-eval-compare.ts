@@ -10,8 +10,6 @@ import {
   type TaxMode,
 } from '@odoo/pkg-tax';
 
-import { FloatRoundError } from '@odoo/pkg-currency/float-round';
-
 import { FormulaEvaluationError, type FormulaFieldMap, type FormulaFieldValue } from '../formula';
 
 /** A double as the capture writes it: JSON has no nan, inf or -0.0. */
@@ -146,9 +144,16 @@ export function runEvalCase(c: EvalVectorCase, withDecodedInfo: boolean): EvalOu
     });
     return { ok: true, result };
   } catch (error) {
-    // Odoo's `float_round` raises ValueError and OverflowError, which pkg-currency reports as `FloatRoundError`.
-    if (error instanceof FormulaEvaluationError || error instanceof FloatRoundError) {
+    // Odoo's `float_round` raises ValueError and OverflowError, which pkg-currency reports as a typed error.
+    if (error instanceof FormulaEvaluationError) {
       return { ok: false, code: error.code };
+    }
+    if (
+      error instanceof Error &&
+      'code' in error &&
+      typeof (error as { code: unknown }).code === 'string'
+    ) {
+      return { ok: false, code: (error as { code: string }).code };
     }
     throw error;
   }

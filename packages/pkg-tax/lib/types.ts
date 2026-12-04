@@ -1,6 +1,9 @@
 // Fields of `account.tax` that the computation reads. A group tax carries its children inline;
 // a group inside a group is rejected with a clear error, as Odoo rejects it on write.
 
+import type { FormulaDecodedInfo } from './formula/check';
+import type { FormulaFieldMap } from './formula/context';
+
 export type TaxMode = 'tax_included' | 'tax_excluded';
 
 export type RoundingMethodInput = 'round_per_line' | 'round_globally';
@@ -42,7 +45,10 @@ export interface TaxInput {
   readonly sequence: number;
   /** Amount as in Odoo's `amount` (10 means 10%; for `fixed` the amount per unit). */
   readonly amount: number;
-  readonly amountType: 'percent' | 'division' | 'fixed';
+  readonly amountType: 'percent' | 'division' | 'fixed' | 'code';
+  readonly formula?: string | null;
+  readonly formulaDecodedInfo?: FormulaDecodedInfo;
+  readonly analytic?: boolean;
   /** `price_include_override`: forces the mode of this tax. Null or absent means "follow the document or company". */
   readonly priceIncludeOverride?: TaxMode | null;
   /** `company_id.account_price_include`, which feeds the derived `price_include`. Odoo's default is `tax_excluded`. */
@@ -100,6 +106,12 @@ export interface ComputeAllInput {
    * repartition lines, which break sort ties. Defaults to `precisionRounding` (the line currency).
    */
   readonly companyPrecisionRounding?: number;
+  /** Product fields for formula (`code`) taxes. */
+  readonly product?: FormulaFieldMap;
+  /** UoM fields for formula (`code`) taxes. */
+  readonly productUom?: FormulaFieldMap;
+  /** Clock for formula evaluation time limits. */
+  readonly formulaClock?: () => number;
 }
 
 /** One repartition line of one tax: an entry of `compute_all`'s `taxes`. */

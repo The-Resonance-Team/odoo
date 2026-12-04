@@ -18,7 +18,7 @@ const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) =>
 
 // Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text) and the join
 // table that would hold a foreign key to the tax-blocked `account_tax`. They are listed and checked as absent.
-const pascal = (name: string) =>
+const _pascal = (name: string) =>
   name
     .split(/[._]/)
     .filter(Boolean)

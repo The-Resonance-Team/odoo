@@ -3,7 +3,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { AccountingFile } from './accounting-compare';
+import type { AggregateFile } from './aggregate-compare';
 import type { DocumentVectorFile } from './document-compare';
+import type { FposMappingFile } from './fpos-mapping-compare';
+import type { FposMatchingFile } from './fpos-matching-compare';
 import type { VectorFile } from './vector-compare';
 
 export const vectorsDir = join(import.meta.dir, 'vectors');
@@ -16,10 +19,18 @@ export const documentFiles = [
 ];
 // Version 4 files hold compute_all results with repartition lines, read by accounting-compare.ts.
 export const accountingFiles = ['repartition.json', 'reverse-charge.json', 'tags.json'];
+export const aggregateFiles = ['aggregate.json'];
+export const fposFiles = ['fpos-mapping.json', 'fpos-matching.json'];
+export const formulaFiles = ['formula-check.json', 'formula-eval.json'];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>
-      name.endsWith('.json') && !documentFiles.includes(name) && !accountingFiles.includes(name),
+      name.endsWith('.json') &&
+      !documentFiles.includes(name) &&
+      !accountingFiles.includes(name) &&
+      !aggregateFiles.includes(name) &&
+      !fposFiles.includes(name) &&
+      !formulaFiles.includes(name),
   )
   .sort();
 
@@ -55,4 +66,16 @@ export const priceOf = (c: Case): number => c.input.baseLine.priceUnit;
 
 export function loadAccounting(name: string): AccountingFile {
   return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as AccountingFile;
+}
+
+export function loadAggregate(name: string): AggregateFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as AggregateFile;
+}
+
+export function loadFposMapping(name: string): FposMappingFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as FposMappingFile;
+}
+
+export function loadFposMatching(name: string): FposMatchingFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as FposMatchingFile;
 }

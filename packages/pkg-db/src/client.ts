@@ -15,3 +15,7 @@ export const adapter = new PrismaPg({
 });
 
 export const prisma = new PrismaClient({ adapter });
+
+export function getPrisma(): PrismaClient {
+  return prisma;
+}

@@ -1,7 +1,17 @@
 // Inputs and results of the document-level tax details (`_add_tax_details_in_base_line`,
 // `_round_base_lines_tax_details`). Pure data: the caller supplies the rate and the currencies.
 
-import type { GroupTaxInput, RoundingMethodInput, SpecialMode, TaxInput, TaxMode } from './types';
+import type {
+  GroupTaxInput,
+  OpaqueId,
+  RoundingMethodInput,
+  SpecialMode,
+  TaxInput,
+  TaxMode,
+} from './types';
+import type { RepartitionLine } from './repartition-lines';
+
+export type AnalyticDistribution = Readonly<Record<string, number>>;
 
 /** `res.currency`: `decimalPlaces` must be `ceil(log10(1 / rounding))` when `0 < rounding < 1`, else 0. */
 export interface CurrencyInput {
@@ -32,6 +42,42 @@ export interface BaseLineInput {
   readonly excludedTaxIds?: readonly number[];
   /** `special_type`: only `cash_rounding` is read (by the tax totals summary). Absent means false. */
   readonly specialType?: 'cash_rounding' | false;
+  readonly partnerId?: OpaqueId | null;
+  readonly accountId?: OpaqueId | null;
+  readonly analyticDistribution?: AnalyticDistribution | null;
+  readonly productTagIds?: readonly OpaqueId[];
+}
+
+export interface BaseLineGroupingKey {
+  readonly partnerId: OpaqueId | null;
+  readonly currencyId: number;
+  readonly analyticDistribution: AnalyticDistribution | null;
+  readonly accountId: OpaqueId | null;
+  readonly taxIds: readonly number[];
+  readonly key: string;
+}
+
+export interface TaxRepGroupingKey {
+  readonly taxRepartitionLineId: number | null;
+  readonly partnerId: OpaqueId | null;
+  readonly currencyId: number;
+  readonly groupTaxId: number | null;
+  readonly analyticDistribution: AnalyticDistribution | null;
+  readonly accountId: OpaqueId | null;
+  readonly taxIds: readonly number[];
+  readonly taxTagIds: readonly OpaqueId[];
+  readonly keepZeroLine: false;
+  readonly key: string;
+}
+
+export interface BaseLineTaxRepData {
+  readonly rep: Pick<RepartitionLine, 'id' | 'useInTaxClosing'> & Partial<RepartitionLine>;
+  readonly account: OpaqueId | null;
+  readonly taxes: readonly Pick<TaxInput, 'id'>[];
+  readonly taxTags: readonly OpaqueId[];
+  readonly taxAmountCurrency: number;
+  readonly taxAmount: number;
+  readonly groupingKey: TaxRepGroupingKey;
 }
 
 export interface BaseLineTaxData {
@@ -52,6 +98,7 @@ export interface BaseLineTaxData {
   readonly taxAmount: number;
   readonly baseAmountCurrency: number;
   readonly baseAmount: number;
+  readonly taxRepsData?: readonly BaseLineTaxRepData[];
 }
 
 export interface BaseLineTaxDetails {
@@ -70,6 +117,7 @@ export interface BaseLineTaxDetails {
 
 export interface BaseLineWithDetails extends BaseLineInput {
   readonly taxDetails: BaseLineTaxDetails;
+  readonly taxTagIds?: readonly OpaqueId[];
 }
 
 /** Internal mutable view: Odoo mutates `tax_details` while it rounds and distributes. */

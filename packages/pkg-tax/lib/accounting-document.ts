@@ -39,11 +39,9 @@ export function addAccountingDataWith(
       })),
       {
         isRefund: baseLine.isRefund ?? false,
-        includeCabaTags: options.includeCabaTags ?? false,
         productTagIds: baseLine.productTagIds ?? [],
         currencyRounding: baseLine.currency.rounding,
         companyRounding: company.currency.rounding,
-        baseAccountId: baseLine.accountId ?? null,
       },
     );
     const baseLineGroupingKey = hooks.baseLineGroupingKey(baseLine);
@@ -52,7 +50,7 @@ export function addAccountingDataWith(
       taxRepsData: accounting.repsData[i]!.map((repData): BaseLineTaxRepData => {
         const partial = {
           rep: repData.rep,
-          account: repData.account,
+          account: repData.rep.accountId,
           taxes: data.taxes,
           taxTags: repData.tagIds,
         };

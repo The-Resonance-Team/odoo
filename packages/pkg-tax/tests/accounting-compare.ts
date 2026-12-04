@@ -20,6 +20,7 @@ import {
 export interface AccountingTax extends VectorTax {
   repartitionLines?: RepartitionLineInput[];
   children?: AccountingTax[];
+  taxExigibility?: string;
 }
 
 export interface AccountingOutputTax {
@@ -68,6 +69,21 @@ const leafOf = (
   ...toTaxInput(tax, mode),
   repartitionLines: tax.repartitionLines,
 });
+
+export function toAccountingTax(
+  tax: AccountingTax,
+  companyPriceInclude?: AccountingCase['input']['companyPriceInclude'],
+): TaxInput | GroupTaxInput {
+  if (tax.amountType === 'group') {
+    return {
+      id: tax.id,
+      sequence: tax.sequence,
+      amountType: 'group',
+      children: (tax.children ?? []).map((child) => leafOf(child, companyPriceInclude)),
+    };
+  }
+  return leafOf(tax, companyPriceInclude);
+}
 
 export function runAccountingCase(vectorCase: AccountingCase): ComputeAllResult {
   const { input } = vectorCase;

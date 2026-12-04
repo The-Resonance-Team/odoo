@@ -11,8 +11,10 @@
 
 import {
   aggregateBaseLineTaxDetails,
+  aggregateBaseLines,
   type AmountField,
   type AmountValues,
+  type DocumentAggregate,
   type GroupingFunction,
   type GroupingKey,
   type LineAggregate,
@@ -20,21 +22,26 @@ import {
 import { computeAll } from './lib/compute-all';
 import { floatRepr } from './lib/float-repr';
 import { distributeDeltaAmountSmoothly } from './lib/distribute-delta';
+import { addAccountingDataInBaseLinesTaxDetails } from './lib/accounting-document';
 import { getTaxDetails } from './lib/get-tax-details';
 import { isPriceIncluded } from './lib/is-price-included';
 import { computeBaseLinesTaxDetails } from './lib/round-base-lines';
 import { getTaxTotalsSummary } from './lib/tax-totals-summary';
 
 import type {
+  AnalyticDistribution,
+  BaseLineGroupingKey,
   BaseLineInput,
   BaseLineTaxData,
   BaseLineTaxDetails,
+  BaseLineTaxRepData,
   BaseLineWithDetails,
   CashRoundingInput,
   CompanyInput,
   CurrencyInput,
   TaxDetails,
   TaxDetailsTaxData,
+  TaxRepGroupingKey,
   TaxTotalsSubtotal,
   TaxTotalsSummary,
   TaxTotalsTaxGroup,
@@ -57,13 +64,17 @@ import type {
 export type {
   AmountField,
   AmountValues,
+  AnalyticDistribution,
+  BaseLineGroupingKey,
   BaseLineInput,
   BaseLineTaxData,
   BaseLineTaxDetails,
+  BaseLineTaxRepData,
   BaseLineWithDetails,
   CashRoundingInput,
   CompanyInput,
   CurrencyInput,
+  DocumentAggregate,
   GroupingFunction,
   GroupingKey,
   LineAggregate,
@@ -73,6 +84,7 @@ export type {
   TaxDetails,
   TaxDetailsTaxData,
   TaxGroupInput,
+  TaxRepGroupingKey,
   TaxTotalsSubtotal,
   TaxTotalsSummary,
   TaxTotalsTaxGroup,
@@ -85,7 +97,9 @@ export type {
   TaxMode,
 };
 export {
+  addAccountingDataInBaseLinesTaxDetails,
   aggregateBaseLineTaxDetails,
+  aggregateBaseLines,
   computeAll,
   computeBaseLinesTaxDetails,
   distributeDeltaAmountSmoothly,

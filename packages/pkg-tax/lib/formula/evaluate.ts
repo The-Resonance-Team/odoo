@@ -13,6 +13,12 @@ import { PyZeroDivision, pyFloat, type PyValue } from './py-value';
 export interface EvaluateOptions {
   /** Milliseconds, supplied by the caller (pkg-tax never reads the time). Absent: no time limit. */
   clock?: () => number;
+  /**
+   * The fields held by the `product` and `uom` dicts. `_get_tax_details` builds them once for all `code` taxes of
+   * the computation (`_eval_taxes_computation_prepare_product_fields` is the union of their fields). Absent: the
+   * fields of this formula.
+   */
+  contextFields?: { product: readonly string[]; uom: readonly string[] };
 }
 
 export type EvaluateResult = { ok: true; value: PyValue } | { ok: false; error: FormulaError };
@@ -28,7 +34,11 @@ export function evaluateFormula(
   const parsed = parseWithLimits(checked.normalized);
   if (!parsed.ok) return parsed;
   try {
-    const names = buildContext(context, checked.info.productFields, checked.info.productUomFields);
+    const names = buildContext(
+      context,
+      options.contextFields?.product ?? checked.info.productFields,
+      options.contextFields?.uom ?? checked.info.productUomFields,
+    );
     return { ok: true, value: evaluate(parsed.tree.body, { names, deadline }) };
   } catch (error) {
     if (error instanceof PyZeroDivision) return { ok: true, value: pyFloat(0) };

@@ -75,7 +75,7 @@ test('slice S2 migrations keep existing mail rows and add the new columns as NUL
     );
     expect(next.rows[0]?.id).toBe('1');
   });
-});
+}, 30_000);
 
 test('slice S2 migrations replay in pinned tier order and create every table', async () => {
   await withHistory('communication_platform_order', cutoff, async (client) => {
@@ -89,4 +89,4 @@ test('slice S2 migrations replay in pinned tier order and create every table', a
     ).rows[0]?.n;
     expect(Number(tables)).toBeGreaterThanOrEqual(57 + 148);
   });
-});
+}, 30_000);

@@ -1,0 +1,28 @@
+{
+  "name": "@odoo/addon-base",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "bun check",
+    "check": "bun check",
+    "test": "bun test --pass-with-no-tests",
+    "test:integration": "bun test ./tests/migration-currency.integration.ts ./tests/migration-currency-checkpoint.integration.ts ./tests/migration-currency-safety.integration.ts ./tests/migration-currency-regression.integration.ts ./tests/migration-currency-collision.integration.ts ./tests/migration-currency-wide.integration.ts ./tests/migration-currency-lookups.integration.ts",
+    "test:partner": "bun test ./tests/migration-partner.integration.ts ./tests/migration-partner-identity.integration.ts ./tests/migration-partner-replay.integration.ts ./tests/migration-partner-evidence.integration.ts ./tests/migration-partner-safety.integration.ts",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
+  },
+  "dependencies": {
+    "@odoo/pkg-db": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.3",
+    "@types/node": "^26.6.11"
+  }
+}

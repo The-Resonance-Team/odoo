@@ -1,0 +1,393 @@
+Pager usage is off.
+=== INSTALLED ADDONS ===
+           name            
+---------------------------
+ api_doc
+ auth_passkey
+ auth_passkey_portal
+ auth_signup
+ auth_totp
+ auth_totp_mail
+ auth_totp_portal
+ barcodes
+ barcodes_gs1_nomenclature
+ base
+ base_address_extended
+ base_import
+ base_import_module
+ base_install_request
+ base_report_wkhtmltox
+ base_setup
+ bus
+ digest
+ google_gmail
+ html_editor
+ http_routing
+ iap
+ iap_mail
+ mail
+ mail_bot
+ microsoft_outlook
+ mysubscription
+ partner_autocomplete
+ phone_validation
+ portal
+ portal_discuss
+ privacy_lookup
+ product
+ resource
+ resource_mail
+ rpc
+ sms
+ stock
+ stock_sms
+ uom
+ web
+ web_tour
+ web_unsplash
+(43 rows)
+
+=== COLUMNS ===
+         table_name          |            column_name             |          data_type          | numeric_precision | numeric_scale | is_nullable |                 column_default                 
+-----------------------------+------------------------------------+-----------------------------+-------------------+---------------+-------------+------------------------------------------------
+ stock_move                  | id                                 | integer                     |                32 |             0 | NO          | nextval('stock_move_id_seq'::regclass)
+ stock_move                  | product_id                         | integer                     |                32 |             0 | NO          | 
+ stock_move                  | sequence                           | integer                     |                32 |             0 | YES         | 
+ stock_move                  | company_id                         | integer                     |                32 |             0 | NO          | 
+ stock_move                  | uom_id                             | integer                     |                32 |             0 | NO          | 
+ stock_move                  | location_id                        | integer                     |                32 |             0 | NO          | 
+ stock_move                  | location_dest_id                   | integer                     |                32 |             0 | NO          | 
+ stock_move                  | forecasted_location_id             | integer                     |                32 |             0 | YES         | 
+ stock_move                  | partner_id                         | integer                     |                32 |             0 | YES         | 
+ stock_move                  | picking_id                         | integer                     |                32 |             0 | YES         | 
+ stock_move                  | rule_id                            | integer                     |                32 |             0 | YES         | 
+ stock_move                  | picking_type_id                    | integer                     |                32 |             0 | YES         | 
+ stock_move                  | origin_returned_move_id            | integer                     |                32 |             0 | YES         | 
+ stock_move                  | restrict_partner_id                | integer                     |                32 |             0 | YES         | 
+ stock_move                  | warehouse_id                       | integer                     |                32 |             0 | YES         | 
+ stock_move                  | next_serial_count                  | integer                     |                32 |             0 | YES         | 
+ stock_move                  | orderpoint_id                      | integer                     |                32 |             0 | YES         | 
+ stock_move                  | packaging_uom_id                   | integer                     |                32 |             0 | YES         | 
+ stock_move                  | create_uid                         | integer                     |                32 |             0 | YES         | 
+ stock_move                  | write_uid                          | integer                     |                32 |             0 | YES         | 
+ stock_move                  | priority                           | character varying           |                   |               | YES         | 
+ stock_move                  | state                              | character varying           |                   |               | YES         | 
+ stock_move                  | origin                             | character varying           |                   |               | YES         | 
+ stock_move                  | procure_method                     | character varying           |                   |               | NO          | 
+ stock_move                  | inventory_name                     | character varying           |                   |               | YES         | 
+ stock_move                  | reference                          | character varying           |                   |               | YES         | 
+ stock_move                  | next_serial                        | character varying           |                   |               | YES         | 
+ stock_move                  | reservation_date                   | date                        |                   |               | YES         | 
+ stock_move                  | description_picking_manual         | text                        |                   |               | YES         | 
+ stock_move                  | product_qty                        | numeric                     |                   |               | YES         | 
+ stock_move                  | product_uom_qty                    | numeric                     |                   |               | NO          | 
+ stock_move                  | quantity                           | numeric                     |                   |               | YES         | 
+ stock_move                  | quantity_product_uom               | numeric                     |                   |               | YES         | 
+ stock_move                  | picked                             | boolean                     |                   |               | YES         | 
+ stock_move                  | is_scrap                           | boolean                     |                   |               | YES         | 
+ stock_move                  | propagate_cancel                   | boolean                     |                   |               | YES         | 
+ stock_move                  | is_inventory                       | boolean                     |                   |               | YES         | 
+ stock_move                  | additional                         | boolean                     |                   |               | YES         | 
+ stock_move                  | should_replenish_scrapped          | boolean                     |                   |               | YES         | 
+ stock_move                  | date                               | timestamp without time zone |                   |               | NO          | 
+ stock_move                  | date_deadline                      | timestamp without time zone |                   |               | YES         | 
+ stock_move                  | delay_alert_date                   | timestamp without time zone |                   |               | YES         | 
+ stock_move                  | create_date                        | timestamp without time zone |                   |               | YES         | 
+ stock_move                  | write_date                         | timestamp without time zone |                   |               | YES         | 
+ stock_move                  | price_unit                         | double precision            |                53 |               | YES         | 
+ stock_move                  | packaging_uom_qty                  | double precision            |                53 |               | YES         | 
+ stock_move_line             | id                                 | integer                     |                32 |             0 | NO          | nextval('stock_move_line_id_seq'::regclass)
+ stock_move_line             | picking_id                         | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | move_id                            | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | company_id                         | integer                     |                32 |             0 | NO          | 
+ stock_move_line             | product_id                         | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | uom_id                             | integer                     |                32 |             0 | NO          | 
+ stock_move_line             | package_id                         | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | lot_id                             | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | result_package_id                  | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | package_history_id                 | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | owner_id                           | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | location_id                        | integer                     |                32 |             0 | NO          | 
+ stock_move_line             | location_dest_id                   | integer                     |                32 |             0 | NO          | 
+ stock_move_line             | create_uid                         | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | write_uid                          | integer                     |                32 |             0 | YES         | 
+ stock_move_line             | lot_name                           | character varying           |                   |               | YES         | 
+ stock_move_line             | state                              | character varying           |                   |               | YES         | 
+ stock_move_line             | quantity                           | numeric                     |                   |               | YES         | 
+ stock_move_line             | quantity_product_uom               | numeric                     |                   |               | YES         | 
+ stock_move_line             | picked                             | boolean                     |                   |               | YES         | 
+ stock_move_line             | is_entire_pack                     | boolean                     |                   |               | YES         | 
+ stock_move_line             | date                               | timestamp without time zone |                   |               | YES         | 
+ stock_move_line             | create_date                        | timestamp without time zone |                   |               | YES         | 
+ stock_move_line             | write_date                         | timestamp without time zone |                   |               | YES         | 
+ stock_move_line_consume_rel | consume_line_id                    | integer                     |                32 |             0 | NO          | 
+ stock_move_line_consume_rel | produce_line_id                    | integer                     |                32 |             0 | NO          | 
+ stock_move_move_rel         | move_orig_id                       | integer                     |                32 |             0 | NO          | 
+ stock_move_move_rel         | move_dest_id                       | integer                     |                32 |             0 | NO          | 
+ stock_picking               | id                                 | integer                     |                32 |             0 | NO          | nextval('stock_picking_id_seq'::regclass)
+ stock_picking               | backorder_id                       | integer                     |                32 |             0 | YES         | 
+ stock_picking               | return_id                          | integer                     |                32 |             0 | YES         | 
+ stock_picking               | location_id                        | integer                     |                32 |             0 | NO          | 
+ stock_picking               | location_dest_id                   | integer                     |                32 |             0 | NO          | 
+ stock_picking               | picking_type_id                    | integer                     |                32 |             0 | NO          | 
+ stock_picking               | partner_id                         | integer                     |                32 |             0 | YES         | 
+ stock_picking               | company_id                         | integer                     |                32 |             0 | YES         | 
+ stock_picking               | user_id                            | integer                     |                32 |             0 | YES         | 
+ stock_picking               | owner_id                           | integer                     |                32 |             0 | YES         | 
+ stock_picking               | batch_id                           | integer                     |                32 |             0 | YES         | 
+ stock_picking               | batch_sequence                     | integer                     |                32 |             0 | YES         | 
+ stock_picking               | create_uid                         | integer                     |                32 |             0 | YES         | 
+ stock_picking               | write_uid                          | integer                     |                32 |             0 | YES         | 
+ stock_picking               | name                               | character varying           |                   |               | YES         | 
+ stock_picking               | origin                             | character varying           |                   |               | YES         | 
+ stock_picking               | move_type                          | character varying           |                   |               | NO          | 
+ stock_picking               | state                              | character varying           |                   |               | YES         | 
+ stock_picking               | priority                           | character varying           |                   |               | YES         | 
+ stock_picking               | picking_properties                 | jsonb                       |                   |               | YES         | 
+ stock_picking               | note                               | text                        |                   |               | YES         | 
+ stock_picking               | shipping_weight                    | numeric                     |                   |               | YES         | 
+ stock_picking               | has_deadline_issue                 | boolean                     |                   |               | YES         | 
+ stock_picking               | printed                            | boolean                     |                   |               | YES         | 
+ stock_picking               | is_locked                          | boolean                     |                   |               | YES         | 
+ stock_picking               | show_return                        | boolean                     |                   |               | YES         | 
+ stock_picking               | scheduled_date                     | timestamp without time zone |                   |               | YES         | 
+ stock_picking               | date_deadline                      | timestamp without time zone |                   |               | YES         | 
+ stock_picking               | date_done                          | timestamp without time zone |                   |               | YES         | 
+ stock_picking               | create_date                        | timestamp without time zone |                   |               | YES         | 
+ stock_picking               | write_date                         | timestamp without time zone |                   |               | YES         | 
+ stock_picking_type          | id                                 | integer                     |                32 |             0 | NO          | nextval('stock_picking_type_id_seq'::regclass)
+ stock_picking_type          | color                              | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | sequence                           | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | sequence_id                        | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | default_location_src_id            | integer                     |                32 |             0 | NO          | 
+ stock_picking_type          | default_location_dest_id           | integer                     |                32 |             0 | NO          | 
+ stock_picking_type          | allocated_location_id              | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | return_picking_type_id             | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | warehouse_id                       | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | reservation_days_before            | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | reservation_days_before_priority   | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | company_id                         | integer                     |                32 |             0 | NO          | 
+ stock_picking_type          | batch_max_lines                    | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | batch_max_pickings                 | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | create_uid                         | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | write_uid                          | integer                     |                32 |             0 | YES         | 
+ stock_picking_type          | code                               | character varying           |                   |               | NO          | 
+ stock_picking_type          | reservation_method                 | character varying           |                   |               | NO          | 
+ stock_picking_type          | product_label_format               | character varying           |                   |               | YES         | 
+ stock_picking_type          | lot_label_format                   | character varying           |                   |               | YES         | 
+ stock_picking_type          | package_label_to_print             | character varying           |                   |               | YES         | 
+ stock_picking_type          | barcode                            | character varying           |                   |               | YES         | 
+ stock_picking_type          | create_backorder                   | character varying           |                   |               | NO          | 
+ stock_picking_type          | move_type                          | character varying           |                   |               | NO          | 
+ stock_picking_type          | wave_date_granularity              | character varying           |                   |               | YES         | 
+ stock_picking_type          | name                               | jsonb                       |                   |               | NO          | 
+ stock_picking_type          | picking_properties_definition      | jsonb                       |                   |               | YES         | 
+ stock_picking_type          | batch_properties_definition        | jsonb                       |                   |               | YES         | 
+ stock_picking_type          | show_entire_packs                  | boolean                     |                   |               | YES         | 
+ stock_picking_type          | set_package_type                   | boolean                     |                   |               | YES         | 
+ stock_picking_type          | active                             | boolean                     |                   |               | YES         | 
+ stock_picking_type          | use_create_lots                    | boolean                     |                   |               | YES         | 
+ stock_picking_type          | use_existing_lots                  | boolean                     |                   |               | YES         | 
+ stock_picking_type          | print_label                        | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_show_allocation_report        | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_delivery_slip           | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_return_slip             | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_product_labels          | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_lot_labels              | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_reception_report        | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_reception_report_labels | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_packages                | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_print_package_label           | boolean                     |                   |               | YES         | 
+ stock_picking_type          | auto_batch                         | boolean                     |                   |               | YES         | 
+ stock_picking_type          | batch_group_by_partner             | boolean                     |                   |               | YES         | 
+ stock_picking_type          | batch_group_by_destination         | boolean                     |                   |               | YES         | 
+ stock_picking_type          | batch_group_by_src_loc             | boolean                     |                   |               | YES         | 
+ stock_picking_type          | batch_group_by_dest_loc            | boolean                     |                   |               | YES         | 
+ stock_picking_type          | wave_group_by_product              | boolean                     |                   |               | YES         | 
+ stock_picking_type          | wave_group_by_category             | boolean                     |                   |               | YES         | 
+ stock_picking_type          | wave_group_by_location             | boolean                     |                   |               | YES         | 
+ stock_picking_type          | wave_group_by_date                 | boolean                     |                   |               | YES         | 
+ stock_picking_type          | batch_auto_confirm                 | boolean                     |                   |               | YES         | 
+ stock_picking_type          | create_date                        | timestamp without time zone |                   |               | YES         | 
+ stock_picking_type          | write_date                         | timestamp without time zone |                   |               | YES         | 
+(160 rows)
+
+=== CONSTRAINTS ===
+         table_name          |                     conname                      |                                        definition                                         
+-----------------------------+--------------------------------------------------+-------------------------------------------------------------------------------------------
+ stock_move                  | stock_move_company_id_fkey                       | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE RESTRICT
+ stock_move                  | stock_move_create_uid_fkey                       | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_move                  | stock_move_forecasted_location_id_fkey           | FOREIGN KEY (forecasted_location_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_move                  | stock_move_location_dest_id_fkey                 | FOREIGN KEY (location_dest_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_move                  | stock_move_location_id_fkey                      | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_move                  | stock_move_orderpoint_id_fkey                    | FOREIGN KEY (orderpoint_id) REFERENCES stock_warehouse_orderpoint(id) ON DELETE SET NULL
+ stock_move                  | stock_move_origin_returned_move_id_fkey          | FOREIGN KEY (origin_returned_move_id) REFERENCES stock_move(id) ON DELETE SET NULL
+ stock_move                  | stock_move_packaging_uom_id_fkey                 | FOREIGN KEY (packaging_uom_id) REFERENCES uom_uom(id) ON DELETE SET NULL
+ stock_move                  | stock_move_partner_id_fkey                       | FOREIGN KEY (partner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_move                  | stock_move_picking_id_fkey                       | FOREIGN KEY (picking_id) REFERENCES stock_picking(id) ON DELETE SET NULL
+ stock_move                  | stock_move_picking_type_id_fkey                  | FOREIGN KEY (picking_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_move                  | stock_move_pkey                                  | PRIMARY KEY (id)
+ stock_move                  | stock_move_product_id_fkey                       | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE CASCADE
+ stock_move                  | stock_move_restrict_partner_id_fkey              | FOREIGN KEY (restrict_partner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_move                  | stock_move_rule_id_fkey                          | FOREIGN KEY (rule_id) REFERENCES stock_rule(id) ON DELETE RESTRICT
+ stock_move                  | stock_move_uom_id_fkey                           | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE RESTRICT
+ stock_move                  | stock_move_warehouse_id_fkey                     | FOREIGN KEY (warehouse_id) REFERENCES stock_warehouse(id) ON DELETE SET NULL
+ stock_move                  | stock_move_write_uid_fkey                        | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_move_move_rel         | stock_move_move_rel_move_dest_id_fkey            | FOREIGN KEY (move_dest_id) REFERENCES stock_move(id) ON DELETE CASCADE
+ stock_move_move_rel         | stock_move_move_rel_move_orig_id_fkey            | FOREIGN KEY (move_orig_id) REFERENCES stock_move(id) ON DELETE CASCADE
+ stock_move_move_rel         | stock_move_move_rel_pkey                         | PRIMARY KEY (move_orig_id, move_dest_id)
+ stock_move_line             | stock_move_line_company_id_fkey                  | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE RESTRICT
+ stock_move_line             | stock_move_line_create_uid_fkey                  | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_move_line             | stock_move_line_location_dest_id_fkey            | FOREIGN KEY (location_dest_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_move_line             | stock_move_line_location_id_fkey                 | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_move_line             | stock_move_line_lot_id_fkey                      | FOREIGN KEY (lot_id) REFERENCES stock_lot(id) ON DELETE SET NULL
+ stock_move_line             | stock_move_line_move_id_fkey                     | FOREIGN KEY (move_id) REFERENCES stock_move(id) ON DELETE SET NULL
+ stock_move_line             | stock_move_line_owner_id_fkey                    | FOREIGN KEY (owner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_move_line             | stock_move_line_package_history_id_fkey          | FOREIGN KEY (package_history_id) REFERENCES stock_package_history(id) ON DELETE SET NULL
+ stock_move_line             | stock_move_line_package_id_fkey                  | FOREIGN KEY (package_id) REFERENCES stock_package(id) ON DELETE RESTRICT
+ stock_move_line             | stock_move_line_picking_id_fkey                  | FOREIGN KEY (picking_id) REFERENCES stock_picking(id) ON DELETE SET NULL
+ stock_move_line             | stock_move_line_pkey                             | PRIMARY KEY (id)
+ stock_move_line             | stock_move_line_product_id_fkey                  | FOREIGN KEY (product_id) REFERENCES product_product(id) ON DELETE CASCADE
+ stock_move_line             | stock_move_line_result_package_id_fkey           | FOREIGN KEY (result_package_id) REFERENCES stock_package(id) ON DELETE RESTRICT
+ stock_move_line             | stock_move_line_uom_id_fkey                      | FOREIGN KEY (uom_id) REFERENCES uom_uom(id) ON DELETE RESTRICT
+ stock_move_line             | stock_move_line_write_uid_fkey                   | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_move_line_consume_rel | stock_move_line_consume_rel_consume_line_id_fkey | FOREIGN KEY (consume_line_id) REFERENCES stock_move_line(id) ON DELETE CASCADE
+ stock_move_line_consume_rel | stock_move_line_consume_rel_pkey                 | PRIMARY KEY (consume_line_id, produce_line_id)
+ stock_move_line_consume_rel | stock_move_line_consume_rel_produce_line_id_fkey | FOREIGN KEY (produce_line_id) REFERENCES stock_move_line(id) ON DELETE CASCADE
+ stock_picking               | stock_picking_backorder_id_fkey                  | FOREIGN KEY (backorder_id) REFERENCES stock_picking(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_batch_id_fkey                      | FOREIGN KEY (batch_id) REFERENCES stock_picking_batch(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_company_id_fkey                    | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_create_uid_fkey                    | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_location_dest_id_fkey              | FOREIGN KEY (location_dest_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_picking               | stock_picking_location_id_fkey                   | FOREIGN KEY (location_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_picking               | stock_picking_name_uniq                          | UNIQUE (name, company_id)
+ stock_picking               | stock_picking_owner_id_fkey                      | FOREIGN KEY (owner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_partner_id_fkey                    | FOREIGN KEY (partner_id) REFERENCES res_partner(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_picking_type_id_fkey               | FOREIGN KEY (picking_type_id) REFERENCES stock_picking_type(id) ON DELETE RESTRICT
+ stock_picking               | stock_picking_pkey                               | PRIMARY KEY (id)
+ stock_picking               | stock_picking_return_id_fkey                     | FOREIGN KEY (return_id) REFERENCES stock_picking(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_user_id_fkey                       | FOREIGN KEY (user_id) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_picking               | stock_picking_write_uid_fkey                     | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_picking_type          | stock_picking_type_allocated_location_id_fkey    | FOREIGN KEY (allocated_location_id) REFERENCES stock_location(id) ON DELETE SET NULL
+ stock_picking_type          | stock_picking_type_company_id_fkey               | FOREIGN KEY (company_id) REFERENCES res_company(id) ON DELETE RESTRICT
+ stock_picking_type          | stock_picking_type_create_uid_fkey               | FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+ stock_picking_type          | stock_picking_type_default_location_dest_id_fkey | FOREIGN KEY (default_location_dest_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_picking_type          | stock_picking_type_default_location_src_id_fkey  | FOREIGN KEY (default_location_src_id) REFERENCES stock_location(id) ON DELETE RESTRICT
+ stock_picking_type          | stock_picking_type_pkey                          | PRIMARY KEY (id)
+ stock_picking_type          | stock_picking_type_return_picking_type_id_fkey   | FOREIGN KEY (return_picking_type_id) REFERENCES stock_picking_type(id) ON DELETE SET NULL
+ stock_picking_type          | stock_picking_type_sequence_id_fkey              | FOREIGN KEY (sequence_id) REFERENCES ir_sequence(id) ON DELETE SET NULL
+ stock_picking_type          | stock_picking_type_warehouse_id_fkey             | FOREIGN KEY (warehouse_id) REFERENCES stock_warehouse(id) ON DELETE CASCADE
+ stock_picking_type          | stock_picking_type_write_uid_fkey                | FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+(63 rows)
+
+=== INDEXES ===
+          tablename          |                            indexname                            |                                                                                                                                                                              indexdef                                                                                                                                                                              
+-----------------------------+-----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ stock_move                  | stock_move__company_id_index                                    | CREATE INDEX stock_move__company_id_index ON public.stock_move USING btree (company_id)
+ stock_move                  | stock_move__date_index                                          | CREATE INDEX stock_move__date_index ON public.stock_move USING btree (date)
+ stock_move                  | stock_move__forecasted_location_id_index                        | CREATE INDEX stock_move__forecasted_location_id_index ON public.stock_move USING btree (forecasted_location_id)
+ stock_move                  | stock_move__location_dest_id_index                              | CREATE INDEX stock_move__location_dest_id_index ON public.stock_move USING btree (location_dest_id)
+ stock_move                  | stock_move__location_id_index                                   | CREATE INDEX stock_move__location_id_index ON public.stock_move USING btree (location_id)
+ stock_move                  | stock_move__orderpoint_id_index                                 | CREATE INDEX stock_move__orderpoint_id_index ON public.stock_move USING btree (orderpoint_id)
+ stock_move                  | stock_move__origin_returned_move_id_index                       | CREATE INDEX stock_move__origin_returned_move_id_index ON public.stock_move USING btree (origin_returned_move_id)
+ stock_move                  | stock_move__partner_id_index                                    | CREATE INDEX stock_move__partner_id_index ON public.stock_move USING btree (partner_id) WHERE (partner_id IS NOT NULL)
+ stock_move                  | stock_move__picking_id_index                                    | CREATE INDEX stock_move__picking_id_index ON public.stock_move USING btree (picking_id)
+ stock_move                  | stock_move__picking_type_id_index                               | CREATE INDEX stock_move__picking_type_id_index ON public.stock_move USING btree (picking_type_id) WHERE (picking_type_id IS NOT NULL)
+ stock_move                  | stock_move__product_id_index                                    | CREATE INDEX stock_move__product_id_index ON public.stock_move USING btree (product_id)
+ stock_move                  | stock_move__restrict_partner_id_index                           | CREATE INDEX stock_move__restrict_partner_id_index ON public.stock_move USING btree (restrict_partner_id) WHERE (restrict_partner_id IS NOT NULL)
+ stock_move                  | stock_move__state_index                                         | CREATE INDEX stock_move__state_index ON public.stock_move USING btree (state)
+ stock_move                  | stock_move_pkey                                                 | CREATE UNIQUE INDEX stock_move_pkey ON public.stock_move USING btree (id)
+ stock_move                  | stock_move_product_location_index                               | CREATE INDEX stock_move_product_location_index ON public.stock_move USING btree (product_id, location_id, location_dest_id, company_id, state)
+ stock_move_line             | stock_move_line__company_id_index                               | CREATE INDEX stock_move_line__company_id_index ON public.stock_move_line USING btree (company_id)
+ stock_move_line             | stock_move_line__location_dest_id_index                         | CREATE INDEX stock_move_line__location_dest_id_index ON public.stock_move_line USING btree (location_dest_id)
+ stock_move_line             | stock_move_line__location_id_index                              | CREATE INDEX stock_move_line__location_id_index ON public.stock_move_line USING btree (location_id)
+ stock_move_line             | stock_move_line__lot_id_index                                   | CREATE INDEX stock_move_line__lot_id_index ON public.stock_move_line USING btree (lot_id)
+ stock_move_line             | stock_move_line__move_id_index                                  | CREATE INDEX stock_move_line__move_id_index ON public.stock_move_line USING btree (move_id)
+ stock_move_line             | stock_move_line__owner_id_index                                 | CREATE INDEX stock_move_line__owner_id_index ON public.stock_move_line USING btree (owner_id) WHERE (owner_id IS NOT NULL)
+ stock_move_line             | stock_move_line__package_history_id_index                       | CREATE INDEX stock_move_line__package_history_id_index ON public.stock_move_line USING btree (package_history_id) WHERE (package_history_id IS NOT NULL)
+ stock_move_line             | stock_move_line__picking_id_index                               | CREATE INDEX stock_move_line__picking_id_index ON public.stock_move_line USING btree (picking_id)
+ stock_move_line             | stock_move_line__product_id_index                               | CREATE INDEX stock_move_line__product_id_index ON public.stock_move_line USING btree (product_id)
+ stock_move_line             | stock_move_line__result_package_id_index                        | CREATE INDEX stock_move_line__result_package_id_index ON public.stock_move_line USING btree (result_package_id) WHERE (result_package_id IS NOT NULL)
+ stock_move_line             | stock_move_line_free_reservation_index                          | CREATE INDEX stock_move_line_free_reservation_index ON public.stock_move_line USING btree (id, company_id, product_id, lot_id, location_id, owner_id, package_id) WHERE (((state IS NULL) OR ((state)::text <> ALL ((ARRAY['cancel'::character varying, 'done'::character varying])::text[]))) AND (quantity_product_uom > (0)::numeric) AND (picked IS NOT TRUE))
+ stock_move_line             | stock_move_line_pkey                                            | CREATE UNIQUE INDEX stock_move_line_pkey ON public.stock_move_line USING btree (id)
+ stock_move_line_consume_rel | stock_move_line_consume_rel_pkey                                | CREATE UNIQUE INDEX stock_move_line_consume_rel_pkey ON public.stock_move_line_consume_rel USING btree (consume_line_id, produce_line_id)
+ stock_move_line_consume_rel | stock_move_line_consume_rel_produce_line_id_consume_line_id_idx | CREATE INDEX stock_move_line_consume_rel_produce_line_id_consume_line_id_idx ON public.stock_move_line_consume_rel USING btree (produce_line_id, consume_line_id)
+ stock_move_move_rel         | stock_move_move_rel_move_dest_id_move_orig_id_idx               | CREATE INDEX stock_move_move_rel_move_dest_id_move_orig_id_idx ON public.stock_move_move_rel USING btree (move_dest_id, move_orig_id)
+ stock_move_move_rel         | stock_move_move_rel_pkey                                        | CREATE UNIQUE INDEX stock_move_move_rel_pkey ON public.stock_move_move_rel USING btree (move_orig_id, move_dest_id)
+ stock_picking               | stock_picking__backorder_id_index                               | CREATE INDEX stock_picking__backorder_id_index ON public.stock_picking USING btree (backorder_id) WHERE (backorder_id IS NOT NULL)
+ stock_picking               | stock_picking__batch_id_index                                   | CREATE INDEX stock_picking__batch_id_index ON public.stock_picking USING btree (batch_id)
+ stock_picking               | stock_picking__company_id_index                                 | CREATE INDEX stock_picking__company_id_index ON public.stock_picking USING btree (company_id)
+ stock_picking               | stock_picking__owner_id_index                                   | CREATE INDEX stock_picking__owner_id_index ON public.stock_picking USING btree (owner_id) WHERE (owner_id IS NOT NULL)
+ stock_picking               | stock_picking__partner_id_index                                 | CREATE INDEX stock_picking__partner_id_index ON public.stock_picking USING btree (partner_id) WHERE (partner_id IS NOT NULL)
+ stock_picking               | stock_picking__picking_type_id_index                            | CREATE INDEX stock_picking__picking_type_id_index ON public.stock_picking USING btree (picking_type_id)
+ stock_picking               | stock_picking__return_id_index                                  | CREATE INDEX stock_picking__return_id_index ON public.stock_picking USING btree (return_id) WHERE (return_id IS NOT NULL)
+ stock_picking               | stock_picking__scheduled_date_index                             | CREATE INDEX stock_picking__scheduled_date_index ON public.stock_picking USING btree (scheduled_date)
+ stock_picking               | stock_picking__state_index                                      | CREATE INDEX stock_picking__state_index ON public.stock_picking USING btree (state)
+ stock_picking               | stock_picking_name_uniq                                         | CREATE UNIQUE INDEX stock_picking_name_uniq ON public.stock_picking USING btree (name, company_id)
+ stock_picking               | stock_picking_pkey                                              | CREATE UNIQUE INDEX stock_picking_pkey ON public.stock_picking USING btree (id)
+ stock_picking_type          | stock_picking_type__company_id_index                            | CREATE INDEX stock_picking_type__company_id_index ON public.stock_picking_type USING btree (company_id)
+ stock_picking_type          | stock_picking_type__return_picking_type_id_index                | CREATE INDEX stock_picking_type__return_picking_type_id_index ON public.stock_picking_type USING btree (return_picking_type_id) WHERE (return_picking_type_id IS NOT NULL)
+ stock_picking_type          | stock_picking_type_pkey                                         | CREATE UNIQUE INDEX stock_picking_type_pkey ON public.stock_picking_type USING btree (id)
+(45 rows)
+
+=== FOREIGN KEYS ===
+         table_name          |       column_name        |     foreign_table_name     | delete_rule 
+-----------------------------+--------------------------+----------------------------+-------------
+ stock_move                  | company_id               | res_company                | RESTRICT
+ stock_move                  | create_uid               | res_users                  | SET NULL
+ stock_move                  | forecasted_location_id   | stock_location             | SET NULL
+ stock_move                  | location_dest_id         | stock_location             | RESTRICT
+ stock_move                  | location_id              | stock_location             | RESTRICT
+ stock_move                  | orderpoint_id            | stock_warehouse_orderpoint | SET NULL
+ stock_move                  | origin_returned_move_id  | stock_move                 | SET NULL
+ stock_move                  | packaging_uom_id         | uom_uom                    | SET NULL
+ stock_move                  | partner_id               | res_partner                | SET NULL
+ stock_move                  | picking_id               | stock_picking              | SET NULL
+ stock_move                  | picking_type_id          | stock_picking_type         | SET NULL
+ stock_move                  | product_id               | product_product            | CASCADE
+ stock_move                  | restrict_partner_id      | res_partner                | SET NULL
+ stock_move                  | rule_id                  | stock_rule                 | RESTRICT
+ stock_move                  | uom_id                   | uom_uom                    | RESTRICT
+ stock_move                  | warehouse_id             | stock_warehouse            | SET NULL
+ stock_move                  | write_uid                | res_users                  | SET NULL
+ stock_move_line             | company_id               | res_company                | RESTRICT
+ stock_move_line             | create_uid               | res_users                  | SET NULL
+ stock_move_line             | location_dest_id         | stock_location             | RESTRICT
+ stock_move_line             | location_id              | stock_location             | RESTRICT
+ stock_move_line             | lot_id                   | stock_lot                  | SET NULL
+ stock_move_line             | move_id                  | stock_move                 | SET NULL
+ stock_move_line             | owner_id                 | res_partner                | SET NULL
+ stock_move_line             | package_history_id       | stock_package_history      | SET NULL
+ stock_move_line             | package_id               | stock_package              | RESTRICT
+ stock_move_line             | picking_id               | stock_picking              | SET NULL
+ stock_move_line             | product_id               | product_product            | CASCADE
+ stock_move_line             | result_package_id        | stock_package              | RESTRICT
+ stock_move_line             | uom_id                   | uom_uom                    | RESTRICT
+ stock_move_line             | write_uid                | res_users                  | SET NULL
+ stock_move_line_consume_rel | consume_line_id          | stock_move_line            | CASCADE
+ stock_move_line_consume_rel | produce_line_id          | stock_move_line            | CASCADE
+ stock_move_move_rel         | move_dest_id             | stock_move                 | CASCADE
+ stock_move_move_rel         | move_orig_id             | stock_move                 | CASCADE
+ stock_picking               | backorder_id             | stock_picking              | SET NULL
+ stock_picking               | batch_id                 | stock_picking_batch        | SET NULL
+ stock_picking               | company_id               | res_company                | SET NULL
+ stock_picking               | create_uid               | res_users                  | SET NULL
+ stock_picking               | location_dest_id         | stock_location             | RESTRICT
+ stock_picking               | location_id              | stock_location             | RESTRICT
+ stock_picking               | owner_id                 | res_partner                | SET NULL
+ stock_picking               | partner_id               | res_partner                | SET NULL
+ stock_picking               | picking_type_id          | stock_picking_type         | RESTRICT
+ stock_picking               | return_id                | stock_picking              | SET NULL
+ stock_picking               | user_id                  | res_users                  | SET NULL
+ stock_picking               | write_uid                | res_users                  | SET NULL
+ stock_picking_type          | allocated_location_id    | stock_location             | SET NULL
+ stock_picking_type          | company_id               | res_company                | RESTRICT
+ stock_picking_type          | create_uid               | res_users                  | SET NULL
+ stock_picking_type          | default_location_dest_id | stock_location             | RESTRICT
+ stock_picking_type          | default_location_src_id  | stock_location             | RESTRICT
+ stock_picking_type          | return_picking_type_id   | stock_picking_type         | SET NULL
+ stock_picking_type          | sequence_id              | ir_sequence                | SET NULL
+ stock_picking_type          | warehouse_id             | stock_warehouse            | CASCADE
+ stock_picking_type          | write_uid                | res_users                  | SET NULL
+(56 rows)
+

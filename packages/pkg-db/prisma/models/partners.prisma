@@ -42,6 +42,7 @@ model Company {
   pickings                StockPicking[]
   stockMoves              StockMove[]
   stockMoveLines          StockMoveLine[]
+  analyticAccounts        AnalyticAccount[]
   sequence                Int?
   parentPath              String?                   @map("parent_path")
   email                   String?
@@ -375,8 +376,9 @@ model Partner {
   ownedPickings         StockPicking[]            @relation("PickingOwner")
   stockMoves            StockMove[] @relation("StockMove_partnerId")
   stockMoveLines        StockMoveLine[]
-  partnerAddressDetails PartnerAddressDetail[]
-  partnerGeolocations   PartnerGeolocation[]
+  migrationPartnerMappings MigrationPartnerMapping[]
+  partnerAddressDetails    PartnerAddressDetail[]
+  partnerGeolocations      PartnerGeolocation[]
 
   discussChannelMembers            DiscussChannelMember[]
   discussChannelRtcSessions        DiscussChannelRtcSession[]

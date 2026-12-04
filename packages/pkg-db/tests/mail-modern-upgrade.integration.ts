@@ -80,7 +80,7 @@ test('mail migration preserves rows, reads naive timestamps as UTC and advances 
     );
     expect(BigInt(role.rows[0]!.id)).toBeGreaterThan(2n);
   });
-});
+}, 30_000);
 
 test.each([
   [

@@ -41,3 +41,23 @@ If a case needs a bypass, ask — do not add an inline suppression.
 
 Run `bun run lint:boundaries` (`depcruise packages`) to enforce all four rules.
 The config lives at `.dependency-cruiser.cjs`; no per-package config is needed.
+
+
+## Package scripts (canonical)
+
+Root scripts are the canonical entrypoints for the whole workspace:
+
+- `bun fmt` / `bun run format:check` — format all files.
+- `bun run lint` — lint all files.
+- `bun run check` — typecheck via Turbo (`bun check` per package).
+- `bun run test` — run package tests via Turbo.
+
+Do not add per-package `format`/`format:check`/`lint` scripts; root already covers them.
+Keep per-package scripts only when a tool/orchestrator needs them:
+
+- `check`: `bun check` (required for Turbo `check` task).
+- `test`: package test command (required for Turbo `test` task).
+- `build`: only when the package has a real build or must participate in Turbo build graph.
+- Package-specific scripts are fine when unique (e.g. `test:integration`, `generate`, `generate:check`, app `dev/start`).
+
+For a new package, start minimal: `check` + `test` (+ `build` only if needed) and any package-specific scripts.

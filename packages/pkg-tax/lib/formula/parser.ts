@@ -7,6 +7,10 @@ import { tokenize } from './tokenizer';
 
 class Parser extends LambdaParser {
   expression(): Expr {
+    return this.nested(() => this.expressionRule());
+  }
+
+  private expressionRule(): Expr {
     if (this.acceptKeyword('lambda')) return this.lambdef();
     const body = this.disjunction();
     if (!this.acceptKeyword('if')) return body;
@@ -52,7 +56,7 @@ class Parser extends LambdaParser {
   }
 
   protected fieldExpression(text: string): Expr {
-    const parser = new Parser(tokenize(text, true));
+    const parser = new Parser(tokenize(text, true), this.maxNesting - this.depth);
     const value = parser.isKeyword('yield') ? parser.yieldExpression() : parser.starExpressions();
     if (parser.peek().type !== 'ENDMARKER') parser.fail();
     return value;
@@ -76,7 +80,7 @@ class Parser extends LambdaParser {
   }
 }
 
-/** The AST of `source`; throws `FormulaFailure` (code `invalid_formula` or `unsupported_escape`). */
-export function parseEvalSource(source: string): Expression {
-  return new Parser(tokenize(source)).parseEval();
+/** The AST of `source`; throws `FormulaFailure` (code `invalid_formula`, `unsupported_escape`, or `nesting_too_deep` past `maxNesting`). */
+export function parseEvalSource(source: string, maxNesting = Infinity): Expression {
+  return new Parser(tokenize(source), maxNesting).parseEval();
 }

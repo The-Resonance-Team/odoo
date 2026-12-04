@@ -39,7 +39,7 @@ company, and validate the day. No rounding mode is added.
 
 ## Oracle provenance (hypotheses checked, not copied into this package)
 
-Source: `/tmp/opencode/currency-rate-d1sxq6/REPORT.md` and `evidence.md`.
+Source: local disposable capture workspace `currency-rate-d1sxq6` (`REPORT.md`, `evidence.md`; not bundled in repo).
 Two fresh, uniquely named disposable PostgreSQL 17 containers were created
 for that staging work and removed after capture. Fresh databases used
 `en_US`, no demo data and no country; Odoo source was mounted read-only.
@@ -144,7 +144,7 @@ access, parse dates, or expose a public API; it is not Odoo's default
 monetary-rounding or general parity claim. Evidence:
 `odoo-old/odoo/addons/base/models/res_currency.py:174-216,225-236,348-378,433-439`,
 `odoo-old/odoo/addons/base/models/res_company.py:190-194`, synthetic
-disposable-PG17 oracles in `/tmp/opencode/currency-rate-d1sxq6/REPORT.md`,
+disposable-PG17 oracles in the local `currency-rate-d1sxq6` capture report (not bundled),
 and 21 focused tests in `packages/pkg-currency/tests/`.
 ```
 

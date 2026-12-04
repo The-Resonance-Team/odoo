@@ -797,8 +797,8 @@ From the worktree root:
 
 ```bash
 # Scan the 632 production addons in dependency order (JSON on stdout)
-python3 scripts/scan-odoo-addons.py --all --production --odoo-old /path/to/odoo-old > /tmp/scan.json
-python3 -c "import json;print(len(json.load(open('/tmp/scan.json'))['addons']))"   # 632
+python3 scripts/scan-odoo-addons.py --all --production --odoo-old /path/to/odoo-old > scan.json
+python3 -c "import json;print(len(json.load(open('scan.json'))['addons']))"   # 632
 
 # One addon, or all 670 manifests, or just the order
 python3 scripts/scan-odoo-addons.py --addon uom --odoo-old /path/to/odoo-old

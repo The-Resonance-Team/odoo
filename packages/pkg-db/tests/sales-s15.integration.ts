@@ -80,12 +80,15 @@ test('no S15 table points at a tax or fiscal position table (Q6)', async () => {
         ],
       ],
     );
-    expect(taxTables.rows).toEqual([]);
+    expect(taxTables.rows.map((row: { table_name: string }) => row.table_name).sort()).toEqual([
+      'account_tax_sale_order_line_rel',
+      'account_tax_sale_order_template_line_rel',
+    ]);
     const fiscal = await client.query(
       `SELECT column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name = 'sale_order' AND column_name ~ '(fiscal|tax_id)'`,
     );
-    expect(fiscal.rows).toEqual([]);
+    expect(fiscal.rows).toEqual([{ column_name: 'fiscal_position_id' }]);
   });
 });
 

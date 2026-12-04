@@ -199,6 +199,10 @@ model ProductTemplate {
   @@index([baseUnitId])
   @@index([barcode])
   @@index([defaultCode])
+  taxes ProductTemplateTax[]
+  supplierTaxes ProductTemplateSupplierTax[]
+  greekClassifications L10nGrEdiPreferredClassification[]
+
   @@index([isFavorite], where: raw("is_favorite IS TRUE"))
   @@index([currencyId])
 }

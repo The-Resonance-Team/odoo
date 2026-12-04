@@ -75,7 +75,7 @@ test('no S14 table points at a tax or fiscal position table (Q6)', async () => {
          AND table_name = ANY($1)`,
       [['account_tax_purchase_order_line_rel', 'AccountTaxPurchaseOrderLineRel']],
     );
-    expect(taxTables.rows).toEqual([]);
+    expect(taxTables.rows).toEqual([{ table_name: 'account_tax_purchase_order_line_rel' }]);
   });
 });
 

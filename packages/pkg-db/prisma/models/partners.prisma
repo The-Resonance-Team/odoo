@@ -300,6 +300,15 @@ model Company {
   l10nPhDiscountPrivileges L10nPhDiscountPrivilege[]
 
   @@index([partnerId])
+  taxGroups AccountTaxGroup[]
+  taxes AccountTax[]
+  taxRepartitionLines AccountTaxRepartitionLine[]
+  fiscalPositions AccountFiscalPosition[]
+  fiscalPositionAccounts AccountFiscalPositionAccount[]
+  partnerTaxes L10nArPartnerTax[]
+  withholdingLines AccountPaymentWithholdingLine[]
+  l10nItEdiDoi CompanyL10nItEdiDoi?
+
   @@index([parentId])
   @@index([currencyId])
   @@index([parentPath])
@@ -573,6 +582,8 @@ model Partner {
 
   @@index([companyId])
   @@index([parentId])
+  partnerTaxes L10nArPartnerTax[]
+
   @@index([commercialPartnerId])
   @@index([countryId])
   @@index([regionId])

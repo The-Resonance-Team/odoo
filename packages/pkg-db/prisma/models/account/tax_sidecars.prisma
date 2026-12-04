@@ -1,0 +1,276 @@
+// Localization and addon columns on the tax tables (ADR 0006). One sidecar per
+// declaring addon. Shared UBL columns live on the account_edi_ubl_cii sidecar.
+// Selections stay open: many are selection_add or module constants.
+
+model AccountTaxAccountEdiUblCii {
+  accountTaxId                      BigInt     @id @map("account_tax_id")
+  accountTax                        AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ublCiiTaxCategoryCode             String?    @map("ubl_cii_tax_category_code")
+  ublCiiTaxExemptionReason          String?    @map("ubl_cii_tax_exemption_reason")
+  ublCiiTaxExemptionReasonCode      String?    @map("ubl_cii_tax_exemption_reason_code")
+}
+
+model AccountTaxL10nDo {
+  accountTaxId   BigInt     @id @map("account_tax_id")
+  accountTax     AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nDoIsrType  String?    @map("l10n_do_isr_type")
+}
+
+model AccountTaxGroupL10nEc {
+  accountTaxGroupId BigInt          @id @map("account_tax_group_id")
+  accountTaxGroup   AccountTaxGroup @relation(fields: [accountTaxGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nEcType        String?         @map("l10n_ec_type")
+}
+
+model AccountTaxL10nEc {
+  accountTaxId     BigInt     @id @map("account_tax_id")
+  accountTax       AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nEcCodeBase   String?    @map("l10n_ec_code_base")
+  l10nEcCodeApplied String?   @map("l10n_ec_code_applied")
+  l10nEcCodeAts    String?    @map("l10n_ec_code_ats")
+}
+
+model AccountTaxL10nKe {
+  accountTaxId      BigInt          @id @map("account_tax_id")
+  accountTax        AccountTax      @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nKeItemCodeId  BigInt?         @map("l10n_ke_item_code_id")
+  l10nKeItemCode    L10nKeItemCode? @relation(fields: [l10nKeItemCodeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10nKeItemCodeId])
+}
+
+model AccountTaxL10nIn {
+  accountTaxId        BigInt     @id @map("account_tax_id")
+  accountTax          AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nInReverseCharge Boolean?   @map("l10n_in_reverse_charge")
+  l10nInIsLut         Boolean?   @map("l10n_in_is_lut")
+  l10nInTaxType       String?    @map("l10n_in_tax_type")
+}
+
+model AccountTaxL10nUy {
+  accountTaxId       BigInt     @id @map("account_tax_id")
+  accountTax         AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nUyTaxCategory  String?    @map("l10n_uy_tax_category")
+}
+
+model AccountTaxL10nDe {
+  accountTaxId      BigInt     @id @map("account_tax_id")
+  accountTax        AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nDeDatevCode   String?    @map("l10n_de_datev_code")
+}
+
+model AccountTaxL10nTwEdiEcpay {
+  accountTaxId              BigInt     @id @map("account_tax_id")
+  accountTax                AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nTwEdiTaxType          String?    @map("l10n_tw_edi_tax_type")
+  l10nTwEdiSpecialTaxType   String?    @map("l10n_tw_edi_special_tax_type")
+}
+
+model AccountTaxL10nUsAccount {
+  accountTaxId                 BigInt           @id @map("account_tax_id")
+  accountTax                   AccountTax       @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nUsJurisdictionType       String?          @map("l10n_us_jurisdiction_type")
+  l10nUsStateId                BigInt?          @map("l10n_us_state_id")
+  l10nUsState                  CountryRegion?   @relation("AccountTaxL10nUsAccount_state", fields: [l10nUsStateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10nUsCountyId               BigInt?          @map("l10n_us_county_id")
+  l10nUsCounty                 L10nUsResCounty? @relation(fields: [l10nUsCountyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10nUsCityId                 BigInt?          @map("l10n_us_city_id")
+  l10nUsCity                   City?            @relation(fields: [l10nUsCityId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10nUsExemptParentTaxId      BigInt?          @map("l10n_us_exempt_parent_tax_id")
+  l10nUsExemptParentTax        AccountTax?      @relation("AccountTaxL10nUsAccount_exemptParent", fields: [l10nUsExemptParentTaxId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10nUsNontaxableParentTaxId  BigInt?          @map("l10n_us_nontaxable_parent_tax_id")
+  l10nUsNontaxableParentTax    AccountTax?      @relation("AccountTaxL10nUsAccount_nontaxableParent", fields: [l10nUsNontaxableParentTaxId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10nUsStateId])
+  @@index([l10nUsCountyId])
+  @@index([l10nUsCityId])
+  @@index([l10nUsExemptParentTaxId])
+  @@index([l10nUsNontaxableParentTaxId])
+}
+
+model AccountTaxL10nArWithholding {
+  accountTaxId              BigInt               @id @map("account_tax_id")
+  accountTax                AccountTax           @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nArWithholdingTaxType  String?              @map("l10n_ar_withholding_tax_type")
+  l10nArCode                String?              @map("l10n_ar_code")
+  l10nArNonTaxableAmount    Decimal?             @db.Decimal @map("l10n_ar_non_taxable_amount")
+  l10nArMinimumThreshold    Decimal?             @db.Decimal @map("l10n_ar_minimum_threshold")
+  l10nArStateId             BigInt?              @map("l10n_ar_state_id")
+  l10nArState               CountryRegion?       @relation("AccountTaxL10nArWithholding_state", fields: [l10nArStateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10nArScaleId             BigInt?              @map("l10n_ar_scale_id")
+  l10nArScale               L10nArEarningsScale? @relation(fields: [l10nArScaleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10nArStateId])
+  @@index([l10nArScaleId])
+}
+
+model AccountTaxL10nPk {
+  accountTaxId        BigInt     @id @map("account_tax_id")
+  accountTax          AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nPkIsFurtherTax  Boolean?   @map("l10n_pk_is_further_tax")
+}
+
+model AccountTaxL10nNo {
+  accountTaxId         BigInt     @id @map("account_tax_id")
+  accountTax           AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nNoStandardCode   String?    @map("l10n_no_standard_code")
+}
+
+model AccountTaxL10nPh {
+  accountTaxId BigInt     @id @map("account_tax_id")
+  accountTax   AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nPhAtc    String?    @map("l10n_ph_atc")
+}
+
+model AccountTaxL10nEs {
+  accountTaxId          BigInt     @id @map("account_tax_id")
+  accountTax            AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nEsExemptReason    String?    @map("l10n_es_exempt_reason")
+  l10nEsType            String?    @map("l10n_es_type")
+  l10nEsBienInversion   Boolean?   @map("l10n_es_bien_inversion")
+  l10nEsApplicability   String?    @map("l10n_es_applicability")
+  l10nEsRegimeCode      String?    @map("l10n_es_regime_code")
+}
+
+model AccountTaxL10nEsEdiFacturae {
+  accountTaxId               BigInt     @id @map("account_tax_id")
+  accountTax                 AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nEsEdiFacturaeTaxType   String?    @map("l10n_es_edi_facturae_tax_type")
+}
+
+model AccountTaxL10nHuEdi {
+  accountTaxId    BigInt     @id @map("account_tax_id")
+  accountTax      AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nHuTaxType   String?    @map("l10n_hu_tax_type")
+}
+
+model AccountTaxGroupL10nAr {
+  accountTaxGroupId      BigInt          @id @map("account_tax_group_id")
+  accountTaxGroup        AccountTaxGroup @relation(fields: [accountTaxGroupId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nArTributeAfipCode  String?         @map("l10n_ar_tribute_afip_code")
+  l10nArVatAfipCode      String?         @map("l10n_ar_vat_afip_code")
+}
+
+model AccountTaxL10nPe {
+  accountTaxId            BigInt     @id @map("account_tax_id")
+  accountTax              AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nPeEdiTaxCode        String?    @map("l10n_pe_edi_tax_code")
+  l10nPeEdiUneceCategory  String?    @map("l10n_pe_edi_unece_category")
+  l10nPeEdiIscType        String?    @map("l10n_pe_edi_isc_type")
+}
+
+model AccountTaxL10nCl {
+  accountTaxId    BigInt     @id @map("account_tax_id")
+  accountTax      AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nClSiiCode   Int?       @map("l10n_cl_sii_code")
+}
+
+model AccountTaxL10nMx {
+  accountTaxId      BigInt     @id @map("account_tax_id")
+  accountTax        AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nMxFactorType  String?    @map("l10n_mx_factor_type")
+  l10nMxTaxType     String?    @map("l10n_mx_tax_type")
+}
+
+model AccountTaxL10nMyEdi {
+  accountTaxId               BigInt     @id @map("account_tax_id")
+  accountTax                 AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nMyTaxType              String?    @map("l10n_my_tax_type")
+  l10nMyTaxExemptionReason   String?    @map("l10n_my_tax_exemption_reason")
+}
+
+model AccountTaxL10nLt {
+  accountTaxId    BigInt     @id @map("account_tax_id")
+  accountTax      AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nLtTaxCode   String?    @map("l10n_lt_tax_code")
+}
+
+model AccountTaxL10nEg {
+  accountTaxId    BigInt     @id @map("account_tax_id")
+  accountTax      AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nEgEtaCode   String?    @map("l10n_eg_eta_code")
+}
+
+model AccountTaxL10nEe {
+  accountTaxId        BigInt     @id @map("account_tax_id")
+  accountTax          AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nEeKmdInfCode    String?    @map("l10n_ee_kmd_inf_code")
+}
+
+model AccountTaxL10nGrEdi {
+  accountTaxId                            BigInt     @id @map("account_tax_id")
+  accountTax                              AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nGrEdiDefaultTaxExemptionCategory    String?    @map("l10n_gr_edi_default_tax_exemption_category")
+}
+
+model AccountTaxL10nTh {
+  accountTaxId                  BigInt     @id @map("account_tax_id")
+  accountTax                    AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nThIncomeTaxType           String?    @map("l10n_th_income_tax_type")
+  l10nThIncomeTaxTypeOthers     String?    @map("l10n_th_income_tax_type_others")
+}
+
+model AccountTaxL10nHrEdi {
+  accountTaxId           BigInt             @id @map("account_tax_id")
+  accountTax             AccountTax         @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nHrTaxCategoryId    BigInt?            @map("l10n_hr_tax_category_id")
+  l10nHrTaxCategory      L10nHrTaxCategory? @relation(fields: [l10nHrTaxCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10nHrTaxCategoryId])
+}
+
+model AccountTaxL10nAccountWithholdingTax {
+  accountTaxId            BigInt          @id @map("account_tax_id")
+  accountTax              AccountTax      @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  isWithholdingTax        Boolean?        @map("is_withholding_tax")
+  withholdingSequenceId   BigInt?         @map("withholding_sequence_id")
+  withholdingSequence     RecordSequence? @relation(fields: [withholdingSequenceId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([withholdingSequenceId])
+}
+
+model AccountTaxL10nIt {
+  accountTaxId          BigInt     @id @map("account_tax_id")
+  accountTax            AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nItExemptReason    String?    @map("l10n_it_exempt_reason")
+}
+
+model AccountTaxL10nItEdi {
+  accountTaxId               BigInt     @id @map("account_tax_id")
+  accountTax                 AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nItWithholdingType      String?    @map("l10n_it_withholding_type")
+  l10nItWithholdingReason    String?    @map("l10n_it_withholding_reason")
+  l10nItPensionFundType      String?    @map("l10n_it_pension_fund_type")
+}
+
+model AccountTaxAccountTaxPython {
+  accountTaxId BigInt     @id @map("account_tax_id")
+  accountTax   AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  formula      String?
+}
+
+model AccountTaxL10nBr {
+  accountTaxId    BigInt     @id @map("account_tax_id")
+  accountTax      AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  taxDiscount     Boolean?   @map("tax_discount")
+  baseReduction   Decimal    @db.Decimal @map("base_reduction")
+  amountMva       Decimal    @db.Decimal @map("amount_mva")
+}
+
+model AccountFiscalPositionL10nBr {
+  accountFiscalPositionId BigInt                @id @map("account_fiscal_position_id")
+  accountFiscalPosition   AccountFiscalPosition @relation(fields: [accountFiscalPositionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nBrFpType            String?               @map("l10n_br_fp_type")
+}
+
+model CompanyL10nItEdiDoi {
+  companyId                      BigInt                 @id @map("company_id")
+  company                        Company                @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  l10nItEdiDoiTaxId              BigInt?                @map("l10n_it_edi_doi_tax_id")
+  l10nItEdiDoiTax                AccountTax?            @relation(fields: [l10nItEdiDoiTaxId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  l10nItEdiDoiFiscalPositionId   BigInt?                @map("l10n_it_edi_doi_fiscal_position_id")
+  l10nItEdiDoiFiscalPosition     AccountFiscalPosition? @relation(fields: [l10nItEdiDoiFiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([l10nItEdiDoiTaxId])
+  @@index([l10nItEdiDoiFiscalPositionId])
+}

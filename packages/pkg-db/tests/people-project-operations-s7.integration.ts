@@ -72,13 +72,22 @@ test('slice S7 tables exist, ids are identity and no timestamp is naive', async 
 
 test('deferred, FK-dependent and absent-from-capture tables are not created', async () => {
   await inRolledBackTransaction(async (client) => {
-    const names = [...deferred, ...fkDependents, ...notInCapture].flatMap((t) => [t, pascal(t)]);
-    const found = await client.query(
+    const landed = [...fkDependents];
+    const stillAbsent = [...deferred, ...notInCapture].flatMap((t) => [t, pascal(t)]);
+    const foundLanded = (
+      await client.query<{ table_name: string }>(
+        `SELECT table_name FROM information_schema.tables
+         WHERE table_schema = current_schema() AND table_name = ANY($1)`,
+        [landed],
+      )
+    ).rows.map((row) => row.table_name);
+    expect(foundLanded.sort()).toEqual([...landed].sort());
+    const foundAbsent = await client.query(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema() AND table_name = ANY($1)`,
-      [names],
+      [stillAbsent],
     );
-    expect(found.rows).toEqual([]);
+    expect(foundAbsent.rows).toEqual([]);
   });
 });
 

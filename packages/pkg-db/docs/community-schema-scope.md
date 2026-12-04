@@ -197,6 +197,6 @@ and projects. A static representation, migration of generated values,
 hierarchy changes, and equivalence tests remain open; these fields are not
 customer customizations. Editable tax configuration is no longer blocked: the
 rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository
-(ADR 0010). The tax tables are not yet ported.
+(ADR 0010). The owner tax tables and their join tables are ported in `t15_account__tax`; localization columns on those tables are not. See `schema-tax-map.md`.
 Neither runtime addon installation nor customer-defined `x_` models or fields
 are part of the selected static-first design.

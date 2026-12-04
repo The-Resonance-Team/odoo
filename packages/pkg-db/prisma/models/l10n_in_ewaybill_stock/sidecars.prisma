@@ -12,6 +12,9 @@ model L10nInEwaybillL10nInEwaybillStock {
   pickingId        BigInt?        @map("picking_id")
   picking          StockPicking?  @relation(fields: [pickingId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   typeDescription  String?        @map("type_description")
+  fiscalPositionId BigInt?        @map("fiscal_position_id")
+  fiscalPosition   AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
 
   @@index([pickingId])
+  @@index([fiscalPositionId])
 }

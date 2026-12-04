@@ -87,23 +87,31 @@ test('slice S4 tables exist, ids are identity and no timestamp is naive', async 
   });
 });
 
-test('tax-blocked, FK-dependent and deferred tables are not created', async () => {
+test('tax tables deferred by S4 now exist; move tax columns stay absent', async () => {
   await inRolledBackTransaction(async (client) => {
-    const names = [...taxBlocked, ...fkDependents, ...deferred].flatMap((t) => [t, pascal(t)]);
-    const found = await client.query(
-      `SELECT table_name FROM information_schema.tables
-       WHERE table_schema = current_schema() AND table_name = ANY($1)`,
-      [names],
-    );
-    expect(found.rows).toEqual([]);
-    // Columns that would point at a blocked table are not ported either.
+    const names = [...taxBlocked, ...fkDependents, ...deferred];
+    const found = (
+      await client.query<{ table_name: string }>(
+        `SELECT table_name FROM information_schema.tables
+         WHERE table_schema = current_schema() AND table_name = ANY($1)`,
+        [names],
+      )
+    ).rows.map((row) => row.table_name);
+    expect(found.sort()).toEqual([...names].sort());
+    // Columns that would point at a tax table from the move itself are still not ported.
     const columns = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema()
          AND ((table_name = 'AccountMove' AND column_name = 'fiscal_position_id')
            OR (table_name = 'AccountMoveLine' AND column_name IN ('tax_line_id', 'group_tax_id', 'tax_repartition_line_id', 'tax_group_id')))`,
     );
-    expect(columns.rows).toEqual([]);
+    expect(columns.rows.map((row: { table_name: string; column_name: string }) => `${row.table_name}.${row.column_name}`).sort()).toEqual([
+      'AccountMove.fiscal_position_id',
+      'AccountMoveLine.group_tax_id',
+      'AccountMoveLine.tax_group_id',
+      'AccountMoveLine.tax_line_id',
+      'AccountMoveLine.tax_repartition_line_id',
+    ]);
   });
 });
 

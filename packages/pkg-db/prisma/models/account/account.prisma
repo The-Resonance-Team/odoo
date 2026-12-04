@@ -94,6 +94,13 @@ model AccountAccount {
   l10nPhDiscountPrivileges L10nPhDiscountPrivilege[]
 
   @@index([accountStockExpenseId])
+  taxCashBasisTransitions AccountTax[] @relation("AccountTax_cashBasisTransitionAccountId")
+  fiscalPositionAccountSources AccountFiscalPositionAccount[] @relation("AccountFiscalPositionAccount_src")
+  fiscalPositionAccountDestinations AccountFiscalPositionAccount[] @relation("AccountFiscalPositionAccount_dest")
+  taxRepartitionLines AccountTaxRepartitionLine[]
+  defaultTaxes AccountAccountDefaultTax[]
+  withholdingLines AccountPaymentWithholdingLine[]
+
   @@index([accountStockVariationId])
   @@index([accountType])
   @@index([currencyId])
@@ -116,6 +123,7 @@ model AccountAccountTag {
   accountAccountTagLinks     AccountAccountTagLink[]
   accountMoveLineTags        AccountMoveLineTag[]
   productTemplateAccountTags ProductTemplateAccountTag[]
+  taxRepartitionLineTags AccountTaxRepartitionLineTag[]
 
   @@unique([name, applicability, countryId], map: "account_account_tag__name_uniq")
   @@index([countryId])
@@ -620,7 +628,10 @@ model AccountMove {
   accountMoveL10nSa AccountMoveL10nSa?
   accountMoveL10nSg AccountMoveL10nSg?
   accountMoveL10nTwEdiEcpay AccountMoveL10nTwEdiEcpay?
+  fiscalPositionId BigInt? @map("fiscal_position_id")
+  fiscalPosition AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
 
+  @@index([fiscalPositionId])
   @@unique([name, journalId], where: raw("state = 'posted' AND name <> '/'"), map: "account_move__unique_name")
   @@index([journalId], where: raw("review_state = ANY (ARRAY['todo'::text, 'anomaly'::text])"), map: "account_move_checked_idx")
   @@index([journalId, state, paymentState, moveType, date], map: "account_move_payment_idx")
@@ -785,6 +796,22 @@ model AccountMoveLine {
   @@index([reconcileModelId])
   @@index([statementId])
   @@index([statementLineId])
+  taxes AccountMoveLineTax[]
+  phOriginalTaxes AccountMoveLinePhOriginalTax[]
+  groupTaxId BigInt? @map("group_tax_id")
+  groupTax AccountTax? @relation("AccountMoveLine_groupTaxId", fields: [groupTaxId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxLineId BigInt? @map("tax_line_id")
+  taxLine AccountTax? @relation("AccountMoveLine_taxLineId", fields: [taxLineId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  taxGroupId BigInt? @map("tax_group_id")
+  taxGroup AccountTaxGroup? @relation(fields: [taxGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxRepartitionLineId BigInt? @map("tax_repartition_line_id")
+  taxRepartitionLine AccountTaxRepartitionLine? @relation(fields: [taxRepartitionLineId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([groupTaxId])
+  @@index([taxLineId])
+  @@index([taxGroupId])
+  @@index([taxRepartitionLineId])
+
   @@index([ref(ops: raw("gin_trgm_ops"))], type: Gin, map: "account_move_line_ref_index")
 }
 
@@ -906,6 +933,8 @@ model AccountPayment {
   @@index([paymentMethodId])
   @@index([paymentMethodLineId])
   @@index([returnPartnerBankId])
+  withholdingLines AccountPaymentWithholdingLine[]
+
   @@index([transactionUuid])
 }
 
@@ -1057,6 +1086,8 @@ model AccountReconcileModelLine {
   analyticDistribution Json?                  @map("analytic_distribution")
   createdAt            DateTime?              @map("created_at") @db.Timestamptz(6)
   updatedAt            DateTime?              @map("updated_at") @db.Timestamptz(6)
+
+  taxes AccountReconcileModelLineTax[]
 
   @@index([accountId])
   @@index([companyId])

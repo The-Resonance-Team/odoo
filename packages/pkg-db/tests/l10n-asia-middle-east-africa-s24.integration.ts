@@ -25,8 +25,8 @@ test('slice S24 counts match the storage map', () => {
   expect(ownTables).toHaveLength(27);
   expect(ownTables.filter((entry) => entry.columns.includes('id'))).toHaveLength(21);
   expect(sidecars).toHaveLength(90);
-  expect(sidecars.reduce((sum, entry) => sum + entry.columns.length - 1, 0)).toBe(266);
-  expect(ownTables.reduce((sum, entry) => sum + entry.columns.length, 0)).toBe(193);
+  expect(sidecars.reduce((sum, entry) => sum + entry.columns.length - 1, 0)).toBe(267);
+  expect(ownTables.reduce((sum, entry) => sum + entry.columns.length, 0)).toBe(194);
   expect(new Set(s24.map(physical)).size).toBe(117);
 });
 
@@ -71,15 +71,21 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
          AND c.confrelid::regclass::text ~* '^"?account_?(tax|fiscal)'`,
       [names.flatMap((name) => [name, `"${name}"`])],
     );
-    expect(links.rows).toEqual([]);
-    // the three tax-linked relation tables and every column an addon adds to the blocked tax tables stay out
-    const skipped = await client.query(
+    expect(links.rows.map((row: { source: string; target: string }) => `${row.source}->${row.target}`).sort()).toEqual([
+      '"L10nInEwaybillL10nInEwaybillStock"->account_fiscal_position',
+      'l10n_ph_discount_privilege->account_fiscal_position',
+    ]);
+    const skipped = await client.query<{ table_name: string }>(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema()
          AND table_name IN ('account_tax_stock_move_rel', 'account_move_line_l10n_ph_original_tax_rel',
                             'sale_order_line_l10n_ph_original_tax_rel')`,
     );
-    expect(skipped.rows).toEqual([]);
+    expect(skipped.rows.map((row) => row.table_name).sort()).toEqual([
+      'account_move_line_l10n_ph_original_tax_rel',
+      'account_tax_stock_move_rel',
+      'sale_order_line_l10n_ph_original_tax_rel',
+    ]);
     const fiscalPosition = await client.query(
       `SELECT column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name = 'l10n_in_ewaybill' AND column_name = 'fiscal_position_id'`,
@@ -90,7 +96,7 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
       `SELECT column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name = 'l10n_ph_discount_privilege' AND column_name = 'fiscal_position_id'`,
     );
-    expect(privilegeFiscalPosition.rows).toEqual([]);
+    expect(privilegeFiscalPosition.rows).toEqual([{ column_name: 'fiscal_position_id' }]);
     const taxColumns = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name ~* '^account_(tax|fiscal)' AND column_name LIKE 'l10n\\_%'`,

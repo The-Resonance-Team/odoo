@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { AccountingFile } from './accounting-compare';
+import type { AggregateFile } from './aggregate-compare';
 import type { DocumentVectorFile } from './document-compare';
 import type { VectorFile } from './vector-compare';
 
@@ -15,11 +16,19 @@ export const documentFiles = [
   'cash-rounding.json',
 ];
 // Version 4 files hold compute_all results with repartition lines, read by accounting-compare.ts.
-export const accountingFiles = ['repartition.json', 'reverse-charge.json', 'tags.json'];
+export const accountingFiles = [
+  'repartition.json',
+  'reverse-charge.json',
+  'tags.json',
+  'cash-basis.json',
+];
+// Version 5 files hold documents with accounting data and aggregates, read by aggregate-compare.ts.
+export const aggregateFiles = ['aggregate.json'];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>
-      name.endsWith('.json') && !documentFiles.includes(name) && !accountingFiles.includes(name),
+      name.endsWith('.json') &&
+      ![...documentFiles, ...accountingFiles, ...aggregateFiles].includes(name),
   )
   .sort();
 
@@ -55,4 +64,8 @@ export const priceOf = (c: Case): number => c.input.baseLine.priceUnit;
 
 export function loadAccounting(name: string): AccountingFile {
   return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as AccountingFile;
+}
+
+export function loadAggregate(name: string): AggregateFile {
+  return JSON.parse(readFileSync(join(vectorsDir, name), 'utf8')) as AggregateFile;
 }

@@ -8,6 +8,7 @@
 import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { getTaxDetails } from './get-tax-details';
+import { defaultHooks, type TaxComputationHooks } from './hooks';
 
 import type {
   BaseLineInput,
@@ -23,16 +24,22 @@ export const roundWith = (currency: CurrencyInput, value: number): number =>
 export function addTaxDetailsInBaseLine(
   baseLine: BaseLineInput,
   company: CompanyInput,
+  hooks: TaxComputationHooks = defaultHooks,
 ): WorkTaxDetails {
   const roundingMethod = company.taxCalculationRoundingMethod;
   const priceUnitAfterDiscount = baseLine.priceUnit * (1 - (baseLine.discount ?? 0.0) / 100.0);
+  // Only leaves reach `filter_tax_function`: a group is replaced by its children before the filter.
+  const excludedTaxIds = baseLine.taxes
+    .flatMap((tax) => (tax.amountType === 'group' ? tax.children : [tax]))
+    .filter((tax) => !hooks.filterTax(tax, baseLine))
+    .map((tax) => tax.id);
   const computation = getTaxDetails({
     priceUnit: priceUnitAfterDiscount,
     quantity: baseLine.quantity,
     taxes: baseLine.taxes,
     precisionRounding: baseLine.currency.rounding,
     roundingMethod,
-    excludedTaxIds: baseLine.excludedTaxIds,
+    excludedTaxIds,
     specialMode: baseLine.specialMode,
     documentTaxMode: baseLine.documentTaxMode,
   });
@@ -43,10 +50,6 @@ export function addTaxDetailsInBaseLine(
   const companyAmount = (amount: number): number =>
     roundPerLine ? roundWith(company.currency, toCompany(amount)) : toCompany(amount);
 
-  if (computation.taxesData.some((taxData) => taxData.isReverseCharge)) {
-    // The document path has no real-Odoo vectors for reverse charge yet.
-    throw new Error('pkg-tax does not support reverse-charge taxes in documents yet (#70, PR-B)');
-  }
   const taxesData: WorkTaxData[] = computation.taxesData.map((taxData) => ({
     tax: taxData.tax,
     taxes: taxData.taxes,

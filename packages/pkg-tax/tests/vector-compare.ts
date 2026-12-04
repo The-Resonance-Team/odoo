@@ -6,6 +6,7 @@ import {
   type ComputeAllResult,
   type GroupTaxInput,
   type SpecialMode,
+  type TaxGroupInput,
   type TaxInput,
   type TaxMode,
 } from '@odoo/pkg-tax';
@@ -24,6 +25,8 @@ export interface VectorTax {
   priceIncludeField?: boolean;
   includeBaseAmount: boolean;
   isBaseAffected?: boolean;
+  /** Version 3 tax totals vectors: the tax group of a leaf tax. */
+  taxGroup?: TaxGroupInput;
 }
 
 export interface VectorCase {
@@ -94,6 +97,7 @@ export function toTaxInput(tax: VectorTax, companyPriceInclude?: TaxMode): TaxIn
     companyPriceInclude,
     includeBaseAmount: tax.includeBaseAmount,
     isBaseAffected: tax.isBaseAffected,
+    ...(tax.taxGroup ? { taxGroup: tax.taxGroup } : {}),
   };
 }
 

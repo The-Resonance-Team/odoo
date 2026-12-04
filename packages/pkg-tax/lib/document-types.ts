@@ -30,6 +30,8 @@ export interface BaseLineInput {
   readonly documentTaxMode?: TaxMode | false | null;
   /** Taxes dropped from the computation, like `filter_tax_function`. */
   readonly excludedTaxIds?: readonly number[];
+  /** `special_type`: only `cash_rounding` is read (by the tax totals summary). Absent means false. */
+  readonly specialType?: 'cash_rounding' | false;
 }
 
 export interface BaseLineTaxData {
@@ -99,4 +101,54 @@ export interface TaxDetails {
   readonly totalExcluded: number;
   readonly totalIncluded: number;
   readonly taxesData: readonly TaxDetailsTaxData[];
+}
+
+/** `account.cash.rounding`: `rounding_method` and `strategy` as stored by Odoo. */
+export interface CashRoundingInput {
+  readonly rounding: number;
+  readonly strategy: 'add_invoice_line' | 'biggest_tax';
+  readonly roundingMethod: 'UP' | 'DOWN' | 'HALF-UP';
+}
+
+export interface TaxTotalsTaxGroup {
+  readonly id: number;
+  readonly groupName: string;
+  readonly groupLabel: string | null;
+  readonly involvedTaxIds: readonly number[];
+  taxAmountCurrency: number;
+  taxAmount: number;
+  readonly baseAmountCurrency: number;
+  readonly baseAmount: number;
+  /** Null is Odoo's False: a group of fixed taxes only has no base to display. */
+  readonly displayBaseAmountCurrency: number | null;
+  readonly displayBaseAmount: number | null;
+}
+
+export interface TaxTotalsSubtotal {
+  readonly name: string;
+  baseAmountCurrency: number;
+  baseAmount: number;
+  taxAmountCurrency: number;
+  taxAmount: number;
+  readonly taxGroups: TaxTotalsTaxGroup[];
+}
+
+/** `_get_tax_totals_summary`'s result. The `cashRounding*` and `hasBiggestTaxCashRounding` keys are absent unless Odoo sets them. */
+export interface TaxTotalsSummary {
+  readonly currencyId: number;
+  readonly currencyPd: number;
+  readonly companyCurrencyId: number;
+  readonly companyCurrencyPd: number;
+  hasTaxGroups: boolean;
+  sameTaxBase: boolean;
+  readonly subtotals: TaxTotalsSubtotal[];
+  baseAmountCurrency: number;
+  baseAmount: number;
+  taxAmountCurrency: number;
+  taxAmount: number;
+  totalAmountCurrency: number;
+  totalAmount: number;
+  cashRoundingBaseAmountCurrency?: number;
+  cashRoundingBaseAmount?: number;
+  hasBiggestTaxCashRounding?: true;
 }

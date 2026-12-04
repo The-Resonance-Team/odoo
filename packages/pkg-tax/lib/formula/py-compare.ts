@@ -1,5 +1,6 @@
 // Ordering comparisons of Python numbers (`< <= > >=`). bool counts as int, and an int is compared with a
 // float exactly, never by converting the int to a double (`2**53 + 1 > 2.0**53` is True).
+import { pyCompare } from '../py-string';
 import { pyBool, raise, typeName, type PyValue } from './py-value';
 
 export type OrderOperator = 'Lt' | 'LtE' | 'Gt' | 'GtE';
@@ -36,9 +37,9 @@ function compareNumbers(a: PyValue, b: PyValue): -1 | 0 | 1 | undefined {
   return flipped === undefined ? undefined : flipped === 0 ? 0 : flipped === 1 ? -1 : 1;
 }
 
-/** `a < b` and the other three orders; the result is a Python bool. None and dict raise `type_error`. */
+/** `a < b` and the other three orders; the result is a Python bool. Two strs compare by code point; None, dict and a str with a number raise `type_error`. */
 export function compareOrder(op: OrderOperator, a: PyValue, b: PyValue): PyValue {
-  const order = compareNumbers(a, b);
+  const order = a.kind === 'str' && b.kind === 'str' ? pyCompare(a.v, b.v) : compareNumbers(a, b);
   if (order === undefined) return pyBool(false);
   switch (op) {
     case 'Lt':

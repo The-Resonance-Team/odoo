@@ -76,11 +76,11 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema() AND table_name = 'l10n_gr_edi_preferred_classification'`,
     );
-    expect(skipped.rows).toEqual([]);
+    expect(skipped.rows).toEqual([{ table_name: 'l10n_gr_edi_preferred_classification' }]);
     const taxColumns = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND column_name = ANY($1)
-         AND (table_name ~* '(tax|fiscal)' AND table_name !~* 'office' OR column_name LIKE 'l10n\\_it\\_edi\\_doi\\_%')`,
+         AND table_name IN ('account_tax', 'account_tax_group', 'account_fiscal_position')`,
       [
         [
           'tax_scope',

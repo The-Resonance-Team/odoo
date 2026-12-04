@@ -68,6 +68,9 @@ model Country {
   countryL10nCl CountryL10nCl?
 
   partnerL10nAeUblPints PartnerL10nAeUblPint[]
+  taxGroups AccountTaxGroup[]
+  taxes AccountTax[]
+  fiscalPositions AccountFiscalPosition[]
 
   @@index([currencyId])
   @@index([addressViewId])
@@ -109,6 +112,9 @@ model CountryRegion {
   l10nInPortCodes L10nInPortCode[]
   accountMoveL10nIns AccountMoveL10nIn[]
   countryRegionL10nIn CountryRegionL10nIn?
+  fiscalPositionStates AccountFiscalPositionState[]
+  usTaxStates AccountTaxL10nUsAccount[] @relation("AccountTaxL10nUsAccount_state")
+  arWithholdingTaxStates AccountTaxL10nArWithholding[] @relation("AccountTaxL10nArWithholding_state")
 
   @@unique([countryId, code])
 }
@@ -180,6 +186,7 @@ model Currency {
   currencyL10nCl CurrencyL10nCl?
 
   myinvoisDocuments MyinvoisDocument[]
+  withholdingSourceCurrencies AccountPaymentWithholdingLine[] @relation("AccountPaymentWithholdingLine_sourceCurrencyId")
 }
 
 model CurrencyRate {
@@ -241,6 +248,7 @@ model CountryGroup {
   pricelists ProductPricelistCountryGroup[]
 
   countryGroupRegions CountryGroupRegion[]
+  fiscalPositions AccountFiscalPosition[]
 }
 
 model CountryGroupMember {

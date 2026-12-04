@@ -1,0 +1,516 @@
+// Tax storage (ADR 0010). New tables use the Odoo name through @@map, BIGINT
+// GENERATED ALWAYS AS IDENTITY and timestamptz(6). Closed selections are CHECK
+// constraints in the migration. Localization columns on these tables stay in a
+// later sidecar pass (ADR 0006).
+
+// `account.tax.group` (table `account_tax_group`).
+model AccountTaxGroup {
+  id                 BigInt    @id @default(autoincrement())
+  name               Json
+  sequence           Int?      @default(10)
+  companyId          BigInt    @map("company_id")
+  company            Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  countryId          BigInt?   @map("country_id")
+  country            Country?  @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  precedingSubtotal  Json?     @map("preceding_subtotal")
+  posReceiptLabel    String?   @map("pos_receipt_label")
+  createdAt          DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  taxes AccountTax[]
+  moveLineTaxGroups AccountMoveLine[]
+  l10nEc AccountTaxGroupL10nEc?
+  l10nAr AccountTaxGroupL10nAr?
+
+  @@index([companyId])
+  @@index([countryId])
+  @@map("account_tax_group")
+}
+
+// `account.tax` (table `account_tax`). Owner-addon stored fields only.
+model AccountTax {
+  id                             BigInt    @id @default(autoincrement())
+  name                           Json
+  typeTaxUse                     String    @map("type_tax_use")
+  taxScope                       String?   @map("tax_scope")
+  amountType                     String    @map("amount_type")
+  isDomestic                     Boolean?  @map("is_domestic")
+  active                         Boolean?
+  companyId                      BigInt    @map("company_id")
+  company                        Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sequence                       Int
+  amount                         Decimal   @db.Decimal
+  description                    Json?
+  invoiceLabel                   Json?     @map("invoice_label")
+  priceIncludeOverride           String?   @map("price_include_override")
+  includeBaseAmount              Boolean?  @map("include_base_amount")
+  isBaseAffected                 Boolean?  @map("is_base_affected")
+  analytic                       Boolean?
+  taxGroupId                     BigInt    @map("tax_group_id")
+  taxGroup                       AccountTaxGroup @relation(fields: [taxGroupId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  taxExigibility                 String?   @map("tax_exigibility")
+  cashBasisTransitionAccountId   BigInt?   @map("cash_basis_transition_account_id")
+  cashBasisTransitionAccount     AccountAccount? @relation("AccountTax_cashBasisTransitionAccountId", fields: [cashBasisTransitionAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  countryId                      BigInt    @map("country_id")
+  country                        Country   @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  invoiceLegalNotes              Json?     @map("invoice_legal_notes")
+  createdAt                      DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  repartitionLines               AccountTaxRepartitionLine[]
+  alternativeSources             AccountTaxAlternative[] @relation("AccountTaxAlternativeSrc")
+  alternativeDestinations        AccountTaxAlternative[] @relation("AccountTaxAlternativeDest")
+  filiationParents               AccountTaxFiliation[]   @relation("AccountTaxFiliationParent")
+  filiationChildren              AccountTaxFiliation[]   @relation("AccountTaxFiliationChild")
+  fiscalPositionLinks            AccountFiscalPositionTax[]
+  moveLineTaxes                  AccountMoveLineTax[]
+  reconcileModelLineTaxes        AccountReconcileModelLineTax[]
+  productTaxes                   ProductTemplateTax[]
+  productSupplierTaxes           ProductTemplateSupplierTax[]
+  accountDefaultTaxes            AccountAccountDefaultTax[]
+  expenseTaxes                   HrExpenseTax[]
+  purchaseOrderLineTaxes         PurchaseOrderLineTax[]
+  posOrderLineTaxes              PosOrderLineTax[]
+  saleOrderLineTaxes             SaleOrderLineTax[]
+  saleOrderTemplateLineTaxes     SaleOrderTemplateLineTax[]
+  stockMoveEwaybillTaxes         StockMoveEwaybillTax[]
+  moveLinePhOriginalTaxes        AccountMoveLinePhOriginalTax[]
+  saleOrderLinePhOriginalTaxes   SaleOrderLinePhOriginalTax[]
+  partnerTaxes                   L10nArPartnerTax[]
+  withholdingLines               AccountPaymentWithholdingLine[] @relation("AccountPaymentWithholdingLine_taxId")
+  withholdingSourceLines         AccountPaymentWithholdingLine[] @relation("AccountPaymentWithholdingLine_sourceTaxId")
+  moveLineGroupTaxes             AccountMoveLine[] @relation("AccountMoveLine_groupTaxId")
+  moveLineTaxLines               AccountMoveLine[] @relation("AccountMoveLine_taxLineId")
+  usExemptChildren               AccountTaxL10nUsAccount[] @relation("AccountTaxL10nUsAccount_exemptParent")
+  usNontaxableChildren           AccountTaxL10nUsAccount[] @relation("AccountTaxL10nUsAccount_nontaxableParent")
+  ublCii                         AccountTaxAccountEdiUblCii?
+  l10nDo                         AccountTaxL10nDo?
+  l10nEc                         AccountTaxL10nEc?
+  l10nKe                         AccountTaxL10nKe?
+  l10nIn                         AccountTaxL10nIn?
+  l10nUy                         AccountTaxL10nUy?
+  l10nDe                         AccountTaxL10nDe?
+  l10nTwEdiEcpay                 AccountTaxL10nTwEdiEcpay?
+  l10nUs                         AccountTaxL10nUsAccount?
+  l10nArWithholding              AccountTaxL10nArWithholding?
+  l10nPk                         AccountTaxL10nPk?
+  l10nNo                         AccountTaxL10nNo?
+  l10nPh                         AccountTaxL10nPh?
+  l10nEs                         AccountTaxL10nEs?
+  l10nEsEdiFacturae              AccountTaxL10nEsEdiFacturae?
+  l10nHuEdi                      AccountTaxL10nHuEdi?
+  l10nPe                         AccountTaxL10nPe?
+  l10nCl                         AccountTaxL10nCl?
+  l10nMx                         AccountTaxL10nMx?
+  l10nMyEdi                      AccountTaxL10nMyEdi?
+  l10nLt                         AccountTaxL10nLt?
+  l10nEg                         AccountTaxL10nEg?
+  l10nEe                         AccountTaxL10nEe?
+  l10nGrEdi                      AccountTaxL10nGrEdi?
+  l10nTh                         AccountTaxL10nTh?
+  l10nHrEdi                      AccountTaxL10nHrEdi?
+  withholding                    AccountTaxL10nAccountWithholdingTax?
+  l10nIt                         AccountTaxL10nIt?
+  l10nItEdi                      AccountTaxL10nItEdi?
+  pythonFormula                  AccountTaxAccountTaxPython?
+  l10nBr                         AccountTaxL10nBr?
+  companyL10nItEdiDois           CompanyL10nItEdiDoi[]
+
+  @@index([companyId])
+  @@index([countryId])
+  @@index([taxGroupId])
+  @@index([cashBasisTransitionAccountId])
+  @@index([typeTaxUse])
+  @@map("account_tax")
+}
+
+// `account.tax.repartition.line` (table `account_tax_repartition_line`).
+model AccountTaxRepartitionLine {
+  id                BigInt    @id @default(autoincrement())
+  factorPercent     Decimal   @db.Decimal @map("factor_percent")
+  repartitionType   String    @map("repartition_type")
+  documentType      String    @map("document_type")
+  accountId         BigInt?   @map("account_id")
+  account           AccountAccount? @relation(fields: [accountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  taxId             BigInt?   @map("tax_id")
+  tax               AccountTax? @relation(fields: [taxId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId         BigInt?   @map("company_id")
+  company           Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sequence          Int?      @default(1)
+  useInTaxClosing   Boolean?  @map("use_in_tax_closing")
+  createdAt         DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  tags AccountTaxRepartitionLineTag[]
+  moveLines AccountMoveLine[]
+
+  @@index([accountId])
+  @@index([taxId])
+  @@index([companyId])
+  @@map("account_tax_repartition_line")
+}
+
+// `account.fiscal.position` (table `account_fiscal_position`).
+model AccountFiscalPosition {
+  id              BigInt    @id @default(autoincrement())
+  sequence        Int?
+  name            Json
+  active          Boolean?
+  companyId       BigInt    @map("company_id")
+  company         Company   @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  note            Json?
+  autoApply       Boolean?  @map("auto_apply")
+  vatRequired     Boolean?  @map("vat_required")
+  countryId       BigInt?   @map("country_id")
+  country         Country?  @relation(fields: [countryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  isDomestic      Boolean?  @map("is_domestic")
+  countryGroupId  BigInt?   @map("country_group_id")
+  countryGroup    CountryGroup? @relation(fields: [countryGroupId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  zipFrom         String?   @map("zip_from")
+  zipTo           String?   @map("zip_to")
+  foreignVat      String?   @map("foreign_vat")
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  accounts        AccountFiscalPositionAccount[]
+  taxes           AccountFiscalPositionTax[]
+  states          AccountFiscalPositionState[]
+  posConfigs      PosConfigFiscalPosition[]
+  posConfigDefaults PosConfig[] @relation("PosConfig_defaultFiscalPositionId")
+  privileges      L10nPhDiscountPrivilege[]
+  greekClassifications L10nGrEdiPreferredClassification[]
+  saleOrders      SaleOrder[]
+  purchaseOrders  PurchaseOrder[]
+  accountMoves    AccountMove[]
+  posOrders       PosOrder[]
+  posPresets      PosPreset[]
+  ewaybillStocks  L10nInEwaybillL10nInEwaybillStock[]
+  l10nBr          AccountFiscalPositionL10nBr?
+  companyL10nItEdiDois CompanyL10nItEdiDoi[]
+  afipResponsibilityTypes L10nArAfipResponsibilityTypeFiscalPosition[]
+
+  @@index([companyId])
+  @@index([countryId])
+  @@index([countryGroupId])
+  @@map("account_fiscal_position")
+}
+
+// `account.fiscal.position.account` (table `account_fiscal_position_account`).
+model AccountFiscalPositionAccount {
+  id            BigInt @id @default(autoincrement())
+  positionId    BigInt @map("position_id")
+  position      AccountFiscalPosition @relation(fields: [positionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId     BigInt? @map("company_id")
+  company       Company? @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountSrcId  BigInt @map("account_src_id")
+  accountSrc    AccountAccount @relation("AccountFiscalPositionAccount_src", fields: [accountSrcId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  accountDestId BigInt @map("account_dest_id")
+  accountDest   AccountAccount @relation("AccountFiscalPositionAccount_dest", fields: [accountDestId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdAt     DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([positionId, accountSrcId, accountDestId], map: "account_fiscal_position_account__src_dest_uniq")
+  @@index([companyId])
+  @@index([accountSrcId])
+  @@index([accountDestId])
+  @@map("account_fiscal_position_account")
+}
+
+model AccountTaxAlternative {
+  srcTaxId  BigInt     @map("src_tax_id")
+  srcTax    AccountTax @relation("AccountTaxAlternativeSrc", fields: [srcTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_alternatives_src_fkey")
+  destTaxId BigInt     @map("dest_tax_id")
+  destTax   AccountTax @relation("AccountTaxAlternativeDest", fields: [destTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_alternatives_dest_fkey")
+
+  @@id([destTaxId, srcTaxId])
+  @@index([srcTaxId, destTaxId])
+  @@map("account_tax_alternatives")
+}
+
+model AccountTaxFiliation {
+  parentTaxId BigInt     @map("parent_tax")
+  parentTax   AccountTax @relation("AccountTaxFiliationParent", fields: [parentTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_filiation_rel_parent_fkey")
+  childTaxId  BigInt     @map("child_tax")
+  childTax    AccountTax @relation("AccountTaxFiliationChild", fields: [childTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_filiation_rel_child_fkey")
+
+  @@id([parentTaxId, childTaxId])
+  @@index([childTaxId, parentTaxId])
+  @@map("account_tax_filiation_rel")
+}
+
+model AccountFiscalPositionTax {
+  accountFiscalPositionId BigInt @map("account_fiscal_position_id")
+  fiscalPosition AccountFiscalPosition @relation(fields: [accountFiscalPositionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_fiscal_position_account_tax_rel_fpos_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_fiscal_position_account_tax_rel_tax_fkey")
+
+  @@id([accountFiscalPositionId, accountTaxId])
+  @@index([accountTaxId, accountFiscalPositionId])
+  @@map("account_fiscal_position_account_tax_rel")
+}
+
+model AccountFiscalPositionState {
+  accountFiscalPositionId BigInt @map("account_fiscal_position_id")
+  fiscalPosition AccountFiscalPosition @relation(fields: [accountFiscalPositionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_fiscal_position_res_country_state_rel_fpos_fkey")
+  resCountryStateId BigInt @map("res_country_state_id")
+  region CountryRegion @relation(fields: [resCountryStateId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_fiscal_position_res_country_state_rel_state_fkey")
+
+  @@id([accountFiscalPositionId, resCountryStateId])
+  @@index([resCountryStateId, accountFiscalPositionId])
+  @@map("account_fiscal_position_res_country_state_rel")
+}
+
+model AccountTaxRepartitionLineTag {
+  accountTaxRepartitionLineId BigInt @map("account_tax_repartition_line_id")
+  line AccountTaxRepartitionLine @relation(fields: [accountTaxRepartitionLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_repartition_line_tag_rel_line_fkey")
+  accountAccountTagId BigInt @map("account_account_tag_id")
+  tag AccountAccountTag @relation(fields: [accountAccountTagId], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "account_tax_repartition_line_tag_rel_tag_fkey")
+
+  @@id([accountTaxRepartitionLineId, accountAccountTagId])
+  @@index([accountAccountTagId, accountTaxRepartitionLineId])
+  @@map("account_account_tag_account_tax_repartition_line_rel")
+}
+
+model AccountAccountDefaultTax {
+  accountId BigInt @map("account_id")
+  account AccountAccount @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_account_tax_default_rel_account_fkey")
+  taxId BigInt @map("tax_id")
+  tax AccountTax @relation(fields: [taxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_account_tax_default_rel_tax_fkey")
+
+  @@id([accountId, taxId])
+  @@index([taxId, accountId])
+  @@map("account_account_tax_default_rel")
+}
+
+model AccountMoveLineTax {
+  accountMoveLineId BigInt @map("account_move_line_id")
+  moveLine AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_move_line_account_tax_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_move_line_account_tax_rel_tax_fkey")
+
+  @@id([accountMoveLineId, accountTaxId])
+  @@index([accountTaxId, accountMoveLineId])
+  @@map("account_move_line_account_tax_rel")
+}
+
+model AccountReconcileModelLineTax {
+  accountReconcileModelLineId BigInt @map("account_reconcile_model_line_id")
+  line AccountReconcileModelLine @relation(fields: [accountReconcileModelLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_reconcile_model_line_account_tax_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_reconcile_model_line_account_tax_rel_tax_fkey")
+
+  @@id([accountReconcileModelLineId, accountTaxId])
+  @@index([accountTaxId, accountReconcileModelLineId])
+  @@map("account_reconcile_model_line_account_tax_rel")
+}
+
+model ProductTemplateTax {
+  prodId BigInt @map("prod_id")
+  product ProductTemplate @relation(fields: [prodId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "product_taxes_rel_product_fkey")
+  taxId BigInt @map("tax_id")
+  tax AccountTax @relation(fields: [taxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "product_taxes_rel_tax_fkey")
+
+  @@id([prodId, taxId])
+  @@index([taxId, prodId])
+  @@map("product_taxes_rel")
+}
+
+model ProductTemplateSupplierTax {
+  prodId BigInt @map("prod_id")
+  product ProductTemplate @relation(fields: [prodId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "product_supplier_taxes_rel_product_fkey")
+  taxId BigInt @map("tax_id")
+  tax AccountTax @relation(fields: [taxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "product_supplier_taxes_rel_tax_fkey")
+
+  @@id([prodId, taxId])
+  @@index([taxId, prodId])
+  @@map("product_supplier_taxes_rel")
+}
+
+model HrExpenseTax {
+  expenseId BigInt @map("expense_id")
+  expense HrExpense @relation(fields: [expenseId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "expense_tax_expense_fkey")
+  taxId BigInt @map("tax_id")
+  tax AccountTax @relation(fields: [taxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "expense_tax_tax_fkey")
+
+  @@id([expenseId, taxId])
+  @@index([taxId, expenseId])
+  @@map("expense_tax")
+}
+
+model PurchaseOrderLineTax {
+  purchaseOrderLineId BigInt @map("purchase_order_line_id")
+  line PurchaseOrderLine @relation(fields: [purchaseOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_purchase_order_line_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_purchase_order_line_rel_tax_fkey")
+
+  @@id([purchaseOrderLineId, accountTaxId])
+  @@index([accountTaxId, purchaseOrderLineId])
+  @@map("account_tax_purchase_order_line_rel")
+}
+
+model PosOrderLineTax {
+  posOrderLineId BigInt @map("pos_order_line_id")
+  line PosOrderLine @relation(fields: [posOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_pos_order_line_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_pos_order_line_rel_tax_fkey")
+
+  @@id([posOrderLineId, accountTaxId])
+  @@index([accountTaxId, posOrderLineId])
+  @@map("account_tax_pos_order_line_rel")
+}
+
+model SaleOrderLineTax {
+  saleOrderLineId BigInt @map("sale_order_line_id")
+  line SaleOrderLine @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_sale_order_line_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_sale_order_line_rel_tax_fkey")
+
+  @@id([saleOrderLineId, accountTaxId])
+  @@index([accountTaxId, saleOrderLineId])
+  @@map("account_tax_sale_order_line_rel")
+}
+
+model SaleOrderTemplateLineTax {
+  saleOrderTemplateLineId BigInt @map("sale_order_template_line_id")
+  line SaleOrderTemplateLine @relation(fields: [saleOrderTemplateLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_sale_order_template_line_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_sale_order_template_line_rel_tax_fkey")
+
+  @@id([saleOrderTemplateLineId, accountTaxId])
+  @@index([accountTaxId, saleOrderTemplateLineId])
+  @@map("account_tax_sale_order_template_line_rel")
+}
+
+model StockMoveEwaybillTax {
+  stockMoveId BigInt @map("stock_move_id")
+  move StockMove @relation(fields: [stockMoveId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_stock_move_rel_move_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_stock_move_rel_tax_fkey")
+
+  @@id([stockMoveId, accountTaxId])
+  @@index([accountTaxId, stockMoveId])
+  @@map("account_tax_stock_move_rel")
+}
+
+model AccountMoveLinePhOriginalTax {
+  accountMoveLineId BigInt @map("account_move_line_id")
+  moveLine AccountMoveLine @relation(fields: [accountMoveLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_move_line_l10n_ph_original_tax_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_move_line_l10n_ph_original_tax_rel_tax_fkey")
+
+  @@id([accountMoveLineId, accountTaxId])
+  @@index([accountTaxId, accountMoveLineId])
+  @@map("account_move_line_l10n_ph_original_tax_rel")
+}
+
+model SaleOrderLinePhOriginalTax {
+  saleOrderLineId BigInt @map("sale_order_line_id")
+  line SaleOrderLine @relation(fields: [saleOrderLineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "sale_order_line_l10n_ph_original_tax_rel_line_fkey")
+  accountTaxId BigInt @map("account_tax_id")
+  tax AccountTax @relation(fields: [accountTaxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "sale_order_line_l10n_ph_original_tax_rel_tax_fkey")
+
+  @@id([saleOrderLineId, accountTaxId])
+  @@index([accountTaxId, saleOrderLineId])
+  @@map("sale_order_line_l10n_ph_original_tax_rel")
+}
+
+model PosConfigFiscalPosition {
+  posConfigId BigInt @map("pos_config_id")
+  config PosConfig @relation(fields: [posConfigId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_fiscal_position_pos_config_rel_config_fkey")
+  accountFiscalPositionId BigInt @map("account_fiscal_position_id")
+  fiscalPosition AccountFiscalPosition @relation(fields: [accountFiscalPositionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_fiscal_position_pos_config_rel_fpos_fkey")
+
+  @@id([posConfigId, accountFiscalPositionId])
+  @@index([accountFiscalPositionId, posConfigId])
+  @@map("account_fiscal_position_pos_config_rel")
+}
+
+// `l10n_ar.partner.tax` (table `l10n_ar_partner_tax`).
+model L10nArPartnerTax {
+  id        BigInt    @id @default(autoincrement())
+  partnerId BigInt    @map("partner_id")
+  partner   Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  taxId     BigInt    @map("tax_id")
+  tax       AccountTax @relation(fields: [taxId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  companyId BigInt?   @map("company_id")
+  company   Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fromDate  DateTime? @db.Date @map("from_date")
+  toDate    DateTime? @db.Date @map("to_date")
+  ref       String?
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([partnerId])
+  @@index([taxId])
+  @@index([companyId])
+  @@map("l10n_ar_partner_tax")
+}
+
+model L10nArAfipResponsibilityTypeFiscalPosition {
+  accountFiscalPositionId BigInt @map("account_fiscal_position_id")
+  fiscalPosition AccountFiscalPosition @relation(fields: [accountFiscalPositionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "l10n_ar_afip_responsibility_type_fiscal_pos_rel_fpos_fkey")
+  l10nArAfipResponsibilityTypeId BigInt @map("l10n_ar_afip_responsibility_type_id")
+  responsibilityType L10nArAfipResponsibilityType @relation(fields: [l10nArAfipResponsibilityTypeId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "l10n_ar_afip_responsibility_type_fiscal_pos_rel_type_fkey")
+
+  @@id([accountFiscalPositionId, l10nArAfipResponsibilityTypeId])
+  @@index([l10nArAfipResponsibilityTypeId, accountFiscalPositionId])
+  @@map("l10n_ar_afip_reponsibility_type_fiscal_pos_rel")
+}
+
+// `l10n_gr_edi.preferred_classification`. Selections stay open: the value lists are module constants.
+model L10nGrEdiPreferredClassification {
+  id                    BigInt    @id @default(autoincrement())
+  productTemplateId     BigInt?   @map("product_template_id")
+  productTemplate       ProductTemplate? @relation(fields: [productTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  fiscalPositionId      BigInt?   @map("fiscal_position_id")
+  fiscalPosition        AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  priority              Int?      @default(1)
+  l10nGrEdiInvType      String?   @map("l10n_gr_edi_inv_type")
+  l10nGrEdiClsCategory  String?   @map("l10n_gr_edi_cls_category")
+  l10nGrEdiClsType      String?   @map("l10n_gr_edi_cls_type")
+  l10nGrEdiAvailableInvType String? @map("l10n_gr_edi_available_inv_type")
+  createdAt             DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([productTemplateId])
+  @@index([fiscalPositionId])
+  @@map("l10n_gr_edi_preferred_classification")
+}
+
+// `account.payment.withholding.line`. Stored fields of the abstract withholding line plus `payment_id`.
+model AccountPaymentWithholdingLine {
+  id                         BigInt    @id @default(autoincrement())
+  name                       String?
+  placeholderValue           String?   @map("placeholder_value")
+  placeholderType            String    @map("placeholder_type")
+  previousPlaceholderType    String?   @map("previous_placeholder_type")
+  taxId                      BigInt    @map("tax_id")
+  tax                        AccountTax @relation("AccountPaymentWithholdingLine_taxId", fields: [taxId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sourceBaseAmountCurrency   Decimal?  @db.Decimal @map("source_base_amount_currency")
+  sourceBaseAmount           Decimal?  @db.Decimal @map("source_base_amount")
+  sourceTaxAmountCurrency    Decimal?  @db.Decimal @map("source_tax_amount_currency")
+  sourceTaxAmount            Decimal?  @db.Decimal @map("source_tax_amount")
+  sourceCurrencyId           BigInt?   @map("source_currency_id")
+  sourceCurrency             Currency? @relation("AccountPaymentWithholdingLine_sourceCurrencyId", fields: [sourceCurrencyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sourceTaxId                BigInt?   @map("source_tax_id")
+  sourceTax                  AccountTax? @relation("AccountPaymentWithholdingLine_sourceTaxId", fields: [sourceTaxId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  baseAmount                 Decimal?  @db.Decimal @map("base_amount")
+  amount                     Decimal?  @db.Decimal @map("amount")
+  accountId                  BigInt?   @map("account_id")
+  account                    AccountAccount? @relation(fields: [accountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  companyId                  BigInt?   @map("company_id")
+  company                    Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentId                  BigInt    @map("payment_id")
+  payment                    AccountPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  analyticDistribution       Json?     @map("analytic_distribution")
+  createdAt                  DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([taxId])
+  @@index([sourceCurrencyId])
+  @@index([sourceTaxId])
+  @@index([accountId])
+  @@index([companyId])
+  @@index([paymentId])
+  @@map("account_payment_withholding_line")
+}

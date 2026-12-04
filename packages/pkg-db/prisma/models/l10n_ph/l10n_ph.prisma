@@ -1,4 +1,4 @@
-// `l10n_ph.discount.privilege` (table `l10n_ph_discount_privilege`). The Odoo column `fiscal_position_id` is not ported: it waits for the tax schema ticket.
+// `l10n_ph.discount.privilege` (table `l10n_ph_discount_privilege`).
 model L10nPhDiscountPrivilege {
   id                 BigInt                                   @id @default(autoincrement())
   accountId          BigInt                                   @map("account_id")
@@ -9,6 +9,8 @@ model L10nPhDiscountPrivilege {
   discountAmount     Decimal                                  @db.Decimal @map("discount_amount")
   discountType       String                                   @map("discount_type") // closed selection, CHECK in the migration
   name               String
+  fiscalPositionId   BigInt?                                  @map("fiscal_position_id")
+  fiscalPosition     AccountFiscalPosition?                   @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   createdAt          DateTime?                                @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime?                                @map("updated_at") @db.Timestamptz(6)
 
@@ -17,6 +19,7 @@ model L10nPhDiscountPrivilege {
   @@unique([name, companyId], map: "l10n_ph_discount_privilege__name_company_uniq")
   @@index([accountId])
   @@index([companyId])
+  @@index([fiscalPositionId])
   @@map("l10n_ph_discount_privilege")
 }
 

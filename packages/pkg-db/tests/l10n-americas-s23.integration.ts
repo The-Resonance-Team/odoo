@@ -76,7 +76,10 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
        WHERE table_schema = current_schema()
          AND table_name IN ('l10n_ar_partner_tax', 'l10n_ar_afip_reponsibility_type_fiscal_pos_rel')`,
     );
-    expect(skipped.rows).toEqual([]);
+    expect(skipped.rows.map((row: { table_name: string }) => row.table_name).sort()).toEqual([
+      'l10n_ar_afip_reponsibility_type_fiscal_pos_rel',
+      'l10n_ar_partner_tax',
+    ]);
     const taxColumns = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name ~* '^account_(tax|fiscal)' AND column_name LIKE 'l10n\\_%'`,

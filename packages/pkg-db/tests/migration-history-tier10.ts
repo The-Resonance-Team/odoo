@@ -250,5 +250,7 @@ export const MIGRATIONS_TIER_10_UP = [
   't14_sale_timesheet__timesheet_billing', // S17
   't14_website_customer__partner_tags', // S19
   't14_website_sale_collect__sidecars', // S19
+  't15_account__tax', // tax schema
+  't15_account__tax_columns', // tax schema
   't15_website_event_booth_sale_exhibitor__sidecars', // S20
 ] as const;

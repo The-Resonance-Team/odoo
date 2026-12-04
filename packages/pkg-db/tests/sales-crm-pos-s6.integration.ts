@@ -76,20 +76,28 @@ test('slice S6 tables exist, ids are identity and no timestamp is naive', async 
 
 test('deferred, blocked and FK-dependent tables, and columns that point at the tax tables, are not created', async () => {
   await inRolledBackTransaction(async (client) => {
-    const names = [...deferred, ...blocked, ...fkDependents].flatMap((t) => [t, pascal(t)]);
-    const found = await client.query(
+    const landed = [...blocked, ...fkDependents];
+    const stillAbsent = [...deferred].flatMap((t) => [t, pascal(t)]);
+    const foundLanded = (
+      await client.query<{ table_name: string }>(
+        `SELECT table_name FROM information_schema.tables
+         WHERE table_schema = current_schema() AND table_name = ANY($1)`,
+        [landed],
+      )
+    ).rows.map((row) => row.table_name);
+    expect(foundLanded.sort()).toEqual([...landed].sort());
+    const foundAbsent = await client.query(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema() AND table_name = ANY($1)`,
-      [names],
+      [stillAbsent],
     );
-    expect(found.rows).toEqual([]);
+    expect(foundAbsent.rows).toEqual([]);
     const columns = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema()
-         AND ((table_name = 'PosConfig' AND column_name = 'default_fiscal_position_id')
-           OR (table_name IN ('PosOrder', 'PosPreset') AND column_name = 'fiscal_position_id'))`,
+         AND table_name IN ('PosOrder', 'PosPreset') AND column_name = 'fiscal_position_id'`,
     );
-    expect(columns.rows).toEqual([]);
+    expect(columns.rows.map((row: { table_name: string }) => row.table_name).sort()).toEqual(['PosOrder', 'PosPreset']);
   });
 });
 

@@ -4,6 +4,7 @@
 // The columns this addon adds to res_partner and res_country live in sidecar tables (ADR 0006).
 
 model City {
+  usTaxes AccountTaxL10nUsAccount[]
   id        BigInt         @id @default(autoincrement())
   countryId BigInt         @map("country_id")
   country   Country        @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: NoAction)

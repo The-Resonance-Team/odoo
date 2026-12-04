@@ -65,6 +65,10 @@ model PurchaseOrder {
   @@index([priority])
   @@index([state])
   @@index([userId])
+  fiscalPositionId BigInt? @map("fiscal_position_id")
+  fiscalPosition AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([fiscalPositionId])
   @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "purchase_order_name_index")
 }
 
@@ -122,6 +126,8 @@ model PurchaseOrderLine {
   @@index([orderId])
   @@index([partnerId])
   @@index([productId])
+  taxes PurchaseOrderLineTax[]
+
   @@index([uomId])
 }
 

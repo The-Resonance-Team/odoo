@@ -1197,3 +1197,28 @@ Eleventh and last family of the stack part 2. It ports the deferred tier 10 to 1
 | Defaults and ORM rules | Python defaults, `required`, `@api.constrains` (PAN name format, SRO names, optional holiday dates, MyInvois move types), compute methods and the GST, ETA, ZATCA, MyInvois, FBR, JoFotara and ECPay clients. | No column defaults; nullability comes from the live capture; `@api.constrains` not ported. | Not implemented. Values those rules reject can be stored. |
 | Behavior | E-invoice and e-waybill submission, signing with the thumb drive, QR codes, tax reports, chart of accounts. | Storage only. | Not implemented. Schema and a passing migration do not prove any of it. |
 | Older tests | Not applicable. | `migration-history-tier10.ts` lists the 49 new migrations; `pg-trgm.integration.ts` expects 37 indexes; `secret-ciphertext.integration.ts` counts 118 columns and 71 migrations. | Test-only changes. |
+
+### Tax schema tables
+
+ADR 0010 unblocked the tax tables. This change ports the owner stored fields and the join tables that earlier slices left absent. It does not port localization columns on those tables, tax computation, or import.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| Tax tables | `account_tax`, `account_tax_group`, `account_tax_repartition_line`, `account_fiscal_position`, `account_fiscal_position_account` and the join tables that reference them, including `product_taxes_rel`, `expense_tax`, sale, purchase, POS and Philippine original-tax links. | Same physical names, `BIGINT GENERATED ALWAYS AS IDENTITY`, `timestamptz(6)`, closed-selection CHECKs. Map: `packages/pkg-db/docs/schema-tax-map.md`. Migration `t15_account__tax`. | Implemented as storage. `tax-schema.integration.ts`. Not compared with a live Odoo catalog. |
+| Dependent tables | `l10n_ar_partner_tax`, `l10n_ar_afip_reponsibility_type_fiscal_pos_rel` (Odoo's spelling), `l10n_gr_edi_preferred_classification`, `account_payment_withholding_line`. | Created. Greek classification selections stay open. Withholding stores the abstract line's stored fields plus `payment_id`. | Implemented as storage. Python date and amount constraints are not ported. |
+| Privilege and POS default | `l10n_ph_discount_privilege.fiscal_position_id` and `pos.config.default_fiscal_position_id`. | Nullable foreign keys, `ON DELETE SET NULL`. | Implemented. The privilege amount-range rule stays unported, as in S24. |
+| Localization columns on tax tables | Addons add `l10n_*` columns to `account_tax`, `account_tax_group` and `account_fiscal_position`. | Sidecars in `t15_account__tax_columns`. See the next section. | Implemented as storage. Older slice rows that say these columns are absent are historical. |
+| Behavior | Tax computation, fiscal-position matching, cash-basis posting, withholding calculation. | Not stored here as behavior. `pkg-tax` computes amounts in memory and does not read these tables. | Not implemented. |
+
+### Tax schema columns
+
+The remaining portable columns. Owner foreign keys sit on the owner table. Addon columns on a tax table sit in a sidecar (ADR 0006). What cannot be a Prisma table is recorded in `packages/pkg-db/docs/schema-unportable.md`.
+
+| Area | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| Owner foreign keys | `sale.order`, `purchase.order`, `account.move`, `pos.order` and `pos.preset` store `fiscal_position_id`. `account.move.line` stores `group_tax_id`, `tax_line_id`, `tax_group_id` and `tax_repartition_line_id`. | Same columns, `ON DELETE SET NULL` except the two restrict keys Odoo marks `ondelete='restrict'`. Migration `t15_account__tax_columns`. | Implemented as storage. Matching and tax-line creation are not implemented. |
+| E-waybill fiscal position | `l10n_in_ewaybill_stock` adds `fiscal_position_id` to `l10n_in_ewaybill`. | Column on the existing sidecar `L10nInEwaybillL10nInEwaybillStock`, not on `l10n_in_ewaybill`. | Implemented (ADR 0006). |
+| Localization columns on tax tables | Addons add codes, flags and a few foreign keys to `account_tax`, `account_tax_group` and `account_fiscal_position`. `account_tax_python` adds `amount_type` value `code` and a `formula`. `l10n_it_edi_doi` adds two company foreign keys. | One sidecar per declaring addon. Shared UBL columns live once, on `AccountTaxAccountEdiUblCii`. `amount_type` CHECK includes `code`. Company keys are `CompanyL10nItEdiDoi`. | Implemented as storage. Selections stay open. Brazilian `base_reduction` and `amount_mva` are nullable here; Odoo marks them required. |
+| Withholding analytic index | `analytic.mixin.init()` builds a GIN expression index. | A plain GIN on `analytic_distribution` is created. The regexp expression is not. | Partly implemented. See `schema-unportable.md`. |
+
+

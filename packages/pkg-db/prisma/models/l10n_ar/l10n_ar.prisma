@@ -14,6 +14,8 @@ model L10nArAfipResponsibilityType {
   @@unique([name], map: "l10n_ar_afip_responsibility_type__name_uniq")
   @@unique([code], map: "l10n_ar_afip_responsibility_type__code_uniq")
   @@map("l10n_ar_afip_responsibility_type")
+  fiscalPositions L10nArAfipResponsibilityTypeFiscalPosition[]
+
   @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "l10n_ar_afip_responsibility_type_name_index")
 }
 

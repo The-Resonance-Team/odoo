@@ -188,6 +188,11 @@ model PosConfig {
   @@index([orderSeqId])
   @@index([pricelistId])
   @@index([roundingMethod])
+  fiscalPositions PosConfigFiscalPosition[]
+  defaultFiscalPositionId BigInt? @map("default_fiscal_position_id")
+  defaultFiscalPosition AccountFiscalPosition? @relation("PosConfig_defaultFiscalPositionId", fields: [defaultFiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([defaultFiscalPositionId])
   @@index([tipProductId])
 }
 
@@ -279,6 +284,10 @@ model PosOrder {
   accountPaymentPosOnlinePayments AccountPaymentPosOnlinePayment[]
   paymentTransactionPosOnlinePayments PaymentTransactionPosOnlinePayment[]
 
+  fiscalPositionId BigInt? @map("fiscal_position_id")
+  fiscalPosition AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([fiscalPositionId])
   posOrderL10nVnEdiViettelPos PosOrderL10nVnEdiViettelPos?
 
   accountSaleClosings AccountSaleClosing[]
@@ -372,6 +381,8 @@ model PosOrderLine {
   @@index([companyId])
   @@index([orderId])
   @@index([productId])
+  taxes PosOrderLineTax[]
+
   @@index([refundedOrderlineId])
 }
 
@@ -561,7 +572,10 @@ model PosPreset {
   posPresetPosRestaurant PosPresetPosRestaurant?
   posPresetPosSelfOrder PosPresetPosSelfOrder?
   posPresetPosSelfOrderSms PosPresetPosSelfOrderSms?
+  fiscalPositionId BigInt? @map("fiscal_position_id")
+  fiscalPosition AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
 
+  @@index([fiscalPositionId])
   @@index([pricelistId])
   @@index([resourceCalendarId])
   @@index([serviceFeeProductId])

@@ -128,6 +128,10 @@ model SaleOrder {
   @@index([teamId])
   @@index([userId])
   @@index([utmReference])
+  fiscalPositionId BigInt? @map("fiscal_position_id")
+  fiscalPosition AccountFiscalPosition? @relation(fields: [fiscalPositionId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([fiscalPositionId])
   @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "sale_order_name_index")
   @@map("sale_order")
 }
@@ -236,6 +240,9 @@ model SaleOrderLine {
   @@index([productId])
   @@index([productUomId])
   @@index([salesmanId])
+  taxes SaleOrderLineTax[]
+  phOriginalTaxes SaleOrderLinePhOriginalTax[]
+
   @@index([sectionUomId])
   @@map("sale_order_line")
 }

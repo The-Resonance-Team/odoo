@@ -1,0 +1,6995 @@
+{
+  "version": 6,
+  "kind": "fpos-mapping",
+  "scope": "fpos-mapping",
+  "oracle": {
+    "odoo": "20",
+    "commit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "modules": ["account"],
+    "demoData": false,
+    "database": "empty database, account installed, rolled back after capture",
+    "dockerImageId": "sha256:a439384a2982d1b26ceb34e859ca5a49e11f9c1db2c1b3e008f484422cc26216",
+    "imageInputsSha256": "3df115ac0a6faa2386053c756a77cd71f5657fd7eae0af69e6dbe091d6c732ca",
+    "pythonBaseImageDigest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "postgresImage": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "call": "account.fiscal.position.map_tax(taxes) and map_account(account) on real records, with the computed tax_map and account_map read back; the empty position is account.fiscal.position.browse()"
+  },
+  "generator": {
+    "name": "fpos-mapping-random-v1",
+    "seed": 20260180,
+    "cases": 200,
+    "pythonRandom": "random.Random(seed)"
+  },
+  "cases": [
+    {
+      "name": "fpos-map-tax-000",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_08"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_08": ["tax_07"]
+        },
+        "taxIds": ["tax_04", "tax_09", "tax_08", "tax_01", "tax_07", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-001",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_08": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_08"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_08": ["tax_03"]
+        },
+        "taxIds": ["tax_05", "tax_03", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-002",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_08": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_08"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_08": ["tax_01"]
+        },
+        "taxIds": ["tax_04", "tax_01", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-003",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-004",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_02"]
+        },
+        "taxIds": ["tax_02", "tax_03", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-005",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_07", "tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_05"]
+          },
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_07", "tax_02"]
+        },
+        "taxIds": ["tax_03", "tax_07", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-006",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_03"],
+            "tax_04": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_02", "tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_03"],
+          "tax_04": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-007",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_08": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_08"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_10",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_08": ["tax_06"]
+        },
+        "taxIds": ["tax_10", "tax_06", "tax_03", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-008",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_01"]
+        },
+        "taxIds": ["tax_06", "tax_02", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-009",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_06"],
+            "tax_02": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_06"],
+          "tax_02": ["tax_04"]
+        },
+        "taxIds": ["tax_06", "tax_04", "tax_01", "tax_09"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-010",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_04"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-011",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_02"]
+        },
+        "taxIds": ["tax_02", "tax_03", "tax_05", "tax_06", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-012",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_01"]
+        },
+        "taxIds": ["tax_03", "tax_02", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-013",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_09",
+            "originalTaxIds": []
+          },
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_03"]
+        },
+        "taxIds": ["tax_08", "tax_03", "tax_05", "tax_09"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-014",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_04"]
+        },
+        "taxIds": ["tax_04", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-015",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_05"]
+        },
+        "taxIds": ["tax_05", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-016",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_09", "tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_09",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_09", "tax_07"]
+        },
+        "taxIds": ["tax_08", "tax_09", "tax_07"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-017",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_04"],
+            "tax_05": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_03", "tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_04"],
+          "tax_05": ["tax_04"]
+        },
+        "taxIds": ["tax_01", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-018",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_10"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_10",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_10"]
+        },
+        "taxIds": ["tax_05", "tax_10", "tax_06", "tax_09", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-019",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-020",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_01"],
+            "tax_04": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_01"],
+          "tax_04": ["tax_03"]
+        },
+        "taxIds": ["tax_01", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-021",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_05"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-022",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_01"]
+        },
+        "taxIds": ["tax_02", "tax_01", "tax_05", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-023",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_05", "tax_07"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-024",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_08",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_02"]
+        },
+        "taxIds": ["tax_07", "tax_06", "tax_08", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-025",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_01", "tax_05", "tax_07"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-026",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_04"]
+        },
+        "taxIds": ["tax_04", "tax_06", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-027",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_05", "tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_04"]
+          },
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_05", "tax_01"]
+        },
+        "taxIds": ["tax_05", "tax_01", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-028",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_02"],
+            "tax_07": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_01", "tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_02"],
+          "tax_07": ["tax_02"]
+        },
+        "taxIds": ["tax_02", "tax_06", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-029",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_01"]
+        },
+        "taxIds": ["tax_03", "tax_01", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-030",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_07"]
+        },
+        "taxIds": ["tax_07", "tax_08"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-031",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_08"],
+            "tax_01": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_04"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_08"],
+          "tax_01": ["tax_04"]
+        },
+        "taxIds": ["tax_08", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-032",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_09": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_09"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_09": ["tax_03"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-033",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_05"]
+        },
+        "taxIds": ["tax_01", "tax_02", "tax_04", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-034",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_04", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-035",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_08",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_05"]
+        },
+        "taxIds": ["tax_01", "tax_09", "tax_05", "tax_08"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-036",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_03"]
+        },
+        "taxIds": ["tax_05", "tax_03", "tax_06", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-037",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_06"]
+        },
+        "taxIds": ["tax_05", "tax_01", "tax_04", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-038",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_04", "tax_05", "tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_06"]
+          },
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_06"]
+          },
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_04", "tax_05", "tax_07"]
+        },
+        "taxIds": ["tax_04", "tax_05", "tax_07", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-039",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_05"],
+            "tax_06": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_04", "tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_05"],
+          "tax_06": ["tax_05"]
+        },
+        "taxIds": ["tax_02", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-040",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_02", "tax_07", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-041",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_10": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_10"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_10",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_10": ["tax_04"]
+        },
+        "taxIds": ["tax_06", "tax_03", "tax_04", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-042",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_04"],
+            "tax_03": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_07"]
+          },
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_04"],
+          "tax_03": ["tax_07"]
+        },
+        "taxIds": ["tax_04", "tax_07", "tax_02", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-043",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_05"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-044",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_02"]
+        },
+        "taxIds": ["tax_01", "tax_02", "tax_03", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-045",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_06"]
+        },
+        "taxIds": ["tax_03", "tax_05", "tax_09", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-046",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_02"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_01"]
+        },
+        "taxIds": ["tax_04", "tax_01", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-047",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_05"]
+        },
+        "taxIds": ["tax_02", "tax_05", "tax_01", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-048",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_04"]
+        },
+        "taxIds": ["tax_04", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-049",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_01", "tax_05", "tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_02"]
+          },
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_02"]
+          },
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_01", "tax_05", "tax_06"]
+        },
+        "taxIds": ["tax_08", "tax_04", "tax_07", "tax_01", "tax_05", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-050",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_05"],
+            "tax_02": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_01", "tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_05"],
+          "tax_02": ["tax_05"]
+        },
+        "taxIds": ["tax_05", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-051",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_09"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_09",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_09"]
+        },
+        "taxIds": ["tax_04", "tax_06", "tax_09", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-052",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_02", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-053",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_04"],
+            "tax_04": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_02"]
+          },
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_04"],
+          "tax_04": ["tax_07"]
+        },
+        "taxIds": ["tax_07", "tax_04", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-054",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_09"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_09",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_09"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-055",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_05"]
+        },
+        "taxIds": ["tax_07", "tax_01", "tax_08", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-056",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_10",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_06"]
+        },
+        "taxIds": ["tax_05", "tax_10", "tax_06", "tax_07", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-057",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_05",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_01"]
+        },
+        "taxIds": ["tax_01", "tax_04", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-058",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_07"]
+        },
+        "taxIds": ["tax_07", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-059",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-060",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_06", "tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_02"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_06", "tax_04"]
+        },
+        "taxIds": ["tax_06", "tax_04", "tax_01", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-061",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_06"],
+            "tax_07": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_03", "tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_06"],
+          "tax_07": ["tax_06"]
+        },
+        "taxIds": ["tax_04", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-062",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_04"]
+        },
+        "taxIds": ["tax_05", "tax_04", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-063",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_04"]
+        },
+        "taxIds": ["tax_02", "tax_04", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-064",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_04"],
+            "tax_04": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_05"]
+          },
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_04"],
+          "tax_04": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-065",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_01"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-066",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_03"]
+        },
+        "taxIds": ["tax_02", "tax_03", "tax_05", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-067",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_04", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-068",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": []
+          },
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_05"]
+        },
+        "taxIds": ["tax_04", "tax_03", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-069",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_01", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-070",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_03"]
+        },
+        "taxIds": ["tax_05", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-071",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_02", "tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_04"]
+          },
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_02", "tax_06"]
+        },
+        "taxIds": ["tax_01", "tax_03", "tax_02", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-072",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_06"],
+            "tax_04": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_02", "tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_06"],
+          "tax_04": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-073",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_01", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-074",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_04"]
+        },
+        "taxIds": ["tax_05", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-075",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_06"],
+            "tax_03": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_07"]
+          },
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_06"],
+          "tax_03": ["tax_07"]
+        },
+        "taxIds": ["tax_07", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-076",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_07"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-077",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_06"]
+        },
+        "taxIds": ["tax_03", "tax_01", "tax_05", "tax_02", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-078",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_05"]
+        },
+        "taxIds": ["tax_01", "tax_06", "tax_02", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-079",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": []
+          },
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_05"]
+        },
+        "taxIds": ["tax_04", "tax_03", "tax_05", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-080",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_04"]
+        },
+        "taxIds": ["tax_04", "tax_05", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-081",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_08"]
+        },
+        "taxIds": ["tax_08", "tax_05", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-082",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_04", "tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_05"]
+          },
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_04", "tax_06"]
+        },
+        "taxIds": ["tax_04", "tax_06", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-083",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_08": ["tax_06"],
+            "tax_09": ["tax_06"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_08", "tax_09"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_08": ["tax_06"],
+          "tax_09": ["tax_06"]
+        },
+        "taxIds": ["tax_02", "tax_04", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-084",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_09"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_09",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_09"]
+        },
+        "taxIds": ["tax_08", "tax_09", "tax_06", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-085",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_02"]
+        },
+        "taxIds": ["tax_01", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-086",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_06"],
+            "tax_03": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_01"]
+          },
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_06"],
+          "tax_03": ["tax_01"]
+        },
+        "taxIds": ["tax_06", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-087",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_08"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-088",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_04"]
+        },
+        "taxIds": ["tax_02", "tax_04", "tax_05", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-089",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_04"]
+        },
+        "taxIds": ["tax_04", "tax_03", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-090",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_04"]
+          },
+          {
+            "id": "tax_03",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_01"]
+        },
+        "taxIds": ["tax_07", "tax_01", "tax_05", "tax_06", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-091",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_01"]
+        },
+        "taxIds": ["tax_01", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-092",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_02"]
+        },
+        "taxIds": ["tax_03", "tax_08", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-093",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_05", "tax_08", "tax_09"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_01"]
+          },
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_01"]
+          },
+          {
+            "id": "tax_09",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_05", "tax_08", "tax_09"]
+        },
+        "taxIds": ["tax_05", "tax_08", "tax_09", "tax_03", "tax_07", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-094",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_02": ["tax_05"],
+            "tax_04": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_02", "tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_02": ["tax_05"],
+          "tax_04": ["tax_05"]
+        },
+        "taxIds": ["tax_03", "tax_01", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-095",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_09": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_09"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_10",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_09": ["tax_04"]
+        },
+        "taxIds": ["tax_06", "tax_04", "tax_10"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-096",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_08"]
+        },
+        "taxIds": ["tax_09", "tax_08"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-097",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_06"],
+            "tax_06": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_04"]
+          },
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_06"],
+          "tax_06": ["tax_08"]
+        },
+        "taxIds": ["tax_08", "tax_07", "tax_01", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-098",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_03"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-099",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_02"]
+        },
+        "taxIds": ["tax_06", "tax_01", "tax_05", "tax_04", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-100",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_08"]
+        },
+        "taxIds": ["tax_07", "tax_08", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-101",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": []
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_04"]
+        },
+        "taxIds": ["tax_09", "tax_04", "tax_07", "tax_06", "tax_08"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-102",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_09",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_02"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_08"]
+        },
+        "taxIds": ["tax_09", "tax_06", "tax_08", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-103",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_08": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_08"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_08": ["tax_04"]
+        },
+        "taxIds": ["tax_03", "tax_04", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-104",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_02", "tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_05"]
+          },
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_02", "tax_03"]
+        },
+        "taxIds": ["tax_02", "tax_03", "tax_06", "tax_01", "tax_07"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-105",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_02"],
+            "tax_03": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_06", "tax_03"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_02"],
+          "tax_03": ["tax_02"]
+        },
+        "taxIds": ["tax_07", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-106",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_04"]
+        },
+        "taxIds": ["tax_04", "tax_01", "tax_02", "tax_05"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-107",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_07": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_07": ["tax_08"]
+        },
+        "taxIds": ["tax_02", "tax_08", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-108",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_04"],
+            "tax_02": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_02"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_04"],
+          "tax_02": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-109",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_02"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_02",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": []
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_02"]
+        },
+        "taxIds": []
+      }
+    },
+    {
+      "name": "fpos-map-tax-110",
+      "input": {
+        "fiscalPosition": null,
+        "destTaxes": [
+          {
+            "id": "tax_06",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_06"]
+        },
+        "taxIds": ["tax_06", "tax_02", "tax_04", "tax_05", "tax_03"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-111",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_09"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_09",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_08",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_09"]
+        },
+        "taxIds": ["tax_09", "tax_05", "tax_08", "tax_03", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-112",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_03": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_03"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": []
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_03": ["tax_05"]
+        },
+        "taxIds": ["tax_01", "tax_05", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-113",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_01"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_01",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_03",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_01"]
+        },
+        "taxIds": ["tax_04", "tax_01", "tax_03", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-114",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_06"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_08"]
+        },
+        "taxIds": ["tax_08", "tax_02"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-115",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_05": ["tax_03", "tax_04"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_05"]
+          },
+          {
+            "id": "tax_04",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_02",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_05": ["tax_03", "tax_04"]
+        },
+        "taxIds": ["tax_02", "tax_03", "tax_04"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-116",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_03"],
+            "tax_07": ["tax_03"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_03",
+            "originalTaxIds": ["tax_04", "tax_07"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_03"],
+          "tax_07": ["tax_03"]
+        },
+        "taxIds": ["tax_03", "tax_01"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-117",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_04": ["tax_05"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_04"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_04": ["tax_05"]
+        },
+        "taxIds": ["tax_05", "tax_01", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-118",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_01": ["tax_08"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_08",
+            "originalTaxIds": ["tax_01"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_04",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_10",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_01",
+            "fiscalPositionIds": ["fp_02"]
+          },
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_01": ["tax_08"]
+        },
+        "taxIds": ["tax_04", "tax_10", "tax_08", "tax_06"]
+      }
+    },
+    {
+      "name": "fpos-map-tax-119",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "taxMap": {
+            "tax_06": ["tax_05"],
+            "tax_05": ["tax_07"]
+          }
+        },
+        "destTaxes": [
+          {
+            "id": "tax_05",
+            "originalTaxIds": ["tax_06"]
+          },
+          {
+            "id": "tax_07",
+            "originalTaxIds": ["tax_05"]
+          }
+        ],
+        "taxes": [
+          {
+            "id": "tax_06",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_10",
+            "fiscalPositionIds": []
+          },
+          {
+            "id": "tax_07",
+            "fiscalPositionIds": ["fp_01"]
+          },
+          {
+            "id": "tax_05",
+            "fiscalPositionIds": ["fp_01"]
+          }
+        ]
+      },
+      "output": {
+        "computedTaxMap": {
+          "tax_06": ["tax_05"],
+          "tax_05": ["tax_07"]
+        },
+        "taxIds": ["tax_05", "tax_10", "tax_07"]
+      }
+    },
+    {
+      "name": "fpos-map-account-000",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_05",
+            "acc_08": "acc_07"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_08",
+            "destId": "acc_07"
+          }
+        ],
+        "accounts": ["acc_08", "acc_06", "acc_06", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_05",
+          "acc_08": "acc_07"
+        },
+        "accountIds": ["acc_07", "acc_05", "acc_05", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-001",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_01",
+            "acc_03": "acc_07"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_07"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_02", "acc_02", "acc_03", "acc_03", "acc_03", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_01",
+          "acc_03": "acc_07"
+        },
+        "accountIds": ["acc_01", "acc_01", "acc_07", "acc_07", "acc_07", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-002",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_01",
+            "acc_02": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_01", "acc_02", "acc_02", "acc_06"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_01",
+          "acc_02": "acc_04"
+        },
+        "accountIds": ["acc_01", "acc_04", "acc_04", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-003",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_06",
+            "acc_06": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_06"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_03", "acc_04", "acc_06", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_06",
+          "acc_06": "acc_03"
+        },
+        "accountIds": ["acc_03", "acc_06", "acc_03", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-004",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_08",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_08", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_08": "acc_03"
+        },
+        "accountIds": ["acc_08", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-005",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_02", "acc_02", null, "acc_02", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_01", null, "acc_01", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-006",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_03",
+            "acc_04": "acc_07"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_07"
+          }
+        ],
+        "accounts": ["acc_02", "acc_07", "acc_05", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_03",
+          "acc_04": "acc_07"
+        },
+        "accountIds": ["acc_02", "acc_07", "acc_03", "acc_07"]
+      }
+    },
+    {
+      "name": "fpos-map-account-007",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_06",
+            "acc_03": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_03", "acc_04", "acc_01", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_06",
+          "acc_03": "acc_05"
+        },
+        "accountIds": ["acc_05", "acc_04", "acc_06", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-008",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_01",
+            "acc_04": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_03", "acc_01", "acc_06", "acc_04", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_01",
+          "acc_04": "acc_05"
+        },
+        "accountIds": ["acc_03", "acc_01", "acc_06", "acc_05", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-009",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_03",
+            "acc_03": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_07", "acc_03", "acc_06"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_03",
+          "acc_03": "acc_05"
+        },
+        "accountIds": ["acc_07", "acc_05", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-010",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_08"
+          }
+        ],
+        "accounts": ["acc_01", "acc_06", "acc_08"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_08"
+        },
+        "accountIds": ["acc_01", "acc_06", "acc_08"]
+      }
+    },
+    {
+      "name": "fpos-map-account-011",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_02", null, "acc_02", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_01"
+        },
+        "accountIds": ["acc_01", null, "acc_01", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-012",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_02",
+            "acc_07": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_06", null, "acc_07", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_02",
+          "acc_07": "acc_01"
+        },
+        "accountIds": ["acc_02", null, "acc_01", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-013",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_05",
+            "acc_06": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_03", "acc_02", "acc_03", "acc_02", "acc_06", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_05",
+          "acc_06": "acc_01"
+        },
+        "accountIds": ["acc_05", "acc_02", "acc_05", "acc_02", "acc_01", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-014",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_05",
+            "acc_04": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_01", "acc_04", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_05",
+          "acc_04": "acc_03"
+        },
+        "accountIds": ["acc_01", "acc_03", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-015",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_03",
+            "acc_03": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_06", "acc_03", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_03",
+          "acc_03": "acc_04"
+        },
+        "accountIds": ["acc_03", "acc_04", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-016",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_04", "acc_03", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_04"
+        },
+        "accountIds": ["acc_04", "acc_03", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-017",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_03", null, "acc_04", "acc_03", "acc_06"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_04"
+        },
+        "accountIds": ["acc_04", null, "acc_04", "acc_04", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-018",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_07",
+            "acc_05": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_07"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_05", "acc_06", "acc_02", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_07",
+          "acc_05": "acc_03"
+        },
+        "accountIds": ["acc_03", "acc_06", "acc_07", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-019",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_07",
+            "acc_06": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_07"
+          }
+        ],
+        "accounts": ["acc_05", "acc_06", "acc_05", "acc_06", "acc_05", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_07",
+          "acc_06": "acc_04"
+        },
+        "accountIds": ["acc_07", "acc_04", "acc_07", "acc_04", "acc_07", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-020",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_01",
+            "acc_02": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_04", "acc_02", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_01",
+          "acc_02": "acc_05"
+        },
+        "accountIds": ["acc_04", "acc_05", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-021",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_05",
+            "acc_05": "acc_07"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_07"
+          }
+        ],
+        "accounts": ["acc_06", "acc_04", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_05",
+          "acc_05": "acc_07"
+        },
+        "accountIds": ["acc_05", "acc_04", "acc_07"]
+      }
+    },
+    {
+      "name": "fpos-map-account-022",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_01", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_02"
+        },
+        "accountIds": ["acc_01", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-023",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_05", "acc_02", "acc_01", null]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_04"
+        },
+        "accountIds": ["acc_05", "acc_04", "acc_01", null]
+      }
+    },
+    {
+      "name": "fpos-map-account-024",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_02",
+            "acc_04": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_04", "acc_03", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_02",
+          "acc_04": "acc_05"
+        },
+        "accountIds": ["acc_05", "acc_02", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-025",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_05",
+            "acc_04": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_02", "acc_02", "acc_01", "acc_02", "acc_02", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_05",
+          "acc_04": "acc_01"
+        },
+        "accountIds": ["acc_05", "acc_05", "acc_01", "acc_05", "acc_05", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-026",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_06",
+            "acc_05": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_06"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_08", "acc_02", "acc_06", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_06",
+          "acc_05": "acc_02"
+        },
+        "accountIds": ["acc_08", "acc_02", "acc_06", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-027",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_05",
+            "acc_05": "acc_07"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_07"
+          }
+        ],
+        "accounts": ["acc_05", "acc_05", "acc_01", "acc_05", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_05",
+          "acc_05": "acc_07"
+        },
+        "accountIds": ["acc_07", "acc_07", "acc_05", "acc_07", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-028",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_05", "acc_04", "acc_04", null]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_01"
+        },
+        "accountIds": ["acc_05", "acc_04", "acc_04", null]
+      }
+    },
+    {
+      "name": "fpos-map-account-029",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": [null, "acc_04", "acc_06", "acc_06"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_03"
+        },
+        "accountIds": [null, "acc_03", "acc_06", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-030",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_02",
+            "acc_01": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_01", "acc_05", "acc_05", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_02",
+          "acc_01": "acc_06"
+        },
+        "accountIds": ["acc_06", "acc_02", "acc_02", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-031",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_07": "acc_06",
+            "acc_04": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_07",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_06", "acc_04", "acc_07", "acc_04", "acc_07"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_07": "acc_06",
+          "acc_04": "acc_03"
+        },
+        "accountIds": ["acc_06", "acc_03", "acc_06", "acc_03", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-032",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_02",
+            "acc_06": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_06", "acc_02", "acc_04", null]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_02",
+          "acc_06": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_02", "acc_04", null]
+      }
+    },
+    {
+      "name": "fpos-map-account-033",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_02",
+            "acc_02": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_02", "acc_06", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_02",
+          "acc_02": "acc_04"
+        },
+        "accountIds": ["acc_04", "acc_02", "acc_04"]
+      }
+    },
+    {
+      "name": "fpos-map-account-034",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_05", "acc_06"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_01"
+        },
+        "accountIds": ["acc_05", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-035",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": [null, "acc_06", "acc_05", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_05"
+        },
+        "accountIds": [null, "acc_06", "acc_05", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-036",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_07": "acc_03",
+            "acc_06": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_07",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_06", "acc_01", "acc_07"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_07": "acc_03",
+          "acc_06": "acc_04"
+        },
+        "accountIds": ["acc_04", "acc_01", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-037",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_07": "acc_04",
+            "acc_01": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_07",
+            "destId": "acc_06"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_03", "acc_07", "acc_06", "acc_07", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_07": "acc_04",
+          "acc_01": "acc_02"
+        },
+        "accountIds": ["acc_03", "acc_04", "acc_06", "acc_04", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-038",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_01",
+            "acc_02": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_01", "acc_02", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_01",
+          "acc_02": "acc_05"
+        },
+        "accountIds": ["acc_01", "acc_05", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-039",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_07",
+            "acc_07": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_07"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_07", "acc_04", "acc_07"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_07",
+          "acc_07": "acc_02"
+        },
+        "accountIds": ["acc_02", "acc_07", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-040",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_03", "acc_01", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_03"
+        },
+        "accountIds": ["acc_03", "acc_01", "acc_04"]
+      }
+    },
+    {
+      "name": "fpos-map-account-041",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_04", "acc_05", null, "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_05", null, "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-042",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_08",
+            "acc_05": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_08"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": [null, "acc_05", "acc_07", "acc_03", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_08",
+          "acc_05": "acc_06"
+        },
+        "accountIds": [null, "acc_06", "acc_07", "acc_03", "acc_08"]
+      }
+    },
+    {
+      "name": "fpos-map-account-043",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_07": "acc_04",
+            "acc_03": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_07",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_03", "acc_02", "acc_07", "acc_07", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_07": "acc_04",
+          "acc_03": "acc_02"
+        },
+        "accountIds": ["acc_02", "acc_02", "acc_04", "acc_04", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-044",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_04",
+            "acc_03": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_04", "acc_03", "acc_05", "acc_06", null]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_04",
+          "acc_03": "acc_06"
+        },
+        "accountIds": ["acc_04", "acc_06", "acc_05", "acc_06", null]
+      }
+    },
+    {
+      "name": "fpos-map-account-045",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_08",
+            "acc_08": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_08"
+          },
+          {
+            "srcId": "acc_08",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_01", "acc_08", "acc_08", "acc_08", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_08",
+          "acc_08": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_01", "acc_01", "acc_01", "acc_08"]
+      }
+    },
+    {
+      "name": "fpos-map-account-046",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_03", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_02"
+        },
+        "accountIds": ["acc_03", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-047",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_08": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_08",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_02", null, "acc_08"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_08": "acc_06"
+        },
+        "accountIds": ["acc_02", null, "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-048",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_05",
+            "acc_07": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_01", "acc_01", "acc_04", "acc_07", "acc_07"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_05",
+          "acc_07": "acc_02"
+        },
+        "accountIds": ["acc_01", "acc_01", "acc_05", "acc_02", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-049",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_04",
+            "acc_01": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_03", "acc_01", "acc_04", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_04",
+          "acc_01": "acc_02"
+        },
+        "accountIds": ["acc_04", "acc_02", "acc_04", "acc_04"]
+      }
+    },
+    {
+      "name": "fpos-map-account-050",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_05",
+            "acc_01": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_02", "acc_01", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_05",
+          "acc_01": "acc_02"
+        },
+        "accountIds": ["acc_02", "acc_02", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-051",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_03",
+            "acc_03": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_06", "acc_03", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_03",
+          "acc_03": "acc_05"
+        },
+        "accountIds": ["acc_03", "acc_05", "acc_04"]
+      }
+    },
+    {
+      "name": "fpos-map-account-052",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_03", "acc_01", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_05"
+        },
+        "accountIds": ["acc_03", "acc_01", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-053",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_04", null, "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_03"
+        },
+        "accountIds": ["acc_03", null, "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-054",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_08",
+            "acc_07": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_08"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_02", "acc_01", "acc_02", "acc_07", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_08",
+          "acc_07": "acc_01"
+        },
+        "accountIds": ["acc_08", "acc_01", "acc_08", "acc_01", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-055",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_05",
+            "acc_04": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_04",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_04", "acc_05", "acc_02", "acc_05", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_05",
+          "acc_04": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_05", "acc_05", "acc_05", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-056",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_02",
+            "acc_07": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_07", "acc_05", "acc_02", "acc_02", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_02",
+          "acc_07": "acc_06"
+        },
+        "accountIds": ["acc_06", "acc_05", "acc_02", "acc_02", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-057",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_05",
+            "acc_05": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_04", "acc_04", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_05",
+          "acc_05": "acc_03"
+        },
+        "accountIds": ["acc_05", "acc_05", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-058",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_01", null, "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_05"
+        },
+        "accountIds": ["acc_01", null, "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-059",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_08": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_08",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_08", "acc_04", "acc_03", "acc_07", null]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_08": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_04", "acc_03", "acc_07", null]
+      }
+    },
+    {
+      "name": "fpos-map-account-060",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_07": "acc_01",
+            "acc_03": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_07",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_07", "acc_03", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_07": "acc_01",
+          "acc_03": "acc_06"
+        },
+        "accountIds": ["acc_01", "acc_06", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-061",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_02",
+            "acc_06": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_01", "acc_06", "acc_04", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_02",
+          "acc_06": "acc_03"
+        },
+        "accountIds": ["acc_02", "acc_03", "acc_04", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-062",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_04",
+            "acc_05": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_05", "acc_04", "acc_02", "acc_03", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_04",
+          "acc_05": "acc_03"
+        },
+        "accountIds": ["acc_03", "acc_04", "acc_02", "acc_03", "acc_04"]
+      }
+    },
+    {
+      "name": "fpos-map-account-063",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_01",
+            "acc_01": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_04", "acc_07", "acc_01", "acc_07", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_01",
+          "acc_01": "acc_05"
+        },
+        "accountIds": ["acc_04", "acc_07", "acc_05", "acc_07", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-064",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_02", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_02"
+        },
+        "accountIds": ["acc_02", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-065",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_03"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_03"
+          }
+        ],
+        "accounts": ["acc_06", "acc_05", null]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_03"
+        },
+        "accountIds": ["acc_06", "acc_03", null]
+      }
+    },
+    {
+      "name": "fpos-map-account-066",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_05": "acc_01",
+            "acc_06": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_05",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_06",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_06", "acc_05", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_05": "acc_01",
+          "acc_06": "acc_04"
+        },
+        "accountIds": ["acc_04", "acc_01", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-067",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_08": "acc_01",
+            "acc_07": "acc_05"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_08",
+            "destId": "acc_02"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_05"
+          },
+          {
+            "srcId": "acc_08",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_01", "acc_08", "acc_05", "acc_08", "acc_06", "acc_07"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_08": "acc_01",
+          "acc_07": "acc_05"
+        },
+        "accountIds": ["acc_01", "acc_01", "acc_05", "acc_01", "acc_06", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-068",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_01",
+            "acc_05": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_05", "acc_05", "acc_01", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_01",
+          "acc_05": "acc_04"
+        },
+        "accountIds": ["acc_04", "acc_04", "acc_01", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-069",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_03": "acc_01",
+            "acc_01": "acc_04"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_01",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_03", "acc_01", "acc_04"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_01",
+          "acc_01": "acc_04"
+        },
+        "accountIds": ["acc_01", "acc_04", "acc_04"]
+      }
+    },
+    {
+      "name": "fpos-map-account-070",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_02", "acc_06", "acc_05", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_06"
+        },
+        "accountIds": ["acc_02", "acc_06", "acc_05", "acc_02"]
+      }
+    },
+    {
+      "name": "fpos-map-account-071",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_06": "acc_08"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_06",
+            "destId": "acc_08"
+          }
+        ],
+        "accounts": [null, "acc_02", "acc_06"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_06": "acc_08"
+        },
+        "accountIds": [null, "acc_02", "acc_08"]
+      }
+    },
+    {
+      "name": "fpos-map-account-072",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_03",
+            "acc_07": "acc_02"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_02"
+          }
+        ],
+        "accounts": ["acc_01", "acc_07", "acc_01", "acc_01"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_03",
+          "acc_07": "acc_02"
+        },
+        "accountIds": ["acc_03", "acc_02", "acc_03", "acc_03"]
+      }
+    },
+    {
+      "name": "fpos-map-account-073",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_01",
+            "acc_05": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_06"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_05", "acc_01", "acc_02", "acc_02", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_01",
+          "acc_05": "acc_06"
+        },
+        "accountIds": ["acc_06", "acc_01", "acc_01", "acc_01", "acc_01"]
+      }
+    },
+    {
+      "name": "fpos-map-account-074",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_04",
+            "acc_07": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_04"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_01"
+          }
+        ],
+        "accounts": ["acc_04", "acc_07", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_04",
+          "acc_07": "acc_01"
+        },
+        "accountIds": ["acc_04", "acc_01", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-075",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_01": "acc_03",
+            "acc_03": "acc_06"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_01",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_03",
+            "destId": "acc_06"
+          }
+        ],
+        "accounts": ["acc_01", "acc_05", "acc_03"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_01": "acc_03",
+          "acc_03": "acc_06"
+        },
+        "accountIds": ["acc_03", "acc_05", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-076",
+      "input": {
+        "fiscalPosition": null,
+        "lines": [
+          {
+            "srcId": "acc_03",
+            "destId": "acc_05"
+          }
+        ],
+        "accounts": ["acc_03", "acc_07", "acc_03", "acc_05"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_03": "acc_05"
+        },
+        "accountIds": ["acc_03", "acc_07", "acc_03", "acc_05"]
+      }
+    },
+    {
+      "name": "fpos-map-account-077",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_04": "acc_07"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_04",
+            "destId": "acc_07"
+          }
+        ],
+        "accounts": ["acc_04", "acc_03", "acc_01", null, "acc_07"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_04": "acc_07"
+        },
+        "accountIds": ["acc_07", "acc_03", "acc_01", null, "acc_07"]
+      }
+    },
+    {
+      "name": "fpos-map-account-078",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_06",
+            "acc_07": "acc_08"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_06"
+          },
+          {
+            "srcId": "acc_07",
+            "destId": "acc_08"
+          }
+        ],
+        "accounts": ["acc_04", "acc_08", "acc_07", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_06",
+          "acc_07": "acc_08"
+        },
+        "accountIds": ["acc_04", "acc_08", "acc_08", "acc_06"]
+      }
+    },
+    {
+      "name": "fpos-map-account-079",
+      "input": {
+        "fiscalPosition": {
+          "id": "fp_01",
+          "accountMap": {
+            "acc_02": "acc_04",
+            "acc_05": "acc_01"
+          }
+        },
+        "lines": [
+          {
+            "srcId": "acc_02",
+            "destId": "acc_03"
+          },
+          {
+            "srcId": "acc_05",
+            "destId": "acc_01"
+          },
+          {
+            "srcId": "acc_02",
+            "destId": "acc_04"
+          }
+        ],
+        "accounts": ["acc_05", "acc_01", "acc_02", "acc_02"]
+      },
+      "output": {
+        "computedAccountMap": {
+          "acc_02": "acc_04",
+          "acc_05": "acc_01"
+        },
+        "accountIds": ["acc_01", "acc_01", "acc_04", "acc_04"]
+      }
+    }
+  ]
+}

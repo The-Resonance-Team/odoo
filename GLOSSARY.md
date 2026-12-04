@@ -59,16 +59,6 @@ A particular version of a product, such as a size and color, that can have its o
 **Stock reservation**:
 Stock allocated to a demand but not yet moved.
 
-**Analytic plan**:
-A dimension that organizes analytic accounts. A plan can have child plans.
-
-**Analytic account**:
-A subject within an analytic plan, such as a project or department.
-
-**Analytic distribution**:
-The allocation of an amount by percentage to one or more combinations of
-analytic accounts.
-
 **Fiscal position**:
 A named set of rules that replaces the taxes and accounts a document would normally use, chosen for a business partner or situation such as a sale to another country. It can be selected manually or applied automatically when the partner's country, region or tax status matches.
 

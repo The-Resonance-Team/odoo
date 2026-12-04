@@ -73,4 +73,4 @@ test('slice S3 migrations leave existing product rows untouched and start empty'
     );
     expect(counts).toEqual([0, 0, 0, 0, 0, 0, 0]);
   });
-}, 30_000);
+});

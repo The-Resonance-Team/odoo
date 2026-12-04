@@ -11,31 +11,14 @@ statutory configuration; see [ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-s
 
 - [Community schema scope](community-schema-scope.md)
 - [Base snapshot inventory](SCHEMA-INVENTORY.md)
+- [Schema rewrite report](schema-rewrite-report.md)
 - [Core addon reference profile](odoo-reference-core.md)
 - [Product reference profile](odoo-product-reference-pg17.md)
-- [Isolated PostgreSQL 17 reference lifecycle](reference/README.md)
-- [Stable rewrite baseline](stable-database.md)
-- [Read-only schema comparison](comparison/README.md)
-- [Complete schema inventory: plan and coverage](schema-inventory-plan.md)
-- [Sanitized reference evidence: provenance and reproduction](evidence/README.md)
 
 The historical snapshot artifacts are retained only in the original local
 capture, not in the public PR. The full and data-only dumps contain temporary
 password hashes and an Odoo database secret; they are not sanitized evidence.
-Snapshot-based claims stay reported and unverified. Reproduce them with a fresh
-isolated Odoo 20 profile on PostgreSQL 17 and read-only catalog queries; see
-[evidence/README.md](evidence/README.md). Published metadata captures and
-synthetic oracle output are in `evidence/` with checksums in
-[evidence/CHECKSUMS.sha256](evidence/CHECKSUMS.sha256) and reproduction results
-in [evidence/REPRODUCTION.md](evidence/REPRODUCTION.md).
-
-## Generated client
-
-After installing dependencies, set `DATABASE_URL` and `SHADOW_DATABASE_URL`
-and run `bun --filter @odoo/pkg-db generate`. Generation does not connect to
-the database, so non-secret placeholder URLs are sufficient. The root lint gate
-checks the generated client in a temporary directory without modifying it; it
-fails if the client is missing or stale.
+Snapshot-based claims cannot be independently reproduced from this PR alone.
 
 ## Storage maps
 

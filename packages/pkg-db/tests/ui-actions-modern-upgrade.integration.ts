@@ -94,7 +94,7 @@ test('UI/actions migration preserves rows, reads naive timestamps as UTC and adv
     );
     expect(BigInt(created.rows[0]!.id)).toBeGreaterThan(13n);
   });
-}, 30_000);
+});
 
 test.each([
   [

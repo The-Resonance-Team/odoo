@@ -77,7 +77,7 @@ test('base core migration preserves rows, reads naive timestamps as UTC and keep
     );
     expect(BigInt(range.rows[0]!.id)).toBeGreaterThan(2n);
   });
-}, 30_000);
+});
 
 test.each([
   [

@@ -15,10 +15,7 @@ statutory configuration; see [ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-s
 - [Core addon reference profile](odoo-reference-core.md)
 - [Product reference profile](odoo-product-reference-pg17.md)
 
-The historical snapshot artifacts are retained only in the original local
-capture, not in the public PR. The full and data-only dumps contain temporary
-password hashes and an Odoo database secret; they are not sanitized evidence.
-Snapshot-based claims cannot be independently reproduced from this PR alone.
+The historical snapshot artifacts in `schema/snapshots/` include sensitive full/data dumps (temporary password hashes and an Odoo database secret). They are not sanitized evidence and must not be published in public PRs or shared broadly; claims based on unavailable local artifacts cannot be independently reproduced.
 
 ## Storage maps
 

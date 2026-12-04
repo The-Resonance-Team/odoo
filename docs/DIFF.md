@@ -4,9 +4,7 @@ This is the living ledger of known and intended differences between the rewrite 
 
 The physical schema and behavior inventory is **not yet complete**. The source manifest classification and remaining base tables are in `packages/pkg-db/docs/community-schema-scope.md`. The original snapshot covers a base installation; the separate profile in `packages/pkg-db/docs/odoo-reference-core.md` covers selected accounting, sales, and stock addons. Neither covers all Community addons or customer customizations. `packages/pkg-db/docs/SCHEMA-INVENTORY.md` describes the original snapshot at capture time; its notes about the rewrite's setup and CI may be stale. The source checkout referred to below is `odoo-old/`, a sibling of this repository.
 
-The historical snapshot artifacts contain sensitive data and are not included
-in the public PR. Claims based on them cannot be independently reproduced from
-the PR alone. The [contract map](CONTRACT-MAP.md) lists external boundaries and
+The historical snapshot artifacts contain sensitive data (temporary password hashes / DB secret in full/data dumps) and must not be published in public PRs or shared broadly. Some snapshot artifacts are tracked in this workspace for evidence; claims based on unavailable local artifacts cannot be independently reproduced. The [contract map](CONTRACT-MAP.md) lists external boundaries and
 their current disposition; it does not establish behavioral parity.
 
 ## Implemented or current

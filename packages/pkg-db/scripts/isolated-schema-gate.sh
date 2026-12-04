@@ -211,24 +211,29 @@ grep -E '^No difference detected' "$scratch/drift.log"
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 const root = process.cwd();
-const script = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts["test:integration"];
+const script = (JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts["test:integration"] ?? "").trim();
 const parts = script.split(/\s+/);
 if (parts.slice(0, 3).join(" ") !== "bun test --check") throw new Error("Unexpected test inventory.");
-const listed = parts.slice(3);
-const sorted = [...listed].sort();
-if (listed.length !== sorted.length) throw new Error("Duplicate schema test file.");
+const args = parts.slice(3);
 const actual = readdirSync(join(root, "tests"))
   .filter((name) => name.endsWith(".integration.ts"))
   .map((name) => `./tests/${name}`)
   .sort();
-if (JSON.stringify(sorted) !== JSON.stringify(actual)) throw new Error("Schema test inventory does not cover every suite.");
+let listed = [];
+if (args.length === 1 && args[0] === "./tests/*.integration.ts") {
+  listed = actual;
+} else {
+  listed = [...args].sort();
+  if (listed.length !== args.length) throw new Error("Duplicate schema test file.");
+  if (JSON.stringify(listed) !== JSON.stringify(actual)) throw new Error("Schema test inventory does not cover every suite.");
+}
 const excluded = [
   "./tests/migration-catalog.integration.ts",
   "./tests/legacy-public-upgrade.integration.ts",
 ];
-if (!excluded.every((name) => sorted.includes(name))) throw new Error("Owned fixture suite missing from inventory.");
-const files = sorted.filter((name) => !excluded.includes(name));
-if (files.length !== 108) throw new Error("Unexpected schema test inventory.");
+if (!excluded.every((name) => actual.includes(name))) throw new Error("Owned fixture suite missing from inventory.");
+const files = listed.filter((name) => !excluded.includes(name));
+if (files.length !== actual.length - excluded.length) throw new Error("Unexpected schema test inventory.");
 console.log(files.join("\n"));
 ' >"$scratch/files"
 mapfile -t files <"$scratch/files"

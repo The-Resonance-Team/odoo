@@ -1,4 +1,4 @@
-DROP INDEX "account_payment_withholding_line_analytic_distribution_idx";
+DROP INDEX IF EXISTS "account_payment_withholding_line_analytic_distribution_idx";
 
 -- AlterTable
 ALTER TABLE "AccountTaxL10nBr" ALTER COLUMN "base_reduction" SET NOT NULL,

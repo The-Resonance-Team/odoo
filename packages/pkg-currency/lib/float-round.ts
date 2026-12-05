@@ -4,6 +4,18 @@
 
 export type RoundingMethod = 'UP' | 'DOWN' | 'HALF-UP' | 'HALF-DOWN' | 'HALF-EVEN';
 
+export type FloatRoundErrorCode = 'value_error' | 'overflow_error';
+
+export class FloatRoundError extends Error {
+  readonly code: FloatRoundErrorCode;
+
+  constructor(code: FloatRoundErrorCode, message: string) {
+    super(message);
+    this.name = 'FloatRoundError';
+    this.code = code;
+  }
+}
+
 export interface Precision {
   readonly precisionDigits?: number;
   readonly precisionRounding?: number;
@@ -15,8 +27,18 @@ function copysign(magnitude: number, signSource: number): number {
   return negative ? -Math.abs(magnitude) : Math.abs(magnitude);
 }
 
+function assertFiniteForRounding(value: number): void {
+  if (!Number.isFinite(value)) {
+    if (Number.isNaN(value)) {
+      throw new FloatRoundError('value_error', 'cannot convert float NaN to integer');
+    }
+    throw new FloatRoundError('overflow_error', 'cannot convert float infinity to integer');
+  }
+}
+
 // Python's built-in round(float): half-to-even on the exact binary value.
 function pyRound(value: number): number {
+  assertFiniteForRounding(value);
   const integral = Math.floor(value);
   const remainder = value - integral;
   if (remainder > 0.5) return integral + 1;
@@ -26,6 +48,7 @@ function pyRound(value: number): number {
 
 // Python 2 compatibility shim `round()` at the top of float_utils.py.
 function odooRound(value: number): number {
+  assertFiniteForRounding(value);
   const nearest = pyRound(value);
   if (pyRound(value + 1) - nearest !== 1) {
     return value + copysign(0.5, value);
@@ -35,6 +58,7 @@ function odooRound(value: number): number {
 
 // Python math.trunc returns an int: it cannot produce negative zero.
 function pyTrunc(value: number): number {
+  assertFiniteForRounding(value);
   const truncated = Math.trunc(value);
   return truncated === 0 ? 0 : truncated;
 }
@@ -119,6 +143,11 @@ export function floatRound(value: number, options: RoundOptions = {}): number {
   }
 
   const scaled = normalize(value);
+  // Python's math.log2(0) raises ValueError: math domain error. This happens
+  // when a non-zero value underflows to 0 during normalization.
+  if (scaled === 0) {
+    throw new FloatRoundError('value_error', 'math domain error');
+  }
   const epsilon = 2 ** (Math.log2(Math.abs(scaled)) - 50);
   const method = options.roundingMethod ?? 'HALF-UP';
   let result: number;

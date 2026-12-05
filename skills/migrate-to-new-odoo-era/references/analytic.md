@@ -16,7 +16,7 @@ changes.
 - **Static target schema (no runtime DDL)**: The current rewrite schema stores
   plans, accounts, and applicability records. It stores `analytic_distribution`
   as JSON; it has no relational distribution-group/member tables. The selected
-  future design for relational groups and members was selected in an internal rewrite ADR (0015, "Fixed relational analytic representation without runtime DDL"),
+  future design for relational groups and members is: keep the schema fixed (no runtime DDL), represent plans/accounts as rows, and store each distribution combination as a group with member rows preserving the source key and exact percentages;
   but is not implemented. Plan administration, distribution import, and
   applicability resolution are also not implemented. Do not write a migration
   against the proposed group/member model until its schema and importer exist.

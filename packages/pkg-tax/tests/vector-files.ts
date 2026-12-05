@@ -4,9 +4,9 @@ import { join } from 'node:path';
 
 import type { AccountingFile } from './accounting-compare';
 import type { AggregateFile } from './aggregate-compare';
-import type { DocumentVectorFile } from './document-compare';
 import type { FposMappingFile } from './fpos-mapping-compare';
 import type { FposMatchingFile } from './fpos-matching-compare';
+import type { DocumentVectorFile } from './document-compare';
 import type { VectorFile } from './vector-compare';
 
 export const vectorsDir = join(import.meta.dir, 'vectors');
@@ -18,19 +18,29 @@ export const documentFiles = [
   'cash-rounding.json',
 ];
 // Version 4 files hold compute_all results with repartition lines, read by accounting-compare.ts.
-export const accountingFiles = ['repartition.json', 'reverse-charge.json', 'tags.json'];
+export const accountingFiles = [
+  'repartition.json',
+  'reverse-charge.json',
+  'tags.json',
+  'cash-basis.json',
+];
+// Version 5 files hold documents with accounting data and aggregates, read by aggregate-compare.ts.
 export const aggregateFiles = ['aggregate.json'];
+// Version 6 files hold fiscal position cases, read by fpos-mapping-compare.ts and fpos-matching-compare.ts.
 export const fposFiles = ['fpos-mapping.json', 'fpos-matching.json'];
+// Version 7 and 8 files hold formula checks and evaluations (account_tax_python), read by formula-compare.ts and formula-eval-compare.ts.
 export const formulaFiles = ['formula-check.json', 'formula-eval.json'];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>
       name.endsWith('.json') &&
-      !documentFiles.includes(name) &&
-      !accountingFiles.includes(name) &&
-      !aggregateFiles.includes(name) &&
-      !fposFiles.includes(name) &&
-      !formulaFiles.includes(name),
+      ![
+        ...documentFiles,
+        ...accountingFiles,
+        ...aggregateFiles,
+        ...fposFiles,
+        ...formulaFiles,
+      ].includes(name),
   )
   .sort();
 

@@ -17,6 +17,25 @@ export interface RepartitionLine {
 
 type WithLines = Pick<TaxInput, 'repartitionLines'>;
 
+/** `tax.tax_exigibility == 'on_invoice'`, Odoo's default. */
+export const isOnInvoice = (tax: Pick<TaxInput, 'taxExigibility'>): boolean =>
+  (tax.taxExigibility ?? 'on_invoice') === 'on_invoice';
+
+/**
+ * `_get_aml_target_tax_account` (:5274-5283): the transition account of a cash-basis tax, unless the caba
+ * tags are forced. The `caba_no_transition_account` context key is not an input (always unset).
+ */
+export function getAmlTargetTaxAccount(
+  rep: Pick<RepartitionLine, 'accountId'>,
+  tax: Pick<TaxInput, 'taxExigibility' | 'cashBasisTransitionAccountId'>,
+  forceCabaExigibility: boolean,
+): OpaqueId | null {
+  if (!forceCabaExigibility && tax.taxExigibility === 'on_payment') {
+    return tax.cashBasisTransitionAccountId ?? null;
+  }
+  return rep.accountId;
+}
+
 const defaultLine = (repartitionType: 'base' | 'tax'): RepartitionLine => ({
   id: null,
   factor: 100 / 100.0,

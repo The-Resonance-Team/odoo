@@ -3,15 +3,21 @@
 // and are compared with Object.is (Odoo's assertDictEqual compares with ==, so this is stricter).
 //
 // Ported: test_dispatch_delta_on_base_lines (:17), test_dispatch_delta_on_net_zero_tax (:107) with its
-//   2 sub-tests, test_include_base_amount_in_aggregate_base_line_tax_details (:208).
+//   2 sub-tests, test_include_base_amount_in_aggregate_base_line_tax_details (:208), also grouped by the
+//   default accounting grouping key of the repartition lines (#70).
 // Deferred: test_global_discount_raw_gross_total_excluded (:179): `_dispatch_global_discount_lines`,
 //   `_squash_global_discount_lines` and `_add_and_round_raw_gross_total_excluded_and_discount` belong to the
 //   global discount, which is on the deferred list. `_run_js_tests()`: the JS mirror is not executed.
 import { describe, expect, test } from 'bun:test';
 
-import { aggregateBaseLineTaxDetails, type BaseLineWithDetails } from '@odoo/pkg-tax';
+import {
+  addAccountingDataInBaseLinesTaxDetails,
+  aggregateBaseLineTaxDetails,
+  type BaseLineWithDetails,
+} from '@odoo/pkg-tax';
 
 import { company, percentTax, populateDocument } from './document-helpers';
+import { forDocument } from './repartition-fixtures';
 
 const GLOBALLY = company('round_globally');
 
@@ -205,5 +211,47 @@ describe('test_include_base_amount_in_aggregate_base_line_tax_details', () => {
     expect(ids(rows[1]!)).toEqual([{ tax: 2, batch: [2], taxes: [], ...flags }]);
     expect(rows[0]!.taxesData[0]!.rawTaxAmount).toBe(1600.0);
     expect(rows[1]!.taxesData[0]!.rawBaseAmountCurrency).toBe(9600.0);
+  });
+});
+
+describe('test_include_base_amount_in_aggregate_base_line_tax_details, by the accounting grouping key', () => {
+  test('each tax line is its own key, with the amounts of the Odoo test', () => {
+    const reps = (first: number) => [
+      ...forDocument('invoice', [
+        { id: first, factorPercent: 100, repartitionType: 'base' },
+        { id: first + 1, factorPercent: 100, repartitionType: 'tax' },
+      ]),
+      ...forDocument('refund', [
+        { id: first + 2, factorPercent: 100, repartitionType: 'base' },
+        { id: first + 3, factorPercent: 100, repartitionType: 'tax' },
+      ]),
+    ];
+    const tax20 = percentTax(1, 20, {
+      sequence: -1,
+      includeBaseAmount: true,
+      repartitionLines: reps(1),
+    });
+    const tax18 = percentTax(2, 18, { repartitionLines: reps(5) });
+    const [line] = addAccountingDataInBaseLinesTaxDetails(
+      populateDocument(
+        [{ priceUnit: 2000.0, quantity: 5, discount: 20.0, taxes: [tax20, tax18] }],
+        GLOBALLY,
+      ),
+      GLOBALLY,
+    );
+    const rows = [
+      ...aggregateBaseLineTaxDetails(
+        line!,
+        (_baseLine, taxData) => taxData?.taxRepsData?.[0]?.groupingKey ?? null,
+      ).values(),
+    ];
+    expect(rows.map((r) => [r.groupingKey?.taxRepartitionLineId, r.groupingKey?.taxIds])).toEqual([
+      [2, [2]],
+      [6, []],
+    ]);
+    expect(rows.map((r) => [r.baseAmount, r.taxAmount, r.totalExcluded])).toEqual([
+      [8000.0, 1600.0, 8000.0],
+      [9600.0, 1728.0, 9600.0],
+    ]);
   });
 });

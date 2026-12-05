@@ -1,6 +1,6 @@
 // Port of Odoo 20 `account.tax.compute_all` for percent, division and fixed taxes, price included
 // or excluded, with `round_per_line` or `round_globally`, in one currency, with repartition lines,
-// reverse charge and tags (on_invoice taxes only).
+// reverse charge, tags and cash-basis taxes.
 // Source: odoo-old/addons/account/models/account_tax.py
 //   compute_all :4872-4989 and `_add_accounting_data_to_base_line_tax_details` :2413-2565, in
 //   accounting-data.ts. The taxes themselves come from `getTaxDetails`.
@@ -39,9 +39,11 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
     })),
     {
       isRefund: input.isRefund ?? false,
+      includeCabaTags: input.includeCabaTags ?? false,
       productTagIds: input.productTagIds ?? [],
       currencyRounding: precisionRounding,
       companyRounding,
+      baseAccountId: null,
     },
   );
 
@@ -56,10 +58,11 @@ export function computeAll(input: ComputeAllInput): ComputeAllResult {
         baseAmount: data.baseAmount,
         taxAmount: repData.taxAmountCurrency,
         priceInclude: data.originalPriceInclude,
-        accountId: repData.rep.accountId,
+        accountId: repData.account,
         taxRepartitionLineId: repData.rep.id,
         useInTaxClosing: repData.rep.useInTaxClosing,
         isReverseCharge: data.isReverseCharge,
+        taxExigibility: data.tax.taxExigibility ?? 'on_invoice',
         tagIds: repData.tagIds,
         taxIds: data.taxes.map((tax) => tax.id),
       };

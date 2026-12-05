@@ -5,13 +5,13 @@
  * Scope: tax totals summary with cash rounding, percent, division and fixed taxes, price included or excluded, special modes,
  * groups, `include_base_amount`, `is_base_affected`, `round_per_line` and `round_globally` (document
  * tax details with the delta distribution), in the document and company currencies. `computeAll` also
- * returns the repartition lines (accounts, tags, reverse charge) of each tax. A reverse-charge tax in a
- * document (`computeBaseLinesTaxDetails`) throws a clear error until its ticket lands.
+ * returns the repartition lines (accounts, tags, reverse charge, cash-basis flag) of each tax, and
+ * `addAccountingDataInBaseLinesTaxDetails` does the same for a document, with the accounting grouping keys.
  */
 
 import {
-  aggregateBaseLineTaxDetails,
   aggregateBaseLines,
+  aggregateBaseLineTaxDetails,
   type AmountField,
   type AmountValues,
   type DocumentAggregate,
@@ -19,10 +19,13 @@ import {
   type GroupingKey,
   type LineAggregate,
 } from './lib/aggregate';
+import {
+  addAccountingDataInBaseLinesTaxDetails,
+  type AccountingDataOptions,
+} from './lib/accounting-document';
 import { computeAll } from './lib/compute-all';
 import { floatRepr } from './lib/float-repr';
 import { distributeDeltaAmountSmoothly } from './lib/distribute-delta';
-import { addAccountingDataInBaseLinesTaxDetails } from './lib/accounting-document';
 import { getTaxDetails } from './lib/get-tax-details';
 import { isPriceIncluded } from './lib/is-price-included';
 import { computeBaseLinesTaxDetails } from './lib/round-base-lines';
@@ -33,17 +36,17 @@ import type {
   BaseLineGroupingKey,
   BaseLineInput,
   BaseLineTaxData,
-  BaseLineTaxDetails,
   BaseLineTaxRepData,
+  BaseLineTaxDetails,
   BaseLineWithDetails,
   CashRoundingInput,
   CompanyInput,
   CurrencyInput,
   TaxDetails,
   TaxDetailsTaxData,
-  TaxRepGroupingKey,
   TaxTotalsSubtotal,
   TaxTotalsSummary,
+  TaxRepGroupingKey,
   TaxTotalsTaxGroup,
 } from './lib/document-types';
 
@@ -56,20 +59,22 @@ import type {
   RoundingMethodInput,
   SpecialMode,
   TaxData,
+  TaxExigibility,
   TaxGroupInput,
   TaxInput,
   TaxMode,
 } from './lib/types';
 
 export type {
+  AccountingDataOptions,
   AmountField,
   AmountValues,
   AnalyticDistribution,
   BaseLineGroupingKey,
   BaseLineInput,
   BaseLineTaxData,
-  BaseLineTaxDetails,
   BaseLineTaxRepData,
+  BaseLineTaxDetails,
   BaseLineWithDetails,
   CashRoundingInput,
   CompanyInput,
@@ -84,7 +89,6 @@ export type {
   TaxDetails,
   TaxDetailsTaxData,
   TaxGroupInput,
-  TaxRepGroupingKey,
   TaxTotalsSubtotal,
   TaxTotalsSummary,
   TaxTotalsTaxGroup,
@@ -93,13 +97,15 @@ export type {
   GroupTaxInput,
   SpecialMode,
   TaxData,
+  TaxExigibility,
   TaxInput,
   TaxMode,
+  TaxRepGroupingKey,
 };
 export {
   addAccountingDataInBaseLinesTaxDetails,
-  aggregateBaseLineTaxDetails,
   aggregateBaseLines,
+  aggregateBaseLineTaxDetails,
   computeAll,
   computeBaseLinesTaxDetails,
   distributeDeltaAmountSmoothly,

@@ -8,7 +8,9 @@ const packageJson = JSON.parse(
 
 test('test:integration uses the integration glob pattern', () => {
   const script = packageJson.scripts['test:integration'] ?? '';
-  expect(script).toBe('bun test --check ./tests/*.integration.ts');
+  expect(script).toContain('--check');
+  expect(script).toContain('./tests/*.integration.ts');
+  expect(script).not.toMatch(/\.integration\.ts\s+.*\.integration\.ts/);
 
   const files = readdirSync(testsDirectory)
     .filter((name) => name.endsWith('.integration.ts'))

@@ -1,6 +1,6 @@
 # Product catalog storage map (slice S3)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S3 of the port stack: the `uom`, `barcodes`, `barcodes_gs1_nomenclature` and `product` addons.
 Most of the catalog (units, categories, templates, variants, attributes, pricelists, supplier info,
@@ -18,7 +18,7 @@ does not establish import support or Odoo behavior parity.
   `addons/product/models/product_attribute.py` (`product_tmpl_ids`), `product_product.py` (`extra_uom_ids`).
 - Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage
   type of every ported column come from it.
-- Scope: S3 rows of `05-addon-order.csv` (local workflow notes, not committed) (4 addons, tiers 1, 2, 3 and 5).
+- Scope: S3 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice. There is no catalog diff of constraint
   or index names beyond the source reading. `odoo-product-reference-pg17.md` covers the earlier product
   tables, not these seven.
@@ -68,4 +68,4 @@ re-verified here.
 The 89 `product_template`, 14 `product_category`, 13 `uom_uom` and other columns that later addons
 declare on these tables (`account`, `stock`, `point_of_sale`, `website_sale`, localizations) arrive
 with the declaring slice as sidecars. Tax relation tables (`product_taxes_rel`,
-`product_supplier_taxes_rel`) belong to `account` (S4) and are tax-blocked there.
+`product_supplier_taxes_rel`) were deferred in S4 and are now stored by `t15_account__tax`; see the [tax map](schema-tax-map.md) and [tax ledger](../../../docs/diff/tax.md).

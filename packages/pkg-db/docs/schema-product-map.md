@@ -91,4 +91,4 @@ constraints cover `ProductTemplate.type`, `ProductAttribute.create_variant` and
 `ProductTemplate.service_tracking` stays open (extended by `sale_project` and other
 addons). Dropped redundant indexes: `ProductTemplateAttributeValue_line_id_idx` and
 `ProductUnit_barcode_idx`. Added: `ProductCategory.company_id`,
-`ProductTemplate.currency_id`. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".
+`ProductTemplate.currency_id`. Details, evidence and status: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-technical-metadata-and-products-migration-20261128400000_modern_technical_product).

@@ -123,42 +123,6 @@ directory, root-wide test run, database, or container was created or touched.
 6. `bun check` covers source only; test static typechecking is blocked by
    the missing root `@types/bun` link described above.
 
-## Proposed `docs/DIFF.md` addition (for the coordinator)
+## Current documentation
 
-```
-### Currency-rate selection and unrounded conversion (pure slice)
-
-Odoo 20 `res_currency._get_rates` uses the last rate strictly before the
-target day ordered company-first, then the earliest eligible rate, then
-`1.0`; `_compute_current_rate` forms the multiplier as
-`1 / (from.rate / to.rate)`, and `_convert` multiplies by it, returning
-`0.0` for a falsy amount and rounding only when `round=True`. The rewrite
-adds a pure `packages/pkg-currency` entry point (`selectRate`,
-`convertUnrounded`) with canonical `bigint` currency and root-company ids.
-It preserves strict-before ordering, the earliest and missing-rate
-fallbacks, the zero-rate-to-`1.0` fallback, fail-closed duplicate-triple
-detection, IEEE-754 operation order, and the zero short-circuit. It does
-not round, use Decimal, read the database, resolve root companies, check
-access, parse dates, or expose a public API; it is not Odoo's default
-`_convert`. Status: source-backed and focused-tested only, with no
-monetary-rounding or general parity claim. Evidence:
-`odoo-old/odoo/addons/base/models/res_currency.py:174-216,225-236,348-378,433-439`,
-`odoo-old/odoo/addons/base/models/res_company.py:190-194`, synthetic
-disposable-PG17 oracles in the local `currency-rate-d1sxq6` capture report (not bundled),
-and 21 focused tests in `packages/pkg-currency/tests/`.
-```
-
-## Proposed `docs/adr/0001-odoo-money-compatibility.md` addition (for the coordinator)
-
-```
-The pure rate-selection and unrounded-conversion slice in
-`packages/pkg-currency` implements Odoo 20's strict-before, earliest, and
-`1.0` missing-rate fallbacks and preserves the float operation order
-`1 / (from.rate / to.rate)` and the falsy-amount `0.0` short-circuit.
-Rounding and Decimal parity remain unverified and are not enabled; this
-ADR's baseline is a compatibility goal, not a rounded-monetary-parity
-claim for this slice. Currency and root-company identities are canonical
-generated `BigInt` values rather than Odoo `int4`, so legacy mapping is
-future import work. The slice performs no database access, authorization,
-root-company lookup, or date parsing.
-```
+The scope and evidence for the pure currency-rate selection slice are recorded in [the compatibility ledger](../../docs/diff/currency-uom.md) and [the money-compatibility ADR](../../docs/adr/0001-odoo-money-compatibility.md). The code and tests remain authoritative for the current entry points and vector coverage.

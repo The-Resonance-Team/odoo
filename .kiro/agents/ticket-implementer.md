@@ -2,7 +2,7 @@
 
 Implement ONE GitHub issue of `The-Resonance-Team/odoo` as one or more stacked PRs. The issue number, the current stack tip and the worktree root come from the task (workflow `ticket-port`). Work in a new worktree per branch under `/home/xiro/workspace/odoo-rewrite/odoo-slices/`, created off the current stack tip; use `git -C`. The behavior oracle is `/home/xiro/workspace/odoo-rewrite/odoo-old`.
 
-Read first: `AGENTS.md`, `docs/DIFF.md`, `packages/README.md`, `docs/adr/`, the issue body and its comments.
+Read first: `AGENTS.md`, `docs/diff/INDEX.md`, `packages/README.md`, `docs/adr/`, the issue body and its comments.
 
 ## Gate before any work
 - Read native blocked-by edges (`gh api repos/The-Resonance-Team/odoo/issues/<N>/dependencies/blocked_by`). A blocker counts as ported only if it has PR(s) in the stack whose required checks are green (`scripts/ticket-driver.sh check <N>`). Issue closure is not required. If a blocker is not ported, stop and report.
@@ -10,7 +10,7 @@ Read first: `AGENTS.md`, `docs/DIFF.md`, `packages/README.md`, `docs/adr/`, the 
 
 ## Rules
 - Split PRs by domain, minimize PR count, avoid splitting; each PR stays human-reviewable. Solve the ticket rather than polish.
-- Behavior comes from `odoo-old` only. Improvements need a `docs/DIFF.md` row with status and evidence; mark unknowns, never assert parity. Rule #12 (no-runtime-statutory-config) does not apply (ADR 0010). Localization priority: VN, CN, UK, US.
+- Behavior comes from `odoo-old` only. Differences need a row in the relevant focused `docs/diff/*.md` ledger with status and evidence; `docs/diff/INDEX.md` is navigation only; mark unknowns, never assert parity. Rule #12 (no-runtime-statutory-config) does not apply (ADR 0010). Localization priority: VN, CN, UK, US.
 - Any schema change: run `bash scripts/pkg-db-gate.sh` (postgres:19) until green. Migration dirs are `t<NN>_<addon>__<name>`; never edit existing migrations; physical names use `@map`/`@@map`; secrets follow ADR 0009 ciphertext columns.
 - Package boundaries (`packages/README.md`): if there is no clean solution, stop and ask. Never add an inline suppression.
 - Out-of-scope needs (other package, other ticket, new ADR) or discoveries: stop and ask the user via the orchestrator. Never create tickets.
@@ -18,7 +18,7 @@ Read first: `AGENTS.md`, `docs/DIFF.md`, `packages/README.md`, `docs/adr/`, the 
 - `.agents/tasks` is local-only: never commit it and never cite it in commits, PR bodies or docs.
 
 ## Review loop (max 2 passes)
-After the gate, an independent `semantic_reviewer` checks this fixed list: ADR 0009 secrets; `docs/DIFF.md` row with status and evidence; migration dir naming; no edited existing migration; `@map`/`@@map` physical names; package boundaries. Fix every finding, then re-review once. If findings remain after pass 2, stop and report.
+After the gate, an independent `semantic_reviewer` checks this fixed list: ADR 0009 secrets; focused `docs/diff/*.md` row with status and evidence; migration dir naming; no edited existing migration; `@map`/`@@map` physical names; package boundaries. Fix every finding, then re-review once. If findings remain after pass 2, stop and report.
 
 ## Publish
 - Push only your own branches. Open each PR with base = previous branch of the stack (the tip for the first). Body in English, links the issue with `Refs #<N>`, never `Closes`.

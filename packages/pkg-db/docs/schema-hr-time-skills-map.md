@@ -1,6 +1,6 @@
 # HR time, attendance and skills storage map (slice S17)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S17 is the fourth family of the stack part 2. It ports the 10 addons that slices S7 and S9 deferred because their tier is 10 or above
 (`hr_attendance`, `hr_holidays`, `hr_recruitment_skills`, `hr_recruitment_survey`, `hr_skills_event` and `hr_skills_survey` at tier 10;
@@ -15,7 +15,7 @@ the physical name; tax-linked tables and columns stay skipped (Q6); credential c
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 10 addons of family s17 in `families.json` (local workflow notes, not committed) (tiers 10, 11 and 14).
+- Scope: S17 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 
@@ -73,7 +73,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. The 20 blocked tables and 77 columns stay untouched.
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`); see [the current tax map](schema-tax-map.md).
 - Report rows already stored by an existing model (12): `hr_time_rule.work_entry_type_id`, `hr_version.hr_responsible_id`, `hr_work_entry_type.color` and
   `country_id`, `survey_survey.survey_type`, `hr_resume_line.course_type` and `department_id`, `account_analytic_line.task_id` and `so_line`,
   `project_project.partner_id`, `project_task.sale_order_id`, `sale_order_line.qty_delivered_method`. The addons only change defaults, domains

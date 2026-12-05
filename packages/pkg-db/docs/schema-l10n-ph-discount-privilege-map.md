@@ -1,6 +1,6 @@
 # Philippines discount privilege storage map
 
-Follow-up to slice S24 ([map](schema-l10n-asia-middle-east-africa-map.md)). It ports the non-tax columns of `l10n_ph_discount_privilege` (`l10n_ph_invoice`) and its category link table. The only tax-linked column, `fiscal_position_id` (to `account_fiscal_position`), is not ported: it waits for the tax schema ticket. Storage only; a mapped field does not establish Odoo behavior parity.
+Follow-up to slice S24 ([map](schema-l10n-asia-middle-east-africa-map.md)). It ports the non-tax columns of `l10n_ph_discount_privilege` (`l10n_ph_invoice`) and its category link table. The `fiscal_position_id` column (to `account_fiscal_position`) was added later by `t15_account__tax_columns`; see [the tax schema map](schema-tax-map.md). Storage only; a mapped field does not establish Odoo behavior parity.
 
 ## Evidence profile
 

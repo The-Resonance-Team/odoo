@@ -107,4 +107,4 @@ covered in `tests/utm.integration.ts`.
 
 ## Modern rewrite (migration `20261128430000_modern_sales_utm`)
 
-Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. `UtmCampaign.title`, `UtmStage.name` and `UtmTag.name` must be JSON objects. `UtmCampaign.user_id` and `.stage_id` gain indexes. Details: `docs/DIFF.md`, section "Modern schema rewrite: sales team and UTM".
+Ids are `GENERATED ALWAYS AS IDENTITY`; timestamps are `timestamptz(6)`. `UtmCampaign.title`, `UtmStage.name` and `UtmTag.name` must be JSON objects. `UtmCampaign.user_id` and `.stage_id` gain indexes. Details: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-sales-team-and-utm-migration-20261128430000_modern_sales_utm).

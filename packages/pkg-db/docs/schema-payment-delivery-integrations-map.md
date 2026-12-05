@@ -1,6 +1,6 @@
 # Payment and delivery integrations storage map (slice S9)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S9 of the port stack: the 23 payment provider addons (`payment_adyen` to `payment_xendit`, tier 8) and
 `account_qr_code_emv` (tier 9). It stores data only. It does not talk to any provider, sign requests, process
@@ -10,14 +10,13 @@ reported missing for S9 (and `delivery` addons are not in this slice): the slice
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: S9 rows of `05-addon-order.csv` (local workflow notes, not committed) (29 addons).
+- Scope: S9 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built, so constraint names are not compared with a real Odoo catalog.
 
 ## Ported (32 sidecars, 97 columns)
 
 Every column an S9 addon declares on `payment_provider`, `payment_token`, `payment_transaction` or `res_partner_bank`
-is a sidecar column (ADR 0006). Column counts exclude the key column. Provider credentials (`*_secret_key`,
-`*_access_token`, `*_hmac_key`) are plain `text`, the same stance as earlier slices (see `s9/decisions.md`).
+is a sidecar column (ADR 0006). Column counts exclude the key column. Provider credentials were initially plain text in this slice. Later ciphertext migrations added the guards selected by [ADR 0009](../../../docs/adr/0009-application-layer-secret-encryption.md); the application encryption service remains unimplemented.
 
 | Odoo table | Rewrite model | Addon (tier) | Columns |
 | --- | --- | --- | ---: |

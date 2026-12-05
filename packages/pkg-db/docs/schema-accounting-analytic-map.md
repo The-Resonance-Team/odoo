@@ -1,6 +1,6 @@
 # Accounting and analytic storage map (slice S4)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S4 of the port stack: the `analytic`, `account` and 9 other accounting addons that own tables or
 extension columns. It stores data only. It does not post entries, reconcile, compute taxes or send
@@ -14,8 +14,8 @@ e-invoices. A mapped field does not establish import support or Odoo behavior pa
   `snailmail_account`, `product_email_template`.
 - Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage
   type of every ported column come from it. A column that an S4 addon declares but the capture lacks is
-  not ported (18 rows, listed in `s4/counts.md` (local workflow notes, not committed)).
-- Scope: S4 rows of `05-addon-order.csv` (local workflow notes, not committed).
+  not included in the S4 map; see the S4 entry in [the compatibility ledger](../../../docs/diff/schema-port-stack-s01-s10.md).
+- Scope: S4 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice, so constraint and index names are not
   compared with a real Odoo catalog.
 
@@ -102,31 +102,23 @@ Column counts include `id` and the audit pair for tables with an `id`, and exclu
 | `product_template` | `ProductTemplateProductEmailTemplate` | product_email_template (9) | Sidecar, 1 columns |
 | `res_partner` | `PartnerSnailmailAccount` | snailmail_account (9) | Sidecar, 1 columns |
 
-## Not ported
+## Historical slice omissions and current gaps
 
-### Tax-blocked tables (11) and FK-dependent join tables (4)
+### S4 tax deferrals, later stored by tier 15
 
-The tax-configuration rule text was not found, so these tables are skipped and the rule is not guessed.
+The S4 slice omitted these tables while tax storage was deferred. The entries below record that historical scope, not current absence. `t15_account__tax` later added the listed owner and dependent-join tables; `t15_account__tax_columns` added the tax references listed after the table. See the [current tax map](schema-tax-map.md) and [tax ledger](../../../docs/diff/tax.md).
 
-| Kind | Tables |
+| Historical S4 omission | Current schema status |
 | --- | --- |
-| Models named in `docs/DIFF.md` or inferred as children | `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` |
-| Join tables of the tax configuration | `account_account_tag_account_tax_repartition_line_rel`, `account_account_tax_default_rel`, `account_fiscal_position_account_tax_rel`, `account_fiscal_position_res_country_state_rel`, `account_tax_alternatives`, `account_tax_filiation_rel` |
-| Join tables whose foreign key would point at a blocked table | `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel` |
+| Tax owner models: `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` | Stored by `t15_account__tax`. |
+| Tax configuration joins: `account_account_tag_account_tax_repartition_line_rel`, `account_account_tax_default_rel`, `account_fiscal_position_account_tax_rel`, `account_fiscal_position_res_country_state_rel`, `account_tax_alternatives`, `account_tax_filiation_rel` | Stored by `t15_account__tax`. |
+| Tax-dependent joins: `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel` | Stored by `t15_account__tax`. |
 
-Columns that would point at a blocked table are not ported either: `account_move.fiscal_position_id`,
-`account_move_line.tax_line_id`, `.group_tax_id`, `.tax_repartition_line_id` and `.tax_group_id`. Odoo also
-declares `res_company.account_sale_tax_id`, `.account_purchase_tax_id`, `.domestic_fiscal_position_id`,
-`.account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id`; the live
-capture has none of them, so they are not ported for that reason too.
+S4 also omitted `account_move.fiscal_position_id`, `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id` and `tax_group_id`; `t15_account__tax_columns` now stores these references. The source fields `res_company.account_sale_tax_id`, `account_purchase_tax_id`, `domestic_fiscal_position_id`, `account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id` were absent from the reference capture and remain outside these migrations.
 
-### Deferred: tier 10 addons
+### Tier-10 deferrals resolved after S4
 
-Update (S11): migration tiers are now zero-padded (`t01_`, `t10_`), so the text-order problem below is resolved. The addons stay deferred.
-
-`account_peppol` (2 tables, 22 columns on existing tables) and `account_payment_interco` (3 columns on
-`res_company`) sit at tier 10. A directory `t10_...` sorts before `t1_...`, so Prisma would apply it
-before its dependencies. They wait for the tier-number decision (S2 decision 2, S4 decision 1).
+S4 deferred `account_peppol` and `account_payment_interco` because unpadded tier names sorted before their dependencies. S11 added zero-padded tier names, and S14 now stores these addons through `t10_account_peppol__peppol` and `t10_account_payment_interco__company_sidecar`. See the [S14 map](schema-purchase-mrp-stock-accounting-map.md).
 
 ### Other columns not ported or stored under another name
 
@@ -134,7 +126,7 @@ before its dependencies. They wait for the tier-number decision (S2 decision 2, 
 - `account_journal.alias_name`: not a stored column.
 - `res_partner_bank.allow_out_payment`: already stored as `PartnerBankAccount.allow_outgoing_payment`.
 - `account_report.filter_hide_0_lines` is stored under its Odoo name (S11 restored it; S4 had stored `filter_hide0_lines` because the naming guard required it).
-- Trigram indexes (7 columns) and the `regexp_replace` expression index on `account_move`: `pg_trgm` is not enabled and Prisma cannot declare an expression index.
+- The seven trigram indexes were added by Q4. The `regexp_replace` expression index on `account_move` remains unported because Prisma cannot declare an expression index; see the [Q4 ledger entry](../../../docs/diff/schema-port-stack-s11-s24.md).
 - Company-dependent selections (`account_report.active_selection`, `account_analytic_plan.default_applicability`,
   `product_category.property_valuation`, `res_partner.trust`) are stored as `jsonb` keyed by company id, so they carry no value CHECK.
 
@@ -145,4 +137,4 @@ before its dependencies. They wait for the tier-number decision (S2 decision 2, 
 - `@api.constrains` rules are not ported.
 - Constraints that later slices' addons declare on S4 tables (`l10n_*`, `project_timesheet_holidays`) arrive with that slice.
 
-> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see [the Q4 port-stack entry](../../../docs/diff/schema-port-stack-s11-s24.md).

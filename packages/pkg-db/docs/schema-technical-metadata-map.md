@@ -53,4 +53,4 @@ Ids are `GENERATED ALWAYS AS IDENTITY` and timestamps are `timestamptz(6)`. CHEC
 constraints cover `ModelMetadata.state`, `ModelFieldMetadata.state`, `.translate` and
 `.on_delete`. `ModelFieldMetadata.field_type` stays open (`base_sparse_field` extends
 it). The redundant indexes `ModelFieldMetadata_technical_model_name_idx` and
-`ModelFieldSelection_field_id_idx` are dropped; the unique keys cover them. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".
+`ModelFieldSelection_field_id_idx` are dropped; the unique keys cover them. Details, evidence and status: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-technical-metadata-and-products-migration-20261128400000_modern_technical_product).

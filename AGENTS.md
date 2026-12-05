@@ -19,7 +19,7 @@ Start with `packages/pkg-db/docs/README.md` for schema maps and reference profil
 
 ### Odoo compatibility
 
-Before changing behavior, schema, APIs, or integrations, read `docs/DIFF.md`. Record each verified or intentional difference from Odoo 20 in the same change, with its status and evidence. Mark unknown behavior instead of asserting parity.
+Before changing behavior, schema, APIs, or integrations, read the [Odoo compatibility ledger](docs/diff/INDEX.md). Record each verified or intentional difference from Odoo 20 in the same change, with its status and evidence. Mark unknown behavior instead of asserting parity.
 
 ## Toolchain
 

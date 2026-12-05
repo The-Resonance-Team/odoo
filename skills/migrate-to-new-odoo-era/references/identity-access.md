@@ -30,10 +30,11 @@ Enterprise or custom addon scope.
   unchanged. Convert and test every rule explicitly, or **deny** (`fail closed`).
   When rule scope cannot be established unambiguously, deny more broadly rather
   than grant.
-- **Credential preservation**: Imported users retain canonical identity.
-  Preserve password hashes and API keys only when secure compatibility with the
-  target authentication provider is explicitly verified; otherwise propose a
-  password reset or re-login flow requiring operator approval before cutover.
+- **Password migration**: Preserve canonical user identity, but require a
+  password reset; do not copy Odoo password hashes, even when their algorithm
+  appears compatible. Handle API keys as a separate credential class under an
+  explicit target contract. The password-reset decision does not approve copying
+  or preserving API keys.
 - **Enterprise & custom addon boundary**: Target v1 scope covers Community
   capabilities; Enterprise capabilities sit in a separate v2 scope. Inventory
   all Enterprise and custom addon dependencies and block the affected cutover
@@ -57,11 +58,11 @@ Enterprise or custom addon scope.
    apply broader denial whenever scope is unclear.
    *Completion*: Every rule is verified by a test or explicitly denied; no
    unconverted rule defaults to allow.
-4. **Plan credential handling.** Verify whether target authentication supports
-   the source hash/key algorithm securely. Where unverified or unsupported,
-   document a reset or re-login migration step for operator approval.
-   *Completion*: Every credential class has either verified compatibility proof
-   or an approved reset/re-login proposal.
+4. **Plan credential handling.** Require a password reset for every imported
+   user. Handle API keys separately under an explicit target contract; do not
+   infer API-key behavior from the password decision.
+   *Completion*: Password reset is required for every imported user, and each
+   API-key class has a separate target disposition.
 5. **Inventory Enterprise and custom addons.** Classify installed Enterprise
    modules, Studio/custom `x_` models or fields, and custom Python addons.
    *Completion*: Every Enterprise or custom dependency has a disposition and

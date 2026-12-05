@@ -1,6 +1,6 @@
 # Point of sale storage map (slice S18)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S18 is the fifth family of the stack part 2. It ports the 29 `pos_*` addons that slices S6 to S9 deferred because their tier is 10 or above
 (25 addons at tier 10, `pos_self_order` at tier 11, `pos_online_payment_self_order`, `pos_sale` and `pos_self_order_sms` at tier 12). The slice stores data
@@ -14,7 +14,7 @@ the physical name; tax-linked tables and columns stay skipped (Q6); credential c
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 29 addons of family s18 in `families.json` (local workflow notes, not committed) (tiers 10, 11 and 12).
+- Scope: S18 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 
@@ -120,7 +120,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. The 20 blocked tables and 77 columns stay untouched, including the fiscal position
+  `account_fiscal_position*` or `account_tax_repartition_line`. The earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`), including the fiscal position
   columns of `pos_config`, `pos_order` and `pos_preset` and `account_tax_pos_order_line_rel`.
 - Report rows already stored by an existing model (6): `pos_order.currency_rate` (`pos_sale`), `pos_order.source` and `pos_snooze.type` (`pos_self_order`),
   `pos_printer.printer_type` (`pos_imin`), `barcode_rule.type` (`pos_loyalty`), `pos_payment_method.type` (`pos_online_payment`). The addons only add

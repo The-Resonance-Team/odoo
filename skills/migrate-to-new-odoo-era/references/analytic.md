@@ -13,21 +13,23 @@ changes.
   `account.analytic.line` and related models. Older Odoo versions may lack
   multi-plan structures. Detect the exact schema present on the source
   installation before mapping.
-- **Fixed relational schema (no runtime DDL)**: The target rewrite stores
-  plans, accounts, hierarchy links, applicability rules, and distribution groups
-  in fixed relational tables. Administrators create plans and accounts as **row
-  inserts** at runtime; `CREATE`/`ALTER` never runs at runtime.
+- **Static target schema (no runtime DDL)**: The current rewrite schema stores
+  plans, accounts, and applicability records. It stores `analytic_distribution`
+  as JSON; it has no relational distribution-group/member tables. The selected
+  future design for relational groups and members is recorded in [ADR 0015](../../../docs/adr/0015-analytic-relational-plan-storage.md),
+  but is not implemented. Plan administration, distribution import, and
+  applicability resolution are also not implemented. Do not write a migration
+  against the proposed group/member model until its schema and importer exist.
 - **Physical `x_plan<id>_id` adapters**: Because the target does not create
   per-plan `x_` columns dynamically, any external SQL report, custom addon, or
   integration reading `x_plan<id>_id` directly requires an explicit adapter or
   client update before cutover.
 - **Combination & percentage preservation**: Odoo stores
   `analytic_distribution` as JSON keyed by comma-joined analytic account IDs
-  mapped to percentages. Target storage models each combination as a
-  distribution group with member rows, preserving the original source key and
-  exact percentages without silent rounding or collapsing multi-account
-  combinations into single-account rows. Member-order significance stays
-  `unknown` unless verified against target behavior.
+  mapped to percentages. The selected future design preserves each combination
+  as a group with member rows, the original source key, and exact percentages;
+  joint combinations must not be split or silently rounded. This design is not
+  implemented. Member-order significance stays `unknown` unless verified.
 
 ## Procedure
 
@@ -37,21 +39,23 @@ changes.
    `x_plan*_id` columns.
    *Completion*: Every analytic model, rule, and external consumer has an
    observed source definition and target disposition.
-2. **Map plans and accounts as rows.** Represent root plans, subplans, and
-   accounts as row inserts using explicit parent and installation-scoped legacy
-   identities. Never generate runtime DDL or dynamic `x_` columns.
+2. **Plan and account import (future step; currently blocked).** After a target
+   importer is available, map root plans, subplans, and accounts as rows using
+   explicit parent and installation-scoped legacy identities. Never generate
+   runtime DDL or dynamic `x_` columns.
    *Completion*: Mapping spec uses row operations only and preserves source-to-
    canonical plan/account links.
-3. **Preserve distribution combinations and exact values.** Map each
-   comma-joined distribution key as one combination group with one member row
-   per account, retaining the raw key and exact, partial, zero, and
-   precision-sensitive percentages as sourced. Apply Odoo normalization or
-   rounding only when verified by target contract tests.
+3. **Distribution conversion (future step; currently blocked).** After the
+   relational group/member schema and importer exist and are reviewed, map each
+   comma-joined key as one group with one member row per account. Retain the raw
+   key and exact sourced percentages; do not split combinations or silently
+   round them. Apply Odoo normalization only when target tests verify it.
    *Completion*: Test fixtures verify multi-account combinations and partial
    percentages round-trip without silent rounding or member loss.
-4. **Resolve applicability per company and context.** Capture mandatory,
-   optional, and unavailable rules by company and business domain, including
-   plans forced by analytic accounts already attached to a document.
+4. **Applicability capture and resolution.** Capture mandatory, optional, and
+   unavailable rules by company and business domain, including plans forced by
+   accounts already attached to a document. Resolution and import remain blocked
+   until the target resolver exists.
    *Completion*: Applicability matrix covers every company and domain rule on
    the source installation.
 5. **Enforce data-loss guards.** Stop any reparenting change that would drop

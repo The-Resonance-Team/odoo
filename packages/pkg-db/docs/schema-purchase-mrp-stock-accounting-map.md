@@ -1,6 +1,6 @@
 # Purchase, MRP and stock accounting storage map (slice S14)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S14 is the first of the stack part 2 families. It ports the 16 addons that slices S4 to S7 deferred because their tier is 10 or higher
 (S11 zero-padded the tier in migration names, so `t10_` now sorts after `t09_`). The slice stores data only. It does not compute landed cost
@@ -14,7 +14,7 @@ the physical name; tax-linked tables and columns stay skipped (Q6).
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 16 addons of family s14 in `families.json` (local workflow notes, not committed) (tiers 10 to 14).
+- Scope: S14 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 
@@ -96,7 +96,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): nothing new. No table or column of the 16 addons points at `account_tax`, `account_tax_group`, `account_fiscal_position*` or
-  `account_tax_repartition_line`. The 20 blocked tables and 77 columns stay untouched.
+  `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`); see [the current tax map](schema-tax-map.md).
 - Columns already stored by an existing model (9 report rows): `account_edi_proxy_client_user.proxy_type`, `purchase_order.dest_address_id`,
   `purchase_order_line.qty_received_method`, `stock_rule.action`, `account_analytic_applicability.business_domain` (two addons),
   `account_analytic_line.category` (two addons), `mrp_bom.type`. These addons only extend the selection.
@@ -107,7 +107,7 @@ Column counts exclude the key column. The physical table name is the model name.
 
 - 10 new CHECKs. Nine close selections (requisition type, state and display type, landed cost state, Peppol list identifier, Peppol state,
   Peppol proxy state, `group_on`, `group_rfq`); one copies the `SPLIT_METHOD` constant of `stock_landed_cost_lines.split_method`
-  (the drafter cannot read module constants, so the CHECK is written in `s14/overrides.py`).
+  (the CHECK is defined in migration SQL and covered by the S14 integration tests).
 - `res_partner.peppol_verification_state` is company-dependent (`jsonb` keyed by company in the capture), so it has no CHECK (S4 decision 4).
 - Open selections without CHECK: `stock_landed_cost.target_model` (`mrp_landed_costs` adds `manufacturing` with `selection_add`),
   `account_peppol_response.response_code` (`l10n_fr_pdp` extends it) and `product_template.split_method_landed_cost` (built in code).

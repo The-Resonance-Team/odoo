@@ -41,4 +41,4 @@ inventoried per hook.
 
 ## DIFF.md entries
 
-- [Tax options](../DIFF.md#tax-design-adrs-0010-to-0013)
+- [Tax options](../diff/tax.md#tax-design-adrs-0010-to-0013)

@@ -92,7 +92,7 @@ remove analytic plans or their business behavior from v1.
 The target representation, migration of generated plan values, hierarchy changes,
 access behavior, and equivalence tests remain open. Tests in
 `addons/analytic/tests/test_plan_operations.py` are source evidence to investigate,
-not evidence that the rewrite passes them. See `docs/DIFF.md`.
+not evidence that the rewrite passes them. See `docs/diff/INDEX.md`.
 
 ## Repeat the metadata checks
 

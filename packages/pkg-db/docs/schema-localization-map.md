@@ -1,6 +1,6 @@
 # Localization storage map (slice S10)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S10 of the port stack covers the 237 localization addons (`l10n_*` and a few helpers). Only the 58 addons at tier 9 and below
 are mapped here. The other 179 sit at tier 10 and above and are deferred (S2 decision 2, resolved in S11 by zero-padded tiers).
@@ -14,12 +14,12 @@ countries are Vietnam (`l10n_vn`), China (`l10n_cn`), United Kingdom (`l10n_uk`)
 resolve as follows: `l10n_cn` (balance deduction table plus sidecars) and `l10n_us` (county table plus sidecars) are mapped;
 `l10n_uk` (tier 9) owns no stored column, so it needs no schema. `l10n_vn` (tier 10) adds two columns (`account_move.l10n_vn_e_invoice_number`,
 `res_partner_bank.proxy_type`) and `l10n_vn_edi_viettel` (tier 11) adds more: both are deferred with the other tier 10 and above addons.
-Vietnam therefore has no stored data in this slice, which is an open decision (see `s10/decisions.md`).
+Vietnam therefore has no stored data in this slice, which is an open decision (see the S10 entry in the [compatibility ledger](../../../docs/diff/schema-port-stack-s01-s10.md)).
 
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: S10 rows of `05-addon-order.csv` (local workflow notes, not committed).
+- Scope: S10 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; no S10 addon is in
   the reference profile.
 

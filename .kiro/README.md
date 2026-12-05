@@ -1,6 +1,6 @@
 # .kiro
 
-Agents and workflows for the pkg-db schema rewrite. Run everything from the schema-rewrite worktree.
+Agents and workflows for the pkg-db schema rewrite. Use the worktree supplied by the task; do not assume a fixed worktree path.
 
 - `agents/*.json` follow the Kiro agent config shape (`name`, `description`, `prompt` as a `file://` path, `tools`, `allowedTools`, `toolsSettings`, `resources`). Prompts sit next to them as `.md`.
   - `odoo-addon-scanner`: read-only scan and coverage diff of one addon (uses `scripts/scan-odoo-addons.py`).
@@ -12,6 +12,6 @@ Agents and workflows for the pkg-db schema rewrite. Run everything from the sche
   - `schema-slice-rewrite`: rewriter then reviewer, at most 2 iterations.
   - `ticket-port`: one issue number: preflight (labels, blockers ported) → PR split plan → implement → `semantic_reviewer` (max 2) → push, stacked PRs `Refs #N`, `gh pr checks --watch` → comment, tick epic #64.
 
-Ticket driver: `scripts/ticket-driver.sh` (`init`, `status`, `check <N>`, `record <N> <pr>... --tip <branch>`) keeps local state in `.agents/tasks/ticket-driver/state.json` (gitignored, never committed). It handles one ticket and stops; the next ticket needs the user's go-ahead. Green is read from the plain `gh pr checks <n>` rows (gh 2.45 has no `--json`; `Devin Review` ignored, no checks = not green; gh errors are shown, not hidden). Ported means the issue has PR(s) in the stack with green CI; closure is not required.
+Ticket driver: `scripts/ticket-driver.sh` (`init`, `status`, `check <N>`, `record <N> <pr>... --tip <branch>`) keeps local state in `.agents/tasks/ticket-driver/state.json` (gitignored, never committed). It handles one ticket and stops; the next ticket needs the user's go-ahead. The ticket driver reads the gate through `scripts/github.ts green`; GitHub errors are shown, not hidden. The publish step separately watches `gh pr checks <n> --watch`. `Devin Review` is ignored, and no checks is not green. Ported means the issue has PR(s) in the stack with green CI; closure is not required.
 
 Gate: `bash scripts/pkg-db-gate.sh` (needs docker and `postgres:19`; `GATE_PORT` overrides port 5434).

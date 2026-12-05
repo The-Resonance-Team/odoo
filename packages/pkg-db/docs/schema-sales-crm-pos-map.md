@@ -1,6 +1,6 @@
 # Sales, CRM and point of sale storage map (slice S6)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S6 of the port stack: `sales_team`, `utm`, `crm`, `im_livechat`, `loyalty`, `point_of_sale` and the small addons that
 extend them, up to tier 9. It stores data only. It does not price orders, run loyalty rules, route live chats, close a
@@ -12,7 +12,7 @@ POS session or post an order. A mapped field does not establish import support o
   `addons/crm`, `im_livechat`, `loyalty`, `point_of_sale`, `crm_livechat`, `iap_crm`, `payment_custom`, `utm`, `sales_team`.
 - Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it.
-- Scope: S6 rows of `05-addon-order.csv` (local workflow notes, not committed). Addons at tier 10 and above are deferred (below).
+- Scope: S6 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog.
 
@@ -181,4 +181,4 @@ The tax-configuration rule text was not found, so the rule is not guessed.
 - `l10n_in_pos` `pos_payment_method.upi_identifier` unique key: not ported (country addon, outside S6).
 - `@api.constrains` rules are not ported.
 
-> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see [the Q4 port-stack entry](../../../docs/diff/schema-port-stack-s11-s24.md).

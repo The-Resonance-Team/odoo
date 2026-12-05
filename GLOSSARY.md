@@ -11,9 +11,6 @@ _Avoid_: module, app
 **Tenant**:
 One customer deployment with its own isolated data. A tenant can contain several companies.
 
-**[Odoo difference](docs/DIFF.md)**:
-An observed or explicitly planned difference between the rewrite and Odoo 20.
-
 **Company**:
 A business organization or branch that owns its own business records, such as its invoices. A branch can belong to a parent company without being a separate legal entity.
 _Avoid_: department

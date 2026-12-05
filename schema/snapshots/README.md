@@ -22,7 +22,7 @@ Prisma Client.
   migration was verified by `prisma migrate deploy` on a throwaway database; `migrate diff
 --from-migrations --to-schema --exit-code` returned 0. All throwaway databases were dropped.
 
-See `CHECKSUMS.sha256` for integrity. Credentials are intentionally not stored here.
+See `CHECKSUMS.sha256` for integrity. This historical capture is not a sanitized reference; do not publish or redistribute its artifacts. Supply connection credentials separately through the environment.
 
 ## Refresh rule
 

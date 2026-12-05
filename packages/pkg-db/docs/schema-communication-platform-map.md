@@ -16,8 +16,7 @@ behavior parity.
   production addons installed on a disposable `postgres:19`. Nullability, column set and storage type of
   every ported column come from it. The 7 S2 columns the report lists but the capture does not contain
   are not ported (see below).
-- Scope: S2 rows of `05-addon-order.csv` (local workflow notes, not committed) (43 addons). Tier numbers in
-  `prisma/addons.json` are the `level` column of that file (2 to 8, all below 10).
+- Scope: S2 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice other than the shared capture, so there
   is no catalog diff of constraint names or index definitions beyond the source reading.
 
@@ -134,4 +133,4 @@ columns an addon declares on a table it does not own. Sidecar columns that are `
 - Transient wizard models (excluded by the missing-tables report).
 - Behavior of every addon above.
 
-> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see [the Q4 port-stack entry](../../../docs/diff/schema-port-stack-s11-s24.md).

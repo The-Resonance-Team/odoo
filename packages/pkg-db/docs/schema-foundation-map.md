@@ -36,7 +36,7 @@ All target record IDs are generated `BigInt` values. Mapping legacy model/record
 
 `20261128130000_snake_case/migration.sql` renames existing columns, foreign-key constraints, and indexes in place inside a transaction. The table names and Prisma API stay unchanged. PostgreSQL must acquire table locks for these operations; plan the deployment to avoid blocking important traffic. The same migration adds Odoo's country-code length and uppercase check as `NOT VALID`. It enforces the check on new and updated rows, but preserves old rows that fail it; even an unrelated update to such a row can fail. After reviewing and fixing any invalid codes, an operator can run `ALTER TABLE "Country" VALIDATE CONSTRAINT "Country_code_check"` as a separate operation. Do not silently discard, truncate, or change legacy data. Fresh databases also start with this check unvalidated.
 
-The scalar field mappings are based on the rewrite field names, not a promise of Odoo SQL identifiers. For example, `createdAt` maps to `created_at` rather than Odoo's `create_date`; `defaultCompanyId` maps to `default_company_id` rather than `res_users.company_id`. See `docs/DIFF.md`.
+The scalar field mappings are based on the rewrite field names, not a promise of Odoo SQL identifiers. For example, `createdAt` maps to `created_at` rather than Odoo's `create_date`; `defaultCompanyId` maps to `default_company_id` rather than `res_users.company_id`. See the [SQL naming entry](../../../docs/diff/modern-schema-rewrite.md#sql-naming-and-country-code-check).
 
 The base snapshot already supports the current required fields, nullable fields, unique keys, foreign keys, and `Country.code` maximum of two characters. No new Prisma nullability, uniqueness, or length rule is justified by that evidence. In particular, `res_currency.name` is unbounded in the snapshot even though Odoo's field declaration says `size=3`; a stricter SQL length would risk rejecting stored legacy values. ORM defaults and addon-extendable selection values are not assumed to be equivalent to SQL defaults or closed enums. Authorization is not provided by schema constraints.
 
@@ -84,4 +84,4 @@ CHECK is validated. New foreign-key indexes: `User.sale_team_id`,
 `Country.currency_id`, `CurrencyRate.company_id`, `ClearingLabel.country_id`,
 `PartnerBankAccount.region_id` and `.clearing_label_id`, `Company.currency_id`,
 `Partner.industry_id`. `CurrencyRate_scope_date_key` is unchanged (already
-`NULLS NOT DISTINCT`). Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)".
+`NULLS NOT DISTINCT`). Details, evidence and status: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-base-core-migration-20261128390000_modern_base_core).

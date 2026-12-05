@@ -8,17 +8,17 @@ implemented.
 ## Scope and evidence rules
 
 - The source is the read-only Odoo Server 20 checkout at `../odoo-old`, relative
-  to this repository root. The same checkout is called `odoo-old/` in
-  `docs/DIFF.md`. The source scan in
+  to this repository root. The local checkout is commonly called `odoo-old/`. The source scan in
   `packages/pkg-db/docs/community-schema-scope.md:4-6` used Odoo commit
   `67611077d3eee3553491e6e6a8afe5d538dbeb7b`. This map reports that version.
   `odoo/release.py:15` reports `version_info = (20, 0, 0, FINAL, 0, '')`.
 - `source:` means a statement I verified in that checkout. Every source claim
   has an exact path and line. Line numbers are from that checkout only.
 - `decision:` means a selected target recorded in GitHub issues #1, #23, #27
-  and later user decisions, or in `docs/DIFF.md` as an approved target difference. Statements
-  in `docs/DIFF.md` and the schema maps are claims to verify. They are not
-  evidence of implementation.
+  and later user decisions, or in a focused compatibility-ledger file such as
+  `docs/diff/approved-targets.md`. Statements in focused ledger files and schema
+  maps are claims to verify; they are not evidence of implementation.
+- `docs/diff/INDEX.md` is navigation only. Follow its links to the focused record.
 - `current:` is the state of the initial rewrite foundation at the time of
   writing. `apps/api/src/main.ts:9-35` boots a NestJS
   HTTP adapter with CSRF, validation and Swagger.
@@ -134,10 +134,10 @@ secondary classes. The primary class is the disposition of the whole surface.
   `_order` defaults to `id` (`:470`). SQL constraints are added at `:2599`.
   The registry tracks model setup at `odoo/orm/registry.py:86,113,282,289,435`.
   `MetaModel` handles `_inherit` at `odoo/orm/models.py:228-316`.
-- Decision: Prisma storage plus NestJS services. Static-first schema, no
-  runtime DDL and no runtime custom fields (`docs/DIFF.md:404-410`).
-- Current: foundation storage exists in `packages/pkg-db/`. `docs/DIFF.md`
-  records partial storage and no ORM behavior for the mapped models.
+- Decision: Prisma storage plus NestJS services. Static-first schema, no runtime DDL and no runtime custom fields
+  ([approved targets](diff/approved-targets.md), [database design](diff/db-design.md)).
+- Current: foundation storage exists in `packages/pkg-db/`. The [foundation ledger](diff/foundation-storage.md) records partial storage;
+  ORM behavior for the mapped models remains unverified.
 - Status: `intentional-change` for the storage mechanism. Behavioral parity is
   `unknown`. Domain, compute, default, trigger and access semantics are not
   traced here.
@@ -148,8 +148,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   `Manifest` is at `:179`. Module graph and registry loading are at
   `odoo/orm/registry.py:435-486`. Data loading is at
   `odoo/modules/loading.py:44-72`.
-- Decision: build-time addon set, no runtime activation and no per-tenant
-  addon activation (`docs/DIFF.md:410`). The later goal covers all discoverable
+- Decision: build-time addon set, no runtime activation and no per-tenant addon activation ([approved targets](diff/approved-targets.md)). The later goal covers all discoverable
   Community addons in dependency-aligned slices.
 - Current: `community-schema-scope.md:10-21` reports 670 manifests and states
   that installability together is not verified. Seven addon candidates have
@@ -181,7 +180,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   `odoo/addons/base/models/ir_actions_report.py:239,263,270`.
 - Decision: OWL/QWeb view descriptors are `defer`, not `drop` (issue #1 later
   comment and issue #27).
-- Current: `docs/DIFF.md:53-67` records stored view metadata with inert XML.
+- Current: The [foundation ledger](diff/foundation-storage.md#ui-report-paper-format-filter-and-export-storage) records stored view metadata with inert XML.
   No renderer exists in this tree.
 - Status: `defer`. View inheritance, rendering and portal QWeb overrides remain
   `unknown`.
@@ -205,9 +204,8 @@ secondary classes. The primary class is the disposition of the whole surface.
   `:449,539,577,628,685`. Odoo 20 requires PostgreSQL 16 or newer
   (`odoo/release.py:41`).
 - Decision: separate PostgreSQL 19 database, generated 64-bit IDs and a
-  traceable legacy ID mapping (`docs/DIFF.md:404-410`).
-- Current: Prisma foundation storage in `packages/pkg-db/`. Import and legacy
-  resolution are not implemented (`docs/DIFF.md:408,410-415`).
+  traceable legacy ID mapping ([approved targets](diff/approved-targets.md)).
+- Current: Prisma foundation storage in `packages/pkg-db/`. Import and legacy resolution are not implemented ([approved targets](diff/approved-targets.md)).
 - Status: `intentional-change`. Transaction and isolation behavior parity is
   `unknown`.
 
@@ -218,12 +216,11 @@ secondary classes. The primary class is the disposition of the whole surface.
   `odoo/orm/models.py:4741-4784` and adds source SQL constraints at `:2599`.
 - Decision: Prisma schema and migrations. Raw SQL remains where Prisma cannot
   express a source object. The static-first decision forbids runtime DDL.
-- Current: `docs/DIFF.md:343-354` records technical metadata storage and inert
-  expressions. Several source SQL checks are reproduced; others are omitted or
+- Current: The [modern schema ledger](diff/modern-schema-rewrite.md) records technical metadata storage and inert expressions. Several source SQL checks are reproduced; others are omitted or
   deliberately not validated (`:388-402`).
 - Status: `unknown` for generated SQL parity. Catalog-level verification is
   needed for each new SQL object; Prisma drift checks do not verify all CHECK
-  expressions (`docs/DIFF.md:391`).
+  expressions ([modern schema ledger](diff/modern-schema-rewrite.md)).
 
 ### 11. Migrations
 
@@ -232,8 +229,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   Version `0.0.0` runs on any version change. Addon upgrade scripts also live
   under `odoo/upgrade/`.
 - Decision: Prisma migrations in `packages/pkg-db/prisma/`, no runtime DDL.
-- Current: `docs/DIFF.md` records a sequence of numbered migrations and
-  successor repairs. `packages/pkg-db/tests/migration-history-guard.test.ts`
+- Current: The [modern schema ledger](diff/modern-schema-rewrite.md) records the schema migrations and successor repairs. `packages/pkg-db/tests/migration-history-guard.test.ts`
   guards migration history. Upgrade integration tests exist for many slices.
 - Status: `port` with `intentional-change` for the mechanism. Upgrade and
   rollback equivalence is `unknown`. Do not squash migration history without
@@ -250,7 +246,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   `addons/base_automation/models/base_automation.py:129-291`.
 - Decision: cron semantics move into the API over a `pkg-db`-owned job table.
   No worker crate in v1.
-- Current: `docs/DIFF.md:20-32` records scheduler and interval storage only.
+- Current: The [foundation ledger](diff/foundation-storage.md#scheduled-action-storage) records scheduler and interval storage only.
   No execution, lock, lifecycle or webhook behavior.
 - Status: `intentional-change`. Scheduling and execution parity is `unknown`.
 
@@ -276,7 +272,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   `odoo/addons/base/models/ir_exports.py:9,160`.
 - Decision: none recorded for the external import/export interface. The review
   spec requires legacy ID mapping and fail-closed rules for imported data.
-- Current: `docs/DIFF.md:53-67` records export template and language storage.
+- Current: The [foundation ledger](diff/foundation-storage.md#ui-report-paper-format-filter-and-export-storage) records export-template storage.
   No importer or exporter exists.
 - Status: `unknown`. CSV, ODS and XML format parity is `unknown`.
 
@@ -288,8 +284,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   `:239,263,270`; PDF stream preparation at `:447,663`. PDF helpers are in
   `odoo/tools/pdf/`. Paper formats are stored by the source ORM.
 - Decision: none recorded for report output or PDF rendering.
-- Current: `docs/DIFF.md:53-67` records report and paper-format metadata with
-  unresolved legacy references. No renderer exists.
+- Current: The [foundation ledger](diff/foundation-storage.md#ui-report-paper-format-filter-and-export-storage) records report and paper-format metadata with unresolved legacy references. No renderer exists.
 - Status: `unknown`. Output byte parity and engine selection are `unknown`.
 
 ### 16. Translations / timezone / ordering
@@ -304,8 +299,7 @@ secondary classes. The primary class is the disposition of the whole surface.
   as compatibility goals. No parity claim without oracle tests. The review
   spec leaves static analytic-plan fields unresolved. Tax storage is decided
   in `docs/adr/0010-odoo-shaped-tax-storage.md` and is not built.
-- Current: `docs/DIFF.md:343-354` stores selection and translated values as
-  metadata. `docs/adr/0001-odoo-money-compatibility.md` records the money goal.
+- Current: The [modern schema ledger](diff/modern-schema-rewrite.md) records selection and translated values as metadata. `docs/adr/0001-odoo-money-compatibility.md` records the money goal.
 - Status: `unknown`. Ordering, collation, locale activation and rate fallback
   need comparison against Odoo.
 
@@ -322,11 +316,11 @@ secondary classes. The primary class is the disposition of the whole surface.
   `odoo/orm/models.py:493,3989,4232`. This merged access model is an observed
   structure; do not assume the older split ACL/rule tables.
 - Decision: convert access rules to a TypeScript mechanism, with unconverted
-  rules failing closed (`docs/DIFF.md:412`). Imported users keep identity but
-  require password reset (`docs/DIFF.md:409`).
+  rules failing closed; imported users keep identity but require password reset
+  ([approved targets](diff/approved-targets.md)).
 - Current: `apps/api/src/app.module.ts:23-37` wires authentication and
-  authorization modules with session cookies. `docs/DIFF.md:18` records no
-  credential provider or sign-in route.
+  authorization modules with session cookies. No credential provider or sign-in
+  route is implemented in the current API module.
 - Status: `intentional-change` for the mechanism. Evaluator and rule conversion
   are `unknown`. Unconverted rules must fail closed.
 
@@ -402,7 +396,7 @@ boundary. It needs no new addon storage and it unblocks every later surface:
    adding business routes to `apps/api/`.
 4. Inventory addon hooks and routes only for the addons in that slice. Mark all
    other addons `unknown`.
-5. Record each verified difference in `docs/DIFF.md` with status and evidence.
+5. Record each verified difference in the relevant focused `docs/diff/*.md` file with status and evidence. `docs/diff/INDEX.md` is navigation only.
    A schema or migration alone never proves behavior.
 
 ## Limits

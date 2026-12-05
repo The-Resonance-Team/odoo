@@ -1,4 +1,4 @@
-# Currency and unit of measure
+# Currency and unit-of-measure behavior
 
 ## Unit of measure storage
 

@@ -7,13 +7,13 @@
 - Whether addon CHECKs must carry catalog tests, and whether the experimental Prisma `tables.external` option is acceptable, are not decided.
 - Which of the decision-gated merges (71 more tables) to adopt after the K02 pilot is not decided.
 - Whether one union schema serves all deployments or each deployment profile gets its own build is not decided; ADR 0006 assumes one schema per build.
-- The accounting slice remains unresolved. The tax-configuration rule no longer blocks it ([ADR 0010](../adr/0010-odoo-shaped-tax-storage.md)); see [Tax design](tax.md).
+- Tax owner tables and selected sidecars are stored ([ADR 0010](../adr/0010-odoo-shaped-tax-storage.md), [tax ledger](tax.md)). Tax computation, import, default-data loading, and complete accounting behavior remain separate work.
 
 ## Scope and open decisions
 
 - V1 targets all discoverable Community addons, including country localizations, in verified slices. The approximately 670 discovered addons are a scope inventory, **not** a claim that they are implemented or can all be installed together.
 - Enterprise capabilities are planned for v2 as an independent implementation. Their full inventory and requirements are not verified from the Community checkout.
-- Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository ([ADR 0010](../adr/0010-odoo-shaped-tax-storage.md)). The tax tables are not yet ported.
+- Editable company tax configuration is required to preserve Odoo behavior. The team rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository ([ADR 0010](../adr/0010-odoo-shaped-tax-storage.md)). Tax owner tables and selected sidecars are stored; default-data loading, import, and behavior remain unimplemented.
 - Existing Odoo deployments may contain custom addons, fields, data, and PostgreSQL objects not represented by the base snapshot. Their compatibility is unknown until inventoried.
 
 ## Compatibility decisions to verify

@@ -12,14 +12,14 @@ Previous local audit/work was based on a diverged/obsolete pre-sync branch and w
 
 - Prisma models: **525** files under `packages/pkg-db/prisma/models/**/*.prisma` (1,776 model blocks, 366 domain folders).
 - Migrations: **504** migration dirs (+ lock), tiered history (`tests/migration-history.ts`, `migration-history-tier0-9.ts`, `migration-history-tier10.ts`), addon/tier guard (`tests/addon-tiers.test.ts`, `prisma/addons.json`).
-- Tests: **141** files under `packages/pkg-db/tests/` (113 integration, 16 unit/contract, 7 helpers/support, 1 SQL fixture).
-- Docs: `docs/DIFF.md` + split `docs/diff/*`, ADRs 0001-0014, pkg-db docs include schema maps/evidence/reference/comparison.
+- Tests: **141** files under `packages/pkg-db/tests/` (113 integration, 16 unit/contract, 11 helpers/support, 1 SQL fixture). The `test:integration` allowlist names 111 integration tests and omits `product-default-extra-price-upgrade.integration.ts` and `secret-ciphertext-upgrade.integration.ts`; the fail-closed integration-list test detects these omissions at this audited commit.
+- Docs: `docs/diff/INDEX.md` + split `docs/diff/*`; 15 ADR files numbered 0001–0014, with duplicate number 0003 and no 0015 at this audited commit; pkg-db docs include schema maps/evidence/reference/comparison.
 
 ## Key findings
 
 ### Schema / parity / PG19
 
-- **Naming split risk (high):** pre-S11 slices keep quoted PascalCase table names; S11+ increasingly use Odoo snake_case via `@@map`. Needs explicit matrix/evidence, not mass rename.
+- **Naming split risk (high):** physical table naming differs across slices. The consolidated matrix and evidence are in `pkg-db-b5-naming-pg19.md`; do not mass-rename without a migration and compatibility plan.
 - **Polymorphic refs (medium):** `res_model/res_id` style columns (mail/calendar/rating/import etc.) are indexed but cannot have DB FK integrity by design.
 - **ORM-vs-SQL contract gap (medium):** many defaults/nullability semantics are ORM-only; selection CHECKs are in migrations, not Prisma schema.
 - **Consistency positives:** BigInt identity + timestamptz conventions broadly used; partial/trigram indexes already used in places.
@@ -53,5 +53,5 @@ Previous local audit/work was based on a diverged/obsolete pre-sync branch and w
 - No blind test deletion; keep/merge/quarantine with evidence.
 - No migration history rewrite.
 - No mass Prisma reorder across 525 files.
-- Record observable Odoo differences in `docs/DIFF.md` / diff ledger as required.
+- Record observable Odoo differences in the relevant focused `docs/diff/*.md` ledger; `docs/diff/INDEX.md` is navigation only.
 - Use workers for large tasks, subagents for small fixes; commit only after confirmation.

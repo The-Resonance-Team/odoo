@@ -1,6 +1,6 @@
 # Vietnam localization storage map (slice S21)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S21 is the eighth family of the stack part 2. It ports the 4 Vietnam addons that slice S10 deferred because their tier is 10 or above:
 `l10n_vn` (tier 10), `l10n_vn_edi_viettel` (11), `l10n_vn_edi_viettel_pos` and `l10n_vn_edi_viettel_stock` (12). Vietnam is a priority country (user decision).
@@ -14,7 +14,7 @@ Prisma identifier; sidecars keep the Prisma model name as the physical name; tax
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 4 addons of family s21 in `families.json` (local workflow notes, not committed).
+- Scope: S21 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the reference profile.
 
 ## New tables (1)
@@ -44,7 +44,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. The 20 blocked tables and 77 columns stay untouched.
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`); see [the current tax map](schema-tax-map.md).
 - `res_partner_bank.proxy_type` (`l10n_vn`): the column is already stored by the `account_qr_code_emv` sidecar `PartnerBankAccountAccountQrCodeEmv`; `l10n_vn` only adds the selection values
   `merchant_id`, `payment_service`, `atm_card` and `bank_acc`. The selection is open (no CHECK), so no change is needed.
 - `res_partner.invoice_edi_format` (`l10n_vn_edi_viettel`): a computed, non-stored selection that only gains the value `vn_sinvoice`; the stored backing column is

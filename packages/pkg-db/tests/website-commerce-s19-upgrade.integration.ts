@@ -11,8 +11,16 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
     /^t0\d_/.test(name) &&
     !name.endsWith('__odoo_column_names') &&
-    !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
+    !name.endsWith('__z_secret_ciphertext') && // Q2 checks replay in secret-ciphertext.integration.ts
+    !name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') &&
+    name !== 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
 );
+const laterTax = EXPECTED_MIGRATIONS.filter(
+  (name) =>
+    name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') ||
+    name === 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+);
+
 const s19Migrations = EXPECTED_MIGRATIONS.filter((name) => s19Pattern.test(name));
 // Migrations of tier 10 and above that other slices pinned before this one (S14 to S18). They are tables this slice's sidecars point at.
 const earlier = EXPECTED_MIGRATIONS.filter(
@@ -69,6 +77,7 @@ test('slice S19 migrations leave existing rows untouched and start empty', async
     const before = await snapshot(client);
     await applyAll(client, s19Migrations);
     expect(await snapshot(client)).toEqual(before);
+    await applyAll(client, laterTax);
     const counts = await Promise.all(
       [
         'crm_reveal_rule',

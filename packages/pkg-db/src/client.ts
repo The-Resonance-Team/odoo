@@ -1,21 +1,34 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error('DATABASE_URL is required');
+function requireDatabaseUrl(): string {
+  const connectionString = process.env.DATABASE_URL;
+  if (connectionString === undefined || connectionString.trim() === '') {
+    throw new Error('DATABASE_URL is required');
+  }
+  return connectionString;
 }
 
-/** One adapter per client; pool settings belong on the pg pool config. */
-export const adapter = new PrismaPg({
-  connectionString,
-  max: 10,
-  idleTimeoutMillis: 10_000,
-  connectionTimeoutMillis: 5_000,
-});
-
-export const prisma = new PrismaClient({ adapter });
+function createClient(): PrismaClient {
+  const adapter = new PrismaPg({
+    connectionString: requireDatabaseUrl(),
+    max: 10,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 5_000,
+  });
+  return new PrismaClient({ adapter });
+}
 
 export function getPrisma(): PrismaClient {
-  return prisma;
+  return createClient();
 }
+
+let _prisma: PrismaClient | undefined;
+
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    if (!_prisma) _prisma = createClient();
+    const value = Reflect.get(_prisma as object, prop);
+    return typeof value === 'function' ? (value as Function).bind(_prisma) : value;
+  },
+});

@@ -10,11 +10,12 @@ records, attachment files/filestore, users and access rules, system settings and
 tax/sequence configuration, custom addons, and live integrations. Never silently
 discard a capability.
 
-- **Integration & UI boundaries**: Typed REST and BFF contracts are the primary
-  target surfaces. Legacy Odoo JSON-RPC/XML-RPC endpoints and OWL/QWeb view
-  customizations are not guaranteed natively out of the box; inventory every
-  live integration and custom view, mark unverified integrations `unknown`, and
-  block cutover until an adapter or client migration is tested.
+- **Integration & UI boundaries**: Typed REST and a BFF are the selected future
+  direction, not an available target contract. The API package and BFF do not yet
+  implement the mapped Odoo routes. Before any write, obtain an operator-supplied
+  target schema, migration API, or importer package. Inventory every live
+  integration and custom view; mark unverified items `unknown` and block cutover
+  until an adapter or client migration is tested.
 - **Zero-downtime deferred**: Plan for a freeze of writes on the source Odoo
   installation during real cutover unless a separate zero-downtime architecture
   is explicitly designed and approved.

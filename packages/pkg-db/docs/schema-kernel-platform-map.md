@@ -14,8 +14,7 @@ data. A mapped field does not establish import support or Odoo behavior parity.
   all 632 production addons installed on a disposable `postgres:19`. All 378 S1 columns in the
   missing-column report exist there; none of the 116 non-existent columns is in S1. Nullability of
   new columns follows the live `is_nullable`; ORM-only `required` stays nullable.
-- Scope: addons from `05-addon-order.csv` (local workflow notes, not committed) slice S1. Tier numbers in
-  `prisma/addons.json` are the `level` column of that file.
+- Scope: S1 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice other than the shared capture, so
   there is no catalog diff of constraint names or index definitions beyond the source reading.
 
@@ -72,7 +71,7 @@ data. A mapped field does not establish import support or Odoo behavior parity.
 
 - `html_editor.converter.test` and `html_editor.converter.test.sub`: test fixture models in
   `html_editor/models/test_models.py`.
-- Columns declared by addons outside S1 (see `docs/DIFF.md`, "Columns owned by later slices").
+- Columns declared by addons outside S1 (see the [S1–S10 ledger](../../../docs/diff/schema-port-stack-s01-s10.md)).
 - 76 columns the report lists as missing already exist under other names; see the
   `fields` entries in `odoo-name-map.json`.
 - Behavior of every addon above.

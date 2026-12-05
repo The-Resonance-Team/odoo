@@ -13,6 +13,7 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
     !name.endsWith('__odoo_column_names') &&
     !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
 );
+
 const s20Migrations = EXPECTED_MIGRATIONS.filter((name) => s20Pattern.test(name));
 // Migrations of tier 10 and above that other slices pinned before this one (S14 to S19). They are tables this slice's sidecars point at.
 const earlier = EXPECTED_MIGRATIONS.filter(
@@ -46,7 +47,7 @@ test('slice S20 migrations are pinned, ordered by tier and start after tier 9', 
   );
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  expect(s20Migrations).toHaveLength(18);
+  expect(s20Migrations).toHaveLength(21);
   expect(s20Migrations.every((name) => s20Pattern.test(name))).toBe(true);
   // Zero-padded tiers keep text order equal to tier order, so every tier 10 name sorts after every tier 9 name.
   expect(positions[0]).toBeGreaterThan(

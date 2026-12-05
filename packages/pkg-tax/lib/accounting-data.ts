@@ -1,7 +1,8 @@
 // Port of `_add_accounting_data_to_base_line_tax_details` (odoo-old/addons/account/models/account_tax.py
 // :2413-2565) for one base line, without the grouping keys: the repartition lines of every tax data, their
 // amounts in both currencies with the rounding delta distributed over them, and the tags.
-// Only the `on_invoice` branch is ported: `include_caba_tags` is false and `tax_exigibility` is not an input.
+// A cash-basis tax (`on_payment`) contributes no tags unless `include_caba_tags`, and its lines go to the
+// transition account (`getAmlTargetTaxAccount`) unless `include_caba_tags` forces the exigibility.
 //
 // Floating point: the operation order below is Odoo's.
 // - A repartition amount is `round(amount * factor * sign)`, left to right, with `factor = factor_percent / 100.0`
@@ -15,8 +16,11 @@
 import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { distributeDeltaAmountSmoothly } from './distribute-delta';
+import { isTruthyId } from './grouping-keys';
 import {
+  getAmlTargetTaxAccount,
   getTaxTags,
+  isOnInvoice,
   repartitionLinesOf,
   unionTags,
   type RepartitionLine,
@@ -41,16 +45,20 @@ export interface AmountSources {
 }
 
 export interface AccountingEntry {
-  readonly data: TaxDetailsTaxData;
+  readonly data: Pick<TaxDetailsTaxData, 'tax' | 'isReverseCharge'>;
   readonly sources: AmountSources;
 }
 
 export interface AccountingOptions {
   readonly isRefund: boolean;
+  /** `include_caba_tags`. */
+  readonly includeCabaTags: boolean;
   /** `product.account_tag_ids`. */
   readonly productTagIds: readonly OpaqueId[];
   readonly currencyRounding: number;
   readonly companyRounding: number;
+  /** `base_line['account_id']`: the account of a repartition line that has none. Null in `compute_all`. */
+  readonly baseAccountId: OpaqueId | null;
 }
 
 /** One element of `tax_reps_data`. */
@@ -58,6 +66,7 @@ export interface TaxRepData {
   readonly rep: RepartitionLine;
   taxAmountCurrency: number;
   taxAmount: number;
+  readonly account: OpaqueId | null;
   tagIds: readonly OpaqueId[];
 }
 
@@ -86,6 +95,7 @@ function repAmounts(entry: AccountingEntry, options: AccountingOptions): TaxRepD
 
   const total = { currency: 0.0, company: 0.0 };
   const repsData: TaxRepData[] = reps.map((rep) => {
+    const target = getAmlTargetTaxAccount(rep, tax, options.includeCabaTags);
     const repData: TaxRepData = {
       rep,
       taxAmountCurrency: floatRound(sources.currencyAmount * rep.factor * sign, {
@@ -94,6 +104,7 @@ function repAmounts(entry: AccountingEntry, options: AccountingOptions): TaxRepD
       taxAmount: floatRound(sources.companyAmount * rep.factor * sign, {
         precisionRounding: options.companyRounding,
       }),
+      account: isTruthyId(target) ? target : options.baseAccountId,
       tagIds: [],
     };
     total.currency += repData.taxAmountCurrency;
@@ -130,12 +141,14 @@ export function addAccountingData(
   entries: readonly AccountingEntry[],
   options: AccountingOptions,
 ): AccountingResult {
-  const { isRefund, productTagIds } = options;
+  const { isRefund, productTagIds, includeCabaTags } = options;
+  const countsTags = (tax: Parameters<typeof isOnInvoice>[0]): boolean =>
+    includeCabaTags || isOnInvoice(tax);
 
   // Tags on the base line: the product tags, then the base tags of every tax that is not a reverse entry.
   let baseTags = unionTags(productTagIds);
   const repsData = entries.map((entry) => {
-    if (!entry.data.isReverseCharge) {
+    if (!entry.data.isReverseCharge && countsTags(entry.data.tax)) {
       baseTags = unionTags(baseTags, getTaxTags(entry.data.tax, isRefund, 'base'));
     }
     return repAmounts(entry, options);
@@ -147,14 +160,15 @@ export function addAccountingData(
   for (let i = entries.length - 1; i >= 0; i -= 1) {
     const { tax } = entries[i]!.data;
     for (const repData of repsData[i]!) {
-      const lists: (readonly OpaqueId[])[] = [productTagIds, repData.rep.tagIds];
+      const lists: (readonly OpaqueId[])[] = [productTagIds];
+      if (countsTags(tax)) lists.push(repData.rep.tagIds);
       if (tax.includeBaseAmount) {
         for (const [otherTaxId, tags] of subsequentTags)
           if (tax.id !== otherTaxId) lists.push(tags);
       }
       repData.tagIds = unionTags(...lists);
     }
-    if (tax.isBaseAffected ?? true) {
+    if ((tax.isBaseAffected ?? true) && countsTags(tax)) {
       subsequentTags.set(
         tax.id,
         unionTags(subsequentTags.get(tax.id) ?? [], getTaxTags(tax, isRefund, 'base')),

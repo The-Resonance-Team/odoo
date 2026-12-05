@@ -32,4 +32,4 @@ file serving.
 
 `Attachment` and `ProductDocument` ids are `GENERATED ALWAYS AS IDENTITY` and their
 timestamps are `timestamptz(6)`. `Attachment.attachment_type` stays open because
-`cloud_storage` extends it. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: technical metadata and products (migration `20261128400000_modern_technical_product`)".
+`cloud_storage` extends it. Details, evidence and status: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-technical-metadata-and-products-migration-20261128400000_modern_technical_product).

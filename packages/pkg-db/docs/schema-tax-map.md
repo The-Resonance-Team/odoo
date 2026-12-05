@@ -1,10 +1,8 @@
 # Tax schema coverage
 
-Storage for the tables earlier slices left unported because they reference
-`account.tax` or `account.fiscal.position`. This is not tax computation, import,
-or localization-column coverage. Localization columns that Odoo adds to these
-tables stay unported (ADR 0006). Owner stored fields and the join tables are
-in migration `t15_account__tax`.
+Tax owner tables, dependent join tables, and selected localization sidecars are stored by `t15_website_event_booth_sale_exhibitor__account_tax` and `t15_website_event_booth_sale_exhibitor__account_tax_columns`. This map records the stored table set and selected constraints; it does not establish tax computation, import, default-data loading, or localization behavior. Further unsupported Prisma mappings are listed in [the README limits section](README.md#schema-that-is-not-ported-as-a-prisma-table).
+
+The `account` tax models live in `prisma/models/account/tax.prisma` and `tax_sidecars.prisma`. Current tax behavior and parity status are in the [compatibility ledger](../../../docs/diff/tax.md).
 
 | Odoo table | Target | Notes |
 | --- | --- | --- |
@@ -13,7 +11,9 @@ in migration `t15_account__tax`.
 | `account_tax_repartition_line` | `AccountTaxRepartitionLine` | `factor` is computed and not stored. |
 | `account_fiscal_position` | `AccountFiscalPosition` | Python zip and foreign-VAT constraints are not ported. |
 | `account_fiscal_position_account` | `AccountFiscalPositionAccount` | Unique `(position_id, account_src_id, account_dest_id)`. |
-| Join tables | explicit Prisma models with `@@map` | Odoo column names kept. |
+| Join tables | Explicit Prisma models with `@@map` | Odoo column names are kept. |
 | `l10n_ar_partner_tax` | `L10nArPartnerTax` | Date overlap is a Python constraint, not a CHECK. |
 | `l10n_gr_edi_preferred_classification` | `L10nGrEdiPreferredClassification` | Selections stay open. |
 | `account_payment_withholding_line` | `AccountPaymentWithholdingLine` | Stored fields of the abstract line plus `payment_id`. |
+
+Selected addon-owned tax columns are stored in sidecars; their current source is the model and migration history, not the earlier slice omission lists.

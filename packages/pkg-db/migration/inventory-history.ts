@@ -32,6 +32,7 @@ export const HISTORY_TIER_0_TO_9 = [
   '20261128370000_base_stock_package_quant',
   '20261128380000_base_stock_movement',
   '20261128390000_modern_base_core',
+  '20261128390000_product_default_extra_price_float',
   '20261128400000_modern_technical_product',
   '20261128410000_modern_ui_actions',
   '20261128420000_modern_mail',

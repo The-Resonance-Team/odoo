@@ -1,6 +1,6 @@
 # People, projects and operations storage map (slice S7)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S7 of the port stack: `fleet`, `gamification`, `lunch`, `hr`, `project`, `hr_expense`, `hr_recruitment`, `hr_skills`,
 `hr_work_entry`, `hr_timesheet` and the small addons that extend them, up to tier 9. It stores data only. It does not
@@ -14,7 +14,7 @@ establish import support or Odoo behavior parity.
   `hr_timesheet` and the sidecar addons listed below.
 - Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it.
-- Scope: S7 rows of `05-addon-order.csv` (local workflow notes, not committed). Addons at tier 10 and above are deferred (below).
+- Scope: S7 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog.
 
@@ -227,7 +227,7 @@ No S7 column points at a blocked table.
 ## Constraints
 
 - 115 new CHECKs: closed selections, `jsonb` object checks on translated columns, and 17 copied from
-  `models.Constraint` (see `s7/overrides.py` (local workflow notes, not committed), `CHECK_SQL`).
+  `models.Constraint` (see the checked-in migration SQL and the corresponding integration test).
 - 17 unique keys copied from `models.Constraint`, `models.UniqueIndex` (`fleet_vehicle.license_plate`, tag and state names,
   `project_collaborator`, `hr_employee.barcode` and `(user_id, company_id)`, `hr_job (name, company_id, department_id)`,
   `hr_version (employee_id, date_version) WHERE active`, among others).
@@ -235,4 +235,4 @@ No S7 column points at a blocked table.
   `hr_applicant (job_id, stage_id) WHERE active IS TRUE`, `lunch_order (user_id, product_id, date)`.
 - `@api.constrains` rules are not ported.
 
-> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see [the Q4 port-stack entry](../../../docs/diff/schema-port-stack-s11-s24.md).

@@ -29,8 +29,8 @@ strings are inert.
   `web_unsplash`. Extensions from `sms`, `mail`, or other installed addons are
   not attributed to `sales_team`; for example `discuss_gif_favorite` is not a
   sales-team table.
-- Sanitized evidence: `salesteam-ref.sql` and `salesteam-ref-pg17.txt` in
-  `/tmp/opencode/odoo-community-inventory.7J7Y1m/` — addon names, registry
+- Sanitized evidence: `salesteam-ref.sql` and `packages/pkg-db/docs/evidence/salesteam-ref-pg17.txt` in
+  `packages/pkg-db/docs/evidence/` — addon names, registry
   fields, physical columns, constraints, indexes, foreign keys, and counts only.
   No data dump, authentication record, personal data, or credential.
 
@@ -57,7 +57,7 @@ stores the value but does not compute it. The original `salesteam-ref.sql`
 captured this column but omitted `res_users` from its FK query, so its
 `ON DELETE SET NULL` rule was initially only source-code-derived. A later
 isolated `utm,sales_team` profile captured the physical FK explicitly in
-`utm-ref-pg17.txt`: `res_users_sale_team_id_fkey FOREIGN KEY (sale_team_id)
+`packages/pkg-db/docs/evidence/utm-ref-pg17.txt`: `res_users_sale_team_id_fkey FOREIGN KEY (sale_team_id)
 REFERENCES crm_team(id) ON DELETE SET NULL`. The prior rewrite schema had no
 `sale_team_id` column, so no legacy value could be preserved in it; a future
 importer must resolve legacy Odoo IDs and fail closed on ambiguity. Numeric
@@ -103,4 +103,4 @@ constraint from the existing index. Evidence and rollback are covered in
 
 ## Modern rewrite (migration `20261128430000_modern_sales_utm`)
 
-Ids are `GENERATED ALWAYS AS IDENTITY`; `created_at` and `updated_at` are `timestamptz(6)`. `SalesTeam.name` and `CrmTag.name` must be JSON objects. `SalesTeam.user_id` gains an index. Details: `docs/DIFF.md`, section "Modern schema rewrite: sales team and UTM".
+Ids are `GENERATED ALWAYS AS IDENTITY`; `created_at` and `updated_at` are `timestamptz(6)`. `SalesTeam.name` and `CrmTag.name` must be JSON objects. `SalesTeam.user_id` gains an index. Details: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-sales-team-and-utm-migration-20261128430000_modern_sales_utm).

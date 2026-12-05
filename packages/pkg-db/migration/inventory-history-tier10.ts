@@ -250,5 +250,8 @@ export const HISTORY_TIER_10_UP = [
   't14_sale_timesheet__timesheet_billing',
   't14_website_customer__partner_tags',
   't14_website_sale_collect__sidecars',
+  't15_website_event_booth_sale_exhibitor__account_tax',
+  't15_website_event_booth_sale_exhibitor__account_tax_columns',
   't15_website_event_booth_sale_exhibitor__sidecars',
+  't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
 ] as const;

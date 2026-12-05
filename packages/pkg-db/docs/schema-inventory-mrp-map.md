@@ -1,6 +1,6 @@
 # Inventory, procurement and manufacturing storage map (slice S5)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S5 of the port stack: the `maintenance`, `stock`, `mrp`, `purchase` addons and the four small addons that
 only extend them. It stores data only. It does not reserve stock, run procurement rules, plan production, value
@@ -12,7 +12,7 @@ inventory or post purchase accruals. A mapped field does not establish import su
   `addons/maintenance`, `stock`, `mrp`, `purchase`, `stock_account`, `stock_maintenance`, `stock_sms`, `product_expiry`.
 - Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it. A column that an S5 addon declares but the capture lacks is not ported (see below).
-- Scope: S5 rows of `05-addon-order.csv` (local workflow notes, not committed).
+- Scope: S5 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog. `docs/odoo-reference-core.md` covers only 4 S5 addons.
 
@@ -191,4 +191,4 @@ The tax-configuration rule text was not found, so the rule is not guessed. S5 ow
 - `@api.constrains` rules are not ported.
 - Constraints that later slices' addons declare on S5 tables arrive with that slice.
 
-> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see [the Q4 port-stack entry](../../../docs/diff/schema-port-stack-s11-s24.md).

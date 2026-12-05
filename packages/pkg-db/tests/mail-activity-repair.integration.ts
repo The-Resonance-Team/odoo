@@ -40,13 +40,13 @@ test('activity and activity type role links target MailRole, not res.groups Role
       });
       const [activityFk, typeFk] = await Promise.all([
         tx.$queryRaw<Array<{ target: string }>>`
-          SELECT cl.relname AS target FROM pg_constraint c
+          SELECT DISTINCT cl.relname AS target FROM pg_constraint c
           JOIN pg_class cl ON cl.oid = c.confrelid
           JOIN pg_class src ON src.oid = c.conrelid
           WHERE src.relname = 'MailActivity' AND c.conname = 'MailActivity_role_id_fkey'
         `,
         tx.$queryRaw<Array<{ target: string }>>`
-          SELECT cl.relname AS target FROM pg_constraint c
+          SELECT DISTINCT cl.relname AS target FROM pg_constraint c
           JOIN pg_class cl ON cl.oid = c.confrelid
           JOIN pg_class src ON src.oid = c.conrelid
           WHERE src.relname = 'MailActivityType' AND c.conname = 'MailActivityType_default_role_id_fkey'

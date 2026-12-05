@@ -30,4 +30,4 @@ step to `pkg-db` that must stay inside the package boundary rules in
 
 ## DIFF.md entries
 
-- [Schema generation](../DIFF.md#schema-generation-adr-0008)
+- [Schema generation](../diff/db-design.md#schema-generation-adr-0008)

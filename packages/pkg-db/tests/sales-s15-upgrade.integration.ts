@@ -11,6 +11,7 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
     !name.endsWith('__odoo_column_names') &&
     !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
 );
+
 const s15Migrations = [
   't10_sale__sales_orders',
   't10_sale__trigram_indexes',
@@ -37,7 +38,16 @@ const s15Migrations = [
 const laterSlices =
   /^t1\d_(delivery|repair|sale_gelato|stock_delivery|hr_attendance|hr_holidays|hr_holidays_attendance|hr_presence|hr_recruitment_skills|hr_recruitment_survey|hr_skills_event|hr_skills_survey|project_timesheet_holidays|sale_timesheet)__/; // S16 and S17 sidecars point at S15 tables, so they replay after this slice
 const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t1\d_/.test(name) && !s15Migrations.includes(name) && !laterSlices.test(name),
+  (name) =>
+    /^t1\d_/.test(name) &&
+    !s15Migrations.includes(name) &&
+    !laterSlices.test(name) &&
+    !name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') &&
+    name !== 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+);
+
+const laterTax = EXPECTED_MIGRATIONS.filter((name) =>
+  name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax'),
 );
 
 async function applyAll(client: Client, names: readonly string[]) {
@@ -89,6 +99,7 @@ test('slice S15 migrations leave existing rows untouched and start empty', async
     const before = await snapshot(client);
     await applyAll(client, s15Migrations);
     expect(await snapshot(client)).toEqual(before);
+    await applyAll(client, laterTax);
     const counts = await Promise.all(
       [
         'sale_order',

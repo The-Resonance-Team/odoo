@@ -1,33 +1,17 @@
-# One database per tenant; multi-company stays inside a tenant
+# Use one database per tenant
 
-A tenant is one customer deployment with its own PostgreSQL database. Companies
-inside a tenant remain `company_id` rows in shared tables, as in Odoo. Tables
-carry no `tenant_id` column, and no row-level security policy separates tenants.
+Give each tenant its own PostgreSQL database; represent companies as rows inside that tenant, as in Odoo. This favors isolation and keeps ordinary record identities tenant-local, while requiring a future per-tenant migration runner and connection management; neither is implemented here.
 
 ## Considered options
 
-- **Database per tenant (selected):** strong isolation, keys stay identity-only,
-  and it mirrors Odoo's one-database-per-customer practice (not re-verified in
-  source). An empty database with about 1,000 tables is about 80 MB.
-- **Schema per tenant:** 2.9 s and 68 MB per tenant in the experiment, and
-  `pg_dump` failed at 40 tenants under default lock settings.
-- **Shared tables with `tenant_id` and explicit predicates:** cheapest at
-  runtime, but one missing predicate leaks data and `tenant_id` enters every key
-  and index.
-- **Shared tables with row-level security:** database-enforced isolation, but
-  about one third lower throughput on the measured query, plus a non-owner role
-  and a session setting per request. Pooler interaction was not tested.
+- **Database per tenant (selected):** a clear isolation boundary.
+- **Schema per tenant:** weaker operational isolation and more complex database-wide tooling.
+- **Shared tables with tenant predicates or row-level security:** a different shared-cluster design with broader key, query, and pool implications.
 
 ## Consequences
 
-Every migration runs once per tenant database, so a migration loop and
-per-tenant connection pools are required. This is not designed yet. A tenant's
-addon set is fixed by the build (ADR 0006), so a different addon set per tenant
-means a different build. A shared-cluster SaaS model with `tenant_id` or RLS
-would be a new decision and a schema-wide change, because tenant keys would
-enter every table. Evidence: the design exploration, section 4.8 and section 7e
-(design exploration, local workflow notes, not committed).
+Changing to shared tables or row-level security would be a system-wide decision. The tenant database inherits the build's addon set (ADR 0006); tenant-specific addon sets require separate builds unless that decision changes.
 
-## DIFF.md entries
+## Compatibility ledger
 
-- [Tenancy](../DIFF.md#tenancy-adr-0007)
+See [tenancy](../diff/db-design.md#tenancy-adr-0007).

@@ -13,7 +13,7 @@
 | Email                  | Odoo has transactional mail features.                                                                          | The current API writes mail to files for development. Sending email is not yet wired.                                                             | `apps/api/src/mail/mail.config.ts`. This is a current gap, not a decision to remove email from v1.                                                                                                           |
 | Authentication         | Odoo has users and authentication providers.                                                                   | The current API has authentication wiring but no credential provider or sign-in route.                                                            | `apps/api/src/app.module.ts`. This is a current gap.                                                                                                                                                         |
 
-### Scheduled-action storage
+## Scheduled-action storage
 
 Odoo cron jobs delegate to server actions through a required Many2one with
 `ondelete='restrict'`; `ir_cron_ids` is a One2many, and the stored computed
@@ -25,9 +25,9 @@ cron lifecycle behavior. Evidence: `odoo-old/odoo/addons/base/models/ir_cron.py`
 `ir_actions.py`, the PostgreSQL 17 snapshot, corrective migration
 `20261128250000_action_cron_mapping_fixes`, and
 `tests/action-cron-history-upgrade.integration.ts`; see
-`packages/pkg-db/docs/schema-cron-map.md`. Import and behavioral parity are not established.
+[`schema-actions-map.md` (scheduled actions)](../../packages/pkg-db/docs/schema-actions-map.md#scheduled-action-schema-coverage). Import and behavioral parity are not established.
 
-### Base action storage
+## Base action storage
 
 Odoo action subtypes inherit a common PostgreSQL parent. The rewrite stores one
 canonical `Action` identity with window, URL, client, server, and report facets,
@@ -46,7 +46,7 @@ are expected to be distinct; possible legacy collisions, parent-scan duplication
 and fail-closed generic references are documented separately. Import is not
 implemented.
 
-### UI, report-paper-format, filter, and export storage
+## UI, report-paper-format, filter, and export storage
 
 The rewrite stores view/menu metadata, view customizations and role links, report
 paper formats, saved filters, and export templates/lines/languages. Action window
@@ -68,7 +68,7 @@ snapshot, migration `20261128260000_base_ui_report_filter_export`, and
 `tests/paperformat-upgrade.integration.ts`; see
 `packages/pkg-db/docs/schema-ui-report-filter-export-map.md`.
 
-### Embedded-action and default-value storage
+## Embedded-action and default-value storage
 
 The rewrite stores embedded actions, their role memberships, and field defaults.
 Embedded actions reference the existing canonical `ActionWindow` parent and
@@ -88,7 +88,7 @@ Evidence: `odoo-old/odoo/addons/base/models/ir_embedded_actions.py`,
 `tests/embedded-defaults-upgrade.integration.ts`; see
 `packages/pkg-db/docs/schema-embedded-actions-defaults-map.md`.
 
-### Mail foundation storage
+## Mail foundation storage
 
 The rewrite stores a canonical `MailMessage` identity, message subtypes,
 followers, a `MailMail` delegation facet, and canonical message/partner/
@@ -112,7 +112,7 @@ PostgreSQL 17.12 with 28 installed addons (not mail-only), migration
 `packages/pkg-db/docs/schema-mail-foundation-map.md`. Import and behavioral parity are not
 established.
 
-### Notification, activity, and mail role storage
+## Notification, activity, and mail role storage
 
 The rewrite stores notifications, activities, activity types, and the mail
 addon's `res.role` identity. `res.role` is deliberately separate from the
@@ -148,7 +148,7 @@ migrations `20261128290000_base_mail_notification_activity` and
 `packages/pkg-db/docs/schema-mail-foundation-map.md`. Import and behavioral parity are not
 established.
 
-### Sales-team storage
+## Sales-team storage
 
 The rewrite stores `crm.team`, `crm.team.member`, `crm.tag`, the team favorite
 join, and a nullable `User.saleTeamId` FK. Canonical `User`, `Company`, and
@@ -174,14 +174,14 @@ Legacy `sale_team_id` resolution and import are not implemented and must fail
 closed. No team selection, membership synchronization, favorites UI,
 mail/chatter, access control, multi-company rule, or Sales behavior is
 implemented. Evidence: `odoo-old/addons/sales_team/models/`, isolated PG17
-`salesteam-ref-pg17.txt` and `utm-ref-pg17.txt`, migrations
+`packages/pkg-db/docs/evidence/salesteam-ref-pg17.txt` and `packages/pkg-db/docs/evidence/utm-ref-pg17.txt`, migrations
 `20261128310000_base_sales_team` and
 `20261128320000_sales_team_tag_unique_constraint`, and
 `tests/sales-team-upgrade.integration.ts` and
 `tests/sales-team-tag-constraint-upgrade.integration.ts`; see
 `packages/pkg-db/docs/schema-sales-team-map.md`. This is partial storage, not addon parity.
 
-### UTM storage
+## UTM storage
 
 The rewrite stores `utm.campaign`, `utm.stage`, `utm.medium`, `utm.source`,
 `utm.tag`, and `utm_tag_rel`. `utm.mixin` is abstract and gets no table, so no
@@ -205,14 +205,14 @@ delete rules, nullability, and omission of SQL defaults are preserved;
 Python-only defaults and unique-name generation are not implemented. No
 tracking cookies, HTTP endpoints, marketing actions, legacy resolution,
 permissions, or Sales behavior is implemented. Evidence:
-`odoo-old/addons/utm/models/`, isolated PG17 `utm-ref-pg17.txt` (30 installed
+`odoo-old/addons/utm/models/`, isolated PG17 `packages/pkg-db/docs/evidence/utm-ref-pg17.txt` (30 installed
 addons), migrations `20261128330000_base_utm` and
 `20261128340000_utm_semantic_join_columns`, and
 `tests/utm-upgrade.integration.ts` plus
 `tests/utm-semantic-join-upgrade.integration.ts`; see
 `packages/pkg-db/docs/schema-utm-map.md`. This is partial storage, not addon parity.
 
-### Stock location and lot storage
+## Stock location and lot storage
 
 The rewrite stores `stock.location`, `stock.lot`, and the canonical
 lot/partner join. Canonical `ProductVariant`, `Company`, `Partner`, and
@@ -270,8 +270,8 @@ reservations, moves, pickings, valuation, authorization, and import remain
 deferred. Evidence: `odoo-old/addons/stock/models/{stock_location,stock_lot,
 stock_warehouse,stock_storage_category,stock_package,stock_package_type,
 stock_quant}.py`, three isolated PG17 `stock` profiles with 43 recorded
-installed addons each (not stock-only), `stock-ref-pg17.txt`,
-`wh-ref-pg17.txt`, `quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
+installed addons each (not stock-only), `packages/pkg-db/docs/evidence/stock-ref-pg17.txt`,
+`packages/pkg-db/docs/evidence/wh-ref-pg17.txt`, `packages/pkg-db/docs/evidence/quant-ref-pg17.txt`, migrations `20261128350000_base_stock`,
 `20261128360000_base_stock_warehouse`, and `20261128370000_base_stock_package_quant`,
 plus the stock/warehouse/package-quant upgrade tests; see
 `packages/pkg-db/docs/schema-stock-map.md`.
@@ -293,7 +293,7 @@ physical row. Odoo's `Many2many` column1 refers to the current record, so
 physical `consume_line_id` holds the produced/finished line and
 `produce_line_id` holds the consumed/raw line (`stock_move_line.py:87-88`,
 `fields_relational.py:1247-1251`, `mrp/tests/test_traceability.py:290-303`). A
-fresh isolated PG17 capture (`direction-synthetic-results.txt`) confirmed row
+fresh isolated PG17 capture (`packages/pkg-db/docs/evidence/direction-synthetic-results.txt`) confirmed row
 `consume_line_id=2, produce_line_id=1` for raw line 1 and finished line 2. The
 target API now maps semantic `produced` to `consume_line_id` and `consumed`
 to `produce_line_id`, with `producedLinks`/`consumedLinks` traversal; PK and
@@ -304,17 +304,17 @@ pre-existing rewrite rows are ambiguous: **no persistent database was read or
 mutated in this correction**, and an explicit fail-closed audit/reconciliation
 is required before interpreting old links. Numeric ID equality must never be
 used to guess direction. A reproducible synthetic Odoo oracle
-(`oracle-synthetic.py`, `oracle-synthetic-results.txt`) observed a 5-unit
+(`packages/pkg-db/docs/evidence/oracle-synthetic.py`, `packages/pkg-db/docs/evidence/oracle-synthetic-results.txt`) observed a 5-unit
 receipt creating a 5.0 quant and a 2-unit delivery leaving 3.0; this is a
 future comparison target, not an implemented rewrite behavior. No balance,
 reservation, valuation, transfer execution, hierarchy maintenance,
 authorization, import, or addon installation is implemented. Evidence:
 `odoo-old/addons/stock/models/{stock_picking_type,stock_picking,stock_move,
-stock_move_line}.py` and one combined PG17 capture `move-ref-pg17.txt` (43
+stock_move_line}.py` and one combined PG17 capture `packages/pkg-db/docs/evidence/move-ref-pg17.txt` (43
 installed addons, not stock-only); see `packages/pkg-db/docs/schema-stock-map.md`. This is
 partial storage, not addon parity.
 
-### Base sequences and product extensions
+## Base sequences and product extensions
 
 Odoo stores sequence and date-range configuration and a company-scoped partner
 pricelist assignment. The rewrite stores those canonical relationships and
@@ -326,7 +326,7 @@ implement other product extension hooks. Evidence:
 `packages/pkg-db/docs/schema-sequences-product-extensions-map.md`. Import and behavioral
 parity are not established.
 
-### Attachment and product-document storage
+## Attachment and product-document storage
 
 Odoo stores attachment metadata, file or URL content references, and product
 document facets that delegate to attachments. The rewrite stores those values
@@ -336,7 +336,7 @@ access authorization. Evidence: `odoo-old/odoo/addons/base/models/ir_attachment.
 and `odoo-old/addons/product/models/product_document.py`; see
 `packages/pkg-db/docs/schema-attachment-map.md`. Import and behavioral parity are not established.
 
-### Technical metadata storage
+## Technical metadata storage
 
 Odoo stores model, field, selection, inheritance, external-ID, and system
 parameter metadata in its registry. The rewrite has additive storage for these
@@ -349,7 +349,7 @@ custom fields, resolve legacy IDs, or grant permissions. Evidence:
 `packages/pkg-db/docs/schema-technical-metadata-map.md`. Registry reflection, migration,
 access, and behavioral parity are not implemented.
 
-### Product catalog storage
+## Product catalog storage
 
 Odoo's `product` addon has canonical product templates and delegated variants,
 attributes, packaging UOMs, vendor records, pricelists, and combos. The rewrite

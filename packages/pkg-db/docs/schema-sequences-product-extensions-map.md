@@ -34,4 +34,4 @@ hooks, not additional independent stored models, and are not claimed complete.
 `RecordSequence.implementation` is limited to `standard` and `no_gap`.
 `RecordSequenceDateRange` rejects reversed dates and overlapping ranges of one
 sequence through `EXCLUDE USING gist` (`btree_gist`). Odoo has no such check, so this is an
-intentional stricter rule. Details, evidence and status: `docs/DIFF.md`, section "Modern schema rewrite: base core (migration `20261128390000_modern_base_core`)".
+intentional stricter rule. Details, evidence and status: [the modern schema ledger](../../../docs/diff/modern-schema-rewrite.md#modern-schema-rewrite-base-core-migration-20261128390000_modern_base_core).

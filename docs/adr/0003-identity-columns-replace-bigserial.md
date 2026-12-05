@@ -36,11 +36,11 @@ integration tests only. Prisma 8 has not been evaluated for native support.
 
 ## DIFF.md entries
 
-- [Base core: identity pilot and generated ids](../DIFF.md#modern-schema-rewrite-base-core-migration-20261128390000_modern_base_core)
-- [Technical metadata and products](../DIFF.md#modern-schema-rewrite-technical-metadata-and-products-migration-20261128400000_modern_technical_product)
-- [UI and actions](../DIFF.md#modern-schema-rewrite-ui-and-actions-migration-20261128410000_modern_ui_actions)
-- [Mail](../DIFF.md#modern-schema-rewrite-mail-migration-20261128420000_modern_mail)
-- [Stock](../DIFF.md#modern-schema-rewrite-stock-migration-20261128440000_modern_stock)
+- [Base core: identity pilot and generated ids](../diff/modern-schema-rewrite.md#modern-schema-rewrite-base-core-migration-20261128390000_modern_base_core)
+- [Technical metadata and products](../diff/modern-schema-rewrite.md#modern-schema-rewrite-technical-metadata-and-products-migration-20261128400000_modern_technical_product)
+- [UI and actions](../diff/modern-schema-rewrite.md#modern-schema-rewrite-ui-and-actions-migration-20261128410000_modern_ui_actions)
+- [Mail](../diff/modern-schema-rewrite.md#modern-schema-rewrite-mail-migration-20261128420000_modern_mail)
+- [Stock](../diff/modern-schema-rewrite.md#modern-schema-rewrite-stock-migration-20261128440000_modern_stock)
 
 See also [ADR 0002](0002-canonical-action-identity.md), which relies on
 generated BigInt ids.

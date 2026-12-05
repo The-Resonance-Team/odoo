@@ -10,22 +10,32 @@
     ".dependency-cruiser.cjs"
   ],
   "tasks": {
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
     "generate": {
-      "outputs": ["generated/**"]
+      "inputs": ["prisma/**", "prisma.config.*", "package.json"],
+      "outputs": ["src/generated/**", "generated/**"]
     },
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
     "check": {
-      "dependsOn": ["^check"]
+      "dependsOn": ["transit"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["transit"],
+      "outputs": []
     },
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "test:integration": {
+      "dependsOn": ["transit"],
+      "cache": false,
+      "outputs": []
     }
   }
 }

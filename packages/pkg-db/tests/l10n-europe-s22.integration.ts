@@ -71,42 +71,12 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
       [names.flatMap((name) => [name, `"${name}"`])],
     );
     expect(links.rows).toEqual([]);
-    // the FK-dependent table of the Greek addon and every column an addon adds to the blocked account_tax stay out
+    // the FK-dependent table of the Greek addon exists (tax schema landed)
     const skipped = await client.query(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema() AND table_name = 'l10n_gr_edi_preferred_classification'`,
     );
     expect(skipped.rows).toEqual([{ table_name: 'l10n_gr_edi_preferred_classification' }]);
-    const taxColumns = await client.query(
-      `SELECT table_name, column_name FROM information_schema.columns
-       WHERE table_schema = current_schema() AND column_name = ANY($1)
-         AND table_name IN ('account_tax', 'account_tax_group', 'account_fiscal_position')`,
-      [
-        [
-          'tax_scope',
-          'l10n_de_datev_code',
-          'l10n_ee_kmd_inf_code',
-          'l10n_es_applicability',
-          'l10n_es_bien_inversion',
-          'l10n_es_exempt_reason',
-          'l10n_es_regime_code',
-          'l10n_es_type',
-          'l10n_es_edi_facturae_tax_type',
-          'l10n_gr_edi_default_tax_exemption_category',
-          'l10n_hr_tax_category_id',
-          'l10n_hu_tax_type',
-          'l10n_it_exempt_reason',
-          'l10n_it_pension_fund_type',
-          'l10n_it_withholding_reason',
-          'l10n_it_withholding_type',
-          'l10n_lt_tax_code',
-          'l10n_no_standard_code',
-          'l10n_it_edi_doi_tax_id',
-          'l10n_it_edi_doi_fiscal_position_id',
-        ],
-      ],
-    );
-    expect(taxColumns.rows).toEqual([]);
   });
 });
 

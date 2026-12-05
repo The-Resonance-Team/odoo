@@ -1,6 +1,6 @@
 # Website commerce storage map (slice S19)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S19 is the sixth family of the stack part 2. It ports the 15 addons of the website and commerce family that slices S6 to S8 deferred because their tier is
 10 or above (six addons at tier 10, `website_crm_iap_reveal` at 11, `website_sale` at 12, five at 13, `website_customer` and `website_sale_collect` at 14).
@@ -14,7 +14,7 @@ the physical name; tax-linked tables and columns stay skipped (Q6).
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 15 addons of family s19 in `families.json` (local workflow notes, not committed) (tiers 10 to 14).
+- Scope: S19 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 
@@ -109,7 +109,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. The 20 blocked tables and 77 columns stay untouched.
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - Report rows already stored by an existing model (2): `hr_job.description` (`website_hr_recruitment`) and `delivery_carrier.delivery_type`
   (`website_sale_collect`, selection values only).
 - Report rows absent from the live capture (2): `hr_department.display_name` and `hr_job.website_published` (`website_hr_recruitment`).

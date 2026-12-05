@@ -1,6 +1,6 @@
 # Differential capture for pkg-tax
 
-`capture.sh` builds a Docker image, starts a disposable PostgreSQL, installs Odoo 20 `account` in an empty database and runs `capture.py` in `odoo-bin shell`. The output is `tests/vectors/<scope>.json`. It is not run in CI.
+`capture.sh` builds a Docker image, starts a disposable PostgreSQL and installs Odoo 20 `account` in an empty database. It uses `capture.py` only for the `tracer` scope; other scopes pipe their scope-specific scripts and shared helpers to `odoo-bin shell`. Outputs are `tests/vectors/<scope>.json`. Capture is not run in CI.
 
 ```
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture.sh [scope...]
@@ -36,7 +36,7 @@ bun fmt
 | PostgreSQL image       | `postgres:19` by digest                                                                                                  |
 | apt packages           | dated `snapshot.debian.org` archive (`SNAPSHOT` build arg) and an exact version for each top-level package               |
 | pip packages           | `requirements.txt` from the Odoo checkout, installed under `pip-constraints.txt` (the `pip freeze` of the capture image) |
-| Random cases           | `random.Random(seed)`, generator name `tracer-random-v1`                                                                 |
+| Random cases           | `random.Random(seed)`; each scope uses the generator named in its row above.                                             |
 
 The vector header records `imageInputsSha256`, the SHA-256 of the Dockerfile, `pip-constraints.txt` and `requirements.txt` as built. It also records the local `dockerImageId`, for information only.
 

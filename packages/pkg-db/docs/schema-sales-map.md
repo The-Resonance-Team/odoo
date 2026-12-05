@@ -1,6 +1,6 @@
 # Sales storage map (slice S15)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S15 is the second family of the stack part 2. It ports the 20 addons that slices S6 to S8 deferred because their tier is 10 or higher
 (`sale` at tier 10, then 11 to 14). The slice stores data only. It does not compute prices, taxes, margins, invoicing status, loyalty
@@ -13,7 +13,7 @@ the physical name; tax-linked tables and columns stay skipped (Q6).
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 20 addons of family s15 in `families.json` (local workflow notes, not committed) (tiers 10 to 14).
+- Scope: S15 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 
@@ -111,7 +111,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6), new in this family: 2 link tables, `account_tax_sale_order_line_rel` and `account_tax_sale_order_template_line_rel`
-  (both are already among the 20 blocked tables), and the column `sale_order.fiscal_position_id`. The 20 blocked tables and 77 columns stay untouched.
+  (both were omitted at the time of this slice), and the column `sale_order.fiscal_position_id`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - Columns already stored by an existing model (4 report rows): `account_analytic_applicability.business_domain`, `project_project.partner_id`,
   `project_task.partner_id`, `account_analytic_line.category`.
 - Not in the live capture: `res_company.account_invoiced_not_delivered_id` and `res_company.account_invoices_to_issue_id` (`sale`).
@@ -124,7 +124,7 @@ Column counts exclude the key column. The physical table name is the model name.
 
 - 30 new CHECKs: closed selections, translated-name object checks, and the Odoo `models.Constraint` CHECKs of `sale_order`,
   `sale_order_line` and `sale_order_template_line`. `state` and `invoice_status` of `sale_order` and `state` of `sale_order_line` copy the
-  `SALE_ORDER_STATE` and `INVOICE_STATUS` module constants (the drafter reads constants as open, so the CHECKs are written in `s15/overrides.py`).
+  `SALE_ORDER_STATE` and `INVOICE_STATUS` module constants (the CHECKs are defined in migration SQL and covered by the S15 integration tests).
 - Unique constraints: `customer_product_reference` (product, partner), `sale_order_coupon_points` (order, coupon), `sale_pdf_form_field` (name, document type).
   Index `sale_order (date_order DESC, id DESC)`. Trigram index `sale_order.name` (Q4, migration `t10_sale__trigram_indexes`).
 - Open selections without CHECK: `qty_delivered_method` (extended by `sale_stock`, `sale_project`, `sale_timesheet`), `product_template.service_type`,

@@ -1,14 +1,10 @@
 import { expect, test } from 'bun:test';
 import { Client } from 'pg';
 import { testDatabaseUrl } from './test-database';
+import { migrationSql } from './migration-history';
 
-async function migrationSql(...names: string[]) {
-  const statements = await Promise.all(
-    names.map((name) => {
-      const path = new URL(`../prisma/migrations/${name}/migration.sql`, import.meta.url);
-      return Bun.file(path).text();
-    }),
-  );
+async function migrationSqlBatch(...names: string[]) {
+  const statements = await Promise.all(names.map((name) => migrationSql(name)));
   return statements.join('\n');
 }
 
@@ -24,7 +20,7 @@ test('technical metadata migration is additive and preserves existing user ident
     created = true;
     await client.query(`SET search_path TO "${schema}", public`);
     await client.query(
-      await migrationSql(
+      await migrationSqlBatch(
         '20261128063000_init',
         '20261128070000_foundation',
         '20261128120000_partner_classification',
@@ -32,7 +28,7 @@ test('technical metadata migration is additive and preserves existing user ident
     );
     await client.query(await Bun.file(new URL('./upgrade-seed.sql', import.meta.url)).text());
     await client.query(
-      await migrationSql(
+      await migrationSqlBatch(
         '20261128130000_snake_case',
         '20261128140000_base_locale_banking',
         '20261128150000_base_role_metadata',
@@ -40,14 +36,7 @@ test('technical metadata migration is additive and preserves existing user ident
       ),
     );
     const before = await client.query('SELECT id, login, partner_id FROM "User" ORDER BY id');
-    await client.query(
-      await Bun.file(
-        new URL(
-          '../prisma/migrations/20261128180000_base_technical_metadata/migration.sql',
-          import.meta.url,
-        ),
-      ).text(),
-    );
+    await client.query(await migrationSql('20261128180000_base_technical_metadata'));
     expect(await client.query('SELECT id, login, partner_id FROM "User" ORDER BY id')).toEqual(
       before,
     );

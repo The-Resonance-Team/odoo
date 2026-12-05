@@ -18,7 +18,7 @@ const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) =>
 
 // Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text) and the join
 // table that would hold a foreign key to the tax-blocked `account_tax`. They are listed and checked as absent.
-const pascal = (name: string) =>
+const _pascal = (name: string) =>
   name
     .split(/[._]/)
     .filter(Boolean)
@@ -81,7 +81,7 @@ test('deferred and FK-dependent tables, and columns that point at the tax tables
     ).rows.map((row) => row.table_name);
     expect(found.sort()).toEqual([...names].sort());
     const columns = await client.query(
-      `SELECT table_name, column_name FROM information_schema.columns
+      `SELECT column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name = 'PurchaseOrder' AND column_name = 'fiscal_position_id'`,
     );
     expect(columns.rows).toEqual([{ column_name: 'fiscal_position_id' }]);
@@ -102,14 +102,14 @@ test('the CHECK constraints copied from Odoo and the closed selection CHECKs exi
     ];
     const found = (
       await client.query<{ conname: string }>(
-        `SELECT conname FROM pg_constraint WHERE contype = 'c' AND conname = ANY($1) ORDER BY conname`,
+        `SELECT DISTINCT conname FROM pg_constraint WHERE contype = 'c' AND conname = ANY($1) ORDER BY conname`,
         [expected],
       )
     ).rows.map((row) => row.conname);
     expect(found).toEqual([...expected].sort());
     const selections = (
       await client.query<{ conname: string }>(
-        `SELECT conname FROM pg_constraint WHERE contype = 'c'
+        `SELECT DISTINCT conname FROM pg_constraint WHERE contype = 'c'
          AND conname = ANY($1) ORDER BY conname`,
         [
           [

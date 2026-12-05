@@ -13,13 +13,22 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
     !name.endsWith('__odoo_column_names') &&
     !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
 );
+
 const s22Migrations = EXPECTED_MIGRATIONS.filter(
   (name) => s22Pattern.test(name) && !name.endsWith('__z_secret_ciphertext'),
 );
 // Migrations of tier 10 and above that other slices pinned before this one (S14 to S21). They are tables this slice's sidecars point at.
 const earlier = EXPECTED_MIGRATIONS.filter(
   (name) =>
-    /^t1\d_/.test(name) && !s22Pattern.test(name) && !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
+    /^t1\d_/.test(name) &&
+    !s22Pattern.test(name) &&
+    !name.endsWith('__z_secret_ciphertext') && // Q2 checks replay in secret-ciphertext.integration.ts
+    !name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') &&
+    name !== 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+);
+
+const laterTax = EXPECTED_MIGRATIONS.filter((name) =>
+  name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax'),
 );
 
 async function applyAll(client: Client, names: readonly string[]) {
@@ -67,6 +76,7 @@ test('slice S22 migrations leave existing rows untouched and start empty', async
     const before = await snapshot(client);
     await applyAll(client, s22Migrations);
     expect(await snapshot(client)).toEqual(before);
+    await applyAll(client, laterTax);
     const counts = await Promise.all(
       [
         'l10n_es_edi_sii_document',

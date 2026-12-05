@@ -1,6 +1,6 @@
 # Website, marketing and events storage map (slice S8)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S8 of the port stack: `link_tracker`, `event`, `mass_mailing`, `survey`, `website`, `event_booth`, `event_crm`,
 `event_product`, `marketing_card` and the small addons that extend them, up to tier 9. It stores data only. It does not
@@ -14,7 +14,7 @@ support or Odoo behavior parity.
   `marketing_card` and the sidecar addons listed below.
 - Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`. Column set, nullability and storage type of every
   ported column come from it.
-- Scope: S8 rows of `05-addon-order.csv` (local workflow notes, not committed). Addons at tier 10 and above are deferred (below).
+- Scope: S8 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built for this slice, so constraint and index names are not compared with a
   real Odoo catalog.
 
@@ -196,7 +196,7 @@ None.
 - Columns that are not stored (computed, related or mixin bookkeeping such as `activity_*`, `message_*`,
   `display_name`) have no column in the capture and are not ported.
 - `create_uid` of `survey_user_input` ("Created by") and `mailing_filter` ("Saved by"): not stored, as in earlier slices
-  (no `create_uid`/`write_uid`). Who owns the row is lost; see `s8/decisions.md`.
+  (no `create_uid`/`write_uid`). Who owns the row is lost; see the S8 entry in the [compatibility ledger](../../../docs/diff/schema-port-stack-s01-s10.md).
 - Trigram index of `event_registration.name`: not ported (no `pg_trgm`, S4 decision 9).
 - `res_users` unique key `(login, website_id)` declared by `website`: not ported. The `website` columns of `res_users`
   are in a sidecar keyed by the user, so the key cannot span `login`.
@@ -204,7 +204,7 @@ None.
 ## Constraints
 
 - 116 new CHECKs: closed selections, `jsonb` object checks on translated columns, and 22 copied from
-  `models.Constraint` (see `s8/overrides.py` (local workflow notes, not committed), `CHECK_SQL`).
+  `models.Constraint` (see the checked-in migration SQL and the corresponding integration test).
 - 12 unique keys copied from `models.Constraint` (`event_registration.barcode`, `link_tracker_code.code`,
   `mailing_subscription (contact_id, list_id)`, three on `survey_survey`, `survey_user_input.access_token`,
   `website_controller_page.name_slugified`, `website_visitor.access_token`, `event_lead_request.event_id`,
@@ -212,4 +212,4 @@ None.
 - No explicit index beyond foreign key indexes.
 - `@api.constrains` rules are not ported.
 
-> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see `docs/DIFF.md` "Port stack: Q4".
+> Q4 update: trigram indexes named in this map are now ported (`t00_base__pg_trgm` and `*__trigram_indexes`); see [the Q4 port-stack entry](../../../docs/diff/schema-port-stack-s11-s24.md).

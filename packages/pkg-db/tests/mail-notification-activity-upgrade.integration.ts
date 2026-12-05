@@ -1,59 +1,10 @@
 import { expect, test } from 'bun:test';
-import { Client } from 'pg';
-import { testDatabaseUrl } from './test-database';
+import type { Client } from 'pg';
+import { migrationSql } from './migration-history';
+import { withHistory } from './modern-test-helpers';
 
-const history = [
-  '20261128063000_init',
-  '20261128070000_foundation',
-  '20261128120000_partner_classification',
-  '20261128130000_snake_case',
-  '20261128140000_base_locale_banking',
-  '20261128150000_base_role_metadata',
-  '20261128160000_units_of_measure',
-  '20261128170000_product_catalog',
-  '20261128180000_base_technical_metadata',
-  '20261128190000_attachments_product_documents',
-  '20261128200000_base_access_rules',
-  '20261128210000_source_mapping_fixes',
-  '20261128220000_base_sequences_product_extensions',
-  '20261128230000_base_actions',
-  '20261128240000_base_cron',
-  '20261128250000_action_cron_mapping_fixes',
-  '20261128260000_base_ui_report_filter_export',
-  '20261128270000_base_embedded_actions_defaults',
-  '20261128280000_base_mail_foundation',
-];
+const cutoff = '20261128280000_base_mail_foundation';
 const migration = '20261128290000_base_mail_notification_activity';
-
-async function migrationSql(name: string) {
-  return Bun.file(new URL(`../prisma/migrations/${name}/migration.sql`, import.meta.url)).text();
-}
-
-async function applyHistory(client: Client, index = 0): Promise<void> {
-  if (index === history.length) return;
-  await client.query(await migrationSql(history[index] ?? ''));
-  await applyHistory(client, index + 1);
-}
-
-async function withSchema(prefix: string, run: (client: Client) => Promise<void>) {
-  const client = new Client({
-    connectionString: testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL),
-  });
-  const schema = `${prefix}_${crypto.randomUUID().replaceAll('-', '')}`;
-  let created = false;
-  await client.connect();
-  try {
-    await client.query(`CREATE SCHEMA "${schema}"`);
-    created = true;
-    await client.query(`SET search_path TO "${schema}", public`);
-    await applyHistory(client);
-    await run(client);
-  } finally {
-    await client.query('ROLLBACK').catch(() => undefined);
-    if (created) await client.query(`DROP SCHEMA "${schema}" CASCADE`);
-    await client.end();
-  }
-}
 
 async function snapshot(client: Client) {
   return (
@@ -108,7 +59,7 @@ async function seedBase(client: Client) {
 }
 
 test('notification/activity migration preserves history and adds separate role identity', async () => {
-  await withSchema('mail_notification_activity_upgrade', async (client) => {
+  await withHistory('mail_notification_activity_upgrade', cutoff, async (client) => {
     await seedBase(client);
     const before = await snapshot(client);
     await client.query(await migrationSql(migration));
@@ -189,7 +140,7 @@ test('notification/activity migration preserves history and adds separate role i
 });
 
 test('notification/activity migration rolls back every new object after a genuine failure', async () => {
-  await withSchema('mail_notification_activity_reject', async (client) => {
+  await withHistory('mail_notification_activity_reject', cutoff, async (client) => {
     await seedBase(client);
     await client.query('CREATE TABLE "MailNotification" (id integer)');
     const before = await snapshot(client);

@@ -18,7 +18,7 @@ const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) =>
 
 // Odoo tables that stay unported: the tax configuration rule is not known, so the tables, the join
 // tables that would point at them, and the deferred tier 10 addon are listed and checked as absent.
-const pascal = (name: string) =>
+const _pascal = (name: string) =>
   name
     .split(/[._]/)
     .filter(Boolean)
@@ -105,7 +105,14 @@ test('tax tables deferred by S4 now exist; move tax columns stay absent', async 
          AND ((table_name = 'AccountMove' AND column_name = 'fiscal_position_id')
            OR (table_name = 'AccountMoveLine' AND column_name IN ('tax_line_id', 'group_tax_id', 'tax_repartition_line_id', 'tax_group_id')))`,
     );
-    expect(columns.rows.map((row: { table_name: string; column_name: string }) => `${row.table_name}.${row.column_name}`).sort()).toEqual([
+    expect(
+      columns.rows
+        .map(
+          (row: { table_name: string; column_name: string }) =>
+            `${row.table_name}.${row.column_name}`,
+        )
+        .sort(),
+    ).toEqual([
       'AccountMove.fiscal_position_id',
       'AccountMoveLine.group_tax_id',
       'AccountMoveLine.tax_group_id',

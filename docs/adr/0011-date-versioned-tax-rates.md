@@ -41,4 +41,4 @@ taxes.
 
 ## DIFF.md entries
 
-- [Rate versions](../DIFF.md#tax-design-adrs-0010-to-0013)
+- [Rate versions](../diff/tax.md#tax-design-adrs-0010-to-0013)

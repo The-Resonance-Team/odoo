@@ -225,7 +225,8 @@ describe('tags', () => {
 });
 
 describe('a reverse-charge tax in a document', () => {
-  test('throws until the document pipeline is ported (#70, PR-B)', () => {
+  // test_random_case_10_reverse_charge (test_taxes_computation.py:496): base 100, taxes 21 and -21.
+  test('gives the original and the reverse entry', () => {
     const line = {
       id: 0,
       priceUnit: 100,
@@ -234,8 +235,12 @@ describe('a reverse-charge tax in a document', () => {
       rate: 1.0,
       taxes: [percent(1, 21, { repartitionLines: REVERSE_CHARGE })],
     };
-    expect(() => computeBaseLinesTaxDetails([line], company('round_per_line'))).toThrow(
-      /reverse-charge.*documents/,
-    );
+    const [result] = computeBaseLinesTaxDetails([line], company('round_per_line'));
+    const { taxDetails } = result!;
+    expect(taxDetails.taxesData.map((d) => [d.baseAmountCurrency, d.taxAmountCurrency])).toEqual([
+      [100, 21],
+      [100, -21],
+    ]);
+    expect(taxDetails.totalIncludedCurrency).toBe(100);
   });
 });

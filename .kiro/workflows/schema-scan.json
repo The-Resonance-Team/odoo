@@ -26,7 +26,7 @@
       "id": "aggregate",
       "type": "agent",
       "agent": "odoo-addon-scanner",
-      "prompt": "Merge ${steps.scan.rows} into one coverage table (one row per addon/model) plus a gap list: unmapped models, unmapped fields, extension-only declarations. Write it to packages/pkg-db/docs/schema-rewrite-report.md only if the task asks; otherwise return it.",
+      "prompt": "Merge ${steps.scan.rows} into one coverage table (one row per addon/model) plus a gap list: unmapped models, unmapped fields, extension-only declarations. Return it to the caller. Write to a task-specified path only when requested; do not recreate the retired report.",
       "output": "report"
     }
   ]

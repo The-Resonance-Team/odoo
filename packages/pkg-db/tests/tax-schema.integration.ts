@@ -74,10 +74,13 @@ test('the previously missing tax tables exist with identity ids and timestamptz'
 test('a closed tax selection is rejected and an open Greek classification is not', async () => {
   await inRolledBackTransaction(async (client) => {
     const state = async (sql: string) => {
+      await client.query('SAVEPOINT sp');
       try {
         await client.query(sql);
+        await client.query('RELEASE SAVEPOINT sp');
         return null;
       } catch (error) {
+        await client.query('ROLLBACK TO SAVEPOINT sp');
         return (error as { code?: string }).code ?? 'error';
       }
     };

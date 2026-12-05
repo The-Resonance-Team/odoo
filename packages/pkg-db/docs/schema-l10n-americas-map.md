@@ -1,6 +1,6 @@
 # Americas localization storage map (slice S23)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S23 is the tenth family of the stack part 2. It ports the deferred tier 10 to 13 schema of 14 Latin American localization addons that slice S10 deferred:
 `l10n_co` and `l10n_latam_invoice_document` (tier 10), `l10n_ar`, `l10n_br`, `l10n_cl`, `l10n_do`, `l10n_ec`, `l10n_pa`, `l10n_pe` and `l10n_uy` (11), `l10n_ar_stock`, `l10n_ar_withholding` and `l10n_ec_sale` (12), `l10n_ar_website_sale` (13).
@@ -13,7 +13,7 @@ tables gain no `l10n_*` column; new tables carry the exact Odoo table name throu
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 14 addons of family s23 in `families.json` (local workflow notes, not committed) (11 deferred tables, 131 report rows).
+- Scope: S23 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the reference profile.
 
 ## New tables (9)
@@ -76,8 +76,8 @@ Column counts exclude the key column. The physical table name is the model name.
 
 ## Not ported
 
-- Tax-blocked tables (Q6): `l10n_ar_afip_reponsibility_type_fiscal_pos_rel` (`l10n_ar`, relation to `account_fiscal_position`, blocked) and `l10n_ar_partner_tax` (`l10n_ar_withholding`, required `tax_id` to `account_tax`, blocked; 6 report rows).
-- Tax-linked columns (Q6, 22 entries): columns the addons add to `account_tax`, `account_tax_group` and `account_fiscal_position`, which are blocked tables. The 20 blocked tables and 77 columns of earlier slices stay untouched.
+- Tax-blocked tables (Q6): `l10n_ar_afip_reponsibility_type_fiscal_pos_rel` (`l10n_ar`, relation to `account_fiscal_position`; later stored by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`)) and `l10n_ar_partner_tax` (`l10n_ar_withholding`, required `tax_id` to `account_tax`; later stored by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); 6 report rows).
+- Tax-linked columns (Q6, 22 entries): columns the addons add to `account_tax`, `account_tax_group` and `account_fiscal_position`, which were omitted at the time of this slice. Earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
   - `account_tax_group.l10n_ar_tribute_afip_code` -> `account.tax.group`
   - `account_tax_group.l10n_ar_vat_afip_code` -> `account.tax.group`
   - `account_tax_group.l10n_ec_type` -> `account.tax.group`

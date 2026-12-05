@@ -1,6 +1,6 @@
 # European localization storage map (slice S22)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S22 is the ninth family of the stack part 2. It ports the deferred tier 10 to 13 schema of 51 European localization addons that slice S10 deferred
 (`l10n_be` to `l10n_si` at tier 10, the Spanish, French, Greek, Italian, Polish and Romanian e-invoice addons at tiers 11 to 13).
@@ -15,7 +15,7 @@ Prisma identifier; sidecars keep the Prisma model name as the physical name; tax
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 51 addons of family s22 in `families.json` (local workflow notes, not committed) (28 deferred tables, 520 report rows).
+- Scope: S22 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the reference profile.
 
 ## New tables (27)
@@ -160,7 +160,7 @@ Column counts exclude the key column. The physical table name is the model name.
 
 - Tax-blocked tables (Q6): `l10n_gr_edi_preferred_classification` (`l10n_gr_edi`) has the required column `fiscal_position_id` to `account_fiscal_position`, which is blocked, so the table is not created (7 report rows).
 - Tax-linked columns (Q6, 20 report rows): 18 columns that the addons add to `account_tax` (the table is blocked) and 2 columns of `res_company` that point at blocked tables
-  (`l10n_it_edi_doi_fiscal_position_id`, `l10n_it_edi_doi_tax_id`). The 20 blocked tables and 77 columns of earlier slices stay untouched.
+  (`l10n_it_edi_doi_fiscal_position_id`, `l10n_it_edi_doi_tax_id`). Earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
   - `res_company.l10n_it_edi_doi_fiscal_position_id` -> `account.fiscal.position`
   - `res_company.l10n_it_edi_doi_tax_id` -> `account.tax`
   - `account_tax.tax_scope` -> `account.tax`

@@ -1,37 +1,11 @@
 import { expect, test } from 'bun:test';
-import { Client } from 'pg';
-import { testDatabaseUrl } from './test-database';
 import { assertMigrationInventory, historyThrough, migrationSql } from './migration-history';
+import { withHistory } from './modern-test-helpers';
 
 const cutoff = '20261128370000_base_stock_package_quant';
 const migration = '20261128380000_base_stock_movement';
 
-async function withSchema(prefix: string, run: (client: Client) => Promise<void>) {
-  const client = new Client({
-    connectionString: testDatabaseUrl(process.env.SCHEMA_TEST_DATABASE_URL),
-  });
-  const schema = `${prefix}_${crypto.randomUUID().replaceAll('-', '')}`;
-  let created = false;
-  await client.connect();
-  try {
-    await client.query(`CREATE SCHEMA "${schema}"`);
-    created = true;
-    await client.query(`SET search_path TO "${schema}", public`);
-    const names = historyThrough(cutoff);
-    const scripts = await Promise.all(names.map((name) => migrationSql(name)));
-    await scripts.reduce(async (prior, sql) => {
-      await prior;
-      await client.query(sql);
-    }, Promise.resolve());
-    await run(client);
-  } finally {
-    await client.query('ROLLBACK').catch(() => undefined);
-    if (created) await client.query(`DROP SCHEMA "${schema}" CASCADE`);
-    await client.end();
-  }
-}
-
-async function snapshot(client: Client) {
+async function snapshot(client: import('pg').Client) {
   return (
     await client.query(`
       SELECT * FROM (
@@ -50,7 +24,7 @@ async function snapshot(client: Client) {
   ).rows;
 }
 
-async function seedBase(client: Client) {
+async function seedBase(client: import('pg').Client) {
   await client.query(`
     INSERT INTO "Partner" (id, name) VALUES (1, 'User'), (2, 'Company');
     INSERT INTO "Currency" (id, code, symbol) VALUES (1, 'USD', '$');
@@ -88,7 +62,7 @@ test('migration helper inventory fails closed on missing or unexpected migration
 });
 
 test('movement migration preserves populated history, links and unresolved references', async () => {
-  await withSchema('movement_upgrade', async (client) => {
+  await withHistory('movement_upgrade', cutoff, async (client) => {
     await seedBase(client);
     const before = await snapshot(client);
     await client.query(await migrationSql(migration));
@@ -160,7 +134,7 @@ test('movement migration preserves populated history, links and unresolved refer
 });
 
 test('movement migration rolls back after a genuine failure', async () => {
-  await withSchema('movement_reject', async (client) => {
+  await withHistory('movement_reject', cutoff, async (client) => {
     await seedBase(client);
     await client.query('CREATE TABLE "StockPicking" (id integer)');
     const before = await snapshot(client);

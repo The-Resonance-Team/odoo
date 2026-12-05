@@ -1,6 +1,6 @@
 # Delivery and repair storage map (slice S16)
 
-> **Update:** the rule `rule:prisma:no-runtime-statutory-config` does not apply to this repository, so the "tax-blocked" tables and columns below are no longer blocked ([ADR 0010](../../../docs/adr/0010-odoo-shaped-tax-storage.md)). They are not yet ported; the text below is the historical record.
+> Later changes to this slice are explained in [storage map status](README.md#storage-map-status).
 
 Slice S16 is the third family of the stack part 2. It ports the 5 addons that slice S6 deferred because their tier is 11 or 12
 (`delivery` at tier 11, then `repair`, `sale_gelato`, `sale_loyalty_delivery` and `stock_delivery` at tier 12). The slice stores data only.
@@ -14,7 +14,7 @@ the physical name; tax-linked tables and columns stay skipped (Q6); credential c
 ## Evidence profile
 
 - Source: `odoo-old` (Odoo 20), read with the Python AST. Live columns: `packages/pkg-db/docs/evidence/odoo20-capture/c2-columns.csv`.
-- Scope: the 5 addons of family s16 in `families.json` (local workflow notes, not committed) (tiers 11 and 12).
+- Scope: S16 slice. The current addon/tier contract is in [`prisma/addons.json`](../prisma/addons.json) and is checked by [`addon-tiers.test.ts`](../tests/addon-tiers.test.ts).
 - Not verified: no reference database was built; constraint names are not compared with a real Odoo catalog; none of these addons is in the
   reference profile.
 
@@ -71,7 +71,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. The 20 blocked tables and 77 columns stay untouched.
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - `loyalty_reward.reward_type` (1 report row, `sale_loyalty_delivery`): the addon only adds the `shipping` value to an existing selection, and the
   existing column is open (no CHECK).
 - Columns of `delivery_carrier` that other addons declare (`website_sale`: `website_id`, `is_published`, `publish_on`, `published_date`,

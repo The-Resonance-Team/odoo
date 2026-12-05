@@ -1,8 +1,8 @@
 # SCHEMA-INVENTORY.md — ticket #5
 
 > The historical full and data-only dumps contain temporary password hashes
-> and an Odoo database secret. They are not sanitized evidence and the
-> snapshot artifacts are not included in the public PR.
+> and an Odoo database secret. They are not sanitized evidence and must not be
+> published in public PRs or shared broadly.
 
 Complete inventory of the **verified temporary Odoo Server 20.0 + PostgreSQL snapshot**, not of the whole
 Odoo product. Every number below was measured from the historical local

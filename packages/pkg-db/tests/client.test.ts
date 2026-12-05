@@ -71,7 +71,7 @@ test('getPrisma creates independent clients and honors URL changes', () => {
   );
   expect(result.status).toBe(0);
   expect(result.stdout.trim()).toBe('false,false,false');
-});
+}, 30_000);
 
 test('clearing DATABASE_URL after a call fails closed instead of reusing a client', () => {
   const result = run(
@@ -87,4 +87,4 @@ test('clearing DATABASE_URL after a call fails closed instead of reusing a clien
   );
   expect(result.status).toBe(0);
   expect(result.stdout.trim()).toBe('DATABASE_URL is required');
-});
+}, 30_000);

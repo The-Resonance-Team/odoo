@@ -76,8 +76,8 @@ Column counts exclude the key column. The physical table name is the model name.
 
 ## Not ported
 
-- Tax-blocked tables (Q6): `l10n_ar_afip_reponsibility_type_fiscal_pos_rel` (`l10n_ar`, relation to `account_fiscal_position`; later stored by the tax-schema follow-up (`t15_account__tax*`)) and `l10n_ar_partner_tax` (`l10n_ar_withholding`, required `tax_id` to `account_tax`; later stored by the tax-schema follow-up (`t15_account__tax*`); 6 report rows).
-- Tax-linked columns (Q6, 22 entries): columns the addons add to `account_tax`, `account_tax_group` and `account_fiscal_position`, which were omitted at the time of this slice. Earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`); see [the current tax map](schema-tax-map.md).
+- Tax-blocked tables (Q6): `l10n_ar_afip_reponsibility_type_fiscal_pos_rel` (`l10n_ar`, relation to `account_fiscal_position`; later stored by the tax-schema follow-up (`t08_account__tax*`)) and `l10n_ar_partner_tax` (`l10n_ar_withholding`, required `tax_id` to `account_tax`; later stored by the tax-schema follow-up (`t08_account__tax*`); 6 report rows).
+- Tax-linked columns (Q6, 22 entries): columns the addons add to `account_tax`, `account_tax_group` and `account_fiscal_position`, which were omitted at the time of this slice. Earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
   - `account_tax_group.l10n_ar_tribute_afip_code` -> `account.tax.group`
   - `account_tax_group.l10n_ar_vat_afip_code` -> `account.tax.group`
   - `account_tax_group.l10n_ec_type` -> `account.tax.group`

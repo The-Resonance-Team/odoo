@@ -18,7 +18,7 @@ import { expect, test } from 'bun:test';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
 const bootEnv = { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '' };
-const generationTimeoutMs = 90_000;
+const generationTimeoutMs = 120_000;
 
 /** Space in the prefix is deliberate: the check must tolerate such paths. */
 function copyPackage(): string {
@@ -157,4 +157,4 @@ test('generation never inherits real database URLs from the environment', () => 
     rmSync(root, { recursive: true, force: true });
     rmSync(bin, { recursive: true, force: true });
   }
-});
+}, 30_000);

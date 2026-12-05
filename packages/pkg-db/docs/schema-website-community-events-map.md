@@ -122,7 +122,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`); see [the current tax map](schema-tax-map.md).
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
 - Report rows already stored by an existing model (8): `event_registration.state`, `utm_campaign_id`, `utm_medium_id`, `utm_source_id` (`event_sale`),
   `gamification_challenge.challenge_category` (`website_slides`, `website_forum`, selection values only), `hr_resume_line.course_type` and `duration` (`hr_skills_slides`).
 - Report rows absent from the live capture (2): `event_event.website_published` (`website_event`) and `slide_slide.website_published` (`website_slides`), both related fields.

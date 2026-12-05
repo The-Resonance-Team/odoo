@@ -6,7 +6,7 @@ accountants edit at runtime, as in Odoo. The team rule
 modelled on a versioned statutory ledger kept in code) does not apply to this
 repository. Tax behavior is defined only by the Odoo 20 source in `odoo-old/`.
 
-The tax owner tables, dependent join tables, and selected addon sidecars are stored through `t15_account__tax` and `t15_account__tax_columns` migrations. Document lines, products,
+The tax owner tables, dependent join tables, and selected addon sidecars are stored through `t08_account__tax` and `t08_account__tax_columns` migrations. Document lines, products,
 reconcile models and fiscal positions reference `account_tax.id`, as in Odoo.
 Default taxes for Vietnam, China, the United Kingdom and the United States come
 from the `l10n_*` CSV and XML data in `odoo-old/` and load as deployment data.
@@ -27,7 +27,7 @@ No legal-reference field is required on a tax.
 
 ## Consequences
 
-The earlier tax-blocked status was a slice-time deferral and has been superseded for the owner tables, dependent joins, and selected addon sidecars now stored by `t15_account__tax` and `t15_account__tax_columns`. This is storage only: import, default-data loading, tax computation, and database-backed document workflows remain separate work. See the [focused tax ledger](../diff/tax.md) and [tax storage map](../../packages/pkg-db/docs/schema-tax-map.md) for current coverage. The rule's absence does not permit generic configuration tables to hold tax data; use the tax tables, not `Action` defaults or embedded-action metadata. Dated rates are a separate decision ([ADR 0011](0011-date-versioned-tax-rates.md)). Rate and chart data shipped with a localization is only as correct as the Odoo data it comes from.
+The earlier tax-blocked status was a slice-time deferral and has been superseded for the owner tables, dependent joins, and selected addon sidecars now stored by `t08_account__tax` and `t08_account__tax_columns`. This is storage only: import, default-data loading, tax computation, and database-backed document workflows remain separate work. See the [focused tax ledger](../diff/tax.md) and [tax storage map](../../packages/pkg-db/docs/schema-tax-map.md) for current coverage. The rule's absence does not permit generic configuration tables to hold tax data; use the tax tables, not `Action` defaults or embedded-action metadata. Dated rates are a separate decision ([ADR 0011](0011-date-versioned-tax-rates.md)). Rate and chart data shipped with a localization is only as correct as the Odoo data it comes from.
 
 ## DIFF.md entries
 

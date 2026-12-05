@@ -96,7 +96,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): nothing new. No table or column of the 16 addons points at `account_tax`, `account_tax_group`, `account_fiscal_position*` or
-  `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_account__tax*`); see [the current tax map](schema-tax-map.md).
+  `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
 - Columns already stored by an existing model (9 report rows): `account_edi_proxy_client_user.proxy_type`, `purchase_order.dest_address_id`,
   `purchase_order_line.qty_received_method`, `stock_rule.action`, `account_analytic_applicability.business_domain` (two addons),
   `account_analytic_line.category` (two addons), `mrp_bom.type`. These addons only extend the selection.

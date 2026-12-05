@@ -1,6 +1,6 @@
 # Schema port stack, slices S1 to S10
 
-> **Slice-history note:** These sections record what each slice included and omitted when it was made. Later slices and follow-ups may supersede those omissions. In particular, tax storage was later added by the `t15_account__tax*` migrations; use [the current tax ledger](tax.md) and [tax storage map](../../packages/pkg-db/docs/schema-tax-map.md) for present status. The historical rows remain for provenance, not as a current inventory.
+> **Slice-history note:** These sections record what each slice included and omitted when it was made. Later slices and follow-ups may supersede those omissions. In particular, tax storage was later added by the `t08_account__tax*` migrations; use [the current tax ledger](tax.md) and [tax storage map](../../packages/pkg-db/docs/schema-tax-map.md) for present status. The historical rows remain for provenance, not as a current inventory.
 
 ## Port stack: slice S1, kernel and platform (migrations `t00_base__*` to `t3_*`)
 
@@ -81,7 +81,7 @@ Covers the 19 S4 addons; 11 of them get a model folder and migration. 69 tables 
 | Area | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
 | New tables | 69 reported missing: 5 analytic, 55 `account`, 3 `account_edi`, 1 `account_edi_proxy_client`, 2 `account_payment`, 2 `account_peppol`, 1 `account_test`. | 52 ported (34 with an `id`, 18 relation tables), plus 24 sidecars. | Implemented and tested (`accounting-analytic-s4.integration.ts`). |
-| Tax-blocked tables | `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` and 6 join tables. | Not created. | Blocked by `rule:prisma:no-runtime-statutory-config`, whose text was not found. Nothing guesses it. At the time of S4, those tables were omitted. They were later stored by the tax-schema follow-up (`t15_account__tax*`); see `tax.md`. |
+| Tax-blocked tables | `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` and 6 join tables. | Not created. | Blocked by `rule:prisma:no-runtime-statutory-config`, whose text was not found. Nothing guesses it. At the time of S4, those tables were omitted. They were later stored by the tax-schema follow-up (`t08_account__tax*`); see `tax.md`. |
 | FK-dependent join tables | `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel`. | Not created. | Each would hold a foreign key to a blocked table. Left with the blocked group. |
 | Columns that point at blocked tables | `account_move.fiscal_position_id`; `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id`, `tax_group_id`. | Not ported. | They arrive with the tax configuration. Moves and lines can be stored without tax links until then, which Odoo does not allow for invoices. |
 | Tier 10 addons | `account_peppol` (2 tables, 22 columns on existing tables), `account_payment_interco` (3 columns). | Deferred. | Migration directory names sort as text, and `t10_` sorts before `t1_`. Waiting for the tier-number decision. Status: deferred, not rejected. |

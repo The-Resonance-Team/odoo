@@ -46,7 +46,7 @@ test('slice S20 migrations are pinned, ordered by tier and start after tier 9', 
   );
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  expect(s20Migrations).toHaveLength(18);
+  expect(s20Migrations).toHaveLength(21);
   expect(s20Migrations.every((name) => s20Pattern.test(name))).toBe(true);
   // Zero-padded tiers keep text order equal to tier order, so every tier 10 name sorts after every tier 9 name.
   expect(positions[0]).toBeGreaterThan(

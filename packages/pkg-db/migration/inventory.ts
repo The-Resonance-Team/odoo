@@ -13,8 +13,8 @@ export const EXPECTED_MIGRATIONS = Object.freeze([
 const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url);
 const LEGACY_COUNT = 38;
 const LEGACY_CHECKSUM = 'b672520c99eba0ca80f1d3fcc1ba7140d71106eba8722431b6ad2b0ee2b868c9';
-const HISTORY_COUNT = 501;
-const HISTORY_CHECKSUM = 'd04474073f876d4ba835ed6c75d0b2ac17cfb14b8a4f05acc30a789bb82c9aa1';
+const HISTORY_COUNT = 504;
+const HISTORY_CHECKSUM = '29c48c65cc540b40a93316bd79b3f2da6af1a66e0c1479a07a567d8bd70a9f8a';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

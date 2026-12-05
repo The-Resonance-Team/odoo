@@ -106,15 +106,15 @@ Column counts include `id` and the audit pair for tables with an `id`, and exclu
 
 ### S4 tax deferrals, later stored by tier 15
 
-The S4 slice omitted these tables while tax storage was deferred. The entries below record that historical scope, not current absence. `t08_account__tax` later added the listed owner and dependent-join tables; `t08_account__tax_columns` added the tax references listed after the table. See the [current tax map](schema-tax-map.md) and [tax ledger](../../../docs/diff/tax.md).
+The S4 slice omitted these tables while tax storage was deferred. The entries below record that historical scope, not current absence. `t15_website_event_booth_sale_exhibitor__account_tax` later added the listed owner and dependent-join tables; `t15_website_event_booth_sale_exhibitor__account_tax_columns` added the tax references listed after the table. See the [current tax map](schema-tax-map.md) and [tax ledger](../../../docs/diff/tax.md).
 
 | Historical S4 omission | Current schema status |
 | --- | --- |
-| Tax owner models: `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` | Stored by `t08_account__tax`. |
-| Tax configuration joins: `account_account_tag_account_tax_repartition_line_rel`, `account_account_tax_default_rel`, `account_fiscal_position_account_tax_rel`, `account_fiscal_position_res_country_state_rel`, `account_tax_alternatives`, `account_tax_filiation_rel` | Stored by `t08_account__tax`. |
-| Tax-dependent joins: `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel` | Stored by `t08_account__tax`. |
+| Tax owner models: `account_tax`, `account_tax_group`, `account_fiscal_position`, `account_fiscal_position_account`, `account_tax_repartition_line` | Stored by `t15_website_event_booth_sale_exhibitor__account_tax`. |
+| Tax configuration joins: `account_account_tag_account_tax_repartition_line_rel`, `account_account_tax_default_rel`, `account_fiscal_position_account_tax_rel`, `account_fiscal_position_res_country_state_rel`, `account_tax_alternatives`, `account_tax_filiation_rel` | Stored by `t15_website_event_booth_sale_exhibitor__account_tax`. |
+| Tax-dependent joins: `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel` | Stored by `t15_website_event_booth_sale_exhibitor__account_tax`. |
 
-S4 also omitted `account_move.fiscal_position_id`, `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id` and `tax_group_id`; `t08_account__tax_columns` now stores these references. The source fields `res_company.account_sale_tax_id`, `account_purchase_tax_id`, `domestic_fiscal_position_id`, `account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id` were absent from the reference capture and remain outside these migrations.
+S4 also omitted `account_move.fiscal_position_id`, `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id` and `tax_group_id`; `t15_website_event_booth_sale_exhibitor__account_tax_columns` now stores these references. The source fields `res_company.account_sale_tax_id`, `account_purchase_tax_id`, `domestic_fiscal_position_id`, `account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id` were absent from the reference capture and remain outside these migrations.
 
 ### Tier-10 deferrals resolved after S4
 

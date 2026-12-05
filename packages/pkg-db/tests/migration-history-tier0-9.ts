@@ -121,8 +121,6 @@ export const MIGRATIONS_TIER_0_TO_9 = [
   't07_sms_twilio__z_secret_ciphertext',
   't08_account__accounting',
   't08_account__odoo_column_names',
-  't08_account__tax',
-  't08_account__tax_columns',
   't08_account__trigram_indexes',
   't08_base_automation__automation_rules',
   't08_crm__crm',

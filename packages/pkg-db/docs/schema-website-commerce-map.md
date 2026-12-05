@@ -109,7 +109,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - Report rows already stored by an existing model (2): `hr_job.description` (`website_hr_recruitment`) and `delivery_carrier.delivery_type`
   (`website_sale_collect`, selection values only).
 - Report rows absent from the live capture (2): `hr_department.display_name` and `hr_job.website_published` (`website_hr_recruitment`).

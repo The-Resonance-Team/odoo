@@ -149,9 +149,9 @@ Column counts exclude the key column. The physical table name is the model name.
 
 ## Not ported
 
-- Tax-blocked tables (Q6), relation tables with an end on a tax table: `account_tax_stock_move_rel` (`l10n_in_ewaybill_stock`), `account_move_line_l10n_ph_original_tax_rel` (`l10n_ph_invoice`) and `sale_order_line_l10n_ph_original_tax_rel` (`l10n_ph_sale`). This slice had no report row; see the later tax-schema follow-up (`t08_account__tax*`) for current storage.
+- Tax-blocked tables (Q6), relation tables with an end on a tax table: `account_tax_stock_move_rel` (`l10n_in_ewaybill_stock`), `account_move_line_l10n_ph_original_tax_rel` (`l10n_ph_invoice`) and `sale_order_line_l10n_ph_original_tax_rel` (`l10n_ph_sale`). This slice had no report row; see the later tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`) for current storage.
 - Tax-dependent table (Q6, family note): `l10n_ph_discount_privilege` (`l10n_ph_invoice`; optional `fiscal_position_id` to `account_fiscal_position`; 7 report rows) and its relation table `l10n_ph_discount_privilege_product_category_rel`. **Update:** both tables are now ported without `fiscal_position_id`; see [the follow-up map](schema-l10n-ph-discount-privilege-map.md).
-- Tax-linked columns (Q6, 17 entries, 17 report rows: duplicates are the same column declared by two addons): columns the addons add to `account_tax` and `l10n_in_ewaybill.fiscal_position_id` (`l10n_in_ewaybill_stock`). Earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
+- Tax-linked columns (Q6, 17 entries, 17 report rows: duplicates are the same column declared by two addons): columns the addons add to `account_tax` and `l10n_in_ewaybill.fiscal_position_id` (`l10n_in_ewaybill_stock`). Earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
   - `l10n_in_ewaybill.fiscal_position_id` -> `account.fiscal.position`
   - `account_tax.ubl_cii_tax_category_code` -> `account.tax`
   - `account_tax.ubl_cii_tax_exemption_reason_code` -> `account.tax`

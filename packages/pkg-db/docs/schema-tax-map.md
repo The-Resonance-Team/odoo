@@ -1,6 +1,6 @@
 # Tax schema coverage
 
-Tax owner tables, dependent join tables, and selected localization sidecars are stored by `t08_account__tax` and `t08_account__tax_columns`. This map records the stored table set and selected constraints; it does not establish tax computation, import, default-data loading, or localization behavior. Further unsupported Prisma mappings are listed in [the README limits section](README.md#schema-that-is-not-ported-as-a-prisma-table).
+Tax owner tables, dependent join tables, and selected localization sidecars are stored by `t15_website_event_booth_sale_exhibitor__account_tax` and `t15_website_event_booth_sale_exhibitor__account_tax_columns`. This map records the stored table set and selected constraints; it does not establish tax computation, import, default-data loading, or localization behavior. Further unsupported Prisma mappings are listed in [the README limits section](README.md#schema-that-is-not-ported-as-a-prisma-table).
 
 The `account` tax models live in `prisma/models/account/tax.prisma` and `tax_sidecars.prisma`. Current tax behavior and parity status are in the [compatibility ledger](../../../docs/diff/tax.md).
 

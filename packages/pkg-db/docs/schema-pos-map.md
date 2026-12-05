@@ -120,7 +120,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. The earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`), including the fiscal position
+  `account_fiscal_position*` or `account_tax_repartition_line`. The earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`), including the fiscal position
   columns of `pos_config`, `pos_order` and `pos_preset` and `account_tax_pos_order_line_rel`.
 - Report rows already stored by an existing model (6): `pos_order.currency_rate` (`pos_sale`), `pos_order.source` and `pos_snooze.type` (`pos_self_order`),
   `pos_printer.printer_type` (`pos_imin`), `barcode_rule.type` (`pos_loyalty`), `pos_payment_method.type` (`pos_online_payment`). The addons only add

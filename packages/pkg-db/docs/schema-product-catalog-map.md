@@ -68,4 +68,4 @@ re-verified here.
 The 89 `product_template`, 14 `product_category`, 13 `uom_uom` and other columns that later addons
 declare on these tables (`account`, `stock`, `point_of_sale`, `website_sale`, localizations) arrive
 with the declaring slice as sidecars. Tax relation tables (`product_taxes_rel`,
-`product_supplier_taxes_rel`) were deferred in S4 and are now stored by `t08_account__tax`; see the [tax map](schema-tax-map.md) and [tax ledger](../../../docs/diff/tax.md).
+`product_supplier_taxes_rel`) were deferred in S4 and are now stored by `t15_website_event_booth_sale_exhibitor__account_tax`; see the [tax map](schema-tax-map.md) and [tax ledger](../../../docs/diff/tax.md).

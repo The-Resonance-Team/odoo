@@ -71,7 +71,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - `loyalty_reward.reward_type` (1 report row, `sale_loyalty_delivery`): the addon only adds the `shipping` value to an existing selection, and the
   existing column is open (no CHECK).
 - Columns of `delivery_carrier` that other addons declare (`website_sale`: `website_id`, `is_published`, `publish_on`, `published_date`,

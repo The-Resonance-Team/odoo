@@ -44,7 +44,7 @@ Column counts exclude the key column. The physical table name is the model name.
 ## Not ported
 
 - Tax-blocked (Q6): none new in this family. No table or column of the family points at `account_tax`, `account_tax_group`,
-  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t08_account__tax*`); see [the current tax map](schema-tax-map.md).
+  `account_fiscal_position*` or `account_tax_repartition_line`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - `res_partner_bank.proxy_type` (`l10n_vn`): the column is already stored by the `account_qr_code_emv` sidecar `PartnerBankAccountAccountQrCodeEmv`; `l10n_vn` only adds the selection values
   `merchant_id`, `payment_service`, `atm_card` and `bank_acc`. The selection is open (no CHECK), so no change is needed.
 - `res_partner.invoice_edi_format` (`l10n_vn_edi_viettel`): a computed, non-stored selection that only gains the value `vn_sinvoice`; the stored backing column is

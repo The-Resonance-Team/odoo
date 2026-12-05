@@ -9,14 +9,7 @@ const addonMigrations = EXPECTED_MIGRATIONS.filter(
   (name) =>
     /^t0\d_/.test(name) &&
     !name.endsWith('__odoo_column_names') &&
-    !name.endsWith('__z_secret_ciphertext') && // Q2 checks replay in secret-ciphertext.integration.ts
-    !name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') &&
-    name !== 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
-);
-const laterTax = EXPECTED_MIGRATIONS.filter(
-  (name) =>
-    name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') ||
-    name === 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+    !name.endsWith('__z_secret_ciphertext'), // Q2 checks replay in secret-ciphertext.integration.ts
 );
 
 const s17Migrations = [
@@ -33,7 +26,16 @@ const s17Migrations = [
 ];
 // Migrations of tier 10 and above that other slices pinned before this one (S14, S15, S16). They are tables this slice's sidecars point at.
 const earlier = EXPECTED_MIGRATIONS.filter(
-  (name) => /^t1\d_/.test(name) && !s17Migrations.includes(name),
+  (name) =>
+    /^t1\d_/.test(name) &&
+    !s17Migrations.includes(name) &&
+    !name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') &&
+    name !== 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+);
+const laterTax = EXPECTED_MIGRATIONS.filter(
+  (name) =>
+    name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') ||
+    name === 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
 );
 
 async function applyAll(client: Client, names: readonly string[]) {

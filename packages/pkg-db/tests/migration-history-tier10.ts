@@ -253,4 +253,5 @@ export const MIGRATIONS_TIER_10_UP = [
   't15_website_event_booth_sale_exhibitor__account_tax', // tax schema
   't15_website_event_booth_sale_exhibitor__account_tax_columns', // tax schema
   't15_website_event_booth_sale_exhibitor__sidecars', // S20
+  't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment', // tax schema drift alignment
 ] as const;

@@ -97,7 +97,10 @@ test('deferred, blocked and FK-dependent tables, and columns that point at the t
        WHERE table_schema = current_schema()
          AND table_name IN ('PosOrder', 'PosPreset') AND column_name = 'fiscal_position_id'`,
     );
-    expect(columns.rows.map((row: { table_name: string }) => row.table_name).sort()).toEqual(['PosOrder', 'PosPreset']);
+    expect(columns.rows.map((row: { table_name: string }) => row.table_name).sort()).toEqual([
+      'PosOrder',
+      'PosPreset',
+    ]);
   });
 });
 

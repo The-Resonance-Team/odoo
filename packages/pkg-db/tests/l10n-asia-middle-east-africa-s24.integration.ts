@@ -71,7 +71,11 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
          AND c.confrelid::regclass::text ~* '^"?account_?(tax|fiscal)'`,
       [names.flatMap((name) => [name, `"${name}"`])],
     );
-    expect(links.rows.map((row: { source: string; target: string }) => `${row.source}->${row.target}`).sort()).toEqual([
+    expect(
+      links.rows
+        .map((row: { source: string; target: string }) => `${row.source}->${row.target}`)
+        .sort(),
+    ).toEqual([
       '"L10nInEwaybillL10nInEwaybillStock"->account_fiscal_position',
       'l10n_ph_discount_privilege->account_fiscal_position',
     ]);

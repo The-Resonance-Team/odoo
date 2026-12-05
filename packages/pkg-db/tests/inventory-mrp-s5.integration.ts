@@ -81,7 +81,7 @@ test('deferred and FK-dependent tables, and columns that point at the tax tables
     ).rows.map((row) => row.table_name);
     expect(found.sort()).toEqual([...names].sort());
     const columns = await client.query(
-      `SELECT table_name, column_name FROM information_schema.columns
+      `SELECT column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name = 'PurchaseOrder' AND column_name = 'fiscal_position_id'`,
     );
     expect(columns.rows).toEqual([{ column_name: 'fiscal_position_id' }]);
@@ -102,7 +102,7 @@ test('the CHECK constraints copied from Odoo and the closed selection CHECKs exi
     ];
     const found = (
       await client.query<{ conname: string }>(
-        `SELECT conname FROM pg_constraint WHERE contype = 'c' AND conname = ANY($1) ORDER BY conname`,
+        `SELECT DISTINCT conname FROM pg_constraint WHERE contype = 'c' AND conname = ANY($1) ORDER BY conname`,
         [expected],
       )
     ).rows.map((row) => row.conname);

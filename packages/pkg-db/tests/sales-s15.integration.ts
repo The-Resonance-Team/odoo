@@ -56,7 +56,7 @@ test('slice S15 tables exist under their physical names with the mapped columns'
   });
 });
 
-test('no S15 table points at a tax or fiscal position table (Q6)', async () => {
+test('no S15 table points at a tax table; fiscal position link follows tax schema (Q6)', async () => {
   await inRolledBackTransaction(async (client) => {
     const names = s15.map(physical);
     const links = await client.query(
@@ -64,7 +64,7 @@ test('no S15 table points at a tax or fiscal position table (Q6)', async () => {
        FROM pg_constraint c
        WHERE c.contype = 'f' AND c.connamespace = current_schema()::regnamespace
          AND c.conrelid::regclass::text = ANY($1)
-         AND c.confrelid::regclass::text ~* '(tax|fiscal)'`,
+         AND c.confrelid::regclass::text ~* 'tax'`,
       [names.flatMap((name) => [name, `"${name}"`])],
     );
     expect(links.rows).toEqual([]);

@@ -75,10 +75,7 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
       links.rows
         .map((row: { source: string; target: string }) => `${row.source}->${row.target}`)
         .sort(),
-    ).toEqual([
-      '"L10nInEwaybillL10nInEwaybillStock"->account_fiscal_position',
-      'l10n_ph_discount_privilege->account_fiscal_position',
-    ]);
+    ).toEqual(['"L10nInEwaybillL10nInEwaybillStock"->account_fiscal_position']);
     const skipped = await client.query<{ table_name: string }>(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema()

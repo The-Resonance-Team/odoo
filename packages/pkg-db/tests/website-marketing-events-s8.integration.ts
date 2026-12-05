@@ -107,7 +107,7 @@ test('the CHECK constraints copied from Odoo and the closed selection CHECKs exi
     ];
     const found = (
       await client.query<{ conname: string }>(
-        `SELECT conname FROM pg_constraint WHERE contype = 'c' AND conname = ANY($1) ORDER BY conname`,
+        `SELECT DISTINCT conname FROM pg_constraint WHERE contype = 'c' AND conname = ANY($1) ORDER BY conname`,
         [expected],
       )
     ).rows.map((row) => row.conname);

@@ -25,10 +25,8 @@ const earlier = EXPECTED_MIGRATIONS.filter(
     name !== 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
 );
 
-const laterTax = EXPECTED_MIGRATIONS.filter(
-  (name) =>
-    name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax') ||
-    name === 't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+const laterTax = EXPECTED_MIGRATIONS.filter((name) =>
+  name.startsWith('t15_website_event_booth_sale_exhibitor__account_tax'),
 );
 
 async function applyAll(client: Client, names: readonly string[]) {

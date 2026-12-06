@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
-import { checkQty, computePrice, computeQuantity, type UnitOfMeasure } from '../index';
+import {
+  checkFactor,
+  checkQty,
+  computePrice,
+  computeQuantity,
+  deriveFactor,
+  hasCommonReference,
+  type UnitOfMeasure,
+} from '../index';
 
 import { ormCases, runOrmCase, type OrmCase } from './oracle-adapter';
 
@@ -59,6 +67,45 @@ describe('zero denominators', () => {
     expect(computeQuantity(zero, 2, unit, { digits: 2 })).toBe(0);
     expect(computeQuantity(unit, 0, zero, { digits: 2 })).toBe(0);
     expect(computePrice(2, unit, zero)).toBe(0);
+  });
+});
+
+describe('_compute_factor', () => {
+  test('a root unit uses its relative factor directly', () => {
+    expect(deriveFactor(1.005)).toBe(1.005);
+  });
+
+  test('a reference multiplies the relative factor', () => {
+    expect(deriveFactor(100, 10)).toBe(1000);
+  });
+
+  test('a zero relative factor fails closed even though the source could multiply', () => {
+    expect(() => deriveFactor(0)).toThrow('float division by zero');
+  });
+
+  test('a non-finite reference factor fails closed', () => {
+    expect(() => deriveFactor(1, Number.NaN)).toThrow('factor is missing');
+  });
+});
+
+describe('_check_factor', () => {
+  test('a reference unit must have relative factor 1', () => {
+    expect(() => checkFactor(1, false)).not.toThrow();
+    expect(() => checkFactor(20, false)).toThrow('Reference unit of measure is missing.');
+  });
+
+  test('a unit with a reference may have any relative factor', () => {
+    expect(() => checkFactor(20, true)).not.toThrow();
+  });
+});
+
+describe('_has_common_reference', () => {
+  test('siblings under one reference share it', () => {
+    expect(hasCommonReference('1/2/3/', '1/2/4/')).toBe(true);
+  });
+
+  test('unrelated hierarchies do not', () => {
+    expect(hasCommonReference('1/2/3/', '5/')).toBe(false);
   });
 });
 

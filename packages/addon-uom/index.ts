@@ -4,11 +4,13 @@ export { floatCompare, floatIsZero, floatRound } from '@odoo/pkg-currency/float-
 
 export type { ConvertOptions, UnitOfMeasure } from './lib/conversion';
 export {
+  checkFactor,
   checkQty,
   compareProductUnit,
   computePrice,
   computeQuantity,
   deriveFactor,
+  hasCommonReference,
   isZeroProductUnit,
   roundProductUnit,
 } from './lib/conversion';

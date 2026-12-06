@@ -73,6 +73,8 @@ export interface CnTaxBundleRow {
   readonly amount: string | null;
   readonly amountType: string;
   readonly typeTaxUse: string;
+  /** `active`; 14 "no invoice" taxes are inactive in the CSV. */
+  readonly active: boolean;
   readonly taxGroupXmlid: string | null;
   readonly childrenTaxXmlids: readonly string[];
   /** Taxes this one replaces (`original_tax_ids`; dest = this tax, src = listed). */

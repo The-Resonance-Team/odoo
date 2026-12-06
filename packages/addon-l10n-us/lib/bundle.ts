@@ -45,8 +45,8 @@ export interface UsTaxGroupBundleRow {
 
 export interface UsFiscalPositionBundleRow {
   readonly xmlid: string;
-  /** Null when the CSV has no sequence (Odoo Integer default). */
-  readonly sequence: number | null;
+  /** Odoo Integer default 0 when the CSV has no sequence. */
+  readonly sequence: number;
   readonly name: UsTranslatedText;
   readonly autoApply: boolean;
   readonly vatRequired: boolean;

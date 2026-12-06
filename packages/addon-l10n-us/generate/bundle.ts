@@ -152,7 +152,8 @@ const taxGroups = groupRows.map((r) => ({
 
 const fiscalPositions = fpRows.map((r) => ({
   xmlid: r['id'],
-  sequence: r['sequence'] ? Number(r['sequence']) : null,
+  // The CSV has no sequence column; Odoo's Integer default is 0.
+  sequence: Number(r['sequence'] ?? '0'),
   name: translated(r['name'] ?? '', ''),
   autoApply: boolOf(r['auto_apply'] ?? '') ?? false,
   vatRequired: boolOf(r['vat_required'] ?? '') ?? false,

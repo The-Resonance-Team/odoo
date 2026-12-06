@@ -45,6 +45,7 @@ export async function resolveCnTaxes(
         row.companyId === ctx.rootId &&
         row.countryId === ctx.cnId &&
         row.sequence === 1 &&
+        (row.active ?? true) === tax.active &&
         (row.includeBaseAmount ?? false) === tax.includeBaseAmount &&
         row.taxGroupId === expectedCnGroupId(tax, maps.groupIdByXmlid);
       if (!equal) throw unsupportedReload(`tax ${tax.xmlid} stored values differ from bundle`);
@@ -78,7 +79,7 @@ export async function resolveCnTaxes(
         countryId: ctx.cnId,
         taxGroupId: groupId,
         includeBaseAmount: tax.includeBaseAmount,
-        active: true,
+        active: tax.active,
       },
       select: { id: true },
     });

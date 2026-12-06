@@ -46,6 +46,27 @@ export async function createRepartitionLines(
     readonly accountTypeByXmlid: ReadonlyMap<string, string>;
   },
 ): Promise<void> {
+  // Odoo creates default repartition lines for a tax whose template has none
+  // (_compute_invoice_repartition_line_ids, account_tax.py:458-473): base and
+  // tax for invoice and refund, factor 100, no tag, no account. Group taxes
+  // are exactly this case.
+  if (tax.repartitionLines.length === 0) {
+    await ctx.tx.accountTaxRepartitionLine.createMany({
+      data: (['invoice', 'refund'] as const).flatMap((documentType) =>
+        (['base', 'tax'] as const).map((repartitionType) => ({
+          taxId,
+          companyId: ctx.rootId,
+          factorPercent: '100',
+          repartitionType,
+          documentType,
+          sequence: 1,
+          useInTaxClosing: false,
+        })),
+      ),
+    });
+    ctx.created.repartitionLines += 4;
+    return;
+  }
   await tax.repartitionLines.reduce(async (prior, line) => {
     await prior;
     let accountId: bigint | null = null;

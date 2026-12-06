@@ -49,7 +49,8 @@ describe('CN loader on disposable PostgreSQL', () => {
       fiscalPositions: 4,
       fiscalPositionTaxes: 59,
       taxes: 62,
-      repartitionLines: 242,
+      // 242 template lines + 4 Odoo default lines for each of the 3 group taxes.
+      repartitionLines: 254,
       filiation: 6,
       alternatives: 48,
       rateVersions: 62,
@@ -138,7 +139,7 @@ describe('CN loader on disposable PostgreSQL', () => {
       fiscalPositions: 4,
       fiscalPositionTaxes: 59,
       taxes: 62,
-      repartitionLines: 242,
+      repartitionLines: 254,
       filiation: 6,
       alternatives: 48,
       rateVersions: 62,

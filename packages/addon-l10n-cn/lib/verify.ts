@@ -57,6 +57,47 @@ export async function verifyExistingTaxChildren(
     orderBy: [{ sequence: 'asc' }, { id: 'asc' }],
     include: { tags: { select: { accountAccountTagId: true } } },
   });
+  // A tax with no template lines gets Odoo's four default lines
+  // (account_tax.py:458-473): base/tax for invoice and refund, factor 100,
+  // no tag, no account, use_in_tax_closing False.
+  if (tax.repartitionLines.length === 0) {
+    const shape = lines.map((l) => [
+      l.repartitionType,
+      l.documentType,
+      l.factorPercent,
+      l.useInTaxClosing,
+      l.accountId,
+      l.tags.length,
+    ]);
+    const expectedShape = (['invoice', 'refund'] as const).flatMap((documentType) =>
+      (['base', 'tax'] as const).map((repartitionType) => [
+        repartitionType,
+        documentType,
+        String(100),
+        false,
+        null,
+        0,
+      ]),
+    );
+    const equal =
+      lines.length === 4 &&
+      shape.every((row, i) => {
+        const exp = expectedShape[i]!;
+        return (
+          row[0] === exp[0] &&
+          row[1] === exp[1] &&
+          decEqual(row[2], '100') &&
+          row[3] === exp[3] &&
+          row[4] === exp[4] &&
+          row[5] === exp[5]
+        );
+      });
+    if (!equal) {
+      throw unsupportedReload(`tax ${tax.xmlid} default repartition lines differ from Odoo's`);
+    }
+    ctx.existing.repartitionLines += lines.length;
+    return;
+  }
   if (lines.length !== tax.repartitionLines.length) {
     throw unsupportedReload(`tax ${tax.xmlid} repartition line count differs from bundle`);
   }

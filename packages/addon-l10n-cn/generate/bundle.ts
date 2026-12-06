@@ -143,6 +143,8 @@ const taxes = taxXmlids.map((xmlid) => {
     amount: isGroup ? null : (top['amount'] ?? null),
     amountType: top['amount_type'] ?? '',
     typeTaxUse: top['type_tax_use'] ?? '',
+    // The CN CSV marks 14 "no invoice" taxes inactive; empty means the Odoo default true.
+    active: boolOf(top['active'] ?? '') ?? true,
     taxGroupXmlid: top['tax_group_id'] || null,
     childrenTaxXmlids: splitList(top['children_tax_ids'] ?? '', ','),
     originalTaxXmlids: splitList(top['original_tax_ids'] ?? '', ','),

@@ -114,7 +114,7 @@ The S4 slice omitted these tables while tax storage was deferred. The entries be
 | Tax configuration joins: `account_account_tag_account_tax_repartition_line_rel`, `account_account_tax_default_rel`, `account_fiscal_position_account_tax_rel`, `account_fiscal_position_res_country_state_rel`, `account_tax_alternatives`, `account_tax_filiation_rel` | Stored by `t15_website_event_booth_sale_exhibitor__account_tax`. |
 | Tax-dependent joins: `account_move_line_account_tax_rel`, `account_reconcile_model_line_account_tax_rel`, `product_taxes_rel`, `product_supplier_taxes_rel` | Stored by `t15_website_event_booth_sale_exhibitor__account_tax`. |
 
-S4 also omitted `account_move.fiscal_position_id`, `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id` and `tax_group_id`; `t15_website_event_booth_sale_exhibitor__account_tax_columns` now stores these references. The source fields `res_company.account_sale_tax_id`, `account_purchase_tax_id`, `domestic_fiscal_position_id`, `account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id` were absent from the reference capture and remain outside these migrations.
+S4 also omitted `account_move.fiscal_position_id`, `account_move_line.tax_line_id`, `group_tax_id`, `tax_repartition_line_id` and `tax_group_id`; `t15_website_event_booth_sale_exhibitor__account_tax_columns` now stores these references. The source fields `res_company.account_sale_tax_id` and `account_purchase_tax_id` were absent from the reference capture; they are now stored by `t15_website_event_booth_sale_exhibitor__account_tax_company_defaults` on `CompanyAccount`. The remaining fields `domestic_fiscal_position_id`, `account_purchase_receipt_fiscal_position_id` and `res_partner.property_account_position_id` remain outside these migrations.
 
 ### Tier-10 deferrals resolved after S4
 
@@ -122,7 +122,7 @@ S4 deferred `account_peppol` and `account_payment_interco` because unpadded tier
 
 ### Other columns not ported or stored under another name
 
-- `res_company` (15), `res_partner` (2), `res_partner_bank` (1): declared by `account` but absent from the live capture.
+- `res_company` (15), `res_partner` (2), `res_partner_bank` (1): declared by `account` but absent from the live capture. Of the 15, the eight chart-template default account/tax columns (`account_sale_tax_id`, `account_purchase_tax_id`, `income_account_id`, `expense_account_id`, `receivable_account_id`, `payable_account_id`, `account_stock_valuation_id`, `account_stock_journal_id`) are now stored on `CompanyAccount` by `t08_account__company_default_accounts` and `t15_website_event_booth_sale_exhibitor__account_tax_company_defaults`; the unenumerated remainder of the 15 is not claimed stored.
 - `account_journal.alias_name`: not a stored column.
 - `res_partner_bank.allow_out_payment`: already stored as `PartnerBankAccount.allow_outgoing_payment`.
 - `account_report.filter_hide_0_lines` is stored under its Odoo name (S11 restored it; S4 had stored `filter_hide0_lines` because the naming guard required it).

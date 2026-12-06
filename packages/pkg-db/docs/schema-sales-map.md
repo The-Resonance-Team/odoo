@@ -81,7 +81,7 @@ Column counts exclude the key column. The physical table name is the model name.
 | `project_task` | `ProjectTaskSaleProject` | sale_project (13) | 2 |
 | `purchase_order_line` | `PurchaseOrderLineSalePurchase` | sale_purchase (11) | 1 |
 | `res_company` | `CompanyPartnership` | partnership (11) | 1 |
-| `res_company` | `CompanySale` | sale (10) | 11 |
+| `res_company` | `CompanySale` | sale (10) | 13 |
 | `res_company` | `CompanySaleStock` | sale_stock (11) | 3 |
 | `res_partner` | `PartnerPartnership` | partnership (11) | 1 |
 | `res_partner` | `PartnerSale` | sale (10) | 3 |

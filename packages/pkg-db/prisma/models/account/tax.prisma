@@ -58,6 +58,9 @@ model AccountTax {
   updatedAt                      DateTime? @map("updated_at") @db.Timestamptz(6)
 
   repartitionLines               AccountTaxRepartitionLine[]
+  rateVersions                   AccountTaxRateVersion[]
+  companyAccountPurchaseTaxes    CompanyAccount[]        @relation("CompanyAccount_accountPurchaseTaxId")
+  companyAccountSaleTaxes        CompanyAccount[]        @relation("CompanyAccount_accountSaleTaxId")
   alternativeSources             AccountTaxAlternative[] @relation("AccountTaxAlternativeSrc")
   alternativeDestinations        AccountTaxAlternative[] @relation("AccountTaxAlternativeDest")
   filiationParents               AccountTaxFiliation[]   @relation("AccountTaxFiliationParent")
@@ -122,6 +125,33 @@ model AccountTax {
   @@index([cashBasisTransitionAccountId])
   @@index([typeTaxUse])
   @@map("account_tax")
+}
+
+// Date-versioned tax rate (ADR 0011, storage slice). A version carries only the
+// calculation type and amount; formula, accounts, repartition lines and tags
+// stay on the shared tax. Periods are inclusive dates, NULL is unbounded, and
+// versions are backfilled from the tax's present values by the migration.
+// Non-overlap per tax is the temporal UNIQUE (... WITHOUT OVERLAPS)
+// constraint in the migration SQL (Prisma cannot declare it; CHECKs are
+// likewise migration-only, ADR 0005).
+model AccountTaxRateVersion {
+  id              BigInt    @id @default(autoincrement())
+  taxId           BigInt    @map("tax_id")
+  tax             AccountTax @relation(fields: [taxId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "account_tax_rate_version_tax_id_fkey")
+  amountType      String    @map("amount_type")
+  amount          Decimal   @db.Decimal
+  effectiveFrom   DateTime? @db.Date @map("effective_from")
+  effectiveTo     DateTime? @db.Date @map("effective_to")
+  // GENERATED ALWAYS AS (...) STORED in the migration SQL. Prisma cannot
+  // declare generated columns or WITHOUT OVERLAPS (ADR 0011), so this
+  // Unsupported field with dbgenerated only mirrors the stored expression
+  // for the drift gate; the column is never read or written through Prisma.
+  period            Unsupported("daterange")? @default(dbgenerated("daterange(COALESCE(effective_from, '-infinity'::date), COALESCE(effective_to, 'infinity'::date), '[]'::text)")) @map("period")
+  createdAt       DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@index([taxId])
+  @@map("account_tax_rate_version")
 }
 
 // `account.tax.repartition.line` (table `account_tax_repartition_line`).

@@ -24,6 +24,7 @@ const s4Migrations = [
   't09_account_test__assert_test',
   't09_product_email_template__template_sidecar',
   't09_snailmail_account__invoice_sending',
+  't08_account__company_default_accounts',
 ];
 
 // Later slices depend on S4 tables, so they replay after it and are left out of this test.
@@ -33,6 +34,7 @@ const s5Migrations = [
   't09_mrp__manufacturing',
   't09_product_expiry__expiry_sidecars',
   't09_purchase__purchasing',
+  't09_purchase__purchasing_company_accrual_accounts',
   't09_stock_account__valuation_sidecars',
   't09_stock_maintenance__maintenance_sidecars',
   't09_stock_sms__sms_sidecars',

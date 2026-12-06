@@ -33,6 +33,7 @@ const s15Migrations = [
   't13_sale_expense_margin__expense_margin_sidecars',
   't13_sale_project__project_sidecars',
   't14_crm_sale_project__crm_project_sidecars',
+  't10_sale__sales_orders_company_accrual_accounts',
 ];
 // Migrations of tier 10 and above that other slices pinned before this one (S14). They are tables this slice's sidecars point at.
 const laterSlices =
@@ -76,7 +77,7 @@ test('slice S15 migrations are pinned, ordered by tier and start after tier 9', 
   );
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  expect(s15Migrations).toHaveLength(20);
+  expect(s15Migrations).toHaveLength(21);
   expect(s15Migrations.every((name) => /^t1[0-4]_/.test(name))).toBe(true);
   // Zero-padded tiers keep text order equal to tier order, so every tier 10 name sorts after every tier 9 name.
   expect(positions[0]).toBeGreaterThan(

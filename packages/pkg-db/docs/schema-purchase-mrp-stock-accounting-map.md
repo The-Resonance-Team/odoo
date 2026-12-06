@@ -100,7 +100,7 @@ Column counts exclude the key column. The physical table name is the model name.
 - Columns already stored by an existing model (9 report rows): `account_edi_proxy_client_user.proxy_type`, `purchase_order.dest_address_id`,
   `purchase_order_line.qty_received_method`, `stock_rule.action`, `account_analytic_applicability.business_domain` (two addons),
   `account_analytic_line.category` (two addons), `mrp_bom.type`. These addons only extend the selection.
-- Not in the live capture: `res_company.stock_account_production_cost_id` (`mrp_account`).
+- `res_company.stock_account_production_cost_id` (`mrp_account`) was not in the live capture; it is now stored on the new `CompanyMrpAccount` sidecar by `t10_mrp_account__company_production_cost`. `CompanyPurchase` (created by `t09_purchase__purchasing`) likewise gained `account_bills_to_receive_id` and `account_billed_not_received_id` in `t09_purchase__purchasing_company_accrual_accounts`.
 - Columns of `account_peppol_response` declared by `l10n_fr_pdp` (7, `pdp_*`): owned by a later family (l10n-europe, tier 11).
 
 ## Constraints

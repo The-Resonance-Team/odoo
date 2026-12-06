@@ -67,12 +67,54 @@ export class TaxDocumentComputeService {
                 'unsupported_document_type',
                 `unsupported document kind: ${String((request as { documentKind?: unknown }).documentKind)}`,
               );
+    const options = await this.documentOptions(read.companyId, read.currencyId);
     const taxIds = uniqueIds(read.taxIds);
     const mapped = await this.mapThroughFiscalPosition(taxIds, read.fiscalPositionId);
     return {
       documentDate: read.documentDate,
       companyId: read.companyId,
-      taxes: await this.materializeTaxes(mapped, read.documentDate, read.companyId),
+      currencyId: read.currencyId,
+      isRefund: read.isRefund,
+      documentTaxMode: read.documentTaxMode,
+      roundingMethod: options.roundingMethod,
+      precisionRounding: options.precisionRounding,
+      taxes: await this.materializeTaxes(mapped, read.documentDate, options.priceInclude),
+    };
+  }
+
+  /** Company rounding and price include, plus the document currency rounding. */
+  private async documentOptions(
+    companyId: bigint | null,
+    currencyId: bigint | null,
+  ): Promise<{
+    priceInclude: TaxMode;
+    roundingMethod: 'round_per_line' | 'round_globally';
+    precisionRounding: number;
+  }> {
+    const companyAccount =
+      companyId === null
+        ? null
+        : await this.prisma.client.companyAccount.findUnique({
+            where: { companyId },
+            select: { accountPriceInclude: true, taxCalculationRoundingMethod: true },
+          });
+    const currency =
+      currencyId === null
+        ? null
+        : await this.prisma.client.currency.findUnique({
+            where: { id: currencyId },
+            select: { rounding: true },
+          });
+    return {
+      priceInclude: (companyAccount?.accountPriceInclude ?? 'tax_excluded') as TaxMode,
+      roundingMethod:
+        companyAccount?.taxCalculationRoundingMethod === 'round_globally'
+          ? 'round_globally'
+          : 'round_per_line',
+      precisionRounding:
+        currency?.rounding === null || currency?.rounding === undefined
+          ? 0.01
+          : Number(currency.rounding),
     };
   }
 
@@ -142,16 +184,8 @@ export class TaxDocumentComputeService {
   async materializeTaxes(
     taxIds: readonly bigint[],
     documentDate: string,
-    companyId: bigint | null,
+    companyPriceInclude: TaxMode,
   ): Promise<(TaxInput | GroupTaxInput)[]> {
-    const companyAccount =
-      companyId === null
-        ? null
-        : await this.prisma.client.companyAccount.findUnique({
-            where: { companyId },
-            select: { accountPriceInclude: true },
-          });
-    const companyPriceInclude = (companyAccount?.accountPriceInclude ?? 'tax_excluded') as TaxMode;
     const materialized = await taxIds.reduce<Promise<MaterializedOne[]>>(async (prior, taxId) => {
       const done = await prior;
       done.push(await this.materializeOneTax(taxId, documentDate, companyPriceInclude, new Set()));

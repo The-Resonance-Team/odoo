@@ -4,6 +4,7 @@ import type { PrismaService } from '@odoo/pkg-db';
 import { TaxRateVersionError } from '@odoo/pkg-tax/rate-version';
 
 import { TaxDocumentComputeService } from './tax-document-compute.service';
+import { taxRow, utc, version } from './tax-document-compute.test-fixtures';
 
 /**
  * No-database unit seam: the service reads through Prisma and delegates the
@@ -17,6 +18,7 @@ interface StubRows {
   accountTax?: Map<bigint, Record<string, unknown>>;
   filiation?: readonly { childTax: bigint }[];
   companyAccount?: Record<string, unknown> | null;
+  currency?: Record<string, unknown> | null;
   accountMove?: Record<string, unknown> | null;
   positionTaxes?: readonly Record<string, unknown>[];
   restrictions?: readonly Record<string, unknown>[];
@@ -43,6 +45,12 @@ function serviceWithStub(rows: StubRows): { service: TaxDocumentComputeService; 
         return rows.companyAccount ?? null;
       },
     },
+    currency: {
+      findUnique: async () => {
+        calls.push('currency');
+        return rows.currency ?? null;
+      },
+    },
     accountMove: {
       findUnique: async () => {
         calls.push('accountMove');
@@ -62,98 +70,6 @@ function serviceWithStub(rows: StubRows): { service: TaxDocumentComputeService; 
   };
 }
 
-const utc = (year: number, month: number, day: number): Date =>
-  new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));
-
-const taxGroup = {
-  id: 1n,
-  name: { en_US: 'VAT' },
-  sequence: 10,
-  companyId: 1n,
-  countryId: 1n,
-  precedingSubtotal: null,
-  posReceiptLabel: null,
-};
-
-function taxRow(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-  return {
-    id: 100n,
-    name: { en_US: 'VAT 10' },
-    typeTaxUse: 'sale',
-    taxScope: null,
-    amountType: 'percent',
-    isDomestic: true,
-    active: true,
-    companyId: 1n,
-    sequence: 1,
-    amount: '10',
-    description: null,
-    invoiceLabel: null,
-    priceIncludeOverride: null,
-    includeBaseAmount: false,
-    isBaseAffected: true,
-    analytic: false,
-    taxGroupId: 1n,
-    taxGroup,
-    taxExigibility: 'on_invoice',
-    cashBasisTransitionAccountId: null,
-    countryId: 1n,
-    invoiceLegalNotes: null,
-    pythonFormula: null,
-    repartitionLines: [
-      {
-        id: 11n,
-        factorPercent: '100',
-        repartitionType: 'base',
-        documentType: 'invoice',
-        accountId: null,
-        taxId: 100n,
-        companyId: 1n,
-        sequence: 1,
-        useInTaxClosing: false,
-        tags: [],
-      },
-      {
-        id: 12n,
-        factorPercent: '100',
-        repartitionType: 'tax',
-        documentType: 'invoice',
-        accountId: 900n,
-        taxId: 100n,
-        companyId: 1n,
-        sequence: 1,
-        useInTaxClosing: true,
-        tags: [{ accountAccountTagId: 5n }],
-      },
-    ],
-    rateVersions: [
-      {
-        id: 21n,
-        taxId: 100n,
-        amountType: 'percent',
-        amount: '10',
-        effectiveFrom: null,
-        effectiveTo: null,
-      },
-    ],
-    ...overrides,
-  };
-}
-
-const version = (
-  amount: string,
-  amountType: string,
-  from: Date | null = null,
-  to: Date | null = null,
-): Record<string, unknown> => ({
-  id: 21n,
-  taxId: 100n,
-  amountType,
-  amount,
-  effectiveFrom: from,
-  effectiveTo: to,
-});
-
 describe('TaxDocumentComputeService.materializeTaxes', () => {
   test('a leaf tax takes the amount of the version in effect and keeps the shared config', async () => {
     const { service } = serviceWithStub({
@@ -167,7 +83,7 @@ describe('TaxDocumentComputeService.materializeTaxes', () => {
       ]),
       companyAccount: { accountPriceInclude: 'tax_excluded' },
     });
-    const taxes = await service.materializeTaxes([100n], '2026-08-15', 1n);
+    const taxes = await service.materializeTaxes([100n], '2026-08-15', 'tax_excluded');
     expect(taxes).toHaveLength(1);
     const tax = taxes[0]!;
     if (tax.amountType === 'group') throw new Error('expected a leaf');
@@ -192,7 +108,7 @@ describe('TaxDocumentComputeService.materializeTaxes', () => {
     });
     let caught: unknown;
     try {
-      await service.materializeTaxes([100n], '2026-06-30', 1n);
+      await service.materializeTaxes([100n], '2026-06-30', 'tax_excluded');
     } catch (error) {
       caught = error;
     }
@@ -209,7 +125,7 @@ describe('TaxDocumentComputeService.materializeTaxes', () => {
       filiation: [{ childTax: 200n }],
       companyAccount: null,
     });
-    const taxes = await service.materializeTaxes([100n], '2026-08-15', 1n);
+    const taxes = await service.materializeTaxes([100n], '2026-08-15', 'tax_excluded');
     const group = taxes[0]!;
     expect(group.amountType).toBe('group');
     if (group.amountType !== 'group') throw new Error('expected a group');
@@ -226,15 +142,15 @@ describe('TaxDocumentComputeService.materializeTaxes', () => {
       filiation: [{ childTax: 200n }],
       companyAccount: null,
     });
-    const taxes = await service.materializeTaxes([100n], '2026-08-15', 1n);
+    const taxes = await service.materializeTaxes([100n], '2026-08-15', 'tax_excluded');
     expect(taxes[0]!.amountType).toBe('group');
   });
 
   test('a missing tax fails closed', async () => {
     const { service } = serviceWithStub({ accountTax: new Map(), companyAccount: null });
-    await expect(service.materializeTaxes([999n], '2026-08-15', 1n)).rejects.toMatchObject({
-      code: 'tax_not_found',
-    });
+    await expect(
+      service.materializeTaxes([999n], '2026-08-15', 'tax_excluded'),
+    ).rejects.toMatchObject({ code: 'tax_not_found' });
   });
 });
 
@@ -243,18 +159,24 @@ describe('TaxDocumentComputeService.materializeDocument', () => {
     const { service, calls } = serviceWithStub({
       accountMove: {
         companyId: 1n,
+        currencyId: 7n,
         moveType: 'out_invoice',
         state: 'draft',
         date: utc(2026, 1, 10),
         invoiceDate: utc(2026, 2, 2),
         taxableSupplyDate: null,
+        documentTaxMode: 'tax_included',
         fiscalPositionId: 10n,
         accountMoveLines: [{ taxes: [{ accountTaxId: 100n }] }],
       },
       positionTaxes: [{ tax: { id: 200n, alternativeDestinations: [{ srcTaxId: 100n }] } }],
       restrictions: [{ accountTaxId: 100n, accountFiscalPositionId: 10n }],
       accountTax: new Map([[200n, taxRow({ id: 200n, rateVersions: [version('7', 'percent')] })]]),
-      companyAccount: { accountPriceInclude: 'tax_excluded' },
+      companyAccount: {
+        accountPriceInclude: 'tax_included',
+        taxCalculationRoundingMethod: 'round_globally',
+      },
+      currency: { rounding: '0.001' },
     });
     const result = await service.materializeDocument({
       documentKind: 'account_move',
@@ -262,6 +184,11 @@ describe('TaxDocumentComputeService.materializeDocument', () => {
     });
     expect(result.documentDate).toBe('2026-02-02');
     expect(result.companyId).toBe(1n);
+    expect(result.currencyId).toBe(7n);
+    expect(result.isRefund).toBe(false);
+    expect(result.documentTaxMode).toBe('tax_included');
+    expect(result.roundingMethod).toBe('round_globally');
+    expect(result.precisionRounding).toBe(0.001);
     expect(result.taxes).toHaveLength(1);
     const first = result.taxes[0]!;
     expect(first.id).toBe(200);

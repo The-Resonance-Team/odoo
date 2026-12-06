@@ -8,9 +8,16 @@ import { fail } from './tax-document-compute.errors';
 export interface DocumentRead {
   readonly documentDate: string;
   readonly companyId: bigint | null;
+  readonly currencyId: bigint | null;
+  readonly isRefund: boolean;
+  readonly documentTaxMode: 'tax_included' | 'tax_excluded' | null;
   /** Line taxes in document order, duplicates kept for the caller to dedupe. */
   readonly taxIds: readonly bigint[];
   readonly fiscalPositionId: bigint | null;
+}
+
+export function taxModeOf(value: string | null): 'tax_included' | 'tax_excluded' | null {
+  return value === 'tax_included' || value === 'tax_excluded' ? value : null;
 }
 
 export function uniqueIds(ids: readonly bigint[]): bigint[] {
@@ -26,11 +33,13 @@ export async function readAccountMove(
     where: { id: moveId },
     select: {
       companyId: true,
+      currencyId: true,
       moveType: true,
       state: true,
       date: true,
       invoiceDate: true,
       taxableSupplyDate: true,
+      documentTaxMode: true,
       fiscalPositionId: true,
       accountMoveLines: {
         orderBy: { id: 'asc' },
@@ -52,6 +61,9 @@ export async function readAccountMove(
       today,
     ),
     companyId: move.companyId,
+    currencyId: move.currencyId,
+    isRefund: move.moveType === 'out_refund' || move.moveType === 'in_refund',
+    documentTaxMode: taxModeOf(move.documentTaxMode),
     taxIds: move.accountMoveLines.flatMap((line) => line.taxes.map((t) => t.accountTaxId)),
     fiscalPositionId: move.fiscalPositionId,
   };
@@ -66,6 +78,8 @@ export async function readSaleOrder(
     where: { id: orderId },
     select: {
       companyId: true,
+      currencyId: true,
+      documentTaxMode: true,
       dateOrder: true,
       fiscalPositionId: true,
       partner: { select: { timezone: true } },
@@ -86,6 +100,9 @@ export async function readSaleOrder(
       today,
     ),
     companyId: order.companyId,
+    currencyId: order.currencyId,
+    isRefund: false,
+    documentTaxMode: taxModeOf(order.documentTaxMode),
     taxIds: order.saleOrderLines.flatMap((line) => line.taxes.map((t) => t.accountTaxId)),
     fiscalPositionId: order.fiscalPositionId,
   };
@@ -100,6 +117,8 @@ export async function readPurchaseOrder(
     where: { id: orderId },
     select: {
       companyId: true,
+      currencyId: true,
+      documentTaxMode: true,
       dateOrder: true,
       fiscalPositionId: true,
       partner: { select: { timezone: true } },
@@ -120,6 +139,9 @@ export async function readPurchaseOrder(
       today,
     ),
     companyId: order.companyId,
+    currencyId: order.currencyId,
+    isRefund: false,
+    documentTaxMode: taxModeOf(order.documentTaxMode),
     taxIds: order.purchaseOrderLines.flatMap((line) => line.taxes.map((t) => t.accountTaxId)),
     fiscalPositionId: order.fiscalPositionId,
   };

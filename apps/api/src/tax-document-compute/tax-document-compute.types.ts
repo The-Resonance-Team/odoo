@@ -20,6 +20,15 @@ export interface MaterializedTaxes {
   readonly documentDate: string;
   /** Null when the document has no company (account_move.company_id is nullable). */
   readonly companyId: bigint | null;
+  readonly currencyId: bigint | null;
+  /** `is_refund` for computeAll: out_refund / in_refund moves; false for orders. */
+  readonly isRefund: boolean;
+  /** `document_tax_mode`; null when the document has none. */
+  readonly documentTaxMode: 'tax_included' | 'tax_excluded' | null;
+  /** The company's `tax_calculation_rounding_method` (Odoo default round_per_line). */
+  readonly roundingMethod: 'round_per_line' | 'round_globally';
+  /** `res.currency.rounding` of the document currency (Odoo default 0.01). */
+  readonly precisionRounding: number;
   /** Materialized taxes in document order, duplicates removed. */
   readonly taxes: readonly (TaxInput | GroupTaxInput)[];
 }

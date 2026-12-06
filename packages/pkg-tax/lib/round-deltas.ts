@@ -94,7 +94,7 @@ export function roundTaxDetailsTaxAmounts(
       // Base amount.
       const rawTotalBaseAmount = amount('target', 'baseAmount');
       let deltaTotalBaseAmount: number;
-      if (mode === 'mixed' && priceInclude) {
+      if ((mode === 'mixed' && priceInclude) || mode === 'included') {
         const rawTotalAmount = rawTotalBaseAmount + rawTotalTaxAmount;
         const roundedRawTotalAmount = roundWith(deltaCurrency, rawTotalAmount);
         const totalAmount = amount('', 'baseAmount') + totalTaxAmount + deltaTotalTaxAmount;

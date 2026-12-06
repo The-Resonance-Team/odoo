@@ -14,6 +14,7 @@
 import { floatRound } from '@odoo/pkg-currency/float-round';
 
 import { isPriceIncluded } from './is-price-included';
+import { optionLineFilter } from './tax-option-effects';
 import { FormulaEvaluationError } from './formula/errors';
 import { prepareFormulas } from './formula-pass';
 import { batchTaxes, flattenTaxesAndSort } from './flatten-and-batch';
@@ -48,10 +49,13 @@ export function getTaxDetails(input: ComputeAllInput): TaxDetails {
   const specialMode: SpecialMode = input.specialMode ?? false;
   const documentTaxMode = input.documentTaxMode;
   const excluded = new Set(input.excludedTaxIds ?? []);
+  const optionFilter = optionLineFilter(input.enabledOptions ?? [], {
+    calculateWithholdingTaxes: input.calculateWithholdingTaxes,
+  });
   const roundPerLine = input.roundingMethod === 'round_per_line';
 
   const { sorted, groupPerTax } = flattenTaxesAndSort(input.taxes);
-  const sortedTaxes = sorted.filter((tax) => !excluded.has(tax.id));
+  const sortedTaxes = sorted.filter((tax) => !excluded.has(tax.id) && optionFilter(tax));
   const batchPerTax = batchTaxes(sortedTaxes, specialMode, input);
 
   const taxesData = new Map<number, WorkingTax>();

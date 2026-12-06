@@ -104,6 +104,20 @@ export type {
   TaxRepGroupingKey,
 };
 export {
+  TAX_OPTION_CATALOG,
+  TaxOptionError,
+  optionsForCountry,
+  validateOptionSet,
+} from './lib/tax-options';
+export type {
+  TaxOptionDefinition,
+  TaxOptionErrorCode,
+  TaxOptionId,
+  TaxOptionSeam,
+} from './lib/tax-options';
+export { hooksForOptions, optionLineFilter } from './lib/tax-option-effects';
+export type { TaxOptionContext } from './lib/tax-option-effects';
+export {
   addAccountingDataInBaseLinesTaxDetails,
   aggregateBaseLines,
   aggregateBaseLineTaxDetails,

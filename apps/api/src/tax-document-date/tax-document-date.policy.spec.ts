@@ -184,6 +184,29 @@ describe('resolveDocumentDate — sale.order / purchase.order', () => {
   }
 });
 
+describe('resolveDocumentDate — pos_order', () => {
+  test('uses the date_order day in the partner timezone', () => {
+    expect(
+      resolveDocumentDate(
+        {
+          kind: 'pos_order',
+          dateOrder: new Date('2026-06-30T18:00:00.000Z'),
+          partnerTimezone: 'Asia/Ho_Chi_Minh',
+        },
+        TODAY,
+      ),
+    ).toBe('2026-07-01');
+  });
+
+  test('a null date_order fails closed instead of inventing a day', () => {
+    expectErrorCode(
+      () =>
+        resolveDocumentDate({ kind: 'pos_order', dateOrder: null, partnerTimezone: null }, TODAY),
+      'invalid_date',
+    );
+  });
+});
+
 describe('resolveDocumentDate — input validation', () => {
   test('an unknown document kind is rejected', () => {
     expectErrorCode(

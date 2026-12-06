@@ -37,4 +37,16 @@ export interface OrderDocumentInput {
   readonly partnerTimezone: string | null;
 }
 
-export type DocumentInput = AccountMoveDocumentInput | OrderDocumentInput;
+/**
+ * A point-of-sale order (ADR 0011 lists POS documents). `date_order` is
+ * nullable in this schema although Odoo requires it: a null fails closed,
+ * never an invented day.
+ */
+export interface PosOrderDocumentInput {
+  readonly kind: 'pos_order';
+  readonly dateOrder: Date | null;
+  /** The partner's `timezone`, as for the other order documents. */
+  readonly partnerTimezone: string | null;
+}
+
+export type DocumentInput = AccountMoveDocumentInput | OrderDocumentInput | PosOrderDocumentInput;

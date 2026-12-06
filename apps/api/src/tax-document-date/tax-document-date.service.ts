@@ -1,12 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
+import { todayUtc } from '../clock';
 import { fail } from './tax-document-date.errors';
 import { resolveDocumentDate } from './tax-document-date.policy';
 
 import type { AccountMoveDocumentInput, OrderDocumentInput } from './tax-document-date.types';
-
-export { TaxDocumentDateError } from './tax-document-date.errors';
 
 /**
  * Internal ADR 0011 document-date service. Read-only: resolves the document
@@ -19,11 +18,6 @@ export { TaxDocumentDateError } from './tax-document-date.errors';
 @Injectable()
 export class TaxDocumentDateService {
   constructor(private readonly prisma: PrismaService) {}
-
-  /** Current UTC day; injected so the policy stays clock-free. */
-  private todayUtc(): string {
-    return new Date().toISOString().slice(0, 10);
-  }
 
   async resolveAccountMoveDate(moveId: bigint): Promise<string> {
     const move = await this.prisma.client.accountMove.findUnique({
@@ -45,7 +39,7 @@ export class TaxDocumentDateService {
       invoiceDate: move.invoiceDate,
       taxableSupplyDate: move.taxableSupplyDate,
     };
-    return resolveDocumentDate(document, this.todayUtc());
+    return resolveDocumentDate(document, todayUtc());
   }
 
   async resolveSaleOrderDate(orderId: bigint): Promise<string> {
@@ -71,6 +65,6 @@ export class TaxDocumentDateService {
       dateOrder: order.dateOrder,
       partnerTimezone: order.partner?.timezone ?? null,
     };
-    return resolveDocumentDate(document, this.todayUtc());
+    return resolveDocumentDate(document, todayUtc());
   }
 }

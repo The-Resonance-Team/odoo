@@ -6,7 +6,12 @@
  * (packages/README.md), like `fiscal-position.ts` and `python-sum.ts`.
  */
 
-export { TaxRateVersionError, selectTaxForDate, selectTaxRateVersion } from './lib/rate-version';
+export {
+  TaxRateVersionError,
+  assertValidDate,
+  selectTaxForDate,
+  selectTaxRateVersion,
+} from './lib/rate-version';
 export { selectGroupTaxForDate } from './lib/rate-version-group';
 export { previewTaxRateVersions } from './lib/rate-version-preview';
 export type {

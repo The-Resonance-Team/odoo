@@ -9,8 +9,10 @@ import {
 import type { GroupTaxInput, TaxInput, TaxMode } from '@odoo/pkg-tax';
 import type { LeafTaxRateVersionInput, TaxRateVersionInput } from '@odoo/pkg-tax/rate-version';
 
+import { todayUtc } from '../clock';
 import {
   readAccountMove,
+  readPosOrder,
   readPurchaseOrder,
   readSaleOrder,
   uniqueIds,
@@ -22,9 +24,8 @@ import {
   taxGroupInput,
   versionInput,
 } from './tax-document-compute.rows';
+import type { DocumentRead } from './tax-document-compute.documents';
 import type { MaterializeRequest, MaterializedTaxes } from './tax-document-compute.types';
-
-const LEAF_AMOUNT_TYPES: ReadonlySet<string> = new Set(['percent', 'division', 'fixed', 'code']);
 
 interface MaterializedOne {
   readonly tax: TaxInput | GroupTaxInput;
@@ -49,24 +50,27 @@ interface MaterializedOne {
 export class TaxDocumentComputeService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Current UTC day; injected so the policy stays clock-free. */
-  private todayUtc(): string {
-    return new Date().toISOString().slice(0, 10);
+  private async readDocument(request: MaterializeRequest): Promise<DocumentRead> {
+    const today = todayUtc();
+    switch (request.documentKind) {
+      case 'account_move':
+        return readAccountMove(this.prisma, request.documentId, today);
+      case 'sale_order':
+        return readSaleOrder(this.prisma, request.documentId, today);
+      case 'purchase_order':
+        return readPurchaseOrder(this.prisma, request.documentId, today);
+      case 'pos_order':
+        return readPosOrder(this.prisma, request.documentId, today);
+      default:
+        return fail(
+          'unsupported_document_type',
+          `unsupported document kind: ${String((request as { documentKind?: unknown }).documentKind)}`,
+        );
+    }
   }
 
   async materializeDocument(request: MaterializeRequest): Promise<MaterializedTaxes> {
-    const today = this.todayUtc();
-    const read =
-      request.documentKind === 'account_move'
-        ? await readAccountMove(this.prisma, request.documentId, today)
-        : request.documentKind === 'sale_order'
-          ? await readSaleOrder(this.prisma, request.documentId, today)
-          : request.documentKind === 'purchase_order'
-            ? await readPurchaseOrder(this.prisma, request.documentId, today)
-            : fail(
-                'unsupported_document_type',
-                `unsupported document kind: ${String((request as { documentKind?: unknown }).documentKind)}`,
-              );
+    const read = await this.readDocument(request);
     const options = await this.documentOptions(read.companyId, read.currencyId);
     const taxIds = uniqueIds(read.taxIds);
     const mapped = await this.mapThroughFiscalPosition(taxIds, read.fiscalPositionId);
@@ -259,9 +263,9 @@ export class TaxDocumentComputeService {
       // The stored amount type may be 'group' while this date selects a leaf
       // version: the shape follows the selected type, and selectTaxForDate
       // writes the version's amount and amount type.
-      amountType: LEAF_AMOUNT_TYPES.has(row.amountType)
-        ? (row.amountType as TaxInput['amountType'])
-        : 'percent',
+      // The selected leaf version carries the type in effect; the stored
+      // column may name a different type on other dates.
+      amountType: selected.amountType,
       formula: row.pythonFormula?.formula ?? null,
       priceIncludeOverride: row.priceIncludeOverride as TaxInput['priceIncludeOverride'],
       companyPriceInclude,

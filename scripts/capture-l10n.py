@@ -61,6 +61,36 @@ def num(value):
     return format(value, ".16g")
 
 
+def compute_numbers(tax, company):
+    """compute_all numbers of one tax on a fixed input set.
+
+    Price 100, quantity 1, the company currency, for an invoice with the
+    price excluded and included, and for a refund. Per-tax amounts are summed
+    over the repartition-line entries; the base is read once per tax.
+    """
+    scenarios = {
+        "invoiceExcluded": {},
+        "invoiceIncluded": {"document_tax_mode": "tax_included"},
+        "refundExcluded": {"is_refund": True},
+    }
+    out = {}
+    for name, kwargs in scenarios.items():
+        res = tax.compute_all(
+            100.0, currency=company.currency_id, quantity=1.0, **kwargs
+        )
+        per = {}
+        for entry in res["taxes"]:
+            key = xid(env["account.tax"].browse(entry["id"]))  # noqa: F821
+            acc = per.setdefault(key, {"baseAmount": entry["base"], "taxAmount": 0.0})
+            acc["taxAmount"] += entry["amount"]
+        out[name] = {
+            "totalExcluded": res["total_excluded"],
+            "totalIncluded": res["total_included"],
+            "taxes": [{"xmlid": k, **v} for k, v in sorted(per.items())],
+        }
+    return out
+
+
 Tax = env["account.tax"].with_context(active_test=False)  # noqa: F821
 taxes = Tax.search([("company_id", "=", company.id)], order="id")
 tags_by_line = {}
@@ -86,6 +116,7 @@ for tax in taxes:
             "originals": [xid(t) for t in tax.original_tax_ids],
             "fiscalPositions": [xid(f) for f in tax.fiscal_position_ids],
             "includeBaseAmount": tax.include_base_amount,
+            "compute": compute_numbers(tax, company),
             "repartitionLines": [
                 {
                     "repartitionType": line.repartition_type,
@@ -145,6 +176,10 @@ print(
             "company": {
                 "chartTemplate": company.chart_template,
                 "countryCode": company.country_id.code or None,
+                # The chart load sets the company currency to the fiscal country's
+                # (chart_template.py:530-536); the rounding drives every tax number.
+                "currencyCode": company.currency_id.name,
+                "currencyRounding": company.currency_id.rounding,
             },
             "taxes": tax_rows,
             "taxGroups": group_rows,

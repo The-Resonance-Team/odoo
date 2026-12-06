@@ -18,7 +18,7 @@ const firstGroup = VN_TAX_GROUPS[0]!.xmlid;
 describe('VN differential against Odoo 20 (odoo-vn.json)', () => {
   test('the vector was captured from the pinned commit', () => {
     expect(vector.meta.odooCommit).toBe('67611077d3eee3553491e6e6a8afe5d538dbeb7b');
-    expect(vector.company).toEqual({ chartTemplate: 'vn', countryCode: 'VN' });
+    expect(vector.company).toMatchObject({ chartTemplate: 'vn', countryCode: 'VN' });
   });
 
   test('the same taxes exist in Odoo and the bundle', () => {

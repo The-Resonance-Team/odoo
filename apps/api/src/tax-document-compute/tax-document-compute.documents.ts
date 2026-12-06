@@ -69,6 +69,43 @@ export async function readAccountMove(
   };
 }
 
+export async function readPosOrder(
+  prisma: PrismaService,
+  orderId: bigint,
+  today: string,
+): Promise<DocumentRead> {
+  const order = await prisma.client.posOrder.findUnique({
+    where: { id: orderId },
+    select: {
+      companyId: true,
+      dateOrder: true,
+      partner: { select: { timezone: true } },
+      posOrderLines: {
+        orderBy: { id: 'asc' },
+        select: { taxes: { select: { accountTaxId: true } } },
+      },
+    },
+  });
+  if (order === null) fail('document_not_found', `POS order ${orderId} was not found`);
+  return {
+    documentDate: resolveDocumentDate(
+      {
+        kind: 'pos_order',
+        dateOrder: order.dateOrder,
+        partnerTimezone: order.partner?.timezone ?? null,
+      },
+      today,
+    ),
+    companyId: order.companyId,
+    // pos_order has no currency or fiscal position column in this schema.
+    currencyId: null,
+    isRefund: false,
+    documentTaxMode: null,
+    taxIds: order.posOrderLines.flatMap((line) => line.taxes.map((t) => t.accountTaxId)),
+    fiscalPositionId: null,
+  };
+}
+
 export async function readSaleOrder(
   prisma: PrismaService,
   orderId: bigint,

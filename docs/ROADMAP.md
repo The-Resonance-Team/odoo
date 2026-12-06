@@ -112,7 +112,7 @@ những phần phải có để kiểm thử hành vi và những phần cần t
 | --- | --- |
 | Schema S1–S24 (1,776 models, 505 migrations) | Đã port các lát cắt lưu trữ; parity toàn bộ chưa được xác nhận |
 | `pkg-tax` / `pkg-currency` / `addon-uom` | Có kiểm thử đối chiếu cho một số trường hợp; parity toàn bộ chưa được xác nhận |
-| ADR 0011 date-versioned tax rates (Wave 0) | Intentional Odoo difference (not parity); user approved implementation in Wave 0 with the rules in [ADR 0011](adr/0011-date-versioned-tax-rates.md) — selection layer BUILT (pkg-tax rate-version selection, internal split service, document-date selection, VN, CN, UK and US loaders); the document-to-compute database adapter, draft recompute, posting and authorization remain unbuilt |
+| ADR 0011 date-versioned tax rates (Wave 0) | Intentional Odoo difference (not parity); user approved implementation in Wave 0 with the rules in [ADR 0011](adr/0011-date-versioned-tax-rates.md) — selection layer BUILT (pkg-tax rate-version selection, internal split service, document-date selection, document-to-compute adapter, VN, CN, UK and US loaders); the document-to-compute database adapter, draft recompute, posting and authorization remain unbuilt |
 | `FloatRoundError` (#72 B2) | Đã triển khai; 1.150 vector khớp nguồn Odoo và 1.151 test pass ngày 2026-12-06; xem [ledger](diff/tax.md) |
 | Tracer migration (partner, analytic, currency, stock) | chỉ fixture, chưa production |
 | Behavior families khác (account, stock, sale, …) | ⏳ chưa bắt đầu |

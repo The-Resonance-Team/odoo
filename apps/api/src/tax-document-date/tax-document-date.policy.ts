@@ -3,10 +3,11 @@
 // so there is no clock and no I/O here. Intentional new behavior of this
 // rewrite, not Odoo parity: Odoo taxes have one rate and no effective dates.
 //
-// The date contract mirrors the pkg-tax rate-version module: a 'YYYY-MM-DD'
-// string naming a real calendar day in the AD domain 0001-01-01..9999-12-31.
-// pkg-tax does not export its validator from the rate-version entry, so this
-// module carries an equivalent check rather than reach into pkg-tax/lib.
+// The date contract is the pkg-tax rate-version module's: a 'YYYY-MM-DD'
+// string naming a real calendar day in the AD domain 0001-01-01..9999-12-31
+// (assertValidDate from the public rate-version entry).
+
+import { assertValidDate } from '@odoo/pkg-tax/rate-version';
 
 import { fail } from './tax-document-date.errors';
 
@@ -20,28 +21,16 @@ const INVOICE_MOVE_TYPES: ReadonlySet<string> = new Set([
   'in_refund',
 ]);
 
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
-function isLeapYear(year: number): boolean {
-  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-}
-
-function daysInMonth(year: number, month: number): number {
-  if (month === 2) return isLeapYear(year) ? 29 : 28;
-  if (month === 4 || month === 6 || month === 9 || month === 11) return 30;
-  return 31;
-}
-
-/** 'YYYY-MM-DD', AD 0001..9999, a real calendar day. Fails closed otherwise. */
+/**
+ * 'YYYY-MM-DD', AD 0001..9999, a real calendar day. The pkg-tax rate-version
+ * contract is the single implementation (assertValidDate); this module maps
+ * its error to the local error type so callers keep one error family.
+ */
 function assertRealDay(value: string, label: string): string {
-  if (typeof value !== 'string' || !DATE_PATTERN.test(value)) {
-    fail('invalid_date', `${label} must be a 'YYYY-MM-DD' date string, got ${String(value)}`);
-  }
-  const year = Number(value.slice(0, 4));
-  const month = Number(value.slice(5, 7));
-  const day = Number(value.slice(8, 10));
-  if (year < 1 || month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) {
-    fail('invalid_date', `${label} is not a real calendar day: ${value}`);
+  try {
+    assertValidDate(value, label);
+  } catch (error) {
+    fail('invalid_date', error instanceof Error ? error.message : String(error), error);
   }
   return value;
 }
@@ -112,6 +101,11 @@ export function resolveDocumentDate(document: DocumentInput, today: string): str
     }
     case 'sale_order':
     case 'purchase_order':
+      return dayInTimezone(document.dateOrder, document.partnerTimezone, 'date_order');
+    case 'pos_order':
+      if (document.dateOrder === null) {
+        fail('invalid_date', 'pos_order date_order is required to resolve the document date');
+      }
       return dayInTimezone(document.dateOrder, document.partnerTimezone, 'date_order');
     default:
       return fail(

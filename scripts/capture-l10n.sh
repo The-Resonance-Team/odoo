@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Recapture a localization differential vector from a disposable Odoo 20 (not run in CI).
 #
-#   scripts/capture-l10n.sh uk|cn|us
+#   scripts/capture-l10n.sh vn|uk|cn|us
 #
 # Writes packages/addon-l10n-<template>/tests/vectors/odoo-<template>.json.
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository).

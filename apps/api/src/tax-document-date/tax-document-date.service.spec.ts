@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import type { PrismaService } from '@odoo/pkg-db';
 
-import { TaxDocumentDateError, TaxDocumentDateService } from './tax-document-date.service';
+import { TaxDocumentDateError } from './tax-document-date.errors';
+import { TaxDocumentDateService } from './tax-document-date.service';
 
 /**
  * No-database unit seam: the service reads through Prisma and delegates to

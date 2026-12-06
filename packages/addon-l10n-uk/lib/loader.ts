@@ -23,7 +23,8 @@
  *   throws unsupported_reload_state instead of silently adopting.
  * - One unbounded rate version per tax (ADR 0011); no dates or legal
  *   text are invented. The Northern Ireland post-load activation
- *   (template_uk.py:40-55) is NOT implemented.
+ *   (template_uk.py:40-55) is implemented for its country branch only
+ *   (the state branch needs a state field this schema does not have).
  */
 import type { PrismaClient } from '@prisma/client';
 

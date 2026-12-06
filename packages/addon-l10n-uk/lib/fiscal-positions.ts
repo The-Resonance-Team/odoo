@@ -11,8 +11,9 @@ import type { UkLoadCtx } from './types';
  * unsupported_reload_state. `active` is carried: the Northern Ireland
  * position is created inactive, and Odoo's NI post-load hook
  * (template_uk.py:40-55) activates it plus ST4/PT8/PT7 for a company in
- * Northern Ireland. That hook is NOT implemented here (recorded in
- * docs/diff/tax.md), so the inactive flags stay as loaded.
+ * Northern Ireland. The country branch of that hook is implemented
+ * (northern-ireland.ts); its state branch is not (no state field in this
+ * schema), as recorded in docs/diff/tax.md.
  */
 export async function resolveUkFiscalPositions(
   ctx: UkLoadCtx,

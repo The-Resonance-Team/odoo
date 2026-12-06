@@ -3,7 +3,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { loadVnTaxes, VnLoadError } from '@odoo/addon-l10n-vn';
 import { computeAll } from '@odoo/pkg-tax';
 
+import { compareVnCompute, type VnVector } from './compute-differential';
 import { createVnLoaderHarness, type VnLoaderHarness } from './harness';
+import odooVector from './vectors/odoo-vn.json';
 
 let harness: VnLoaderHarness;
 
@@ -185,4 +187,26 @@ describe('VN loader on disposable PostgreSQL', () => {
     });
     expect(result.taxesData?.[0]?.taxAmount).toBe(10);
   });
+
+  test('every loaded tax computes the same numbers as Odoo', async () => {
+    const identifiers = await harness.prisma.externalIdentifier.findMany({
+      where: { module: 'account', name: { startsWith: `${harness.companyId.toString()}_` } },
+      select: { name: true, recordId: true, modelName: true },
+    });
+    const prefixLength = harness.companyId.toString().length + 1;
+    const idByXmlid = new Map(
+      identifiers
+        .filter((i) => i.modelName === 'account.tax' && i.recordId !== null)
+        .map((i) => [i.name.slice(prefixLength), i.recordId!] as const),
+    );
+    const mismatches = await compareVnCompute({
+      prisma: harness.prisma,
+      vector: odooVector as unknown as VnVector,
+      documentDate: '2026-01-15',
+      idByXmlid,
+      precisionRounding: (odooVector as unknown as { company: { currencyRounding: number } })
+        .company.currencyRounding,
+    });
+    expect(mismatches).toEqual([]);
+  }, 120_000);
 });

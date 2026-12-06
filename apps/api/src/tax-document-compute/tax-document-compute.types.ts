@@ -8,7 +8,7 @@ import type { GroupTaxInput, TaxInput } from '@odoo/pkg-tax';
  * shared configuration for the version in effect on that date.
  */
 
-export type DocumentKind = 'account_move' | 'sale_order' | 'purchase_order';
+export type DocumentKind = 'account_move' | 'sale_order' | 'purchase_order' | 'pos_order';
 
 export interface MaterializeRequest {
   readonly documentKind: DocumentKind;

@@ -20,6 +20,7 @@ interface StubRows {
   companyAccount?: Record<string, unknown> | null;
   currency?: Record<string, unknown> | null;
   accountMove?: Record<string, unknown> | null;
+  posOrder?: Record<string, unknown> | null;
   positionTaxes?: readonly Record<string, unknown>[];
   restrictions?: readonly Record<string, unknown>[];
 }
@@ -55,6 +56,12 @@ function serviceWithStub(rows: StubRows): { service: TaxDocumentComputeService; 
       findUnique: async () => {
         calls.push('accountMove');
         return rows.accountMove ?? null;
+      },
+    },
+    posOrder: {
+      findUnique: async () => {
+        calls.push('posOrder');
+        return rows.posOrder ?? null;
       },
     },
     accountFiscalPositionTax: {
@@ -197,6 +204,27 @@ describe('TaxDocumentComputeService.materializeDocument', () => {
     // The original tax is mapped away: only the destination is materialized.
     expect(calls).toContain('accountTax:200');
     expect(calls).not.toContain('accountTax:100');
+  });
+
+  test('a POS order reads its document date and line taxes', async () => {
+    const { service } = serviceWithStub({
+      posOrder: {
+        companyId: 1n,
+        dateOrder: new Date('2026-06-30T18:00:00.000Z'),
+        partner: { timezone: 'Asia/Ho_Chi_Minh' },
+        posOrderLines: [{ taxes: [{ accountTaxId: 100n }] }],
+      },
+      accountTax: new Map([[100n, taxRow()]]),
+      companyAccount: { accountPriceInclude: 'tax_excluded' },
+      currency: null,
+    });
+    const result = await service.materializeDocument({
+      documentKind: 'pos_order',
+      documentId: 1n,
+    });
+    expect(result.documentDate).toBe('2026-07-01');
+    expect(result.currencyId).toBeNull();
+    expect(result.taxes).toHaveLength(1);
   });
 
   test('a missing document fails closed', async () => {

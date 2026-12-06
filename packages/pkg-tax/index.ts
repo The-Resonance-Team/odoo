@@ -26,6 +26,7 @@ import {
 import { computeAll } from './lib/compute-all';
 import { floatRepr } from './lib/float-repr';
 import { distributeDeltaAmountSmoothly } from './lib/distribute-delta';
+import { excludeTaxGroupsFromTaxTotalsSummary } from './lib/exclude-tax-groups';
 import { getTaxDetails } from './lib/get-tax-details';
 import { isPriceIncluded } from './lib/is-price-included';
 import { computeBaseLinesTaxDetails } from './lib/round-base-lines';
@@ -109,6 +110,7 @@ export {
   computeAll,
   computeBaseLinesTaxDetails,
   distributeDeltaAmountSmoothly,
+  excludeTaxGroupsFromTaxTotalsSummary,
   floatRepr,
   getTaxDetails,
   getTaxTotalsSummary,

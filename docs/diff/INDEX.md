@@ -8,6 +8,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | --- | --- |
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
+| [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Modern schema](modern-schema-rewrite.md) | Identity, timestamps, selections, schema migrations and PostgreSQL features |
 | [Port stack S1–S10](schema-port-stack-s01-s10.md) | Initial port slices |

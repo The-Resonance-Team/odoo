@@ -4,6 +4,14 @@ export function boolOf(value: string): boolean | null {
   return null;
 }
 
+export function countryCodeWithAliases(
+  xmlid: string,
+  aliases: Readonly<Record<string, string>>,
+): string | null {
+  const code = countryCodeOf(xmlid);
+  return code === null ? null : (aliases[code] ?? code);
+}
+
 export function countryCodeOf(xmlid: string): string | null {
   if (!xmlid) return null;
   const parts = xmlid.split('.');

@@ -55,7 +55,7 @@ describe('UK bundle fidelity (pinned odoo-old 67611077d3ee)', () => {
     expect(UK_COUNTRY_GROUPS).toHaveLength(1);
     const group = UK_COUNTRY_GROUPS[0]!;
     expect(group.code).toBe('UKXI');
-    expect([...group.countryCodes].sort()).toEqual(['UK', 'XI']);
+    expect([...group.countryCodes].sort()).toEqual(['GB', 'XI']);
   });
 
   test('no invented dates: taxes carry no effective dates', () => {

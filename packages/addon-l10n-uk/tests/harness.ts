@@ -91,7 +91,7 @@ export async function createUkLoaderHarness(): Promise<UkLoaderHarness> {
       (
         await db.query<{ id: string }>(
           `INSERT INTO "Country" (code, name, postal_requirement)
-           VALUES ('UK', '{"en_US":"United Kingdom"}', 'optional') RETURNING id`,
+           VALUES ('GB', '{"en_US":"United Kingdom"}', 'optional') RETURNING id`,
         )
       ).rows[0]!.id,
     );

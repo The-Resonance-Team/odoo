@@ -93,11 +93,12 @@ async function loadInTx(tx: Tx, request: UkLoadRequest): Promise<UkLoadResult> {
   const rootNs = rootId.toString();
 
   const ukCountry = await tx.country.findUnique({
-    where: { code: 'UK' },
+    // res.country code for the United Kingdom is GB (xmlid base.uk).
+    where: { code: 'GB' },
     select: { id: true },
   });
   if (!ukCountry) {
-    throw new UkLoadError('missing_country', 'country UK (base.uk) was not found');
+    throw new UkLoadError('missing_country', 'country GB (base.uk) was not found');
   }
   const ukId = ukCountry.id;
 

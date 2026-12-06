@@ -31,7 +31,7 @@
 import { resolve } from 'node:path';
 
 import { parseCsv, toObjects } from './csv';
-import { boolOf, countryCodeOf, splitList, translated } from './values';
+import { boolOf, countryCodeWithAliases, splitList, translated } from './values';
 
 const generatorDir = import.meta.dir;
 const repoRoot = resolve(generatorDir, '../../..');
@@ -47,6 +47,10 @@ async function readCsv(relPath: string): Promise<Record<string, string>[]> {
 }
 
 const TAX_TAG_DELIMITER = '||';
+
+// The United Kingdom's res.country code is GB (the xmlid is base.uk);
+// Northern Ireland is XI (base.xi).
+const COUNTRY_CODE_ALIASES: Record<string, string> = { UK: 'GB' };
 
 interface ParsedTax {
   top: Record<string, string>;
@@ -129,7 +133,7 @@ const taxes = taxXmlids.map((xmlid) => {
 const taxGroups = groupRows.map((r) => ({
   xmlid: r['id'],
   name: translated(r['name'] ?? '', ''),
-  countryCode: countryCodeOf(r['country_id'] ?? '') ?? 'UK',
+  countryCode: countryCodeWithAliases(r['country_id'] ?? '', COUNTRY_CODE_ALIASES) ?? 'GB',
   precedingSubtotal: r['preceding_subtotal'] ? translated(r['preceding_subtotal'], '') : null,
 }));
 
@@ -140,7 +144,7 @@ const fiscalPositions = fpRows.map((r) => ({
   autoApply: boolOf(r['auto_apply'] ?? '') ?? false,
   vatRequired: boolOf(r['vat_required'] ?? '') ?? false,
   active: boolOf(r['active'] ?? '') ?? true,
-  countryCode: countryCodeOf(r['country_id'] ?? ''),
+  countryCode: countryCodeWithAliases(r['country_id'] ?? '', COUNTRY_CODE_ALIASES),
   countryGroupXmlid: r['country_group_id'] || null,
 }));
 
@@ -171,9 +175,10 @@ const countryGroups = [
   };
   // country_ids is a self-closing eval attribute; the record body holds
   // only base country refs, so scan it directly.
-  const countryCodes = [...body.matchAll(/ref\('base\.([a-z]+)'\)/g)].map((x) =>
-    (x[1] ?? '').toUpperCase(),
-  );
+  const countryCodes = [...body.matchAll(/ref\('base\.([a-z]+)'\)/g)].map((x) => {
+    const code = (x[1] ?? '').toUpperCase();
+    return COUNTRY_CODE_ALIASES[code] ?? code;
+  });
   return {
     xmlid: m[1] ?? '',
     code: field('code'),

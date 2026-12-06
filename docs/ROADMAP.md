@@ -110,14 +110,39 @@ những phần phải có để kiểm thử hành vi và những phần cần t
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Schema S1–S24 (1,776 models, 505 migrations) | Đã port các lát cắt lưu trữ; parity toàn bộ chưa được xác nhận |
+| Schema S1–S24 (1,776 models, 512 migrations) | Đã port các lát cắt lưu trữ; parity toàn bộ chưa được xác nhận |
 | `pkg-tax` / `pkg-currency` / `addon-uom` | Có kiểm thử đối chiếu cho một số trường hợp; parity toàn bộ chưa được xác nhận |
-| ADR 0011 date-versioned tax rates (Wave 0) | Intentional Odoo difference (not parity); user approved implementation in Wave 0 with the rules in [ADR 0011](adr/0011-date-versioned-tax-rates.md) — selection layer BUILT (pkg-tax rate-version selection, internal split service, document-date selection, document-to-compute adapter, VN, CN, UK and US loaders); the document-to-compute database adapter, draft recompute, posting and authorization remain unbuilt |
+| ADR 0011 date-versioned tax rates (Wave 0) | Intentional Odoo difference (not parity); user approved implementation in Wave 0 with the rules in [ADR 0011](adr/0011-date-versioned-tax-rates.md) — selection layer BUILT (pkg-tax rate-version selection, internal split service, document-date selection, document-to-compute adapter, VN, CN, UK and US loaders, tax option catalog and company policy); draft recompute, posting and authorization remain unbuilt |
 | `FloatRoundError` (#72 B2) | Đã triển khai; 1.150 vector khớp nguồn Odoo và 1.151 test pass ngày 2026-12-06; xem [ledger](diff/tax.md) |
 | Tracer migration (partner, analytic, currency, stock) | chỉ fixture, chưa production |
 | Behavior families khác (account, stock, sale, …) | ⏳ chưa bắt đầu |
-| `apps/api` | health-only scaffold |
+| `apps/api` | health route + internal tax services (rate version, document date, document compute, option policy); không có route nghiệp vụ |
 | pkg-secrets / auth / access evaluator / runner | ADR có, chưa build |
+
+## Wave 1 · BASE master data (kế hoạch)
+
+Mục tiêu: port behavior của các family nền (partner · product · analytic · uom · currency) theo cùng quy trình đã dùng cho tax: logic thuần trong `packages/`, đối chiếu vector Odoo thật, rồi mới nối service.
+
+Hiện trạng:
+- Schema đã có cho các model nền (S1–S24), nhưng schema không chứng minh behavior.
+- `pkg-currency` đã có rate selection và `floatRound`; thiếu các helper `round` / `compare_amounts` / `is_zero` / `_convert` có rounding của `res.currency`.
+- `addon-uom` đã có conversion/rounding thuần; chưa nối DB.
+- `addon-base` và `addon-analytic` hiện chỉ có code migration dữ liệu, chưa có behavior port.
+- Product chưa có package behavior riêng.
+
+Thứ tự đề xuất (mỗi slice là một đơn vị commit riêng được verify):
+1. **Currency completion** (`pkg-currency`): `round`, `compareAmounts`, `isZero`, `convert` (rounded theo currency đích), đối chiếu `res_currency.py`.
+2. **Partner master data** (`addon-base` behavior): display name, `_display_address` theo format quốc gia, commercial partner, parent/child, country/state/zip validation.
+3. **UoM completion** (`addon-uom`): `_compute_quantity` đủ rounding methods, `_compute_price`, đối chiếu `uom_uom.py`.
+4. **Product master data** (`addon-product` mới): `product.template` / `product.product` core, UoM, pricing, quan hệ tax.
+5. **Analytic distribution** (`addon-analytic` behavior): normalize/validate `analytic_distribution`, plan/account rules.
+6. **Read services** (`apps/api`): đọc master data đã chuẩn hoá, chưa cần route.
+
+Quyết định cần chốt trước khi bắt đầu:
+- Product nằm ở `addon-product` mới hay trong `addon-base`?
+- Phạm vi Wave 1 có gồm product variants/packaging hay chỉ core master data?
+
+Việc đã làm khi chuẩn bị: slice 1 (currency completion) đã được port và kiểm thử.
 
 ## Việc mở (open items)
 

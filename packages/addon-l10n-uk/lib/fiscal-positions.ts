@@ -1,5 +1,6 @@
 import { UK_FISCAL_POSITIONS, UK_TAXES } from './bundle';
 import { UkLoadError, unsupportedReload } from './errors';
+import { NI_FP_XMLID } from './northern-ireland';
 import { resolveCountryGroupId } from './country-groups';
 import { createIdentifier, jsonText, resolveXmlid, textEqual } from './resolve';
 import type { UkLoadCtx } from './types';
@@ -49,7 +50,8 @@ export async function resolveUkFiscalPositions(
         row.sequence === fp.sequence &&
         row.autoApply === fp.autoApply &&
         row.vatRequired === fp.vatRequired &&
-        row.active === fp.active &&
+        // NI position: the post-load hook forces it active.
+        ((ctx.niActivation && fp.xmlid === NI_FP_XMLID) || row.active === fp.active) &&
         row.countryId === countryId &&
         row.countryGroupId === countryGroupId &&
         row.companyId === ctx.rootId;

@@ -1,5 +1,6 @@
 import { UK_TAXES } from './bundle';
 import { unsupportedReload } from './errors';
+import { NI_TAX_XMLIDS } from './northern-ireland';
 import { createRepartitionLines } from './repartition';
 import { createIdentifier, decEqual, jsonText, resolveXmlid, textEqual, textOf } from './resolve';
 import { expectedUkGroupId } from './tags-groups';
@@ -44,7 +45,10 @@ export async function resolveUkTaxes(
         row.typeTaxUse === tax.typeTaxUse &&
         row.taxScope === tax.taxScope &&
         row.sequence === tax.sequence &&
-        (row.active ?? true) === tax.active &&
+        // NI items are forced active by the post-load hook, so either
+        // state is accepted here; the hook runs after this check.
+        ((ctx.niActivation && NI_TAX_XMLIDS.has(tax.xmlid)) ||
+          (row.active ?? true) === tax.active) &&
         row.companyId === ctx.rootId &&
         row.countryId === ctx.ukId &&
         (row.includeBaseAmount ?? false) === tax.includeBaseAmount &&

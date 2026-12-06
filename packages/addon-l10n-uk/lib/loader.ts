@@ -35,6 +35,7 @@ import { applyUkCompanyDefaults } from './defaults';
 import { UkLoadError, unsupportedReload } from './errors';
 import { applyUkFiliation } from './filiation';
 import { applyUkFiscalPositionTaxes, resolveUkFiscalPositions } from './fiscal-positions';
+import { applyNorthernIrelandActivation, isNorthernIrelandCompany } from './northern-ireland';
 import { resolveUkTags, resolveUkTaxGroups } from './tags-groups';
 import { resolveUkTaxes } from './taxes';
 import {
@@ -119,6 +120,7 @@ async function loadInTx(tx: Tx, request: UkLoadRequest): Promise<UkLoadResult> {
     );
   }
 
+  const niActivation = await isNorthernIrelandCompany(tx, request.companyId);
   const ctx: UkLoadCtx = {
     tx,
     rootId,
@@ -126,6 +128,7 @@ async function loadInTx(tx: Tx, request: UkLoadRequest): Promise<UkLoadResult> {
     namespaces: [...new Set([request.companyId.toString(), rootNs])],
     canCreate,
     ukId,
+    niActivation,
     created,
     existing,
     warnings,
@@ -146,6 +149,9 @@ async function loadInTx(tx: Tx, request: UkLoadRequest): Promise<UkLoadResult> {
   await applyUkFiliation(ctx, taxIdByXmlid);
   await applyUkAlternatives(ctx, taxIdByXmlid);
   await applyUkFiscalPositionTaxes(ctx, fpIdByXmlid, taxIdByXmlid);
+  if (niActivation) {
+    await applyNorthernIrelandActivation(tx, taxIdByXmlid, fpIdByXmlid);
+  }
   await applyUkCompanyDefaults(ctx, {
     companyId: request.companyId,
     current: companyAccount as unknown as Record<string, unknown>,

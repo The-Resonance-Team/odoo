@@ -133,6 +133,32 @@ describe('UK loader on disposable PostgreSQL', () => {
     });
   });
 
+  test('a Northern Ireland company activates the NI taxes and position, idempotently', async () => {
+    await harness.pg.query(
+      `UPDATE "Partner" SET country_id = $1
+       WHERE id = (SELECT partner_id FROM "Company" WHERE id = $2)`,
+      [harness.xiCountryId.toString(), harness.companyId.toString()],
+    );
+    const niLoad = await loadUkTaxes(harness.prisma, { companyId: harness.companyId });
+    expect(niLoad.created).toEqual(EMPTY);
+    const activeFlags = await Promise.all(
+      ['ST4', 'PT8', 'PT7'].map(async (xmlid) => {
+        const id = await identifierTarget(xmlid);
+        const row = await harness.prisma.accountTax.findUniqueOrThrow({ where: { id } });
+        return row.active;
+      }),
+    );
+    expect(activeFlags).toEqual([true, true, true]);
+    const niFpId = await identifierTarget('account_fiscal_position_ni_to_eu_b2b');
+    const niFp = await harness.prisma.accountFiscalPosition.findUniqueOrThrow({
+      where: { id: niFpId },
+    });
+    expect(niFp.active).toBe(true);
+    const again = await loadUkTaxes(harness.prisma, { companyId: harness.companyId });
+    expect(again.created).toEqual(EMPTY);
+    expect(again.existing.taxes).toBe(17);
+  });
+
   test('loaded NI fiscal position maps taxes like Odoo with pkg-tax', async () => {
     const niFpId = await identifierTarget('account_fiscal_position_ni_to_eu_b2b');
     const links = await harness.prisma.accountFiscalPositionTax.findMany({

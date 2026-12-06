@@ -15,6 +15,7 @@ export interface UkLoaderHarness {
   readonly companyId: bigint;
   readonly otherCountryCompanyId: bigint;
   readonly ukCountryId: bigint;
+  readonly xiCountryId: bigint;
   readonly prisma: ReturnType<typeof getPrisma>;
   readonly pg: Client;
   cleanup: () => Promise<void>;
@@ -95,9 +96,13 @@ export async function createUkLoaderHarness(): Promise<UkLoaderHarness> {
       ).rows[0]!.id,
     );
     // Northern Ireland is a separate country code in Odoo (base.xi).
-    await db.query(
-      `INSERT INTO "Country" (code, name, postal_requirement)
-       VALUES ('XI', '{"en_US":"Northern Ireland"}', 'optional')`,
+    const xiCountryId = BigInt(
+      (
+        await db.query<{ id: string }>(
+          `INSERT INTO "Country" (code, name, postal_requirement)
+           VALUES ('XI', '{"en_US":"Northern Ireland"}', 'optional') RETURNING id`,
+        )
+      ).rows[0]!.id,
     );
     await db.query(
       `INSERT INTO "CompanyAccount"
@@ -139,6 +144,7 @@ export async function createUkLoaderHarness(): Promise<UkLoaderHarness> {
       companyId,
       otherCountryCompanyId: otherCompanyId,
       ukCountryId,
+      xiCountryId,
       prisma: prismaClient,
       pg: db,
       cleanup: async () => {

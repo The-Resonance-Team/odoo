@@ -36,6 +36,8 @@ export interface UkLoadCtx {
   readonly namespaces: readonly string[];
   readonly canCreate: boolean;
   readonly ukId: bigint;
+  /** The company is Northern Ireland: the post-load hook activates NI taxes and position. */
+  readonly niActivation: boolean;
   readonly created: MutableCounts;
   readonly existing: MutableCounts;
   readonly warnings: string[];

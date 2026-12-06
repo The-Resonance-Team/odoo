@@ -1,0 +1,16 @@
+/**
+ * Public Vietnam localization entry point: deployment bundle + loader.
+ * Implementation is private under lib/ (packages/README.md).
+ */
+export { loadVnTaxes, vnTaxAccountClosure } from './lib/loader';
+export type { VnLoadCounts, VnLoadRequest, VnLoadResult } from './lib/loader';
+export { VnLoadError } from './lib/errors';
+export type { VnLoadErrorCode } from './lib/errors';
+export { VN_ACCOUNTS, VN_TAG_NAMES, VN_TAX_GROUPS, VN_TAXES } from './lib/bundle';
+export type {
+  VnAccountBundleRow,
+  VnRepartitionBundleRow,
+  VnTaxBundleRow,
+  VnTaxGroupBundleRow,
+  VnTranslatedText,
+} from './lib/bundle';

@@ -1,0 +1,4943 @@
+{
+  "provenance": {
+    "module": "l10n_cn",
+    "template": "cn_common",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.tax-cn_common.csv",
+      "data/template/account.tax.group-cn_common.csv",
+      "data/template/account.fiscal.position-cn_common.csv",
+      "data/template/account.account-cn_common.csv"
+    ],
+    "reportXml": "data/account_tax_report_data.xml (not parsed: no account.account.tag records)"
+  },
+  "counts": {
+    "accountRows": 89,
+    "taxGroups": 7,
+    "fiscalPositions": 4,
+    "taxes": 62,
+    "percentTaxes": 59,
+    "groupTaxes": 3,
+    "repartitionLines": 242,
+    "tagNames": 77,
+    "filiationLinks": 6,
+    "alternativeLinks": 48,
+    "fiscalPositionLinks": 59
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_cn_common_account_1001",
+      "name": {
+        "en_US": "Cash",
+        "zh_CN": "库存现金"
+      },
+      "code": "1001",
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1002",
+      "name": {
+        "en_US": "Bank",
+        "zh_CN": "银行存款"
+      },
+      "code": "1002",
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_100201",
+      "name": {
+        "en_US": "Bank - CNY",
+        "zh_CN": "银行存款 - 人民币"
+      },
+      "code": "1002.01",
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1002",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "zh_CN": "未结清收据"
+      },
+      "code": "1006",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "name": {
+        "en_US": "Outstanding Payments",
+        "zh_CN": "未结清付款"
+      },
+      "code": "1007",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1012",
+      "name": {
+        "en_US": "Other Monetary Funds",
+        "zh_CN": "其他货币资金"
+      },
+      "code": "1012",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1121",
+      "name": {
+        "en_US": "Notes Receivable",
+        "zh_CN": "应收票据"
+      },
+      "code": "1121",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1122",
+      "name": {
+        "en_US": "Accounts Receivable",
+        "zh_CN": "应收账款"
+      },
+      "code": "1122",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_112201",
+      "name": {
+        "en_US": "Account Receivable (Pos)",
+        "zh_CN": "POS 应收账款"
+      },
+      "code": "1122.01",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1123",
+      "name": {
+        "en_US": "Prepayments",
+        "zh_CN": "预付账款"
+      },
+      "code": "1123",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1131",
+      "name": {
+        "en_US": "Dividend Receivable",
+        "zh_CN": "应收股利"
+      },
+      "code": "1131",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1132",
+      "name": {
+        "en_US": "Interest Receivable",
+        "zh_CN": "应收利息"
+      },
+      "code": "1132",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1221",
+      "name": {
+        "en_US": "Other Receivables",
+        "zh_CN": "其他应收款"
+      },
+      "code": "1221",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1401",
+      "name": {
+        "en_US": "Purchase Of Material",
+        "zh_CN": "材料采购"
+      },
+      "code": "1401",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1402",
+      "name": {
+        "en_US": "Materials In Transit",
+        "zh_CN": "在途物资"
+      },
+      "code": "1402",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1403",
+      "name": {
+        "en_US": "Raw Materials",
+        "zh_CN": "原材料"
+      },
+      "code": "1403",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1404",
+      "name": {
+        "en_US": "Material Cost Variance",
+        "zh_CN": "材料成本差异"
+      },
+      "code": "1404",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1405",
+      "name": {
+        "en_US": "Inventory",
+        "zh_CN": "库存商品"
+      },
+      "code": "1405",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1407",
+      "name": {
+        "en_US": "Difference Between Selling Price and Cost",
+        "zh_CN": "商品进销差价"
+      },
+      "code": "1407",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1408",
+      "name": {
+        "en_US": "Consigned Materials for Processing",
+        "zh_CN": "委托加工物资"
+      },
+      "code": "1408",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1411",
+      "name": {
+        "en_US": "Consumable Supplies",
+        "zh_CN": "周转材料"
+      },
+      "code": "1411",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1421",
+      "name": {
+        "en_US": "Consumable Biological Assets",
+        "zh_CN": "消耗性生物资产"
+      },
+      "code": "1421",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1511",
+      "name": {
+        "en_US": "Long-Term Equity Investment",
+        "zh_CN": "长期股权投资"
+      },
+      "code": "1511",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1601",
+      "name": {
+        "en_US": "Fixed Assets",
+        "zh_CN": "固定资产"
+      },
+      "code": "1601",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160101",
+      "name": {
+        "en_US": "Fixed Assets - Land and Buildings",
+        "zh_CN": "固定资产 - 房屋建筑物"
+      },
+      "code": "1601.01",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1601",
+      "depreciationModelXmlid": "asset_240_months_linear"
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160102",
+      "name": {
+        "en_US": "Fixed Assets - Machinery and Equipment",
+        "zh_CN": "固定资产 - 机器设备"
+      },
+      "code": "1601.02",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1601",
+      "depreciationModelXmlid": "asset_120_months_linear"
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160103",
+      "name": {
+        "en_US": "Fixed Assets - Transportation Equipment",
+        "zh_CN": "固定资产 - 运输设备"
+      },
+      "code": "1601.03",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1601",
+      "depreciationModelXmlid": "asset_48_months_linear"
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160104",
+      "name": {
+        "en_US": "Fixed Assets - Computer and Electronic Equipment",
+        "zh_CN": "固定资产 - 电子设备"
+      },
+      "code": "1601.04",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1601",
+      "depreciationModelXmlid": "asset_36_months_linear"
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160105",
+      "name": {
+        "en_US": "Fixed Assets - Office Equipment",
+        "zh_CN": "固定资产 - 办公设备"
+      },
+      "code": "1601.05",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1601",
+      "depreciationModelXmlid": "asset_60_months_linear"
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160106",
+      "name": {
+        "en_US": "Fixed Assets - Other Fixed Assets",
+        "zh_CN": "固定资产 - 其他固定资产"
+      },
+      "code": "1601.06",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1601",
+      "depreciationModelXmlid": "asset_60_months_linear"
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1602",
+      "name": {
+        "en_US": "Accumulated Depreciation",
+        "zh_CN": "累计折旧"
+      },
+      "code": "1602",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160201",
+      "name": {
+        "en_US": "Accumulated Depreciation - Land and Buildings",
+        "zh_CN": "累计折旧 - 房屋建筑物"
+      },
+      "code": "1602.01",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1602",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160202",
+      "name": {
+        "en_US": "Accumulated Depreciation - Machinery and Equipment",
+        "zh_CN": "累计折旧 - 机器设备"
+      },
+      "code": "1602.02",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1602",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160203",
+      "name": {
+        "en_US": "Accumulated Depreciation - Transportation Equipment",
+        "zh_CN": "累计折旧 - 运输设备"
+      },
+      "code": "1602.03",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1602",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160204",
+      "name": {
+        "en_US": "Accumulated Depreciation - Computer and Electronic Equipment",
+        "zh_CN": "累计折旧 - 电子设备"
+      },
+      "code": "1602.04",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1602",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160205",
+      "name": {
+        "en_US": "Accumulated Depreciation - Office Equipment",
+        "zh_CN": "累计折旧 - 办公设备"
+      },
+      "code": "1602.05",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1602",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160206",
+      "name": {
+        "en_US": "Accumulated Depreciation - Other Fixed Assets",
+        "zh_CN": "累计折旧 - 其他固定资产"
+      },
+      "code": "1602.06",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1602",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1606",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment",
+        "zh_CN": "固定资产清理"
+      },
+      "code": "1606",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160601",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment - Land and Buildings",
+        "zh_CN": "固定资产清理 - 房屋建筑物"
+      },
+      "code": "1606.01",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1606",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160602",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment - Machinery and Equipment",
+        "zh_CN": "固定资产清理 - 机器设备"
+      },
+      "code": "1606.02",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1606",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160603",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment - Transportation Equipment",
+        "zh_CN": "固定资产清理 - 运输设备"
+      },
+      "code": "1606.03",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1606",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160604",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment - Computer and Electronic Equipment",
+        "zh_CN": "固定资产清理 - 电子设备"
+      },
+      "code": "1606.04",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1606",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160605",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment - Office Equipment",
+        "zh_CN": "固定资产清理 - 办公设备"
+      },
+      "code": "1606.05",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1606",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_160606",
+      "name": {
+        "en_US": "Disposal of Property, Plant and Equipment - Other Fixed Assets",
+        "zh_CN": "固定资产清理 - 其他固定资产"
+      },
+      "code": "1606.06",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_1606",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1701",
+      "name": {
+        "en_US": "Intangible Assets",
+        "zh_CN": "无形资产"
+      },
+      "code": "1701",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1702",
+      "name": {
+        "en_US": "Accumulated Amortization",
+        "zh_CN": "累计摊销"
+      },
+      "code": "1702",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1801",
+      "name": {
+        "en_US": "Long-Term Deferred Expenses",
+        "zh_CN": "长期待摊费用"
+      },
+      "code": "1801",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_1901",
+      "name": {
+        "en_US": "Suspense Account for Asset Disposal Gains and Losses ",
+        "zh_CN": "待处理财产损溢"
+      },
+      "code": "1901",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2001",
+      "name": {
+        "en_US": "Short Term Borrowing",
+        "zh_CN": "短期借款"
+      },
+      "code": "2001",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2201",
+      "name": {
+        "en_US": "Notes Payable",
+        "zh_CN": "应付票据"
+      },
+      "code": "2201",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2202",
+      "name": {
+        "en_US": "Accounts Payable",
+        "zh_CN": "应付账款"
+      },
+      "code": "2202",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2203",
+      "name": {
+        "en_US": "Advance From Customers",
+        "zh_CN": "预收账款"
+      },
+      "code": "2203",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2211",
+      "name": {
+        "en_US": "Payroll Payable",
+        "zh_CN": "应付职工薪酬"
+      },
+      "code": "2211",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_221101",
+      "name": {
+        "en_US": "Payroll Payable - Salary",
+        "zh_CN": "应付职工薪酬 - 工资"
+      },
+      "code": "2211.01",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2211",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_221102",
+      "name": {
+        "en_US": "Payroll Payable - Employee Benefits",
+        "zh_CN": "应付职工薪酬 - 职工福利费"
+      },
+      "code": "2211.02",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2211",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_221103",
+      "name": {
+        "en_US": "Payroll Payable - Insurance",
+        "zh_CN": "应付职工薪酬 - 社会保险"
+      },
+      "code": "2211.03",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2211",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2221",
+      "name": {
+        "en_US": "Tax Payable",
+        "zh_CN": "应交税费"
+      },
+      "code": "2221",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222101",
+      "name": {
+        "en_US": "Tax Payable - Value-Added Tax",
+        "zh_CN": "应交税费 - 应交增值税"
+      },
+      "code": "2221.01",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": false,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210101",
+      "name": {
+        "en_US": "Tax Payable - VAT (Output VAT)",
+        "zh_CN": "应交税费 - 应交增值税（销项税额）"
+      },
+      "code": "2221.01.01",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210102",
+      "name": {
+        "en_US": "Tax Payable - VAT (Input VAT)",
+        "zh_CN": "应交税费 - 应交增值税（进项税额）"
+      },
+      "code": "2221.01.02",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210103",
+      "name": {
+        "en_US": "Tax Payable - VAT (Offset of Output VAT)",
+        "zh_CN": "应交税费 - 应交增值税（销项税额抵减）"
+      },
+      "code": "2221.01.03",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210104",
+      "name": {
+        "en_US": "Tax Payable - VAT (Reversal of Input VAT)",
+        "zh_CN": "应交税费 - 应交增值税（进项税额转出）"
+      },
+      "code": "2221.01.04",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210105",
+      "name": {
+        "en_US": "Tax Payable - VAT (Export Tax Refund)",
+        "zh_CN": "应交税费 - 应交增值税（出口退税）"
+      },
+      "code": "2221.01.05",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210106",
+      "name": {
+        "en_US": "Tax Payable - VAT (Offset of Domestic Tax Payable by Export)",
+        "zh_CN": "应交税费 - 应交增值税（出口抵减内销产品应纳税额）"
+      },
+      "code": "2221.01.06",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210107",
+      "name": {
+        "en_US": "Tax Payable - VAT (Transferred Unpaid VAT)",
+        "zh_CN": "应交税费 - 应交增值税（转出未交增值税）"
+      },
+      "code": "2221.01.07",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210108",
+      "name": {
+        "en_US": "Tax Payable - VAT (Transferred Excess VAT)",
+        "zh_CN": "应交税费 - 应交增值税（转出多交增值税）"
+      },
+      "code": "2221.01.08",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210109",
+      "name": {
+        "en_US": "Tax Payable - VAT (Input VAT Additional Deduction)",
+        "zh_CN": "应交税费 - 应交增值税（进项税加计抵减）"
+      },
+      "code": "2221.01.09",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210110",
+      "name": {
+        "en_US": "Tax Payable - VAT (Taxes Payment)",
+        "zh_CN": "应交税费 - 已交税金"
+      },
+      "code": "2221.01.10",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_22210111",
+      "name": {
+        "en_US": "Tax Payable - VAT (Tax Reduction and Exemption)",
+        "zh_CN": "应交税费 - 减免税款"
+      },
+      "code": "2221.01.11",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_222101",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222102",
+      "name": {
+        "en_US": "Tax Payable - Unpaid VAT",
+        "zh_CN": "应交税费 - 未交增值税 "
+      },
+      "code": "2221.02",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222103",
+      "name": {
+        "en_US": "Tax Payable - Prepaid VAT",
+        "zh_CN": "应交税费 - 预交增值税"
+      },
+      "code": "2221.03",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222104",
+      "name": {
+        "en_US": "Tax Payable - Pending Certification of Input VAT",
+        "zh_CN": "应交税费 - 待认证进项税额"
+      },
+      "code": "2221.04",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222105",
+      "name": {
+        "en_US": "Tax Payable - Pending Deduction of Input VAT",
+        "zh_CN": "应交税费 - 待抵扣进项税额"
+      },
+      "code": "2221.05",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222106",
+      "name": {
+        "en_US": "Tax Payable - Pending Transfer of Output VAT",
+        "zh_CN": "应交税费 - 待转销项税额"
+      },
+      "code": "2221.06",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222107",
+      "name": {
+        "en_US": "Tax Payable - VAT Retained Credit",
+        "zh_CN": "应交税费 - 增值税留抵税额"
+      },
+      "code": "2221.07",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222108",
+      "name": {
+        "en_US": "Tax Payable - Withholding and Remittance of VAT",
+        "zh_CN": "应交税费 - 代扣代交增值税"
+      },
+      "code": "2221.08",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222109",
+      "name": {
+        "en_US": "Tax Payable - Simplified Taxation",
+        "zh_CN": "应交税费 - 简易计税"
+      },
+      "code": "2221.09",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222110",
+      "name": {
+        "en_US": "Tax Payable - Transfer of Financial Products VAT Payable",
+        "zh_CN": "应交税费 - 转让金融商品应交增值税"
+      },
+      "code": "2221.10",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222111",
+      "name": {
+        "en_US": "Tax Payable - Corporate Income Tax Payable",
+        "zh_CN": "应交税费 - 应交企业所得税"
+      },
+      "code": "2221.11",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222112",
+      "name": {
+        "en_US": "Tax Payable - Urban Maintenance and Construction Tax Payable",
+        "zh_CN": "应交税费 - 应交城市维护建设税"
+      },
+      "code": "2221.12",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222113",
+      "name": {
+        "en_US": "Tax Payable - Education Surcharge Payable",
+        "zh_CN": "应交税费 - 应交教育费附加"
+      },
+      "code": "2221.13",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222114",
+      "name": {
+        "en_US": "Tax Payable - Local Education Surcharge Payable",
+        "zh_CN": "应交税费 - 应交地方教育费附加"
+      },
+      "code": "2221.14",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222115",
+      "name": {
+        "en_US": "Tax Payable - Consumption Tax Payable",
+        "zh_CN": "应交税费 - 应交消费税"
+      },
+      "code": "2221.15",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_222116",
+      "name": {
+        "en_US": "Tax Payable - Stamp Duty Payable",
+        "zh_CN": "应交税费 - 应交印花税"
+      },
+      "code": "2221.16",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": "l10n_cn_common_account_2221",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2231",
+      "name": {
+        "en_US": "Interest Payable",
+        "zh_CN": "应付利息"
+      },
+      "code": "2231",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2241",
+      "name": {
+        "en_US": "Other Payables",
+        "zh_CN": "其他应付款"
+      },
+      "code": "2241",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2401",
+      "name": {
+        "en_US": "Deferred Income",
+        "zh_CN": "递延收益"
+      },
+      "code": "2401",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2501",
+      "name": {
+        "en_US": "Long-Term Loan",
+        "zh_CN": "长期借款"
+      },
+      "code": "2501",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_cn_common_account_2701",
+      "name": {
+        "en_US": "Long-Term Payables",
+        "zh_CN": "长期应付款"
+      },
+      "code": "2701",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "l10n_cn_tax_group_vat_6",
+      "name": {
+        "en_US": "VAT 6%",
+        "zh_CN": "增值税6%"
+      },
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_tax_group_vat_9",
+      "name": {
+        "en_US": "VAT 9%",
+        "zh_CN": "增值税9%"
+      },
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_tax_group_vat_13",
+      "name": {
+        "en_US": "VAT 13%",
+        "zh_CN": "增值税13%"
+      },
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_tax_group_vat_5",
+      "name": {
+        "en_US": "VAT 5%",
+        "zh_CN": "增值税5%"
+      },
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_tax_group_vat_3",
+      "name": {
+        "en_US": "VAT 3%",
+        "zh_CN": "增值税3%"
+      },
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_tax_group_vat_0",
+      "name": {
+        "en_US": "VAT 0%",
+        "zh_CN": "增值税0%"
+      },
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_tax_group_vat_exempt",
+      "name": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "countryCode": "CN"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_cn_fp_special",
+      "sequence": 1,
+      "name": {
+        "en_US": "VAT Special Invoice",
+        "zh_CN": "增值税专票"
+      },
+      "autoApply": true,
+      "vatRequired": true,
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_fp_other",
+      "sequence": 2,
+      "name": {
+        "en_US": "VAT Other Invoice",
+        "zh_CN": "增值税其他发票"
+      },
+      "autoApply": true,
+      "vatRequired": true,
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_fp_no",
+      "sequence": 3,
+      "name": {
+        "en_US": "No VAT Invoice",
+        "zh_CN": "无增值税发票"
+      },
+      "autoApply": true,
+      "vatRequired": true,
+      "countryCode": "CN"
+    },
+    {
+      "xmlid": "l10n_cn_fp_oversea",
+      "sequence": 4,
+      "name": {
+        "en_US": "Oversea",
+        "zh_CN": "进出口"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "l10n_cn_tax_sales_13_G_S",
+      "name": {
+        "en_US": "13% G S",
+        "zh_CN": "13% 货 专票"
+      },
+      "description": {
+        "en_US": "13% - Goods and processing, repair and replacement services - VAT Special Invoice",
+        "zh_CN": "13%税率 - 货物及加工修理修配劳务 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_13_G_O", "l10n_cn_tax_sales_13_G_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_13_G_O",
+      "name": {
+        "en_US": "13% G O",
+        "zh_CN": "13% 货 其他票"
+      },
+      "description": {
+        "en_US": "13% - Goods and processing, repair and replacement services - VAT Other Invoice",
+        "zh_CN": "13%税率 - 货物及加工修理修配劳务 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_13_G_S", "l10n_cn_tax_sales_13_G_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_13_G_N",
+      "name": {
+        "en_US": "13% G N",
+        "zh_CN": "13% 货 无票"
+      },
+      "description": {
+        "en_US": "13% - Goods and processing, repair and replacement services - No Invoice",
+        "zh_CN": "13%税率 - 货物及加工修理修配劳务 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_13_G_S", "l10n_cn_tax_sales_13_G_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 货 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_13_S_S",
+      "name": {
+        "en_US": "13% S S",
+        "zh_CN": "13% 服 专票"
+      },
+      "description": {
+        "en_US": "13% - Service, immovable property and intangible asset - VAT Special Invoice",
+        "zh_CN": "13%税率 - 服务、不动产和无形资产 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_13_S_O", "l10n_cn_tax_sales_13_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_13_S_O",
+      "name": {
+        "en_US": "13% S O",
+        "zh_CN": "13% 服 其他票"
+      },
+      "description": {
+        "en_US": "13% - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "13%税率 - 服务、不动产和无形资产 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_13_S_S", "l10n_cn_tax_sales_13_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_13_S_N",
+      "name": {
+        "en_US": "13% S N",
+        "zh_CN": "13% 服 无票"
+      },
+      "description": {
+        "en_US": "13% - Service, immovable property and intangible asset - VAT No Invoice",
+        "zh_CN": "13%税率 - 服务、不动产和无形资产 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_13_S_S", "l10n_cn_tax_sales_13_S_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_9_G_S",
+      "name": {
+        "en_US": "9% G S",
+        "zh_CN": "9% 货 专票"
+      },
+      "description": {
+        "en_US": "9% - Goods and processing, repair and replacement services - VAT Special Invoice",
+        "zh_CN": "9%税率 - 货物及加工修理修配劳务 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_9_G_O", "l10n_cn_tax_sales_9_G_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_9_G_O",
+      "name": {
+        "en_US": "9% G O",
+        "zh_CN": "9% 货 其他票"
+      },
+      "description": {
+        "en_US": "9% - Goods and processing, repair and replacement services - VAT Other Invoice",
+        "zh_CN": "9%税率 - 货物及加工修理修配劳务 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_9_G_S", "l10n_cn_tax_sales_9_G_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_9_G_N",
+      "name": {
+        "en_US": "9% G N",
+        "zh_CN": "9% 货 无票"
+      },
+      "description": {
+        "en_US": "9% - Goods and processing, repair and replacement services - No Invoice",
+        "zh_CN": "9%税率 - 货物及加工修理修配劳务 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_9_G_S", "l10n_cn_tax_sales_9_G_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 货 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_9_S_S",
+      "name": {
+        "en_US": "9% S S",
+        "zh_CN": "9% 服 专票"
+      },
+      "description": {
+        "en_US": "9% - Service, immovable property and intangible asset - VAT Special Invoice",
+        "zh_CN": "9%税率 - 服务、不动产和无形资产 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_9_S_O", "l10n_cn_tax_sales_9_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_9_S_O",
+      "name": {
+        "en_US": "9% S O",
+        "zh_CN": "9% 服 其他票"
+      },
+      "description": {
+        "en_US": "9% - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "9%税率 - 服务、不动产和无形资产 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_9_S_S", "l10n_cn_tax_sales_9_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_9_S_N",
+      "name": {
+        "en_US": "9% S N",
+        "zh_CN": "9% 服 无票"
+      },
+      "description": {
+        "en_US": "9% - Service, immovable property and intangible asset - VAT No Invoice",
+        "zh_CN": "9%税率 - 服务、不动产和无形资产 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_9_S_S", "l10n_cn_tax_sales_9_S_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_6_S",
+      "name": {
+        "en_US": "6% S",
+        "zh_CN": "6% 专票"
+      },
+      "description": {
+        "en_US": "6% - VAT Special Invoice",
+        "zh_CN": "6%税率 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "6%",
+        "zh_CN": "6%"
+      },
+      "amount": "6",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_6",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_6_O", "l10n_cn_tax_sales_6_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_6_O",
+      "name": {
+        "en_US": "6% O",
+        "zh_CN": "6% 其他票"
+      },
+      "description": {
+        "en_US": "6% - VAT Other Invoice",
+        "zh_CN": "6%税率 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "6%",
+        "zh_CN": "6%"
+      },
+      "amount": "6",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_6",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_6_S", "l10n_cn_tax_sales_6_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_6_N",
+      "name": {
+        "en_US": "6% N",
+        "zh_CN": "6% 无票"
+      },
+      "description": {
+        "en_US": "6% - VAT No Invoice",
+        "zh_CN": "6%税率 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "6%",
+        "zh_CN": "6%"
+      },
+      "amount": "6",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_6",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_6_S", "l10n_cn_tax_sales_6_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_5_S_S",
+      "name": {
+        "en_US": "5% S S",
+        "zh_CN": "5% 服 专票"
+      },
+      "description": {
+        "en_US": "5% - Service, immovable property and intangible asset - VAT Special Invoice",
+        "zh_CN": "5%征收率 - 服务、不动产和无形资产 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "5%",
+        "zh_CN": "5%"
+      },
+      "amount": "5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_5_S_O", "l10n_cn_tax_sales_5_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_5_S_O",
+      "name": {
+        "en_US": "5% S O",
+        "zh_CN": "5% 服 其他票"
+      },
+      "description": {
+        "en_US": "5% - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "5%征收率 - 服务、不动产和无形资产 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "5%",
+        "zh_CN": "5%"
+      },
+      "amount": "5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_5_S_S", "l10n_cn_tax_sales_5_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_5_S_N",
+      "name": {
+        "en_US": "5% S N",
+        "zh_CN": "5% 服 无票"
+      },
+      "description": {
+        "en_US": "5% - Service, immovable property and intangible asset - VAT No Invoice",
+        "zh_CN": "5%征收率 - 服务、不动产和无形资产 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "5%",
+        "zh_CN": "5%"
+      },
+      "amount": "5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_5_S_S", "l10n_cn_tax_sales_5_S_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_G_S",
+      "name": {
+        "en_US": "3% G S",
+        "zh_CN": "3% 货 专票"
+      },
+      "description": {
+        "en_US": "3% - Goods and processing, repair and replacement services - VAT Special Invoice",
+        "zh_CN": "3%征收率 - 货物及加工修理修配劳务 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_3_G_O", "l10n_cn_tax_sales_3_G_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_G_O",
+      "name": {
+        "en_US": "3% G O",
+        "zh_CN": "3% 货 其他票"
+      },
+      "description": {
+        "en_US": "3% - Goods and processing, repair and replacement services - VAT Other Invoice",
+        "zh_CN": "3%征收率 - 货物及加工修理修配劳务 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_3_G_S", "l10n_cn_tax_sales_3_G_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_G_N",
+      "name": {
+        "en_US": "3% G N",
+        "zh_CN": "3% 货 无票"
+      },
+      "description": {
+        "en_US": "3% - Goods and processing, repair and replacement services - No Invoice",
+        "zh_CN": "3%征收率 - 货物及加工修理修配劳务 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_3_G_S", "l10n_cn_tax_sales_3_G_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 货 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_S_S",
+      "name": {
+        "en_US": "3% S S",
+        "zh_CN": "3% 服 专票"
+      },
+      "description": {
+        "en_US": "3% - Service, immovable property and intangible asset - VAT Special Invoice",
+        "zh_CN": "3%征收率 - 服务、不动产和无形资产 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_3_S_O", "l10n_cn_tax_sales_3_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_S_O",
+      "name": {
+        "en_US": "3% S O",
+        "zh_CN": "3% 服 其他票"
+      },
+      "description": {
+        "en_US": "3% - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "3%征收率 - 服务、不动产和无形资产 - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_3_S_S", "l10n_cn_tax_sales_3_S_N"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 其他票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_S_N",
+      "name": {
+        "en_US": "3% S N",
+        "zh_CN": "3% 服 无票"
+      },
+      "description": {
+        "en_US": "3% - Service, immovable property and intangible asset - VAT No Invoice",
+        "zh_CN": "3%征收率 - 服务、不动产和无形资产 - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["l10n_cn_tax_sales_3_S_S", "l10n_cn_tax_sales_3_S_O"],
+      "fiscalPositionXmlids": ["l10n_cn_fp_no"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 服 无票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ECR_G_O",
+      "name": {
+        "en_US": "0% ECR G O",
+        "zh_CN": "0% 免抵退 货 其他票"
+      },
+      "description": {
+        "en_US": "0% - Exemption, Credit and Refund - Goods and processing, repair and replacement services - VAT Other Invoice",
+        "zh_CN": "0% 免抵退 - 货物及加工修理修配劳务  - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ECR_G_N",
+      "name": {
+        "en_US": "0% ECR G N",
+        "zh_CN": "0% 免抵退 货 无票"
+      },
+      "description": {
+        "en_US": "0% - Exemption, Credit and Refund - Goods and processing, repair and replacement services - No Invoice",
+        "zh_CN": "0% 免抵退 - 货物及加工修理修配劳务  - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ECR_S_O",
+      "name": {
+        "en_US": "0% ECR S O",
+        "zh_CN": "0% 免抵退 服 其他票"
+      },
+      "description": {
+        "en_US": "0% - Exemption, Credit and Refund - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "0% 免抵退 - 服务、不动产和无形资产  - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ECR_S_N",
+      "name": {
+        "en_US": "0% ECR S N",
+        "zh_CN": "0% 免抵退 服 无票"
+      },
+      "description": {
+        "en_US": "0% - Exemption, Credit and Refund - Service, immovable property and intangible asset - No Invoice",
+        "zh_CN": "0% 免抵退 - 服务、不动产和无形资产  - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免抵退 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_E_G_S",
+      "name": {
+        "en_US": "E G S",
+        "zh_CN": "免税 货 专票"
+      },
+      "description": {
+        "en_US": "Tax Exemption  - Goods and processing, repair and replacement services - VAT Special Invoice",
+        "zh_CN": "免税 - 货物及加工修理修配劳务  - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_exempt",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_E_G_O",
+      "name": {
+        "en_US": "E G O",
+        "zh_CN": "免税 货 其他票"
+      },
+      "description": {
+        "en_US": "Tax Exemption  - Goods and processing, repair and replacement services - VAT Other Invoice",
+        "zh_CN": "免税 - 货物及加工修理修配劳务  - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_exempt",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_E_G_N",
+      "name": {
+        "en_US": "E G N",
+        "zh_CN": "免税 货 无票"
+      },
+      "description": {
+        "en_US": "Tax Exemption  - Goods and processing, repair and replacement services - No Invoice",
+        "zh_CN": "免税 - 货物及加工修理修配劳务  - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_exempt",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_E_S_O",
+      "name": {
+        "en_US": "E S O",
+        "zh_CN": "免税 服 其他票"
+      },
+      "description": {
+        "en_US": "Tax Exemption  - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "免税 - 服务、不动产和无形资产  - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_exempt",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_E_S_N",
+      "name": {
+        "en_US": "E S N",
+        "zh_CN": "免税 服 无票"
+      },
+      "description": {
+        "en_US": "Tax Exemption - Service, immovable property and intangible asset - No Invoice",
+        "zh_CN": "免税 - 服务、不动产和无形资产  - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_exempt",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ER_G_S",
+      "name": {
+        "en_US": "0% ER G S",
+        "zh_CN": "0% 免退税 货 专票"
+      },
+      "description": {
+        "en_US": "0% - Exemption and Refund - Goods and processing, repair and replacement services - VAT Special Invoice",
+        "zh_CN": "0% 免退税 - 货物及加工修理修配劳务  - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 专票 销项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210101"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ER_G_O",
+      "name": {
+        "en_US": "0% ER G O",
+        "zh_CN": "0% 免退税 货 其他票"
+      },
+      "description": {
+        "en_US": "0% - Exemption and Refund - Goods and processing, repair and replacement services - VAT Other Invoice",
+        "zh_CN": "0% 免退税 - 货物及加工修理修配劳务  - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ER_G_N",
+      "name": {
+        "en_US": "0% ER G N",
+        "zh_CN": "0% 免退税 货 无票"
+      },
+      "description": {
+        "en_US": "0% - Exemption and Refund - Goods and processing, repair and replacement services - No Invoice",
+        "zh_CN": "0% 免退税 - 货物及加工修理修配劳务  - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 货 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ER_S_O",
+      "name": {
+        "en_US": "0% ER S O",
+        "zh_CN": "0% 免退税 服 其他票"
+      },
+      "description": {
+        "en_US": "0% - Exemption and Refund - Service, immovable property and intangible asset - VAT Other Invoice",
+        "zh_CN": "0% 免退税 - 服务、不动产和无形资产  - 增值税其他发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 其他票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_0_ER_S_N",
+      "name": {
+        "en_US": "0% ER S N",
+        "zh_CN": "0% 免退税 服 无票"
+      },
+      "description": {
+        "en_US": "0% - Exemption and Refund - Service, immovable property and intangible asset - No Invoice",
+        "zh_CN": "0% 免退税 - 服务、不动产和无形资产  - 未开具发票"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["0% 免税 服 无票 销售额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_R_2",
+      "name": {
+        "en_US": "3% R 2%",
+        "zh_CN": "3% 减按 2%"
+      },
+      "description": {
+        "en_US": "3% levy rate reduced to 2% - Goods - VAT General Invoice",
+        "zh_CN": "3% 征收率减按 2% - 货物 - 普票"
+      },
+      "invoiceLabel": {
+        "en_US": "2%",
+        "zh_CN": "2%"
+      },
+      "amount": null,
+      "amountType": "group",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": null,
+      "childrenTaxXmlids": ["l10n_cn_tax_sales_3_G_O", "l10n_cn_tax_sales_1_R"],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_R_1",
+      "name": {
+        "en_US": "3% R 1%",
+        "zh_CN": "3% 减按 1%"
+      },
+      "description": {
+        "en_US": "3% levy rate reduced to 1% - Goods - VAT General Invoice",
+        "zh_CN": "3% 征收率减按 1% - 货物 - 普票"
+      },
+      "invoiceLabel": {
+        "en_US": "1%",
+        "zh_CN": "1%"
+      },
+      "amount": null,
+      "amountType": "group",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": null,
+      "childrenTaxXmlids": ["l10n_cn_tax_sales_3_G_O", "l10n_cn_tax_sales_2_R"],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_3_R_1_5",
+      "name": {
+        "en_US": "3% R 1.5%",
+        "zh_CN": "3% 减按 1.5%"
+      },
+      "description": {
+        "en_US": "3% levy rate reduced to 1.5% - Service - VAT General Invoice",
+        "zh_CN": "3% 征收率减按 1.5% - 服务 - 普票"
+      },
+      "invoiceLabel": {
+        "en_US": "1.5%",
+        "zh_CN": "1.5%"
+      },
+      "amount": null,
+      "amountType": "group",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": null,
+      "childrenTaxXmlids": ["l10n_cn_tax_sales_3_S_O", "l10n_cn_tax_sales_1_5_R"],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_2_R",
+      "name": {
+        "en_US": "2% R",
+        "zh_CN": "2% 减免"
+      },
+      "description": {
+        "en_US": "2% Reduction",
+        "zh_CN": "2% 减免"
+      },
+      "invoiceLabel": {
+        "en_US": "2%",
+        "zh_CN": "2%"
+      },
+      "amount": "-2",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_1_5_R",
+      "name": {
+        "en_US": "1.5% R",
+        "zh_CN": "1.5% 减免"
+      },
+      "description": {
+        "en_US": "1.5% Reduction",
+        "zh_CN": "1.5% 减免"
+      },
+      "invoiceLabel": {
+        "en_US": "1.5%",
+        "zh_CN": "1.5%"
+      },
+      "amount": "-1.5",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_sales_1_R",
+      "name": {
+        "en_US": "1% R",
+        "zh_CN": "1% 减免"
+      },
+      "description": {
+        "en_US": "1% Reduction",
+        "zh_CN": "1% 减免"
+      },
+      "invoiceLabel": {
+        "en_US": "1%",
+        "zh_CN": "1%"
+      },
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222109"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_13_I_S",
+      "name": {
+        "en_US": "13% I S",
+        "zh_CN": "13% 进项抵扣 专票"
+      },
+      "description": {
+        "en_US": "13% - Input tax - VAT Special Invoice",
+        "zh_CN": "13%税率 - 进项税抵扣 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_9_I_S",
+      "name": {
+        "en_US": "9% I S",
+        "zh_CN": "9% 进项抵扣 专票"
+      },
+      "description": {
+        "en_US": "9% - Input tax - VAT Special Invoice",
+        "zh_CN": "9%税率 - 进项税抵扣 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_6_I_S",
+      "name": {
+        "en_US": "6% I S",
+        "zh_CN": "6% 进项抵扣 专票"
+      },
+      "description": {
+        "en_US": "6% - Input tax - VAT Special Invoice",
+        "zh_CN": "6%税率 - 进项税抵扣 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "6%",
+        "zh_CN": "6%"
+      },
+      "amount": "6",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_6",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_5_I_S",
+      "name": {
+        "en_US": "5% I S",
+        "zh_CN": "5% 进项抵扣 专票"
+      },
+      "description": {
+        "en_US": "5% - Input tax - VAT Special Invoice",
+        "zh_CN": "5%征收率 - 进项税抵扣 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "5%",
+        "zh_CN": "5%"
+      },
+      "amount": "5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_3_I_S",
+      "name": {
+        "en_US": "3% I S",
+        "zh_CN": "3% 进项抵扣 专票"
+      },
+      "description": {
+        "en_US": "3% - Input tax - VAT Special Invoice",
+        "zh_CN": "3%征收率 - 进项税抵扣 - 增值税专用发票"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_special"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 进项 专票 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3% 进项 专票 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_13_I_C",
+      "name": {
+        "en_US": "13% I C",
+        "zh_CN": "13% 进项抵扣 海关"
+      },
+      "description": {
+        "en_US": "13% - Input tax - Customs Import VAT Special Payment Receipt",
+        "zh_CN": "13%税率 - 进项税抵扣 - 海关进口增值税专用缴款书"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 海关 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 海关 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 海关 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 海关 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_9_I_C",
+      "name": {
+        "en_US": "9% I C",
+        "zh_CN": "9% 进项抵扣 海关"
+      },
+      "description": {
+        "en_US": "9% - Input tax - Customs Import VAT Special Payment Receipt",
+        "zh_CN": "9%税率 - 进项税抵扣 - 海关进口增值税专用缴款书"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 海关 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 海关 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 海关 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 海关 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_9_I_A",
+      "name": {
+        "en_US": "9% I A",
+        "zh_CN": "9% 进项抵扣 农产品"
+      },
+      "description": {
+        "en_US": "9% - Input tax - Agricultural product purchasing or sales invoice",
+        "zh_CN": "9%税率 - 进项税抵扣 - 农产品收购发票或者销售发票"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 农产品 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 农产品 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 农产品 金额"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 农产品 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_13_I_W",
+      "name": {
+        "en_US": "13% I W",
+        "zh_CN": "13% 进项抵扣 代扣代缴"
+      },
+      "description": {
+        "en_US": "13% - Input tax - Withholding tax Payment Receipt",
+        "zh_CN": "13%税率 - 进项税抵扣 - 代扣代缴税收缴款凭证"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 代扣代缴 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222108"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13% 进项 代扣代缴 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222108"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_9_I_W",
+      "name": {
+        "en_US": "9% I W",
+        "zh_CN": "9% 进项抵扣 代扣代缴"
+      },
+      "description": {
+        "en_US": "9% - Input tax - Withholding tax Payment Receipt",
+        "zh_CN": "9%税率 - 进项税抵扣 - 代扣代缴税收缴款凭证"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 代扣代缴 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222108"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9% 进项 代扣代缴 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222108"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_6_I_W",
+      "name": {
+        "en_US": "6% I W",
+        "zh_CN": "6% 进项抵扣 代扣代缴"
+      },
+      "description": {
+        "en_US": "6% - Input tax - Withholding tax Payment Receipt",
+        "zh_CN": "6%税率 - 进项税抵扣 - 代扣代缴税收缴款凭证"
+      },
+      "invoiceLabel": {
+        "en_US": "6%",
+        "zh_CN": "6%"
+      },
+      "amount": "6",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_6",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 进项 代扣代缴 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222108"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6% 进项 代扣代缴 进项税额"],
+          "accountXmlid": "l10n_cn_common_account_22210102"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_cn_common_account_222108"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_13_I_ND",
+      "name": {
+        "en_US": "13% I ND",
+        "zh_CN": "13% 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "13% - Input tax - Non deductible",
+        "zh_CN": "13%税率 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "13%",
+        "zh_CN": "13%"
+      },
+      "amount": "13",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_13",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_9_I_ND",
+      "name": {
+        "en_US": "9% I ND",
+        "zh_CN": "9% 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "9% - Input tax - Non deductible",
+        "zh_CN": "9%税率 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "9%",
+        "zh_CN": "9%"
+      },
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_9",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_6_I_ND",
+      "name": {
+        "en_US": "6% I ND",
+        "zh_CN": "6% 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "6% - Input tax - Non deductible",
+        "zh_CN": "6%税率 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "6%",
+        "zh_CN": "6%"
+      },
+      "amount": "6",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_6",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_5_I_ND",
+      "name": {
+        "en_US": "5% I ND",
+        "zh_CN": "5% 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "5% - Input tax - Non deductible",
+        "zh_CN": "5%征收率 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "5%",
+        "zh_CN": "5%"
+      },
+      "amount": "5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_3_I_ND",
+      "name": {
+        "en_US": "3% I ND",
+        "zh_CN": "3% 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "3% - Input tax - Non deductible",
+        "zh_CN": "3%征收率 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "zh_CN": "3%"
+      },
+      "amount": "3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_3",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_other"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_0_I_ND",
+      "name": {
+        "en_US": "0% I ND",
+        "zh_CN": "0% 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "0% - Input tax - Non deductible",
+        "zh_CN": "零税率 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "zh_CN": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cn_tax_purchase_E_I_ND",
+      "name": {
+        "en_US": "E I ND",
+        "zh_CN": "免税 进项不可抵扣"
+      },
+      "description": {
+        "en_US": "Tax Exemption - Input tax - Non deductible",
+        "zh_CN": "免税 - 进项税不可抵扣"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Exemption",
+        "zh_CN": "免税"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_cn_tax_group_vat_exempt",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_cn_fp_oversea"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    }
+  ],
+  "tagNames": [
+    "13% 货 专票 销售额",
+    "13% 货 专票 销项税额",
+    "13% 货 其他票 销售额",
+    "13% 货 其他票 销项税额",
+    "13% 货 无票 销售额",
+    "13% 货 无票 销项税额",
+    "13% 服 专票 销售额",
+    "13% 服 专票 销项税额",
+    "13% 服 其他票 销售额",
+    "13% 服 其他票 销项税额",
+    "13% 服 无票 销售额",
+    "13% 服 无票 销项税额",
+    "9% 货 专票 销售额",
+    "9% 货 专票 销项税额",
+    "9% 货 其他票 销售额",
+    "9% 货 其他票 销项税额",
+    "9% 货 无票 销售额",
+    "9% 货 无票 销项税额",
+    "9% 服 专票 销售额",
+    "9% 服 专票 销项税额",
+    "9% 服 其他票 销售额",
+    "9% 服 其他票 销项税额",
+    "9% 服 无票 销售额",
+    "9% 服 无票 销项税额",
+    "6% 专票 销售额",
+    "6% 专票 销项税额",
+    "6% 其他票 销售额",
+    "6% 其他票 销项税额",
+    "6% 无票 销售额",
+    "6% 无票 销项税额",
+    "5% 服 专票 销售额",
+    "5% 服 专票 销项税额",
+    "5% 服 其他票 销售额",
+    "5% 服 其他票 销项税额",
+    "5% 服 无票 销售额",
+    "5% 服 无票 销项税额",
+    "3% 货 专票 销售额",
+    "3% 货 专票 销项税额",
+    "3% 货 其他票 销售额",
+    "3% 货 其他票 销项税额",
+    "3% 货 无票 销售额",
+    "3% 货 无票 销项税额",
+    "3% 服 专票 销售额",
+    "3% 服 专票 销项税额",
+    "3% 服 其他票 销售额",
+    "3% 服 其他票 销项税额",
+    "3% 服 无票 销售额",
+    "3% 服 无票 销项税额",
+    "0% 免抵退 货 其他票 销售额",
+    "0% 免抵退 货 无票 销售额",
+    "0% 免抵退 服 其他票 销售额",
+    "0% 免抵退 服 无票 销售额",
+    "0% 免税 货 专票 销售额",
+    "0% 免税 货 专票 销项税额",
+    "0% 免税 货 其他票 销售额",
+    "0% 免税 货 无票 销售额",
+    "0% 免税 服 其他票 销售额",
+    "0% 免税 服 无票 销售额",
+    "13% 进项 专票 金额",
+    "13% 进项 专票 进项税额",
+    "9% 进项 专票 金额",
+    "9% 进项 专票 进项税额",
+    "6% 进项 专票 金额",
+    "6% 进项 专票 进项税额",
+    "5% 进项 专票 金额",
+    "5% 进项 专票 进项税额",
+    "3% 进项 专票 金额",
+    "3% 进项 专票 进项税额",
+    "13% 进项 海关 金额",
+    "13% 进项 海关 进项税额",
+    "9% 进项 海关 金额",
+    "9% 进项 海关 进项税额",
+    "9% 进项 农产品 金额",
+    "9% 进项 农产品 进项税额",
+    "13% 进项 代扣代缴 进项税额",
+    "9% 进项 代扣代缴 进项税额",
+    "6% 进项 代扣代缴 进项税额"
+  ]
+}

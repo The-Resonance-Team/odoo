@@ -19,6 +19,7 @@ export async function resolveVnTaxes(
   maps: {
     readonly groupIdByXmlid: ReadonlyMap<string, bigint>;
     readonly accountIdByXmlid: ReadonlyMap<string, bigint>;
+    readonly accountTypeByXmlid: ReadonlyMap<string, string>;
     readonly tagIdByName: ReadonlyMap<string, bigint>;
   },
 ): Promise<ReadonlyMap<string, bigint>> {

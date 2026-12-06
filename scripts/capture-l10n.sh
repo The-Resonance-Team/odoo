@@ -16,10 +16,11 @@ PG_IMAGE=postgres@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bb
 
 TEMPLATE=${1:-}
 case "$TEMPLATE" in
+  vn) MODULE=l10n_vn; COUNTRY=base.vn ;;
   uk) MODULE=l10n_uk; COUNTRY=base.uk ;;
   cn) MODULE=l10n_cn; COUNTRY=base.cn ;;
   us) MODULE=l10n_us_account; COUNTRY=base.us ;;
-  *) echo "usage: $0 uk|cn|us" >&2; exit 1 ;;
+  *) echo "usage: $0 vn|uk|cn|us" >&2; exit 1 ;;
 esac
 
 HERE=$(cd "$(dirname "$0")" && pwd)

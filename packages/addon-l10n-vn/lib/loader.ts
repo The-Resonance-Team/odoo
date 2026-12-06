@@ -35,6 +35,7 @@
 import type { PrismaClient } from '@prisma/client';
 
 import { resolveVnAccounts } from './accounts';
+import { VN_ACCOUNTS } from './bundle';
 import { applyVnCompanyDefaults } from './defaults';
 import { unsupportedReload, VnLoadError } from './errors';
 import { applyVnFiliation } from './filiation';
@@ -137,9 +138,11 @@ async function loadInTx(tx: Tx, request: VnLoadRequest): Promise<VnLoadResult> {
   const tagIdByName = await resolveVnTags(ctx);
   const groupIdByXmlid = await resolveVnTaxGroups(ctx);
   const accountIdByXmlid = await resolveVnAccounts(ctx);
+  const accountTypeByXmlid = new Map(VN_ACCOUNTS.map((a) => [a.xmlid, a.accountType]));
   const taxIdByXmlid = await resolveVnTaxes(ctx, {
     groupIdByXmlid,
     accountIdByXmlid,
+    accountTypeByXmlid,
     tagIdByName,
   });
   await applyVnFiliation(ctx, taxIdByXmlid);

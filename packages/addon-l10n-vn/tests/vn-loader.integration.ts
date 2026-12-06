@@ -23,7 +23,8 @@ describe('VN loader on disposable PostgreSQL', () => {
       tags: 27,
       accounts: 5,
       taxes: 31,
-      repartitionLines: 92,
+      // 92 template lines + 4 Odoo default lines for each of the 8 group taxes.
+      repartitionLines: 124,
       filiation: 16,
       rateVersions: 31,
       identifiers: 43,
@@ -107,7 +108,7 @@ describe('VN loader on disposable PostgreSQL', () => {
     expect(replay.existing.taxGroups).toBe(7);
     expect(replay.existing.accounts).toBe(5);
     expect(replay.existing.tags).toBe(27);
-    expect(replay.existing.repartitionLines).toBe(92);
+    expect(replay.existing.repartitionLines).toBe(124);
     expect(replay.existing.rateVersions).toBe(31);
     expect(replay.existing.filiation).toBe(16);
   });

@@ -66,7 +66,7 @@ Các wave sau là đề xuất, chưa xác nhận là thứ tự thực hiện h
 
 ```mermaid
 flowchart TB
-    W0["Wave 0 · TAX — đề xuất<br/>pkg-tax: một số vector đã khớp<br/>còn: các hành vi chưa kiểm chứng · loader · service layer<br/>ADR 0011 date-versioned rates: selection layer BUILT (pkg-tax rate-version selection + split service + document-date selection + VN/CN loaders); database adapter (shared config), draft recompute, posting and authorization chưa build"]
+    W0["Wave 0 · TAX — đề xuất<br/>pkg-tax: một số vector đã khớp<br/>còn: các hành vi chưa kiểm chứng · loader · service layer<br/>ADR 0011 date-versioned rates: selection layer BUILT (pkg-tax rate-version selection + split service + document-date selection + VN/CN/UK loaders); database adapter (shared config), draft recompute, posting and authorization chưa build"]
     W1["Wave 1 · BASE master data<br/>partner · product · analytic<br/>uom · currency: một phần đã port"]
     W2["Wave 2 · ACCOUNT core<br/>journal entries · posting · partner ledger<br/>payments · reports P&L / balance sheet"]
     W3["Wave 3 · STOCK + SALE/PURCHASE<br/>moves · quants · reservations<br/>sale: order→delivery→invoice · purchase đối xứng"]
@@ -112,7 +112,7 @@ những phần phải có để kiểm thử hành vi và những phần cần t
 | --- | --- |
 | Schema S1–S24 (1,776 models, 505 migrations) | Đã port các lát cắt lưu trữ; parity toàn bộ chưa được xác nhận |
 | `pkg-tax` / `pkg-currency` / `addon-uom` | Có kiểm thử đối chiếu cho một số trường hợp; parity toàn bộ chưa được xác nhận |
-| ADR 0011 date-versioned tax rates (Wave 0) | Intentional Odoo difference (not parity); user approved implementation in Wave 0 with the rules in [ADR 0011](adr/0011-date-versioned-tax-rates.md) — selection layer BUILT (pkg-tax rate-version selection, internal split service, document-date selection, VN and CN loaders); the document-to-compute database adapter, draft recompute, posting and authorization remain unbuilt |
+| ADR 0011 date-versioned tax rates (Wave 0) | Intentional Odoo difference (not parity); user approved implementation in Wave 0 with the rules in [ADR 0011](adr/0011-date-versioned-tax-rates.md) — selection layer BUILT (pkg-tax rate-version selection, internal split service, document-date selection, VN, CN and UK loaders); the document-to-compute database adapter, draft recompute, posting and authorization remain unbuilt |
 | `FloatRoundError` (#72 B2) | Đã triển khai; 1.150 vector khớp nguồn Odoo và 1.151 test pass ngày 2026-12-06; xem [ledger](diff/tax.md) |
 | Tracer migration (partner, analytic, currency, stock) | chỉ fixture, chưa production |
 | Behavior families khác (account, stock, sale, …) | ⏳ chưa bắt đầu |

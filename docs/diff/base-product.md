@@ -178,3 +178,27 @@ Evidence: `odoo-old/addons/product/models/product_template.py`,
 `odoo-old/addons/account/models/product.py`,
 `odoo-old/addons/product/tests/test_product_pricelist.py`, and the tests under
 `packages/addon-product/tests/`.
+
+## Read service
+
+`apps/api/src/product-read/` (`ProductReadService`, no route, not registered
+in AppModule) reads `product.template` by id or as a paged list and normalizes
+core fields with the pure ports above: `getMainUom`, `getAvailableUoms`,
+`hasMultipleUoms` (the `uom.group_uom` flag is an input, not a `res.groups`
+lookup), `computeProductVariantCount` / `computeProductVariantId` and
+`computeVolume` / `computeWeight` over the template's variants. Active
+variants are `product_variant_ids` under `active_test`; archived variants are
+only read by the addon retry. The company scope keeps rows of the requested
+company and shared rows (`company_id` NULL); the list skips archived templates
+unless `activeOnly` is false. `list_price` crosses as exact DECIMAL text.
+
+Status and evidence: 7 integration tests (23 expects) on a disposable
+PostgreSQL 19 database with the full migration replay
+(`product-read.integration.ts`). Verified: volume and weight from several
+agreeing active variants, the archived-variant retry when none is active,
+variant count and first default variant, single versus multi-UoM unit sets and
+the has-multiple flag, the translated name, out-of-company and missing ids
+reading as null, shared templates staying visible, active filtering and paging.
+Unknown: price engineering and the company-dependent `standard_price`,
+attribute-driven variants, packaging records, tax relations, and the Odoo
+company record rule beyond exact company or shared.

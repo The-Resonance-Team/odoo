@@ -26,3 +26,27 @@ derived from the cited source; it is not a differential claim.
 The relational partner owner (`migrateResPartnerBatch`) and its database
 behavior are separate migration work, covered by the integration tests under
 `packages/addon-base/tests/migration-partner*`.
+
+## Read service
+
+`apps/api/src/partner-read/` (`PartnerReadService`, no route, not registered
+in AppModule) reads `res.partner` by id or as a paged list through the Prisma
+client and normalizes it with the pure ports above: complete/display name,
+formatted address and commercial entity (the parent chain is loaded and passed
+to `computeCommercialPartner`). The company scope keeps rows of the requested
+company and shared rows (`company_id` NULL); the list skips archived rows like
+Odoo's `active_test` unless `activeOnly` is false.
+
+Status and evidence: 7 integration tests (23 expects) on a disposable
+PostgreSQL 19 database with the full migration replay
+(`partner-read.integration.ts`). Verified: the contact display and address
+output, the unnamed address-partner type fallback, the `show_email` and
+`formatted_display_name` context branches, language resolution of the country
+name, out-of-company and missing ids reading as null, shared partners staying
+visible, active filtering and paging. Unknown: Odoo's full `res.partner`
+record rule (`partner_share` and `company_id parent_of` are not modelled), the
+exact JSON translation fallback chain (the service tries the requested
+language, `en_US`, then the first string in sorted key order), translated type
+labels, the preferred legal-entity identifier behind `show_identifier` (the
+service uses `tax_identifier`, the rewrite's `vat`), and the cost of loading
+the parent chain level by level.

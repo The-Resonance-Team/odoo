@@ -121,3 +121,29 @@ are at `analytic_account.py:38-48` and `analytic_plan.py:113-119`.
 - Tests: `packages/addon-analytic/tests/distribution.test.ts`.
 - Storage and target design: `packages/pkg-db/docs/schema-accounting-analytic-map.md`,
   [ADR 0015](../adr/0015-analytic-relational-plan-storage.md).
+
+## Read service
+
+`apps/api/src/analytic-read/` (`AnalyticReadService`, no route, not
+registered in AppModule) reads `account.analytic.distribution.model` by id or
+as a paged list and normalizes the stored `analytic_distribution` with
+`parseDistributionAccountIds` and `normalizeDistribution` against the visible
+analytic account catalog (`id`, `plan_id`, `root_plan_id`). A malformed key or
+an unknown account surfaces as the addon's typed
+`AnalyticDistributionError`; nothing is cleaned or written. The company scope
+keeps rows of the requested company and shared rows, and the account catalog is
+scoped the same way so another company's account is never resolved into the
+result. The mandatory-plan sum check is opt-in through
+`requiredRootPlanIds`: by default no sum is enforced because Odoo validates
+only mandatory plans and a stored distribution model may be partial.
+
+Status and evidence: 10 integration tests (28 expects) on a disposable
+PostgreSQL 19 database with the full migration replay
+(`analytic-read.integration.ts`). Verified: key-id sorting and duplicate
+combination merging, percentage rounding, the opt-in per-root-plan sum check,
+`root_plan_id` resolution of a sub-plan account, fail-closed unknown and
+cross-company accounts, out-of-company and missing models reading as null,
+shared models staying visible, and company-scoped paging. Unknown: applicability
+resolution and mandatory-plan discovery (the caller supplies root plan ids), the
+project plan column naming (`planColumnName` / `accountColumnName` are not
+applied), and Odoo's full record rule beyond exact company or shared.

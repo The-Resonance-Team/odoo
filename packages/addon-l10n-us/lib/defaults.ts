@@ -1,3 +1,5 @@
+import { optionsForCountry } from '@odoo/pkg-tax';
+
 import type { UsLoadCtx } from './types';
 
 /**
@@ -55,6 +57,21 @@ export async function applyUsCompanyDefaults(
   ctx.warnings.push(
     'company_stock_default_unresolved:accountProductionWipAccountId:account_account_us_wip',
   );
+
+  // ADR 0012: the US localization enables its default tax options. Only
+  // missing rows are inserted (skipDuplicates), so a company that disabled
+  // an option keeps it disabled on reload.
+  const optionIds = optionsForCountry('US');
+  if (optionIds.length > 0) {
+    await ctx.tx.companyTaxOption.createMany({
+      data: optionIds.map((optionId) => ({
+        companyId: args.companyId,
+        optionId,
+        enabled: true,
+      })),
+      skipDuplicates: true,
+    });
+  }
 
   if (Object.keys(data).length > 0) {
     await ctx.tx.companyAccount.update({

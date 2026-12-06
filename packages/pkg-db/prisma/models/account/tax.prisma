@@ -507,6 +507,22 @@ model L10nGrEdiPreferredClassification {
   @@map("l10n_gr_edi_preferred_classification")
 }
 
+// Company tax option policy (ADR 0012): which pkg-tax options a company enables.
+// New behavior of this rewrite, not an Odoo table: Odoo enables an override by
+// installing the addon. `option_id` is validated against the pkg-tax catalog by
+// the write service (the database stores the string).
+model CompanyTaxOption {
+  companyId BigInt    @map("company_id")
+  company   Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  optionId  String    @map("option_id")
+  enabled   Boolean   @default(true)
+  createdAt DateTime? @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime? @map("updated_at") @db.Timestamptz(6)
+
+  @@id([companyId, optionId])
+  @@map("company_tax_option")
+}
+
 // `account.payment.withholding.line`. Stored fields of the abstract withholding line plus `payment_id`.
 model AccountPaymentWithholdingLine {
   id                         BigInt    @id @default(autoincrement())

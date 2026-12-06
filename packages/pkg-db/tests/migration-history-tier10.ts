@@ -260,4 +260,5 @@ export const MIGRATIONS_TIER_10_UP = [
   't10_sale__sales_orders_company_accrual_accounts', // sale company accrual accounts
   't15_website_event_booth_sale_exhibitor__account_tax_rate_versions', // ADR 0011 tax rate versions
   't15_website_event_booth_sale_exhibitor__account_tax_company_defaults', // account company default taxes
+  't15_website_event_booth_sale_exhibitor__company_tax_option', // ADR 0012 company tax option policy
 ] as const;

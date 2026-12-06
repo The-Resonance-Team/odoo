@@ -81,6 +81,13 @@ describe('US loader on disposable PostgreSQL', () => {
     );
     expect(versions.rows[0]!.n).toBe('46');
 
+    // ADR 0012: the US localization enables its default option.
+    const options = await harness.prisma.companyTaxOption.findMany({
+      where: { companyId: harness.companyId, enabled: true },
+      select: { optionId: true },
+    });
+    expect(options.map((o) => o.optionId)).toEqual(['us-keep-zero-tax-lines']);
+
     // No l10n_us_account sidecar rows are created by the chart data.
     const sidecars = await harness.prisma.accountTaxL10nUsAccount.count();
     expect(sidecars).toBe(0);

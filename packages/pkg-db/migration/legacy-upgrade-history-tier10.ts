@@ -260,4 +260,5 @@ export const LEGACY_UPGRADE_TIER_10_UP = [
   't10_sale__sales_orders_company_accrual_accounts',
   't15_website_event_booth_sale_exhibitor__account_tax_rate_versions',
   't15_website_event_booth_sale_exhibitor__account_tax_company_defaults',
+  't15_website_event_booth_sale_exhibitor__company_tax_option',
 ] as const;

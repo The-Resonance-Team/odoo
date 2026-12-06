@@ -9,6 +9,7 @@ The `account` tax models live in `prisma/models/account/tax.prisma` and `tax_sid
 | `account_tax_group` | `AccountTaxGroup` | Translated `name` and `preceding_subtotal` are `jsonb`. |
 | `account_tax` | `AccountTax` | Owner-addon stored fields. Closed selections have CHECKs. |
 | `account_tax_rate_version` | `AccountTaxRateVersion` | New behavior (ADR 0011), storage only: rate versions per tax carrying `amount_type` and `amount` copied from the tax, with inclusive `effective_from`/`effective_to` dates (NULL is unbounded). A generated `daterange` period and a temporal `UNIQUE (tax_id, period WITHOUT OVERLAPS)` constraint forbid overlapping versions of one tax. The migration backfills one all-time version per existing tax. Formula, accounts, repartition lines and tags remain shared on `account_tax`. Document-date selection, draft recomputation and posting behavior are not established by this storage. |
+| `company_tax_option` (no Odoo table) | `CompanyTaxOption` | New behavior (ADR 0012): a company's enabled tax option policy, primary key `(company_id, option_id)` with a cascading company foreign key. `option_id` is a pkg-tax catalog id validated by the write service, not by the database. |
 | `account_tax_repartition_line` | `AccountTaxRepartitionLine` | `factor` is computed and not stored. |
 | `account_fiscal_position` | `AccountFiscalPosition` | Python zip and foreign-VAT constraints are not ported. |
 | `account_fiscal_position_account` | `AccountFiscalPositionAccount` | Unique `(position_id, account_src_id, account_dest_id)`. |

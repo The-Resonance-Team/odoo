@@ -47,9 +47,10 @@ test('slice S20 migrations are pinned, ordered by tier and start after tier 9', 
   );
   expect(positions.every((position) => position >= 0)).toBe(true);
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  // 23 includes the ADR 0011 account_tax_rate_versions and account_tax_company_defaults
-  // migrations, which share this tier-15 prefix with the earlier tax migrations.
-  expect(s20Migrations).toHaveLength(23);
+  // 24 includes the ADR 0011 account_tax_rate_versions and account_tax_company_defaults
+  // migrations and the ADR 0012 company_tax_option migration, which share this tier-15
+  // prefix with the earlier tax migrations.
+  expect(s20Migrations).toHaveLength(24);
   expect(s20Migrations.every((name) => s20Pattern.test(name))).toBe(true);
   // Zero-padded tiers keep text order equal to tier order, so every tier 10 name sorts after every tier 9 name.
   expect(positions[0]).toBeGreaterThan(

@@ -34,14 +34,20 @@ unchanged to `packages/pkg-currency/lib/float-round.ts` and are exposed as
 `@odoo/pkg-currency/float-round`. `addon-uom` imports and re-exports them, so
 its public API and tests are unchanged. No behavior change.
 
-## Pure currency-rate selection and unrounded conversion
+## Pure currency-rate selection and conversion
 
 `packages/pkg-currency` selects a rate using Odoo's strict-before, earliest,
 and `1.0` fallback order and preserves the float operation order
 `1 / (fromRate / toRate)` for unrounded conversions. It uses canonical
 `BigInt` identities and rejects duplicate currency/company/day rows. It does
-not resolve database records or root companies, check access, parse dates, or
-apply currency rounding; it is not Odoo's default rounded `_convert`.
+not resolve database records or root companies, check access or parse dates.
+
+The `res.currency` amount helpers are also ported: `roundCurrency`
+(`round`), `compareCurrencyAmounts` (`compare_amounts`),
+`isCurrencyZero` (`is_zero`) and `convert` (the default rounded
+`_convert`: the unrounded conversion then the target currency's `round`).
+The caller supplies the currency rounding; the package holds no currency
+records.
 
 Evidence: `odoo-old/odoo/addons/base/models/res_currency.py:174-216,225-236,348-378,433-439`,
 `odoo-old/odoo/addons/base/models/res_company.py:190-194`, and the focused

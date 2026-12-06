@@ -119,6 +119,27 @@ những phần phải có để kiểm thử hành vi và những phần cần t
 | `apps/api` | health-only scaffold |
 | pkg-secrets / auth / access evaluator / runner | ADR có, chưa build |
 
+## Wave 1 · BASE master data (kế hoạch)
+
+Mục tiêu: port behavior của các family nền (partner · product · analytic · uom · currency) theo cùng quy trình đã dùng cho tax: logic thuần trong `packages/`, đối chiếu vector Odoo thật, rồi mới nối service.
+
+Hiện trạng:
+- Schema đã có cho các model nền (S1–S24), nhưng schema không chứng minh behavior.
+- `pkg-currency` đã có rate selection và `floatRound`; các helper `round` / `compare_amounts` / `is_zero` / `_convert` có rounding của `res.currency` đã được port ở slice 1.
+- `addon-uom` đã có conversion/rounding thuần; chưa nối DB.
+- `addon-base` và `addon-analytic` hiện chỉ có code migration dữ liệu, chưa có behavior port.
+- Product sẽ nằm ở package mới `addon-product`.
+
+Thứ tự thực thi (mỗi slice là một issue/PR riêng vào nhánh tích hợp `wave-1/base-master-data`):
+1. ~~Currency completion~~ (`pkg-currency`, xong).
+2. Partner master data (`addon-base`).
+3. UoM completion (`addon-uom`).
+4. Analytic distribution (`addon-analytic`).
+5. Product master data (`addon-product`, core only).
+6. Read services (`apps/api`).
+
+Quyết định đã chốt: product ở `addon-product` mới; Wave 1 chỉ core master data (không attribute-driven variants/packaging); bằng chứng tối thiểu là unit test trích nguồn Odoo + ledger, differential runtime khi harness cho phép.
+
 ## Việc mở (open items)
 
 1. **V1.1 Enterprise source** — repo `odoo/enterprise` riêng, chưa pin; cần verify license + ranh giới addon.

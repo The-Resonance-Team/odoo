@@ -120,6 +120,18 @@ export type {
 export { computeMoveLineTotals, prepareProductBaseLine } from './lib/move-line-totals';
 
 export type {
+  LedgerTotal,
+  PartnerLedger,
+  PartnerLedgerAccountTotal,
+  PartnerLedgerEntry,
+  PartnerLedgerInput,
+  PartnerLedgerLine,
+  PartnerLedgerPartnerTotal,
+  PartnerLedgerRange,
+} from './lib/partner-ledger';
+export { computePartnerLedger } from './lib/partner-ledger';
+
+export type {
   MoveLineTaxIdsContext,
   MoveLineTaxIdsLine,
   MoveLineTaxIdsMove,

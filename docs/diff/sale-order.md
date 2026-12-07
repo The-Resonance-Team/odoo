@@ -54,6 +54,47 @@ Odoo.
 | `_can_be_invoiced_alone` | `1439-1449` | `canBeInvoicedAlone` input | **Gap**: the caller resolves the discount product. |
 | `_prepare_base_line_for_taxes_computation` | `1063-1095` | none | **Gap**: the caller prepares pkg-tax base lines (tax records, partner, rate, document tax mode, special type). |
 
+## Read flow: sale order -> deliveries -> invoices
+
+`apps/api/src/sale-flow-read/` (`SaleFlowReadService`, no route, not
+registered in AppModule) reads one sale order by id through the Prisma client
+and returns one typed flow object:
+
+- **order**: the `sale_order` row with its lines. `invoice_status` is recomputed
+  with `computeSaleOrderInvoiceStatus` from the stored line statuses,
+  `invoicing_closed`, and `_can_be_invoiced_alone` resolved against
+  `CompanySale.sale_discount_product_id`; the stored status is returned beside
+  it. Amounts are the stored `amount_untaxed`, `amount_tax` and `amount_total`
+  columns.
+- **deliveries**: the `stock_picking` rows whose `sale_id` sidecar is the order
+  (`sale.order.picking_ids` in `sale_stock`), each with its moves. The picking
+  state is `computePickingState` over the stored moves, next to the stored
+  state.
+- **invoices**: the distinct `account_move` rows reached through the order
+  lines' `sale_order_line_invoice_rel` invoice lines, restricted to
+  `out_invoice`, `out_refund` and `out_receipt` like `_get_invoiced`
+  (`isSaleDocument` is not a public `addon-account` entry point, so the set is
+  applied in the query). Totals are `computeMoveAmounts` over the stored move
+  lines.
+
+Status and evidence: **verified** on a disposable PostgreSQL 19 database with
+the full migration replay (`sale-flow-read.integration.ts`, 5 tests, 21
+expects): a confirmed order with a done delivery and a posted invoice
+(computed invoice status `to invoice`, picking state `done`, invoice totals
+100 + 10 = 110), an `entry` move linked to the same order line excluded from
+the invoices, an order without deliveries, a cancelled order with a cancelled
+delivery, a missing id reading as null, and a malformed id rejected before the
+database. It is not a differential against a running Odoo.
+
+**Unknown / gaps**: the order amount recompute needs the sale line base-line
+adapter (`_prepare_base_line_for_taxes_computation`), which is not ported, so
+the stored amounts are returned; `delivery_status` is the stored column
+(`sale_stock`'s `_compute_delivery_status` is not ported); invoice tax totals,
+payment state and residuals are not recomputed; company record rules and
+access rights are not modelled; and the refund search mentioned in
+`_get_invoiced`'s comment is limited to the order line invoice links, like the
+code itself.
+
 ## Intentional differences
 
 - Odoo's empty recordset (`False`) is `null` for many2one-like values, and

@@ -15,10 +15,15 @@ const PACKAGES_ROOT = 'packages';
 /**
  * Addon tier order, lowest tier first. An addon may import addons below it,
  * never above it. Declared when real addons land (packages/README.md).
- * Tier 1: addon-base, addon-uom. Tier 2: addon-product.
+ * Tier 1: addon-base, addon-uom. Tier 2: addon-product, addon-analytic.
+ * Tier 3: addon-account.
  * @type {readonly (readonly string[])[]}
  */
-const ADDON_TIERS = [['addon-base', 'addon-uom'], ['addon-product']];
+const ADDON_TIERS = [
+  ['addon-base', 'addon-uom'],
+  ['addon-product', 'addon-analytic'],
+  ['addon-account'],
+];
 
 // --- derived patterns (no need to edit) -------------------------------------
 const R = PACKAGES_ROOT;

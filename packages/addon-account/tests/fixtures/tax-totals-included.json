@@ -1,0 +1,437 @@
+{
+  "source": "packages/pkg-tax/tests/vectors/tax-totals.json#tax-totals-019",
+  "case": {
+    "name": "tax-totals-019",
+    "input": {
+      "currency": {
+        "id": 1,
+        "name": "QAH",
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "company": {
+        "currency": {
+          "id": 2,
+          "name": "USD",
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "companyPriceInclude": "tax_excluded",
+      "documentTaxMode": null,
+      "specialMode": false,
+      "rate": 145.2,
+      "computeAll": false,
+      "cashRounding": null,
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 49.605678,
+          "quantity": 69,
+          "discount": 12.5,
+          "isRefund": false,
+          "specialType": false,
+          "taxes": [
+            {
+              "id": 1,
+              "sequence": 1,
+              "amount": 6,
+              "amountType": "division",
+              "priceIncludeOverride": null,
+              "priceIncludeField": false,
+              "includeBaseAmount": false,
+              "isBaseAffected": true,
+              "taxGroup": {
+                "id": 1,
+                "name": "tax-totals-019-group-1",
+                "sequence": 2,
+                "precedingSubtotal": "Subtotal A",
+                "posReceiptLabel": null
+              }
+            },
+            {
+              "id": 2,
+              "sequence": 5,
+              "amount": 8.25,
+              "amountType": "percent",
+              "priceIncludeOverride": "tax_included",
+              "priceIncludeField": true,
+              "includeBaseAmount": false,
+              "isBaseAffected": true,
+              "taxGroup": {
+                "id": 3,
+                "name": "tax-totals-019-group-3",
+                "sequence": 3,
+                "precedingSubtotal": "Subtotal B",
+                "posReceiptLabel": "T"
+              }
+            },
+            {
+              "id": 3,
+              "sequence": 1,
+              "amount": 7.7,
+              "amountType": "percent",
+              "priceIncludeOverride": "tax_included",
+              "priceIncludeField": true,
+              "includeBaseAmount": false,
+              "isBaseAffected": false,
+              "taxGroup": {
+                "id": 3,
+                "name": "tax-totals-019-group-3",
+                "sequence": 3,
+                "precedingSubtotal": "Subtotal B",
+                "posReceiptLabel": "T"
+              }
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.9500000000000001,
+          "quantity": 0,
+          "discount": 0,
+          "isRefund": false,
+          "specialType": false,
+          "taxes": [
+            {
+              "id": 2,
+              "sequence": 5,
+              "amount": 8.25,
+              "amountType": "percent",
+              "priceIncludeOverride": "tax_included",
+              "priceIncludeField": true,
+              "includeBaseAmount": false,
+              "isBaseAffected": true,
+              "taxGroup": {
+                "id": 3,
+                "name": "tax-totals-019-group-3",
+                "sequence": 3,
+                "precedingSubtotal": "Subtotal B",
+                "posReceiptLabel": "T"
+              }
+            },
+            {
+              "id": 3,
+              "sequence": 1,
+              "amount": 7.7,
+              "amountType": "percent",
+              "priceIncludeOverride": "tax_included",
+              "priceIncludeField": true,
+              "includeBaseAmount": false,
+              "isBaseAffected": false,
+              "taxGroup": {
+                "id": 3,
+                "name": "tax-totals-019-group-3",
+                "sequence": 3,
+                "precedingSubtotal": "Subtotal B",
+                "posReceiptLabel": "T"
+              }
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "priceUnit": 28.12845,
+          "quantity": 0,
+          "discount": 10,
+          "isRefund": true,
+          "specialType": false,
+          "taxes": [
+            {
+              "id": 1,
+              "sequence": 1,
+              "amount": 6,
+              "amountType": "division",
+              "priceIncludeOverride": null,
+              "priceIncludeField": false,
+              "includeBaseAmount": false,
+              "isBaseAffected": true,
+              "taxGroup": {
+                "id": 1,
+                "name": "tax-totals-019-group-1",
+                "sequence": 2,
+                "precedingSubtotal": "Subtotal A",
+                "posReceiptLabel": null
+              }
+            },
+            {
+              "id": 2,
+              "sequence": 5,
+              "amount": 8.25,
+              "amountType": "percent",
+              "priceIncludeOverride": "tax_included",
+              "priceIncludeField": true,
+              "includeBaseAmount": false,
+              "isBaseAffected": true,
+              "taxGroup": {
+                "id": 3,
+                "name": "tax-totals-019-group-3",
+                "sequence": 3,
+                "precedingSubtotal": "Subtotal B",
+                "posReceiptLabel": "T"
+              }
+            },
+            {
+              "id": 3,
+              "sequence": 1,
+              "amount": 7.7,
+              "amountType": "percent",
+              "priceIncludeOverride": "tax_included",
+              "priceIncludeField": true,
+              "includeBaseAmount": false,
+              "isBaseAffected": false,
+              "taxGroup": {
+                "id": 3,
+                "name": "tax-totals-019-group-3",
+                "sequence": 3,
+                "precedingSubtotal": "Subtotal B",
+                "posReceiptLabel": "T"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "output": {
+      "lines": [
+        {
+          "rawTotalExcludedCurrency": 2582.96,
+          "rawTotalExcluded": 17.79,
+          "rawTotalIncludedCurrency": 3159.81,
+          "rawTotalIncluded": 21.76,
+          "totalExcludedCurrency": 2582.96,
+          "totalExcluded": 17.79,
+          "totalIncludedCurrency": 3159.81,
+          "totalIncluded": 21.77,
+          "deltaTotalExcludedCurrency": 0,
+          "deltaTotalExcluded": 0,
+          "taxesData": [
+            {
+              "taxId": 1,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [1],
+              "priceInclude": false,
+              "originalPriceInclude": false,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 164.87,
+              "rawTaxAmount": 1.14,
+              "rawBaseAmountCurrency": 2582.96,
+              "rawBaseAmount": 17.79,
+              "taxAmountCurrency": 164.87,
+              "taxAmount": 1.14,
+              "baseAmountCurrency": 2582.96,
+              "baseAmount": 17.79
+            },
+            {
+              "taxId": 3,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [2, 3],
+              "priceInclude": true,
+              "originalPriceInclude": true,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 198.89,
+              "rawTaxAmount": 1.37,
+              "rawBaseAmountCurrency": 2582.96,
+              "rawBaseAmount": 17.79,
+              "taxAmountCurrency": 198.89,
+              "taxAmount": 1.37,
+              "baseAmountCurrency": 2582.96,
+              "baseAmount": 17.79
+            },
+            {
+              "taxId": 2,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [2, 3],
+              "priceInclude": true,
+              "originalPriceInclude": true,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 213.09,
+              "rawTaxAmount": 1.47,
+              "rawBaseAmountCurrency": 2582.96,
+              "rawBaseAmount": 17.79,
+              "taxAmountCurrency": 213.09,
+              "taxAmount": 1.47,
+              "baseAmountCurrency": 2582.96,
+              "baseAmount": 17.79
+            }
+          ]
+        },
+        {
+          "rawTotalExcludedCurrency": 0,
+          "rawTotalExcluded": 0,
+          "rawTotalIncludedCurrency": 0,
+          "rawTotalIncluded": 0,
+          "totalExcludedCurrency": 0,
+          "totalExcluded": 0,
+          "totalIncludedCurrency": 0,
+          "totalIncluded": 0,
+          "deltaTotalExcludedCurrency": 0,
+          "deltaTotalExcluded": 0,
+          "taxesData": [
+            {
+              "taxId": 3,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [2, 3],
+              "priceInclude": true,
+              "originalPriceInclude": true,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 0,
+              "rawTaxAmount": 0,
+              "rawBaseAmountCurrency": 0,
+              "rawBaseAmount": 0,
+              "taxAmountCurrency": 0,
+              "taxAmount": 0,
+              "baseAmountCurrency": 0,
+              "baseAmount": 0
+            },
+            {
+              "taxId": 2,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [2, 3],
+              "priceInclude": true,
+              "originalPriceInclude": true,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 0,
+              "rawTaxAmount": 0,
+              "rawBaseAmountCurrency": 0,
+              "rawBaseAmount": 0,
+              "taxAmountCurrency": 0,
+              "taxAmount": 0,
+              "baseAmountCurrency": 0,
+              "baseAmount": 0
+            }
+          ]
+        },
+        {
+          "rawTotalExcludedCurrency": 0,
+          "rawTotalExcluded": 0,
+          "rawTotalIncludedCurrency": 0,
+          "rawTotalIncluded": 0,
+          "totalExcludedCurrency": 0,
+          "totalExcluded": 0,
+          "totalIncludedCurrency": 0,
+          "totalIncluded": 0,
+          "deltaTotalExcludedCurrency": 0,
+          "deltaTotalExcluded": 0,
+          "taxesData": [
+            {
+              "taxId": 1,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [1],
+              "priceInclude": false,
+              "originalPriceInclude": false,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 0,
+              "rawTaxAmount": 0,
+              "rawBaseAmountCurrency": 0,
+              "rawBaseAmount": 0,
+              "taxAmountCurrency": 0,
+              "taxAmount": 0,
+              "baseAmountCurrency": 0,
+              "baseAmount": 0
+            },
+            {
+              "taxId": 3,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [2, 3],
+              "priceInclude": true,
+              "originalPriceInclude": true,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 0,
+              "rawTaxAmount": 0,
+              "rawBaseAmountCurrency": 0,
+              "rawBaseAmount": 0,
+              "taxAmountCurrency": 0,
+              "taxAmount": 0,
+              "baseAmountCurrency": 0,
+              "baseAmount": 0
+            },
+            {
+              "taxId": 2,
+              "taxes": [],
+              "groupTaxId": null,
+              "batch": [2, 3],
+              "priceInclude": true,
+              "originalPriceInclude": true,
+              "isReverseCharge": false,
+              "rawTaxAmountCurrency": 0,
+              "rawTaxAmount": 0,
+              "rawBaseAmountCurrency": 0,
+              "rawBaseAmount": 0,
+              "taxAmountCurrency": 0,
+              "taxAmount": 0,
+              "baseAmountCurrency": 0,
+              "baseAmount": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "currency_id": 1,
+        "currency_pd": 0.01,
+        "company_currency_id": 2,
+        "company_currency_pd": 0.01,
+        "has_tax_groups": true,
+        "subtotals": [
+          {
+            "tax_groups": [
+              {
+                "id": 1,
+                "involved_tax_ids": [1],
+                "tax_amount_currency": 164.87,
+                "tax_amount": 1.14,
+                "base_amount_currency": 2582.96,
+                "base_amount": 17.79,
+                "display_base_amount_currency": 2582.96,
+                "display_base_amount": 17.79,
+                "group_name": "tax-totals-019-group-1",
+                "group_label": false
+              }
+            ],
+            "tax_amount_currency": 164.87,
+            "tax_amount": 1.14,
+            "base_amount_currency": 2582.96,
+            "base_amount": 17.79,
+            "name": "Subtotal A"
+          },
+          {
+            "tax_groups": [
+              {
+                "id": 3,
+                "involved_tax_ids": [3, 2],
+                "tax_amount_currency": 411.98,
+                "tax_amount": 2.84,
+                "base_amount_currency": 2582.96,
+                "base_amount": 17.79,
+                "display_base_amount_currency": 2582.96,
+                "display_base_amount": 17.79,
+                "group_name": "tax-totals-019-group-3",
+                "group_label": "T"
+              }
+            ],
+            "tax_amount_currency": 411.98,
+            "tax_amount": 2.84,
+            "base_amount_currency": 2747.83,
+            "base_amount": 18.93,
+            "name": "Subtotal B"
+          }
+        ],
+        "base_amount_currency": 2582.96,
+        "base_amount": 17.79,
+        "tax_amount_currency": 576.85,
+        "tax_amount": 3.9799999999999995,
+        "same_tax_base": true,
+        "total_amount_currency": 3159.81,
+        "total_amount": 21.77
+      }
+    }
+  }
+}

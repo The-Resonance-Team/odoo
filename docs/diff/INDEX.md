@@ -12,6 +12,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
 | [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
+| [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals |
 | [Modern schema](modern-schema-rewrite.md) | Identity, timestamps, selections, schema migrations and PostgreSQL features |
 | [Port stack S1–S10](schema-port-stack-s01-s10.md) | Initial port slices |
 | [Port stack S11–S24](schema-port-stack-s11-s24.md) | Later port slices and cross-cutting decisions |

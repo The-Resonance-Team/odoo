@@ -14,10 +14,17 @@ declare module 'bun:test' {
     toEqual(expected: unknown): void;
     toBeNull(): void;
     toBeUndefined(): void;
+    toBeCloseTo(expected: number, precision?: number): void;
+    toHaveLength(expected: number): void;
     toContain(expected: string): void;
     toThrow(expected?: string | RegExp): void;
     readonly not: Matchers;
   }
 
   export function expect<T>(actual: T): Matchers;
+}
+
+// Bun provides import.meta.dir; @types/bun is not a dependency of this package.
+interface ImportMeta {
+  readonly dir: string;
 }

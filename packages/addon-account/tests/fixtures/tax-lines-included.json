@@ -1,0 +1,101 @@
+{
+  "source": "packages/pkg-tax/tests/vectors/repartition.json#repartition-041",
+  "case": {
+    "name": "repartition-041",
+    "input": {
+      "taxes": [
+        {
+          "id": 1,
+          "sequence": 2,
+          "amount": -9,
+          "amountType": "percent",
+          "priceIncludeOverride": "tax_included",
+          "priceIncludeField": true,
+          "includeBaseAmount": false,
+          "isBaseAffected": true,
+          "repartitionLines": [
+            {
+              "id": 1,
+              "factorPercent": 100,
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "accountId": null,
+              "tagIds": [],
+              "useInTaxClosing": false,
+              "sequence": 1
+            },
+            {
+              "id": 2,
+              "factorPercent": 100,
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "accountId": null,
+              "tagIds": ["tag_04", "tag_09", "tag_11"],
+              "useInTaxClosing": false,
+              "sequence": 1
+            },
+            {
+              "id": 3,
+              "factorPercent": 100,
+              "repartitionType": "base",
+              "documentType": "refund",
+              "accountId": null,
+              "tagIds": ["tag_11"],
+              "useInTaxClosing": false,
+              "sequence": 1
+            },
+            {
+              "id": 4,
+              "factorPercent": 100,
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "accountId": "acc_tax_receivable",
+              "tagIds": ["tag_01", "tag_06", "tag_11"],
+              "useInTaxClosing": true,
+              "sequence": 1
+            }
+          ]
+        }
+      ],
+      "baseLine": {
+        "priceUnit": 3.83,
+        "quantity": 62
+      },
+      "currency": {
+        "name": "USD",
+        "rounding": 0.01
+      },
+      "companyCurrency": {
+        "name": "USD",
+        "rounding": 0.01
+      },
+      "roundingMethod": "round_per_line",
+      "isRefund": true,
+      "productTagIds": [],
+      "companyPriceInclude": "tax_included",
+      "documentTaxMode": null,
+      "specialMode": false
+    },
+    "output": {
+      "totalExcluded": 260.95,
+      "totalIncluded": 237.46,
+      "totalVoid": 260.95,
+      "baseTags": ["tag_11"],
+      "taxes": [
+        {
+          "id": 1,
+          "amount": -23.49,
+          "base": 260.95,
+          "priceInclude": true,
+          "group": 0,
+          "accountId": "acc_tax_receivable",
+          "taxRepartitionLineId": 4,
+          "useInTaxClosing": true,
+          "isReverseCharge": false,
+          "tagIds": ["tag_01", "tag_06", "tag_11"],
+          "taxIds": []
+        }
+      ]
+    }
+  }
+}

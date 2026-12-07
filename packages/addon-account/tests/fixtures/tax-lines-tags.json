@@ -1,0 +1,101 @@
+{
+  "source": "packages/pkg-tax/tests/vectors/tags.json#tags-000",
+  "case": {
+    "name": "tags-000",
+    "input": {
+      "taxes": [
+        {
+          "id": 1,
+          "sequence": 1,
+          "amount": 10,
+          "amountType": "percent",
+          "priceIncludeOverride": null,
+          "priceIncludeField": false,
+          "includeBaseAmount": false,
+          "isBaseAffected": true,
+          "repartitionLines": [
+            {
+              "id": 1,
+              "factorPercent": 100,
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "accountId": null,
+              "tagIds": ["tag_01"],
+              "useInTaxClosing": false,
+              "sequence": 1
+            },
+            {
+              "id": 2,
+              "factorPercent": 100,
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "accountId": "acc_tax_payable",
+              "tagIds": ["tag_02"],
+              "useInTaxClosing": true,
+              "sequence": 1
+            },
+            {
+              "id": 3,
+              "factorPercent": 100,
+              "repartitionType": "base",
+              "documentType": "refund",
+              "accountId": null,
+              "tagIds": ["tag_03"],
+              "useInTaxClosing": false,
+              "sequence": 1
+            },
+            {
+              "id": 4,
+              "factorPercent": 100,
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "accountId": "acc_tax_payable",
+              "tagIds": ["tag_04"],
+              "useInTaxClosing": true,
+              "sequence": 1
+            }
+          ]
+        }
+      ],
+      "baseLine": {
+        "priceUnit": 100,
+        "quantity": 1
+      },
+      "currency": {
+        "name": "USD",
+        "rounding": 0.01
+      },
+      "companyCurrency": {
+        "name": "USD",
+        "rounding": 0.01
+      },
+      "roundingMethod": "round_per_line",
+      "isRefund": false,
+      "productTagIds": [],
+      "companyPriceInclude": "tax_excluded",
+      "documentTaxMode": null,
+      "specialMode": false
+    },
+    "output": {
+      "totalExcluded": 100,
+      "totalIncluded": 110,
+      "totalVoid": 100,
+      "baseTags": ["tag_01"],
+      "taxes": [
+        {
+          "id": 1,
+          "amount": 10,
+          "base": 100,
+          "priceInclude": false,
+          "group": 0,
+          "accountId": "acc_tax_payable",
+          "taxRepartitionLineId": 2,
+          "useInTaxClosing": true,
+          "isReverseCharge": false,
+          "tagIds": ["tag_02"],
+          "taxIds": []
+        }
+      ]
+    }
+  }
+}

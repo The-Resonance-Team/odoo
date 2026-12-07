@@ -1,0 +1,74 @@
+# Account move line behavior
+
+## Scope
+
+Odoo 20 `account.move.line` carries the amount computes of an invoice or
+journal item (currency, name, account, balance, amount in currency), the
+per-line tax totals, the default taxes, and the `account.move` tax totals
+widget. `AccountMoveLine` storage already exists in `pkg-db`
+(`packages/pkg-db/prisma/models/account/account.prisma`); storage does not
+establish behavior. This slice adds the behavior as pure functions in
+`packages/addon-account`, with `packages/addon-account/index.ts` as the only
+entry point and `lib/` private. Tests import only that entry point and their
+own `tests/fixtures/`.
+
+The ORM compute/store wiring is out of scope: recordsets, `sudo`, the
+language context of product names, stored-origin identity, SQL, and the
+creation/update/deletion of journal items. Each pure function takes the
+record fields it reads as plain data and names the Odoo field it replaces.
+
+## The pkg-tax seam
+
+No tax math is reimplemented. The port calls these pkg-tax entry points:
+
+- `computeBaseLinesTaxDetails` for the rounded document tax details
+  (`_compute_totals`, `_compute_tax_totals`).
+- `addAccountingDataInBaseLinesTaxDetails` for the repartition lines,
+  accounts, tags and accounting grouping keys that become tax lines.
+- `getTaxTotalsSummary` for the tax totals widget.
+- `mapTax` and `mapAccount` (`@odoo/pkg-tax/fiscal-position`) for the fiscal
+  position of `_compute_tax_ids` and `_compute_account_id`.
+
+## Mapping table
+
+| Odoo 20 method | Source | Status | Notes and evidence |
+| --- | --- | --- | --- |
+| `_compute_currency_id` | `account_move_line.py:643-651` | ported | `computeMoveLineCurrencyId`. The cogs, invoice and other branches are unit-tested. |
+| `_compute_name` | `account_move_line.py:653-713` | ported | `computeMoveLineNames`. `_get_lang` is the caller's: it passes the already-translated product descriptions. `_origin` is passed as the stored name and product id. The payment-term installment naming and the product-description refresh are unit-tested. |
+| `_compute_account_id` | `account_move_line.py:725-796` | ported | `computeMoveLineAccountIds`. The SQL fallback accounts and `product_tmpl_id.get_product_accounts` are caller inputs; the previous payment-term account is read from the move lines outside the computed set, like the SQL; the fiscal position mapping is pkg-tax `mapAccount`. Payment-term, product (income/expense/stock valuation) and both fallback branches are unit-tested. |
+| `_compute_balance` | `account_move_line.py:841-860` | ported | `computeMoveLineBalance`. Recordset arithmetic is reproduced by id (`existing - outdated + new`). Section, invoice and company-currency lines are unit-tested, including the `-0` of a zero float line. |
+| `_compute_amount_currency` | `account_move_line.py:892-899` | ported | `computeMoveLineAmountCurrency`. Company-currency, foreign-currency, zero and already-set lines are unit-tested. |
+| `_compute_totals` | `account_move_line.py:1256-1276` | ported, one gap | `computeMoveLineTotals` prepares the product base line (`prepareProductBaseLine`) and reads the rounded details. Gap: the `global_discount` and `down_payment` special types of `_prepare_product_base_line_for_taxes_computation` are not pkg-tax base line fields. Tested against pkg-tax `tax-totals` vectors, included and excluded taxes. |
+| `_compute_tax_ids` / `_get_computed_taxes` | `account_move_line.py:1296-1346` | ported | `computeMoveLineTaxIds`. Product and account taxes are caller-filtered by company; the final `_filter_taxes_by_company` is an optional callback. The fiscal position is pkg-tax `mapTax`. Tested against a pkg-tax `fpos-mapping` vector. |
+| `account.move._compute_tax_totals` | `account_move.py:1933-1963` | ported, one gap | `computeMoveTaxTotals`. The rounded base lines come from pkg-tax; the summary is `getTaxTotalsSummary`; the `has_biggest_tax_cash_rounding` and `display_in_company_currency` keys are added. Gap: the stored tax lines of `_get_rounded_base_and_tax_lines` (`round_from_tax_lines`, `reapply_currency_rate`) are ORM work outside this slice, and pkg-tax does not support non-deductible lines in the summary yet (pkg-tax #70). Tested against pkg-tax `tax-totals` vectors. |
+| Tax line generation of `_sync_tax_lines` (`_prepare_tax_lines`) | `account_tax.py:3103-3200` | ported, pure part | `computeMoveLineTaxLines` aggregates every repartition entry by its pkg-tax accounting grouping key, keeps zero lines only when the key says so, and returns the base-line tag/amount updates. The matching, creation, update and deletion of journal items are out of scope. Tested against pkg-tax `repartition` and `tags` vectors. |
+
+## Out of scope
+
+Reconciliation, matching, payment links, analytic distribution writes and the
+ORM compute/store wiring, as the slice ticket says. Also unported:
+`_sync_tax_lines`' written journal items, the non-deductible tax line, and the
+cash-rounding line synchronization.
+
+## Unknown
+
+- The exact stored-tax-line rounding of `_get_rounded_base_and_tax_lines` is
+  not verified; it is a gap, not a parity claim.
+- Global-discount and down-payment special types of `_compute_totals` are not
+  represented by pkg-tax base lines.
+- Non-deductible lines in the tax totals summary are rejected by pkg-tax
+  (#70).
+- `_compute_name`'s language-dependent product text is not compared with
+  Odoo; the caller supplies the translated fields.
+
+## Evidence
+
+`packages/addon-account` runs 54 tests with 107 expects (`bun test`): 27 unit
+tests of the five line computes and 27 integration tests whose expected values
+are verbatim pkg-tax vector cases (fixtures under
+`packages/addon-account/tests/fixtures/`, each naming its vector file and
+case): `tax-totals-012` (excluded taxes, several lines), `tax-totals-019`
+(included taxes, several lines), `repartition-000` (excluded tax line),
+`repartition-041` (included refund tax line), `tags-000` (tags) and
+`fpos-map-tax-001` (fiscal position). `bun check`, `bun lint` and
+`bun run lint:boundaries` are green.

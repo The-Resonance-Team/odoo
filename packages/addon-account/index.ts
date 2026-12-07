@@ -87,6 +87,57 @@ export { getViolatedLockDates, getUserFiscalLockDate } from './lib/lock-dates';
 
 export type { FiscalYearEnd } from './lib/sequence-date';
 
+export type { MoveLineDisplayType } from './lib/move-line';
+export type {
+  MoveLineCurrencyInput,
+  MoveLineNameLine,
+  MoveLineNameMove,
+  MoveLineNameOrigin,
+  MoveLineNameProduct,
+  MoveLineNamesInput,
+} from './lib/move-line';
+export { computeMoveLineCurrencyId, computeMoveLineNames } from './lib/move-line';
+
+export type {
+  MoveLineAccountLine,
+  MoveLineAccountMove,
+  MoveLineProductAccounts,
+} from './lib/move-line-accounts';
+export { computeMoveLineAccountIds } from './lib/move-line-accounts';
+
+export type {
+  MoveLineAmountCurrencyInput,
+  MoveLineBalanceInput,
+  MoveLineBalanceRef,
+} from './lib/move-line-amounts';
+export { computeMoveLineAmountCurrency, computeMoveLineBalance } from './lib/move-line-amounts';
+
+export type {
+  MoveLineTotals,
+  MoveLineTotalsInput,
+  ProductBaseLineInput,
+} from './lib/move-line-totals';
+export { computeMoveLineTotals, prepareProductBaseLine } from './lib/move-line-totals';
+
+export type {
+  MoveLineTaxIdsContext,
+  MoveLineTaxIdsLine,
+  MoveLineTaxIdsMove,
+  MoveLineTaxIdsTax,
+} from './lib/tax-ids';
+export { computeMoveLineTaxIds } from './lib/tax-ids';
+
+export type {
+  MoveLineBaseUpdate,
+  MoveLineTaxLine,
+  MoveLineTaxLinesOptions,
+  MoveLineTaxLinesResult,
+} from './lib/tax-lines';
+export { computeMoveLineTaxLines } from './lib/tax-lines';
+
+export type { MoveTaxTotalsInput, MoveTaxTotalsSummary } from './lib/tax-totals';
+export { computeMoveTaxTotals } from './lib/tax-totals';
+
 export type {
   AccountType,
   JournalType,

@@ -1,0 +1,40 @@
+{
+  "source": "packages/pkg-tax/tests/vectors/fpos-mapping.json#fpos-map-tax-001",
+  "case": {
+    "name": "fpos-map-tax-001",
+    "input": {
+      "fiscalPosition": {
+        "id": "fp_01",
+        "taxMap": {
+          "tax_08": ["tax_03"]
+        }
+      },
+      "destTaxes": [
+        {
+          "id": "tax_03",
+          "originalTaxIds": ["tax_08"]
+        }
+      ],
+      "taxes": [
+        {
+          "id": "tax_05",
+          "fiscalPositionIds": []
+        },
+        {
+          "id": "tax_08",
+          "fiscalPositionIds": []
+        },
+        {
+          "id": "tax_06",
+          "fiscalPositionIds": []
+        }
+      ]
+    },
+    "output": {
+      "computedTaxMap": {
+        "tax_08": ["tax_03"]
+      },
+      "taxIds": ["tax_05", "tax_03", "tax_06"]
+    }
+  }
+}

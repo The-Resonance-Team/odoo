@@ -41,5 +41,8 @@ export type MoveType =
 /** The `account.payment.method.payment_type` selection used by payment method lines. */
 export type PaymentType = 'inbound' | 'outbound';
 
+/** The `account.payment.state` selection (account_payment.py fields). */
+export type PaymentState = 'draft' | 'paid' | 'reconciled' | 'canceled' | 'rejected';
+
 /** The values returned by `_deduce_sequence_number_reset` (sequence_mixin.py:194-232). */
 export type SequenceNumberReset = 'year_range_month' | 'month' | 'year_range' | 'year' | 'never';

@@ -57,6 +57,11 @@ export function compareCalendarDates(left: CalendarDate, right: CalendarDate): n
   return left < right ? -1 : left > right ? 1 : 0;
 }
 
+/** Whole days from `left` to `right` (right - left); negative when right is earlier. */
+export function daysBetween(left: CalendarDate, right: CalendarDate): number {
+  return Math.round((toUtc(right).getTime() - toUtc(left).getTime()) / 86_400_000);
+}
+
 export function minCalendarDate(left: CalendarDate, right: CalendarDate): CalendarDate {
   return compareCalendarDates(left, right) <= 0 ? left : right;
 }

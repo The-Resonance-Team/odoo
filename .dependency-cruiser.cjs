@@ -12,6 +12,14 @@
 /** Where packages live. One immediate child dir per package (flat, no nesting). */
 const PACKAGES_ROOT = 'packages';
 
+/**
+ * Addon tier order, lowest tier first. An addon may import addons below it,
+ * never above it. Declared when real addons land (packages/README.md).
+ * Tier 1: addon-base, addon-uom. Tier 2: addon-product.
+ * @type {readonly (readonly string[])[]}
+ */
+const ADDON_TIERS = [['addon-base', 'addon-uom'], ['addon-product']];
+
 // --- derived patterns (no need to edit) -------------------------------------
 const R = PACKAGES_ROOT;
 /**
@@ -20,6 +28,31 @@ const R = PACKAGES_ROOT;
  * they stay importable from outside.
  */
 const PACKAGE_INTERNALS = `^${R}/[^/]+/[^/]+/`;
+
+/**
+ * One forbidden rule per (lower, higher) addon pair: a lower-tier addon never
+ * imports a higher-tier one.
+ * @param {readonly (readonly string[])[]} tiers lowest tier first
+ * @returns {import('dependency-cruiser').IForbiddenRuleType[]}
+ */
+function addonTierRules(tiers) {
+  /** @type {import('dependency-cruiser').IForbiddenRuleType[]} */
+  const rules = [];
+  for (let index = 0; index < tiers.length - 1; index += 1) {
+    for (const lower of tiers[index]) {
+      for (const higher of tiers.slice(index + 1).flat()) {
+        rules.push({
+          name: `addon-tier-order-${lower}-below-${higher}`,
+          comment: `Addon tier order: ${lower} sits below ${higher} and never imports it.`,
+          severity: 'error',
+          from: { path: `^${R}/${lower}/` },
+          to: { path: `^${R}/${higher}/` },
+        });
+      }
+    }
+  }
+  return rules;
+}
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
@@ -70,6 +103,9 @@ module.exports = {
       from: {},
       to: { circular: true },
     },
+
+    // Addon-to-addon tier order, one forbidden rule per (lower, higher) pair.
+    ...addonTierRules(ADDON_TIERS),
 
     // --- Layering: which packages may depend on which -------------------------
     // Interface-hiding controls HOW you import (through the entry points).

@@ -149,3 +149,24 @@ export function deriveFactor(relativeFactor: number, parentFactor?: number): num
   const base = requireNonZeroFactor(relativeFactor, 'relative');
   return parentFactor === undefined ? base : base * requireFactor(parentFactor, 'parent');
 }
+
+// _check_factor: only a reference unit (no relative unit) may be 1.0;
+// anything else without a reference is rejected with Odoo's UserError text.
+export function checkFactor(relativeFactor: number, hasRelativeUnit: boolean): void {
+  if (!hasRelativeUnit && relativeFactor !== 1.0) {
+    throw new Error('Reference unit of measure is missing.');
+  }
+}
+
+// _has_common_reference: whether two parent_path values share a leading
+// segment. Odoo 20 removed categories; this hierarchy check replaced them.
+export function hasCommonReference(leftPath: string, rightPath: string): boolean {
+  const left = leftPath.split('/');
+  const right = rightPath.split('/');
+  const common: string[] = [];
+  for (let index = 0; index < Math.min(left.length, right.length); index++) {
+    if (left[index] !== right[index]) break;
+    common.push(left[index]);
+  }
+  return common.length > 0;
+}

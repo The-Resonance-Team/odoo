@@ -1,6 +1,8 @@
-// Public entry point: pure ports of Odoo 20 stock master-data behavior
-// (stock.location, stock.warehouse and stock.picking computes).
-// Implementation lives in lib/ and is private (packages/README.md).
+// Public entry point: pure ports of Odoo 20 stock master data
+// (stock.location, stock.warehouse, stock.picking) and the stock.move /
+// stock.quant computes. Implementation lives in lib/ and is private
+// (packages/README.md). Reservation, valuation, lot/serial creation and
+// ORM/DML are not ported.
 
 export type {
   CompleteNameInput,
@@ -60,3 +62,22 @@ export {
   getRelevantStateAmongMoves,
   shouldBypassReservation,
 } from './lib/stock-picking';
+
+export type {
+  MoveLineQuantity,
+  MoveQuantityInput,
+  ProductAvailabilityInput,
+  QuantityProductUomInput,
+} from './lib/stock-move';
+export {
+  computeMoveQuantity,
+  computeProductAvailability,
+  computeQuantityProductUom,
+} from './lib/stock-move';
+
+export type { QuantAvailableQuantityInput } from './lib/stock-quant';
+export {
+  computeAvailableQuantity,
+  computeInventoryQuantityAutoApply,
+  computeInventoryQuantitySet,
+} from './lib/stock-quant';

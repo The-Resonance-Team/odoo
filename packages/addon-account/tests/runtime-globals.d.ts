@@ -5,10 +5,15 @@ declare module 'bun:test' {
 
   export function test(name: string, fn: () => void): void;
 
+  export namespace test {
+    function each<T>(cases: readonly T[]): (name: string, fn: (value: T) => void) => void;
+  }
+
   interface Matchers {
     toBe(expected: unknown): void;
     toEqual(expected: unknown): void;
     toBeNull(): void;
+    toBeUndefined(): void;
     toContain(expected: string): void;
     toThrow(expected?: string | RegExp): void;
     readonly not: Matchers;

@@ -13,6 +13,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
 | [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
 | [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals |
+| [Account ledger](account-ledger.md) | Partner ledger opening balance, running balance and per-partner/account totals |
 | [Modern schema](modern-schema-rewrite.md) | Identity, timestamps, selections, schema migrations and PostgreSQL features |
 | [Port stack S1–S10](schema-port-stack-s01-s10.md) | Initial port slices |
 | [Port stack S11–S24](schema-port-stack-s11-s24.md) | Later port slices and cross-cutting decisions |

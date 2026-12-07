@@ -182,6 +182,19 @@ export type { MoveTaxTotalsInput, MoveTaxTotalsSummary } from './lib/tax-totals'
 export { computeMoveTaxTotals } from './lib/tax-totals';
 
 export type {
+  AccountReportAmounts,
+  AccountReportInput,
+  AccountReportKind,
+  AccountReportLine,
+  AccountReportMoveLine,
+  AccountReportPeriod,
+  AccountReportPeriodResult,
+  AccountReportResult,
+  AccountReportSection,
+} from './lib/account-reports';
+export { computeAccountReport } from './lib/account-reports';
+
+export type {
   AccountType,
   JournalType,
   MoveType,

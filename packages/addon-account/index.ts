@@ -1,7 +1,8 @@
 // Public entry point: pure ports of Odoo 20 account master data
-// (account.account and account.journal) and account.move core behavior.
-// Implementation lives in lib/ and is private (packages/README.md).
-// Posting, state transitions and line-level computes are not ported.
+// (account.account and account.journal), account.move core behavior and
+// account.payment computes. Implementation lives in lib/ and is private
+// (packages/README.md). Posting, workflow transitions and reconciliation are
+// not ported.
 
 export type {
   AccountCompanyValues,
@@ -75,6 +76,36 @@ export { computeMoveCurrency } from './lib/move-currency';
 
 export type { MoveAmountInput, MoveAmountTotals, MoveLineAmount } from './lib/move-amount';
 export { computeMoveAmounts } from './lib/move-amount';
+
+export type {
+  PaymentCompanyInput,
+  PaymentJournalCandidate,
+  PaymentJournalInput,
+  PaymentMethodLineInput,
+  PaymentMethodLineRef,
+  PaymentNameInput,
+  PaymentNameResult,
+  PaymentPartnerRef,
+} from './lib/account-payment';
+export {
+  computePaymentCommercialPartnerId,
+  computePaymentCompanyId,
+  computePaymentJournalId,
+  computePaymentMethodLineId,
+  computePaymentName,
+} from './lib/account-payment';
+
+export type {
+  PaymentAmountCompanyCurrencySignedInput,
+  PaymentAmountSignedInput,
+} from './lib/payment-amount';
+export {
+  computePaymentAmountCompanyCurrencySigned,
+  computePaymentAmountSigned,
+} from './lib/payment-amount';
+
+export type { PaymentStateInput, PaymentStateResult } from './lib/payment-state';
+export { computePaymentState } from './lib/payment-state';
 
 export type {
   CompanyLockDates,
@@ -154,6 +185,7 @@ export type {
   AccountType,
   JournalType,
   MoveType,
+  PaymentState,
   PaymentType,
   SequenceNumberReset,
 } from './lib/types';

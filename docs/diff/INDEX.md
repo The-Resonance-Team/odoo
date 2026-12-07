@@ -11,6 +11,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
+| [Sale order behavior](sale-order.md) | Sale order and line amounts, tax totals, invoice status, name, UoM, tax ids and price unit computes |
 | [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
 | [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals |
 | [Account ledger](account-ledger.md) | Partner ledger opening balance, running balance and per-partner/account totals |

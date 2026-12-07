@@ -11,10 +11,16 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
+| [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
+| [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals |
+| [Account ledger](account-ledger.md) | Partner ledger opening balance, running balance and per-partner/account totals |
+| [Account reports](account-reports.md) | P&L and balance-sheet aggregation, account-type split, periods and previous-period comparison |
 | [Modern schema](modern-schema-rewrite.md) | Identity, timestamps, selections, schema migrations and PostgreSQL features |
 | [Port stack S1–S10](schema-port-stack-s01-s10.md) | Initial port slices |
 | [Port stack S11–S24](schema-port-stack-s11-s24.md) | Later port slices and cross-cutting decisions |
 | [Tax storage and behavior](tax.md) | Tax schema, computation, fiscal positions, formulas, and remaining gaps |
+| [Account move behavior](account-move.md) | `account.move` core fields, totals, sequences and accounting dates |
+| [Account payment behavior](account-payments.md) | `account.payment` name, journal, company, method-line, state and signed amount computes |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

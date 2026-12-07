@@ -13,6 +13,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
 | [Stock master data](stock-master.md) | Location hierarchy and constraints, warehouse assignment, group/resupply rules, picking move/state/date and availability |
 | [Sale order behavior](sale-order.md) | Sale order and line amounts, tax totals, invoice status, name, UoM, tax ids and price unit computes |
+| [Purchase order behavior](purchase-order.md) | Purchase order and line amounts, company-currency total, invoice status, bill matching, tax ids, UoM and price unit computes |
 | [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
 | [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals |
 | [Account ledger](account-ledger.md) | Partner ledger opening balance, running balance and per-partner/account totals |

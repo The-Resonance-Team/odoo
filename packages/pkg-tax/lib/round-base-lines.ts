@@ -11,6 +11,8 @@
 
 import { addTaxDetailsInBaseLine, roundWith } from './base-line-details';
 import { defaultHooks, type RoundingMode, type TaxComputationHooks } from './hooks';
+import { hooksForOptions, type TaxOptionContext } from './tax-option-effects';
+import type { TaxOptionId } from './tax-options';
 import { roundTaxDetailsBaseLines, roundTaxDetailsTaxAmounts } from './round-deltas';
 
 import type {
@@ -62,10 +64,8 @@ export function computeBaseLinesTaxDetailsWith(
   company: CompanyInput,
   hooks: TaxComputationHooks,
 ): BaseLineWithDetails[] {
-  if (hooks.roundingMode !== 'mixed') {
-    throw new Error(
-      `pkg-tax only ports the 'mixed' rounding mode, not '${String(hooks.roundingMode)}'`,
-    );
+  if (hooks.roundingMode !== 'mixed' && hooks.roundingMode !== 'included') {
+    throw new Error(`pkg-tax does not port the '${String(hooks.roundingMode)}' rounding mode`);
   }
   const work: WorkBaseLine[] = baseLines.map((input) => {
     const baseLine = hooks.prepareBaseLine(input);
@@ -75,7 +75,21 @@ export function computeBaseLinesTaxDetailsWith(
   return work;
 }
 
+/** Odoo defaults, or the hooks of an enabled tax option set (ADR 0012). */
+export interface TaxOptionsInput {
+  readonly enabledOptions?: Iterable<TaxOptionId>;
+  readonly optionContext?: TaxOptionContext;
+}
+
 export const computeBaseLinesTaxDetails = (
   baseLines: readonly BaseLineInput[],
   company: CompanyInput,
-): BaseLineWithDetails[] => computeBaseLinesTaxDetailsWith(baseLines, company, defaultHooks);
+  options: TaxOptionsInput = {},
+): BaseLineWithDetails[] =>
+  computeBaseLinesTaxDetailsWith(
+    baseLines,
+    company,
+    options.enabledOptions
+      ? hooksForOptions(options.enabledOptions, options.optionContext)
+      : defaultHooks,
+  );

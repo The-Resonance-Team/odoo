@@ -170,8 +170,9 @@ The tax-configuration rule text was not found, so the rule is not guessed. S5 ow
 ### Other columns not ported or stored under another name
 
 - Not in the live capture, so not ported: `product_product.incoming_qty`, `.outgoing_qty`, `.virtual_available`, `.free_qty`,
-  `stock_quant.available_quantity`, `product_template.cost_method`, `res_company.cost_method`,
-  `res_company.account_billed_not_received_id`, `.account_bills_to_receive_id`.
+  `stock_quant.available_quantity`, `product_template.cost_method`, `res_company.cost_method`.
+  `res_company.account_billed_not_received_id` and `.account_bills_to_receive_id` were in this list;
+  they are now stored on `CompanyPurchase` by `t09_purchase__purchasing_company_accrual_accounts`.
 - Columns of S5 tables declared by addons of later slices (`sale_*`, `project_*`, `hr_*`, `fleet_*`, `l10n_ro_edi_stock`,
   `stock_delivery`, `stock_fleet`): 29 columns (S6 4, S7 12, S10 13). They arrive with the slice that owns the addon.
 - Mixin columns of addons outside the slice are stored inline on the owning table (S2 decision 3):

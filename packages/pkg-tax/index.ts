@@ -26,6 +26,7 @@ import {
 import { computeAll } from './lib/compute-all';
 import { floatRepr } from './lib/float-repr';
 import { distributeDeltaAmountSmoothly } from './lib/distribute-delta';
+import { excludeTaxGroupsFromTaxTotalsSummary } from './lib/exclude-tax-groups';
 import { getTaxDetails } from './lib/get-tax-details';
 import { isPriceIncluded } from './lib/is-price-included';
 import { computeBaseLinesTaxDetails } from './lib/round-base-lines';
@@ -103,12 +104,27 @@ export type {
   TaxRepGroupingKey,
 };
 export {
+  TAX_OPTION_CATALOG,
+  TaxOptionError,
+  optionsForCountry,
+  validateOptionSet,
+} from './lib/tax-options';
+export type {
+  TaxOptionDefinition,
+  TaxOptionErrorCode,
+  TaxOptionId,
+  TaxOptionSeam,
+} from './lib/tax-options';
+export { hooksForOptions, optionLineFilter } from './lib/tax-option-effects';
+export type { TaxOptionContext } from './lib/tax-option-effects';
+export {
   addAccountingDataInBaseLinesTaxDetails,
   aggregateBaseLines,
   aggregateBaseLineTaxDetails,
   computeAll,
   computeBaseLinesTaxDetails,
   distributeDeltaAmountSmoothly,
+  excludeTaxGroupsFromTaxTotalsSummary,
   floatRepr,
   getTaxDetails,
   getTaxTotalsSummary,

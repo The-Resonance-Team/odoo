@@ -254,4 +254,11 @@ export const MIGRATIONS_TIER_10_UP = [
   't15_website_event_booth_sale_exhibitor__account_tax_columns', // tax schema
   't15_website_event_booth_sale_exhibitor__sidecars', // S20
   't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment', // tax schema drift alignment
+  't08_account__company_default_accounts', // account company default accounts
+  't09_purchase__purchasing_company_accrual_accounts', // purchase company accrual accounts
+  't10_mrp_account__company_production_cost', // mrp_account company production cost
+  't10_sale__sales_orders_company_accrual_accounts', // sale company accrual accounts
+  't15_website_event_booth_sale_exhibitor__account_tax_rate_versions', // ADR 0011 tax rate versions
+  't15_website_event_booth_sale_exhibitor__account_tax_company_defaults', // account company default taxes
+  't15_website_event_booth_sale_exhibitor__company_tax_option', // ADR 0012 company tax option policy
 ] as const;

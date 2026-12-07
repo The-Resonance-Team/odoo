@@ -13,6 +13,28 @@
 | Email                  | Odoo has transactional mail features.                                                                          | The current API writes mail to files for development. Sending email is not yet wired.                                                             | `apps/api/src/mail/mail.config.ts`. This is a current gap, not a decision to remove email from v1.                                                                                                           |
 | Authentication         | Odoo has users and authentication providers.                                                                   | The current API has authentication wiring but no credential provider or sign-in route.                                                            | `apps/api/src/app.module.ts`. This is a current gap.                                                                                                                                                         |
 
+## Company default accounts and taxes
+
+Odoo chart templates set defaults on `res.company` (for example
+`account_sale_tax_id` in `l10n_vn/models/template_vn.py:30-31`). Thirteen such
+columns declared by the `account`, `purchase`, `sale` and `mrp_account` addons
+are now stored on their owner sidecars (`CompanyAccount`, `CompanyPurchase`,
+`CompanySale` and the new `CompanyMrpAccount`) by
+`t08_account__company_default_accounts`,
+`t15_website_event_booth_sale_exhibitor__account_tax_company_defaults`,
+`t09_purchase__purchasing_company_accrual_accounts`,
+`t10_sale__sales_orders_company_accrual_accounts` and
+`t10_mrp_account__company_production_cost`; all are nullable references with
+`ON DELETE SET NULL`, following the existing sidecar conventions. Storage only:
+the Vietnam loader in `packages/addon-l10n-vn` reads these columns, the other
+localizations have no loader yet, and `deferred_expense_account_id` /
+`deferred_revenue_account_id` have no columns because no field definition for
+either name exists anywhere in the pinned Odoo tree (only template-set keys).
+Evidence: `odoo-old/addons/account/models/company.py:129-130,303-330,337-342,352-357`,
+`purchase/models/res_company.py:13-25`, `sale/models/res_company.py:16-28`,
+`mrp_account/models/res_company.py:8-12`, and
+`packages/pkg-db/tests/company-default-accounts.integration.ts`.
+
 ## Scheduled-action storage
 
 Odoo cron jobs delegate to server actions through a required Many2one with

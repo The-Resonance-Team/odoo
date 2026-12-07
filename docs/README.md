@@ -2,6 +2,8 @@
 
 Start with the [Odoo compatibility ledger](diff/INDEX.md) for current implementation status and known differences. It links to the slice ledgers and tax work; entries distinguish storage from behavior and parity.
 
+The [rewrite roadmap](ROADMAP.md) records the confirmed version goals and proposed family waves.
+
 ## Architecture and contracts
 
 - [Architecture decisions](adr/)

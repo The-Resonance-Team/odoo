@@ -42,7 +42,10 @@ declare module 'dockerode' {
       demuxStream(stream: Readable, stdout: Writable, stderr: Writable): void;
     };
     pull(image: string): Promise<Readable>;
-    buildImage(context: string, opts: { t: string }): Promise<Readable>;
+    buildImage(
+      context: { context: string; src: string[] },
+      opts: { t: string; dockerfile?: string },
+    ): Promise<Readable>;
     getImage(name: string): Image;
     createContainer(opts: Record<string, unknown>): Promise<Container>;
     getContainer(name: string): Container;

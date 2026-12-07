@@ -33,7 +33,10 @@ function adapt(docker: Docker): EngineClient {
       }
     },
     async build(context, tag) {
-      await follow(docker, await docker.buildImage(context, { t: tag }));
+      await follow(
+        docker,
+        await docker.buildImage({ context, src: ['.'] }, { t: tag, dockerfile: 'Dockerfile' }),
+      );
     },
     async createNetwork(name) {
       await docker.createNetwork({ Name: name });

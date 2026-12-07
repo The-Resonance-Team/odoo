@@ -21,6 +21,7 @@ const s5Migrations = [
   't09_stock_account__valuation_sidecars',
   't09_stock_maintenance__maintenance_sidecars',
   't09_stock_sms__sms_sidecars',
+  't09_purchase__purchasing_company_accrual_accounts',
 ];
 
 // Later slices depend on S5 tables, so they replay after it and are left out of this test.

@@ -16,11 +16,18 @@ model ProductTemplatePurchase {
 
 // Sidecar for `res_company` columns declared by addon `purchase` (ADR 0006).
 model CompanyPurchase {
-  companyId                BigInt   @id @map("company_id")
-  company                  Company  @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  companyId                BigInt          @id @map("company_id")
+  company                  Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountBilledNotReceivedId BigInt?         @map("account_billed_not_received_id")
+  accountBilledNotReceived   AccountAccount? @relation("CompanyPurchase_accountBilledNotReceivedId", fields: [accountBilledNotReceivedId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountBillsToReceiveId    BigInt?         @map("account_bills_to_receive_id")
+  accountBillsToReceive      AccountAccount? @relation("CompanyPurchase_accountBillsToReceiveId", fields: [accountBillsToReceiveId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   poDoubleValidation       String?  @map("po_double_validation") // closed selection, CHECK in the migration
   poDoubleValidationAmount Decimal? @db.Decimal @map("po_double_validation_amount")
-  poLock                   String?  @map("po_lock") // closed selection, CHECK in the migration
+  poLock                   String?         @map("po_lock") // closed selection, CHECK in the migration
+
+  @@index([accountBilledNotReceivedId])
+  @@index([accountBillsToReceiveId])
 }
 
 // Sidecar for `res_partner` columns declared by addon `purchase` (ADR 0006).

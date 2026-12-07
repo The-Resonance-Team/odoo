@@ -45,12 +45,22 @@ model AccountAccount {
   companyAccountAccountJournalSuspenseAccounts             CompanyAccount[]             @relation("CompanyAccount_accountJournalSuspenseAccountId")
   companyAccountDefaultCashDifferenceExpenseAccounts       CompanyAccount[]             @relation("CompanyAccount_defaultCashDifferenceExpenseAccountId")
   companyAccountDefaultCashDifferenceIncomeAccounts        CompanyAccount[]             @relation("CompanyAccount_defaultCashDifferenceIncomeAccountId")
+  companyAccountExpenseAccounts                            CompanyAccount[]             @relation("CompanyAccount_expenseAccountId")
   companyAccountExpenseAccrualAccounts                     CompanyAccount[]             @relation("CompanyAccount_expenseAccrualAccountId")
   companyAccountExpenseCurrencyExchangeAccounts            CompanyAccount[]             @relation("CompanyAccount_expenseCurrencyExchangeAccountId")
+  companyAccountIncomeAccounts                             CompanyAccount[]             @relation("CompanyAccount_incomeAccountId")
   companyAccountIncomeCurrencyExchangeAccounts             CompanyAccount[]             @relation("CompanyAccount_incomeCurrencyExchangeAccountId")
+  companyAccountPayableAccounts                            CompanyAccount[]             @relation("CompanyAccount_payableAccountId")
   companyAccountPriceDifferenceAccounts                    CompanyAccount[]             @relation("CompanyAccount_priceDifferenceAccountId")
+  companyAccountReceivableAccounts                         CompanyAccount[]             @relation("CompanyAccount_receivableAccountId")
   companyAccountRevenueAccrualAccounts                     CompanyAccount[]             @relation("CompanyAccount_revenueAccrualAccountId")
+  companyAccountStockValuationAccounts                     CompanyAccount[]             @relation("CompanyAccount_accountStockValuationId")
   companyAccountTransferAccounts                           CompanyAccount[]             @relation("CompanyAccount_transferAccountId")
+  companyMrpAccountStockAccountProductionCosts             CompanyMrpAccount[]        @relation("CompanyMrpAccount_stockAccountProductionCostId")
+  companyPurchaseAccountBilledNotReceivedAccounts          CompanyPurchase[]          @relation("CompanyPurchase_accountBilledNotReceivedId")
+  companyPurchaseAccountBillsToReceiveAccounts             CompanyPurchase[]          @relation("CompanyPurchase_accountBillsToReceiveId")
+  companySaleAccountInvoicedNotDeliveredAccounts           CompanySale[]              @relation("CompanySale_accountInvoicedNotDeliveredId")
+  companySaleAccountInvoicesToIssueAccounts                CompanySale[]              @relation("CompanySale_accountInvoicesToIssueId")
   accountAnalyticLineAccounts                              AccountAnalyticLineAccount[]
 
   companyStockAccountAccountProductionWipAccounts CompanyStockAccount[] @relation("CompanyStockAccount_accountProductionWipAccountId")
@@ -324,6 +334,7 @@ model AccountJournal {
   accountEdiFormatJournals                    AccountEdiFormatJournal[]
   companyAccountAutomaticEntryDefaultJournals CompanyAccount[]                    @relation("CompanyAccount_automaticEntryDefaultJournalId")
   companyAccountCurrencyExchangeJournals      CompanyAccount[]                    @relation("CompanyAccount_currencyExchangeJournalId")
+  companyAccountStockJournals                 CompanyAccount[]                    @relation("CompanyAccount_accountStockJournalId")
   companyAccountTaxCashBasisJournals          CompanyAccount[]                    @relation("CompanyAccount_taxCashBasisJournalId")
   accountAnalyticLineAccounts                 AccountAnalyticLineAccount[]
   accountJournalAccountCheckPrinting          AccountJournalAccountCheckPrinting?

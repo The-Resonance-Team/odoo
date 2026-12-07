@@ -254,4 +254,11 @@ export const LEGACY_UPGRADE_TIER_10_UP = [
   't15_website_event_booth_sale_exhibitor__account_tax_columns',
   't15_website_event_booth_sale_exhibitor__sidecars',
   't15_website_event_booth_sale_exhibitor__tax_schema_drift_alignment',
+  't08_account__company_default_accounts',
+  't09_purchase__purchasing_company_accrual_accounts',
+  't10_mrp_account__company_production_cost',
+  't10_sale__sales_orders_company_accrual_accounts',
+  't15_website_event_booth_sale_exhibitor__account_tax_rate_versions',
+  't15_website_event_booth_sale_exhibitor__account_tax_company_defaults',
+  't15_website_event_booth_sale_exhibitor__company_tax_option',
 ] as const;

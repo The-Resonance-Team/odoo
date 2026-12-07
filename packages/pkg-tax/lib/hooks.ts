@@ -12,8 +12,12 @@ import {
 import type { BaseLineInput } from './document-types';
 import type { TaxInput } from './types';
 
-/** `mode` of `_round_tax_details_tax_amounts` and `_round_tax_details_base_lines`. Only 'mixed' (Odoo's default) is ported. */
-export type RoundingMode = 'mixed';
+/**
+ * `mode` of `_round_tax_details_tax_amounts` and `_round_tax_details_base_lines`.
+ * 'mixed' is Odoo's default; 'included' is forced by the Portugal tax option
+ * (l10n_pt). Odoo's 'excluded' mode is not ported (nothing enables it).
+ */
+export type RoundingMode = 'mixed' | 'included';
 
 export interface TaxComputationHooks {
   readonly prepareBaseLine: (baseLine: BaseLineInput) => BaseLineInput;

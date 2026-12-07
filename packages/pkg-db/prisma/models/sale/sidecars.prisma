@@ -87,6 +87,10 @@ model ProductTemplateSale {
 model CompanySale {
   companyId                   BigInt          @id @map("company_id")
   company                     Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  accountInvoicedNotDeliveredId BigInt?         @map("account_invoiced_not_delivered_id")
+  accountInvoicedNotDelivered   AccountAccount? @relation("CompanySale_accountInvoicedNotDeliveredId", fields: [accountInvoicedNotDeliveredId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  accountInvoicesToIssueId      BigInt?         @map("account_invoices_to_issue_id")
+  accountInvoicesToIssue        AccountAccount? @relation("CompanySale_accountInvoicesToIssueId", fields: [accountInvoicesToIssueId], references: [id], onDelete: SetNull, onUpdate: NoAction)
   displayProductImagesOnSo    Boolean?        @map("display_product_images_on_so")
   downpaymentAccountId        BigInt?         @map("downpayment_account_id")
   downpaymentAccount          AccountAccount? @relation(fields: [downpaymentAccountId], references: [id], onDelete: SetNull, onUpdate: NoAction)
@@ -101,6 +105,8 @@ model CompanySale {
   saleOnboardingPaymentMethod String?         @map("sale_onboarding_payment_method") // closed selection, CHECK in the migration
   showSolNumbers              Boolean?        @map("show_sol_numbers")
 
+  @@index([accountInvoicedNotDeliveredId])
+  @@index([accountInvoicesToIssueId])
   @@index([downpaymentAccountId])
   @@index([saleDiscountProductId])
 }

@@ -41,6 +41,11 @@ export interface BaseLineInput {
   readonly documentTaxMode?: TaxMode | false | null;
   /** Taxes dropped from the computation, like `filter_tax_function`. */
   readonly excludedTaxIds?: readonly number[];
+  /**
+   * `base_line['calculate_withholding_taxes']`: the withholding tax option
+   * keeps withholding taxes when it is true. Default false.
+   */
+  readonly calculateWithholdingTaxes?: boolean;
   /** `special_type`: only `cash_rounding` is read (by the tax totals summary). Absent means false. */
   readonly specialType?: 'cash_rounding' | false;
   /** `partner_id`, `account_id`: opaque ids, only compared for equality. Null or absent means none. */
@@ -67,8 +72,12 @@ export interface TaxRepGroupingKey extends BaseLineGroupingKey {
   readonly taxRepartitionLineId: number | null;
   readonly groupTaxId: number | null;
   readonly taxTagIds: readonly OpaqueId[];
-  /** `__keep_zero_line`: always false. */
-  readonly keepZeroLine: false;
+  /**
+   * `__keep_zero_line`: false by default; the US and AR tax options set it
+   * true so a zero-amount tax line is kept (the tax-lines builder that reads
+   * it is not ported yet, see docs/diff/tax.md).
+   */
+  readonly keepZeroLine: boolean;
 }
 
 /** One element of `tax_data['tax_reps_data']`. */

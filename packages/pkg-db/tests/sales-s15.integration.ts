@@ -26,7 +26,7 @@ test('slice S15 counts match the storage map', () => {
   expect(ownTables).toHaveLength(27);
   expect(ownTables.filter((entry) => entry.columns.includes('id'))).toHaveLength(10);
   expect(sidecars).toHaveLength(50);
-  expect(sidecars.reduce((sum, entry) => sum + entry.columns.length - 1, 0)).toBe(94);
+  expect(sidecars.reduce((sum, entry) => sum + entry.columns.length - 1, 0)).toBe(96);
   expect(ownTables.every((entry) => entry.table !== undefined)).toBe(true);
 });
 

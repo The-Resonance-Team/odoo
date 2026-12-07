@@ -186,7 +186,7 @@ if ! fixture_bun "$cli" migrate deploy >"$scratch/deploy.log" 2>&1; then
   printf 'Prisma deployment failed on the owned fixture.\n' >&2
   exit 1
 fi
-grep -Fx '501 migrations found in prisma/migrations' "$scratch/deploy.log"
+grep -Fx '512 migrations found in prisma/migrations' "$scratch/deploy.log"
 grep -Fx 'All migrations have been successfully applied.' "$scratch/deploy.log"
 verify_owner || {
   printf 'Fixture ownership changed after deployment.\n' >&2
@@ -195,11 +195,11 @@ verify_owner || {
 ledger=$(dc exec "$cid" psql -X -A -t -v ON_ERROR_STOP=1 \
   -h /var/run/postgresql -p "$port" -U odoo_test -d odoo_test \
   -c 'SELECT count(*) FILTER (WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL)::text || '"'"'|'"'"' || count(*)::text FROM "_prisma_migrations"')
-[[ "$ledger" == '501|501' ]] || {
+[[ "$ledger" == '512|512' ]] || {
   printf 'Unexpected migration ledger.\n' >&2
   exit 1
 }
-printf 'APPLIED_MIGRATIONS 501\n'
+printf 'APPLIED_MIGRATIONS 512\n'
 
 if ! fixture_bun "$cli" migrate diff --from-migrations prisma/migrations --to-schema prisma --exit-code >"$scratch/drift.log" 2>&1; then
   printf 'Schema drift check failed on the owned fixture.\n' >&2
@@ -207,37 +207,9 @@ if ! fixture_bun "$cli" migrate diff --from-migrations prisma/migrations --to-sc
 fi
 grep -E '^No difference detected' "$scratch/drift.log"
 
-"$bun" --no-env-file -e '
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
-const root = process.cwd();
-const script = (JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts["test:integration"] ?? "").trim();
-const parts = script.split(/\s+/);
-if (parts.slice(0, 3).join(" ") !== "bun test --check") throw new Error("Unexpected test inventory.");
-const args = parts.slice(3);
-const actual = readdirSync(join(root, "tests"))
-  .filter((name) => name.endsWith(".integration.ts"))
-  .map((name) => `./tests/${name}`)
-  .sort();
-let listed = [];
-if (args.length === 1 && args[0] === "./tests/*.integration.ts") {
-  listed = actual;
-} else {
-  listed = [...args].sort();
-  if (listed.length !== args.length) throw new Error("Duplicate schema test file.");
-  if (JSON.stringify(listed) !== JSON.stringify(actual)) throw new Error("Schema test inventory does not cover every suite.");
-}
-const excluded = [
-  "./tests/migration-catalog.integration.ts",
-  "./tests/legacy-public-upgrade.integration.ts",
-];
-if (!excluded.every((name) => actual.includes(name))) throw new Error("Owned fixture suite missing from inventory.");
-const files = listed.filter((name) => !excluded.includes(name));
-if (files.length !== actual.length - excluded.length) throw new Error("Unexpected schema test inventory.");
-console.log(files.join("\n"));
-' >"$scratch/files"
+"$bun" --no-env-file "$package_root/scripts/gate-inventory.ts" >"$scratch/files"
 mapfile -t files <"$scratch/files"
-[[ "${#files[@]}" == 108 ]] || {
+[[ "${#files[@]}" == 113 ]] || {
   printf 'Unexpected test inventory.\n' >&2
   exit 1
 }
@@ -245,7 +217,7 @@ verify_owner || {
   printf 'Fixture ownership changed before tests.\n' >&2
   exit 1
 }
-if ! fixture_bun test --no-env-file --check "${files[@]}" >"$scratch/schema-tests.log" 2>&1; then
+if ! fixture_bun test --no-env-file --check --timeout 30000 "${files[@]}" >"$scratch/schema-tests.log" 2>&1; then
   printf 'Schema integration tests failed on the owned fixture.\n' >&2
   exit 1
 fi

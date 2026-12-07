@@ -1,3 +1,5 @@
+import type { TaxOptionId } from './tax-options';
+
 // Fields of `account.tax` that the computation reads. A group tax carries its children inline;
 // a group inside a group is rejected with a clear error, as Odoo rejects it on write.
 
@@ -65,6 +67,11 @@ export interface TaxInput {
   readonly taxGroup?: TaxGroupInput;
   /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
+  /**
+   * `is_withholding_tax` (l10n_account_withholding_tax). Read only by the
+   * withholding tax option; Odoo's default is false.
+   */
+  readonly isWithholdingTax?: boolean;
   /** `analytic`: the tax line keeps the analytic distribution of the base line. Odoo's default is false. */
   readonly analytic?: boolean;
   /** `tax_exigibility`. `on_payment` is cash basis. Odoo's default is `on_invoice`. */
@@ -89,6 +96,8 @@ export interface GroupTaxInput {
   readonly sequence: number;
   readonly amountType: 'group';
   readonly children: readonly TaxInput[];
+  /** `is_withholding_tax` (l10n_account_withholding_tax); read by the withholding option. */
+  readonly isWithholdingTax?: boolean;
 }
 
 export interface ComputeAllInput {
@@ -129,6 +138,13 @@ export interface ComputeAllInput {
   readonly productUom?: FormulaFieldMap;
   /** Milliseconds for the evaluation time limit of `code` taxes. pkg-tax never reads the clock; absent means no time limit. */
   readonly formulaClock?: () => number;
+  /**
+   * The company tax options of ADR 0012 (see tax-options.ts). The set is
+   * validated and applied in catalog order; empty or absent is Odoo core.
+   */
+  readonly enabledOptions?: Iterable<TaxOptionId>;
+  /** `base_line['calculate_withholding_taxes']` for the withholding option. Default false. */
+  readonly calculateWithholdingTaxes?: boolean;
 }
 
 /** One repartition line of one tax: an entry of `compute_all`'s `taxes`. */

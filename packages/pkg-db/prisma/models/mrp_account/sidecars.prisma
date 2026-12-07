@@ -38,3 +38,13 @@ model ProductCategoryMrpAccount {
   productCategory                      ProductCategory @relation(fields: [productCategoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   propertyStockAccountProductionCostId Json?           @map("property_stock_account_production_cost_id")
 }
+
+// Sidecar for `res_company` columns declared by addon `mrp_account` (ADR 0006).
+model CompanyMrpAccount {
+  companyId                    BigInt          @id @map("company_id")
+  company                      Company         @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stockAccountProductionCostId BigInt?         @map("stock_account_production_cost_id")
+  stockAccountProductionCost   AccountAccount? @relation("CompanyMrpAccount_stockAccountProductionCostId", fields: [stockAccountProductionCostId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([stockAccountProductionCostId])
+}

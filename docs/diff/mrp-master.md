@@ -48,7 +48,7 @@ mean the ORM wiring is ported.
 | `_check_bom_product_template_attribute_value_ids` | `728-737` | `findInvalidBomLineVariantValueIds` | **Partially ported**: the invalid value ids. Grouping them per template name for the error message is the caller's. |
 | `_compute_possible_product_template_attribute_value_ids` | `99-106` | none | **Gap**: depends on `product.template` attribute lines and active values, which are not in this package. |
 | `_bom_find_domain`, `_bom_find` | `402-453` | `bomByProduct` / `bomIdsToCheck` inputs of `findBomCycle` | **Gap**: ORM search. The first-BOM rule (sequence, product_id, id) and active filtering are the caller's. |
-| `explode` | `455-510` | none | **Out of scope**: full explosion needs UoM conversion, the cost-share cache and line-done preparation. |
+| `explode` | `455-510` | `explodeBom` | **Ported** in [MRP explosion](mrp-explosion.md): the line/BoM traversal with phantom BoMs, UoM conversion and line rounding. The cost-share cache and the ORM inputs stay out. |
 | `_skip_for_no_variant` | `578-606` | none | **Gap**: `product.product._match_all_variant_values` is not ported; variant applicability is an input (`appliesToProductIds`). |
 | `_skip_bom_line` | `773-787` | `appliesToProductIds` input | **Gap**: same variant matching. |
 | `_skip_byproduct_line` | `868-875` | `appliesToProductIds` input | **Gap**: same variant matching. |
@@ -117,7 +117,7 @@ filtering in the searches, access rules, the real database values, the
 (`_match_all_variant_values`), calendar working hours, the one-month date
 filters, SQL constraints and unique indexes, DML (`create`/`write`/`unlink`,
 blocking, closing), display names, popovers, kanban graphs, scheduling,
-full BoM explosion, the cost-share cache, translations and endpoints.
+the quantity explosion's ORM inputs and kit workflows (see [MRP explosion](mrp-explosion.md)), the cost-share cache, translations and endpoints.
 
 Evidence: `odoo-old/addons/mrp/models/{mrp_bom,mrp_workcenter,mrp_routing}.py`,
 `odoo-old/addons/mrp/tests/{test_bom,test_byproduct,test_oee,test_order,test_workcenter}.py`,

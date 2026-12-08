@@ -110,6 +110,16 @@ export {
 export type { BomCycleBom, BomCycleError, BomCycleGraph, BomCycleLine } from './lib/mrp-bom-cycle';
 export { findBomCycle } from './lib/mrp-bom-cycle';
 
+// The quantity-carrying BoM explosion (mrp.bom.explode). _get_exploded_bom_data
+// is explodeBomLines above; docs/diff/mrp-explosion.md maps both.
+export type {
+  BomExplosion,
+  BomExplosionBom,
+  BomExplosionInput,
+  BomExplosionLine,
+} from './lib/mrp-bom-explosion';
+export { explodeBom } from './lib/mrp-bom-explosion';
+
 export type {
   BomByproductCheck,
   BomLinesCheckInput,

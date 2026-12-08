@@ -34,6 +34,15 @@ _Avoid_: journal entry
 **Accounting move**:
 An accounting record that can represent a journal entry, invoice, credit note, bill, or receipt. It can exist as a draft before posting.
 
+**Posted**:
+The state of an accounting move once it is committed to the ledger. A posted move is immutable; it can only be reversed or reset to draft by an authorized actor.
+
+**Principal**:
+The actor on whose behalf an operation runs: a user, the companies it may act in, and the capabilities it holds.
+
+**Capability**:
+A named permission for one business action, such as posting an entry or reversing it. Roles are labels that map to sets of capabilities.
+
 **Journal entry**:
 A record of a financial event in a company's accounts.
 _Avoid_: invoice

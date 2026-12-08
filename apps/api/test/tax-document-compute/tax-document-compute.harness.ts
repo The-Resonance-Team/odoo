@@ -4,8 +4,8 @@ import { getPrisma, PrismaModule, PrismaService } from '@odoo/pkg-db';
 import { EXPECTED_MIGRATIONS, historyThrough, migrationSql } from '@odoo/pkg-db/migration-fixture';
 import { Client } from 'pg';
 
-import { TaxDocumentComputeModule } from './tax-document-compute.module';
-import { TaxDocumentComputeService } from './tax-document-compute.service';
+import { TaxDocumentComputeModule } from '../../src/tax-document-compute/tax-document-compute.module';
+import { TaxDocumentComputeService } from '../../src/tax-document-compute/tax-document-compute.service';
 
 /**
  * Disposable-Postgres harness for the document-to-compute integration test.

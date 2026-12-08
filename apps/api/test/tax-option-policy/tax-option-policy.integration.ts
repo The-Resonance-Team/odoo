@@ -5,7 +5,7 @@ import { TaxOptionError } from '@odoo/pkg-tax';
 import {
   createTaxOptionPolicyHarness,
   type TaxOptionPolicyHarness,
-} from './tax-option-policy.test-support';
+} from './tax-option-policy.harness';
 
 let harness: TaxOptionPolicyHarness;
 

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
-import { todayUtc } from '../clock';
+import { todayUtc } from '../common/clock';
 import { fail } from './tax-document-date.errors';
 import { resolveDocumentDate } from './tax-document-date.policy';
 

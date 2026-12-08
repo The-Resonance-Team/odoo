@@ -2,12 +2,12 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { AnalyticDistributionError } from '@odoo/addon-analytic';
 
-import { createAnalyticReadHarness, type AnalyticReadHarness } from './analytic-read.test-support';
+import { createAnalyticReadHarness, type AnalyticReadHarness } from './analytic-read.harness';
 
 /**
  * Analytic read behaviour on a real disposable PostgreSQL (see harness).
  * Run explicitly with ANALYTIC_READ_TEST_ADMIN_URL set:
- *   bun test --check ./src/analytic-read/analytic-read.integration.ts
+ *   bun test --check ./test/analytic-read/analytic-read.integration.ts
  */
 let harness: AnalyticReadHarness;
 

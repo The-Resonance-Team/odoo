@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { createSaleFlowReadHarness, type SaleFlowReadHarness } from './sale-flow-read.test-support';
+import { createSaleFlowReadHarness, type SaleFlowReadHarness } from './sale-flow-read.harness';
 
 /**
  * Sale flow read behaviour on a real disposable PostgreSQL (see harness).
  * Run explicitly with SALE_FLOW_READ_TEST_ADMIN_URL set:
- *   bun test --check ./src/sale-flow-read/sale-flow-read.integration.ts
+ *   bun test --check ./test/sale-flow-read/sale-flow-read.integration.ts
  */
 let harness: SaleFlowReadHarness;
 

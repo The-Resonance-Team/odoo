@@ -5,7 +5,7 @@ import { computeAll } from '@odoo/pkg-tax';
 import {
   createDocumentComputeHarness,
   type DocumentComputeHarness,
-} from './tax-document-compute.test-support';
+} from './tax-document-compute.harness';
 
 let harness: DocumentComputeHarness;
 

@@ -2,7 +2,10 @@ import { describe, expect, test } from 'bun:test';
 
 import type { PrismaService } from '@odoo/pkg-db';
 
-import { TaxRateVersionSplitError, TaxRateVersionSplitService } from './tax-rate-version.service';
+import {
+  TaxRateVersionSplitError,
+  TaxRateVersionSplitService,
+} from './tax-rate-version-split.service';
 
 import type { TaxRateVersionSplitPreview } from './tax-rate-version.types';
 

@@ -8,9 +8,10 @@ import { createObserveModule, type ObserveOptions } from '@nestjs/observe';
 import { StorageModule } from '@nestjs/storage';
 import { ThrottlerGuard, ThrottlerModule, seconds } from '@nestjs/throttler';
 import { PrismaModule } from '@odoo/pkg-db';
-import { envSchema } from './env.schema';
+import { envSchema } from './config/env.schema';
 import { HealthModule } from './health/health.module';
 import { createMailOptions } from './mail/mail.config';
+import { TaxRateVersionModule } from './tax-rate-version/tax-rate-version.module';
 import { createStorageOptions } from './storage/storage.config';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -64,6 +65,7 @@ export function createObserveOptions(config: ConfigService): ObserveOptions {
       useFactory: createStorageOptions,
     }),
     HealthModule,
+    TaxRateVersionModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

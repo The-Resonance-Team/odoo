@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { parseDistributionAccountIds, normalizeDistribution } from '@odoo/addon-analytic';
 import { PrismaService } from '@odoo/pkg-db';
 
-import { assertId, assertOptionalId, pageBounds } from '../read-input';
+import { assertId, assertOptionalId, pageBounds } from '../common/read-input';
 
 import type { AnalyticAccountRef, AnalyticDistribution } from '@odoo/addon-analytic';
 import type {

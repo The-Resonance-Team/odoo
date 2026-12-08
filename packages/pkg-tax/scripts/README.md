@@ -29,14 +29,21 @@ bun fmt
 
 ## Tax option capture
 
-`capture-tax-options.sh` is separate from the scope table above: it installs Odoo 20 `account`
-and `l10n_us_account` (the US chart), then writes `tests/vectors/tax-options-us.json` with the
-`__keep_zero_line` flag of every tax repartition grouping key, as the installed override and as
-the core `account` implementation compute it (the latter through the override's own `super()`
-call), and the tax lines `_prepare_tax_lines` keeps. It is not run in CI.
+`capture-tax-options.sh` is separate from the scope table above and is not run in CI. Its
+default `us` scope installs Odoo 20 `account` and `l10n_us_account` (the US chart), then writes
+`tests/vectors/tax-options-us.json` with the `__keep_zero_line` flag of every tax repartition
+grouping key, as the installed override and as the core `account` implementation compute it,
+and the tax lines `_prepare_tax_lines` keeps.
+
+The `withholding` scope additionally installs `l10n_account_withholding_tax` and writes
+`tests/vectors/tax-options-withholding.json`. It captures tax details and grouping-key flags
+with neither override, each override alone, and both together; each disabled override is
+bypassed through its own `super()` in Odoo's model MRO. It covers absent, false, and true
+base-line flags, mixed and grouped taxes, fixed and zero withholding, and per-line flags.
 
 ```
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh
+ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh withholding
 ```
 
 ## What is pinned

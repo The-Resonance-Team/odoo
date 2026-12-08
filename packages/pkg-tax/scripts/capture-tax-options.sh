@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Recapture the us-keep-zero-tax-lines differential vector from a disposable Odoo 20 with
-# l10n_us_account installed (not run in CI).
+# Recapture a tax-option differential vector from disposable Odoo 20 (not run in CI).
 #
-#   packages/pkg-tax/scripts/capture-tax-options.sh
+#   packages/pkg-tax/scripts/capture-tax-options.sh [us|withholding]
 #
-# Writes packages/pkg-tax/tests/vectors/tax-options-us.json.
+# The default, us, installs l10n_us_account. Withholding also installs
+# l10n_account_withholding_tax and exercises both addons together.
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository).
 # The Odoo image is the pkg-tax capture runtime (same pinned Dockerfile and constraints); the Odoo
 # commit, PostgreSQL image digest and Python base digest are pinned. The database password is
@@ -19,7 +19,26 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
 ENGINE=(bun "$ROOT/scripts/engine.ts")
 OUT_DIR=$(cd "$HERE/../tests" && pwd)/vectors
-OUT="$OUT_DIR/tax-options-us.json"
+SCOPE=${1:-us}
+if [ "$#" -gt 1 ]; then
+  echo "usage: $0 [us|withholding]" >&2
+  exit 2
+fi
+case "$SCOPE" in
+  us)
+    MODULES=account,l10n_us_account
+    CAPTURE_SCRIPT=capture-tax-options.py
+    ;;
+  withholding)
+    MODULES=account,l10n_us_account,l10n_account_withholding_tax
+    CAPTURE_SCRIPT=capture-tax-options-withholding.py
+    ;;
+  *)
+    echo "unknown tax option capture scope: $SCOPE (expected us or withholding)" >&2
+    exit 2
+    ;;
+esac
+OUT="$OUT_DIR/tax-options-$SCOPE.json"
 
 if [ -z "${ODOO_OLD:-}" ]; then
   for candidate in "$ROOT/../odoo-old" "$ROOT/../../odoo-old"; do
@@ -75,15 +94,15 @@ run_odoo python /odoo/odoo-bin "${ODOO_ARGS[@]}" --without-demo=True --stop-afte
 printf "env.company.partner_id.country_id = env.ref('base.us')\nenv.cr.commit()\n" |
   run_odoo python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" --log-level=warn
 
-# 2. Install account and the US localization; the hook loads the US chart.
-run_odoo python /odoo/odoo-bin "${ODOO_ARGS[@]}" --without-demo=True --stop-after-init --log-level=warn -i account,l10n_us_account
+# 2. Install the selected addons; the US hook loads its chart.
+run_odoo python /odoo/odoo-bin "${ODOO_ARGS[@]}" --without-demo=True --stop-after-init --log-level=warn -i "$MODULES"
 
 # 3. Dump the tax option evidence as JSON.
 mkdir -p "$OUT_DIR"
 {
-  printf 'CAPTURE_META = %s\n' "$(printf '{"odooCommit":"%s","imageId":"%s","imageInputsSha256":"%s","pythonBaseDigest":"%s","postgresImage":"%s","template":"us","module":"l10n_us_account"}' \
-    "$ODOO_COMMIT" "$IMAGE_ID" "$INPUTS_SHA" "$PY_BASE_DIGEST" "${PG_IMAGE#postgres@}")"
-  cat "$HERE/capture-tax-options.py"
+  printf 'CAPTURE_META = %s\n' "$(printf '{"odooCommit":"%s","imageId":"%s","imageInputsSha256":"%s","pythonBaseDigest":"%s","postgresImage":"%s","template":"us","modules":"%s"}' \
+    "$ODOO_COMMIT" "$IMAGE_ID" "$INPUTS_SHA" "$PY_BASE_DIGEST" "${PG_IMAGE#postgres@}" "$MODULES")"
+  cat "$HERE/$CAPTURE_SCRIPT"
 } | run_odoo python /odoo/odoo-bin shell "${ODOO_ARGS[@]}" --log-level=warn > "$OUT.tmp"
 mv "$OUT.tmp" "$OUT"
 echo "wrote $OUT (image inputs $INPUTS_SHA)"

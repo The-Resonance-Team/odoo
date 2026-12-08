@@ -15,6 +15,7 @@ import {
 
 import { USD, company, percentTax, populateDocument } from './document-helpers';
 import usOptionVector from './vectors/tax-options-us.json';
+import withholdingOptionVector from './vectors/tax-options-withholding.json';
 
 const PER_LINE = company('round_per_line');
 
@@ -41,13 +42,15 @@ const totals = (extra: {
  * its id here, so an option can never be assumed verified.
  */
 const OPTIONS_WITHOUT_VECTORS: readonly TaxOptionId[] = [
-  'withholding-taxes-excluded-from-totals',
   'ar-keep-zero-withholding-lines',
   'pt-included-rounding',
 ];
 
 /** Options covered by a captured differential vector in this package. */
-const OPTIONS_WITH_VECTORS: readonly TaxOptionId[] = [usOptionVector.option as TaxOptionId];
+const OPTIONS_WITH_VECTORS: readonly TaxOptionId[] = [
+  usOptionVector.option as TaxOptionId,
+  withholdingOptionVector.option as TaxOptionId,
+];
 
 describe('tax option catalog', () => {
   test('declares each option once with a seam, defaults, exclusions and Odoo source', () => {
@@ -144,6 +147,26 @@ describe('option effects', () => {
         calculateWithholdingTaxes: true,
       }),
     ).toEqual({ totalExcluded: 100, totalIncluded: 130 });
+  });
+
+  test('the withholding filter composes with an existing excluded-tax list', () => {
+    const [line] = computeBaseLinesTaxDetails(
+      [
+        {
+          id: 0,
+          priceUnit: 100,
+          quantity: 1,
+          currency: USD,
+          rate: 1,
+          taxes: [withholdingTax, normalTax],
+          excludedTaxIds: [normalTax.id],
+        },
+      ],
+      PER_LINE,
+      { enabledOptions: ['withholding-taxes-excluded-from-totals'] },
+    );
+    expect(line!.taxDetails.taxesData).toEqual([]);
+    expect(line!.taxDetails.totalIncludedCurrency).toBe(100);
   });
 
   test('two orders of the same options give identical hooks', () => {

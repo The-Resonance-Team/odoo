@@ -1,0 +1,1608 @@
+{
+  "version": 1,
+  "kind": "tax-option",
+  "scope": "withholding-taxes-excluded-from-totals",
+  "option": "withholding-taxes-excluded-from-totals",
+  "interactionOption": "us-keep-zero-tax-lines",
+  "oracle": {
+    "odoo": "20",
+    "commit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "modules": ["account", "l10n_account_withholding_tax", "l10n_us_account"],
+    "demoData": false,
+    "database": "empty database, US chart and both addons installed, rolled back after capture",
+    "dockerImageId": "sha256:50bf19f2a7ca794404b405567632254f3e56b60cf03ceace07696655c50a2a5d",
+    "imageInputsSha256": "3df115ac0a6faa2386053c756a77cd71f5657fd7eae0af69e6dbe091d6c732ca",
+    "pythonBaseImageDigest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "postgresImage": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "call": "Odoo _add_tax_details_in_base_lines, _round_base_lines_tax_details and _add_accounting_data_in_base_lines_tax_details; each override independently enabled or bypassed via super() through the model MRO"
+  },
+  "generator": {
+    "name": "withholding-taxes-excluded-from-totals-v1",
+    "cases": 12
+  },
+  "input": {
+    "fiscalCountryCode": "US",
+    "chartTemplate": "us",
+    "currency": {
+      "id": 1,
+      "rounding": 0.01,
+      "decimalPlaces": 2
+    },
+    "company": {
+      "currency": {
+        "id": 1,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "taxCalculationRoundingMethod": "round_per_line"
+    },
+    "taxes": [
+      {
+        "id": 1,
+        "sequence": 1,
+        "amountType": "percent",
+        "amount": 20.0,
+        "includeBaseAmount": false,
+        "isWithholdingTax": false,
+        "countryCode": "US"
+      },
+      {
+        "id": 2,
+        "sequence": 1,
+        "amountType": "percent",
+        "amount": -10.0,
+        "includeBaseAmount": false,
+        "isWithholdingTax": true,
+        "countryCode": "US"
+      },
+      {
+        "id": 3,
+        "sequence": 1,
+        "amountType": "percent",
+        "amount": 0.0,
+        "includeBaseAmount": false,
+        "isWithholdingTax": false,
+        "countryCode": "US"
+      },
+      {
+        "id": 4,
+        "sequence": 1,
+        "amountType": "percent",
+        "amount": 0.0,
+        "includeBaseAmount": false,
+        "isWithholdingTax": true,
+        "countryCode": "US"
+      },
+      {
+        "id": 5,
+        "sequence": 1,
+        "amountType": "fixed",
+        "amount": -2.0,
+        "includeBaseAmount": false,
+        "isWithholdingTax": true,
+        "countryCode": "US"
+      },
+      {
+        "id": 6,
+        "sequence": 1,
+        "amountType": "group",
+        "children": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amountType": "percent",
+            "amount": 20.0,
+            "includeBaseAmount": false,
+            "isWithholdingTax": false,
+            "countryCode": "US"
+          },
+          {
+            "id": 2,
+            "sequence": 1,
+            "amountType": "percent",
+            "amount": -10.0,
+            "includeBaseAmount": false,
+            "isWithholdingTax": true,
+            "countryCode": "US"
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "normal-only-flag-absent",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "withholding-only-flag-absent",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 90.0,
+            "totalIncluded": 90.0,
+            "taxes": [
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": []
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 90.0,
+            "totalIncluded": 90.0,
+            "taxes": [
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed-flag-absent",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [1, 2]
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed-flag-false",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [1, 2],
+          "calculateWithholdingTaxes": false
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed-flag-true",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [1, 2],
+          "calculateWithholdingTaxes": true
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero-taxes-flag-absent",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [3, 4]
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 4,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 4,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero-taxes-flag-true",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [3, 4],
+          "calculateWithholdingTaxes": true
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 4,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 4,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 4,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 100.0,
+            "totalIncluded": 100.0,
+            "taxes": [
+              {
+                "taxId": 3,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 4,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 0.0,
+                "taxAmount": 0.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "group-flag-absent",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [6]
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "group-flag-true",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [6],
+          "calculateWithholdingTaxes": true
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": 6,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixed-withholding-flag-absent",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 3.0,
+          "discount": 10.0,
+          "rate": 1.0,
+          "taxIds": [1, 5]
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 318.0,
+            "totalIncluded": 318.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 5,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": -6.0,
+                "taxAmount": -6.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 324.0,
+            "totalIncluded": 324.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 318.0,
+            "totalIncluded": 318.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 5,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": -6.0,
+                "taxAmount": -6.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 324.0,
+            "totalIncluded": 324.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixed-withholding-flag-true",
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 100.0,
+          "quantity": 3.0,
+          "discount": 10.0,
+          "rate": 1.0,
+          "taxIds": [1, 5],
+          "calculateWithholdingTaxes": true
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 318.0,
+            "totalIncluded": 318.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 5,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": -6.0,
+                "taxAmount": -6.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 318.0,
+            "totalIncluded": 318.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 5,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": -6.0,
+                "taxAmount": -6.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 318.0,
+            "totalIncluded": 318.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 5,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": -6.0,
+                "taxAmount": -6.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 0,
+            "totalExcludedCurrency": 270.0,
+            "totalExcluded": 270.0,
+            "totalIncludedCurrency": 318.0,
+            "totalIncluded": 318.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": 54.0,
+                "taxAmount": 54.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 5,
+                "groupTaxId": null,
+                "baseAmountCurrency": 270.0,
+                "baseAmount": 270.0,
+                "taxAmountCurrency": -6.0,
+                "taxAmount": -6.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-lines-independent-flags",
+      "lines": [
+        {
+          "id": 1,
+          "priceUnit": 100.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [1, 2]
+        },
+        {
+          "id": 2,
+          "priceUnit": 50.0,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "taxIds": [1, 2],
+          "calculateWithholdingTaxes": true
+        }
+      ],
+      "output": {
+        "none": [
+          {
+            "id": 1,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "totalExcludedCurrency": 50.0,
+            "totalExcluded": 50.0,
+            "totalIncludedCurrency": 55.0,
+            "totalIncluded": 55.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": 10.0,
+                "taxAmount": 10.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": -5.0,
+                "taxAmount": -5.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "withholding": [
+          {
+            "id": 1,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "totalExcludedCurrency": 50.0,
+            "totalExcluded": 50.0,
+            "totalIncludedCurrency": 55.0,
+            "totalIncluded": 55.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": 10.0,
+                "taxAmount": 10.0,
+                "keepZeroLines": [false]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": -5.0,
+                "taxAmount": -5.0,
+                "keepZeroLines": [false]
+              }
+            ]
+          }
+        ],
+        "us": [
+          {
+            "id": 1,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 110.0,
+            "totalIncluded": 110.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": -10.0,
+                "taxAmount": -10.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "totalExcludedCurrency": 50.0,
+            "totalExcluded": 50.0,
+            "totalIncludedCurrency": 55.0,
+            "totalIncluded": 55.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": 10.0,
+                "taxAmount": 10.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": -5.0,
+                "taxAmount": -5.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ],
+        "both": [
+          {
+            "id": 1,
+            "totalExcludedCurrency": 100.0,
+            "totalExcluded": 100.0,
+            "totalIncludedCurrency": 120.0,
+            "totalIncluded": 120.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 100.0,
+                "baseAmount": 100.0,
+                "taxAmountCurrency": 20.0,
+                "taxAmount": 20.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "totalExcludedCurrency": 50.0,
+            "totalExcluded": 50.0,
+            "totalIncludedCurrency": 55.0,
+            "totalIncluded": 55.0,
+            "taxes": [
+              {
+                "taxId": 1,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": 10.0,
+                "taxAmount": 10.0,
+                "keepZeroLines": [true]
+              },
+              {
+                "taxId": 2,
+                "groupTaxId": null,
+                "baseAmountCurrency": 50.0,
+                "baseAmount": 50.0,
+                "taxAmountCurrency": -5.0,
+                "taxAmount": -5.0,
+                "keepZeroLines": [true]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

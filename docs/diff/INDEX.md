@@ -23,6 +23,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Port stack S11–S24](schema-port-stack-s11-s24.md) | Later port slices and cross-cutting decisions |
 | [Tax storage and behavior](tax.md) | Tax schema, computation, fiscal positions, formulas, and remaining gaps |
 | [Account move behavior](account-move.md) | `account.move` core fields, totals, sequences and accounting dates |
+| [Account posting behavior](account-posting.md) | Posting state machine, immutable posted moves and service-layer authorization |
 | [Account payment behavior](account-payments.md) | `account.payment` name, journal, company, method-line, state and signed amount computes |
 | [Stock move and quant behavior](stock-move-quant.md) | `stock.move` quantity and availability computes, `stock.quant` available and inventory computes |
 | [Stock reservation](stock-reservation.md) | Reservation quantities: available/reserved on gathered quants, per-quant allocation, move-line grouping and assignment decisions |

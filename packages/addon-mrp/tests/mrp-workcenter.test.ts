@@ -94,6 +94,22 @@ describe('getWorkcenterCapacity (mrp_workcenter.py:437-447)', () => {
     });
   });
 
+  test('ties keep the capacity_ids order', () => {
+    // Equal sort keys keep the input order (Python's stable sort), so the
+    // first line's capacity wins.
+    const rules = [rule({ capacity: 2 }), rule({ capacity: 9 })];
+    expect(getWorkcenterCapacity({ ...base, rules }).capacity).toBe(2);
+  });
+
+  test('a line matching neither the product nor the unit is ignored', () => {
+    const rules = [rule({ productId: 99n, uom: dozen, capacity: 8 })];
+    expect(getWorkcenterCapacity({ ...base, rules })).toEqual({
+      capacity: 1,
+      setup: 10,
+      cleanup: 20,
+    });
+  });
+
   test('only the first sorted line is considered; a non-matching one falls back', () => {
     // Both lines have the same sort key, so capacity_ids order decides: the
     // first one fails the product/unit membership check and no second is tried.

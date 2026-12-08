@@ -94,7 +94,7 @@ export function getWorkcenterCapacity(input: WorkcenterCapacityInput): Workcente
   }
   return {
     // Odoo passes no rounding method here, so _compute_quantity uses its
-    // default HALF-UP (mrp_workcenter.py:446).
+    // Odoo 20 default, UP (mrp_workcenter.py:446, uom_uom.py:142-148).
     capacity: computeQuantity(rule.uom, rule.capacity, input.unit, {
       digits: input.digits,
     }),

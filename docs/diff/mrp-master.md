@@ -82,7 +82,7 @@ mean the ORM wiring is ported.
 | `_positive_capacity` | `647-650` | `isCapacityNonNegative` | **Ported** as a predicate; the SQL constraint stays in storage. |
 | `_workcenter_product_product_uom_unique` | `651-654` | none | **Out of scope**: database unique index. |
 | `_compute_uom_id` (capacity) | `656-660` | `computeCapacityUomId` | **Ported**. |
-| `_get_capacity` | `437-447` | `getCapacity` | **Ported**, verified for the unit line, the workcenter fallback, product specificity, stable ties, unit conversion, a zero capacity keeping the line times, a non-matching line and a missing UoM. `computeQuantity` is `addon-uom`'s port of `_compute_quantity`. |
+| `_get_capacity` | `437-447` | `getWorkcenterCapacity` | **Ported** once: the duplicate `getCapacity` port was removed, its tie and non-matching-line tests migrated to `mrp-workcenter.test.ts`, and its missing-UoM test deleted because resolved `UnitOfMeasure` objects cannot reference a unit absent from a map. Verified for the unit line, the workcenter fallback, product specificity, stable ties, unit conversion, a zero capacity keeping the line times and a non-matching line. `computeQuantity` is `addon-uom`'s port of `_compute_quantity`; Odoo 20's `_compute_quantity` defaults to UP (`uom_uom.py:147`), so the conversion is UP at the Product Unit precision. |
 | `MrpWorkcenterTag._get_default_color` | `455-458` | none | **Out of scope**: random default. |
 | `MrpWorkcenterProductivityLossType._compute_display_name` | `475-482` | none | **Out of scope**: display name. |
 
@@ -90,7 +90,7 @@ mean the ORM wiring is ported.
 
 | Odoo 20 method | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
-| `_compute_time_cycle` | `71-121` | `computeTimeCycle`, `computeOperationTotals` | **Partially ported**: the manual/computed time cycle, history averaging, capacity normalization, cycle count, total duration and show flag. Verified for manual, no history, averaging, under-capacity and ceiling cases (`mrp/tests/test_order.py:2626-2760`) and the 165-minute operation total of `mrp/tests/test_bom.py:60-172`. Gaps: the workorder search and limit (`:76-83`) and the context/product resolution (`:107-116`) are inputs; the capacity is `getCapacity`. |
+| `_compute_time_cycle` | `71-121` | `computeTimeCycle`, `computeOperationTotals` | **Partially ported**: the manual/computed time cycle, history averaging, capacity normalization, cycle count, total duration and show flag. Verified for manual, no history, averaging, under-capacity and ceiling cases (`mrp/tests/test_order.py:2626-2760`) and the 165-minute operation total of `mrp/tests/test_bom.py:60-172`. Gaps: the workorder search and limit (`:76-83`) and the context/product resolution (`:107-116`) are inputs; the capacity is `getWorkcenterCapacity`. |
 | `_compute_workorder_count` | `123-129` | `computeRoutingWorkorderCounts` | **Ported**; the `_read_group` counts are an input. |
 | `_compute_cost` | `131-135` | `computeOperationCost` | **Ported**. |
 | `_check_no_cyclic_dependencies` | `137-141` | `hasCyclicDependencies` | **Ported** through the reachability and cycle detection of `models._has_cycle` (`odoo/orm/models.py:5125-5181`). Verified for a self loop, a mutual pair, a reachable cycle, a diamond, an unreachable cycle and no operations. |

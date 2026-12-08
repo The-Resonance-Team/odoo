@@ -29,6 +29,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Stock reservation](stock-reservation.md) | Reservation quantities: available/reserved on gathered quants, per-quant allocation, move-line grouping and assignment decisions |
 | [MRP workorder](mrp-workorder.md) | Workorder expected duration (cycle/capacity), state, remaining time, progress and time-tracking totals |
 | [MRP production](mrp-production.md) | `mrp.production` core computes: product quantity, state decision, dates, components availability and raw/finished move generation |
+| [MRP master data](mrp-master.md) | BoM counts, cycle and validation, workcenter capacity/load/OEE, routing durations and dependencies |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

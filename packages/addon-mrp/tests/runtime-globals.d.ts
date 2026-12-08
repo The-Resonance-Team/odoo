@@ -12,6 +12,7 @@ declare module 'bun:test' {
   interface Matchers {
     toBe(expected: unknown): void;
     toEqual(expected: unknown): void;
+    toBeCloseTo(expected: number, precision?: number): void;
     toBeNull(): void;
     toBeUndefined(): void;
     toHaveLength(expected: number): void;

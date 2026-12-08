@@ -31,7 +31,11 @@ export const fposFiles = ['fpos-mapping.json', 'fpos-matching.json'];
 // Version 7 and 8 files hold formula checks and evaluations (account_tax_python), read by formula-compare.ts and formula-eval-compare.ts.
 export const formulaFiles = ['formula-check.json', 'formula-eval.json'];
 // Version 1 tax-option files have their own differential tests for the corresponding seams.
-export const taxOptionFiles = ['tax-options-us.json', 'tax-options-withholding.json'];
+export const taxOptionFiles = [
+  'tax-options-us.json',
+  'tax-options-withholding.json',
+  'tax-options-pt.json',
+];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>

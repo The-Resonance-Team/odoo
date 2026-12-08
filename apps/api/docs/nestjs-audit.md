@@ -9,8 +9,8 @@ layout, and an ordered refactor plan. **No application code changes here.**
   markdown, cited by path), the Nest CLI 12.0.15 generators run with
   `bun x nest generate <schematic> demo --dry-run` in `apps/api`, the installed
   packages in `apps/api/package.json`, and a full read of `apps/api/src`.
-- Companion: [`skills/nestjs/SKILL.md`](../../../skills/nestjs/SKILL.md) holds the
-  rules; this audit holds the inventory and the plan.
+- Companion: the Context7 NestJS skill (loaded on demand from the context7 MCP
+  server) holds the rules; this audit holds the inventory and the plan.
 - Status (2026-12-08): slices 1-4 are applied on `refactor/api-nestjs`; slices 5-6 remain
   open. The path tables below describe the layout as audited, before the moves.
 

@@ -4,7 +4,7 @@ import type { PrismaService } from '@odoo/pkg-db';
 import { TaxRateVersionError } from '@odoo/pkg-tax/rate-version';
 
 import { TaxDocumentComputeService } from './tax-document-compute.service';
-import { taxRow, utc, version } from './tax-document-compute.test-fixtures';
+import { taxRow, utc, version } from './tax-document-compute.fixtures';
 
 /**
  * No-database unit seam: the service reads through Prisma and delegates the

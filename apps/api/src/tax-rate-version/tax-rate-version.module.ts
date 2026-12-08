@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 
-import { TaxRateVersionSplitService } from './tax-rate-version.service';
+import { TaxRateVersionSplitService } from './tax-rate-version-split.service';
 
 /**
  * Internal tax-rate-version split module. It registers no controller and

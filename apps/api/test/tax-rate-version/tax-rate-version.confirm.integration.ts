@@ -3,7 +3,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import {
   TaxRateVersionSplitError,
   type TaxRateVersionSplitService,
-} from '../../src/tax-rate-version/tax-rate-version.service';
+} from '../../src/tax-rate-version/tax-rate-version-split.service';
 import { COMPANY_A, createTaxRateVersionHarness, TAX_A, TAX_B } from './tax-rate-version.harness';
 
 import type { TaxRateVersionTestHarness } from './tax-rate-version.harness';

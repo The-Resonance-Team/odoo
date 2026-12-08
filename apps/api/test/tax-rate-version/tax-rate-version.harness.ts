@@ -5,7 +5,7 @@ import { historyThrough, migrationSql } from '@odoo/pkg-db/migration-fixture';
 import { Client } from 'pg';
 
 import { TaxRateVersionModule } from '../../src/tax-rate-version/tax-rate-version.module';
-import { TaxRateVersionSplitService } from '../../src/tax-rate-version/tax-rate-version.service';
+import { TaxRateVersionSplitService } from '../../src/tax-rate-version/tax-rate-version-split.service';
 
 import type { TaxRateVersionSplitPreview } from '../../src/tax-rate-version/tax-rate-version.types';
 

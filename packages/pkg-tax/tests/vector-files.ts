@@ -30,6 +30,8 @@ export const aggregateFiles = ['aggregate.json'];
 export const fposFiles = ['fpos-mapping.json', 'fpos-matching.json'];
 // Version 7 and 8 files hold formula checks and evaluations (account_tax_python), read by formula-compare.ts and formula-eval-compare.ts.
 export const formulaFiles = ['formula-check.json', 'formula-eval.json'];
+// Version 1 tax-option files hold grouping-key evidence for one option, read by tax-options-differential.test.ts.
+export const taxOptionFiles = ['tax-options-us.json'];
 export const files = readdirSync(vectorsDir)
   .filter(
     (name) =>
@@ -40,6 +42,7 @@ export const files = readdirSync(vectorsDir)
         ...aggregateFiles,
         ...fposFiles,
         ...formulaFiles,
+        ...taxOptionFiles,
       ].includes(name),
   )
   .sort();

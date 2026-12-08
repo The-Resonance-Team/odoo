@@ -1,6 +1,7 @@
 // Applies enabled tax options to the computation hooks in catalog order
 // (ADR 0012). Each option is one Odoo override; with none enabled the hooks
 // are Odoo's defaults. See tax-options.ts for the catalog contract.
+import { isTruthyId } from './grouping-keys';
 import { defaultHooks, type TaxComputationHooks } from './hooks';
 import { validateOptionSet, type TaxOptionId } from './tax-options';
 
@@ -66,9 +67,15 @@ export function hooksForOptions(
     filterTax: (tax, baseLine) => base.filterTax(tax, baseLine) && lineFilter(tax, baseLine),
   };
   if (options.includes('us-keep-zero-tax-lines')) {
+    // l10n_us_account/models/account_tax.py:88-98: the tax must be a US tax, then the
+    // company's chart is 'us' or the tax has an exempt or nontaxable parent.
     hooks = withKeepZeroLine(
       hooks,
-      () => context.fiscalCountryCode === 'US' && context.chartTemplate === 'us',
+      (_baseLine, taxData) =>
+        (taxData.tax.countryCode ?? context.fiscalCountryCode) === 'US' &&
+        (context.chartTemplate === 'us' ||
+          isTruthyId(taxData.tax.usExemptParentTaxId) ||
+          isTruthyId(taxData.tax.usNontaxableParentTaxId)),
     );
   }
   if (options.includes('ar-keep-zero-withholding-lines')) {

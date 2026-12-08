@@ -6,6 +6,8 @@
 
 import { addAccountingData } from './accounting-data';
 import { defaultHooks, type TaxComputationHooks } from './hooks';
+import { hooksForOptions, type TaxOptionContext } from './tax-option-effects';
+import type { TaxOptionId } from './tax-options';
 
 import type {
   BaseLineTaxData,
@@ -17,6 +19,9 @@ import type {
 export interface AccountingDataOptions {
   /** `include_caba_tags`: cash-basis taxes contribute their tags and their own account too. */
   readonly includeCabaTags?: boolean;
+  /** Tax options of ADR 0012 applied to the grouping-key seam; absent is Odoo core. */
+  readonly enabledOptions?: Iterable<TaxOptionId>;
+  readonly optionContext?: TaxOptionContext;
 }
 
 export function addAccountingDataWith(
@@ -76,4 +81,12 @@ export const addAccountingDataInBaseLinesTaxDetails = (
   baseLines: readonly BaseLineWithDetails[],
   company: CompanyInput,
   options: AccountingDataOptions = {},
-): BaseLineWithDetails[] => addAccountingDataWith(baseLines, company, options, defaultHooks);
+): BaseLineWithDetails[] =>
+  addAccountingDataWith(
+    baseLines,
+    company,
+    options,
+    options.enabledOptions
+      ? hooksForOptions(options.enabledOptions, options.optionContext)
+      : defaultHooks,
+  );

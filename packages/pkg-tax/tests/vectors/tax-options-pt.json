@@ -1,0 +1,5401 @@
+{
+  "version": 1,
+  "kind": "tax-option",
+  "scope": "pt-included-rounding",
+  "option": "pt-included-rounding",
+  "oracle": {
+    "odoo": "20",
+    "commit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "modules": ["account", "l10n_pt"],
+    "demoData": false,
+    "database": "empty database, PT chart and l10n_pt installed, rolled back after capture",
+    "dockerImageId": "sha256:50bf19f2a7ca794404b405567632254f3e56b60cf03ceace07696655c50a2a5d",
+    "imageInputsSha256": "3df115ac0a6faa2386053c756a77cd71f5657fd7eae0af69e6dbe091d6c732ca",
+    "pythonBaseImageDigest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "postgresImage": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "call": "Odoo _add_tax_details_in_base_lines and _round_base_lines_tax_details; the PT overrides are enabled or bypassed via super(), with core modes observed"
+  },
+  "generator": {
+    "name": "pt-included-rounding-v1",
+    "cases": 52
+  },
+  "taxes": [
+    {
+      "id": 1,
+      "sequence": 1,
+      "amount": 100.0,
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    },
+    {
+      "id": 2,
+      "sequence": 2,
+      "amount": 23.0,
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    },
+    {
+      "id": 3,
+      "sequence": 3,
+      "amount": 6.0,
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    },
+    {
+      "id": 4,
+      "sequence": 4,
+      "amount": 23.0,
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_included",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    },
+    {
+      "id": 5,
+      "sequence": 5,
+      "amount": 0.0,
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    },
+    {
+      "id": 6,
+      "sequence": 6,
+      "amount": 0.07,
+      "amountType": "fixed",
+      "priceIncludeOverride": "tax_excluded",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    },
+    {
+      "id": 7,
+      "sequence": 7,
+      "amount": -10.0,
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "includeBaseAmount": false,
+      "isBaseAffected": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "pt-round_per_line-half-cent-excluded",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-two-line-delta",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-small-multiple-lines",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 2,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-price-included",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 10.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.14,
+              "totalExcluded": 8.14,
+              "totalIncludedCurrency": 10.010000000000002,
+              "totalIncluded": 10.010000000000002,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.14,
+              "totalExcluded": 8.14,
+              "totalIncludedCurrency": 10.010000000000002,
+              "totalIncluded": 10.010000000000002,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-mixed-tax-modes",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.05,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.07,
+              "totalIncluded": 0.07,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.05,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.07,
+              "totalIncluded": 0.07,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-different-rates",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 3]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-negative-tax",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 7]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-zero-tax",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [5]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-fixed-tax",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 3.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [6]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-negative-price",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": -0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-refund",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": true,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-discount",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 1.23,
+          "quantity": 2.5,
+          "discount": 13.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_per_line-foreign-currency",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 1,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [1]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-half-cent-excluded",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": -0.01,
+              "deltaTotalExcluded": -0.01,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.0,
+                  "baseAmount": 0.0,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-two-line-delta",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89999999999998,
+                  "baseAmount": 146.89999999999998,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.79,
+                  "taxAmount": 33.79
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89999999999998,
+                  "baseAmount": 146.89999999999998,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.79,
+                  "taxAmount": 33.79
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-small-multiple-lines",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 2,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-price-included",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 10.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.13,
+              "totalExcluded": 8.13,
+              "totalIncludedCurrency": 10.0,
+              "totalIncluded": 10.0,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.13,
+              "totalExcluded": 8.13,
+              "totalIncludedCurrency": 10.0,
+              "totalIncluded": 10.0,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-mixed-tax-modes",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.04,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.060000000000000005,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.04,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.060000000000000005,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.04,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-different-rates",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 3]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-negative-tax",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 7]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-zero-tax",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [5]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-fixed-tax",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 3.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [6]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-negative-price",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": -0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.0,
+                  "baseAmount": 0.0,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-refund",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": true,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-discount",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 1.23,
+          "quantity": 2.5,
+          "discount": 13.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": -0.01,
+              "deltaTotalExcluded": -0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.6700000000000004,
+                  "baseAmount": 2.6700000000000004,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pt-round_globally-foreign-currency",
+      "fiscalCountryCode": "PT",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 1,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [1]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["included"],
+            "baseLines": ["included"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.0,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.0,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.0,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.05,
+              "deltaTotalExcludedCurrency": -0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.0,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.0,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.0,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.05,
+              "deltaTotalExcludedCurrency": -0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-half-cent-excluded",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-two-line-delta",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67,
+              "totalIncluded": 180.67,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-small-multiple-lines",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 2,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-price-included",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 10.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.14,
+              "totalExcluded": 8.14,
+              "totalIncludedCurrency": 10.010000000000002,
+              "totalIncluded": 10.010000000000002,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.14,
+              "totalExcluded": 8.14,
+              "totalIncludedCurrency": 10.010000000000002,
+              "totalIncluded": 10.010000000000002,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-mixed-tax-modes",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.05,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.07,
+              "totalIncluded": 0.07,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.05,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.07,
+              "totalIncluded": 0.07,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-different-rates",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 3]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-negative-tax",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 7]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-zero-tax",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [5]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-fixed-tax",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 3.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [6]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-negative-price",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": -0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-refund",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": true,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-discount",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 1.23,
+          "quantity": 2.5,
+          "discount": 13.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_per_line-foreign-currency",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_per_line"
+      },
+      "currency": {
+        "id": 1,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [1]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.05,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-half-cent-excluded",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-two-line-delta",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 12.12,
+          "quantity": 12.12,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89999999999998,
+                  "baseAmount": 146.89999999999998,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.79,
+                  "taxAmount": 33.79
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89999999999998,
+                  "baseAmount": 146.89999999999998,
+                  "taxAmountCurrency": 33.78,
+                  "taxAmount": 33.78
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 146.89,
+              "totalExcluded": 146.89,
+              "totalIncludedCurrency": 180.67999999999998,
+              "totalIncluded": 180.67999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 146.89,
+                  "baseAmount": 146.89,
+                  "taxAmountCurrency": 33.79,
+                  "taxAmount": 33.79
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-small-multiple-lines",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        },
+        {
+          "id": 2,
+          "priceUnit": 0.03,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "totalExcludedCurrency": 0.03,
+              "totalExcluded": 0.03,
+              "totalIncludedCurrency": 0.04,
+              "totalIncluded": 0.04,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.03,
+                  "baseAmount": 0.03,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-price-included",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 10.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.13,
+              "totalExcluded": 8.13,
+              "totalIncludedCurrency": 10.0,
+              "totalIncluded": 10.0,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 8.13,
+              "totalExcluded": 8.13,
+              "totalIncludedCurrency": 10.0,
+              "totalIncluded": 10.0,
+              "deltaTotalExcludedCurrency": 0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 8.14,
+                  "baseAmount": 8.14,
+                  "taxAmountCurrency": 1.87,
+                  "taxAmount": 1.87
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-mixed-tax-modes",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 4]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.04,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.060000000000000005,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.04,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.04,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.060000000000000005,
+              "totalIncluded": 0.060000000000000005,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.04,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 4,
+                  "priceInclude": true,
+                  "baseAmountCurrency": 0.05,
+                  "baseAmount": 0.05,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-different-rates",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 3]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 3,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-negative-tax",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2, 7]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.05999999999999999,
+              "totalIncluded": 0.05999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                },
+                {
+                  "taxId": 7,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-zero-tax",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [5]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.01,
+              "totalIncludedCurrency": 0.01,
+              "totalIncluded": 0.01,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 5,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.01,
+                  "taxAmountCurrency": 0.0,
+                  "taxAmount": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-fixed-tax",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 3.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [6]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.02,
+              "totalExcluded": 0.02,
+              "totalIncludedCurrency": 0.22999999999999998,
+              "totalIncluded": 0.22999999999999998,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 6,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.02,
+                  "baseAmount": 0.02,
+                  "taxAmountCurrency": 0.21,
+                  "taxAmount": 0.21
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-negative-price",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": -0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [1]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": -0.01,
+              "totalExcluded": -0.01,
+              "totalIncludedCurrency": -0.02,
+              "totalIncluded": -0.02,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": -0.01,
+                  "baseAmount": -0.01,
+                  "taxAmountCurrency": -0.01,
+                  "taxAmount": -0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-refund",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.0,
+          "isRefund": true,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.06,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.06999999999999999,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.06,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-discount",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 126,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 1.23,
+          "quantity": 2.5,
+          "discount": 13.0,
+          "rate": 1.0,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 2.68,
+              "totalExcluded": 2.68,
+              "totalIncludedCurrency": 3.3000000000000003,
+              "totalIncluded": 3.3000000000000003,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 2.68,
+                  "baseAmount": 2.68,
+                  "taxAmountCurrency": 0.62,
+                  "taxAmount": 0.62
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "es-round_globally-foreign-currency",
+      "fiscalCountryCode": "ES",
+      "company": {
+        "currency": {
+          "id": 126,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "taxCalculationRoundingMethod": "round_globally"
+      },
+      "currency": {
+        "id": 1,
+        "rounding": 0.01,
+        "decimalPlaces": 2
+      },
+      "lines": [
+        {
+          "id": 0,
+          "priceUnit": 0.005,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [1]
+        },
+        {
+          "id": 1,
+          "priceUnit": 0.055,
+          "quantity": 1.0,
+          "discount": 0.0,
+          "rate": 1.3,
+          "isRefund": false,
+          "taxIds": [2]
+        }
+      ],
+      "output": {
+        "on": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.0,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.0,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.0,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.05,
+              "deltaTotalExcludedCurrency": -0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        },
+        "off": {
+          "modes": {
+            "taxAmounts": ["mixed"],
+            "baseLines": ["mixed"]
+          },
+          "lines": [
+            {
+              "id": 0,
+              "totalExcludedCurrency": 0.01,
+              "totalExcluded": 0.0,
+              "totalIncludedCurrency": 0.02,
+              "totalIncluded": 0.0,
+              "deltaTotalExcludedCurrency": 0.0,
+              "deltaTotalExcluded": 0.0,
+              "taxes": [
+                {
+                  "taxId": 1,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.01,
+                  "baseAmount": 0.0,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "totalExcludedCurrency": 0.06,
+              "totalExcluded": 0.04,
+              "totalIncludedCurrency": 0.06999999999999999,
+              "totalIncluded": 0.05,
+              "deltaTotalExcludedCurrency": -0.01,
+              "deltaTotalExcluded": 0.01,
+              "taxes": [
+                {
+                  "taxId": 2,
+                  "priceInclude": false,
+                  "baseAmountCurrency": 0.06,
+                  "baseAmount": 0.04,
+                  "taxAmountCurrency": 0.01,
+                  "taxAmount": 0.01
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

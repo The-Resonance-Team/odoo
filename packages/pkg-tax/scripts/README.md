@@ -41,9 +41,16 @@ with neither override, each override alone, and both together; each disabled ove
 bypassed through its own `super()` in Odoo's model MRO. It covers absent, false, and true
 base-line flags, mixed and grouped taxes, fixed and zero withholding, and per-line flags.
 
+The `pt` scope installs `account` and `l10n_pt` with the Portuguese chart and writes
+`tests/vectors/tax-options-pt.json`. For each case it captures the installed overrides and
+their core `super()` implementations, observing the mode received by both rounding methods.
+The cases cover PT and ES fiscal countries, both company rounding methods, included and
+excluded taxes, multiple lines, negative values, refunds, discounts, and a foreign currency.
+
 ```
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh withholding
+ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh pt
 ```
 
 ## What is pinned

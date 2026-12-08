@@ -14,6 +14,7 @@ import {
 } from '@odoo/pkg-tax';
 
 import { USD, company, percentTax, populateDocument } from './document-helpers';
+import ptOptionVector from './vectors/tax-options-pt.json';
 import usOptionVector from './vectors/tax-options-us.json';
 import withholdingOptionVector from './vectors/tax-options-withholding.json';
 
@@ -41,15 +42,13 @@ const totals = (extra: {
  * differential vector against Odoo yet. A ticket that adds a vector removes
  * its id here, so an option can never be assumed verified.
  */
-const OPTIONS_WITHOUT_VECTORS: readonly TaxOptionId[] = [
-  'ar-keep-zero-withholding-lines',
-  'pt-included-rounding',
-];
+const OPTIONS_WITHOUT_VECTORS: readonly TaxOptionId[] = ['ar-keep-zero-withholding-lines'];
 
 /** Options covered by a captured differential vector in this package. */
 const OPTIONS_WITH_VECTORS: readonly TaxOptionId[] = [
   usOptionVector.option as TaxOptionId,
   withholdingOptionVector.option as TaxOptionId,
+  ptOptionVector.option as TaxOptionId,
 ];
 
 describe('tax option catalog', () => {

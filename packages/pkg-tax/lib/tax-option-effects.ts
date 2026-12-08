@@ -9,7 +9,7 @@ import type { BaseLineInput } from './document-types';
 import type { TaxInput } from './types';
 
 export interface TaxOptionContext {
-  /** `company.account_fiscal_country_id.code`. */
+  /** `company.account_fiscal_country_id.code`. Absent: the selected PT option implies PT. */
   readonly fiscalCountryCode?: string | null;
   /** `company.chart_template`. */
   readonly chartTemplate?: string | null;
@@ -83,7 +83,12 @@ export function hooksForOptions(
       baseLine.taxes.some((tax) => tax.isWithholdingTax === true),
     );
   }
-  if (options.includes('pt-included-rounding')) {
+  // With no country context, selecting the option implies the PT policy. When
+  // a country is supplied, follow l10n_pt's fiscal-country guard.
+  if (
+    options.includes('pt-included-rounding') &&
+    (context.fiscalCountryCode == null || context.fiscalCountryCode === 'PT')
+  ) {
     hooks = { ...hooks, roundingMode: 'included' };
   }
   return hooks;

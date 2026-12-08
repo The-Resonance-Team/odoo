@@ -10,8 +10,8 @@ import {
 } from '@odoo/addon-product';
 import { PrismaService } from '@odoo/pkg-db';
 
-import { assertId, assertOptionalId, pageBounds } from '../read-input';
-import { resolveTranslatedText } from '../translated-text';
+import { assertId, assertOptionalId, pageBounds } from '../common/read-input';
+import { resolveTranslatedText } from '../common/translated-text';
 
 import type { VariantValue } from '@odoo/addon-product';
 import type {

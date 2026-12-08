@@ -9,7 +9,7 @@ import {
 import type { GroupTaxInput, TaxInput, TaxMode } from '@odoo/pkg-tax';
 import type { LeafTaxRateVersionInput, TaxRateVersionInput } from '@odoo/pkg-tax/rate-version';
 
-import { todayUtc } from '../clock';
+import { todayUtc } from '../common/clock';
 import {
   readAccountMove,
   readPosOrder,

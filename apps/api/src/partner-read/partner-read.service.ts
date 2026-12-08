@@ -7,8 +7,8 @@ import {
 } from '@odoo/addon-base';
 import { PrismaService } from '@odoo/pkg-db';
 
-import { assertId, assertOptionalId, pageBounds } from '../read-input';
-import { resolveTranslatedText } from '../translated-text';
+import { assertId, assertOptionalId, pageBounds } from '../common/read-input';
+import { resolveTranslatedText } from '../common/translated-text';
 
 import type {
   AddressParts,

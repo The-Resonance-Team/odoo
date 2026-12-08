@@ -4,7 +4,7 @@ import { computeSaleOrderInvoiceStatus } from '@odoo/addon-sale';
 import { computePickingState } from '@odoo/addon-stock';
 import { PrismaService } from '@odoo/pkg-db';
 
-import { assertId } from '../read-input';
+import { assertId } from '../common/read-input';
 import {
   INVOICE_SELECT,
   ORDER_SELECT,

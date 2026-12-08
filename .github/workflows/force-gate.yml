@@ -30,6 +30,14 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: canary
+      # setup-bun installs into the shared ~/.bun/bin, and concurrent self-hosted
+      # jobs overwrite it mid-run (a job then runs another bun version and can
+      # fail with a missing command). Keep a runner-local copy first in PATH.
+      - name: Isolate this job's Bun
+        run: |
+          mkdir -p "$RUNNER_TEMP/bun-bin"
+          cp "$(command -v bun)" "$RUNNER_TEMP/bun-bin/bun"
+          echo "$RUNNER_TEMP/bun-bin" >> "$GITHUB_PATH"
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Format check

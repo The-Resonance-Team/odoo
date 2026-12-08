@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Recapture a tax-option differential vector from disposable Odoo 20 (not run in CI).
 #
-#   packages/pkg-tax/scripts/capture-tax-options.sh [us|withholding|pt]
+#   packages/pkg-tax/scripts/capture-tax-options.sh [us|withholding|pt|ar]
 #
 # The default, us, installs l10n_us_account. Withholding also installs
-# l10n_account_withholding_tax and exercises both addons together; pt installs l10n_pt.
+# l10n_account_withholding_tax and exercises both addons together; pt installs l10n_pt;
+# the ar scope installs l10n_ar_withholding and exercises its shared withholding dependency.
 # Environment: ODOO_OLD (Odoo 20 checkout; default: an `odoo-old` directory next to the repository).
 # The Odoo image is the pkg-tax capture runtime (same pinned Dockerfile and constraints); the Odoo
 # commit, PostgreSQL image digest and Python base digest are pinned. The database password is
@@ -22,7 +23,7 @@ OUT_DIR=$(cd "$HERE/../tests" && pwd)/vectors
 SCOPE=${1:-us}
 PREFIX_SCRIPT=
 if [ "$#" -gt 1 ]; then
-  echo "usage: $0 [us|withholding|pt]" >&2
+  echo "usage: $0 [us|withholding|pt|ar]" >&2
   exit 2
 fi
 case "$SCOPE" in
@@ -42,8 +43,13 @@ case "$SCOPE" in
     CAPTURE_SCRIPT=capture-tax-options-pt.py
     COUNTRY=pt
     ;;
+  ar)
+    MODULES=account,l10n_ar_withholding
+    CAPTURE_SCRIPT=capture-tax-options-ar.py
+    COUNTRY=ar
+    ;;
   *)
-    echo "unknown tax option capture scope: $SCOPE (expected us, withholding or pt)" >&2
+    echo "unknown tax option capture scope: $SCOPE (expected us, withholding, pt or ar)" >&2
     exit 2
     ;;
 esac

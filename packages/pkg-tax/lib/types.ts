@@ -69,8 +69,9 @@ export interface TaxInput {
   readonly isBaseAffected?: boolean;
   /**
    * `country_id.code` of the tax: Odoo computes the tax country from the tax group's country,
-   * else the company's fiscal country. Read by the US zero-line option; absent means the option
-   * context's fiscal country is used.
+   * else the company's fiscal country. Read by the US zero-line option; absent there means
+   * the option context's fiscal country is used. The AR option requires the effective code
+   * on each tax of the source record.
    */
   readonly countryCode?: string | null;
   /** `l10n_us_exempt_parent_tax_id` (l10n_us_account): the US option keeps this tax's zero lines. */
@@ -78,8 +79,8 @@ export interface TaxInput {
   /** `l10n_us_nontaxable_parent_tax_id` (l10n_us_account). */
   readonly usNontaxableParentTaxId?: OpaqueId | null;
   /**
-   * `is_withholding_tax` (l10n_account_withholding_tax). Read only by the
-   * withholding tax option; Odoo's default is false.
+   * `is_withholding_tax` (l10n_account_withholding_tax). Read by the withholding
+   * filter and by the AR option's source record; Odoo's default is false.
    */
   readonly isWithholdingTax?: boolean;
   /** `analytic`: the tax line keeps the analytic distribution of the base line. Odoo's default is false. */

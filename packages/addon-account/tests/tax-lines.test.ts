@@ -146,3 +146,94 @@ describe('the keep-zero-line tax option', () => {
     ).toEqual([]);
   });
 });
+
+describe('Argentinian withholding zero lines', () => {
+  const currency = { id: 1, rounding: 0.01, decimalPlaces: 2 };
+  const company: CompanyInput = { currency, taxCalculationRoundingMethod: 'round_per_line' };
+  const withholding: TaxInput = {
+    id: 1,
+    sequence: 1,
+    amount: 0,
+    amountType: 'percent',
+    includeBaseAmount: false,
+    countryCode: 'AR',
+    isWithholdingTax: true,
+    repartitionLines: [
+      { id: 1, factorPercent: 100, repartitionType: 'base', documentType: 'invoice' },
+      { id: 2, factorPercent: 100, repartitionType: 'tax', documentType: 'invoice' },
+    ],
+  };
+  const normal: TaxInput = {
+    ...withholding,
+    id: 2,
+    isWithholdingTax: false,
+    repartitionLines: [
+      { id: 3, factorPercent: 100, repartitionType: 'base', documentType: 'invoice' },
+      { id: 4, factorPercent: 100, repartitionType: 'tax', documentType: 'invoice' },
+    ],
+  };
+  const baseLine: BaseLineInput = {
+    id: 0,
+    priceUnit: 100,
+    quantity: 1,
+    taxes: [withholding],
+    record: {
+      model: 'account.move.line',
+      taxes: [{ countryCode: 'AR', isWithholdingTax: true }],
+    },
+    currency,
+    rate: 1,
+  };
+  const ar: NonNullable<Parameters<typeof computeMoveLineTaxLines>[2]> = {
+    taxOptions: { enabledOptions: ['ar-keep-zero-withholding-lines'] },
+  };
+  const both: NonNullable<Parameters<typeof computeMoveLineTaxLines>[2]> = {
+    taxOptions: {
+      enabledOptions: ['withholding-taxes-excluded-from-totals', 'ar-keep-zero-withholding-lines'],
+    },
+  };
+
+  test('retains a zero withholding journal item only for an eligible source record', () => {
+    expect(computeMoveLineTaxLines([baseLine], company).taxLines).toHaveLength(0);
+    const lines = computeMoveLineTaxLines([baseLine], company, ar).taxLines;
+    expect(lines).toHaveLength(1);
+    expect(lines[0]!.groupingKey.taxRepartitionLineId).toBe(2);
+    expect(lines[0]!.taxBaseAmount).toBe(100);
+    expect(lines[0]!.amountCurrency).toBe(0);
+    expect(
+      computeMoveLineTaxLines([{ ...baseLine, record: undefined }], company, ar).taxLines,
+    ).toHaveLength(0);
+  });
+
+  test('the shared filter can remove withholding while AR retains the normal zero line', () => {
+    expect(computeMoveLineTaxLines([baseLine], company, both).taxLines).toHaveLength(0);
+    const mixed = { ...baseLine, taxes: [normal, withholding] };
+    const lines = computeMoveLineTaxLines([mixed], company, both).taxLines;
+    expect(lines).toHaveLength(1);
+    expect(lines[0]!.groupingKey.taxRepartitionLineId).toBe(4);
+    expect(lines[0]!.groupingKey.keepZeroLine).toBe(true);
+  });
+
+  test('zero and retained groups stay separate in either line order', () => {
+    // The two-line Odoo vector records a base of 200, not 300 or no line.
+    const withoutAr = {
+      ...baseLine,
+      id: 1,
+      taxes: [normal],
+      record: {
+        model: 'account.move.line',
+        taxes: [{ countryCode: 'AR', isWithholdingTax: false }],
+      },
+    };
+    const withAr = { ...baseLine, id: 2, priceUnit: 200, taxes: [normal] };
+    for (const inputs of [
+      [withoutAr, withAr],
+      [withAr, withoutAr],
+    ]) {
+      const lines = computeMoveLineTaxLines(inputs, company, ar).taxLines;
+      expect(lines).toHaveLength(1);
+      expect(lines[0]!.taxBaseAmount).toBe(200);
+      expect(lines[0]!.groupingKey.taxRepartitionLineId).toBe(4);
+    }
+  });
+});

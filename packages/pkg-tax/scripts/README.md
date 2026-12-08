@@ -46,11 +46,18 @@ The `pt` scope installs `account` and `l10n_pt` with the Portuguese chart and wr
 their core `super()` implementations, observing the mode received by both rounding methods.
 The cases cover PT and ES fiscal countries, both company rounding methods, included and
 excluded taxes, multiple lines, negative values, refunds, discounts, and a foreign currency.
+The `ar` scope installs `l10n_ar_withholding` and its shared withholding dependency on
+an AR company, and writes `tests/vectors/tax-options-ar.json`. Each override is enabled
+or bypassed through its own `super()` in Odoo's model MRO. It records real move-line,
+dictionary and absent source records, foreign taxes, overridden source tax lists,
+group children, and the retained tax lines. Two-line cases exercise grouping when only
+one source record makes the AR zero-line flag true, in both orders.
 
 ```
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh withholding
 ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh pt
+ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh ar
 ```
 
 ## What is pinned

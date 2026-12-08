@@ -42,6 +42,18 @@ export interface BaseLineInput {
   /** Taxes dropped from the computation, like `filter_tax_function`. */
   readonly excludedTaxIds?: readonly number[];
   /**
+   * The source `record` and its own `tax_ids`, when supplied by the caller.
+   * The AR option reads these rather than the potentially overridden base-line taxes.
+   * Each tax must carry its effective country code and withholding flag.
+   */
+  readonly record?: {
+    readonly model: string;
+    readonly taxes: readonly {
+      readonly countryCode: string | null;
+      readonly isWithholdingTax: boolean;
+    }[];
+  };
+  /**
    * `base_line['calculate_withholding_taxes']`: the withholding tax option
    * keeps withholding taxes when it is true. Default false.
    */
@@ -74,8 +86,7 @@ export interface TaxRepGroupingKey extends BaseLineGroupingKey {
   readonly taxTagIds: readonly OpaqueId[];
   /**
    * `__keep_zero_line`: false by default; the US and AR tax options set it
-   * true so a zero-amount tax line is kept (the tax-lines builder that reads
-   * it is not ported yet, see docs/diff/tax.md).
+   * true so a zero-amount tax line is kept by addon-account's tax-lines builder.
    */
   readonly keepZeroLine: boolean;
 }

@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { createProductReadHarness, type ProductReadHarness } from './product-read.test-support';
+import { createProductReadHarness, type ProductReadHarness } from './product-read.harness';
 
 /**
  * Product read behaviour on a real disposable PostgreSQL (see harness).
  * Run explicitly with PRODUCT_READ_TEST_ADMIN_URL set:
- *   bun test --check ./src/product-read/product-read.integration.ts
+ *   bun test --check ./test/product-read/product-read.integration.ts
  */
 let harness: ProductReadHarness;
 

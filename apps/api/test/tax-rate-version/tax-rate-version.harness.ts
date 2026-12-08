@@ -4,10 +4,10 @@ import { getPrisma, PrismaModule, PrismaService } from '@odoo/pkg-db';
 import { historyThrough, migrationSql } from '@odoo/pkg-db/migration-fixture';
 import { Client } from 'pg';
 
-import { TaxRateVersionModule } from './tax-rate-version.module';
-import { TaxRateVersionSplitService } from './tax-rate-version.service';
+import { TaxRateVersionModule } from '../../src/tax-rate-version/tax-rate-version.module';
+import { TaxRateVersionSplitService } from '../../src/tax-rate-version/tax-rate-version.service';
 
-import type { TaxRateVersionSplitPreview } from './tax-rate-version.types';
+import type { TaxRateVersionSplitPreview } from '../../src/tax-rate-version/tax-rate-version.types';
 
 /**
  * Disposable-Postgres harness for the tax-rate-version integration tests.

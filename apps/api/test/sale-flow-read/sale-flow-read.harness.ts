@@ -4,32 +4,32 @@ import { getPrisma, PrismaModule, PrismaService } from '@odoo/pkg-db';
 import { EXPECTED_MIGRATIONS, historyThrough, migrationSql } from '@odoo/pkg-db/migration-fixture';
 import { Client } from 'pg';
 
-import { TaxOptionPolicyModule } from './tax-option-policy.module';
-import { TaxOptionPolicyService } from './tax-option-policy.service';
+import { seedSaleFlow, type SaleFlowSeed } from './sale-flow-read.seed';
+import { SaleFlowReadModule } from '../../src/sale-flow-read/sale-flow-read.module';
+import { SaleFlowReadService } from '../../src/sale-flow-read/sale-flow-read.service';
 
 /**
- * Disposable-Postgres harness for the tax option policy integration test.
- * Creates one uniquely named database on a loopback PostgreSQL server named
- * by TAX_OPTION_POLICY_TEST_ADMIN_URL, replays the full migration history
- * through the public '@odoo/pkg-db/migration-fixture' entry, seeds a minimal
- * company and drops the database on cleanup. Fails closed when the variable
- * is absent or not loopback.
+ * Disposable-Postgres harness for the sale flow read integration test.
+ * Creates one uniquely named database on a loopback PostgreSQL 19 server
+ * named by SALE_FLOW_READ_TEST_ADMIN_URL, replays the full migration history
+ * through the public '@odoo/pkg-db/migration-fixture' entry, seeds the flow
+ * fixture (see seedSaleFlow) and drops the database on cleanup. Fails closed
+ * when the variable is absent or not loopback.
  */
-export interface TaxOptionPolicyHarness {
-  readonly companyId: bigint;
-  readonly service: TaxOptionPolicyService;
+export interface SaleFlowReadHarness extends SaleFlowSeed {
+  readonly service: SaleFlowReadService;
   readonly pg: Client;
   cleanup: () => Promise<void>;
 }
 
 function adminUrlFromEnv(): URL {
-  const raw = process.env.TAX_OPTION_POLICY_TEST_ADMIN_URL;
-  if (!raw) throw new Error('TAX_OPTION_POLICY_TEST_ADMIN_URL is required');
+  const raw = process.env.SALE_FLOW_READ_TEST_ADMIN_URL;
+  if (!raw) throw new Error('SALE_FLOW_READ_TEST_ADMIN_URL is required');
   let url: URL;
   try {
     url = new URL(raw);
   } catch {
-    throw new Error('TAX_OPTION_POLICY_TEST_ADMIN_URL is not a valid URL');
+    throw new Error('SALE_FLOW_READ_TEST_ADMIN_URL is not a valid URL');
   }
   if (
     !['postgres:', 'postgresql:'].includes(url.protocol) ||
@@ -38,16 +38,16 @@ function adminUrlFromEnv(): URL {
     url.hash
   ) {
     throw new Error(
-      'TAX_OPTION_POLICY_TEST_ADMIN_URL must be a loopback PostgreSQL URL without options',
+      'SALE_FLOW_READ_TEST_ADMIN_URL must be a loopback PostgreSQL URL without options',
     );
   }
   return url;
 }
 
-export async function createTaxOptionPolicyHarness(): Promise<TaxOptionPolicyHarness> {
+export async function createSaleFlowReadHarness(): Promise<SaleFlowReadHarness> {
   const adminUrl = adminUrlFromEnv();
-  const dbName = `taxoption_${crypto.randomUUID().replaceAll('-', '')}`;
-  if (!/^taxoption_[0-9a-f]{32}$/.test(dbName)) throw new Error('unsafe test database name');
+  const dbName = `saleflow_${crypto.randomUUID().replaceAll('-', '')}`;
+  if (!/^saleflow_[0-9a-f]{32}$/.test(dbName)) throw new Error('unsafe test database name');
   const admin = new Client({ connectionString: adminUrl.toString() });
   await admin.connect();
   let client: Client | undefined;
@@ -71,38 +71,20 @@ export async function createTaxOptionPolicyHarness(): Promise<TaxOptionPolicyHar
     }, Promise.resolve());
 
     const db = client;
-    const partnerId = (
-      await db.query<{ id: string }>(
-        `INSERT INTO "Partner" (name) VALUES ('Policy Co') RETURNING id`,
-      )
-    ).rows[0]!.id;
-    const currencyId = (
-      await db.query<{ id: string }>(
-        `INSERT INTO "Currency" (code, symbol) VALUES ('USD', '$') RETURNING id`,
-      )
-    ).rows[0]!.id;
-    const companyId = BigInt(
-      (
-        await db.query<{ id: string }>(
-          `INSERT INTO "Company" (name, partner_id, currency_id)
-           VALUES ('Policy Co', $1, $2) RETURNING id`,
-          [partnerId, currencyId],
-        )
-      ).rows[0]!.id,
-    );
+    const seed = await seedSaleFlow(db);
 
     process.env.DATABASE_URL = testUrl.toString();
     prismaClient = getPrisma();
     const moduleRef = await Test.createTestingModule({
-      imports: [PrismaModule, TaxOptionPolicyModule],
+      imports: [PrismaModule, SaleFlowReadModule],
     })
       .overrideProvider(PrismaService)
       .useValue({ client: prismaClient })
       .compile();
-    const service = moduleRef.get(TaxOptionPolicyService);
+    const service = moduleRef.get(SaleFlowReadService);
 
     return {
-      companyId,
+      ...seed,
       service,
       pg: db,
       cleanup: async () => {

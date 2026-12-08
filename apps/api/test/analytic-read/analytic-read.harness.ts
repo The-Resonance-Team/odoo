@@ -4,8 +4,8 @@ import { getPrisma, PrismaModule, PrismaService } from '@odoo/pkg-db';
 import { EXPECTED_MIGRATIONS, historyThrough, migrationSql } from '@odoo/pkg-db/migration-fixture';
 import { Client } from 'pg';
 
-import { AnalyticReadModule } from './analytic-read.module';
-import { AnalyticReadService } from './analytic-read.service';
+import { AnalyticReadModule } from '../../src/analytic-read/analytic-read.module';
+import { AnalyticReadService } from '../../src/analytic-read/analytic-read.service';
 
 /**
  * Disposable-Postgres harness for the analytic read integration test.

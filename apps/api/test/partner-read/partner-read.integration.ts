@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { createPartnerReadHarness, type PartnerReadHarness } from './partner-read.test-support';
+import { createPartnerReadHarness, type PartnerReadHarness } from './partner-read.harness';
 
 /**
  * Partner read behaviour on a real disposable PostgreSQL (see harness).
  * Run explicitly with PARTNER_READ_TEST_ADMIN_URL set:
- *   bun test --check ./src/partner-read/partner-read.integration.ts
+ *   bun test --check ./test/partner-read/partner-read.integration.ts
  */
 let harness: PartnerReadHarness;
 

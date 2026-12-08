@@ -3,21 +3,16 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import {
   TaxRateVersionSplitError,
   type TaxRateVersionSplitService,
-} from './tax-rate-version.service';
-import {
-  COMPANY_A,
-  createTaxRateVersionHarness,
-  TAX_A,
-  TAX_B,
-} from './tax-rate-version.test-support';
+} from '../../src/tax-rate-version/tax-rate-version.service';
+import { COMPANY_A, createTaxRateVersionHarness, TAX_A, TAX_B } from './tax-rate-version.harness';
 
-import type { TaxRateVersionTestHarness } from './tax-rate-version.test-support';
-import type { TaxRateVersionSplitPreview } from './tax-rate-version.types';
+import type { TaxRateVersionTestHarness } from './tax-rate-version.harness';
+import type { TaxRateVersionSplitPreview } from '../../src/tax-rate-version/tax-rate-version.types';
 
 /**
  * Confirmation behaviour on a real disposable PostgreSQL (see harness).
  * Run explicitly with TAX_RATE_VERSION_TEST_ADMIN_URL set:
- *   bun test --check ./src/tax-rate-version/tax-rate-version.confirm.integration.ts
+ *   bun test --check ./test/tax-rate-version/tax-rate-version.confirm.integration.ts
  */
 let harness: TaxRateVersionTestHarness;
 

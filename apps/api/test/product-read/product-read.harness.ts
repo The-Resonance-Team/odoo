@@ -4,8 +4,8 @@ import { getPrisma, PrismaModule, PrismaService } from '@odoo/pkg-db';
 import { EXPECTED_MIGRATIONS, historyThrough, migrationSql } from '@odoo/pkg-db/migration-fixture';
 import { Client } from 'pg';
 
-import { ProductReadModule } from './product-read.module';
-import { ProductReadService } from './product-read.service';
+import { ProductReadModule } from '../../src/product-read/product-read.module';
+import { ProductReadService } from '../../src/product-read/product-read.service';
 
 /**
  * Disposable-Postgres harness for the product read integration test.

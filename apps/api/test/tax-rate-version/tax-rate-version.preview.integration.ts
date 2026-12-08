@@ -6,14 +6,14 @@ import {
   createTaxRateVersionHarness,
   TAX_A,
   TAX_B,
-} from './tax-rate-version.test-support';
+} from './tax-rate-version.harness';
 
-import type { TaxRateVersionTestHarness } from './tax-rate-version.test-support';
+import type { TaxRateVersionTestHarness } from './tax-rate-version.harness';
 
 /**
  * Preview behaviour on a real disposable PostgreSQL (see harness header).
  * Run explicitly with TAX_RATE_VERSION_TEST_ADMIN_URL set:
- *   bun test --check ./src/tax-rate-version/tax-rate-version.preview.integration.ts
+ *   bun test --check ./test/tax-rate-version/tax-rate-version.preview.integration.ts
  */
 let harness: TaxRateVersionTestHarness;
 

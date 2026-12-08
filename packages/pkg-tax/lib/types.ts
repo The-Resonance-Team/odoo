@@ -68,6 +68,16 @@ export interface TaxInput {
   /** `is_base_affected`: whether earlier `includeBaseAmount` taxes change this tax's base. Odoo's default is true. */
   readonly isBaseAffected?: boolean;
   /**
+   * `country_id.code` of the tax: Odoo computes the tax country from the tax group's country,
+   * else the company's fiscal country. Read by the US zero-line option; absent means the option
+   * context's fiscal country is used.
+   */
+  readonly countryCode?: string | null;
+  /** `l10n_us_exempt_parent_tax_id` (l10n_us_account): the US option keeps this tax's zero lines. */
+  readonly usExemptParentTaxId?: OpaqueId | null;
+  /** `l10n_us_nontaxable_parent_tax_id` (l10n_us_account). */
+  readonly usNontaxableParentTaxId?: OpaqueId | null;
+  /**
    * `is_withholding_tax` (l10n_account_withholding_tax). Read only by the
    * withholding tax option; Odoo's default is false.
    */

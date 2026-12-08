@@ -27,6 +27,18 @@ bun fmt
 
 `tracer` is version 1; the scopes up to `base-propagation` are version 2. `round-globally`, `multi-currency`, `tax-totals` and `cash-rounding` are version 3 (`kind: document`): whole documents of base lines, with the tax details of every line from `_add_tax_details_in_base_lines` and `_round_base_lines_tax_details`, and `compute_all` numbers for the single-line cases. `tax-totals` and `cash-rounding` also record the whole `_get_tax_totals_summary` result (Odoo's keys, local ids for taxes, tax groups and currencies) with the tax groups and the cash rounding of each case. A group in `input.taxes` carries its `children` in full, and the list keeps the duplicates that were passed to `compute_all` (a tax passed twice, or a child also passed on its own). Each seed is fixed once and recorded in the header. `SEED` overrides it for a one-off experiment, not for committed vectors. `repartition`, `reverse-charge` and `tags` are version 4 (`kind: accounting`): `compute_all` on taxes with repartition lines, one output entry per repartition line with its account, tags, subsequent taxes and reverse-charge flag, plus `base_tags` and `total_void`. `capture-accounting-common.py` creates four accounts, twelve tax tags, four product tags and four products once per run; their names are the ids written to the vectors (`acc_tax_payable`, `tag_01`, `ptag_01`), so a recapture does not depend on database ids. Repartition line ids are local integers in database id order. The taxes are flushed and read back before `compute_all`, so their repartition lines come in `_order` as in production. In the later scopes the company's `account_price_include` is set before each case's taxes are created, because the `price_include` field is a non-stored compute that does not depend on the company.
 
+## Tax option capture
+
+`capture-tax-options.sh` is separate from the scope table above: it installs Odoo 20 `account`
+and `l10n_us_account` (the US chart), then writes `tests/vectors/tax-options-us.json` with the
+`__keep_zero_line` flag of every tax repartition grouping key, as the installed override and as
+the core `account` implementation compute it (the latter through the override's own `super()`
+call), and the tax lines `_prepare_tax_lines` keeps. It is not run in CI.
+
+```
+ODOO_OLD=<odoo-old checkout at the recorded commit> packages/pkg-tax/scripts/capture-tax-options.sh
+```
+
 ## What is pinned
 
 | Input                  | How it is fixed                                                                                                          |

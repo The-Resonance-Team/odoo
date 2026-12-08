@@ -6,7 +6,7 @@ import { computeMoveLineTaxLines } from '../index';
 
 import { accountingTax, currencyOf, loadFixture } from './vector-helpers';
 
-import type { BaseLineInput, CompanyInput, TaxMode } from '@odoo/pkg-tax';
+import type { BaseLineInput, CompanyInput, TaxInput, TaxMode } from '@odoo/pkg-tax';
 import type { VectorCurrency, VectorTax } from './vector-helpers';
 
 interface AccountingOutputTax {
@@ -99,3 +99,50 @@ for (const fixture of [
     });
   });
 }
+
+describe('the keep-zero-line tax option', () => {
+  const currency = { id: 1, rounding: 0.01, decimalPlaces: 2 };
+  const company: CompanyInput = { currency, taxCalculationRoundingMethod: 'round_per_line' };
+  const zeroTax: TaxInput = {
+    id: 1,
+    sequence: 1,
+    amount: 0,
+    amountType: 'percent',
+    includeBaseAmount: false,
+    countryCode: 'US',
+  };
+  const baseLine: BaseLineInput = {
+    id: 0,
+    priceUnit: 100,
+    quantity: 1,
+    taxes: [zeroTax],
+    currency,
+    rate: 1,
+  };
+
+  test('a zero tax line is dropped without the option', () => {
+    expect(computeMoveLineTaxLines([baseLine], company).taxLines).toEqual([]);
+  });
+
+  test('the US option keeps the zero tax line of a US tax on the US chart', () => {
+    const result = computeMoveLineTaxLines([baseLine], company, {
+      taxOptions: {
+        enabledOptions: ['us-keep-zero-tax-lines'],
+        optionContext: { fiscalCountryCode: 'US', chartTemplate: 'us' },
+      },
+    });
+    expect(result.taxLines).toHaveLength(1);
+    expect(result.taxLines[0]!.amountCurrency).toBe(0);
+  });
+
+  test('the option does not keep a zero line outside the US chart without a parent', () => {
+    expect(
+      computeMoveLineTaxLines([baseLine], company, {
+        taxOptions: {
+          enabledOptions: ['us-keep-zero-tax-lines'],
+          optionContext: { fiscalCountryCode: 'US', chartTemplate: 'generic_coa' },
+        },
+      }).taxLines,
+    ).toEqual([]);
+  });
+});

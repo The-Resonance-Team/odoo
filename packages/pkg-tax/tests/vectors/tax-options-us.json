@@ -1,0 +1,792 @@
+{
+  "version": 1,
+  "kind": "tax-option",
+  "scope": "us-keep-zero-tax-lines",
+  "option": "us-keep-zero-tax-lines",
+  "oracle": {
+    "odoo": "20",
+    "commit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "modules": ["account", "l10n_us_account"],
+    "demoData": false,
+    "database": "empty database, account and l10n_us_account installed, rolled back after capture",
+    "dockerImageId": "sha256:50bf19f2a7ca794404b405567632254f3e56b60cf03ceace07696655c50a2a5d",
+    "imageInputsSha256": "3df115ac0a6faa2386053c756a77cd71f5657fd7eae0af69e6dbe091d6c732ca",
+    "pythonBaseImageDigest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "postgresImage": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "call": "_prepare_base_line_tax_repartition_grouping_key on one base line per case, as the l10n_us_account override and as the core account implementation (super through the MRO); then _prepare_tax_lines"
+  },
+  "generator": {
+    "name": "us-keep-zero-tax-lines-v1",
+    "cases": 11
+  },
+  "cases": [
+    {
+      "name": "chart-us-percent-zero",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "us",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [1]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 1,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 2,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 0.0,
+            "balance": 0.0
+          }
+        ],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-us-percent-ten",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "us",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 10.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [1]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 1,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 10.0,
+            "taxAmountCurrency": 10.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 2,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 10.0,
+            "balance": 10.0
+          }
+        ],
+        "coreKeptTaxLines": [
+          {
+            "taxRepartitionLineId": 2,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 10.0,
+            "balance": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "chart-us-price-zero",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "us",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 10.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 0.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [1]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 1,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 0.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 2,
+            "groupTaxId": null,
+            "taxBaseAmount": 0.0,
+            "amountCurrency": 0.0,
+            "balance": 0.0
+          }
+        ],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-us-fixed-zero",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "us",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "fixed",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [1]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 1,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 2,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 0.0,
+            "balance": 0.0
+          }
+        ],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-us-percent-zero-exempt",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "us",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          },
+          {
+            "id": 2,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": 1,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [2]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 2,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 4,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 0.0,
+            "balance": 0.0
+          }
+        ],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-us-tax-country-vn",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "us",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "VN",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [1]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 1,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": false,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-generic-percent-zero",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "generic_coa",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [1]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 1,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": false,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-generic-percent-zero-exempt",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "generic_coa",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          },
+          {
+            "id": 2,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": 1,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [2]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 2,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 4,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 0.0,
+            "balance": 0.0
+          }
+        ],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-generic-percent-zero-nontaxable",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "generic_coa",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          },
+          {
+            "id": 2,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": 1
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [2]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 2,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 4,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 0.0,
+            "balance": 0.0
+          }
+        ],
+        "coreKeptTaxLines": []
+      }
+    },
+    {
+      "name": "chart-generic-percent-ten-exempt",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "generic_coa",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          },
+          {
+            "id": 2,
+            "sequence": 1,
+            "amount": 10.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "US",
+            "usExemptParentTaxId": 1,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [2]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 2,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": true,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 10.0,
+            "taxAmountCurrency": 10.0
+          }
+        ],
+        "keptTaxLines": [
+          {
+            "taxRepartitionLineId": 4,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 10.0,
+            "balance": 10.0
+          }
+        ],
+        "coreKeptTaxLines": [
+          {
+            "taxRepartitionLineId": 4,
+            "groupTaxId": null,
+            "taxBaseAmount": 100.0,
+            "amountCurrency": 10.0,
+            "balance": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "chart-generic-tax-country-vn-exempt",
+      "input": {
+        "fiscalCountryCode": "US",
+        "chartTemplate": "generic_coa",
+        "currency": {
+          "id": 1,
+          "rounding": 0.01,
+          "decimalPlaces": 2
+        },
+        "company": {
+          "currency": {
+            "id": 1,
+            "rounding": 0.01,
+            "decimalPlaces": 2
+          },
+          "taxCalculationRoundingMethod": "round_per_line"
+        },
+        "taxes": [
+          {
+            "id": 1,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "VN",
+            "usExemptParentTaxId": null,
+            "usNontaxableParentTaxId": null
+          },
+          {
+            "id": 2,
+            "sequence": 1,
+            "amount": 0.0,
+            "amountType": "percent",
+            "includeBaseAmount": false,
+            "countryCode": "VN",
+            "usExemptParentTaxId": 1,
+            "usNontaxableParentTaxId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": 0,
+            "priceUnit": 100.0,
+            "quantity": 1.0,
+            "discount": 0.0,
+            "rate": 1.0,
+            "taxIds": [2]
+          }
+        ]
+      },
+      "output": {
+        "taxReps": [
+          {
+            "taxId": 2,
+            "repartitionType": "tax",
+            "documentType": "invoice",
+            "keepZeroLine": false,
+            "coreKeepZeroLine": false,
+            "baseAmount": 100.0,
+            "taxAmount": 0.0,
+            "taxAmountCurrency": 0.0
+          }
+        ],
+        "keptTaxLines": [],
+        "coreKeptTaxLines": []
+      }
+    }
+  ]
+}

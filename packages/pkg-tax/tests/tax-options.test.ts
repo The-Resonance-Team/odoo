@@ -14,6 +14,7 @@ import {
 } from '@odoo/pkg-tax';
 
 import { USD, company, percentTax, populateDocument } from './document-helpers';
+import usOptionVector from './vectors/tax-options-us.json';
 
 const PER_LINE = company('round_per_line');
 
@@ -41,10 +42,12 @@ const totals = (extra: {
  */
 const OPTIONS_WITHOUT_VECTORS: readonly TaxOptionId[] = [
   'withholding-taxes-excluded-from-totals',
-  'us-keep-zero-tax-lines',
   'ar-keep-zero-withholding-lines',
   'pt-included-rounding',
 ];
+
+/** Options covered by a captured differential vector in this package. */
+const OPTIONS_WITH_VECTORS: readonly TaxOptionId[] = [usOptionVector.option as TaxOptionId];
 
 describe('tax option catalog', () => {
   test('declares each option once with a seam, defaults, exclusions and Odoo source', () => {
@@ -64,10 +67,12 @@ describe('tax option catalog', () => {
   });
 
   test('every option without a differential vector is listed', () => {
-    // Today none has one; the assertion documents the gap instead of assuming.
-    expect([...TAX_OPTION_CATALOG.map((option) => option.id)]).toEqual([
-      ...OPTIONS_WITHOUT_VECTORS,
-    ]);
+    // An option is either covered by a captured vector or named in the gap list, never both.
+    const catalogIds = TAX_OPTION_CATALOG.map((option) => option.id);
+    expect([...OPTIONS_WITHOUT_VECTORS, ...OPTIONS_WITH_VECTORS].sort()).toEqual(
+      [...catalogIds].sort(),
+    );
+    expect(OPTIONS_WITH_VECTORS.filter((id) => OPTIONS_WITHOUT_VECTORS.includes(id))).toEqual([]);
   });
 
   test('a country enables its own default options, in catalog order', () => {
@@ -178,6 +183,41 @@ describe('option effects', () => {
       keyFor(['us-keep-zero-tax-lines'], { fiscalCountryCode: 'VN', chartTemplate: 'vn' }, [
         normalTax,
       ]).keepZeroLine,
+    ).toBe(false);
+    // l10n_us_account/models/account_tax.py:88-98: the tax's own country must be US...
+    expect(
+      keyFor(['us-keep-zero-tax-lines'], { fiscalCountryCode: 'US', chartTemplate: 'us' }, [
+        { ...normalTax, countryCode: 'VN' },
+      ]).keepZeroLine,
+    ).toBe(false);
+    // ...and a chart other than 'us' keeps zero lines only through an exempt or nontaxable parent.
+    expect(
+      keyFor(
+        ['us-keep-zero-tax-lines'],
+        { fiscalCountryCode: 'US', chartTemplate: 'generic_coa' },
+        [normalTax],
+      ).keepZeroLine,
+    ).toBe(false);
+    expect(
+      keyFor(
+        ['us-keep-zero-tax-lines'],
+        { fiscalCountryCode: 'US', chartTemplate: 'generic_coa' },
+        [{ ...normalTax, usExemptParentTaxId: 9 }],
+      ).keepZeroLine,
+    ).toBe(true);
+    expect(
+      keyFor(
+        ['us-keep-zero-tax-lines'],
+        { fiscalCountryCode: 'US', chartTemplate: 'generic_coa' },
+        [{ ...normalTax, usNontaxableParentTaxId: 9 }],
+      ).keepZeroLine,
+    ).toBe(true);
+    expect(
+      keyFor(
+        ['us-keep-zero-tax-lines'],
+        { fiscalCountryCode: 'US', chartTemplate: 'generic_coa' },
+        [{ ...normalTax, countryCode: 'VN', usExemptParentTaxId: 9 }],
+      ).keepZeroLine,
     ).toBe(false);
     expect(
       keyFor(['ar-keep-zero-withholding-lines'], { fiscalCountryCode: 'AR' }, [withholdingTax])

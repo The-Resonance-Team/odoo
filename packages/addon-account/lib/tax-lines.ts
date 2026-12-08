@@ -16,6 +16,8 @@ import type {
   BaseLineWithDetails,
   CompanyInput,
   OpaqueId,
+  TaxOptionContext,
+  TaxOptionId,
   TaxRepGroupingKey,
 } from '@odoo/pkg-tax';
 
@@ -30,6 +32,11 @@ export interface MoveLineTaxLinesOptions {
   readonly currencyRounding?: ReadonlyMap<number, number>;
   /** `base_line['sign']` by base line id; Odoo's default is 1. */
   readonly signs?: ReadonlyMap<number, number>;
+  /** Tax options (ADR 0012); the US zero-line option keeps zero tax lines of US taxes. */
+  readonly taxOptions?: {
+    readonly enabledOptions?: Iterable<TaxOptionId>;
+    readonly optionContext?: TaxOptionContext;
+  };
 }
 
 /** One aggregated tax journal item, before the ORM adds move_id and display_type. */
@@ -67,9 +74,10 @@ export function computeMoveLineTaxLines(
   company: CompanyInput,
   options: MoveLineTaxLinesOptions = {},
 ): MoveLineTaxLinesResult {
-  const rounded = computeBaseLinesTaxDetails(baseLines, company);
+  const rounded = computeBaseLinesTaxDetails(baseLines, company, options.taxOptions);
   const accounted = addAccountingDataInBaseLinesTaxDetails(rounded, company, {
     includeCabaTags: options.includeCabaTags ?? false,
+    ...options.taxOptions,
   });
 
   const roundingByCurrency = new Map<number, number>();

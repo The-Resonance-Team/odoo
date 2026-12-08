@@ -1,0 +1,128 @@
+# Purchase order behavior
+
+Pure `purchase.order` and `purchase.order.line` computes live in
+`packages/addon-purchase/lib/` and are exported from `@odoo/addon-purchase`.
+The functions take plain values: no ORM, recordset, database or translation.
+Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
+`67611077d3ee` (`odoo/addons/purchase/models/purchase_order.py` and
+`purchase_order_line.py` unless stated otherwise).
+
+"Verified against source" means the listed unit tests assert the behavior
+derived from the cited source; it is not a differential claim against a running
+Odoo.
+
+## Seams
+
+- **`pkg-tax`** (`packages/pkg-tax`): every monetary amount is its
+  `computeBaseLinesTaxDetails` (Odoo `_add_tax_details_in_base_lines` plus
+  `_round_base_lines_tax_details`) followed by `getTaxTotalsSummary` (Odoo
+  `_get_tax_totals_summary`). A purchase line crosses the seam as a pkg-tax
+  `BaseLineInput`; `purchase.order.line._prepare_base_line_for_taxes_computation`
+  (`purchase_order_line.py:167-186`) is the caller's adapter and is not ported.
+  The fiscal-position mapping of `_compute_tax_id` is pkg-tax's `mapTax`
+  (`@odoo/pkg-tax/fiscal-position`).
+- **`addon-product`** (`packages/addon-product`): the standard-price UoM
+  conversion in the price-unit compute is `priceCompute` (`standard_price`
+  with a UoM pair). The seller record (`_select_seller` /
+  `product.supplierinfo._get_seller_info`, `product_supplierinfo.py:103-117`)
+  is an `addon-product` gap: the caller resolves it and prepares the seller
+  price.
+- **`addon-uom`** (`packages/addon-uom`): `_compute_quantity` and
+  `_compute_price` are `computeQuantity` / `computePrice`; `float_is_zero`
+  is `floatIsZero`. Units, factors and the 'Product Unit' precision are
+  caller-resolved.
+
+## `purchase.order` method mapping
+
+| Odoo 20 method | Source | Rewrite entry point | Status and evidence |
+| --- | --- | --- | --- |
+| `_amount_all` | `32-48` | `computePurchaseOrderAmounts` | **Ported**: `amount_untaxed`, `amount_tax`, `amount_total` and `amount_total_cc` (the summary's company-currency total), display lines filtered. Evidence: `tests/order-amounts.test.ts`. |
+| `_get_invoiced` | `50-68` | `computePurchaseOrderInvoiceStatus` | **Ported**: non-`purchase` orders are `no`, any non-zero `qty_to_invoice` is `to invoice`, all zero with bills is `invoiced`, else `no`; display lines are ignored and the 'Product Unit' precision is an input. Evidence: `tests/order-bill-status.test.ts`. |
+| `_compute_tax_totals` | `300-318` | `computePurchaseOrderTaxTotals` | **Partially ported**: returns pkg-tax's full summary of the priced lines. Gaps: the no-company `tax_totals = False` branch and the formatted `amount_total_cc` display string (formatLang) are the caller's. Evidence: `tests/order-amounts.test.ts`. |
+| `_compute_bill_matched_ratio` | `229-238` | `computePurchaseOrderBillMatchedRatio` | **Ported**: the ordered quantity is the base for `purchase_method == 'purchase'`, the received quantity otherwise; a zero base counts as zero; the mean is a percentage, 0 without product lines. Evidence: `tests/order-bill-status.test.ts`. |
+| `_compute_invoice`, `action_bill_matching`, `action_view_invoice` | `74-82`, `770-788`, `1011-1039` | none | **Out of scope**: bill linkage and bill matching UI (#150). |
+| `_compute_currency_rate` | `245-253` | none | **Gap**: the currency conversion rate needs the `res.currency` rate selection (pkg-currency has `selectRate`; the ORM date/company lookup is the caller's). |
+| `_compute_amount_total_cc` | `255-258` | none | **Gap**: `amount_total / currency_rate` duplicates the field's declared compute `_amount_all`, which sets the same field from the tax summary; it is not wired to the field in this checkout. |
+| `_compute_date_planned` | `260-269` | none | **Gap**: the earliest line `date_planned`; the line date compute is a gap too. |
+| `_compute_currency_id` | `527-534` | none | **Gap**: partner purchase currency or company currency; partner property resolution is ORM/master data. |
+| `_compute_tax_country_id` | `320-326` | none | **Gap**: fiscal-position country or company fiscal country; the tax filter it feeds is caller-resolved. |
+| `_compute_document_tax_mode` | `543-551` | none | **Gap**: defaults the document tax mode from the company price-include setting; pkg-tax consumes `documentTaxMode` when the caller sets it. |
+| `_compute_date_calendar_start`, `_compute_display_name`, `_compute_receipt_reminder_email`, `_compute_incoterm_id`, `_compute_incoterm_location`, `_compute_show_comparison`, `_compute_show_receive_button`, `_compute_purchase_warning_text`, `_compute_duplicated_order_ids`, `_fetch_duplicate_orders`, `_compute_access_url` | `223-227`, `240-243`, `271-279`, `281-291`, `293-298`, `328-333`, `335-340`, `342-352`, `354-361`, `363-378`, `380-419` | none | **Out of scope**: calendar/display fields, receipt reminder mail, incoterm master data, comparison and receive-button UI, purchase warnings, duplicate-order detection (raw SQL) and portal access URL. |
+| `_check_order_line_company_id` | `207-221` | none | **Out of scope**: ORM constraint over product company branches. |
+| `create`, `write`, `copy`, `onchange`, `_unlink_if_cancelled`, `_must_delete_date_planned`, `onchange_date_planned`, `onchange_partner_id`, `_compute_tax_id` | `424-553` | none | **Out of scope**: ORM/DML and onchanges. The line tax compute is ported. |
+| `action_open_business_doc`, `_search_is_late`, `_get_domain_is_late`, `_get_report_base_filename` | `421-453`, `507-510` | none | **Out of scope**: actions, search domains and report naming. |
+| `message_post`, `_message_mail_after_hook`, `_notify_get_recipients_groups`, `_notify_by_email_prepare_rendering_context`, `_track_log_get_default_subtype`, `action_rfq_send`, `_send_reminder_mail`, `send_reminder_preview`, `_send_reminder_open_composer`, `_get_orders_to_remind` | `553-621`, `623-676`, `1128-1209` | none | **Out of scope**: mail thread, notifications, RFQ mail and reminders. |
+| `action_acknowledge`, `action_purchase_comparison`, `action_receive`, `_mark_rfqs_as_sent`, `button_approve`, `button_draft`, `button_confirm`, `button_cancel`, `button_lock`, `button_unlock`, `button_reset_date_order`, `_confirmation_error_message`, `_approval_allowed`, `_check_approval_allowed` | `678-768`, `1338-1351` | none | **Out of scope**: the order state machine, receipts and approval/authorization (#150). |
+| `_prepare_down_payment_section_values`, `_create_downpayments`, `action_create_invoice`, `_prepare_invoice` | `790-824`, `826-899`, `988-1009` | none | **Out of scope**: downpayment sections and bill creation (#150). |
+| `action_merge`, `_merge_po_post_process`, `_prepare_grouped_data` | `901-986` | none | **Out of scope**: RFQ merging. |
+| `retrieve_dashboard` | `1041-1126` | none | **Out of scope**: dashboard aggregates. |
+| `action_add_from_catalog`, `_get_action_add_from_catalog_extra_context`, `_get_catalog_currency`, `_get_product_catalog_domain`, `_is_readonly`, `_get_product_price_type`, `_get_product_catalog_product_data`, `_get_product_catalog_uom_data`, `_get_product_catalog_seller_data`, `_catalog_create_new_line`, `_get_product_catalog_default_unit_price`, `_has_sections` | `1211-1319` | none | **Out of scope**: product catalog UI and seller selection for the catalog. |
+| `get_acknowledge_url`, `get_confirm_url`, `get_update_url`, `get_localized_date_planned`, `get_order_timezone`, `_update_date_planned_for_lines`, `_create_update_date_activity`, `_update_update_date_activity` | `1321-1415` | none | **Out of scope**: portal URLs, timezone display and mail activities. |
+| `get_import_templates`, `_get_edi_builders`, `create_document_from_attachment` | `1417-1443` | none | **Out of scope**: import templates and EDI. |
+
+## `purchase.order.line` method mapping
+
+| Odoo 20 method | Source | Rewrite entry point | Status and evidence |
+| --- | --- | --- | --- |
+| `_compute_amount` | `152-165` | `computePurchaseLineAmount` | **Partially ported**: `price_subtotal`, `price_total` and `price_tax` from pkg-tax's rounded base line (document tax mode included when the caller sets it). Gap: `non_deductible_tax` needs the tax non-deductible amount, which pkg-tax does not expose (#70). Evidence: `tests/line-amount.test.ts`. |
+| `_prepare_base_line_for_taxes_computation` | `167-186` | none | **Gap**: the caller prepares the pkg-tax base line (tax ids, quantity, partner, currency, rate, name, UoM). |
+| `_compute_tax_id` | `192-199` | `computePurchaseLineTaxIds` | **Ported**: company-filtered supplier taxes mapped by the fiscal position through pkg-tax `mapTax`. Gaps: the fiscal position resolution (`order.fiscal_position_id` or `_get_fiscal_position(partner)`) and the company tax filter are ORM reads. Evidence: `tests/line-taxes.test.ts`. |
+| `_compute_price_unit_discounted` | `201-204` | `computePurchaseLinePriceUnitDiscounted` | **Ported**. Evidence: `tests/line-price-unit.test.ts`. |
+| `_compute_price_unit_product_uom` | `206-209` | `computePurchaseLinePriceUnitProductUom` | **Ported**: display and downpayment lines give Odoo's `False` (null; the Float stores 0.0), otherwise addon-uom's `computePrice` in the product unit. Evidence: `tests/line-uom.test.ts`. |
+| `_compute_qty_invoiced` | `211-225` | `computePurchaseLineQtyInvoiced` | **Ported**: billed quantity is in_invoice minus in_refund, cancelled moves skipped unless legacy invoicing; `qty_to_invoice` follows the ordered or received quantity and is zero outside `purchase`. Gaps: the invoice-line filtering and the UoM conversion are the caller's (`_get_invoice_lines`, addon-uom). Evidence: `tests/line-invoice.test.ts`. |
+| `_prepare_qty_invoiced` | `261-271` | inside `computePurchaseLineQtyInvoiced` | **Partially ported**: the in_invoice/in_refund aggregation and state test. Gap: the per-invoice-line UoM conversion (`product_uom_id._compute_quantity(..., round=False)`) is the caller's. |
+| `_get_invoice_lines` | `273-284` | none | **Gap**: accrual-date and excluded-bill-line filtering is the caller's. |
+| `_compute_price_subtotal_to_invoice` | `241-244` | `computePurchaseLinePriceSubtotalToInvoice` | **Ported**. Evidence: `tests/line-amount.test.ts`. |
+| `_compute_qty_to_invoice_raw` | `246-249` | `computePurchaseLineQtyToInvoiceRaw` | **Ported**. Evidence: `tests/line-invoice.test.ts`. |
+| `_compute_price_unit_and_date_planned_and_name` | `555-610` | `computePurchaseLinePriceUnit` | **Partially ported**: every skip branch (no product, billed, no company, `skip_uom_conversion`, manual technical price), the no-seller manual-price guard with `_has_vendor_pricelist`, the standard-price branch (addon-product `priceCompute` then tax fix, currency conversion and tax-mode adaptation callbacks, in Odoo's order), and the seller branch (prepared seller price and discount). Gaps: `date_planned` and `name` are set by the same method but not ported; the seller record and the tax/currency callbacks are caller-supplied. Evidence: `tests/line-price-unit.test.ts`. |
+| `_reset_price_unit` | `612-618` | inside `computePurchaseLinePriceUnit` | **Ported**: the result sets both `priceUnit` and `technicalPriceUnit`. |
+| `_compute_product_uom_qty` | `660-665` | `computePurchaseLineProductUomQty` | **Ported**: addon-uom `computeQuantity` when the line unit differs from the product unit, else the quantity unchanged. Evidence: `tests/line-uom.test.ts`. |
+| `_get_gross_price_unit` | `667-683` | none | **Gap**: discount, tax `compute_all(total_void)` at `round_globally` and UoM factor inversion; pkg-tax does not expose `total_void`. |
+| `_compute_selected_seller_id`, `_get_seller_info`, `_get_date_planned`, `_compute_allowed_uom_ids`, `_suggest_quantity`, `_get_select_sellers_params`, `_get_rounding` | `339-346`, `484-502`, `547-553`, `756-772`, `928-946` | none | **Gap**: seller/vendor pricelist selection, lead-time date planning and allowed-UoM resolution; `addon-product` has no supplier-info port. |
+| `_compute_label`, `_inverse_label`, `_get_product_display_name`, `_compute_display_name`, `_get_product_purchase_description` | `227-239`, `620-658`, `774-786` | none | **Gap**: label/description assembly needs the seller display name and translation; the description is an input elsewhere. |
+| `_compute_parent_id` | `685-704` | none | **Out of scope**: section/subsection parent for the UI. |
+| `_compute_matched_invoice_count`, `action_open_invoices` | `188-190`, `736-754` | none | **Out of scope**: bill linkage and bill views (#150). |
+| `_compute_qty_invoiced_at_date`, `_compute_qty_received_at_date`, `_compute_amount_to_invoice_at_date`, `_get_qty_to_invoice_at_date`, `_get_accrual_domain`, `_search_prepaid_expense`, `_search_bill_to_receive`, `_get_accrual_line_ids`, `_date_in_the_past` | `252-259`, `308-315`, `348-421`, `882-886` | none | **Out of scope**: accrual entries and their at-date quantities. |
+| `_compute_qty_received_method`, `_compute_qty_received`, `_prepare_qty_received`, `_inverse_qty_received`, `_track_qty_received` | `292-337`, `891-902` | none | **Out of scope**: receipts (stock moves and manual received quantities). |
+| `_compute_analytic_distribution`, `_validate_analytic_distribution` | `504-515`, `904-912` | none | **Out of scope**: analytic distribution. |
+| `create`, `write`, `_unlink_except_purchase`, `_prepare_add_missing_fields`, `_prepare_purchase_order_line`, `_prepare_account_move_line` | `424-482`, `788-873` | none | **Out of scope**: ORM/DML, procurement line preparation and bill creation (#150). |
+| `onchange_product_id`, `_product_id_change` | `517-545` | none | **Out of scope**: onchange handlers. |
+| `action_add_from_catalog`, `_get_quantity_field`, `_get_product_uom_field`, `_get_catalog_unit_price`, `_can_be_unlinked_from_catalog`, `_update_catalog_quantity` | `706-734` | none | **Out of scope**: product catalog UI. |
+| `_convert_to_middle_of_day`, `_update_date_planned`, `action_open_order`, `_merge_po_line`, `_get_section_totals`, `_get_section_lines` | `875-880`, `888-889`, `914-952` | none | **Out of scope**: timezone conversion, date updates, actions, RFQ merging and section totals UI. |
+
+## Intentional differences
+
+- Odoo's `False` is `null` for many2one-like and nullable values (the
+  product-uom price of a display line); a Float field stores it as 0.0.
+- Tax ids, products, units and other record ids are opaque (`number | string`)
+  or caller-resolved records, following `pkg-tax` and `addon-uom`.
+- Labels and descriptions are English: translation (`env._`) is not ported.
+- The currency, company, tax definitions, rates, dates and decimal precision
+  are plain inputs; Odoo reads them from the environment.
+
+## Verified versus unknown
+
+**Verified** by `packages/addon-purchase/tests/` (64 tests, 76 expects across 7
+files): order amounts and company-currency total for excluded, included and
+mixed taxes, a discount and display-line filtering; tax totals summary; invoice
+status from quantities to invoice with the precision threshold, bills, returns
+and display lines; bill matched ratio for ordered and delivered policies and a
+zero base; line amounts with excluded, included, document-tax-mode and several
+taxes, and the invoiced subtotal share; tax ids with fiscal positions and no
+company default tax; product-UoM quantity conversion and rounding, and the
+product-UoM price; price-unit skip branches, manual-price guard, vendor
+pricelist, standard-price callback order, seller price and discount, and the
+discounted price; billed quantities for ordered/delivered policies, returns,
+cancelled and legacy bills.
+
+**Unknown**: ORM compute/store/depends wiring and recompute triggers, context
+values, the actual seller selection and vendor pricelist engine, the
+tax-included fix and document-tax-mode adaptation implementations, bill
+matching, receipts, translations, and the values in an installed database. No
+differential run against a live Odoo is included.
+
+Evidence: `odoo-old/addons/purchase/models/purchase_order.py`,
+`odoo-old/addons/purchase/models/purchase_order_line.py`,
+`odoo-old/addons/purchase/tests/test_purchase.py`,
+`odoo-old/addons/purchase/tests/test_purchase_invoice.py`, and the tests under
+`packages/addon-purchase/tests/`.

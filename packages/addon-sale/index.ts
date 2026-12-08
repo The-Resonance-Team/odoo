@@ -1,0 +1,37 @@
+// Public entry point: pure ports of Odoo 20 sale order and sale order line
+// computes. Implementation lives in lib/ and is private (packages/README.md).
+// Confirmation, invoicing, delivery and UI onchanges are not ported.
+
+export type {
+  SaleOrderAmounts,
+  SaleOrderAmountsInput,
+  SaleOrderTaxLine,
+} from './lib/order-amounts';
+export { computeSaleOrderAmounts, computeSaleOrderTaxTotals } from './lib/order-amounts';
+
+export type {
+  SaleInvoiceStatus,
+  SaleOrderInvoiceLine,
+  SaleOrderInvoiceStatusInput,
+} from './lib/order-invoice-status';
+export { computeSaleOrderInvoiceStatus } from './lib/order-invoice-status';
+
+export type { SaleLineNameInput } from './lib/line-name';
+export { computeSaleLineName } from './lib/line-name';
+
+export type { SaleLineProductUomIdInput } from './lib/line-uom';
+export { computeSaleLineProductUomId, computeSaleLineProductUomQty } from './lib/line-uom';
+
+export type { SaleLineTaxIdsInput } from './lib/line-taxes';
+export { computeSaleLineTaxIds } from './lib/line-taxes';
+
+export type {
+  SaleLinePriceUnitInput,
+  SaleLinePriceUnitResult,
+  SaleLinePricelistItemIdInput,
+  SalePricelistRuleInput,
+} from './lib/line-pricelist';
+export { computeSaleLinePriceUnit, computeSaleLinePricelistItemId } from './lib/line-pricelist';
+
+export type { SaleLineAmounts } from './lib/line-amount';
+export { computeSaleLineAmount } from './lib/line-amount';

@@ -11,6 +11,9 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
+| [Stock master data](stock-master.md) | Location hierarchy and constraints, warehouse assignment, group/resupply rules, picking move/state/date and availability |
+| [Sale order behavior](sale-order.md) | Sale order and line amounts, tax totals, invoice status, name, UoM, tax ids and price unit computes |
+| [Purchase order behavior](purchase-order.md) | Purchase order and line amounts, company-currency total, invoice status, bill matching, tax ids, UoM and price unit computes |
 | [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
 | [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals |
 | [Account ledger](account-ledger.md) | Partner ledger opening balance, running balance and per-partner/account totals |
@@ -21,6 +24,8 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Tax storage and behavior](tax.md) | Tax schema, computation, fiscal positions, formulas, and remaining gaps |
 | [Account move behavior](account-move.md) | `account.move` core fields, totals, sequences and accounting dates |
 | [Account payment behavior](account-payments.md) | `account.payment` name, journal, company, method-line, state and signed amount computes |
+| [Stock move and quant behavior](stock-move-quant.md) | `stock.move` quantity and availability computes, `stock.quant` available and inventory computes |
+| [Stock reservation](stock-reservation.md) | Reservation quantities: available/reserved on gathered quants, per-quant allocation, move-line grouping and assignment decisions |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

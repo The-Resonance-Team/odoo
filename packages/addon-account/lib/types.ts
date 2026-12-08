@@ -28,6 +28,9 @@ export type AccountType =
 /** The `account.journal.type` selection (account_journal.py fields). */
 export type JournalType = 'sale' | 'purchase' | 'cash' | 'bank' | 'credit' | 'general';
 
+/** The `account.move.state` selection (account_move.py fields). */
+export type MoveState = 'draft' | 'posted' | 'cancel';
+
 /** The `account.move.move_type` selection (account_move.py:151-164). */
 export type MoveType =
   | 'entry'

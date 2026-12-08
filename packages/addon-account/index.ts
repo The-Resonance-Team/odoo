@@ -108,6 +108,17 @@ export type { PaymentStateInput, PaymentStateResult } from './lib/payment-state'
 export { computePaymentState } from './lib/payment-state';
 
 export type {
+  MoveAction,
+  MoveAuthorization,
+  MoveEditDecision,
+  MoveEditInput,
+  MoveTransition,
+  MoveTransitionInput,
+  MoveTransitionRejection,
+} from './lib/posting-state';
+export { checkMoveEdit, planMoveTransition, reverseMoveType } from './lib/posting-state';
+
+export type {
   CompanyLockDates,
   LockDateField,
   LockDateViolation,
@@ -197,6 +208,7 @@ export { computeAccountReport } from './lib/account-reports';
 export type {
   AccountType,
   JournalType,
+  MoveState,
   MoveType,
   PaymentState,
   PaymentType,

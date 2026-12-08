@@ -91,9 +91,7 @@ export type {
 } from './lib/move-finished';
 export { getMovesFinishedValues, planMoveFinishedIds } from './lib/move-finished';
 
-// Master data (mrp.bom, mrp.workcenter, mrp.routing.workcenter). The capacity
-// selection of mrp-workcenter duplicates _get_capacity with getCapacity; the
-// output type of the latter is exported as WorkcenterCapacityResult.
+// Master data (mrp.bom, mrp.workcenter, mrp.routing.workcenter).
 export type {
   ComponentCountInput,
   ExplodedBomData,
@@ -157,13 +155,7 @@ export {
 
 export type { UnitOfMeasure } from '@odoo/addon-uom';
 
-export type { GetCapacityInput, WorkcenterCapacityFields } from './lib/mrp-workcenter-capacity';
-export type { WorkcenterCapacity as WorkcenterCapacityResult } from './lib/mrp-workcenter-capacity';
-export {
-  computeCapacityUomId,
-  getCapacity,
-  isCapacityNonNegative,
-} from './lib/mrp-workcenter-capacity';
+export { computeCapacityUomId, isCapacityNonNegative } from './lib/mrp-workcenter-capacity';
 
 export { isOwnAlternativeWorkcenter } from './lib/mrp-workcenter-checks';
 

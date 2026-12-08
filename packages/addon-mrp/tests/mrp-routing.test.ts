@@ -5,7 +5,7 @@ import {
   computeOperationTotals,
   computeRoutingWorkorderCounts,
   computeTimeCycle,
-  getCapacity,
+  getWorkcenterCapacity,
   hasCyclicDependencies,
 } from '../index';
 
@@ -76,24 +76,31 @@ describe('computeOperationTotals', () => {
   test('the Odoo operation total of 165 minutes', () => {
     // test_bom.py:60-172 with workcenter_1: capacity 2, setup 10, cleanup 5,
     // efficiency 80, BOM quantity 4 and a 60mn manual cycle.
-    const capacity = getCapacity({
-      capacities: [{ productId: null, uomId: 1n, capacity: 2, timeStart: 10, timeStop: 5 }],
+    const capacity = getWorkcenterCapacity({
+      rules: [
+        {
+          productId: null,
+          uom: { id: 1n, factor: 1 },
+          capacity: 2,
+          timeStart: 10,
+          timeStop: 5,
+        },
+      ],
       productId: 50n,
-      productUomId: 1n,
+      productUom: { id: 1n, factor: 1 },
       unit: { id: 1n, factor: 1 },
-      uoms: new Map([[1n, { id: 1n, factor: 1 }]]),
+      digits: 2,
+      timeStart: 10,
+      timeStop: 5,
       defaultCapacity: 4,
-      workcenterTimeStart: 10,
-      workcenterTimeStop: 5,
-      productUnitDigits: 2,
     });
     expect(
       computeOperationTotals({
         timeCycle: 60,
         quantity: 4,
         capacity: capacity.capacity,
-        setup: capacity.timeStart,
-        cleanup: capacity.timeStop,
+        setup: capacity.setup,
+        cleanup: capacity.cleanup,
         timeEfficiency: 80,
       }),
     ).toEqual({ cycleNumber: 2, timeTotal: 165, showTimeTotal: true });

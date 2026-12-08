@@ -32,7 +32,7 @@ export interface MoveLineTaxLinesOptions {
   readonly currencyRounding?: ReadonlyMap<number, number>;
   /** `base_line['sign']` by base line id; Odoo's default is 1. */
   readonly signs?: ReadonlyMap<number, number>;
-  /** Tax options (ADR 0012); the US zero-line option keeps zero tax lines of US taxes. */
+  /** Tax options (ADR 0012), including the US and AR zero-line options. */
   readonly taxOptions?: {
     readonly enabledOptions?: Iterable<TaxOptionId>;
     readonly optionContext?: TaxOptionContext;

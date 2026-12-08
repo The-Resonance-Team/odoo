@@ -8,12 +8,14 @@ import {
   hooksForOptions,
   optionsForCountry,
   validateOptionSet,
+  type BaseLineInput,
   type TaxInput,
   type TaxOptionContext,
   type TaxOptionId,
 } from '@odoo/pkg-tax';
 
 import { USD, company, percentTax, populateDocument } from './document-helpers';
+import arOptionVector from './vectors/tax-options-ar.json';
 import ptOptionVector from './vectors/tax-options-pt.json';
 import usOptionVector from './vectors/tax-options-us.json';
 import withholdingOptionVector from './vectors/tax-options-withholding.json';
@@ -42,13 +44,14 @@ const totals = (extra: {
  * differential vector against Odoo yet. A ticket that adds a vector removes
  * its id here, so an option can never be assumed verified.
  */
-const OPTIONS_WITHOUT_VECTORS: readonly TaxOptionId[] = ['ar-keep-zero-withholding-lines'];
+const OPTIONS_WITHOUT_VECTORS: readonly TaxOptionId[] = [];
 
 /** Options covered by a captured differential vector in this package. */
 const OPTIONS_WITH_VECTORS: readonly TaxOptionId[] = [
   usOptionVector.option as TaxOptionId,
   withholdingOptionVector.option as TaxOptionId,
   ptOptionVector.option as TaxOptionId,
+  arOptionVector.option as TaxOptionId,
 ];
 
 describe('tax option catalog', () => {
@@ -178,9 +181,14 @@ describe('option effects', () => {
   });
 
   test('the zero-line options mark the repartition grouping key', () => {
-    const keyFor = (enabled: TaxOptionId[], context: TaxOptionContext, taxes: TaxInput[]) => {
+    const keyFor = (
+      enabled: TaxOptionId[],
+      context: TaxOptionContext,
+      taxes: TaxInput[],
+      record?: BaseLineInput['record'],
+    ) => {
       const hooks = hooksForOptions(enabled, context);
-      const [baseLine] = populateDocument([{ priceUnit: 100, taxes }], PER_LINE);
+      const [baseLine] = populateDocument([{ priceUnit: 100, taxes, record }], PER_LINE);
       const taxData = baseLine!.taxDetails.taxesData[0]!;
       const repData = {
         rep: { id: 2, useInTaxClosing: true },
@@ -242,12 +250,16 @@ describe('option effects', () => {
       ).keepZeroLine,
     ).toBe(false);
     expect(
-      keyFor(['ar-keep-zero-withholding-lines'], { fiscalCountryCode: 'AR' }, [withholdingTax])
-        .keepZeroLine,
+      keyFor(['ar-keep-zero-withholding-lines'], { fiscalCountryCode: 'AR' }, [withholdingTax], {
+        model: 'account.move.line',
+        taxes: [{ countryCode: 'AR', isWithholdingTax: true }],
+      }).keepZeroLine,
     ).toBe(true);
     expect(
-      keyFor(['ar-keep-zero-withholding-lines'], { fiscalCountryCode: 'AR' }, [normalTax])
-        .keepZeroLine,
+      keyFor(['ar-keep-zero-withholding-lines'], { fiscalCountryCode: 'AR' }, [normalTax], {
+        model: 'account.move.line',
+        taxes: [{ countryCode: 'AR', isWithholdingTax: false }],
+      }).keepZeroLine,
     ).toBe(false);
   });
 

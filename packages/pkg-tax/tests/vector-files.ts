@@ -35,6 +35,7 @@ export const taxOptionFiles = [
   'tax-options-us.json',
   'tax-options-withholding.json',
   'tax-options-pt.json',
+  'tax-options-ar.json',
 ];
 export const files = readdirSync(vectorsDir)
   .filter(

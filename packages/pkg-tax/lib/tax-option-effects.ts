@@ -1,7 +1,7 @@
 // Applies enabled tax options to the computation hooks in catalog order
 // (ADR 0012). Each option is one Odoo override; with none enabled the hooks
 // are Odoo's defaults. See tax-options.ts for the catalog contract.
-import { isTruthyId } from './grouping-keys';
+import { isTruthyId, keepZeroLine } from './grouping-keys';
 import { defaultHooks, type TaxComputationHooks } from './hooks';
 import { validateOptionSet, type TaxOptionId } from './tax-options';
 
@@ -45,7 +45,7 @@ function withKeepZeroLine(
     ...hooks,
     repartitionGroupingKey: (baseLine, baseLineGroupingKey, taxData, repData) => {
       const key = hooks.repartitionGroupingKey(baseLine, baseLineGroupingKey, taxData, repData);
-      return shouldKeep(baseLine, taxData) ? { ...key, keepZeroLine: true } : key;
+      return shouldKeep(baseLine, taxData) ? keepZeroLine(key) : key;
     },
   };
 }
@@ -79,8 +79,14 @@ export function hooksForOptions(
     );
   }
   if (options.includes('ar-keep-zero-withholding-lines')) {
-    hooks = withKeepZeroLine(hooks, (baseLine) =>
-      baseLine.taxes.some((tax) => tax.isWithholdingTax === true),
+    // The override reads record.tax_ids, not the tax ids used for computation.
+    hooks = withKeepZeroLine(
+      hooks,
+      (baseLine) =>
+        baseLine.record?.model === 'account.move.line' &&
+        baseLine.record.taxes.some(
+          (tax) => tax.countryCode === 'AR' && tax.isWithholdingTax === true,
+        ),
     );
   }
   // With no country context, selecting the option implies the PT policy. When

@@ -23,6 +23,25 @@ const distributionKey = (distribution: AnalyticDistribution | null): unknown =>
 
 const orNull = (id: OpaqueId | null | undefined): OpaqueId | null => (isTruthyId(id) ? id : null);
 
+const taxRepKey = (fields: Omit<TaxRepGroupingKey, 'key'>): string =>
+  JSON.stringify([
+    fields.taxRepartitionLineId,
+    fields.partnerId,
+    fields.currencyId,
+    fields.groupTaxId,
+    distributionKey(fields.analyticDistribution),
+    fields.accountId,
+    fields.taxIds,
+    fields.taxTagIds,
+    fields.keepZeroLine,
+  ]);
+
+/** `__keep_zero_line` is part of Odoo's grouping key until zero lines are removed. */
+export function keepZeroLine(groupingKey: TaxRepGroupingKey): TaxRepGroupingKey {
+  const fields = { ...groupingKey, keepZeroLine: true };
+  return { ...fields, key: taxRepKey(fields) };
+}
+
 /** `_prepare_base_line_grouping_key`. */
 export function prepareBaseLineGroupingKey(baseLine: BaseLineInput): BaseLineGroupingKey {
   const fields = {
@@ -72,16 +91,6 @@ export function prepareBaseLineTaxRepartitionGroupingKey(
   };
   return {
     ...fields,
-    key: JSON.stringify([
-      fields.taxRepartitionLineId,
-      fields.partnerId,
-      fields.currencyId,
-      fields.groupTaxId,
-      distributionKey(fields.analyticDistribution),
-      fields.accountId,
-      fields.taxIds,
-      fields.taxTagIds,
-      fields.keepZeroLine,
-    ]),
+    key: taxRepKey(fields),
   };
 }

@@ -422,3 +422,34 @@ Non-goals of the refactor (slices 1-4):
 - No `package.json` script or dependency change.
 - No merge or split of services, no change to their public method signatures.
 - No move between workspace packages.
+
+## Community compatibility check (Context7, 2026-12-08)
+
+Re-checked against the official NestJS documentation served by Context7
+(`/nestjs/docs.nestjs.com`: modules, testing, authorization and validation
+chapters) after slices 1-4 and the `main` rebase.
+
+Aligned: the `src/main.ts` + `src/app.module.ts` layout, one folder per feature
+module with `<name>.module|controller|service|spec.ts`, module encapsulation and
+dynamic `forRootAsync` modules, constructor injection with `private readonly`,
+`@nestjs/testing` in 8 test files, the global `ValidationPipe`, `SwaggerModule`
+in `main.ts`, `@nestjs/terminus` health with `@HealthCheck`, `AuthenticationModule`
+before `AuthorizationModule`, and `@Can.Anyone()` on the public health routes.
+
+Deviations, with intent:
+
+| Deviation | Why |
+| --- | --- |
+| Relative imports without `.js` (the docs' ESM examples use `.js`) | Repo rule: `module: Preserve` + bundler resolution (AGENTS.md) |
+| `test/` holds DB-backed `*.integration.ts` and harnesses; no `*.e2e-spec.ts` yet | E2E coverage is slice 5 |
+| Extra role suffixes (`.types`, `.rows`, `.policy`, `.harness`, `.seed`, `.fixtures`, `.documents`, `.database-error`, `.decimal`) | Repo vocabulary beyond the Nest artifact set |
+| No `dto/` folder, no class-validator DTO, no exception filter yet | No request DTO or business route exists; slice 6 |
+| Nine feature modules not imported by `AppModule` | Intentionally unwired until an authorized seam exists |
+| Authorization decided in `pkg-access` at the service layer, not with `@Can` policy classes | ADR 0016; a future route should add the framework guard on top |
+| `void bootstrap()` instead of the docs' `await bootstrap()` | Cosmetic; ESM supports top-level await |
+| `bun test` instead of Jest or Vitest | Repo toolchain |
+
+Open recommendations: add the health controller spec and `test/health.e2e-spec.ts`
+(slice 5); with the first business route, add `dto/`, class-validator,
+`@ApiProperty`, an exception filter and `@Can` policy classes while the service
+keeps the record-level `pkg-access` check (slice 6).

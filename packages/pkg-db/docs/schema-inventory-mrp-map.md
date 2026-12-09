@@ -160,12 +160,12 @@ Addons at tier 10 and above that own no table (`mrp_product_expiry`, `purchase_e
 `mrp_subcontracting_account`, `purchase_alternative_stock`, `purchase_mrp`, `purchase_requisition_stock`,
 `mrp_subcontracting_purchase`, `mrp_subcontracting_landed_costs`) are deferred with them.
 
-### Tax-blocked: FK-dependent join table (1) and column (1)
+### Tax-linked items, now stored (1 join table and 1 column)
 
-The tax-configuration rule text was not found, so the rule is not guessed. S5 owns no blocked table.
+The tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`) superseded the earlier omission:
 
-- `account_tax_purchase_order_line_rel` (`purchase`): its foreign key would point at the blocked `account_tax`.
-- `purchase_order.fiscal_position_id`: points at the blocked `account_fiscal_position`.
+- `account_tax_purchase_order_line_rel` (`purchase`): stored as `PurchaseOrderLineTax`.
+- `purchase_order.fiscal_position_id`: stored on `PurchaseOrder` with `ON DELETE SET NULL`.
 
 ### Other columns not ported or stored under another name
 

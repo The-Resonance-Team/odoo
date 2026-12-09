@@ -69,13 +69,17 @@ Column counts exclude the key column.
 | `res_partner_bank` | `PartnerBankAccountL10nUs` | l10n_us (3) | 1 |
 | `res_partner_bank` | `PartnerBankAccountL10nUsAccount` | l10n_us_account (9) | 1 |
 
+## Stored by the tax-schema follow-up
+
+- Tax-linked items, now stored by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`): `account_payment_withholding_line`
+  (foreign keys to `account_tax`, `l10n_account_withholding_tax`, tier 9) and the 11 columns that tier 9 and lower `l10n_*` addons add to `account_tax`
+  (6 from `l10n_us_account`, 2 from `l10n_account_withholding_tax`, 2 from `l10n_mx`, 1 from `l10n_ke`), stored as sidecars. `l10n_ar_partner_tax`
+  (foreign key to `account_tax`) and `l10n_gr_edi_preferred_classification` (foreign key to `account_fiscal_position`) are stored too.
+  See [the tax map](schema-tax-map.md).
+
 ## Not ported
 
 - 179 addons at tier 10 and above, including 72 new tables, such as `l10n_ar`, `l10n_br`, `l10n_in`, `l10n_it_edi`, the Spanish and Polish e-invoicing addons.
-- Tax-blocked: `account_payment_withholding_line` (foreign keys to `account_tax`, `l10n_account_withholding_tax`, tier 9) and the 11 columns that
-  tier 9 and lower `l10n_*` addons add to `account_tax` (6 from `l10n_us_account`; the table is itself blocked). Two further blocked new tables sit in deferred addons:
-  `l10n_ar_partner_tax` (foreign key to `account_tax`) and `l10n_gr_edi_preferred_classification` (foreign key to `account_fiscal_position`).
-  Nothing is guessed: the tax-configuration rule text was not found.
 - Columns already stored or not in the live capture: `account_move.amount_residual`, `account_move.narration`, `account_payment.amount`,
   `account_payment.outstanding_account_id` (already in the existing models), `res_partner_bank.account_type` (not in `c2-columns.csv`).
 - Charts of accounts, tax templates, fiscal position templates, banks, states and other XML data: deployment data, not stored here.

@@ -47,6 +47,7 @@ export interface TaxRateVersionTestHarness {
   client: Client;
   service: TaxRateVersionSplitService;
   versionsOf: (taxId: bigint) => Promise<StoredVersion[]>;
+  amountOf: (taxId: bigint) => Promise<string | null>;
   insertVersion: (
     taxId: bigint,
     amountText: string,
@@ -138,6 +139,14 @@ export async function createTaxRateVersionHarness(): Promise<TaxRateVersionTestH
         )
       ).rows;
 
+    const amountOf = async (taxId: bigint): Promise<string | null> =>
+      (
+        await db.query<{ amount: string }>(
+          'SELECT amount::text AS amount FROM account_tax WHERE id = $1',
+          [taxId.toString()],
+        )
+      ).rows[0]?.amount ?? null;
+
     const insertVersion = async (
       taxId: bigint,
       amountText: string,
@@ -194,6 +203,7 @@ export async function createTaxRateVersionHarness(): Promise<TaxRateVersionTestH
       client: db,
       service,
       versionsOf,
+      amountOf,
       insertVersion,
       seed,
       previewJulyDec,

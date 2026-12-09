@@ -17,7 +17,7 @@ const idTables = ownTables.filter((e) => e.columns.includes('id')).map((e) => e.
 const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) => e.prismaModel);
 
 // Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text). No S8 table is
-// tax-blocked, FK-dependent on a blocked table or absent from the live capture. They are listed and checked as absent.
+// tax-linked, FK-dependent on a tax table or absent from the live capture. They are listed and checked as absent.
 const pascal = (name: string) =>
   name
     .split(/[._]/)

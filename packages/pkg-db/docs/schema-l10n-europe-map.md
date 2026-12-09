@@ -158,8 +158,8 @@ Column counts exclude the key column. The physical table name is the model name.
 
 ## Not ported
 
-- Tax-blocked tables (Q6): `l10n_gr_edi_preferred_classification` (`l10n_gr_edi`) has the required column `fiscal_position_id` to `account_fiscal_position`, which is blocked, so the table is not created (7 report rows).
-- Tax-linked columns (Q6, 20 report rows): 18 columns that the addons add to `account_tax` (the table is blocked) and 2 columns of `res_company` that point at blocked tables
+- Tax-linked table (Q6), now stored: `l10n_gr_edi_preferred_classification` (`l10n_gr_edi`) has a nullable `fiscal_position_id` to `account_fiscal_position`; the tax-schema follow-up stores the table as `L10nGrEdiPreferredClassification` (7 report rows).
+- Tax-linked columns (Q6, 20 report rows), now stored as sidecars: 18 columns that the addons add to `account_tax` and 2 columns of `res_company` that point at tax tables
   (`l10n_it_edi_doi_fiscal_position_id`, `l10n_it_edi_doi_tax_id`). Earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
   - `res_company.l10n_it_edi_doi_fiscal_position_id` -> `account.fiscal.position`
   - `res_company.l10n_it_edi_doi_tax_id` -> `account.tax`

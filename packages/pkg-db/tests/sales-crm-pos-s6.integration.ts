@@ -16,9 +16,9 @@ const ownTables = s6.filter((entry) => !entry.sidecarOf);
 const idTables = ownTables.filter((e) => e.columns.includes('id')).map((e) => e.prismaModel);
 const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) => e.prismaModel);
 
-// Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text), the join table
-// of the blocked fiscal position configuration and the join tables whose foreign key would point at the blocked
-// `account_tax`. They are listed and checked as absent. The sales tables of S6 are ported by S15, the delivery and repair tables by S16, the lead mining tables by S19.
+// Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text). The join table
+// of the fiscal position configuration and the join tables whose foreign key points at `account_tax` were ported by
+// the tax-schema follow-up and are checked as present. The sales tables of S6 are ported by S15, the delivery and repair tables by S16, the lead mining tables by S19.
 const pascal = (name: string) =>
   name
     .split(/[._]/)
@@ -74,7 +74,7 @@ test('slice S6 tables exist, ids are identity and no timestamp is naive', async 
   });
 });
 
-test('deferred, blocked and FK-dependent tables, and columns that point at the tax tables, are not created', async () => {
+test('deferred tables are absent; tax-linked tables and columns are stored', async () => {
   await inRolledBackTransaction(async (client) => {
     const landed = [...blocked, ...fkDependents];
     const stillAbsent = [...deferred].flatMap((t) => [t, pascal(t)]);

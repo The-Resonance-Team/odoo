@@ -28,6 +28,19 @@ beforeEach(async () => {
   await harness.seed();
 });
 
+async function currentDate(): Promise<string> {
+  const rows = (await harness.client.query<{ today: string }>('SELECT CURRENT_DATE::text AS today'))
+    .rows;
+  return rows[0]!.today;
+}
+
+/** Calendar day offset from an ISO date, in UTC to avoid local-time drift. */
+function dayOffset(isoDate: string, offset: number): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
 describe('confirmTaxRateVersionSplit', () => {
   test('unconfirmed input is rejected and writes nothing', async () => {
     const preview = await harness.previewJulyDec();
@@ -66,6 +79,51 @@ describe('confirmTaxRateVersionSplit', () => {
       },
     ]);
     expect(await harness.versionsOf(TAX_B)).toHaveLength(1);
+    // AC4: account_tax.amount stays the Odoo-compatible current column and
+    // holds the amount of the segment in effect today.
+    const today = await currentDate();
+    const current = preview.segments.find(
+      (s) =>
+        (s.effectiveFrom === null || s.effectiveFrom <= today) &&
+        (s.effectiveTo === null || s.effectiveTo >= today),
+    );
+    expect(await harness.amountOf(TAX_A)).toBe(current!.amountDecimal);
+  });
+
+  test('a window containing today sets account_tax.amount to the proposed rate', async () => {
+    // Dates are relative to the database current date, so the assertion holds
+    // whenever the suite runs; amounts 10 (before) / 7 (during) / 10 (after)
+    // make a wrong segment choice visible.
+    const today = await currentDate();
+    const preview = await harness.service.previewTaxRateVersionSplit({
+      taxId: TAX_A,
+      companyId: COMPANY_A,
+      proposed: {
+        amountDecimal: '7',
+        amountType: 'percent',
+        effectiveFrom: dayOffset(today, -5),
+        effectiveTo: dayOffset(today, 5),
+      },
+    });
+    expect(await harness.amountOf(TAX_A)).toBe('10');
+    await harness.service.confirmTaxRateVersionSplit(preview, { confirmed: true });
+    expect(await harness.amountOf(TAX_A)).toBe('7');
+  });
+
+  test('a future-only window leaves account_tax.amount on the current rate', async () => {
+    const today = await currentDate();
+    const preview = await harness.service.previewTaxRateVersionSplit({
+      taxId: TAX_A,
+      companyId: COMPANY_A,
+      proposed: {
+        amountDecimal: '7',
+        amountType: 'percent',
+        effectiveFrom: dayOffset(today, 30),
+        effectiveTo: dayOffset(today, 60),
+      },
+    });
+    await harness.service.confirmTaxRateVersionSplit(preview, { confirmed: true });
+    expect(await harness.amountOf(TAX_A)).toBe('10');
   });
 
   test('a tampered preview segment is rejected and writes nothing', async () => {
@@ -96,6 +154,7 @@ describe('confirmTaxRateVersionSplit', () => {
     const rows = await harness.versionsOf(TAX_A);
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ amount: '11', effective_from: null, effective_to: null });
+    expect(await harness.amountOf(TAX_A)).toBe('10');
   });
 
   test('replayed confirmation cannot apply twice', async () => {
@@ -168,6 +227,7 @@ describe('confirmTaxRateVersionSplit', () => {
         harness.service.confirmTaxRateVersionSplit(preview, { confirmed: true }),
       ).rejects.toBeInstanceOf(TaxRateVersionSplitError);
       expect(await harness.versionsOf(TAX_A)).toEqual(before);
+      expect(await harness.amountOf(TAX_A)).toBe('10');
     } finally {
       await harness.client.query(`
         DROP TRIGGER IF EXISTS taxsplit_fail_proposed ON account_tax_rate_version;

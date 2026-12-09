@@ -46,3 +46,35 @@ export {
   computeResModelChange,
   getDateDeadline,
 } from './lib/activity-type';
+// Public entry point: pure ports of Odoo 20 mail.message behavior.
+// Implementation lives in lib/ and is private (packages/README.md). Fetch and
+// search SQL, reactions, websocket/bus payloads, attachment bytes and
+// ORM/DML are not ported; see docs/diff/mail-message.md.
+
+export type {
+  AuthorPartner,
+  CurrentUserGuestAuthorValues,
+  MessageAuthorResult,
+  MessageAuthorValues,
+} from './lib/author';
+export { computeIsCurrentUserOrGuestAuthor, computeMessageAuthor } from './lib/author';
+
+export type {
+  EmptyMessageValues,
+  MessageIdTokenValues,
+  ThreadMessageInput,
+} from './lib/message-construction';
+export { computeMessageIdToken, isEmptyMessage, isThreadMessage } from './lib/message-construction';
+
+export type { MessageNotification, NotificationStatus } from './lib/notification';
+export { computeHasError, computeNeedaction } from './lib/notification';
+
+export { computePreview } from './lib/preview';
+
+export type {
+  TrackingDomainCondition,
+  TrackingDomainExpression,
+  TrackingDomainGroup,
+  TrackingDomainOperator,
+} from './lib/tracking-values';
+export { computeTrackingValuesDomain } from './lib/tracking-values';

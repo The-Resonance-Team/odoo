@@ -149,3 +149,61 @@ export {
   selectMessageSubtype,
   splitDirectRecipients,
 } from './lib/message-posting';
+export type {
+  InlineTemplateInstruction,
+  InlineTemplateRenderOptions,
+  TemplateRecord,
+} from './lib/inline-template';
+export {
+  buildExpression,
+  hasUnsafeInlineTemplateExpression,
+  parseInlineTemplate,
+  renderInlineTemplateForIds,
+  renderInlineTemplateRegex,
+} from './lib/inline-template';
+
+export type { MailTemplateDefaults } from './lib/mail-template';
+export {
+  applyDefaultGet,
+  checkAbstractModels,
+  computeHasDynamicReports,
+  computeMailTemplateDefaults,
+  getDynamicFieldNames,
+  isExpressionDefault,
+} from './lib/mail-template';
+
+export type {
+  Domain,
+  DomainLeaf,
+  TemplateCategory,
+  TemplateCategoryValues,
+} from './lib/template-category';
+export {
+  computeTemplateCategory,
+  nonAbstractModelsDomain,
+  searchTemplateCategoryDomain,
+} from './lib/template-category';
+
+export type { TemplateRecipientValues, TemplateStaticValues } from './lib/mail-template-values';
+export {
+  collectTemplatePartnerIds,
+  convertTemplatePartnerFields,
+  generateTemplateStaticValues,
+  parsePartnerListIds,
+} from './lib/mail-template-values';
+
+export type {
+  ResolvedFieldRendering,
+  TemplateFieldConfig,
+  TemplateRenderEngine,
+  TemplateRenderPlan,
+  TemplateRenderValidation,
+} from './lib/mail-template-render';
+export {
+  classifyTemplatePerLang,
+  planTemplateRender,
+  resolveFieldRendering,
+  TEMPLATE_RENDER_ENGINES,
+  TEMPLATE_RENDER_OPTIONS,
+  validateTemplateRender,
+} from './lib/mail-template-render';

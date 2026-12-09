@@ -39,6 +39,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Mail message behavior](mail-message.md) | `mail.message` preview, author fields and resolution, tracking-values domain, notification recipient computes and message construction helpers |
 | [Mail followers](mail-followers.md) | Follower display name, subscribe access decision and active filter, default/customer subtypes, subscription data filter, follower add/update diff and unsubscribe rows |
 | [Mail thread posting](mail-thread.md) | `mail.thread` message computes (author, subject, parent, real author, tracking body) and the pure posting decisions: To/Cc split, subtype, author subscription and notification recipients |
+| [Mail template](mail-template.md) | Placeholder parsing and static rendering, partner list parsing and conversion, category compute/search, field defaults, render plan and the QWeb boundary |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

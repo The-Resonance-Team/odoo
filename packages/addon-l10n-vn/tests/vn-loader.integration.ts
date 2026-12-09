@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { loadVnTaxes, VnLoadError } from '@odoo/addon-l10n-vn';
+import { loadVnTaxes, VN_VAT_REDUCTION_WINDOWS, VnLoadError } from '@odoo/addon-l10n-vn';
 import { computeAll } from '@odoo/pkg-tax';
 
 import { compareVnCompute, type VnVector } from './compute-differential';
@@ -28,7 +28,9 @@ describe('VN loader on disposable PostgreSQL', () => {
       // 92 template lines + 4 Odoo default lines for each of the 8 group taxes.
       repartitionLines: 124,
       filiation: 16,
-      rateVersions: 31,
+      // 26 taxes with one unbounded version + 5 taxes of the 8% family with
+      // the six dated VAT reduction windows.
+      rateVersions: 56,
       identifiers: 43,
     });
     expect(result.existing).toEqual({
@@ -79,19 +81,33 @@ describe('VN loader on disposable PostgreSQL', () => {
        JOIN account_tax t ON t.id = v.tax_id WHERE t.company_id = $1`,
       [harness.companyId.toString()],
     );
-    expect(versions.rows[0]!.n).toBe('31');
+    expect(versions.rows[0]!.n).toBe('56');
     const unbounded = await harness.pg.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM account_tax_rate_version
        WHERE effective_from IS NULL AND effective_to IS NULL`,
     );
-    expect(unbounded.rows[0]!.n).toBe('31');
+    expect(unbounded.rows[0]!.n).toBe('26');
+    const dated = await harness.pg.query<{ n: string }>(
+      `SELECT count(*)::text AS n FROM account_tax_rate_version
+       WHERE effective_from IS NOT NULL AND effective_to IS NOT NULL`,
+    );
+    expect(dated.rows[0]!.n).toBe('30');
 
-    // 8% remains its own tax record (never merged into dated versions).
-    const sale8 = await harness.pg.query(
-      "SELECT count(*)::text AS n FROM account_tax WHERE company_id = $1 AND type_tax_use = 'sale' AND amount = 8",
+    // 8% remains its own tax record (never merged into dated versions);
+    // its versions are exactly the six documented legal windows.
+    const sale8 = await harness.pg.query<{ id: string }>(
+      "SELECT id::text AS id FROM account_tax WHERE company_id = $1 AND type_tax_use = 'sale' AND amount = 8",
       [harness.companyId.toString()],
     );
-    expect(sale8.rows[0].n).toBe('1');
+    expect(sale8.rows).toHaveLength(1);
+    const windows = await harness.pg.query<{ from: string; to: string }>(
+      `SELECT effective_from::text AS "from", effective_to::text AS "to"
+       FROM account_tax_rate_version WHERE tax_id = $1 ORDER BY effective_from`,
+      [sale8.rows[0]!.id],
+    );
+    expect(windows.rows.map((row) => [row.from, row.to])).toEqual(
+      VN_VAT_REDUCTION_WINDOWS.map((w) => [w.effectiveFrom, w.effectiveTo]),
+    );
   });
 
   test('identical replay creates nothing and reuses every row', async () => {
@@ -111,7 +127,7 @@ describe('VN loader on disposable PostgreSQL', () => {
     expect(replay.existing.accounts).toBe(5);
     expect(replay.existing.tags).toBe(27);
     expect(replay.existing.repartitionLines).toBe(124);
-    expect(replay.existing.rateVersions).toBe(31);
+    expect(replay.existing.rateVersions).toBe(56);
     expect(replay.existing.filiation).toBe(16);
   });
 
@@ -202,6 +218,8 @@ describe('VN loader on disposable PostgreSQL', () => {
     const mismatches = await compareVnCompute({
       prisma: harness.prisma,
       vector: odooVector as unknown as VnVector,
+      // Inside the final 8% VAT window (2025-07-01..2026-12-31), so every
+      // loaded tax has an applicable version; Odoo itself has no dates.
       documentDate: '2026-01-15',
       idByXmlid,
       precisionRounding: (odooVector as unknown as { company: { currencyRounding: number } })

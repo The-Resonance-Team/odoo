@@ -14,3 +14,9 @@ export type {
   VnTaxGroupBundleRow,
   VnTranslatedText,
 } from './lib/bundle';
+export {
+  VN_VAT_REDUCTION_RATE,
+  VN_VAT_REDUCTION_WINDOWS,
+  vnRateVersionsForTax,
+} from './lib/vat-reduction';
+export type { VnRateVersionRow, VnVatReductionWindow } from './lib/vat-reduction';

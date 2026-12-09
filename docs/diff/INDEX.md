@@ -43,6 +43,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Mail template](mail-template.md) | Placeholder parsing and static rendering, partner list parsing and conversion, category compute/search, field defaults, render plan and the QWeb boundary |
 | [Mail read service](mail-read.md) | apps/api mail aggregate of one record: message preview and notification flags, follower display name, activity state, done date, summary, display name and delay label |
 | [CRM master data](crm-master.md) | Stage ordering, folding and visibility; team capacity, members, alias and company checks |
+| [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

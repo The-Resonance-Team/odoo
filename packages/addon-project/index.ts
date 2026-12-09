@@ -123,3 +123,36 @@ export {
   restrictTagDomain,
   toTagNameSearchResult,
 } from './lib/project-tags';
+export type {
+  PersonalStageCandidate,
+  TaskDisplayInProjectInput,
+  TaskDisplayNameInput,
+  TaskProjectIdInput,
+  TaskStateInput,
+} from './lib/task-core';
+export {
+  computeTaskDisplayInProject,
+  computeTaskDisplayName,
+  computeTaskIsClosed,
+  computeTaskPersonalStageId,
+  computeTaskProjectId,
+  computeTaskState,
+} from './lib/task-core';
+
+export type {
+  AllowTaskDependenciesInput,
+  DependOnCounts,
+  DependOnCountsInput,
+  DependentTasksCountInput,
+} from './lib/task-dependency';
+export {
+  computeAllowTaskDependencies,
+  computeDependOnCounts,
+  computeDependentTasksCount,
+} from './lib/task-dependency';
+
+export type { RecurringCountInput, RepeatInput, RepeatValues } from './lib/task-recurrence';
+export { computeRecurringCount, computeRepeatValues } from './lib/task-recurrence';
+
+export type { ElapsedInput, ElapsedValues, WorkDuration } from './lib/task-elapsed';
+export { computeElapsed, computeSubtaskAllocatedHours } from './lib/task-elapsed';

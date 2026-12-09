@@ -39,6 +39,21 @@ interaction beyond declared exclusions is untested until a ticket covers it. The
 addon-by-addon list (more than ten addons override computation) is not yet
 inventoried per hook.
 
+## Country entry file split
+
+`pkg-tax` starts with country entry files (`vn.ts`, `cn.ts`, `uk.ts`,
+`us.ts`) and splits a country into its own `addon-l10n-<cc>` package when a
+structural trigger is met (decision from #91):
+
+- the country needs its own schema (sidecar tables the shared tax schema cannot
+  hold), or
+- a third party ships or owns that country's data, or
+- the addon tier order requires the dependency direction (for example a country
+  addon that must sit above another addon).
+
+A country file that becomes hard to review is a hint to reconsider, not a
+trigger by itself. Every split records which trigger applied.
+
 ## DIFF.md entries
 
 - [Tax options](../diff/tax.md#tax-design-adrs-0010-to-0013)

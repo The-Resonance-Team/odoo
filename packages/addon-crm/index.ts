@@ -1,8 +1,9 @@
 // Public entry point: pure ports of Odoo 20 CRM master data (crm.stage,
-// crm.team) and crm.lead core computes. Implementation lives in lib/ and is
-// private (packages/README.md). ORM wiring, searches, mail/chatter, the
-// assignment cron, conversion writes and DML are not ported; the
-// docs/diff/crm-*.md ledgers map every method to ported, gap or out of scope.
+// crm.team), crm.lead core computes and conversion values. Implementation
+// lives in lib/ and is private (packages/README.md). ORM wiring, searches,
+// mail/chatter, the assignment cron, conversion writes and DML are not
+// ported; the docs/diff/crm-*.md ledgers map every method to ported, gap or
+// out of scope.
 
 export type {
   IsWonWarning,
@@ -120,6 +121,46 @@ export type {
   TooltipScore,
 } from './lib/scoring';
 export { computeNaiveBayesProbabilities } from './lib/scoring';
+
+export type {
+  ConvertEligibilityInput,
+  ConvertOpportunityInput,
+  ConvertOpportunityValues,
+  ConvertTeamInput,
+  CreateCustomerDecision,
+  CreateCustomerInput,
+  CustomerPartnerValues,
+  CustomerPartnerValuesInput,
+  PartnerAssignmentInput,
+  SalesmenAssignment,
+  SalesmenAssignmentInput,
+} from './lib/convert';
+export {
+  canConvertOpportunity,
+  computeConvertOpportunityValues,
+  computeConvertTeamId,
+  computeCreateCustomer,
+  computeCustomerPartnerValues,
+  computePartnerAssignment,
+  computeSalesmenAssignment,
+} from './lib/convert';
+
+export type {
+  LostWriteValues,
+  StageWonUpdates,
+  StageWonUpdatesInput,
+  UnarchiveValues,
+  UnarchiveValuesInput,
+  WonStageCandidate,
+  WonStageWrite,
+  WonStageWriteInput,
+} from './lib/convert-won-lost';
+export {
+  computeLostWriteValues,
+  computeStageWonUpdates,
+  computeUnarchiveValues,
+  computeWonStageWrite,
+} from './lib/convert-won-lost';
 
 export type {
   ProratedRevenueInput,

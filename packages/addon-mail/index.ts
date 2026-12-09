@@ -78,3 +78,42 @@ export type {
   TrackingDomainOperator,
 } from './lib/tracking-values';
 export { computeTrackingValuesDomain } from './lib/tracking-values';
+// Public entry point: pure ports of Odoo 20 mail followers and the
+// subscription core of mail.thread. Implementation lives in lib/ and is
+// private (packages/README.md). ORM access checks, notifications, bus, mail
+// sending, SQL and DML are not ported; docs/diff/mail-followers.md maps every
+// method to ported, gap or unknown.
+
+export type {
+  DocumentRef,
+  FollowerDisplayNameValues,
+  FollowerPartner,
+  FollowerRow,
+  SubtypeDefaults,
+  SubtypeRef,
+} from './lib/mail-followers';
+export {
+  computeDefaultFollowerSubtypes,
+  computeDefaultSubtypes,
+  computeFollowerDisplayName,
+  filterActivePartnerIds,
+  matchSubscriptionData,
+  resolveCustomerIds,
+} from './lib/mail-followers';
+
+export type {
+  FollowerCreationValues,
+  FollowerDiffResult,
+  FollowerExistingPolicy,
+  FollowerSubtypeInputs,
+  FollowerSubtypePlan,
+  FollowerUpdateValues,
+  SubscribeAccessDecision,
+  SubscribeAccessValues,
+} from './lib/mail-thread-subscribe';
+export {
+  computeFollowerDiff,
+  decideMessageSubscribe,
+  planMessageSubscribeFollowerInsert,
+  selectFollowersToUnlink,
+} from './lib/mail-thread-subscribe';

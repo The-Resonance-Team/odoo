@@ -13,6 +13,24 @@ export type {
   VnTemplateFieldValues,
   VnTemplateRefModel,
 } from './lib/template-defaults';
+
+export type {
+  VnEmvQrInput,
+  VnPartner,
+  VnPartnerBank,
+  VnQrCheckInput,
+  VnQrCurrency,
+} from './lib/vietqr';
+export {
+  buildVnEmvQrPayload,
+  checkVnProxy,
+  checkVnQrCode,
+  countryProxyKeys,
+  displayQrSetting,
+  emvQrCodeName,
+  removeVietnameseAccents,
+  vnQrErrorMessage,
+} from './lib/vietqr';
 export { VN_ACCOUNTS, VN_TAG_NAMES, VN_TAX_GROUPS, VN_TAXES } from './lib/bundle';
 export type {
   VnAccountBundleRow,

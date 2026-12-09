@@ -47,6 +47,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [CRM read service](crm-read.md) | apps/api CRM lead aggregate: stage/team, probability and won status, expected and prorated revenue, stored fields and unknowns |
 | [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
 | [CRM lead conversion](crm-convert.md) | Conversion values, partner creation inputs, salesman assignment, won-stage forcing, lost reason and stage probability reset |
+| [Project master data](project-master.md) | Task counters, favorite flag, milestone selection and progress, company/team-member/working-time computes, status, rating, collaborator, feature-group, stage and tag pure behavior |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

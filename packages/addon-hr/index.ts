@@ -82,3 +82,68 @@ export {
 
 export type { VersionCompanyValues } from './lib/version-company';
 export { computeVersionCompanyId } from './lib/version-company';
+
+// hr.employee behavior (employee core slice). The version company helpers
+// collide with the hr.version ones above; the employee variants are aliased.
+export type { EmployeeDisplayNameValues } from './lib/employee-display-name';
+export { computeEmployeeDisplayName } from './lib/employee-display-name';
+
+export type {
+  ChildCountValues,
+  CoachValues,
+  IsSubordinateValues,
+  SubordinatesInput,
+  SubordinatesResult,
+} from './lib/employee-manager';
+export {
+  computeChildCount,
+  computeCoach,
+  computeIsSubordinate,
+  computeSubordinates,
+  getSubordinates,
+} from './lib/employee-manager';
+
+export type {
+  AddressValues,
+  CompanyChangeWarning,
+  CountryStateValues,
+  VersionCompanyValues as EmployeeVersionCompanyValues,
+  WorkLocationValues,
+} from './lib/employee-company-address';
+export {
+  checkCompanyChange,
+  computeAllowedCountryStateIds,
+  computeVersionAddressId,
+  computeVersionCompanyId as computeEmployeeVersionCompanyId,
+  computeWorkLocationId,
+} from './lib/employee-company-address';
+
+export type {
+  WorkContactCreationValues,
+  WorkContactDetails,
+  WorkContactDetailsValues,
+  WorkContactWrite,
+  WorkContactWriteValues,
+} from './lib/employee-work-contact';
+export {
+  checkWorkContactCreation,
+  computeWorkContactCreationValues,
+  computeWorkContactDetails,
+  computeWorkContactWrite,
+} from './lib/employee-work-contact';
+
+export type {
+  CustomJobTitleValues,
+  InverseJobTitleValues,
+  JobTitleValues,
+  MemberOfDepartmentValues,
+} from './lib/employee-job-department';
+export {
+  computeIsCustomJobTitle,
+  computeJobTitle,
+  computeMemberOfDepartment,
+  inverseJobTitle,
+} from './lib/employee-job-department';
+
+export type { SalaryDistributionEntry } from './lib/employee-constraints';
+export { checkSalaryDistribution, validateBarcode, validatePin } from './lib/employee-constraints';

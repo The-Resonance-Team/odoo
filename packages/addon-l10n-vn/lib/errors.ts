@@ -7,6 +7,9 @@
  * identifier). Odoo's reload renames changed taxes, unlinks their xmlids
  * and recreates them (chart_template.py:405-427 rename, :491-495 unlink);
  * this slice never silently adopts or rewrites such rows.
+ * `unknown_template_default_target` is the fail-closed check of the chart
+ * template defaults: an xmlid the VN bundle does not contain never becomes a
+ * dangling default.
  */
 export type VnLoadErrorCode =
   | 'company_not_found'
@@ -16,7 +19,8 @@ export type VnLoadErrorCode =
   | 'unsupported_reload_state'
   | 'missing_tag_name'
   | 'missing_children_tax_xmlid'
-  | 'default_tax_type_mismatch';
+  | 'default_tax_type_mismatch'
+  | 'unknown_template_default_target';
 
 export class VnLoadError extends Error {
   readonly code: VnLoadErrorCode;

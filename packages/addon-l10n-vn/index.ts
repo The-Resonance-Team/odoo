@@ -6,6 +6,13 @@ export { loadVnTaxes, vnTaxAccountClosure } from './lib/loader';
 export type { VnLoadCounts, VnLoadRequest, VnLoadResult } from './lib/loader';
 export { VnLoadError } from './lib/errors';
 export type { VnLoadErrorCode } from './lib/errors';
+export { vnChartTemplateDefaults } from './lib/template-defaults';
+export type {
+  VnChartTemplateDefaults,
+  VnTemplateDefaultValue,
+  VnTemplateFieldValues,
+  VnTemplateRefModel,
+} from './lib/template-defaults';
 export { VN_ACCOUNTS, VN_TAG_NAMES, VN_TAX_GROUPS, VN_TAXES } from './lib/bundle';
 export type {
   VnAccountBundleRow,

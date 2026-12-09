@@ -30,7 +30,6 @@ import type {
 
 export { TaxRateVersionSplitError } from './tax-rate-version.errors';
 export type { TaxRateVersionSplitErrorCode } from './tax-rate-version.errors';
-
 /**
  * Internal transactional adapter for the ADR 0011 confirmed split case:
  * one existing all-time tax rate version plus one finite proposed period,
@@ -242,6 +241,10 @@ export class TaxRateVersionSplitService {
               ${after.amountDecimal}::numeric, ${after.effectiveFrom}::date,
               ${after.effectiveTo}::date, now(), now())
             RETURNING id::text AS id`;
+          // AC4: keep the Odoo-compatible current column on today's version.
+          const synced =
+            await tx.$executeRaw`UPDATE account_tax t SET amount = v.amount, updated_at = now() FROM account_tax_rate_version v WHERE t.id = ${validated.taxId.toString()}::bigint AND v.tax_id = t.id AND v.period @> CURRENT_DATE`;
+          if (synced !== 1) fail('constraint_violation', 'no rate version is effective today');
           return {
             taxId: validated.taxId,
             companyId: validated.companyId,

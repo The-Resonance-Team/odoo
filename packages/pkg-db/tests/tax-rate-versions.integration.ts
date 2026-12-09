@@ -158,12 +158,11 @@ test('the rate-version migration backfills one all-time version per existing tax
     await client.query(`DELETE FROM account_tax_rate_version WHERE tax_id = 9103`);
     await client.query(versionInsert(9103, '5', '2026-01-01', '2026-12-31', 'division'));
     expect(await amountOn(client, 9103, '2027-01-01')).toBeNull();
-
     // Two concurrent writes for overlapping periods of one tax: exactly one
     // wins. The loser is proven to contend deterministically: an observer
     // session polls pg_stat_activity until the loser's backend is blocked
     // on the winner's transaction (Lock/transactionid) before committing.
-    const schema = (await client.query<{ ns: string }>(`SELECT current_schema() AS ns`)).rows[0]
+    const schema = (await client.query<{ ns: string }>('SELECT current_schema() AS ns')).rows[0]
       ?.ns;
     const suffix = crypto.randomUUID();
     const loserName = `tax-rate-loser-${suffix}`;
@@ -264,12 +263,16 @@ test('the deployed schema rejects overlaps and invalid periods per tax', async (
     // Isolation: the same period for another tax (another company) is allowed.
     expect(await sqlState(client, versionInsert(9102, '8', '2026-07-01', '2026-12-31'))).toBeNull();
 
+    // Adjacent windows (June 30 / July 1) passed above; a gap is allowed too.
+    expect(await sqlState(client, versionInsert(9103, '5', '2026-01-01', '2026-03-31'))).toBeNull();
+    expect(await sqlState(client, versionInsert(9103, '6', '2026-06-01', '2026-12-31'))).toBeNull();
+    // Two open-ended versions of one tax overlap on every day.
+    expect(await sqlState(client, versionInsert(9104, '7', null, null))).toBeNull();
+    expect(await sqlState(client, versionInsert(9104, '8', null, null))).toBe('23P01');
     // The ADR 0011 mechanism itself: a temporal UNIQUE constraint.
     const constraint = (
       await client.query<{ contype: string; def: string }>(
-        `SELECT contype, pg_get_constraintdef(oid) AS def FROM pg_constraint
-         WHERE conrelid = 'account_tax_rate_version'::regclass
-           AND conname = 'account_tax_rate_version_tax_period_no_overlap'`,
+        `SELECT contype, pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conrelid = 'account_tax_rate_version'::regclass AND conname = 'account_tax_rate_version_tax_period_no_overlap'`,
       )
     ).rows[0];
     expect(constraint).toEqual({
@@ -280,10 +283,7 @@ test('the deployed schema rejects overlaps and invalid periods per tax', async (
     // Identity ids and timestamptz audit columns, as for the other tax tables.
     const columns = (
       await client.query<{ attidentity: string; data_type: string }>(
-        `SELECT a.attidentity, c.data_type FROM pg_attribute a
-           JOIN information_schema.columns c
-             ON c.table_name = 'account_tax_rate_version' AND c.column_name = 'created_at'
-         WHERE a.attrelid = 'account_tax_rate_version'::regclass AND a.attname = 'id'`,
+        `SELECT a.attidentity, c.data_type FROM pg_attribute a JOIN information_schema.columns c ON c.table_name = 'account_tax_rate_version' AND c.column_name = 'created_at' WHERE a.attrelid = 'account_tax_rate_version'::regclass AND a.attname = 'id'`,
       )
     ).rows[0];
     expect(columns).toEqual({ attidentity: 'a', data_type: 'timestamp with time zone' });

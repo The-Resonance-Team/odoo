@@ -28,6 +28,10 @@ mean the ORM wiring, access rules, notifications or DML around it are ported.
 
 | Odoo 20 method | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
+| `_valid_field_parameter` | `:36` | none | **Out of scope**: ORM field-parameter hook (`allow_sudo_search`). |
+| `default_get` | `:40` | none | **Out of scope**: ORM defaults and the `ir.model` lookup. |
+| `_default_activity_type` | `:47` | none | **Out of scope**: ORM default that reads `ir.model` and searches `mail.activity.type`. |
+| `_default_activity_type_for_model` | `:55` | none | **Out of scope**: ORM search over activity types. |
 | `_compute_date_done` | `171-176` | `computeDateDone` | **Ported**, verified for an active activity (no done date), an archived activity without a date (today's UTC date), and an archived activity that keeps its earliest archive date. |
 | `_compute_res_name` | `179-184` | `computeResName` | **Ported**, verified for a missing model, a missing id, a resolved record display name and an unresolved one. The related record's `display_name` is an input. |
 | `_compute_state` | `187-191` | `computeState` | **Ported**, verified for active overdue/today/planned activities, an archived activity (done whatever its deadline) and a missing deadline (no assignment). |

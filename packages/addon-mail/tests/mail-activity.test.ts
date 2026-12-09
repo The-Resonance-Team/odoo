@@ -15,8 +15,8 @@ import {
 
 // Odoo 20 source: odoo-old/addons/mail/models/mail_activity.py.
 //   _compute_date_done     :171-176
-//   _compute_res_name      :179-185
-//   _compute_phone         :194-205 (+ :207-232, :234-235)
+//   _compute_res_name      :179-184
+//   _compute_phone         :194-204 (+ :206-229, :231-233)
 //   _compute_can_write     :251-255
 //   _compute_date_deadline :257-263
 //   _compute_note          :265-268

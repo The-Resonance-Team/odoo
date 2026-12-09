@@ -1,7 +1,7 @@
 // Pure ports of mail.activity field computes that only decide values.
 // Source: odoo-old/addons/mail/models/mail_activity.py
 //   _compute_date_done     :171-176
-//   _compute_res_name      :179-185
+//   _compute_res_name      :179-184
 //   _compute_can_write     :251-255
 //   _compute_date_deadline :257-263
 //   _compute_note          :265-268
@@ -44,7 +44,7 @@ export interface ResNameInput {
 }
 
 /**
- * `_compute_res_name` (mail_activity.py:179-185): an activity without both a
+ * `_compute_res_name` (mail_activity.py:179-184): an activity without both a
  * model and an id has no document name; otherwise it is the related record's
  * display name.
  */

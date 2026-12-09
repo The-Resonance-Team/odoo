@@ -4,7 +4,7 @@ Pure `mail.message` behavior lives in `packages/addon-mail/lib/` and is
 exported from `@odoo/addon-mail`. The functions take plain values: no ORM,
 recordset, database, bus or translation. Odoo references are to the pinned
 `odoo-old` 20.0 checkout at commit `67611077d3ee`
-(`odoo/addons/mail/models/mail_message.py` unless stated otherwise).
+(`addons/mail/models/mail_message.py` unless stated otherwise).
 
 "Verified against source" means the listed unit tests assert the behavior
 derived from the cited source; it is not a differential claim against a running

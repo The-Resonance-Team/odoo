@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { computeState, computeStateFromDate } from '../index';
 
-// Odoo 20 source: odoo-old/addons/mail/models/mail_activity.py:187-192
-// (_compute_state) and :236-249 (_compute_state_from_date). Today is resolved
+// Odoo 20 source: odoo-old/addons/mail/models/mail_activity.py:187-191
+// (_compute_state) and :236-248 (_compute_state_from_date). Today is resolved
 // with fields.Date.context_today, i.e. the date in the assignee's timezone.
 
 describe('computeStateFromDate', () => {

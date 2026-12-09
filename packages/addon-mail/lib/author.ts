@@ -83,7 +83,8 @@ export function computeMessageAuthor(values: MessageAuthorValues): MessageAuthor
       authorId = author ? author.id : null;
     } else {
       authorId = values.currentUserPartner.id;
-      emailFrom = values.currentUserPartner.emailFormatted ?? undefined;
+      // Odoo keeps False here; only an explicit None may fall to the next branch.
+      emailFrom = values.currentUserPartner.emailFormatted;
     }
   }
   if (emailFrom === undefined && authorId) {

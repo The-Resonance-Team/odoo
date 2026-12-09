@@ -1,8 +1,8 @@
 // Pure port of mail.activity phone computes.
 // Sources:
-//   mail_activity.py:194-205  _compute_phone
-//   mail_activity.py:207-232  _get_phone_numbers_by_activity
-//   mail_activity.py:234-235  _get_phone_number_from_record
+//   mail_activity.py:194-204  _compute_phone
+//   mail_activity.py:206-229  _get_phone_numbers_by_activity
+//   mail_activity.py:231-233  _get_phone_number_from_record
 // The related record and its recipient partner are ORM lookups; the caller
 // supplies their phone values.
 
@@ -22,8 +22,8 @@ export interface PhoneInput {
 }
 
 /**
- * `_compute_phone` (mail_activity.py:194-205) over
- * `_get_phone_numbers_by_activity` (:207-232): only saved phonecall activities
+ * `_compute_phone` (mail_activity.py:194-204) over
+ * `_get_phone_numbers_by_activity` (:206-229): only saved phonecall activities
  * attached to a document get a phone, taken from the record and falling back
  * to its first recipient partner. A missing record yields no phone.
  */

@@ -1,7 +1,7 @@
 // Pure ports of mail.activity state computes.
 // Source: odoo-old/addons/mail/models/mail_activity.py
-//   _compute_state           :187-192
-//   _compute_state_from_date :236-249
+//   _compute_state           :187-191
+//   _compute_state_from_date :236-248
 
 import { type CalendarDate, daysBetween, getCalendarDateInTimeZone } from './calendar-date';
 
@@ -16,7 +16,7 @@ export interface StateFromDateInput {
 }
 
 /**
- * `_compute_state_from_date` (mail_activity.py:236-249): today, overdue or
+ * `_compute_state_from_date` (mail_activity.py:236-248): today, overdue or
  * planned by comparing the deadline with today's date in the user timezone.
  */
 export function computeStateFromDate(input: StateFromDateInput): ActivityState {
@@ -42,7 +42,7 @@ export interface StateInput {
 }
 
 /**
- * `_compute_state` (mail_activity.py:187-192): an archived activity is done;
+ * `_compute_state` (mail_activity.py:187-191): an archived activity is done;
  * an active one is judged from its deadline in the assignee's timezone.
  * Returns null where Odoo leaves the state unassigned (no deadline).
  */

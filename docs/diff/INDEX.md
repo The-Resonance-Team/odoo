@@ -33,6 +33,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [MRP explosion](mrp-explosion.md) | `mrp.bom` quantity explosion: phantom BoM (kit) expansion, UoM conversion and flattened component quantities |
 | [MRP read service](mrp-read.md) | apps/api MRP production aggregate: applied, partial and unapplied computes, stored fields and unknowns |
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
+| [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

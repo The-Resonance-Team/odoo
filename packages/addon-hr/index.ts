@@ -43,3 +43,42 @@ export {
   computeJobEmployees,
   isRecruiterEligible,
 } from './lib/hr-job';
+
+// hr.version behavior (version core slice).
+export type { CalendarDate } from './lib/calendar-date';
+
+export type {
+  CheckedVersionContractPeriod,
+  ContractDateValues,
+  InContractInput,
+  OverlappingPeriodInput,
+  VersionContractPeriod,
+  VersionDates,
+  VersionDatesCheckInput,
+  VersionDatesInput,
+  VersionPeriodState,
+  VersionPeriodStateInput,
+} from './lib/version-dates';
+export {
+  checkContractFinished,
+  checkVersionDates,
+  computeVersionDates,
+  computeVersionPeriodState,
+  isInContract,
+  isOverlappingPeriod,
+} from './lib/version-dates';
+
+export type {
+  ContractWageField,
+  ContractWageVersion,
+  NormalizedWageInput,
+} from './lib/version-wage';
+export {
+  getContractWage,
+  getContractWageField,
+  getNormalizedWage,
+  getSalaryCostsFactor,
+} from './lib/version-wage';
+
+export type { VersionCompanyValues } from './lib/version-company';
+export { computeVersionCompanyId } from './lib/version-company';

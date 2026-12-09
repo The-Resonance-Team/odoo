@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+  computeCreateDateClosed,
+  computeDateClosedUpdate,
   computeDateLastStageUpdate,
   computeDateOpen,
   computeDayClose,
   computeDayOpen,
+  computeStageChange,
 } from '../index';
 
 // Odoo 20 source: odoo-old/addons/crm/models/crm_lead.py.
@@ -112,5 +115,125 @@ describe('computeDayClose', () => {
         endDate: new Date('2026-01-01T00:00:01Z'),
       }),
     ).toBe(1);
+  });
+});
+
+describe('computeStageChange', () => {
+  test('no stage in the values means no stage work', () => {
+    expect(
+      computeStageChange({
+        currentStageIds: [1],
+        newStageId: undefined,
+        newStageIsWon: false,
+        now,
+      }),
+    ).toEqual({ stageUpdated: false, stageIsWon: false });
+  });
+
+  test('writing the same stage on every lead is not a change', () => {
+    expect(
+      computeStageChange({ currentStageIds: [1, 1], newStageId: 1, newStageIsWon: false, now }),
+    ).toEqual({ stageUpdated: false, stageIsWon: false });
+  });
+
+  test('a stage change stamps the date and clears nothing else', () => {
+    expect(
+      computeStageChange({ currentStageIds: [1, 2], newStageId: 2, newStageIsWon: false, now }),
+    ).toEqual({ stageUpdated: true, stageIsWon: false, dateLastStageUpdate: now });
+  });
+
+  test('a won stage forces active and probability 100', () => {
+    expect(
+      computeStageChange({ currentStageIds: [1], newStageId: 2, newStageIsWon: true, now }),
+    ).toEqual({
+      stageUpdated: true,
+      stageIsWon: true,
+      dateLastStageUpdate: now,
+      wonValues: { active: true, probability: 100, automatedProbability: 100 },
+    });
+  });
+
+  test('resetting the stage is a change but not a won stage', () => {
+    expect(
+      computeStageChange({ currentStageIds: [1], newStageId: null, newStageIsWon: true, now }),
+    ).toEqual({ stageUpdated: true, stageIsWon: false, dateLastStageUpdate: now });
+  });
+});
+
+describe('computeDateClosedUpdate', () => {
+  test('probability 100 closes the lead', () => {
+    expect(
+      computeDateClosedUpdate({
+        values: { probability: 100 },
+        stageUpdated: true,
+        stageIsWon: true,
+        now,
+      }),
+    ).toBe(now);
+  });
+
+  test('an archived lead closes the lead', () => {
+    expect(
+      computeDateClosedUpdate({
+        values: { active: false },
+        stageUpdated: false,
+        stageIsWon: false,
+        now,
+      }),
+    ).toBe(now);
+  });
+
+  test('a positive probability clears the closing date', () => {
+    expect(
+      computeDateClosedUpdate({
+        values: { probability: 50 },
+        stageUpdated: false,
+        stageIsWon: false,
+        now,
+      }),
+    ).toBeNull();
+  });
+
+  test('a non-won stage change clears the closing date', () => {
+    expect(
+      computeDateClosedUpdate({
+        values: {},
+        stageUpdated: true,
+        stageIsWon: false,
+        now,
+      }),
+    ).toBeNull();
+    // An explicit probability in the same write wins over the stage branch.
+    expect(
+      computeDateClosedUpdate({
+        values: { probability: 0 },
+        stageUpdated: true,
+        stageIsWon: false,
+        now,
+      }),
+    ).toBeUndefined();
+  });
+
+  test('nothing to decide leaves the date untouched', () => {
+    expect(
+      computeDateClosedUpdate({
+        values: {},
+        stageUpdated: false,
+        stageIsWon: false,
+        now,
+      }),
+    ).toBeUndefined();
+  });
+});
+
+describe('computeCreateDateClosed', () => {
+  test('a lead created in a won stage closes now', () => {
+    expect(computeCreateDateClosed({ dateClosed: null, stageIsWon: true, now })).toBe(now);
+  });
+
+  test('an existing date is kept and a pending lead stays open', () => {
+    const dateClosed = new Date('2026-01-01T00:00:00Z');
+    expect(computeCreateDateClosed({ dateClosed, stageIsWon: true, now })).toBe(dateClosed);
+    expect(computeCreateDateClosed({ dateClosed: null, stageIsWon: false, now })).toBeNull();
   });
 });

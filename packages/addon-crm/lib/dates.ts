@@ -78,3 +78,86 @@ export function computeDayClose(input: DayIntervalInput): number | null {
   }
   return absoluteWholeDays(input.createDate, input.endDate);
 }
+
+export interface StageChangeInput {
+  /** `stage_id` of every lead being written. */
+  readonly currentStageIds: readonly (number | null)[];
+  /** `vals['stage_id']`; undefined when the stage is not written. */
+  readonly newStageId: number | null | undefined;
+  /** `is_won` of the stage being written (ignored for a reset). */
+  readonly newStageIsWon: boolean;
+  readonly now: Date;
+}
+
+export interface StageWonValues {
+  readonly active: true;
+  readonly probability: 100;
+  readonly automatedProbability: 100;
+}
+
+export interface StageChangeResult {
+  readonly stageUpdated: boolean;
+  readonly stageIsWon: boolean;
+  /** `date_last_stage_update` to write when the stage changed. */
+  readonly dateLastStageUpdate?: Date;
+  /** Values Odoo forces when the new stage is won. */
+  readonly wonValues?: StageWonValues;
+}
+
+/**
+ * write's stage block (crm_lead.py:764-784): a real stage change stamps
+ * `date_last_stage_update`; a won stage also forces active and probability 100.
+ */
+export function computeStageChange(input: StageChangeInput): StageChangeResult {
+  if (input.newStageId === undefined) return { stageUpdated: false, stageIsWon: false };
+  const stageUpdated = input.currentStageIds.some((stageId) => stageId !== input.newStageId);
+  if (!stageUpdated) return { stageUpdated: false, stageIsWon: false };
+  if (!input.newStageId || !input.newStageIsWon) {
+    return { stageUpdated: true, stageIsWon: false, dateLastStageUpdate: input.now };
+  }
+  return {
+    stageUpdated: true,
+    stageIsWon: true,
+    dateLastStageUpdate: input.now,
+    wonValues: { active: true, probability: 100, automatedProbability: 100 },
+  };
+}
+
+export interface LeadWriteValues {
+  readonly probability?: number | null;
+  readonly active?: boolean | null;
+}
+
+export interface DateClosedUpdateInput {
+  readonly values: LeadWriteValues;
+  readonly stageUpdated: boolean;
+  readonly stageIsWon: boolean;
+  readonly now: Date;
+}
+
+/**
+ * write's date_closed decision (crm_lead.py:786-792). Returns the value to
+ * write: a Date, null to clear it, or undefined to leave it unchanged.
+ */
+export function computeDateClosedUpdate(input: DateClosedUpdateInput): Date | null | undefined {
+  const probability = input.values.probability ?? 0;
+  const active = input.values.active === undefined ? true : input.values.active;
+  if (probability >= 100 || !active) return input.now;
+  if (probability > 0) return null;
+  if (input.stageUpdated && !input.stageIsWon && input.values.probability === undefined) {
+    return null;
+  }
+  return undefined;
+}
+
+export interface CreateDateClosedInput {
+  readonly dateClosed: Date | null;
+  readonly stageIsWon: boolean;
+  readonly now: Date;
+}
+
+/** create's date_closed handling (crm_lead.py:735-737): a lead created won closes now. */
+export function computeCreateDateClosed(input: CreateDateClosedInput): Date | null {
+  if (!input.dateClosed && input.stageIsWon) return input.now;
+  return input.dateClosed;
+}

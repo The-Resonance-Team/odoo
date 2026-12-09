@@ -54,12 +54,25 @@ export { computeCompanyCurrency, computeCompanyId, computeUserCompanyIds } from 
 export type { StageIdInput, TeamIdInput } from './lib/team-stage';
 export { computeStageId, computeTeamId } from './lib/team-stage';
 
-export type { DateLastStageUpdateInput, DateOpenInput, DayIntervalInput } from './lib/dates';
+export type {
+  CreateDateClosedInput,
+  DateClosedUpdateInput,
+  DateLastStageUpdateInput,
+  DateOpenInput,
+  DayIntervalInput,
+  LeadWriteValues,
+  StageChangeInput,
+  StageChangeResult,
+  StageWonValues,
+} from './lib/dates';
 export {
+  computeCreateDateClosed,
+  computeDateClosedUpdate,
   computeDateLastStageUpdate,
   computeDateOpen,
   computeDayClose,
   computeDayOpen,
+  computeStageChange,
 } from './lib/dates';
 
 export type {
@@ -83,3 +96,40 @@ export {
 
 export type { EmailFromInput, PhoneInput } from './lib/contact';
 export { computeEmailFrom, computePhone } from './lib/contact';
+
+export type {
+  AutomatedProbabilityInput,
+  ProbabilityLead,
+  ProbabilityUpdate,
+  ProbabilityUpdateInput,
+  WonStatus,
+  WonStatusInput,
+} from './lib/probability';
+export {
+  computeIsAutomatedProbability,
+  computeProbabilityUpdates,
+  computeWonStatus,
+} from './lib/probability';
+
+export type {
+  NaiveBayesInput,
+  NaiveBayesResult,
+  ScoringFrequency,
+  ScoringLead,
+  ScoringValue,
+  TooltipScore,
+} from './lib/scoring';
+export { computeNaiveBayesProbabilities } from './lib/scoring';
+
+export type {
+  ProratedRevenueInput,
+  RecurringRevenueMonthlyInput,
+  RecurringRevenueMonthlyProratedInput,
+  RecurringRevenueProratedInput,
+} from './lib/revenue';
+export {
+  computeProratedRevenue,
+  computeRecurringRevenueMonthly,
+  computeRecurringRevenueMonthlyProrated,
+  computeRecurringRevenueProrated,
+} from './lib/revenue';

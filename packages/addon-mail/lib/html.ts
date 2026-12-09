@@ -110,6 +110,27 @@ const NAMED_ENTITIES: Readonly<Record<string, string>> = {
   szlig: '\u00df',
 };
 
+// Python html._invalid_codepoints (126 values): C0 controls and DEL/C1,
+// the noncharacters U+FDD0-U+FDEF, and the last two code points of every
+// plane. A numeric reference to one of them becomes the empty string.
+const INVALID_CODEPOINTS: ReadonlySet<number> = (() => {
+  const values = new Set<number>();
+  for (const [start, end] of [
+    [0x1, 0x8],
+    [0xb, 0xb],
+    [0xe, 0x1f],
+    [0x7f, 0x9f],
+    [0xfdd0, 0xfdef],
+  ] as const) {
+    for (let value = start; value <= end; value += 1) values.add(value);
+  }
+  for (let plane = 0; plane <= 0x10; plane += 1) {
+    values.add(plane * 0x10000 + 0xfffe);
+    values.add(plane * 0x10000 + 0xffff);
+  }
+  return values;
+})();
+
 // HTML5 numeric character references that map to a different code point.
 const INVALID_CHARREFS: Readonly<Record<number, string>> = {
   0x80: '\u20ac',
@@ -156,6 +177,9 @@ export function unescapeHtml(text: string): string {
     }
     if (codePoint === 0 || codePoint > 0x10ffff || (codePoint >= 0xd800 && codePoint <= 0xdfff)) {
       return '\ufffd';
+    }
+    if (INVALID_CODEPOINTS.has(codePoint)) {
+      return '';
     }
     return String.fromCodePoint(codePoint);
   });

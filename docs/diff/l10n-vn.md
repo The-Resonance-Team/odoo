@@ -59,3 +59,50 @@ Evidence: `odoo-old/addons/l10n_vn/models/res_bank.py`,
 `odoo-old/addons/account_qr_code_emv/models/res_bank.py`,
 `odoo-old/addons/account_qr_code_emv/const.py`, and the tests under
 `packages/addon-l10n-vn/tests/`.
+
+## Form 01/GTGT tax report structure
+
+`packages/addon-l10n-vn` carries the structure of Odoo 20's
+`l10n_vn/data/account_tax_report_data.xml` as generated data:
+`lib/report-bundle.json`, typed by `VN_TAX_REPORT` in `lib/report.ts`.
+`loadVnTaxReport` in `lib/report-loader.ts` writes the four row kinds
+(`AccountReport`, `AccountReportColumn`, `AccountReportLine`,
+`AccountReportExpression`) with `l10n_vn.<xmlid>` identifiers.
+
+### What is represented
+
+| XML records | Count | Rewrite representation |
+| --- | --- | --- |
+| `account.report` | 1 | `VN_TAX_REPORT` header (name en/vi, country ref, root report ref, filters, load-more limit) |
+| `account.report.column` | 4 | `columns` (name en/vi, expression label, figure type, sequence) |
+| `account.report.line` | 27 | `lines` (code, name en/vi, hierarchy level, parent, sequence, foldability) |
+| `account.report.expression` | 82 | `expressions` per line (label, engine, verbatim formula, subformula, date scope, carryover target, references) |
+
+The XML sets no sequence: the recorded values are Odoo's XML-loader
+`auto_sequence` counter (report 10, columns 20-50, lines 60-320). Foldability
+is Odoo's `_compute_foldability` result for this data. Each expression
+records its verbatim formula plus what that formula reads: 29 tax tag names
+for the `tax_tags` expressions (27 loaded by the tax bundle plus report-only
+`MHND_VAT_0` and `MHNK_VAT_0`), 20 report line codes for the
+`aggregation` expressions, and no account code prefixes (no
+`account_codes` expression).
+
+### Status
+
+| Area | Status |
+| --- | --- |
+| XML structure and formulas | **Ported**, counts pinned by `tests/report.test.ts` |
+| Database rows | **Ported**, `loadVnTaxReport`; idempotent replay and reload refusal covered by `tests/report-loader.integration.ts` |
+| Report engine (formula evaluation, rendering) | **Unknown / not built**: no engine consumes the rows, so evaluation behavior is unknown |
+| PDF/XLSX export and UI | **Not built** |
+| Odoo fields not set by the XML (active, availability, figure types, ...) | **Unknown**: left at the database default, no parity claimed |
+
+`root_report_id ref account.generic_tax_report` resolves by the Odoo xmlid
+`account.generic_tax_report`; when that report is absent the field is dropped
+with a `report_root_unresolved` warning. `country_id ref base.vn` resolves to
+`Country.code = 'VN'`. The loader does not create the two report-only tax tags.
+
+Evidence: `odoo-old/addons/l10n_vn/data/account_tax_report_data.xml` at commit
+67611077d3ee, `odoo-old/addons/account/models/account_report.py`,
+`packages/addon-l10n-vn/lib/report.ts`, `lib/report-loader.ts`,
+`tests/report.test.ts` and `tests/report-loader.integration.ts`.

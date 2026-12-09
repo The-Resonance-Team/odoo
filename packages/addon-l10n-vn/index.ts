@@ -45,3 +45,15 @@ export {
   vnRateVersionsForTax,
 } from './lib/vat-reduction';
 export type { VnRateVersionRow, VnVatReductionWindow } from './lib/vat-reduction';
+
+export { VN_TAX_REPORT } from './lib/report';
+export type {
+  VnReportColumn,
+  VnReportExpression,
+  VnReportFoldability,
+  VnReportLine,
+  VnReportReferences,
+  VnTaxReport,
+} from './lib/report';
+export { loadVnTaxReport } from './lib/report-loader';
+export type { VnReportLoadCounts, VnReportLoadResult } from './lib/report-loader';

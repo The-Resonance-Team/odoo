@@ -1,0 +1,1587 @@
+{
+  "xmlid": "form_01_gtgt_report",
+  "name": {
+    "en_US": "Form 01/GTGT",
+    "vi_VN": "Tờ khai thuế GTGT khấu trừ 01/GTGT"
+  },
+  "countryRef": "base.vn",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "searchBar": false,
+  "loadMoreLimit": 80,
+  "defaultOpeningDateFilter": "this_month",
+  "filterDateRange": true,
+  "filterUnfoldAll": false,
+  "filterGrowthComparison": false,
+  "filterPeriodComparison": false,
+  "filterJournals": false,
+  "filterPartner": false,
+  "filterShowDraft": true,
+  "filterUnreconciled": true,
+  "filterMultiCompany": "selector",
+  "columns": [
+    {
+      "xmlid": "purchase_tax_report_invoice_number",
+      "sequence": 20,
+      "name": {
+        "en_US": "Code",
+        "vi_VN": "Mã"
+      },
+      "expressionLabel": "code_1",
+      "figureType": "string"
+    },
+    {
+      "xmlid": "purchase_tax_report_invoice_date",
+      "sequence": 30,
+      "name": {
+        "en_US": "Untaxed Amount",
+        "vi_VN": "Giá trị chưa thuế"
+      },
+      "expressionLabel": "amount_untaxed",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "purchase_tax_report_partner_id",
+      "sequence": 40,
+      "name": {
+        "en_US": "Code",
+        "vi_VN": "Mã"
+      },
+      "expressionLabel": "code_2",
+      "figureType": "string"
+    },
+    {
+      "xmlid": "purchase_tax_report_tax_id",
+      "sequence": 50,
+      "name": {
+        "en_US": "VAT Amount",
+        "vi_VN": "Thuế GTGT"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "form_01_gtgt_report_A",
+      "code": "21",
+      "name": {
+        "en_US": "A. No transactions occurred within the period (marked \"X\")",
+        "vi_VN": "A. Không phát sinh hoạt động mua, bán trong kỳ (đánh dấu \"X\")"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_A_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[21]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_B",
+      "code": "22",
+      "name": {
+        "en_US": "B. Deductible VAT carried forward from the previous period",
+        "vi_VN": "B. Thuế giá trị gia tăng còn được khấu trừ kỳ trước chuyển sang"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 70,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_B_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[22]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_B_applied_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_B_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "22._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["22"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C",
+      "code": "C",
+      "name": {
+        "en_US": "C. VAT declaration payable to the State's budget",
+        "vi_VN": "C. Kê khai thuế giá trị gia tăng phải nộp ngân sách nhà nước"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_I",
+      "code": "C_I",
+      "name": {
+        "en_US": "I. Purchased Goods and Services during the period",
+        "vi_VN": "I. Hàng hóa, dịch vụ mua vào trong kỳ"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "form_01_gtgt_report_C",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_I_1",
+      "code": "2324",
+      "name": {
+        "en_US": "1. Untaxed amount and VAT amount of purchased Goods and Services",
+        "vi_VN": "1. Giá trị và thuế giá trị gia tăng của hàng hóa, dịch vụ mua vào"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_I",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[23]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "aggregation",
+          "formula": "2324.amount_untaxed_0 + 2324.amount_untaxed_5 + 2324.amount_untaxed_8 + 2324.amount_untaxed_10 + 2324.amount_untaxed_exempt + 2324.amount_untaxed_import_exempt + 23a24a.amount_untaxed",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["2324", "23a24a"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed_exempt",
+          "label": "amount_untaxed_exempt",
+          "engine": "tax_tags",
+          "formula": "MHND_NET_MT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_NET_MT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed_0",
+          "label": "amount_untaxed_0",
+          "engine": "tax_tags",
+          "formula": "MHND_NET_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_NET_0"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed_5",
+          "label": "amount_untaxed_5",
+          "engine": "tax_tags",
+          "formula": "MHND_NET_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_NET_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed_8",
+          "label": "amount_untaxed_8",
+          "engine": "tax_tags",
+          "formula": "MHND_NET_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_NET_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed_10",
+          "label": "amount_untaxed_10",
+          "engine": "tax_tags",
+          "formula": "MHND_NET_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_NET_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_amount_untaxed_import_exempt",
+          "label": "amount_untaxed_import_exempt",
+          "engine": "tax_tags",
+          "formula": "MHNK_NET_MT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_NET_MT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[24]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "2324.balance_0 + 2324.balance_5 + 2324.balance_8 + 2324.balance_10 + 2324.balance_nondeductible + 23a24a.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["2324", "23a24a"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_balance_0",
+          "label": "balance_0",
+          "engine": "tax_tags",
+          "formula": "MHND_VAT_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_VAT_0"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_balance_5",
+          "label": "balance_5",
+          "engine": "tax_tags",
+          "formula": "MHND_VAT_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_VAT_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_balance_8",
+          "label": "balance_8",
+          "engine": "tax_tags",
+          "formula": "MHND_VAT_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_VAT_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_balance_10",
+          "label": "balance_10",
+          "engine": "tax_tags",
+          "formula": "MHND_VAT_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHND_VAT_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_1_balance_nondeductible",
+          "label": "balance_nondeductible",
+          "engine": "tax_tags",
+          "formula": "VAT_KKT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT_KKT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_I_a",
+      "code": "23a24a",
+      "name": {
+        "en_US": "Including: imported Goods and Services",
+        "vi_VN": "Trong đó: hàng hóa, dịch vụ nhập khẩu"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "form_01_gtgt_report_C_I_1",
+      "sequence": 110,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[23a]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "aggregation",
+          "formula": "23a24a.amount_untaxed_0 + 23a24a.amount_untaxed_5 + 23a24a.amount_untaxed_8 + 23a24a.amount_untaxed_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["23a24a"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_amount_untaxed_0",
+          "label": "amount_untaxed_0",
+          "engine": "tax_tags",
+          "formula": "MHNK_NET_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_NET_0"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_amount_untaxed_5",
+          "label": "amount_untaxed_5",
+          "engine": "tax_tags",
+          "formula": "MHNK_NET_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_NET_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_amount_untaxed_8",
+          "label": "amount_untaxed_8",
+          "engine": "tax_tags",
+          "formula": "MHNK_NET_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_NET_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_amount_untaxed_10",
+          "label": "amount_untaxed_10",
+          "engine": "tax_tags",
+          "formula": "MHNK_NET_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_NET_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[24a]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "23a24a.balance_0 + 23a24a.balance_5 + 23a24a.balance_8 + 23a24a.balance_10 + 23a24a.balance_nondeductible_import",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["23a24a"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_balance_0",
+          "label": "balance_0",
+          "engine": "tax_tags",
+          "formula": "MHNK_VAT_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_VAT_0"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_balance_5",
+          "label": "balance_5",
+          "engine": "tax_tags",
+          "formula": "MHNK_VAT_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_VAT_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_balance_8",
+          "label": "balance_8",
+          "engine": "tax_tags",
+          "formula": "MHNK_VAT_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_VAT_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_balance_10",
+          "label": "balance_10",
+          "engine": "tax_tags",
+          "formula": "MHNK_VAT_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["MHNK_VAT_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_a_balance_nondeductible_import",
+          "label": "balance_nondeductible_import",
+          "engine": "tax_tags",
+          "formula": "VAT_NK_KKT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT_NK_KKT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_I_2",
+      "code": "25",
+      "name": {
+        "en_US": "2. VAT amount of goods and services subject to be deductible this period",
+        "vi_VN": "2. Thuế giá trị gia tăng của hàng hóa, dịch vụ mua vào được khấu trừ kỳ này"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_I",
+      "sequence": 120,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_I_2_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[25]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_I_2_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "2324.balance - 2324.balance_nondeductible - 23a24a.balance_nondeductible_import",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["2324", "23a24a"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II",
+      "code": "C_II",
+      "name": {
+        "en_US": "II. Sold Goods and Services during the period",
+        "vi_VN": "II. Hàng hóa, dịch vụ bán ra trong kỳ"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "form_01_gtgt_report_C",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II_1",
+      "code": "26",
+      "name": {
+        "en_US": "1. Sold Goods and Services not subjected to VAT",
+        "vi_VN": "1. Hàng hoá, dịch vụ bán ra không chịu thuế giá trị gia tăng"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_II",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_II_1_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[26]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_1_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "tax_tags",
+          "formula": "-BH_NET_MT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_NET_MT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II_2",
+      "code": "2728",
+      "name": {
+        "en_US": "2. Sold Goods and Services subjected to VAT ([27]=[29]+[30]+[32]+[32a]; [28]=[31]+[33])",
+        "vi_VN": "2. Hàng hóa, dịch vụ bán ra chịu thuế giá trị gia tăng ([27]=[29]+[30]+[32]+[32a]; [28]=[31]+[33])"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_II",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_II_2_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[27]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_2_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "aggregation",
+          "formula": "29.amount_untaxed + 3031.amount_untaxed + 3233.amount_untaxed + 32a.amount_untaxed",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["29", "3031", "3233", "32a"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_2_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[28]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_2_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "3031.balance + 3233.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["3031", "3233"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II_a",
+      "code": "29",
+      "name": {
+        "en_US": "a. Sold Goods and Services subjected to 0% VAT",
+        "vi_VN": "a. Hàng hóa, dịch vụ bán ra chịu thuế suất 0%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "form_01_gtgt_report_C_II_2",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_II_a_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[29]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_a_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "tax_tags",
+          "formula": "-BH_NET_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_NET_0"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II_b",
+      "code": "3031",
+      "name": {
+        "en_US": "b. Sold Goods and Services subjected to 5% VAT",
+        "vi_VN": "b. Hàng hóa, dịch vụ bán ra chịu thuế suất 5%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "form_01_gtgt_report_C_II_2",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_II_b_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[30]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_b_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "tax_tags",
+          "formula": "-BH_NET_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_NET_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_b_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[31]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_b_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BH_VAT_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_VAT_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II_c",
+      "code": "3233",
+      "name": {
+        "en_US": "c. Sold Goods and Services subjected to 10% VAT",
+        "vi_VN": "c. Hàng hóa, dịch vụ bán ra chịu thuế suất 10%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "form_01_gtgt_report_C_II_2",
+      "sequence": 180,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[32]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "aggregation",
+          "formula": "3233.amount_untaxed_8 + 3233.amount_untaxed_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["3233"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_amount_untaxed_8",
+          "label": "amount_untaxed_8",
+          "engine": "tax_tags",
+          "formula": "-BH_NET_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_NET_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_amount_untaxed_10",
+          "label": "amount_untaxed_10",
+          "engine": "tax_tags",
+          "formula": "-BH_NET_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_NET_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[33]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "3233.balance_8 + 3233.balance_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["3233"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_balance_8",
+          "label": "balance_8",
+          "engine": "tax_tags",
+          "formula": "-BH_VAT_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_VAT_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_c_balance_10",
+          "label": "balance_10",
+          "engine": "tax_tags",
+          "formula": "-BH_VAT_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_VAT_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_II_d",
+      "code": "32a",
+      "name": {
+        "en_US": "d. Sold Goods and Services not required to declaird and pay VAT",
+        "vi_VN": "d. Hàng hóa, dịch vụ bán ra không tính thuế"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "form_01_gtgt_report_C_II_2",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_II_d_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[32a]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_II_d_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "tax_tags",
+          "formula": "-BH_KKKTT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BH_KKKTT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_3",
+      "code": "3435",
+      "name": {
+        "en_US": "3. Total revenue and VAT amount on sold Goods and Services ([34]=[26]+[27]; [35]=[28])",
+        "vi_VN": "3. Tổng doanh thu và thuế giá trị gia tăng của hàng hóa, dịch vụ bán ra ([34]=[26]+[27]; [35]=[28])"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_II",
+      "sequence": 200,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_3_code_1",
+          "label": "code_1",
+          "engine": "text",
+          "formula": "[34]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_3_amount_untaxed",
+          "label": "amount_untaxed",
+          "engine": "aggregation",
+          "formula": "26.amount_untaxed + 2728.amount_untaxed",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["26", "2728"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_3_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[35]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_3_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "2728.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["2728"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_III",
+      "code": "36",
+      "name": {
+        "en_US": "III. VAT amount incurred in the period ([36]=[35]-[25])",
+        "vi_VN": "III. Thuế giá trị gia tăng phát sinh trong kỳ ([36]=[35]-[25])"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "form_01_gtgt_report_C",
+      "sequence": 210,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_III_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[36]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_III_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "3435.balance - 25.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["3435", "25"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_IV",
+      "code": "C_IV",
+      "name": {
+        "en_US": "IV. Increase and Decrease Adjustment of deductible VAT amount in the previous period",
+        "vi_VN": "IV. Điều chỉnh tăng, giảm thuế giá trị gia tăng còn được khấu trừ của các kỳ trước"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "form_01_gtgt_report_C",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_IV_1",
+      "code": "37",
+      "name": {
+        "en_US": "1. Decrease Adjustment",
+        "vi_VN": "1. Điều chỉnh giảm"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_IV",
+      "sequence": 230,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_IV_1_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[37]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_IV_1_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=0",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_IV_2",
+      "code": "38",
+      "name": {
+        "en_US": "2. Increase Adjustment",
+        "vi_VN": "2. Điều chỉnh tăng"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_IV",
+      "sequence": 240,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_IV_2_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[38]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_IV_2_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=0",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_V",
+      "code": "39a",
+      "name": {
+        "en_US": "V. Handover of deductible VAT amount in the period",
+        "vi_VN": "V. Thuế giá trị gia tăng nhận bàn giao được khấu trừ trong kỳ"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "form_01_gtgt_report_C",
+      "sequence": 250,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_V_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[39a]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_V_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=0",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI",
+      "code": "C_VI",
+      "name": {
+        "en_US": "VI. Determination of deductible VAT responsibility in the period",
+        "vi_VN": "VI. Xác định nghĩa vụ thuế giá trị gia tăng phải nộp trong kỳ"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "form_01_gtgt_report_C",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI_1",
+      "code": "40a",
+      "name": {
+        "en_US": "1. Payable VAT amount of manufacturing and business activities in the period {[40a] = ([36]-[22]+[37]-[38]-[39a]) ≥ 0}",
+        "vi_VN": "1. Thuế giá trị gia tăng phải nộp của hoạt động sản xuất kinh doanh trong kỳ {[40a] = ([36]-[22]+[37]-[38]-[39a]) ≥ 0}"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_VI",
+      "sequence": 270,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_1_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[40a]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_1_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "36.balance - 22.balance + 37.balance - 38.balance - 39a.balance",
+          "subformula": "if_above(CUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["36", "22", "37", "38", "39a"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI_2",
+      "code": "40b",
+      "name": {
+        "en_US": "2. Input VAT of investment projects compensated with payable VAT of manufacturing and business activities in the same period ([40b] ≤ [40a])",
+        "vi_VN": "2. Thuế giá trị gia tăng mua vào của dự án đầu tư được bù trừ với thuế GTGT còn phải nộp của hoạt động sản xuất kinh doanh cùng kỳ tính thuế ([40b] ≤ [40a])"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_VI",
+      "sequence": 280,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_2_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[40b]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_2_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=0",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI_3",
+      "code": "40",
+      "name": {
+        "en_US": "3. Payable VAT amount in the period ([40]=[40a] - [40b])",
+        "vi_VN": "3. Thuế giá trị gia tăng còn phải nộp trong kỳ ([40]=[40a] - [40b])"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_VI",
+      "sequence": 290,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_3_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[40]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_3_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "40a.balance - 40b.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["40a", "40b"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI_4",
+      "code": "41",
+      "name": {
+        "en_US": "4. Remaining VAT amount not deductible in the period {[40a] = ([36]-[22]+[37]-[38]-[39a]) ≤ 0}",
+        "vi_VN": "4. Thuế giá trị gia tăng chưa khấu trừ hết kỳ này {[40a] = ([36]-[22]+[37]-[38]-[39a]) ≤ 0}"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_VI",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[41]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4_balance_sub",
+          "label": "balance_sub",
+          "engine": "aggregation",
+          "formula": "36.balance - 22.balance + 37.balance - 38.balance - 39a.balance",
+          "subformula": "if_below(CUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["36", "22", "37", "38", "39a"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "- 41.balance_sub",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["41"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI_4-1",
+      "code": "42",
+      "name": {
+        "en_US": "4.1. VAT amount requested for refund ([42] ≤ [41])",
+        "vi_VN": "4.1 Thuế giá trị gia tăng đề nghị hoàn ([42] ≤ [41])"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_VI_4",
+      "sequence": 310,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4-1_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[42]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4-1_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=0",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "form_01_gtgt_report_C_VI_4-2",
+      "code": "43",
+      "name": {
+        "en_US": "4.2. Deductible VAT amount bring forward to the next period ([43]=[41]-[42])",
+        "vi_VN": "4.2. Thuế giá trị gia tăng còn được khấu trừ chuyển kỳ sau ([43]=[41]-[42])"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "form_01_gtgt_report_C_VI_4",
+      "sequence": 320,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4-2_code_2",
+          "label": "code_2",
+          "engine": "text",
+          "formula": "[43]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4-2_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "41.balance - 42.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["41", "42"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "form_01_gtgt_report_C_VI_4-2_carryover_balance",
+          "label": "_carryover_balance",
+          "engine": "aggregation",
+          "formula": "43.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "22._applied_carryover_balance",
+          "references": {
+            "tags": [],
+            "lineCodes": ["43"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

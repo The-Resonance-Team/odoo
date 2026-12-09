@@ -47,3 +47,32 @@ export const emptyCounts = (): MutableCounts => ({
   rateVersions: 0,
   identifiers: 0,
 });
+
+export interface VnReportLoadCounts {
+  readonly reports: number;
+  readonly columns: number;
+  readonly lines: number;
+  readonly expressions: number;
+  readonly identifiers: number;
+}
+
+export type MutableReportCounts = { -readonly [K in keyof VnReportLoadCounts]: number };
+
+export interface VnReportLoadResult {
+  readonly created: VnReportLoadCounts;
+  readonly existing: VnReportLoadCounts;
+  readonly warnings: readonly string[];
+}
+
+export interface VnReportLoadState {
+  readonly created: MutableReportCounts;
+  readonly existing: MutableReportCounts;
+}
+
+export const emptyReportCounts = (): MutableReportCounts => ({
+  reports: 0,
+  columns: 0,
+  lines: 0,
+  expressions: 0,
+  identifiers: 0,
+});

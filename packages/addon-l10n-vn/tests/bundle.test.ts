@@ -5,7 +5,9 @@ import {
   VN_TAG_NAMES,
   VN_TAX_GROUPS,
   VN_TAXES,
+  VN_VAT_REDUCTION_WINDOWS,
   VnLoadError,
+  vnRateVersionsForTax,
   vnTaxAccountClosure,
 } from '@odoo/addon-l10n-vn';
 
@@ -23,15 +25,40 @@ describe('VN bundle fidelity (pinned odoo-old 67611077d3ee)', () => {
     expect([...distinct].sort()).toEqual([...VN_TAG_NAMES].sort());
   });
 
-  test('8% and 10% stay separate tax records with no invented dates', () => {
+  test('8% and 10% stay separate tax records; only the 8% family carries the windows', () => {
     const sale8 = VN_TAXES.find((t) => t.xmlid === 'tax_sale_vat8');
     const sale10 = VN_TAXES.find((t) => t.xmlid === 'tax_sale_vat10');
     expect(sale8?.amount).toBe('8.0');
     expect(sale10?.amount).toBe('10.0');
     expect(sale8).not.toBe(sale10);
+    const eightPercent = VN_TAXES.filter((t) => t.amount !== null && Number(t.amount) === 8);
+    expect(eightPercent.map((t) => t.xmlid).sort()).toEqual([
+      'tax_purchase_import_8',
+      'tax_purchase_import_component_nondeductible_8',
+      'tax_purchase_nondeductible8',
+      'tax_purchase_vat8',
+      'tax_sale_vat8',
+    ]);
     for (const tax of VN_TAXES) {
-      expect(tax).not.toHaveProperty('effectiveFrom');
-      expect(tax).not.toHaveProperty('effectiveTo');
+      const versions = vnRateVersionsForTax(tax);
+      if (eightPercent.includes(tax)) {
+        expect(versions).toHaveLength(6);
+        expect(versions.map((v) => [v.effectiveFrom, v.effectiveTo])).toEqual(
+          VN_VAT_REDUCTION_WINDOWS.map((w) => [w.effectiveFrom, w.effectiveTo]),
+        );
+        expect(versions.every((v) => Number(v.amount) === 8 && v.amountType === 'percent')).toBe(
+          true,
+        );
+      } else {
+        expect(versions).toEqual([
+          {
+            amountType: tax.amountType,
+            amount: tax.amount ?? '0',
+            effectiveFrom: null,
+            effectiveTo: null,
+          },
+        ]);
+      }
     }
   });
 

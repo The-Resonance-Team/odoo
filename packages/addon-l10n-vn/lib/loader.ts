@@ -25,8 +25,10 @@
  *   unlink + recreate. Reload rename/recreate (chart_template.py:
  *   405-427, :491-495) is NOT implemented: changed existing state
  *   throws unsupported_reload_state instead of silently adopting.
- * - One unbounded rate version per tax (ADR 0011). VN 8% and 10% stay
- *   separate tax records; no dates or legal text are invented.
+ * - One unbounded rate version per tax (ADR 0011), except the VN 8% family,
+ *   which carries the six documented Vietnam VAT reduction windows from
+ *   lib/vat-reduction.ts (legal text in VAT-REDUCTION.md). VN 8% and 10%
+ *   stay separate tax records as in Odoo.
  * - Company defaults mirror template_vn.py:15-46; deferred_* fields
  *   have no definition in the pinned tree and are skipped with a
  *   warning; tax active is never toggled (company.py:499-501);

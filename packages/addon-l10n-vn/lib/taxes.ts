@@ -1,5 +1,6 @@
 import { VN_TAXES } from './bundle';
 import { unsupportedReload, VnLoadError } from './errors';
+import { utcDay, vnRateVersionsForTax } from './vat-reduction';
 import { createRepartitionLines } from './repartition';
 import { createIdentifier, decEqual, jsonText, resolveXmlid, textEqual, textOf } from './resolve';
 import { expectedVnGroupId } from './tags-groups';
@@ -11,8 +12,10 @@ import { verifyExistingTaxChildren } from './verify';
  * delay() outcome). Identity is the company xmlid; a descriptive twin
  * without one is unsupported_reload_state (never silent adoption).
  * Group taxes get amount 0.0 (account_tax.py:117 default); sequence
- * defaults to 1 (:115). Exactly one unbounded rate version per fresh
- * tax (ADR 0011); VN 8% and 10% stay separate records.
+ * defaults to 1 (:115). Rate versions (ADR 0011): one unbounded version
+ * for every tax except the 8% family, which carries the six dated Vietnam
+ * VAT reduction windows in lib/vat-reduction.ts (legal text in
+ * VAT-REDUCTION.md). VN 8% and 10% stay separate tax records as in Odoo.
  */
 export async function resolveVnTaxes(
   ctx: VnLoadCtx,
@@ -85,16 +88,17 @@ export async function resolveVnTaxes(
     await createIdentifier(ctx.tx, ctx.created, ctx.rootNs, tax.xmlid, 'account.tax', row.id);
     taxIdByXmlid.set(tax.xmlid, row.id);
     ctx.created.taxes += 1;
-    await ctx.tx.accountTaxRateVersion.create({
-      data: {
+    const versions = vnRateVersionsForTax(tax);
+    await ctx.tx.accountTaxRateVersion.createMany({
+      data: versions.map((version) => ({
         taxId: row.id,
-        amountType: tax.amountType,
-        amount: amountText,
-        effectiveFrom: null,
-        effectiveTo: null,
-      },
+        amountType: version.amountType,
+        amount: version.amount,
+        effectiveFrom: version.effectiveFrom === null ? null : utcDay(version.effectiveFrom),
+        effectiveTo: version.effectiveTo === null ? null : utcDay(version.effectiveTo),
+      })),
     });
-    ctx.created.rateVersions += 1;
+    ctx.created.rateVersions += versions.length;
     await createRepartitionLines(ctx, tax, row.id, maps);
   }, Promise.resolve());
   return taxIdByXmlid;

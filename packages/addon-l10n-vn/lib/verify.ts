@@ -2,11 +2,13 @@ import type { VnTaxBundleRow } from './bundle';
 import { unsupportedReload, VnLoadError } from './errors';
 import { decEqual } from './resolve';
 import type { VnLoadCtx } from './types';
+import { dayText, utcDay, vnRateVersionsForTax, type VnRateVersionRow } from './vat-reduction';
 
 /**
- * Existing-tax child verification for identical replay: exactly one
- * unbounded rate version (zero versions are repaired to one, ADR 0011
- * backfill semantics), and repartition lines equal to the bundle in
+ * Existing-tax child verification for identical replay: the rate versions
+ * the bundle defines (one unbounded version, or the six dated Vietnam 8%
+ * VAT windows; zero versions are repaired to that set, ADR 0011 backfill
+ * semantics), and repartition lines equal to the bundle in
  * (sequence, id) order. Any drift is unsupported_reload_state — Odoo
  * reload would rename/recreate instead (chart_template.py:405-427),
  * which this slice explicitly does not do.
@@ -21,33 +23,34 @@ export async function verifyExistingTaxChildren(
     readonly accountTypeByXmlid: ReadonlyMap<string, string>;
   },
 ): Promise<void> {
+  const expectedVersions = vnRateVersionsForTax(tax);
   const versions = await ctx.tx.accountTaxRateVersion.findMany({
     where: { taxId },
     orderBy: [{ id: 'asc' }],
   });
   if (versions.length === 0) {
-    await ctx.tx.accountTaxRateVersion.create({
-      data: {
+    await ctx.tx.accountTaxRateVersion.createMany({
+      data: expectedVersions.map((version) => ({
         taxId,
-        amountType: tax.amountType,
-        amount: tax.amount ?? '0',
-        effectiveFrom: null,
-        effectiveTo: null,
-      },
+        amountType: version.amountType,
+        amount: version.amount,
+        effectiveFrom: version.effectiveFrom === null ? null : utcDay(version.effectiveFrom),
+        effectiveTo: version.effectiveTo === null ? null : utcDay(version.effectiveTo),
+      })),
     });
-    ctx.created.rateVersions += 1;
+    ctx.created.rateVersions += expectedVersions.length;
   } else {
-    const v = versions[0]!;
-    if (
-      versions.length !== 1 ||
-      v.amountType !== tax.amountType ||
-      !decEqual(v.amount, tax.amount ?? '0') ||
-      v.effectiveFrom !== null ||
-      v.effectiveTo !== null
-    ) {
+    const stored = [...versions].sort((a, b) => storedKey(a).localeCompare(storedKey(b)));
+    const expected = [...expectedVersions].sort((a, b) =>
+      expectedKey(a).localeCompare(expectedKey(b)),
+    );
+    const equal =
+      stored.length === expected.length &&
+      stored.every((version, index) => sameVersion(version, expected[index]!));
+    if (!equal) {
       throw unsupportedReload(`tax ${tax.xmlid} rate versions differ from bundle`);
     }
-    ctx.existing.rateVersions += 1;
+    ctx.existing.rateVersions += versions.length;
   }
 
   const lines = await ctx.tx.accountTaxRepartitionLine.findMany({
@@ -109,4 +112,30 @@ export async function verifyExistingTaxChildren(
     }
   }
   ctx.existing.repartitionLines += lines.length;
+}
+
+function storedKey(version: { effectiveFrom: Date | null; effectiveTo: Date | null }): string {
+  return `${version.effectiveFrom === null ? '' : dayText(version.effectiveFrom)}|${version.effectiveTo === null ? '' : dayText(version.effectiveTo)}`;
+}
+
+function expectedKey(version: VnRateVersionRow): string {
+  return `${version.effectiveFrom ?? ''}|${version.effectiveTo ?? ''}`;
+}
+
+function sameVersion(
+  stored: {
+    amountType: string;
+    amount: unknown;
+    effectiveFrom: Date | null;
+    effectiveTo: Date | null;
+  },
+  expected: VnRateVersionRow,
+): boolean {
+  return (
+    stored.amountType === expected.amountType &&
+    decEqual(stored.amount, expected.amount) &&
+    (stored.effectiveFrom === null ? null : dayText(stored.effectiveFrom)) ===
+      expected.effectiveFrom &&
+    (stored.effectiveTo === null ? null : dayText(stored.effectiveTo)) === expected.effectiveTo
+  );
 }

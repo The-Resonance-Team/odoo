@@ -149,14 +149,14 @@ with their tables and their columns on other tables (505 report rows). `sale`, `
 
 Addons at tier 10 and above that own no table are deferred with them: `crm_iap_enrich`, `mrp_delivery`, `mrp_repair`, `mrp_subcontracting_dropshipping`, `pos_account_tax_python`, `pos_bancontact_pay`, `pos_cashdro`, `pos_cashmatic`, `pos_discount`, `pos_dpopay`, `pos_edi_ubl`, `pos_glory_cash`, `pos_imin`, `pos_mercado_pago`, `pos_mrp`, `pos_partner_autocomplete`, `pos_pine_labs`, `pos_qfpay`, `pos_razorpay`, `pos_repair`, `pos_restaurant_loyalty`, `pos_sale`, `pos_sale_delivery`, `pos_sale_loyalty`, `pos_sale_margin`, `pos_sale_stock`, `pos_sms`, `pos_sumup`, `pos_viva_com`, `pos_worldline`, `purchase_alternative_sale`, `purchase_repair`, `sale_crm`, `sale_gelato`, `sale_gelato_stock`, `sale_loyalty_delivery`, `sale_margin`, `sale_mrp`, `sale_mrp_margin`, `sale_product_matrix`, `sale_purchase`, `sale_purchase_stock`, `sale_service`, `sale_sms`, `sale_stock_margin`, `sale_stock_product_expiry`, `spreadsheet_dashboard_sale`, `stock_dropshipping`.
 
-### Tax-blocked: join table (1), FK-dependent join table (1) and columns (3)
+### Tax-linked items, now stored (2 join tables and 3 columns)
 
-The tax-configuration rule text was not found, so the rule is not guessed.
+The tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`) superseded the earlier omission:
 
-- `account_fiscal_position_pos_config_rel` (`point_of_sale`): join of the blocked fiscal position configuration, inferred.
-- `account_tax_pos_order_line_rel` (`point_of_sale`): its foreign key would point at the blocked `account_tax`.
-- `pos_config.default_fiscal_position_id`, `pos_order.fiscal_position_id`, `pos_preset.fiscal_position_id`: point at the
-  blocked `account_fiscal_position`.
+- `account_fiscal_position_pos_config_rel` (`point_of_sale`): stored as `PosConfigFiscalPosition`.
+- `account_tax_pos_order_line_rel` (`point_of_sale`): stored as `PosOrderLineTax`.
+- `pos_config.default_fiscal_position_id`, `pos_order.fiscal_position_id`, `pos_preset.fiscal_position_id`: stored,
+  `ON DELETE SET NULL`.
 
 ### Other columns not ported or stored under another name
 

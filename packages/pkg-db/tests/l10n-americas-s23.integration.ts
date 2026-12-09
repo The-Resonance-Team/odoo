@@ -70,7 +70,7 @@ test('core tables gain no l10n column and nothing points at a tax table (Q6)', a
       [names.flatMap((name) => [name, `"${name}"`])],
     );
     expect(links.rows).toEqual([]);
-    // the two tax-linked tables and every column an addon adds to the blocked tax tables stay out
+    // the two tax-linked tables exist; no l10n_* column sits on the Odoo-named tax tables themselves
     const skipped = await client.query(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = current_schema()

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { seedBase } from './kernel-platform-helpers';
 import { inRolledBackTransaction, sqlState } from './modern-test-helpers';
 
-// Slice S10 (localization): tier 9 and lower addons only. Tier 10 and above, and the tax-blocked tables, are absent.
+// Slice S10 (localization): tier 9 and lower addons only. Tier 10 and above arrive with later slices.
 type Entry = { prismaModel: string; sourceMap: string; sidecarOf?: string; columns: string[] };
 const nameMap = JSON.parse(
   readFileSync(new URL('../docs/odoo-name-map.json', import.meta.url), 'utf8'),
@@ -12,12 +12,9 @@ const s10 = Object.values(nameMap.models).filter(
   (entry) => entry.sourceMap === 'schema-localization-map.md',
 );
 
-const absentTables = [
-  'AccountPaymentWithholdingLine', // tax-blocked (foreign keys to account_tax)
-  'L10nArPartnerTax', // tax-blocked and tier 11
-  'L10nInEwaybill', // tier 11
-  'L10nLatamDocumentType', // tier 10
-];
+// The tables this slice once left out were ported later: account_payment_withholding_line by the
+// tax-schema follow-up, and l10n_ar_partner_tax, l10n_in_ewaybill and l10n_latam_document_type by
+// their own families.
 // Core stays clean: no country column on Company or Partner, they live in sidecars.
 const coreColumns = [
   'ape',
@@ -56,14 +53,8 @@ test('slice S10 tables exist with the mapped columns and no naive timestamp', as
   });
 });
 
-test('deferred and tax-blocked tables are not created, core tables stay clean', async () => {
+test('core tables stay clean: no country column on Company or Partner', async () => {
   await inRolledBackTransaction(async (client) => {
-    const tables = await client.query(
-      `SELECT table_name FROM information_schema.tables
-       WHERE table_schema = current_schema() AND table_name = ANY($1)`,
-      [absentTables],
-    );
-    expect(tables.rows).toEqual([]);
     const core = await client.query(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = current_schema() AND table_name IN ('Company', 'Partner')

@@ -200,14 +200,14 @@ or timesheet-sale storage yet.
 
 Addons at tier 10 and above that own no table are deferred with them: `crm_sale_project`, `gamification_sale_crm`, `hr_calendar_google`, `hr_holidays_attendance`, `hr_presence`, `hr_recruitment_sms`, `hr_timesheet_attendance`, `pos_hr_restaurant`, `project_hr_expense`, `project_hr_skills`, `project_mrp`, `project_mrp_account`, `project_mrp_sale`, `project_mrp_stock_landed_costs`, `project_purchase`, `project_purchase_stock`, `project_sale_expense`, `project_stock_account`, `project_stock_landed_costs`, `project_timesheet_holidays`, `sale_expense`, `sale_expense_margin`, `sale_project`, `sale_project_margin`, `sale_project_stock`, `sale_project_stock_account`, `sale_purchase_project`, `sale_timesheet_margin`, `spreadsheet_dashboard_hr_expense`, `spreadsheet_dashboard_hr_timesheet`, `spreadsheet_dashboard_pos_hr`, `spreadsheet_dashboard_pos_restaurant`, `spreadsheet_dashboard_sale_timesheet`.
 
-### Tax-blocked: FK-dependent join table (1)
+### Tax-linked join table, now stored (1)
 
-The tax-configuration rule text was not found, so the rule is not guessed. No S7 table is blocked. One join table is
-skipped because its foreign key would point at the blocked `account_tax`:
+One join table was once skipped because its foreign key points at `account_tax`; the tax-schema follow-up
+(`t15_website_event_booth_sale_exhibitor__account_tax*`) stores it:
 
-- `expense_tax` (`hr_expense`).
+- `expense_tax` (`hr_expense`), as `HrExpenseTax`.
 
-No S7 column points at a blocked table.
+No S7 column points at a tax table.
 
 ### Listed by the report, absent from the live capture (2)
 

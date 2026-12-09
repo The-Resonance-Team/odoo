@@ -71,6 +71,98 @@ test('the previously missing tax tables exist with identity ids and timestamptz'
   });
 });
 
+test('the remaining tax-dependent tables and columns are stored', async () => {
+  await inRolledBackTransaction(async (client) => {
+    // The five tables of the second tax slice. The fifteen of the first slice are in the test above.
+    const remainingTables = [
+      'account_fiscal_position_pos_config_rel',
+      'account_tax_purchase_order_line_rel',
+      'account_tax_pos_order_line_rel',
+      'expense_tax',
+      'account_payment_withholding_line',
+    ];
+    const foundTables = (
+      await client.query<{ table_name: string }>(
+        `SELECT table_name FROM information_schema.tables
+         WHERE table_schema = current_schema() AND table_name = ANY($1)`,
+        [remainingTables],
+      )
+    ).rows.map((row) => row.table_name);
+    expect(foundTables.sort()).toEqual([...remainingTables].sort());
+
+    // Owner foreign keys of the second slice, plus the privilege key the first slice already stored.
+    const ownerColumns = [
+      ['PurchaseOrder', 'fiscal_position_id'],
+      ['PosConfig', 'default_fiscal_position_id'],
+      ['PosOrder', 'fiscal_position_id'],
+      ['PosPreset', 'fiscal_position_id'],
+      ['account_payment_withholding_line', 'analytic_distribution'],
+      ['l10n_ph_discount_privilege', 'fiscal_position_id'],
+    ];
+    const owners = (
+      await client.query<{ table_name: string; column_name: string }>(
+        `SELECT table_name, column_name FROM information_schema.columns
+         WHERE table_schema = current_schema()
+           AND (table_name, column_name) IN (SELECT * FROM unnest($1::text[], $2::text[]))`,
+        [ownerColumns.map(([table]) => table), ownerColumns.map(([, column]) => column)],
+      )
+    ).rows.map((row) => `${row.table_name}.${row.column_name}`);
+    expect(owners.sort()).toEqual(
+      ownerColumns.map(([table, column]) => `${table}.${column}`).sort(),
+    );
+    // The withholding line is tax-dependent through these two foreign keys as well.
+    const withholding = (
+      await client.query<{ column_name: string }>(
+        `SELECT column_name FROM information_schema.columns
+         WHERE table_schema = current_schema() AND table_name = 'account_payment_withholding_line'
+           AND column_name IN ('tax_id', 'source_tax_id') ORDER BY column_name`,
+      )
+    ).rows.map((row) => row.column_name);
+    expect(withholding).toEqual(['source_tax_id', 'tax_id']);
+
+    // Eleven localization columns of tier 9 and lower addons: six from l10n_us_account,
+    // two from l10n_account_withholding_tax, two from l10n_mx and one from l10n_ke.
+    // Sources: l10n_us_account/models/account_tax.py, l10n_account_withholding_tax/models/account_tax.py:13-81,
+    // l10n_mx/models/account_tax.py and l10n_ke/models/account_tax.py.
+    const sidecars: Record<string, string[]> = {
+      AccountTaxL10nUsAccount: [
+        'l10n_us_jurisdiction_type',
+        'l10n_us_state_id',
+        'l10n_us_county_id',
+        'l10n_us_city_id',
+        'l10n_us_exempt_parent_tax_id',
+        'l10n_us_nontaxable_parent_tax_id',
+      ],
+      AccountTaxL10nAccountWithholdingTax: ['is_withholding_tax', 'withholding_sequence_id'],
+      AccountTaxL10nMx: ['l10n_mx_factor_type', 'l10n_mx_tax_type'],
+      AccountTaxL10nKe: ['l10n_ke_item_code_id'],
+    };
+    const sidecarNames = Object.keys(sidecars);
+    const stored = (
+      await client.query<{ table_name: string; column_name: string }>(
+        `SELECT table_name, column_name FROM information_schema.columns
+         WHERE table_schema = current_schema() AND table_name = ANY($1)`,
+        [sidecarNames],
+      )
+    ).rows;
+    const byTable = new Map<string, string[]>();
+    stored.forEach((row) =>
+      byTable.set(row.table_name, [...(byTable.get(row.table_name) ?? []), row.column_name]),
+    );
+    for (const [table, columns] of Object.entries(sidecars)) {
+      expect([...(byTable.get(table) ?? [])].sort()).toEqual(['account_tax_id', ...columns].sort());
+    }
+    expect(sidecarNames.reduce((sum, table) => sum + (sidecars[table]?.length ?? 0), 0)).toBe(11);
+    const onOwner = await client.query(
+      `SELECT column_name FROM information_schema.columns
+       WHERE table_schema = current_schema() AND table_name = 'account_tax'
+         AND column_name = ANY($1)`,
+      [Object.values(sidecars).flat()],
+    );
+    expect(onOwner.rows).toEqual([]);
+  });
+});
+
 test('a closed tax selection is rejected and an open Greek classification is not', async () => {
   await inRolledBackTransaction(async (client) => {
     const state = async (sql: string) => {

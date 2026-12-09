@@ -110,8 +110,8 @@ Column counts exclude the key column. The physical table name is the model name.
 
 ## Not ported
 
-- Tax-blocked (Q6), new in this family: 2 link tables, `account_tax_sale_order_line_rel` and `account_tax_sale_order_template_line_rel`
-  (both were omitted at the time of this slice), and the column `sale_order.fiscal_position_id`. Those earlier tax omissions were superseded by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
+- Tax-linked (Q6), now stored: 2 link tables, `account_tax_sale_order_line_rel` and `account_tax_sale_order_template_line_rel`,
+  and the column `sale_order.fiscal_position_id`, stored by the tax-schema follow-up (`t15_website_event_booth_sale_exhibitor__account_tax*`); see [the current tax map](schema-tax-map.md).
 - Columns already stored by an existing model (4 report rows): `account_analytic_applicability.business_domain`, `project_project.partner_id`,
   `project_task.partner_id`, `account_analytic_line.category`.
 - Not in the live capture: `res_company.account_invoiced_not_delivered_id` and `res_company.account_invoices_to_issue_id` (`sale`).

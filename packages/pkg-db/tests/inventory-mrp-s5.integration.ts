@@ -16,8 +16,8 @@ const ownTables = s5.filter((entry) => !entry.sidecarOf);
 const idTables = ownTables.filter((e) => e.columns.includes('id')).map((e) => e.prismaModel);
 const linkTables = ownTables.filter((e) => !e.columns.includes('id')).map((e) => e.prismaModel);
 
-// Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text) and the join
-// table that would hold a foreign key to the tax-blocked `account_tax`. They are listed and checked as absent.
+// Odoo tables that stay unported: tier 10 and above addons (migration directory names sort as text). The join
+// table that holds a foreign key to `account_tax` was ported by the tax-schema follow-up and is checked as present.
 const _pascal = (name: string) =>
   name
     .split(/[._]/)

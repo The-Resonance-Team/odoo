@@ -17,5 +17,12 @@ The `account` tax models live in `prisma/models/account/tax.prisma` and `tax_sid
 | `l10n_ar_partner_tax` | `L10nArPartnerTax` | Date overlap is a Python constraint, not a CHECK. |
 | `l10n_gr_edi_preferred_classification` | `L10nGrEdiPreferredClassification` | Selections stay open. |
 | `account_payment_withholding_line` | `AccountPaymentWithholdingLine` | Stored fields of the abstract line plus `payment_id`. |
+| `account_fiscal_position_pos_config_rel` | `PosConfigFiscalPosition` | Join table, Odoo column names. |
+| `account_tax_purchase_order_line_rel` | `PurchaseOrderLineTax` | Join table, Odoo column names. |
+| `account_tax_pos_order_line_rel` | `PosOrderLineTax` | Join table, Odoo column names. |
+| `expense_tax` | `HrExpenseTax` | Join table, Odoo column names. |
+| Addon columns on `account.tax` | `AccountTaxL10n*` sidecars | Tier 9 and lower addons add 11 columns: 6 from `l10n_us_account`, 2 from `l10n_account_withholding_tax`, 2 from `l10n_mx` and 1 from `l10n_ke`. None is a column of `account_tax` (ADR 0006). `account_payment_withholding_line.analytic_distribution` has a plain GIN index. |
 
 Selected addon-owned tax columns are stored in sidecars; their current source is the model and migration history, not the earlier slice omission lists.
+
+The 11 addon columns on `account.tax` from tier 9 and lower `l10n_*` addons are 6 from `l10n_us_account` (`l10n_us_jurisdiction_type`, `l10n_us_state_id`, `l10n_us_county_id`, `l10n_us_city_id`, `l10n_us_exempt_parent_tax_id`, `l10n_us_nontaxable_parent_tax_id`; its `l10n_us_exempt_tax_ids` and `l10n_us_nontaxable_tax_ids` are One2many inverses, not columns), 2 from `l10n_account_withholding_tax` (`is_withholding_tax`, `withholding_sequence_id`), 2 from `l10n_mx` and 1 from `l10n_ke`. They are sidecar columns only; `account_tax` has none of them.

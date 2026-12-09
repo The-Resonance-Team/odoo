@@ -24,5 +24,5 @@ Columns of `l10n_ph_discount_privilege`: `id`, `name`, `discount_type`, `discoun
 
 ## Not ported
 
-- `l10n_ph_discount_privilege.fiscal_position_id` -> `account.fiscal.position` (tax schema ticket).
+- `l10n_ph_discount_privilege.fiscal_position_id` -> `account.fiscal.position`: now stored by the tax-schema follow-up (nullable, `ON DELETE SET NULL`), not by this slice.
 - `account_move_line.l10n_ph_discount_privilege_id` and `sale_order_line.l10n_ph_discount_privilege_id`, and the four wizard tables: not ported here.

@@ -1,10 +1,9 @@
 // Pure port of CPython's textwrap.shorten, the truncation Odoo applies to the
-// mail.message preview (mail_message.py:332: textwrap.shorten(plaintext, 190)).
-// Source: CPython Lib/textwrap.py, verified against python3.12.13 (Odoo 20
-// requires Python >= 3.12). Only the max_lines=1 path used by shorten is
-// ported, with the default placeholder ' [...]'.
-
-const PLACEHOLDER = ' [...]';
+// mail.message preview (mail_message.py:332: textwrap.shorten(plaintext, 190))
+// and the mail.thread subject (mail_thread.py:3221: width 100, placeholder
+// '...'). Source: CPython Lib/textwrap.py, verified against python3.12.13
+// (Odoo 20 requires Python >= 3.12). Only the max_lines=1 path used by
+// shorten is ported; the placeholder defaults to ' [...]' as in CPython.
 
 // TextWrapper.wordsep_re (textwrap.py): whitespace runs, em-dashes between
 // words, and words split after hyphenation points. \w is ASCII in JS while
@@ -23,7 +22,7 @@ function collapseWhitespace(text: string): string {
 // TextWrapper._wrap_chunks for max_lines=1: fill one line, then either keep it
 // whole (nothing meaningful follows) or trim whole chunks until the
 // placeholder fits.
-function wrapMaxLinesOne(text: string, width: number): string[] {
+function wrapMaxLinesOne(text: string, width: number, placeholder: string): string[] {
   if (width <= 0) {
     throw new Error('invalid width ' + width + ' (must be > 0)');
   }
@@ -73,8 +72,8 @@ function wrapMaxLinesOne(text: string, width: number): string[] {
       let placed = false;
       while (currentLine.length > 0) {
         const last = currentLine[currentLine.length - 1];
-        if (last.trim() !== '' && currentLength + PLACEHOLDER.length <= width) {
-          currentLine.push(PLACEHOLDER);
+        if (last.trim() !== '' && currentLength + placeholder.length <= width) {
+          currentLine.push(placeholder);
           lines.push(currentLine.join(''));
           placed = true;
           break;
@@ -85,12 +84,12 @@ function wrapMaxLinesOne(text: string, width: number): string[] {
       if (!placed) {
         if (lines.length > 0) {
           const previous = lines[lines.length - 1].trimEnd();
-          if (previous.length + PLACEHOLDER.length <= width) {
-            lines[lines.length - 1] = previous + PLACEHOLDER;
+          if (previous.length + placeholder.length <= width) {
+            lines[lines.length - 1] = previous + placeholder;
             break;
           }
         }
-        lines.push(PLACEHOLDER.trimStart());
+        lines.push(placeholder.trimStart());
       }
     }
     break;
@@ -99,9 +98,10 @@ function wrapMaxLinesOne(text: string, width: number): string[] {
 }
 
 /**
- * textwrap.shorten(text, width): whitespace is collapsed first; text that fits
- * is returned as is, otherwise whole chunks are kept and ' [...]' is appended.
+ * textwrap.shorten(text, width, placeholder): whitespace is collapsed first;
+ * text that fits is returned as is, otherwise whole chunks are kept and the
+ * placeholder is appended.
  */
-export function shorten(text: string, width: number): string {
-  return wrapMaxLinesOne(collapseWhitespace(text), width).join('\n');
+export function shorten(text: string, width: number, placeholder = ' [...]'): string {
+  return wrapMaxLinesOne(collapseWhitespace(text), width, placeholder).join('\n');
 }

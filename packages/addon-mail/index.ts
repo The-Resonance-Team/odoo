@@ -117,3 +117,35 @@ export {
   planMessageSubscribeFollowerInsert,
   selectFollowersToUnlink,
 } from './lib/mail-thread-subscribe';
+
+export type {
+  MessageParentValues,
+  ParentMessageCandidate,
+  RealAuthorValues,
+  TrackingBodyValues,
+} from './lib/mail-thread';
+export {
+  computeMessageBodyWithTrackings,
+  computeMessageParentId,
+  computeMessageRealAuthor,
+  computeMessageSubject,
+} from './lib/mail-thread';
+
+export type {
+  AuthorSubscriptionDecision,
+  AuthorSubscriptionValues,
+  DirectRecipients,
+  ExtraNotificationRecipient,
+  ExtraNotificationValues,
+  MessageSubtypeValues,
+  NotifyRecipient,
+  NotifyRecipientValues,
+  RecipientData,
+} from './lib/message-posting';
+export {
+  computeNotifyRecipients,
+  computeNotifyRecipientsForExtraNotifications,
+  decideAuthorSubscription,
+  selectMessageSubtype,
+  splitDirectRecipients,
+} from './lib/message-posting';

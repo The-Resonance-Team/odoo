@@ -7,6 +7,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | File | Scope |
 | --- | --- |
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |
+| [Mail activity core](mail-activity.md) | `mail.activity` state, deadline, assignment, phone and display-name computes; `mail.activity.type` delay helpers and model-change flag |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |

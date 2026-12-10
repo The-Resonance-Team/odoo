@@ -39,43 +39,43 @@ describe('computeIsAutomatedProbability', () => {
 
 describe('computeProbabilityUpdates', () => {
   const leadProbabilities = new Map([
-    [1, 33.49],
-    [2, 20.87],
-    [3, 50],
+    [1n, 33.49],
+    [2n, 20.87],
+    [3n, 50],
   ]);
 
   test('an automated lead aligns automated and manual probability', () => {
     expect(
       computeProbabilityUpdates({
-        leads: [{ id: 1, active: true, isAutomatedProbability: true }],
+        leads: [{ id: 1n, active: true, isAutomatedProbability: true }],
         leadProbabilities,
       }),
-    ).toEqual([{ id: 1, automatedProbability: 33.49, probability: 33.49 }]);
+    ).toEqual([{ id: 1n, automatedProbability: 33.49, probability: 33.49 }]);
   });
 
   test('a manually overridden lead keeps its probability', () => {
     expect(
       computeProbabilityUpdates({
-        leads: [{ id: 2, active: true, isAutomatedProbability: false }],
+        leads: [{ id: 2n, active: true, isAutomatedProbability: false }],
         leadProbabilities,
       }),
-    ).toEqual([{ id: 2, automatedProbability: 20.87 }]);
+    ).toEqual([{ id: 2n, automatedProbability: 20.87 }]);
   });
 
   test('an archived lead is never automated', () => {
     // `was_automated = lead.active and lead.is_automated_probability`
     expect(
       computeProbabilityUpdates({
-        leads: [{ id: 3, active: false, isAutomatedProbability: true }],
+        leads: [{ id: 3n, active: false, isAutomatedProbability: true }],
         leadProbabilities,
       }),
-    ).toEqual([{ id: 3, automatedProbability: 50 }]);
+    ).toEqual([{ id: 3n, automatedProbability: 50 }]);
   });
 
   test('a lead without a computed probability is untouched', () => {
     expect(
       computeProbabilityUpdates({
-        leads: [{ id: 4, active: true, isAutomatedProbability: true }],
+        leads: [{ id: 4n, active: true, isAutomatedProbability: true }],
         leadProbabilities,
       }),
     ).toEqual([]);

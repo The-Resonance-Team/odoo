@@ -6,26 +6,37 @@
 // Recordsets, company searches, env caches and field assignment stay in the
 // caller; these functions only decide the resulting values.
 
-export interface UserCompanyIdsInput {
-  readonly companyId: number | null;
+export interface CompanyIdsInput {
+  readonly companyId: bigint | null;
   /** `self.env['res.company'].search([])`, in search order. */
-  readonly allCompanyIds: readonly number[];
+  readonly allCompanyIds: readonly bigint[];
 }
+
+/**
+ * The company when set, otherwise every company: the shared shape of
+ * `_compute_user_company_ids` and `_compute_member_company_ids` (crm-team).
+ * A record id is a positive bigint, so null is the only unset value.
+ */
+export function computeScopedCompanyIds(input: CompanyIdsInput): bigint[] {
+  return input.companyId !== null ? [input.companyId] : [...input.allCompanyIds];
+}
+
+export type UserCompanyIdsInput = CompanyIdsInput;
 
 /**
  * `_compute_user_company_ids` (crm_lead.py:263-270): the lead company when
  * set, otherwise every company (a UX limit, not an access rule).
  */
-export function computeUserCompanyIds(input: UserCompanyIdsInput): number[] {
-  return input.companyId ? [input.companyId] : [...input.allCompanyIds];
+export function computeUserCompanyIds(input: UserCompanyIdsInput): bigint[] {
+  return computeScopedCompanyIds(input);
 }
 
 export interface CompanyCurrencyInput {
-  readonly companyId: number | null;
+  readonly companyId: bigint | null;
   /** `company_id.currency_id`; only read when the lead has a company. */
-  readonly companyCurrencyId: number | null;
+  readonly companyCurrencyId: bigint | null;
   /** `env.company.currency_id`. */
-  readonly currentCompanyCurrencyId: number | null;
+  readonly currentCompanyCurrencyId: bigint | null;
 }
 
 /**
@@ -33,26 +44,26 @@ export interface CompanyCurrencyInput {
  * currency, or the current company's when the lead has none. The SQL variant
  * `_compute_sql_company_currency` (:280-284) is not ported.
  */
-export function computeCompanyCurrency(input: CompanyCurrencyInput): number | null {
+export function computeCompanyCurrency(input: CompanyCurrencyInput): bigint | null {
   return input.companyId ? input.companyCurrencyId : input.currentCompanyCurrencyId;
 }
 
 export interface CompanyIdInput {
   /** Existing `company_id`, the proposal the compute starts from. */
-  readonly companyId: number | null;
-  readonly userId: number | null;
+  readonly companyId: bigint | null;
+  readonly userId: bigint | null;
   /** `user_id.company_ids`: every company the user may use. */
-  readonly userCompanyIds: readonly number[];
+  readonly userCompanyIds: readonly bigint[];
   /** `user_id.company_id`: the user's main company. */
-  readonly userMainCompanyId: number | null;
-  readonly teamId: number | null;
-  readonly teamCompanyId: number | null;
-  readonly partnerId: number | null;
-  readonly partnerCompanyId: number | null;
+  readonly userMainCompanyId: bigint | null;
+  readonly teamId: bigint | null;
+  readonly teamCompanyId: bigint | null;
+  readonly partnerId: bigint | null;
+  readonly partnerCompanyId: bigint | null;
   /** `env.company.id`. */
-  readonly currentCompanyId: number;
+  readonly currentCompanyId: bigint;
   /** `env.companies.ids`: the companies enabled in context. */
-  readonly contextCompanyIds: readonly number[];
+  readonly contextCompanyIds: readonly bigint[];
 }
 
 /**
@@ -62,7 +73,7 @@ export interface CompanyIdInput {
  * user's singleton main company with `env.companies`, so it yields that
  * company or nothing.
  */
-export function computeCompanyId(input: CompanyIdInput): number | null {
+export function computeCompanyId(input: CompanyIdInput): bigint | null {
   let proposal = input.companyId;
   if (proposal) {
     if (input.userId && !input.userCompanyIds.includes(proposal)) {

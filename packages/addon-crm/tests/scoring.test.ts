@@ -7,9 +7,9 @@ import { computeNaiveBayesProbabilities, type ScoringFrequency, type ScoringLead
 // (_pls_get_won_lost_total_count). Odoo's own ORM cases are
 // odoo-old/addons/crm/tests/test_crm_pls.py; here the ORM reads are inputs.
 
-const base = { wonStageIds: [99], firstTeamlessStageId: 10 } as const;
+const base = { wonStageIds: [99n], firstTeamlessStageId: 10n } as const;
 
-function lead(id: number, teamId: number, values: ScoringLead['values']): ScoringLead {
+function lead(id: bigint, teamId: bigint, values: ScoringLead['values']): ScoringLead {
   return { id, teamId, values };
 }
 
@@ -18,139 +18,139 @@ function frequency(
   value: string,
   wonCount: number,
   lostCount: number,
-  teamId: number | null,
+  teamId: bigint | null,
 ): ScoringFrequency {
   return { variable, value, wonCount, lostCount, teamId };
 }
 
 const twoTeams: readonly ScoringFrequency[] = [
-  frequency('stage_id', '10', 1, 1, 1),
-  frequency('stage_id', '11', 1, 0, 1),
-  frequency('stage_id', '10', 9, 1, 2),
-  frequency('stage_id', '11', 1, 9, 2),
+  frequency('stage_id', '10', 1, 1, 1n),
+  frequency('stage_id', '11', 1, 0, 1n),
+  frequency('stage_id', '10', 9, 1, 2n),
+  frequency('stage_id', '11', 1, 9, 2n),
 ];
 
 describe('computeNaiveBayesProbabilities', () => {
   test('a lead in a won stage is 100', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
-      leads: [lead(1, 1, [['stage_id', 99]])],
+      leads: [lead(1n, 1n, [['stage_id', 99n]])],
       frequencies: [],
     });
-    expect(result.probabilities.get(1)).toBe(100);
+    expect(result.probabilities.get(1n)).toBe(100);
   });
 
   test('a lead without a stage is 0', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
-      leads: [lead(1, 1, [['country_id', 'BE']])],
-      frequencies: [frequency('country_id', 'BE', 1, 1, 1)],
+      leads: [lead(1n, 1n, [['country_id', 'BE']])],
+      frequencies: [frequency('country_id', 'BE', 1, 1, 1n)],
     });
-    expect(result.probabilities.get(1)).toBe(0);
+    expect(result.probabilities.get(1n)).toBe(0);
   });
 
   test('each team scores with its own frequencies', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
-      leads: [lead(1, 1, [['stage_id', 11]]), lead(2, 2, [['stage_id', 11]])],
+      leads: [lead(1n, 1n, [['stage_id', 11n]]), lead(2n, 2n, [['stage_id', 11n]])],
       frequencies: twoTeams,
     });
     // Team 1: 0.5 * 1 vs 0.5 * 0 -> 100, clamped to 99.99.
-    expect(result.probabilities.get(1)).toBe(99.99);
+    expect(result.probabilities.get(1n)).toBe(99.99);
     // Team 2: 0.9 * 1/9 vs 0.1 * 9 -> 0.1 -> 10.
-    expect(result.probabilities.get(2)).toBe(10);
+    expect(result.probabilities.get(2n)).toBe(10);
   });
 
   test('an unknown team uses the aggregate of all frequencies', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
-      leads: [lead(3, 77, [['stage_id', 11]])],
+      leads: [lead(3n, 77n, [['stage_id', 11n]])],
       frequencies: twoTeams,
     });
     // pWon 10/12, pLost 2/12; stage 11 pW 2/10, pL 9/2 -> 2/11 = 18.18%.
-    expect(result.probabilities.get(3)).toBe(18.18);
+    expect(result.probabilities.get(3n)).toBe(18.18);
   });
 
   test('a team without won or lost counts is skipped', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
-      leads: [lead(4, 3, [['stage_id', 10]])],
-      frequencies: [frequency('stage_id', '10', 0, 5, 3)],
+      leads: [lead(4n, 3n, [['stage_id', 10n]])],
+      frequencies: [frequency('stage_id', '10', 0, 5, 3n)],
     });
-    expect(result.probabilities.has(4)).toBe(false);
+    expect(result.probabilities.has(4n)).toBe(false);
   });
 
   test('tags under 50 won or lost records are ignored', () => {
-    const scoring = [frequency('stage_id', '10', 9, 1, 1), frequency('stage_id', '11', 1, 9, 1)];
+    const scoring = [frequency('stage_id', '10', 9, 1, 1n), frequency('stage_id', '11', 1, 9, 1n)];
     const below = computeNaiveBayesProbabilities({
       ...base,
       leads: [
-        lead(5, 1, [
-          ['stage_id', 11],
-          ['tag_id', 7],
+        lead(5n, 1n, [
+          ['stage_id', 11n],
+          ['tag_id', 7n],
         ]),
       ],
       frequencies: [
         ...scoring,
-        frequency('tag_id', '7', 10, 1, 1),
-        frequency('tag_id', '8', 1, 10, 1),
+        frequency('tag_id', '7', 10, 1, 1n),
+        frequency('tag_id', '8', 1, 10, 1n),
       ],
     });
-    expect(below.probabilities.get(5)).toBe(10);
+    expect(below.probabilities.get(5n)).toBe(10);
 
     const atThreshold = computeNaiveBayesProbabilities({
       ...base,
       leads: [
-        lead(5, 1, [
-          ['stage_id', 11],
-          ['tag_id', 7],
+        lead(5n, 1n, [
+          ['stage_id', 11n],
+          ['tag_id', 7n],
         ]),
       ],
       frequencies: [
         ...scoring,
-        frequency('tag_id', '7', 50, 5, 1),
-        frequency('tag_id', '8', 50, 10, 1),
+        frequency('tag_id', '7', 50, 5, 1n),
+        frequency('tag_id', '8', 50, 10, 1n),
       ],
     });
     // tag 7: pW 50/100, pL 5/15 -> 0.05 vs 0.3 -> 1/7 = 14.29%.
-    expect(atThreshold.probabilities.get(5)).toBe(14.29);
+    expect(atThreshold.probabilities.get(5n)).toBe(14.29);
   });
 
   test('booleans look up Python str() spellings', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
       leads: [
-        lead(6, 1, [
-          ['stage_id', 11],
+        lead(6n, 1n, [
+          ['stage_id', 11n],
           ['email_state', false],
         ]),
       ],
       frequencies: [
-        frequency('stage_id', '10', 4, 4, 1),
-        frequency('stage_id', '11', 3, 1, 1),
-        frequency('email_state', 'False', 3, 1, 1),
-        frequency('email_state', 'True', 1, 3, 1),
+        frequency('stage_id', '10', 4, 4, 1n),
+        frequency('stage_id', '11', 3, 1, 1n),
+        frequency('email_state', 'False', 3, 1, 1n),
+        frequency('email_state', 'True', 1, 3, 1n),
       ],
     });
     // A false email_state matches 'False', not JS 'false': 0.28125 / 0.3125.
-    expect(result.probabilities.get(6)).toBe(90);
+    expect(result.probabilities.get(6n)).toBe(90);
   });
 
   test('probability is clamped to ]0, 100[', () => {
     const low = computeNaiveBayesProbabilities({
       ...base,
-      leads: [lead(7, 1, [['stage_id', 11]])],
-      frequencies: [frequency('stage_id', '10', 1, 1, 1), frequency('stage_id', '11', 0, 100, 1)],
+      leads: [lead(7n, 1n, [['stage_id', 11n]])],
+      frequencies: [frequency('stage_id', '10', 1, 1, 1n), frequency('stage_id', '11', 0, 100, 1n)],
     });
-    expect(low.probabilities.get(7)).toBe(0.01);
+    expect(low.probabilities.get(7n)).toBe(0.01);
   });
 
   test('a zero score total is a division by zero, as in Python', () => {
     expect(() =>
       computeNaiveBayesProbabilities({
         ...base,
-        leads: [lead(8, 1, [['stage_id', 11]])],
-        frequencies: [frequency('stage_id', '10', 1, 1, 1), frequency('stage_id', '11', 0, 0, 1)],
+        leads: [lead(8n, 1n, [['stage_id', 11n]])],
+        frequencies: [frequency('stage_id', '10', 1, 1, 1n), frequency('stage_id', '11', 0, 0, 1n)],
       }),
     ).toThrow('division by zero');
   });
@@ -159,23 +159,23 @@ describe('computeNaiveBayesProbabilities', () => {
     const result = computeNaiveBayesProbabilities({
       ...base,
       leads: [
-        lead(9, 1, [
-          ['stage_id', 11],
+        lead(9n, 1n, [
+          ['stage_id', 11n],
           ['country_id', 'BE'],
         ]),
       ],
       frequencies: [
-        frequency('stage_id', '10', 4, 4, 1),
-        frequency('stage_id', '11', 3, 1, 1),
-        frequency('country_id', 'BE', 1, 3, 1),
+        frequency('stage_id', '10', 4, 4, 1n),
+        frequency('stage_id', '11', 3, 1, 1n),
+        frequency('country_id', 'BE', 1, 3, 1n),
       ],
-      tooltipLeadId: 9,
+      tooltipLeadId: 9n,
     });
     // stage: 1 - pLost = 1 - 0.25; country: pW / (pW + pL) = 1 / 2.
-    expect(result.probabilities.get(9)).toBe(75);
+    expect(result.probabilities.get(9n)).toBe(75);
     expect(result.tooltip?.probability).toBe(75);
     expect(result.tooltip?.scores).toEqual([
-      { score: 0.75, field: 'stage_id', value: 11 },
+      { score: 0.75, field: 'stage_id', value: 11n },
       { score: 0.5, field: 'country_id', value: 'BE' },
     ]);
   });

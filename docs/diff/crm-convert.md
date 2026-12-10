@@ -89,7 +89,7 @@ access rules, DML and UI endpoints.
 
 ## Intentional differences
 
-- Odoo's `False` is `null`, and ids are opaque numbers.
+- Odoo's `False` is `null`, and ids are opaque `bigint` values.
 - `computeConvertOpportunityValues` uses optional keys instead of a
   Python dict: an absent `partnerId`/`stageId` means Odoo would not write that
   field.

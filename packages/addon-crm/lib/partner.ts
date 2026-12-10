@@ -108,11 +108,11 @@ export function computeWebsite(input: PartnerFieldInput): string | null {
 }
 
 export interface LangIdInput {
-  readonly langId: number | null;
+  readonly langId: bigint | null;
   /** The linked partner; null when there is none. */
   readonly partner: { readonly lang: string | null } | null;
   /** `{code: res.lang id}` for the partner languages of the recordset. */
-  readonly langIdByCode: ReadonlyMap<string, number | null>;
+  readonly langIdByCode: ReadonlyMap<string, bigint | null>;
 }
 
 /**
@@ -121,7 +121,7 @@ export interface LangIdInput {
  * missing code erases the value. Leads without a partner keep theirs.
  * Building the code map needs a res.lang lookup, which stays in the caller.
  */
-export function computeLangId(input: LangIdInput): number | null {
+export function computeLangId(input: LangIdInput): bigint | null {
   if (!input.partner) {
     return input.langId;
   }
@@ -134,8 +134,8 @@ export interface LeadAddressValues {
   readonly street2: string | null;
   readonly city: string | null;
   readonly zip: string | null;
-  readonly stateId: number | null;
-  readonly countryId: number | null;
+  readonly stateId: bigint | null;
+  readonly countryId: bigint | null;
 }
 
 const ADDRESS_FIELDS = ['street', 'street2', 'city', 'zip', 'stateId', 'countryId'] as const;

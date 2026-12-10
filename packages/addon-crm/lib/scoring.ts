@@ -7,12 +7,12 @@
 
 import { pythonRound2 } from './python-round';
 
-export type ScoringValue = string | number | boolean | null;
+export type ScoringValue = string | number | bigint | boolean | null;
 
 export interface ScoringLead {
-  readonly id: number;
+  readonly id: bigint;
   /** `team_id`, 0 when unset (Odoo's `team_id or 0`). */
-  readonly teamId: number;
+  readonly teamId: bigint;
   /** Ordered (field, value) couples from `_pls_get_lead_pls_values`. */
   readonly values: readonly (readonly [field: string, value: ScoringValue])[];
 }
@@ -23,18 +23,18 @@ export interface ScoringFrequency {
   readonly wonCount: number;
   readonly lostCount: number;
   /** `team_id`; null for the teamless rows. */
-  readonly teamId: number | null;
+  readonly teamId: bigint | null;
 }
 
 export interface NaiveBayesInput {
   readonly leads: readonly ScoringLead[];
   /** Rows in Odoo's search order: `team_id asc, id`. */
   readonly frequencies: readonly ScoringFrequency[];
-  readonly wonStageIds: readonly number[];
+  readonly wonStageIds: readonly bigint[];
   /** First stage without teams, the lost/won count reference. */
-  readonly firstTeamlessStageId: number;
+  readonly firstTeamlessStageId: bigint;
   /** Collects tooltip scores for this lead (Odoo `is_tooltip`). */
-  readonly tooltipLeadId?: number;
+  readonly tooltipLeadId?: bigint;
 }
 
 export interface TooltipScore {
@@ -44,7 +44,7 @@ export interface TooltipScore {
 }
 
 export interface NaiveBayesResult {
-  readonly probabilities: ReadonlyMap<number, number>;
+  readonly probabilities: ReadonlyMap<bigint, number>;
   readonly tooltip?: { readonly probability: number; readonly scores: readonly TooltipScore[] };
 }
 
@@ -98,14 +98,14 @@ function newTeam(): TeamCounts {
 
 // `_pls_get_won_lost_total_count` (crm_lead.py:2641-2656): the first teamless
 // stage carries the lost count and the won count is equal for all stages.
-function wonLostTotal(team: TeamCounts, firstTeamlessStageId: number): [number, number, number] {
+function wonLostTotal(team: TeamCounts, firstTeamlessStageId: bigint): [number, number, number] {
   const stage = team.fields.get('stage_id')?.values.get(String(firstTeamlessStageId));
   if (!stage) return [0, 0, 0];
   return [stage.won, stage.lost, stage.won + stage.lost];
 }
 
 export function computeNaiveBayesProbabilities(input: NaiveBayesInput): NaiveBayesResult {
-  const probabilities = new Map<number, number>();
+  const probabilities = new Map<bigint, number>();
   if (input.leads.length === 0) return { probabilities };
 
   const tooltipLead =
@@ -120,16 +120,16 @@ export function computeNaiveBayesProbabilities(input: NaiveBayesInput): NaiveBay
   }
 
   const wonStageIds = new Set(input.wonStageIds);
-  const wonLeads = new Set<number>();
+  const wonLeads = new Set<bigint>();
   for (const lead of input.leads) {
     for (const [field, value] of lead.values) {
-      if (field === 'stage_id' && typeof value === 'number' && wonStageIds.has(value)) {
+      if (field === 'stage_id' && typeof value === 'bigint' && wonStageIds.has(value)) {
         wonLeads.add(lead.id);
       }
     }
   }
 
-  const teamIds: number[] = [];
+  const teamIds: bigint[] = [];
   for (const frequency of input.frequencies) {
     if (frequency.teamId !== null && !teamIds.includes(frequency.teamId)) {
       teamIds.push(frequency.teamId);
@@ -138,16 +138,16 @@ export function computeNaiveBayesProbabilities(input: NaiveBayesInput): NaiveBay
 
   let frequencies = input.frequencies;
   // Tooltip: restrict to the lead's own team when it has frequencies.
-  if (tooltipLead && tooltipLead.teamId !== 0 && teamIds.includes(tooltipLead.teamId)) {
+  if (tooltipLead && tooltipLead.teamId !== 0n && teamIds.includes(tooltipLead.teamId)) {
     frequencies = frequencies.filter((frequency) => frequency.teamId === tooltipLead.teamId);
     teamIds.length = 0;
     teamIds.push(tooltipLead.teamId);
   }
 
-  const result = new Map<number, TeamCounts>();
+  const result = new Map<bigint, TeamCounts>();
   for (const teamId of teamIds) result.set(teamId, newTeam());
   const teamless = newTeam();
-  result.set(-1, teamless);
+  result.set(-1n, teamless);
 
   for (const frequency of frequencies) {
     const { variable: field, value, wonCount: won, lostCount: lost } = frequency;
@@ -164,7 +164,7 @@ export function computeNaiveBayesProbabilities(input: NaiveBayesInput): NaiveBay
     [team.teamWon, team.teamLost, team.teamTotal] = wonLostTotal(team, input.firstTeamlessStageId);
   }
 
-  let saveTeamId: number | null = null;
+  let saveTeamId: bigint | null = null;
   let pWon = 1;
   let pLost = 1;
   for (const lead of input.leads) {
@@ -177,7 +177,7 @@ export function computeNaiveBayesProbabilities(input: NaiveBayesInput): NaiveBay
       probabilities.set(lead.id, 100);
       continue;
     }
-    const leadTeamId = result.has(lead.teamId) ? lead.teamId : -1;
+    const leadTeamId = result.has(lead.teamId) ? lead.teamId : -1n;
     if (leadTeamId !== saveTeamId) {
       saveTeamId = leadTeamId;
       const team = result.get(saveTeamId) as TeamCounts;
@@ -213,7 +213,7 @@ export function computeNaiveBayesProbabilities(input: NaiveBayesInput): NaiveBay
   }
 
   if (tooltip) {
-    const probability = probabilities.get(input.tooltipLeadId as number);
+    const probability = probabilities.get(input.tooltipLeadId as bigint);
     if (probability !== undefined) tooltip.probability = probability;
   }
   return tooltip ? { probabilities, tooltip } : { probabilities };

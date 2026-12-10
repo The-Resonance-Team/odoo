@@ -9,6 +9,11 @@
 
 import { pythonRound2 } from './python-round';
 
+/** The unrounded `(amount * probability) / 100` shared by three computes. */
+function revenueAtProbability(amount: number | null, probability: number | null): number {
+  return ((amount ?? 0) * (probability ?? 0)) / 100;
+}
+
 export interface ProratedRevenueInput {
   readonly expectedRevenue: number | null;
   readonly probability: number | null;
@@ -16,9 +21,7 @@ export interface ProratedRevenueInput {
 
 /** `_compute_prorated_revenue`: expected revenue at the lead probability. */
 export function computeProratedRevenue(input: ProratedRevenueInput): number {
-  const expectedRevenue = input.expectedRevenue ?? 0;
-  const probability = input.probability ?? 0;
-  return pythonRound2((expectedRevenue * probability) / 100);
+  return pythonRound2(revenueAtProbability(input.expectedRevenue, input.probability));
 }
 
 export interface RecurringRevenueMonthlyInput {
@@ -43,9 +46,7 @@ export interface RecurringRevenueMonthlyProratedInput {
 export function computeRecurringRevenueMonthlyProrated(
   input: RecurringRevenueMonthlyProratedInput,
 ): number {
-  const monthly = input.recurringRevenueMonthly ?? 0;
-  const probability = input.probability ?? 0;
-  return (monthly * probability) / 100;
+  return revenueAtProbability(input.recurringRevenueMonthly, input.probability);
 }
 
 export interface RecurringRevenueProratedInput {
@@ -55,7 +56,5 @@ export interface RecurringRevenueProratedInput {
 
 /** `_compute_recurring_revenue_prorated`: recurring revenue at the probability. */
 export function computeRecurringRevenueProrated(input: RecurringRevenueProratedInput): number {
-  const recurringRevenue = input.recurringRevenue ?? 0;
-  const probability = input.probability ?? 0;
-  return (recurringRevenue * probability) / 100;
+  return revenueAtProbability(input.recurringRevenue, input.probability);
 }

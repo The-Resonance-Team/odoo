@@ -4,6 +4,8 @@
 // Recordsets, ORM context, mail aliases, the assignment cron and DML stay in
 // the caller: these functions only decide a value or return a check message.
 
+import { computeScopedCompanyIds } from './company';
+
 /** `MEMBER_MAX_LEAD_ASSIGNMENT_QUOTA` (crm/models/crm_team_member.py:13). */
 const MEMBER_MAX_LEAD_ASSIGNMENT_QUOTA = 30000;
 
@@ -94,13 +96,11 @@ export interface MemberCompanyValues {
 /**
  * `_compute_member_company_ids` (sales_team/models/crm_team.py:196-201):
  * the team company when set, otherwise every company. The company search
- * result is an input and keeps its order.
+ * result is an input and keeps its order. Shares computeScopedCompanyIds
+ * with `_compute_user_company_ids`.
  */
 export function computeMemberCompanyIds(values: MemberCompanyValues): bigint[] {
-  if (values.companyId !== null) {
-    return [values.companyId];
-  }
-  return [...values.allCompanyIds];
+  return computeScopedCompanyIds(values);
 }
 
 export interface TeamCompanyMember {

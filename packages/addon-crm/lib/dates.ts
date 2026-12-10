@@ -7,11 +7,13 @@
 // `env.cr.now()` is a plain Date supplied by the caller. These are Datetime
 // fields, so instants (Date) are used rather than calendar dates.
 
+import { computeWonProbabilityValues, type WonProbabilityValues } from './won';
+
 const MILLISECONDS_PER_DAY = 86_400_000;
 
 export interface DateOpenInput {
   readonly dateOpen: Date | null;
-  readonly userId: number | null;
+  readonly userId: bigint | null;
   /** `env.cr.now()`. */
   readonly now: Date;
 }
@@ -81,18 +83,16 @@ export function computeDayClose(input: DayIntervalInput): number | null {
 
 export interface StageChangeInput {
   /** `stage_id` of every lead being written. */
-  readonly currentStageIds: readonly (number | null)[];
+  readonly currentStageIds: readonly (bigint | null)[];
   /** `vals['stage_id']`; undefined when the stage is not written. */
-  readonly newStageId: number | null | undefined;
+  readonly newStageId: bigint | null | undefined;
   /** `is_won` of the stage being written (ignored for a reset). */
   readonly newStageIsWon: boolean;
   readonly now: Date;
 }
 
-export interface StageWonValues {
+export interface StageWonValues extends WonProbabilityValues {
   readonly active: true;
-  readonly probability: 100;
-  readonly automatedProbability: 100;
 }
 
 export interface StageChangeResult {
@@ -102,6 +102,10 @@ export interface StageChangeResult {
   readonly dateLastStageUpdate?: Date;
   /** Values Odoo forces when the new stage is won. */
   readonly wonValues?: StageWonValues;
+}
+
+function wonStageValues(): StageWonValues {
+  return { active: true, ...computeWonProbabilityValues() };
 }
 
 /**
@@ -119,7 +123,7 @@ export function computeStageChange(input: StageChangeInput): StageChangeResult {
     stageUpdated: true,
     stageIsWon: true,
     dateLastStageUpdate: input.now,
-    wonValues: { active: true, probability: 100, automatedProbability: 100 },
+    wonValues: wonStageValues(),
   };
 }
 

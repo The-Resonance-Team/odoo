@@ -20,7 +20,7 @@ const now = new Date('2026-12-10T12:00:00Z');
 
 describe('computeDateOpen', () => {
   test('an assigned lead without open date gets the transaction time', () => {
-    expect(computeDateOpen({ dateOpen: null, userId: 5, now })).toBe(now);
+    expect(computeDateOpen({ dateOpen: null, userId: 5n, now })).toBe(now);
   });
 
   test('an unassigned lead stays empty', () => {
@@ -29,7 +29,7 @@ describe('computeDateOpen', () => {
 
   test('an existing open date is kept', () => {
     const dateOpen = new Date('2026-01-02T03:04:05Z');
-    expect(computeDateOpen({ dateOpen, userId: 5, now })).toBe(dateOpen);
+    expect(computeDateOpen({ dateOpen, userId: 5n, now })).toBe(dateOpen);
   });
 });
 
@@ -122,7 +122,7 @@ describe('computeStageChange', () => {
   test('no stage in the values means no stage work', () => {
     expect(
       computeStageChange({
-        currentStageIds: [1],
+        currentStageIds: [1n],
         newStageId: undefined,
         newStageIsWon: false,
         now,
@@ -132,19 +132,19 @@ describe('computeStageChange', () => {
 
   test('writing the same stage on every lead is not a change', () => {
     expect(
-      computeStageChange({ currentStageIds: [1, 1], newStageId: 1, newStageIsWon: false, now }),
+      computeStageChange({ currentStageIds: [1n, 1n], newStageId: 1n, newStageIsWon: false, now }),
     ).toEqual({ stageUpdated: false, stageIsWon: false });
   });
 
   test('a stage change stamps the date and clears nothing else', () => {
     expect(
-      computeStageChange({ currentStageIds: [1, 2], newStageId: 2, newStageIsWon: false, now }),
+      computeStageChange({ currentStageIds: [1n, 2n], newStageId: 2n, newStageIsWon: false, now }),
     ).toEqual({ stageUpdated: true, stageIsWon: false, dateLastStageUpdate: now });
   });
 
   test('a won stage forces active and probability 100', () => {
     expect(
-      computeStageChange({ currentStageIds: [1], newStageId: 2, newStageIsWon: true, now }),
+      computeStageChange({ currentStageIds: [1n], newStageId: 2n, newStageIsWon: true, now }),
     ).toEqual({
       stageUpdated: true,
       stageIsWon: true,
@@ -155,7 +155,7 @@ describe('computeStageChange', () => {
 
   test('resetting the stage is a change but not a won stage', () => {
     expect(
-      computeStageChange({ currentStageIds: [1], newStageId: null, newStageIsWon: true, now }),
+      computeStageChange({ currentStageIds: [1n], newStageId: null, newStageIsWon: true, now }),
     ).toEqual({ stageUpdated: true, stageIsWon: false, dateLastStageUpdate: now });
   });
 });

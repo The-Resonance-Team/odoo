@@ -7,14 +7,14 @@
 // stay in the caller; these functions decide keep-or-replace.
 
 export interface TeamIdInput {
-  readonly userId: number | null;
-  readonly teamId: number | null;
+  readonly userId: bigint | null;
+  readonly teamId: bigint | null;
   /** `team_id.member_ids`. */
-  readonly teamMemberIds: readonly number[];
+  readonly teamMemberIds: readonly bigint[];
   /** `team_id.user_id`, the team leader. */
-  readonly teamLeaderId: number | null;
+  readonly teamLeaderId: bigint | null;
   /** `crm.team._get_default_team_id(user_id=..., domain=...)`, resolved by the caller. */
-  readonly defaultTeamId: number | null;
+  readonly defaultTeamId: bigint | null;
 }
 
 /**
@@ -22,7 +22,7 @@ export interface TeamIdInput {
  * user who is a member or the leader of the current team keeps it; otherwise
  * the default team is assigned, which may be empty.
  */
-export function computeTeamId(input: TeamIdInput): number | null {
+export function computeTeamId(input: TeamIdInput): bigint | null {
   if (!input.userId) {
     return input.teamId;
   }
@@ -35,12 +35,12 @@ export function computeTeamId(input: TeamIdInput): number | null {
 }
 
 export interface StageIdInput {
-  readonly stageId: number | null;
+  readonly stageId: bigint | null;
   /** `stage_id.team_ids`. */
-  readonly stageTeamIds: readonly number[];
-  readonly teamId: number | null;
+  readonly stageTeamIds: readonly bigint[];
+  readonly teamId: bigint | null;
   /** First id of `_stage_find(domain=[('fold', '=', False)])`, resolved by the caller. */
-  readonly foundStageId: number | null;
+  readonly foundStageId: bigint | null;
 }
 
 /**
@@ -48,7 +48,7 @@ export interface StageIdInput {
  * restricted to teams that do not include the lead's team, is replaced by the
  * found stage; a stage with no team restriction is kept.
  */
-export function computeStageId(input: StageIdInput): number | null {
+export function computeStageId(input: StageIdInput): bigint | null {
   const restrictedToOtherTeam =
     input.teamId !== null &&
     input.stageTeamIds.length > 0 &&

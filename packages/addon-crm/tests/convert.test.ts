@@ -32,11 +32,11 @@ describe('canConvertOpportunity (convert_opportunity, crm_lead.py:1831-1842)', (
 describe('computeConvertTeamId (_convert_opportunity_data, crm_lead.py:1819)', () => {
   test('the given team wins over the lead team', () => {
     // Odoo case: test_crm_lead_convert.py:165-173 (test_lead_convert_base_w_team).
-    expect(computeConvertTeamId({ teamId: 9, currentTeamId: 3 })).toBe(9);
+    expect(computeConvertTeamId({ teamId: 9n, currentTeamId: 3n })).toBe(9n);
   });
 
   test('without a given team the lead team is used', () => {
-    expect(computeConvertTeamId({ teamId: null, currentTeamId: 3 })).toBe(3);
+    expect(computeConvertTeamId({ teamId: null, currentTeamId: 3n })).toBe(3n);
   });
 
   test('no team on either side stays empty', () => {
@@ -46,33 +46,33 @@ describe('computeConvertTeamId (_convert_opportunity_data, crm_lead.py:1819)', (
 
 describe('computeConvertOpportunityValues (_convert_opportunity_data, crm_lead.py:1814-1829)', () => {
   const base = {
-    partnerId: null as number | null,
-    customerId: null as number | null,
-    stageId: 10 as number | null,
-    foundStageId: 1 as number | null,
+    partnerId: null as bigint | null,
+    customerId: null as bigint | null,
+    stageId: 10n as bigint | null,
+    foundStageId: 1n as bigint | null,
     now,
   };
 
   test('a new customer is written and the stage kept', () => {
     // Odoo case: test_crm_lead_convert.py:103-124 (test_lead_convert_base:
     // contact_2 is set on the lead, its stage does not change).
-    expect(computeConvertOpportunityValues({ ...base, customerId: 42 })).toEqual({
+    expect(computeConvertOpportunityValues({ ...base, customerId: 42n })).toEqual({
       type: 'opportunity',
       dateConversion: now,
-      partnerId: 42,
+      partnerId: 42n,
     });
   });
 
   test('an existing partner is kept without a partner write', () => {
     // Odoo case: test_crm_lead_convert.py:289-311 (test_lead_convert_same_partner).
-    const values = computeConvertOpportunityValues({ ...base, partnerId: 42, customerId: 42 });
+    const values = computeConvertOpportunityValues({ ...base, partnerId: 42n, customerId: 42n });
     expect(values).toEqual({ type: 'opportunity', dateConversion: now });
     expect('partnerId' in values).toBe(false);
   });
 
   test('an empty customer clears the partner', () => {
     // :1824-1825 customer.id if customer else False.
-    expect(computeConvertOpportunityValues({ ...base, partnerId: 42 })).toEqual({
+    expect(computeConvertOpportunityValues({ ...base, partnerId: 42n })).toEqual({
       type: 'opportunity',
       dateConversion: now,
       partnerId: null,
@@ -82,16 +82,16 @@ describe('computeConvertOpportunityValues (_convert_opportunity_data, crm_lead.p
   test('a lead without stage gets the found stage', () => {
     // Odoo case: test_crm_lead_convert.py:519-... (test_lead_convert_batch_internals:
     // lead_w_partner has no stage and gets the sales team default).
-    expect(computeConvertOpportunityValues({ ...base, stageId: null, foundStageId: 7 })).toEqual({
+    expect(computeConvertOpportunityValues({ ...base, stageId: null, foundStageId: 7n })).toEqual({
       type: 'opportunity',
       dateConversion: now,
-      stageId: 7,
+      stageId: 7n,
     });
   });
 
   test('an existing stage is not replaced', () => {
     // :1826 only a missing stage searches.
-    const values = computeConvertOpportunityValues({ ...base, foundStageId: 7 });
+    const values = computeConvertOpportunityValues({ ...base, foundStageId: 7n });
     expect('stageId' in values).toBe(false);
   });
 

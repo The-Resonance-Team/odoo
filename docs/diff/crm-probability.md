@@ -86,7 +86,7 @@ endpoints.
 
 ## Intentional differences
 
-- Odoo's `False` is `null`, and ids are opaque numbers.
+- Odoo's `False` is `null`, and ids are opaque `bigint` values.
 - `computeNaiveBayesProbabilities` reproduces Python's `str()` for boolean
   and null lead values (`False`, `True`, `None`) so frequency lookups match
   Odoo's table. Float values would print differently (`1.0` versus `1`); the

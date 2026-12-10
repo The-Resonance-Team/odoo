@@ -28,14 +28,14 @@ export function computeIsAutomatedProbability(input: AutomatedProbabilityInput):
 }
 
 export interface ProbabilityLead {
-  readonly id: number;
+  readonly id: bigint;
   readonly active: boolean;
   /** `is_automated_probability` of the lead, from computeIsAutomatedProbability. */
   readonly isAutomatedProbability: boolean;
 }
 
 export interface ProbabilityUpdate {
-  readonly id: number;
+  readonly id: bigint;
   readonly automatedProbability: number;
   /** Written only when the lead's probability was automated. */
   readonly probability?: number;
@@ -44,7 +44,7 @@ export interface ProbabilityUpdate {
 export interface ProbabilityUpdateInput {
   readonly leads: readonly ProbabilityLead[];
   /** `_pls_get_naive_bayes_probabilities` result, by lead id. */
-  readonly leadProbabilities: ReadonlyMap<number, number>;
+  readonly leadProbabilities: ReadonlyMap<bigint, number>;
 }
 
 /**

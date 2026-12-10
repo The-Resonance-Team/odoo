@@ -16,7 +16,7 @@ const PACKAGES_ROOT = 'packages';
  * Addon tier order, lowest tier first. An addon may import addons below it,
  * never above it. Declared when real addons land (packages/README.md).
  * Tier 1: addon-base, addon-uom. Tier 2: addon-mail, addon-product, addon-analytic, addon-hr, addon-slides.
- * Tier 3: addon-account, addon-stock, addon-crm. Tier 4: addon-sale, addon-purchase.
+ * Tier 3: addon-account, addon-stock, addon-crm. Tier 4: addon-sale, addon-purchase, addon-project.
  * Tier 5: addon-mrp.
  * @type {readonly (readonly string[])[]}
  */
@@ -24,7 +24,7 @@ const ADDON_TIERS = [
   ['addon-base', 'addon-uom'],
   ['addon-mail', 'addon-product', 'addon-analytic', 'addon-hr', 'addon-slides'],
   ['addon-account', 'addon-stock', 'addon-crm'],
-  ['addon-sale', 'addon-purchase'],
+  ['addon-sale', 'addon-purchase', 'addon-project'],
   ['addon-mrp'],
 ];
 

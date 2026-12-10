@@ -47,6 +47,8 @@ This index points to the canonical, evidence-backed differences and current impl
 | [CRM read service](crm-read.md) | apps/api CRM lead aggregate: stage/team, probability and won status, expected and prorated revenue, stored fields and unknowns |
 | [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
 | [CRM lead conversion](crm-convert.md) | Conversion values, partner creation inputs, salesman assignment, won-stage forcing, lost reason and stage probability reset |
+| [Project master data](project-master.md) | Task counters, favorite flag, milestone selection and progress, company/team-member/working-time computes, status, rating, collaborator, feature-group, stage and tag pure behavior |
+| [Project task behavior](project-task.md) | `project.task` core computes: project propagation and display, dependency-driven state and is-closed, personal stage, task dependencies, recurrence, elapsed working time and sub-task allocated hours |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |
@@ -59,3 +61,4 @@ This index points to the canonical, evidence-backed differences and current impl
 - [Architecture decisions](../adr/)
 
 `docs/DIFF.md` remains as an anchor-preserving compatibility index for older links. Add current content to the focused files above, not to that compatibility page.
+| [Project miscellaneous](project-misc.md) | Milestone ordering, deadline status, task counts, completion, display name and search domain; recurrence period, next-occurrence predicate and checks; task type defaults, ordering, rating deadline, owner compute and personal-stage check; role color and user domain |

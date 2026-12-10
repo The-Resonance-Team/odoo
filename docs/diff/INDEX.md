@@ -37,6 +37,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
 | [Resource master data](resource-master.md) | Calendar full-time target, days/hours per week/day, work time rate, hours checks and attendance computes/validations |
 | [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
+| [HR Holidays leave request core](hr-holidays-leave.md) | `hr.leave` request date bounds, duration in worked days/hours, working schedule, company/department, timezone fields and pure contract/absence/date checks |
 | [Resource mixin and resource core](resource-mixin.md) | `resource.mixin` field, create and copy values, calendar reads and batch grouping; `resource.resource` defaults, timezone, calendar, flexibility and pure checks; `resource.calendar` hour computes |
 | [HR read service](hr-read.md) | apps/api HR employee aggregate: display name, department complete/display name, job title, version company, dates, period state and contract wage |
 | [CRM probability](crm-probability.md) | Lead probability (naive Bayes core, stage and manual override), won status, expected and recurring revenue and their date computes |

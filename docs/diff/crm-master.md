@@ -135,3 +135,7 @@ Evidence: `odoo-old/addons/crm/models/{crm_stage,crm_team,crm_team_member}.py`,
   defaults already parsed; Odoo mutates the `literal_eval` result.
 - `checkAssignmentDomain` takes the `literal_eval` outcome and the search
   outcome as inputs.
+- `crm.team` has no `display_name` compute and no `invoiced_target`
+  compute in Odoo 20 (checked in `crm_team.py`): the ticket's "display name,
+  members, invoiced targets" list is therefore recorded as not applicable for
+  those two, with members ported.

@@ -77,6 +77,15 @@ describe('getPipelineStages (fold, crm_stage.py:34-35)', () => {
     expect(getPipelineStages(stages).map((stage) => stage.name)).toEqual(['New', 'Won']);
   });
 
+  test('selection follows _stage_find order (sequence, id), not the record _order', () => {
+    // crm_lead.py:1001 order='sequence, id'; the name must not reorder them.
+    const stages = [
+      { sequence: 3, name: 'Zulu', id: 2n, fold: false },
+      { sequence: 3, name: 'Alpha', id: 9n, fold: false },
+    ];
+    expect(getPipelineStages(stages).map((stage) => stage.id)).toEqual([2n, 9n]);
+  });
+
   test('an empty stage list stays empty', () => {
     expect(getPipelineStages([])).toEqual([]);
   });

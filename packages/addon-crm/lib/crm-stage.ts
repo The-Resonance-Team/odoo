@@ -80,13 +80,26 @@ export interface StagePipelineValues extends StageOrderValues {
 }
 
 /**
+ * `_stage_find` order (crm_lead.py:1001, `order='sequence, id'`): ascending
+ * sequence, then id. This is NOT the record `_order` of compareStages.
+ */
+export function compareStageSelection(a: StageOrderValues, b: StageOrderValues): number {
+  const bySequence = compareSequence(a.sequence, b.sequence);
+  if (bySequence !== 0) {
+    return bySequence;
+  }
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
+/**
  * `fold` (crm_stage.py:34-35) marks a stage folded in the pipeline; stage
  * selection excludes folded stages (`('fold', '=', False)`,
- * crm_lead.py:343). Returns the unfolded stages in `_order`. The kanban
- * folding itself is UI and not ported.
+ * crm_lead.py:343) and orders the rest by `sequence, id` (crm_lead.py:1001,
+ * compareStageSelection), not by the record `_order`. Team visibility is a
+ * separate filter (getVisibleStagesDomain). The kanban folding is UI.
  */
 export function getPipelineStages<T extends StagePipelineValues>(stages: readonly T[]): T[] {
-  return stages.filter((stage) => stage.fold !== true).sort(compareStages);
+  return stages.filter((stage) => stage.fold !== true).sort(compareStageSelection);
 }
 
 export interface IsWonWarningValues {

@@ -37,7 +37,7 @@ running Odoo.
 | Aggregate partner values | `_prepare_values_from_partner` (`:639-656`) | None | **Gap**: the address/contact/company-name pieces are ported separately; the aggregate feeds conversion writes, which are out of scope. |
 | Company SQL | `_compute_sql_company_currency` (`:280-284`) | None | **Out of scope**: SQL expression. |
 | Searches and access | `_stage_find` (`:1001-1025`), `_get_default_team_id` (`sales_team`) | None | **Gap**: search domains, ordering and context are ORM behavior; the computes take their first result. |
-| Other computes and writes | probability computes (`:501-...`), revenue computes, duplicate detection, assignment cron, conversion, mail/chatter, inverse methods | None | **Out of scope**: ticket scope is the listed core computes only; ORM/DML, searches and chatter stay in the caller. |
+| Other computes and writes | probability computes (`:501-...`), revenue computes, duplicate detection, assignment cron, conversion, mail/chatter, inverse methods | probability and revenue computes are in `docs/diff/crm-probability.md` and `docs/diff/crm-convert.md` | **Partially covered**: probability and revenue are ported in the probability slice; duplicate detection, the assignment cron, mail/chatter and inverse methods stay out of scope (ORM/DML, searches, chatter in the caller). |
 
 ## Unknowns
 

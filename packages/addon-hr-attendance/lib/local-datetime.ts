@@ -81,3 +81,24 @@ export function localDateOf(instant: Date, timeZone: string): CalendarDate {
 export function naiveLocalDateTime(instant: Date, timeZone: string): Date {
   return naiveFromWallClock(wallClockAt(instant, timeZone), instant.getUTCMilliseconds());
 }
+
+/**
+ * The inverse of `naiveLocalDateTime`: the instant whose wall clock in
+ * `timeZone` is `wallClock` (a Date whose UTC fields are the naive local
+ * value), as Python's `local.replace(tzinfo=tz).astimezone(UTC)` resolves it.
+ * Two fixed-point passes; a DST gap or fold is not modelled (fold=0 is the
+ * only reading), which callers record as unknown.
+ */
+export function utcFromLocalWallClock(wallClock: Date, timeZone: string): Date {
+  const target = wallClock.getTime();
+  let instant = target;
+  for (let pass = 0; pass < 3; pass += 1) {
+    const observed = naiveLocalDateTime(new Date(instant), timeZone).getTime();
+    const delta = target - observed;
+    if (delta === 0) {
+      break;
+    }
+    instant += delta;
+  }
+  return new Date(instant);
+}

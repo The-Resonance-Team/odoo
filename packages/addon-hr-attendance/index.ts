@@ -49,3 +49,47 @@ export type {
 } from './lib/attendance-breaks';
 
 export { getBreakDurationWithinPeriod, getLocalizedTimes } from './lib/attendance-breaks';
+
+export type {
+  AttendanceManagerValues,
+  DisplayAttendancesValues,
+  HoursLastMonthResult,
+  HoursLastMonthValues,
+  LastAttendanceCandidate,
+  MonthAttendance,
+  OvertimeAttendance,
+  PresenceStateValues,
+} from './lib/employee-state';
+
+export {
+  computeAttendanceManager,
+  computeAttendanceState,
+  computeDisplayAttendances,
+  computeHoursLastMonth,
+  computeLastAttendanceId,
+  computePresenceIcon,
+  computePresenceState,
+  computeTotalOvertime,
+} from './lib/employee-state';
+
+export type { HoursTodayResult, HoursTodayValues, TodayAttendance } from './lib/hours-today';
+
+export { computeHoursToday } from './lib/hours-today';
+
+export type {
+  AttendanceWorkEntryTypeValues,
+  PresenceControlResult,
+  PresenceControlValues,
+  WorkEntryTypeCandidate,
+} from './lib/company-state';
+
+export {
+  computeAttendanceKioskUrl,
+  computeAttendanceWorkEntryTypeId,
+  computePresenceControl,
+  urlJoin,
+} from './lib/company-state';
+
+export type { VersionRecord, VersionsByEmployeeAndDateValues } from './lib/version-selection';
+
+export { getVersionsByEmployeeAndDate } from './lib/version-selection';

@@ -35,7 +35,9 @@ This index points to the canonical, evidence-backed differences and current impl
 | [MRP explosion](mrp-explosion.md) | `mrp.bom` quantity explosion: phantom BoM (kit) expansion, UoM conversion and flattened component quantities |
 | [MRP read service](mrp-read.md) | apps/api MRP production aggregate: applied, partial and unapplied computes, stored fields and unknowns |
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
+| [Resource master data](resource-master.md) | Calendar full-time target, days/hours per week/day, work time rate, hours checks and attendance computes/validations |
 | [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
+| [Resource mixin and resource core](resource-mixin.md) | `resource.mixin` field, create and copy values, calendar reads and batch grouping; `resource.resource` defaults, timezone, calendar, flexibility and pure checks; `resource.calendar` hour computes |
 | [HR read service](hr-read.md) | apps/api HR employee aggregate: display name, department complete/display name, job title, version company, dates, period state and contract wage |
 | [CRM probability](crm-probability.md) | Lead probability (naive Bayes core, stage and manual override), won status, expected and recurring revenue and their date computes |
 | [Mail message behavior](mail-message.md) | `mail.message` preview, author fields and resolution, tracking-values domain, notification recipient computes and message construction helpers |
@@ -48,7 +50,10 @@ This index points to the canonical, evidence-backed differences and current impl
 | [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
 | [CRM lead conversion](crm-convert.md) | Conversion values, partner creation inputs, salesman assignment, won-stage forcing, lost reason and stage probability reset |
 | [Project master data](project-master.md) | Task counters, favorite flag, milestone selection and progress, company/team-member/working-time computes, status, rating, collaborator, feature-group, stage and tag pure behavior |
+| [Resource intervals](resource-intervals.md) | Interval engine, attendance date selection, days data, closest work time, unusual days and default attendances |
 | [Project task behavior](project-task.md) | `project.task` core computes: project propagation and display, dependency-driven state and is-closed, personal stage, task dependencies, recurrence, elapsed working time and sub-task allocated hours |
+| [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
+| [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

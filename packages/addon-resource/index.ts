@@ -1,8 +1,5 @@
-// Public entry point: pure ports of Odoo 20 resource behavior. Implementation
-// lives in lib/ and is private (packages/README.md). ORM wiring, DML, the
-// users/company model hooks, the leave workflow, the leaves cron and timezone
-// database lookups are not ported; docs/diff/resource-mixin.md and
-// docs/diff/resource-intervals.md map every method to ported, gap or out of scope.
+// Public entry point: pure ports of Odoo 20 resource behavior. Implementation lives
+// in lib/ and is private (packages/README.md); docs/diff/resource-*.md map every method.
 
 export type {
   CalendarAttendance,
@@ -11,6 +8,7 @@ export type {
   FullTimeHoursValues,
   HoursPerWeekValues,
 } from './lib/calendar-hours';
+
 export {
   checkCalendarHours,
   computeDaysPerWeek,
@@ -22,6 +20,7 @@ export {
 } from './lib/calendar-hours';
 
 export type { MixinCalendarValues, MixinCompanyValues, MixinTzValues } from './lib/mixin-fields';
+
 export {
   computeMixinCompanyId,
   computeMixinResourceCalendarId,
@@ -35,6 +34,7 @@ export type {
   MixinResourceValues,
   ResourceCopyDefaults,
 } from './lib/mixin-create';
+
 export {
   applyCopiedResources,
   mapResourceCopyDefaults,
@@ -49,6 +49,7 @@ export type {
   MixinResourceRecord,
   ResourceCalendarHours,
 } from './lib/mixin-calendars';
+
 export {
   getCalendars,
   getHoursPerDayBatch,
@@ -64,6 +65,7 @@ export type {
   ResourceDefaultGetValues,
   UserOnchangeValues,
 } from './lib/resource-defaults';
+
 export {
   computeCompanyOnchangeCalendar,
   computeResourceCreateValues,
@@ -80,6 +82,7 @@ export type {
   ResourceCalendarRef,
   ResourceTimezone,
 } from './lib/resource-core';
+
 export {
   checkTimeEfficiency,
   computeResourceHours,
@@ -92,18 +95,14 @@ export {
   TIME_EFFICIENCY_ERROR,
 } from './lib/resource-core';
 
-// Public entry point: pure ports of the Odoo 20 resource interval engine and
-// the interval methods of resource.calendar. Implementation lives in lib/ and
-// is private (packages/README.md). ORM wiring, DML, the leave cron, timezone
-// database lookups and the attendance/leave interval builders are not ported;
-// docs/diff/resource-intervals.md maps every method to ported, gap or out of
-// scope.
-
 export type { Compare, Interval, IntervalsOptions } from './lib/intervals';
+
 export { Intervals } from './lib/intervals';
+
 export { intervalsOverlap, invertIntervals } from './lib/interval-helpers';
 
 export type { CalendarDate } from './lib/calendar-date';
+
 export {
   addCalendarDays,
   calendarDaysBetween,
@@ -122,6 +121,7 @@ export type {
   CalendarType,
   CompanyCalendar,
 } from './lib/attendance';
+
 export {
   filterAttendancesByDate,
   getAttendancesByDate,
@@ -136,9 +136,66 @@ export type {
   DaysDataOptions,
   UnusualDaysInput,
 } from './lib/calendar-intervals';
+
 export {
   getAttendanceIntervalsDaysData,
   getClosestWorkTime,
   getReferenceHoursPerDay,
   getUnusualDays,
 } from './lib/calendar-intervals';
+
+export { MAX_DATE } from './lib/plain-date';
+
+export type {
+  AttendanceIdsComputeValues,
+  AttendanceValues,
+  CompanyCalendarAttendances,
+  GlobalLeaveComputeValues,
+  GlobalLeaveValues,
+  WorkResourceRow,
+} from './lib/resource-calendar';
+
+export {
+  computeAttendanceIds,
+  computeGlobalLeaveValues,
+  computeIsFulltime,
+  computeWorkResourcesCount,
+  computeWorkTimeRate,
+} from './lib/resource-calendar';
+
+export type {
+  DayPeriod,
+  DayPeriodValues,
+  DurationHoursValues,
+  HoursValues,
+  RecurrencyUntilValues,
+} from './lib/attendance-values';
+
+export {
+  computeDayPeriod,
+  computeDayofweek,
+  computeDurationBased,
+  computeDurationHours,
+  computeHours,
+  computeRecurrencyUntil,
+} from './lib/attendance-values';
+
+export type { AttendanceIssueOptions } from './lib/attendance-checks';
+
+export {
+  checkAttendanceForDate,
+  checkDurationHoursRange,
+  checkFixedCalendarAttendances,
+  checkPreventDateOnExcludedOccurrence,
+  checkRecurrencyCount,
+  checkRecurrencyInterval,
+  checkRecurrencyUntilDate,
+} from './lib/attendance-checks';
+
+export type {
+  AttendanceHours,
+  IdentifiedAttendance,
+  RecurrentAttendance,
+} from './lib/attendance-types';
+
+export { checkVariableCalendarAttendances } from './lib/attendance-variable';

@@ -1,15 +1,10 @@
-// Public entry point: pure ports of Odoo 20 project master data
-// (project.project, project.project.stage, project.tags). Implementation lives
-// in lib/ and is private (packages/README.md). ORM wiring, searches, mail and
-// chatter, portal access, Google maps, DML and access URLs are not ported;
-// docs/diff/project-master.md maps every method to ported, gap or out of scope.
-
 export type {
   CountableProject,
   CountableTask,
   TaskCountInput,
   TaskCountOptions,
 } from './lib/task-counts';
+
 export {
   CLOSED_TASK_STATES,
   computeClosedTaskCount,
@@ -19,6 +14,7 @@ export {
 } from './lib/task-counts';
 
 export type { FavoriteDomainCondition, FavoriteProject } from './lib/favorite';
+
 export {
   computeIsFavorite,
   searchIsFavorite,
@@ -36,6 +32,7 @@ export type {
   NextMilestoneSelection,
   NextMilestoneStatus,
 } from './lib/milestones';
+
 export {
   computeIsDeadlineExceeded,
   computeIsDeadlineFuture,
@@ -47,6 +44,7 @@ export {
 } from './lib/milestones';
 
 export type { AllowedInternalUserValues, InternalUser, ProjectCompanyValues } from './lib/company';
+
 export {
   computeAllowedInternalUserIds,
   computeCompanyId,
@@ -63,6 +61,7 @@ export type {
   StageCompanyCheckValues,
   StageCompanyError,
 } from './lib/project-checks';
+
 export {
   checkProjectCompanyConsistency,
   checkProjectStageCompany,
@@ -75,6 +74,7 @@ export type {
   RatingTaskType,
   UpdateCountInput,
 } from './lib/project-metrics';
+
 export {
   STATUS_COLOR,
   computeAccessInstructionMessage,
@@ -87,6 +87,7 @@ export {
 } from './lib/project-metrics';
 
 export type { FeaturesEnabledValues, GroupChange, ProjectFeature } from './lib/features';
+
 export {
   PROJECT_FEATURES_MAPPING,
   computeFeaturesEnabled,
@@ -99,6 +100,7 @@ export type {
   TaskDefaultValues,
   TaskProjectValues,
 } from './lib/project-write';
+
 export { mapTasksDefaultValues, normalizeProjectDateWrites } from './lib/project-write';
 
 export type {
@@ -108,6 +110,7 @@ export type {
   StageProjectRef,
   UnarchiveWizardInput,
 } from './lib/project-stage';
+
 export {
   checkStageCompanyChange,
   selectProjectsByStage,
@@ -116,6 +119,7 @@ export {
 } from './lib/project-stage';
 
 export type { DomainLeaf, TagDomainRestriction, TagRecord } from './lib/project-tags';
+
 export {
   arrangeTagListById,
   findExistingTagByName,
@@ -123,6 +127,7 @@ export {
   restrictTagDomain,
   toTagNameSearchResult,
 } from './lib/project-tags';
+
 export type {
   PersonalStageCandidate,
   TaskDisplayInProjectInput,
@@ -130,6 +135,7 @@ export type {
   TaskProjectIdInput,
   TaskStateInput,
 } from './lib/task-core';
+
 export {
   computeTaskDisplayInProject,
   computeTaskDisplayName,
@@ -145,6 +151,7 @@ export type {
   DependOnCountsInput,
   DependentTasksCountInput,
 } from './lib/task-dependency';
+
 export {
   computeAllowTaskDependencies,
   computeDependOnCounts,
@@ -152,7 +159,83 @@ export {
 } from './lib/task-dependency';
 
 export type { RecurringCountInput, RepeatInput, RepeatValues } from './lib/task-recurrence';
+
 export { computeRecurringCount, computeRepeatValues } from './lib/task-recurrence';
 
 export type { ElapsedInput, ElapsedValues, WorkDuration } from './lib/task-elapsed';
+
 export { computeElapsed, computeSubtaskAllocatedHours } from './lib/task-elapsed';
+
+export type { CalendarDate } from './lib/calendar-date';
+
+export type {
+  MilestoneContext,
+  MilestoneDisplayNameInput,
+  MilestoneOrderValues,
+  MilestoneProjectDomain,
+  MilestoneReachState,
+  MilestoneTaskCount,
+  MilestoneTaskCountRow,
+  MilestoneTaskStateCount,
+  NewMilestoneCanBeDoneInput,
+} from './lib/project-milestone';
+
+export {
+  compareMilestones,
+  computeCanBeMarkedAsDone,
+  computeMilestoneDisplayName,
+  computeMilestoneTaskCounts,
+  computeNewMilestoneCanBeDone,
+  computeProjectAllowMilestones,
+  getDefaultMilestoneProjectId,
+  searchProjectAllowMilestones,
+} from './lib/project-milestone';
+
+export type {
+  NextOccurrenceInput,
+  NextOccurrenceStageInput,
+  PostponedDeadlineInput,
+  RecurrenceMaxTaskRow,
+  RecurrenceRule,
+  RepeatType,
+  RepeatUnit,
+  RepeatUntilCheckInput,
+} from './lib/project-task-recurrence';
+
+export {
+  addRecurrencePeriod,
+  checkRepeatInterval,
+  checkRepeatUntilDate,
+  computeNextOccurrenceStage,
+  computePostponedDeadline,
+  getLastTaskIdPerRecurrenceId,
+  RECURRING_FIELDS_TO_COPY,
+  RECURRING_FIELDS_TO_POSTPONE,
+  shouldCreateOccurrence,
+} from './lib/project-task-recurrence';
+
+export type {
+  PersonalStageCheckValues,
+  RatingRequestDeadlineInput,
+  TaskTypeContext,
+  TaskTypeOrderValues,
+  TaskTypeUserInput,
+} from './lib/project-task-type';
+
+export {
+  checkPersonalStageNotLinkedToProjects,
+  compareTaskTypes,
+  computeRatingRequestDeadline,
+  computeTaskTypeUserId,
+  getDefaultTaskTypeProjectIds,
+  getDefaultTaskTypeUserId,
+} from './lib/project-task-type';
+
+export type { RoleUserDomainCondition } from './lib/project-role';
+
+export {
+  computeRoleDefaultColor,
+  getRoleUserDomain,
+  ROLE_COLOR_MAX,
+  ROLE_COLOR_MIN,
+} from './lib/project-role';

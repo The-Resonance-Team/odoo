@@ -54,7 +54,10 @@ jobs:
       github.event_name == 'push' ||
       (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
     runs-on: [self-hosted, linux, x64]
-    timeout-minutes: 25
+    # The suite has grown every wave and a loaded self-hosted runner reached
+    # 25m10s, exactly the old limit, so the job was cancelled after its steps
+    # had all passed. Keep a hang guard, but above the observed worst case.
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:19

@@ -37,11 +37,16 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
 | [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
 | [HR read service](hr-read.md) | apps/api HR employee aggregate: display name, department complete/display name, job title, version company, dates, period state and contract wage |
+| [CRM probability](crm-probability.md) | Lead probability (naive Bayes core, stage and manual override), won status, expected and recurring revenue and their date computes |
 | [Mail message behavior](mail-message.md) | `mail.message` preview, author fields and resolution, tracking-values domain, notification recipient computes and message construction helpers |
 | [Mail followers](mail-followers.md) | Follower display name, subscribe access decision and active filter, default/customer subtypes, subscription data filter, follower add/update diff and unsubscribe rows |
 | [Mail thread posting](mail-thread.md) | `mail.thread` message computes (author, subject, parent, real author, tracking body) and the pure posting decisions: To/Cc split, subtype, author subscription and notification recipients |
 | [Mail template](mail-template.md) | Placeholder parsing and static rendering, partner list parsing and conversion, category compute/search, field defaults, render plan and the QWeb boundary |
 | [Mail read service](mail-read.md) | apps/api mail aggregate of one record: message preview and notification flags, follower display name, activity state, done date, summary, display name and delay label |
+| [CRM master data](crm-master.md) | Stage ordering, folding and visibility; team capacity, members, alias and company checks |
+| [CRM read service](crm-read.md) | apps/api CRM lead aggregate: stage/team, probability and won status, expected and prorated revenue, stored fields and unknowns |
+| [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
+| [CRM lead conversion](crm-convert.md) | Conversion values, partner creation inputs, salesman assignment, won-stage forcing, lost reason and stage probability reset |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

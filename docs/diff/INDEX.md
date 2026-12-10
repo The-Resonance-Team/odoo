@@ -7,6 +7,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | File | Scope |
 | --- | --- |
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |
+| [Mail activity core](mail-activity.md) | `mail.activity` state, deadline, assignment, phone and display-name computes; `mail.activity.type` delay helpers and model-change flag |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
@@ -36,6 +37,11 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
 | [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
 | [HR read service](hr-read.md) | apps/api HR employee aggregate: display name, department complete/display name, job title, version company, dates, period state and contract wage |
+| [Mail message behavior](mail-message.md) | `mail.message` preview, author fields and resolution, tracking-values domain, notification recipient computes and message construction helpers |
+| [Mail followers](mail-followers.md) | Follower display name, subscribe access decision and active filter, default/customer subtypes, subscription data filter, follower add/update diff and unsubscribe rows |
+| [Mail thread posting](mail-thread.md) | `mail.thread` message computes (author, subject, parent, real author, tracking body) and the pure posting decisions: To/Cc split, subtype, author subscription and notification recipients |
+| [Mail template](mail-template.md) | Placeholder parsing and static rendering, partner list parsing and conversion, category compute/search, field defaults, render plan and the QWeb boundary |
+| [Mail read service](mail-read.md) | apps/api mail aggregate of one record: message preview and notification flags, follower display name, activity state, done date, summary, display name and delay label |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

@@ -208,7 +208,7 @@ export function computeAttendanceState(
   return lastAttendance && !lastAttendance.checkOut ? 'checked_in' : 'checked_out';
 }
 
-export interface PresenceStateValues {
+export interface AttendancePresenceStateValues {
   /** `hr_presence_state` after the hr_presence compute. */
   readonly basePresenceState: string;
   readonly attendanceState: 'checked_in' | 'checked_out';
@@ -224,7 +224,7 @@ export interface PresenceStateValues {
  * contract turns `out_of_working_hour` into absent. An already-present state
  * is left untouched (Odoo filters those out before the loop).
  */
-export function computePresenceState(values: PresenceStateValues): string {
+export function computeAttendancePresenceState(values: AttendancePresenceStateValues): string {
   if (values.basePresenceState === 'present') {
     return values.basePresenceState;
   }

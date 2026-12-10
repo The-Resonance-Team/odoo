@@ -6,7 +6,7 @@ import {
   computeHoursLastMonth,
   computeLastAttendanceId,
   computePresenceIcon,
-  computePresenceState,
+  computeAttendancePresenceState,
   computeTotalOvertime,
 } from '@odoo/addon-hr-attendance';
 
@@ -205,7 +205,7 @@ describe('presence', () => {
   // _compute_presence_state (:424-443), _compute_presence_icon (:445-451).
   test('checked in is present', () => {
     expect(
-      computePresenceState({
+      computeAttendancePresenceState({
         basePresenceState: 'out_of_working_hour',
         attendanceState: 'checked_in',
         workingNow: false,
@@ -216,7 +216,7 @@ describe('presence', () => {
 
   test('checked out during working hours in contract is absent', () => {
     expect(
-      computePresenceState({
+      computeAttendancePresenceState({
         basePresenceState: 'out_of_working_hour',
         attendanceState: 'checked_out',
         workingNow: true,
@@ -227,7 +227,7 @@ describe('presence', () => {
 
   test('checked out without working now keeps the base state', () => {
     expect(
-      computePresenceState({
+      computeAttendancePresenceState({
         basePresenceState: 'out_of_working_hour',
         attendanceState: 'checked_out',
         workingNow: false,
@@ -238,7 +238,7 @@ describe('presence', () => {
 
   test('an already present state is untouched', () => {
     expect(
-      computePresenceState({
+      computeAttendancePresenceState({
         basePresenceState: 'present',
         attendanceState: 'checked_out',
         workingNow: true,

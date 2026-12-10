@@ -58,7 +58,7 @@ export type {
   LastAttendanceCandidate,
   MonthAttendance,
   OvertimeAttendance,
-  PresenceStateValues,
+  AttendancePresenceStateValues,
 } from './lib/employee-state';
 
 export {
@@ -67,8 +67,8 @@ export {
   computeDisplayAttendances,
   computeHoursLastMonth,
   computeLastAttendanceId,
+  computeAttendancePresenceState,
   computePresenceIcon,
-  computePresenceState,
   computeTotalOvertime,
 } from './lib/employee-state';
 
@@ -93,3 +93,45 @@ export {
 export type { VersionRecord, VersionsByEmployeeAndDateValues } from './lib/version-selection';
 
 export { getVersionsByEmployeeAndDate } from './lib/version-selection';
+// Presence and auto check-out time rules (#256).
+export type {
+  HrPresenceState,
+  PresenceCheckResult,
+  PresenceCheckValues,
+  PresenceStateValues,
+} from './lib/presence';
+export { computePresenceCheck, computePresenceState } from './lib/presence';
+
+export type {
+  AutoCheckOutAttendance,
+  AutoCheckOutToleranceValues,
+  AutoCheckOutWrite,
+  PreviousAttendance,
+  SpecificTimeCheckOutValues,
+} from './lib/auto-check-out';
+export {
+  AUTO_CHECK_OUT_MODE,
+  computeAutoCheckOutSpecificTime,
+  computeAutoCheckOutTolerance,
+} from './lib/auto-check-out';
+
+export type {
+  OccupiedAttendance,
+  SourceExtraField,
+  TimeRuleDeficitOccupiedValues,
+  TimeRuleOutputArgs,
+  TimeRuleOutputSource,
+  TimeRuleOutputValues,
+  TimeRuleRemainderVals,
+  TimeRuleRemainderValues,
+  TimeRuleSourceDomain,
+  TimeRuleSourceDomainLeaf,
+} from './lib/time-rule';
+export {
+  getSourceExtraFieldsDomain,
+  getTimeRuleBreakHours,
+  getTimeRuleDeficitOccupied,
+  getTimeRuleOutputVals,
+  getTimeRuleRemainderVals,
+  getWriteSourceExtraSourceFields,
+} from './lib/time-rule';

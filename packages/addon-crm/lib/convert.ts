@@ -28,9 +28,9 @@ export function canConvertOpportunity(input: ConvertEligibilityInput): boolean {
 
 export interface ConvertTeamInput {
   /** `team_id` argument; null when the caller passed False. */
-  readonly teamId: number | null;
+  readonly teamId: bigint | null;
   /** `self.team_id.id`. */
-  readonly currentTeamId: number | null;
+  readonly currentTeamId: bigint | null;
 }
 
 /**
@@ -39,19 +39,19 @@ export interface ConvertTeamInput {
  * for the stage search.
  * Odoo case: test_crm_lead_convert.py:165-173 (`test_lead_convert_base_w_team`).
  */
-export function computeConvertTeamId(input: ConvertTeamInput): number | null {
+export function computeConvertTeamId(input: ConvertTeamInput): bigint | null {
   return input.teamId || input.currentTeamId;
 }
 
 export interface ConvertOpportunityInput {
   /** `self.partner_id.id`. */
-  readonly partnerId: number | null;
+  readonly partnerId: bigint | null;
   /** `customer.id`; null for the empty res.partner recordset. */
-  readonly customerId: number | null;
+  readonly customerId: bigint | null;
   /** `self.stage_id.id`. */
-  readonly stageId: number | null;
+  readonly stageId: bigint | null;
   /** `self._stage_find(team_id=new_team_id).id`, resolved by the caller. */
-  readonly foundStageId: number | null;
+  readonly foundStageId: bigint | null;
   /** `env.cr.now()`. */
   readonly now: Date;
 }
@@ -60,9 +60,9 @@ export interface ConvertOpportunityValues {
   readonly type: 'opportunity';
   readonly dateConversion: Date;
   /** Written only when the customer differs from the lead partner. */
-  readonly partnerId?: number | null;
+  readonly partnerId?: bigint | null;
   /** Written only when the lead has no stage. */
-  readonly stageId?: number | null;
+  readonly stageId?: bigint | null;
 }
 
 /**
@@ -82,8 +82,8 @@ export function computeConvertOpportunityValues(
   const values: {
     type: 'opportunity';
     dateConversion: Date;
-    partnerId?: number | null;
-    stageId?: number | null;
+    partnerId?: bigint | null;
+    stageId?: bigint | null;
   } = {
     type: 'opportunity',
     dateConversion: input.now,
@@ -99,7 +99,7 @@ export function computeConvertOpportunityValues(
 
 export interface CreateCustomerInput {
   /** `self.partner_id.id`; the parent company of the new contact. */
-  readonly partnerId: number | null;
+  readonly partnerId: bigint | null;
   readonly contactName: string | null;
   readonly emailFrom: string | null;
   /**
@@ -117,9 +117,9 @@ export type CreateCustomerDecision =
       /** `partner_name` argument of `_prepare_customer_values`. */
       readonly partnerName: string | null;
       /** `parent_id` argument: the existing partner company, if any. */
-      readonly parentId: number | null;
+      readonly parentId: bigint | null;
     }
-  | { readonly action: 'keep'; readonly partnerId: number };
+  | { readonly action: 'keep'; readonly partnerId: bigint };
 
 /**
  * `_create_customer` branch (crm_lead.py:1965-1986): a contact name (or the
@@ -145,11 +145,11 @@ export interface CustomerPartnerValuesInput {
   /** `partner_name` argument: the future partner name. */
   readonly partnerName: string | null;
   /** `parent_id` argument. */
-  readonly parentId: number | null;
+  readonly parentId: bigint | null;
   /** `env.context.get('default_user_id')`. */
-  readonly contextDefaultUserId: number | null;
+  readonly contextDefaultUserId: bigint | null;
   /** `self.user_id.id`. */
-  readonly userId: number | null;
+  readonly userId: bigint | null;
   /** `self.description`. */
   readonly description: string | null;
   readonly phone: string | null;
@@ -160,8 +160,8 @@ export interface CustomerPartnerValuesInput {
   readonly street2: string | null;
   readonly zip: string | null;
   readonly city: string | null;
-  readonly countryId: number | null;
-  readonly stateId: number | null;
+  readonly countryId: bigint | null;
+  readonly stateId: bigint | null;
   readonly website: string | null;
   /** `self.partner_name`, the lead's company name field. */
   readonly companyName: string | null;
@@ -171,7 +171,7 @@ export interface CustomerPartnerValuesInput {
 
 export interface CustomerPartnerValues {
   readonly name: string | null;
-  readonly userId: number | null;
+  readonly userId: bigint | null;
   readonly comment: string | null;
   readonly phone: string | null;
   readonly email: string | null;
@@ -180,10 +180,10 @@ export interface CustomerPartnerValues {
   readonly street2: string | null;
   readonly zip: string | null;
   readonly city: string | null;
-  readonly countryId: number | null;
-  readonly stateId: number | null;
+  readonly countryId: bigint | null;
+  readonly stateId: bigint | null;
   readonly website: string | null;
-  readonly parentId: number | null;
+  readonly parentId: bigint | null;
   readonly type: 'contact';
   /** `parent_name`, only without a parent and with a company name. */
   readonly parentName?: string | null;
@@ -227,12 +227,12 @@ export function computeCustomerPartnerValues(
 }
 
 export interface PartnerAssignmentInput {
-  readonly leadPartnerId: number | null;
+  readonly leadPartnerId: bigint | null;
   /** `force_partner_id` argument. */
-  readonly forcePartnerId: number | null;
+  readonly forcePartnerId: bigint | null;
   readonly createMissing: boolean;
   /** `_create_customer()` outcome, resolved by the caller when it runs. */
-  readonly createdPartnerId: number | null;
+  readonly createdPartnerId: bigint | null;
 }
 
 /**
@@ -242,7 +242,7 @@ export interface PartnerAssignmentInput {
  * Odoo cases: test_crm_lead_convert_mass.py:80-120 (`test_mass_convert_internals`:
  * an existing partner is kept, a missing one created) and test_crm_lead.py:876-877.
  */
-export function computePartnerAssignment(input: PartnerAssignmentInput): number | null {
+export function computePartnerAssignment(input: PartnerAssignmentInput): bigint | null {
   let partnerId = input.leadPartnerId;
   if (input.forcePartnerId) {
     partnerId = input.forcePartnerId;
@@ -255,15 +255,15 @@ export function computePartnerAssignment(input: PartnerAssignmentInput): number 
 
 export interface SalesmenAssignmentInput {
   /** `self.ids`, in order. */
-  readonly leadIds: readonly number[];
-  readonly userIds: readonly number[];
-  readonly teamId: number | null;
+  readonly leadIds: readonly bigint[];
+  readonly userIds: readonly bigint[];
+  readonly teamId: bigint | null;
 }
 
 export interface SalesmenAssignment {
-  readonly leadIds: readonly number[];
-  readonly userId: number | null;
-  readonly teamId: number | null;
+  readonly leadIds: readonly bigint[];
+  readonly userId: bigint | null;
+  readonly teamId: bigint | null;
 }
 
 /**

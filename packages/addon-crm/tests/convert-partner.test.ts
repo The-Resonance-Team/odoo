@@ -15,7 +15,7 @@ import {
 
 describe('computeCreateCustomer (_create_customer, crm_lead.py:1965-1986)', () => {
   const base = {
-    partnerId: null as number | null,
+    partnerId: null as bigint | null,
     contactName: null as string | null,
     emailFrom: null as string | null,
     emailContactName: null as string | null,
@@ -25,10 +25,10 @@ describe('computeCreateCustomer (_create_customer, crm_lead.py:1965-1986)', () =
   test('a contact name creates a contact under the lead partner', () => {
     // Odoo case: test_crm_lead_convert.py:345-386 (test_lead_convert_wizard_new_partner:
     // the created contact gets the lead partner as parent company).
-    expect(computeCreateCustomer({ ...base, partnerId: 42, contactName: 'Amy Wong' })).toEqual({
+    expect(computeCreateCustomer({ ...base, partnerId: 42n, contactName: 'Amy Wong' })).toEqual({
       action: 'create',
       partnerName: 'Amy Wong',
-      parentId: 42,
+      parentId: 42n,
     });
   });
 
@@ -51,9 +51,9 @@ describe('computeCreateCustomer (_create_customer, crm_lead.py:1965-1986)', () =
   });
 
   test('an existing partner is kept without a contact name', () => {
-    expect(computeCreateCustomer({ ...base, partnerId: 42 })).toEqual({
+    expect(computeCreateCustomer({ ...base, partnerId: 42n })).toEqual({
       action: 'keep',
-      partnerId: 42,
+      partnerId: 42n,
     });
   });
 
@@ -70,9 +70,9 @@ describe('computeCreateCustomer (_create_customer, crm_lead.py:1965-1986)', () =
 describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:2006-2038)', () => {
   const lead = {
     partnerName: 'Amy Wong',
-    parentId: null as number | null,
-    contextDefaultUserId: null as number | null,
-    userId: 5 as number | null,
+    parentId: null as bigint | null,
+    contextDefaultUserId: null as bigint | null,
+    userId: 5n as bigint | null,
     description: 'Interested in the offer',
     phone: '+1 202 555 9999',
     emailFirst: 'amy.wong@test.example.com' as string | null,
@@ -81,8 +81,8 @@ describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:20
     street2: 'Suite 2',
     zip: '12345',
     city: 'Springfield',
-    countryId: 1 as number | null,
-    stateId: 2 as number | null,
+    countryId: 1n as bigint | null,
+    stateId: 2n as bigint | null,
     website: 'https://test.example.com',
     companyName: null as string | null,
     lang: { active: true, code: 'fr_FR' } as { active: boolean; code: string } | null,
@@ -93,7 +93,7 @@ describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:20
     // the new partner takes the lead email, language, phone and name).
     expect(computeCustomerPartnerValues(lead)).toEqual({
       name: 'Amy Wong',
-      userId: 5,
+      userId: 5n,
       comment: 'Interested in the offer',
       phone: '+1 202 555 9999',
       email: 'amy.wong@test.example.com',
@@ -102,8 +102,8 @@ describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:20
       street2: 'Suite 2',
       zip: '12345',
       city: 'Springfield',
-      countryId: 1,
-      stateId: 2,
+      countryId: 1n,
+      stateId: 2n,
       website: 'https://test.example.com',
       parentId: null,
       type: 'contact',
@@ -113,7 +113,7 @@ describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:20
 
   test('the context default user wins over the lead user', () => {
     // :2017 env.context.get('default_user_id') or self.user_id.id.
-    expect(computeCustomerPartnerValues({ ...lead, contextDefaultUserId: 9 }).userId).toBe(9);
+    expect(computeCustomerPartnerValues({ ...lead, contextDefaultUserId: 9n }).userId).toBe(9n);
   });
 
   test('a company name without parent becomes parent_name', () => {
@@ -124,8 +124,8 @@ describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:20
 
   test('with a parent the company name is not written', () => {
     // :2034 if not parent_id and self.partner_name.
-    const values = computeCustomerPartnerValues({ ...lead, parentId: 42, companyName: 'Acme' });
-    expect(values.parentId).toBe(42);
+    const values = computeCustomerPartnerValues({ ...lead, parentId: 42n, companyName: 'Acme' });
+    expect(values.parentId).toBe(42n);
     expect('parentName' in values).toBe(false);
   });
 
@@ -146,25 +146,25 @@ describe('computeCustomerPartnerValues (_prepare_customer_values, crm_lead.py:20
 
 describe('computePartnerAssignment (_handle_partner_assignment, crm_lead.py:1844-1858)', () => {
   const base = {
-    leadPartnerId: null as number | null,
-    forcePartnerId: null as number | null,
+    leadPartnerId: null as bigint | null,
+    forcePartnerId: null as bigint | null,
     createMissing: false,
-    createdPartnerId: 77 as number | null,
+    createdPartnerId: 77n as bigint | null,
   };
 
   test('a forced partner is set', () => {
     // Odoo case: test_crm_lead_convert_mass.py:61-111 (test_mass_convert_internals:
     // the existing partner of lead_w_partner is kept).
-    expect(computePartnerAssignment({ ...base, leadPartnerId: 3, forcePartnerId: 4 })).toBe(4);
+    expect(computePartnerAssignment({ ...base, leadPartnerId: 3n, forcePartnerId: 4n })).toBe(4n);
   });
 
   test('a lead without partner gets the created one when create_missing', () => {
     // Odoo case: test_crm_lead.py:876-877.
-    expect(computePartnerAssignment({ ...base, createMissing: true })).toBe(77);
+    expect(computePartnerAssignment({ ...base, createMissing: true })).toBe(77n);
   });
 
   test('an existing partner is kept over the created one', () => {
-    expect(computePartnerAssignment({ ...base, leadPartnerId: 3, createMissing: true })).toBe(3);
+    expect(computePartnerAssignment({ ...base, leadPartnerId: 3n, createMissing: true })).toBe(3n);
   });
 
   test('without create_missing an empty partner stays empty', () => {
@@ -174,7 +174,7 @@ describe('computePartnerAssignment (_handle_partner_assignment, crm_lead.py:1844
   });
 
   test('a forced partner skips creation', () => {
-    expect(computePartnerAssignment({ ...base, forcePartnerId: 4, createMissing: true })).toBe(4);
+    expect(computePartnerAssignment({ ...base, forcePartnerId: 4n, createMissing: true })).toBe(4n);
   });
 });
 
@@ -185,36 +185,36 @@ describe('computeSalesmenAssignment (_handle_salesmen_assignment, crm_lead.py:18
     // The docstring example :1861-1864: L1-S1, L2-S2, L3-S3, L4-S4, L5-S1, L6-S2.
     expect(
       computeSalesmenAssignment({
-        leadIds: [1, 2, 3, 4, 5, 6],
-        userIds: [10, 11, 12, 13],
+        leadIds: [1n, 2n, 3n, 4n, 5n, 6n],
+        userIds: [10n, 11n, 12n, 13n],
         teamId: null,
       }),
     ).toEqual([
-      { userId: 10, teamId: null, leadIds: [1, 5] },
-      { userId: 11, teamId: null, leadIds: [2, 6] },
-      { userId: 12, teamId: null, leadIds: [3] },
-      { userId: 13, teamId: null, leadIds: [4] },
+      { userId: 10n, teamId: null, leadIds: [1n, 5n] },
+      { userId: 11n, teamId: null, leadIds: [2n, 6n] },
+      { userId: 12n, teamId: null, leadIds: [3n] },
+      { userId: 13n, teamId: null, leadIds: [4n] },
     ]);
   });
 
   test('the team is written with each group', () => {
-    expect(computeSalesmenAssignment({ leadIds: [1, 2, 3], userIds: [10, 11], teamId: 5 })).toEqual(
-      [
-        { userId: 10, teamId: 5, leadIds: [1, 3] },
-        { userId: 11, teamId: 5, leadIds: [2] },
-      ],
-    );
+    expect(
+      computeSalesmenAssignment({ leadIds: [1n, 2n, 3n], userIds: [10n, 11n], teamId: 5n }),
+    ).toEqual([
+      { userId: 10n, teamId: 5n, leadIds: [1n, 3n] },
+      { userId: 11n, teamId: 5n, leadIds: [2n] },
+    ]);
   });
 
   test('no salesman but a team writes the team on every lead', () => {
     // :1869-1871 update_vals then self.write.
-    expect(computeSalesmenAssignment({ leadIds: [1, 2], userIds: [], teamId: 5 })).toEqual([
-      { userId: null, teamId: 5, leadIds: [1, 2] },
+    expect(computeSalesmenAssignment({ leadIds: [1n, 2n], userIds: [], teamId: 5n })).toEqual([
+      { userId: null, teamId: 5n, leadIds: [1n, 2n] },
     ]);
   });
 
   test('no salesman and no team writes nothing', () => {
     // steps = 0: the loop never runs.
-    expect(computeSalesmenAssignment({ leadIds: [1, 2], userIds: [], teamId: null })).toEqual([]);
+    expect(computeSalesmenAssignment({ leadIds: [1n, 2n], userIds: [], teamId: null })).toEqual([]);
   });
 });

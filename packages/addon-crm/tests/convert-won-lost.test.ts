@@ -17,15 +17,15 @@ describe('computeWonStageWrite (action_set_won, crm_lead.py:1057-1081)', () => {
   // The sales team stages of crm/tests/common.py:100-125: generic won 30,
   // team won 70.
   const wonStages = [
-    { id: 2, sequence: 30 },
-    { id: 3, sequence: 70 },
+    { id: 2n, sequence: 30 },
+    { id: 3n, sequence: 70 },
   ];
 
   test('the first won stage above the current sequence', () => {
     // Odoo case: test_crm_lead.py:560-579 (test_crm_lead_stages: from sequence 1,
     // the generic won stage 30 wins over the team won stage 70).
     expect(computeWonStageWrite({ currentStageSequence: 1, wonStages })).toEqual({
-      stageId: 2,
+      stageId: 2n,
       probability: 100,
     });
   });
@@ -33,7 +33,7 @@ describe('computeWonStageWrite (action_set_won, crm_lead.py:1057-1081)', () => {
   test('a stage between two won stages takes the next one', () => {
     // The mixed pipeline example :1064-1071.
     expect(computeWonStageWrite({ currentStageSequence: 50, wonStages })).toEqual({
-      stageId: 3,
+      stageId: 3n,
       probability: 100,
     });
   });
@@ -41,14 +41,14 @@ describe('computeWonStageWrite (action_set_won, crm_lead.py:1057-1081)', () => {
   test('a lead at the last won sequence keeps that stage', () => {
     // No strictly greater stage, the reversed search finds sequence 70 itself.
     expect(computeWonStageWrite({ currentStageSequence: 70, wonStages })).toEqual({
-      stageId: 3,
+      stageId: 3n,
       probability: 100,
     });
   });
 
   test('a lead after every won stage takes the last one', () => {
     expect(computeWonStageWrite({ currentStageSequence: 80, wonStages })).toEqual({
-      stageId: 3,
+      stageId: 3n,
       probability: 100,
     });
   });
@@ -66,8 +66,8 @@ describe('computeLostWriteValues (action_set_lost, crm_lead.py:1051-1055)', () =
   // Odoo case: test_crm_lead_convert.py:526-529 (a lost lead is not converted)
   // and test_crm_lead.py:310-316 (a lost lead gets a closing date).
   test('the lost reason is written with probability 0', () => {
-    expect(computeLostWriteValues(7)).toEqual({
-      lostReasonId: 7,
+    expect(computeLostWriteValues(7n)).toEqual({
+      lostReasonId: 7n,
       probability: 0,
       automatedProbability: 0,
     });

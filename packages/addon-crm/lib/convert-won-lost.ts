@@ -7,8 +7,10 @@
 // The stage searches, the archive write, mail/chatter and DML stay in the
 // caller: these functions only decide values.
 
+import { computeWonProbabilityValues, WON_PROBABILITY, type WonProbabilityValues } from './won';
+
 export interface WonStageCandidate {
-  readonly id: number;
+  readonly id: bigint;
   readonly sequence: number;
 }
 
@@ -21,8 +23,8 @@ export interface WonStageWriteInput {
 
 export interface WonStageWrite {
   /** Empty when there is no won stage (Odoo writes stage_id False). */
-  readonly stageId: number | null;
-  readonly probability: 100;
+  readonly stageId: bigint | null;
+  readonly probability: typeof WON_PROBABILITY;
 }
 
 /**
@@ -37,16 +39,16 @@ export interface WonStageWrite {
 export function computeWonStageWrite(input: WonStageWriteInput): WonStageWrite {
   const nextStage = input.wonStages.find((stage) => stage.sequence > input.currentStageSequence);
   if (nextStage) {
-    return { stageId: nextStage.id, probability: 100 };
+    return { stageId: nextStage.id, probability: WON_PROBABILITY };
   }
   const previousStage = [...input.wonStages]
     .reverse()
     .find((stage) => stage.sequence <= input.currentStageSequence);
-  return { stageId: previousStage ? previousStage.id : null, probability: 100 };
+  return { stageId: previousStage ? previousStage.id : null, probability: WON_PROBABILITY };
 }
 
 export interface LostWriteValues {
-  readonly lostReasonId: number | null;
+  readonly lostReasonId: bigint | null;
   readonly probability: 0;
   readonly automatedProbability: 0;
 }
@@ -61,7 +63,7 @@ export interface LostWriteValues {
  * Odoo cases: test_crm_lead_convert.py:526-529 (a lost lead is not converted)
  * and test_crm_lead.py:310-316 (a lost lead gets a closing date).
  */
-export function computeLostWriteValues(lostReasonId: number | null): LostWriteValues {
+export function computeLostWriteValues(lostReasonId: bigint | null): LostWriteValues {
   return { lostReasonId, probability: 0, automatedProbability: 0 };
 }
 
@@ -101,11 +103,7 @@ export interface StageWonUpdatesInput {
 
 export type StageWonUpdates =
   | { readonly action: 'none' }
-  | {
-      readonly action: 'forceWon';
-      readonly probability: 100;
-      readonly automatedProbability: 100;
-    }
+  | ({ readonly action: 'forceWon' } & WonProbabilityValues)
   | { readonly action: 'recompute' };
 
 /**
@@ -120,7 +118,7 @@ export function computeStageWonUpdates(input: StageWonUpdatesInput): StageWonUpd
     return { action: 'none' };
   }
   if (input.isWon) {
-    return { action: 'forceWon', probability: 100, automatedProbability: 100 };
+    return { action: 'forceWon', ...computeWonProbabilityValues() };
   }
   return { action: 'recompute' };
 }

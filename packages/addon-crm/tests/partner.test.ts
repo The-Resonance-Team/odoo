@@ -141,28 +141,28 @@ describe('computeWebsite', () => {
   });
 });
 
-const langIdByCode = new Map<string, number | null>([
-  ['en_US', 1],
-  ['fr_FR', 2],
+const langIdByCode = new Map<string, bigint | null>([
+  ['en_US', 1n],
+  ['fr_FR', 2n],
   ['xx_XX', null],
 ]);
 
 describe('computeLangId', () => {
   test('no partner keeps the lead language', () => {
-    expect(computeLangId({ langId: 2, partner: null, langIdByCode })).toBe(2);
+    expect(computeLangId({ langId: 2n, partner: null, langIdByCode })).toBe(2n);
   });
 
   test('the partner language is mapped to a lang id', () => {
-    expect(computeLangId({ langId: 2, partner: { lang: 'en_US' }, langIdByCode })).toBe(1);
+    expect(computeLangId({ langId: 2n, partner: { lang: 'en_US' }, langIdByCode })).toBe(1n);
   });
 
   test('a language missing from the map erases the value', () => {
-    expect(computeLangId({ langId: 2, partner: { lang: 'de_DE' }, langIdByCode })).toBeNull();
-    expect(computeLangId({ langId: 2, partner: { lang: null }, langIdByCode })).toBeNull();
+    expect(computeLangId({ langId: 2n, partner: { lang: 'de_DE' }, langIdByCode })).toBeNull();
+    expect(computeLangId({ langId: 2n, partner: { lang: null }, langIdByCode })).toBeNull();
   });
 
   test('a mapped empty id erases the value', () => {
-    expect(computeLangId({ langId: 2, partner: { lang: 'xx_XX' }, langIdByCode })).toBeNull();
+    expect(computeLangId({ langId: 2n, partner: { lang: 'xx_XX' }, langIdByCode })).toBeNull();
   });
 });
 
@@ -171,8 +171,8 @@ const leadAddress = {
   street2: null,
   city: 'Lead City',
   zip: '111',
-  stateId: 1,
-  countryId: 2,
+  stateId: 1n,
+  countryId: 2n,
 };
 
 describe('computePartnerAddressValues', () => {
@@ -224,7 +224,7 @@ describe('computePartnerAddressValues', () => {
       city: null,
       zip: null,
       stateId: null,
-      countryId: 5,
+      countryId: 5n,
     };
     expect(computePartnerAddressValues({ partnerAddress, leadAddress })).toEqual(partnerAddress);
   });

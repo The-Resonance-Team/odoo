@@ -1,3 +1,7 @@
+// Public leave entry point. Allocation and time exports live in their own
+// entry files (./allocation, ./time) re-exported here for compatibility.
+// Implementation lives in lib/ and is private (packages/README.md).
+
 export type {
   AllowedRequestDurationsInput,
   RequestDuration,
@@ -69,141 +73,13 @@ export { checkDate, checkDateState, checkMaxAbsencePerDay } from './lib/date-che
 
 export type { CalendarDate } from './lib/date-utils';
 
-export type {
-  DescriptionValidityValues,
-  DurationUnit,
-  TitleValues,
-} from './lib/allocation-duration';
+export type { ResourceLeaveValues } from './lib/resource-leave';
 
-export {
-  computeDescription,
-  computeDescriptionValidity,
-  computeDurationDisplay,
-  computeNumberOfHours,
-  convertDuration,
-  convertFromTypeRequestUnit,
-  convertToTypeRequestUnit,
-  getRequestUnit,
-  getTitle,
-  inverseNumberOfDaysDisplay,
-  inverseNumberOfHours,
-} from './lib/allocation-duration';
+export { isPrivateLeave, isPublicLeave } from './lib/resource-leave';
 
-export type { AccrualData, InitAccrualPlanValues } from './lib/allocation-dates';
+export type { TimeOfDay, TimeRuleTimeRangeValues } from './lib/leave-time';
 
-export {
-  checkDateFromDateTo,
-  computeAccrualPlanOnchange,
-  getDaysAfterExpiration,
-  getInitAccrualPlanValues,
-  hasExpiringDays,
-} from './lib/allocation-dates';
+export { computeTimeRuleTimeRange, floatToTime, formatTimeOfDay, TIME_MAX } from './lib/leave-time';
 
-export {
-  computeManagerId,
-  computeWorkEntryTypeId,
-  computeWorkEntryTypeOnchange,
-} from './lib/allocation-links';
-
-export type { NegativeAllocationValues } from './lib/allocation-checks';
-
-export {
-  checkAccrualPlanId,
-  checkAccrualPlanWorkEntryType,
-  checkNegativeAllocation,
-} from './lib/allocation-checks';
-
-export type {
-  AllocationState,
-  ApprovalUpdateResult,
-  ApprovalUpdateValues,
-  NextStates,
-  NextStatesValues,
-  ResponsibleForApproval,
-  ResponsibleForApprovalValues,
-  ValidationType,
-} from './lib/allocation-state';
-
-export {
-  checkApprovalUpdate,
-  getNextStatesByState,
-  getResponsibleForApproval,
-} from './lib/allocation-state';
-
-export type {
-  AccrualLevelsAtDate,
-  AccrualLevelsForAccrual,
-  LevelAtDate,
-  TransitionMode,
-} from './lib/allocation-accrual-levels';
-
-export {
-  computeLvlsBoundaries,
-  getCurrentAccrualPlanLevelIdx,
-  getCurrentAccrualPlanLevelIdxForAccrual,
-  getCurrentAccrualPlanLevels,
-  getNextLvlStart,
-} from './lib/allocation-accrual-levels';
-
-export type { AccrualBalanceData } from './lib/allocation-accrual';
-
-export {
-  addDaysToAllocation,
-  computePeriodAddedDuration,
-  getAccrualAllocationData,
-  initAccrualCalls,
-  processCarryoverDate,
-} from './lib/allocation-accrual';
-
-export type { CarryoverPlanValues } from './lib/accrual-plan';
-
-export {
-  computeCarryoverDay,
-  computeEmployeeCount,
-  computeIsBasedOnWorkedTime,
-  computeLevelCount,
-  computeShowTransitionMode,
-  getNextCarryoverDate,
-} from './lib/accrual-plan';
-
-export type {
-  AccrualFrequency,
-  AccrualLevelCheckValues,
-  AccrualLevelDateValues,
-  AccrualLevelValues,
-  AccrualValidityType,
-  AddedValueType,
-  CarryoverOptions,
-  MilestoneDate,
-  StartType,
-  UnusedAccrualAction,
-  YearlyGainValues,
-} from './lib/accrual-level-types';
-
-export {
-  checkLevelDates,
-  checkMaximumLeaves,
-  computeAccrualValidity,
-  computeActionWithUnusedAccruals,
-  computeAddedValueType,
-  computeCanModifyValueType,
-  computeCarryoverOptions,
-  computeFirstMonthDay,
-  computeMaximumLeave,
-  computeMilestoneDate,
-  computeSecondMonthDay,
-  computeSequence,
-  computeYearlyDay,
-  computeYearlyGain,
-  inverseAddedValueType,
-  inverseMilestoneDate,
-  setDay,
-} from './lib/accrual-level';
-
-export {
-  getHourlyFrequencies,
-  getLevelTransitionDate,
-  getNextDate,
-  getPreviousDate,
-  getStartDate,
-} from './lib/accrual-level-dates';
+export * from './allocation';
+export * from './time';

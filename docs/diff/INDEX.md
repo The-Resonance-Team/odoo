@@ -37,8 +37,10 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
 | [Resource master data](resource-master.md) | Calendar full-time target, days/hours per week/day, work time rate, hours checks and attendance computes/validations |
 | [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
+| [HR Holidays leave request core](hr-holidays-leave.md) | `hr.leave` request date bounds, duration in worked days/hours, working schedule, company/department, timezone fields and pure contract/absence/date checks |
 | [Resource mixin and resource core](resource-mixin.md) | `resource.mixin` field, create and copy values, calendar reads and batch grouping; `resource.resource` defaults, timezone, calendar, flexibility and pure checks; `resource.calendar` hour computes |
 | [HR read service](hr-read.md) | apps/api HR employee aggregate: display name, department complete/display name, job title, version company, dates, period state and contract wage |
+| [HR Holidays time rule and work entry type](hr-holidays-time.md) | `hr.time.rule` output merging/values and allocation credit planning; `hr.work.entry.type` fields, constraints, valid allocations, display names, balances, search helpers and expiration; the work-entry-type helpers of `hr.leave` |
 | [CRM probability](crm-probability.md) | Lead probability (naive Bayes core, stage and manual override), won status, expected and recurring revenue and their date computes |
 | [Mail message behavior](mail-message.md) | `mail.message` preview, author fields and resolution, tracking-values domain, notification recipient computes and message construction helpers |
 | [Mail followers](mail-followers.md) | Follower display name, subscribe access decision and active filter, default/customer subtypes, subscription data filter, follower add/update diff and unsubscribe rows |
@@ -67,3 +69,4 @@ This index points to the canonical, evidence-backed differences and current impl
 
 `docs/DIFF.md` remains as an anchor-preserving compatibility index for older links. Add current content to the focused files above, not to that compatibility page.
 | [Project miscellaneous](project-misc.md) | Milestone ordering, deadline status, task counts, completion, display name and search domain; recurrence period, next-occurrence predicate and checks; task type defaults, ordering, rating deadline, owner compute and personal-stage check; role color and user domain |
+| [HR holidays allocation](hr-holidays-allocation.md) | `hr.leave.allocation` duration, dates, employee/company/department propagation, negative and state checks; `hr.leave.accrual.plan` and `hr.leave.accrual.level` pure computes, accrual dates, boundaries, caps and carry-over |

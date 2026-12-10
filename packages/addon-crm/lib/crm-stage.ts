@@ -89,15 +89,6 @@ export function getPipelineStages<T extends StagePipelineValues>(stages: readonl
   return stages.filter((stage) => stage.fold !== true).sort(compareStages);
 }
 
-/**
- * `_compute_team_count` (crm_stage.py:53-55): `team_count` is the total
- * number of crm.team records, not the teams linked to the stage
- * (`search_count([])`). The count is an input.
- */
-export function computeTeamCount(allTeamCount: number): number {
-  return allTeamCount;
-}
-
 export interface IsWonWarningValues {
   /** `self._origin` is set: the stage already exists in the database. */
   readonly hasOrigin: boolean;

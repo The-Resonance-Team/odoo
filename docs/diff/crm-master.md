@@ -90,7 +90,7 @@ mean the ORM wiring is ported.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-crm/tests/` (44 tests across two files): the
+**Verified** by `packages/addon-crm/tests/` (46 tests across three files: `crm-stage.test.ts`, `crm-team.test.ts`, `crm-team-members.test.ts`): the
 listed pure cases of stage ordering and folding, visible-stage domain, stage
 team count and is-won warning; team capacity and show-capacity, monthly
 assigned totals, member ids and companies, company-member consistency,

@@ -3,7 +3,6 @@ import { describe, expect, test } from 'bun:test';
 import {
   compareStages,
   computeIsWonWarning,
-  computeTeamCount,
   getPipelineStages,
   getVisibleStagesDomain,
 } from '../index';
@@ -103,14 +102,6 @@ describe('getVisibleStagesDomain (_get_visible_stages_domain, crm_stage.py:39-42
         { op: 'condition', field: 'team_ids', operator: '=', value: false },
       ],
     });
-  });
-});
-
-describe('computeTeamCount (_compute_team_count, crm_stage.py:53-55)', () => {
-  test('the stage team count is the total number of teams', () => {
-    // :55 self.team_count = self.env['crm.team'].search_count([]).
-    expect(computeTeamCount(5)).toBe(5);
-    expect(computeTeamCount(0)).toBe(0);
   });
 });
 

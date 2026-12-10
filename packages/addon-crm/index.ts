@@ -17,7 +17,6 @@ export type {
 export {
   compareStages,
   computeIsWonWarning,
-  computeTeamCount,
   getPipelineStages,
   getVisibleStagesDomain,
 } from './lib/crm-stage';

@@ -68,3 +68,4 @@ This index points to the canonical, evidence-backed differences and current impl
 
 `docs/DIFF.md` remains as an anchor-preserving compatibility index for older links. Add current content to the focused files above, not to that compatibility page.
 | [Project miscellaneous](project-misc.md) | Milestone ordering, deadline status, task counts, completion, display name and search domain; recurrence period, next-occurrence predicate and checks; task type defaults, ordering, rating deadline, owner compute and personal-stage check; role color and user domain |
+| [HR holidays allocation](hr-holidays-allocation.md) | `hr.leave.allocation` duration, dates, employee/company/department propagation, negative and state checks; `hr.leave.accrual.plan` and `hr.leave.accrual.level` pure computes, accrual dates, boundaries, caps and carry-over |

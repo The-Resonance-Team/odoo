@@ -161,7 +161,7 @@ describe('readonly timesheet', () => {
 describe('encoding unit', () => {
   // _compute_encoding_uom_id (:132-134): company.timesheet_encode_uom_id.
   test('the company unit is assigned', () => {
-    expect(computeEncodingUomId(4)).toBe(4);
+    expect(computeEncodingUomId(4n)).toBe(4n);
     expect(computeEncodingUomId(null)).toBeNull();
   });
 });
@@ -175,33 +175,33 @@ describe('partner', () => {
     expect(
       computePartnerId({
         basePartnerId: null,
-        projectId: 10,
-        taskPartnerId: 20,
-        projectPartnerId: 30,
+        projectId: 10n,
+        taskPartnerId: 20n,
+        projectPartnerId: 30n,
       }),
-    ).toBe(20);
+    ).toBe(20n);
   });
 
   test('without a task partner the project partner is used', () => {
     expect(
       computePartnerId({
         basePartnerId: null,
-        projectId: 10,
+        projectId: 10n,
         taskPartnerId: null,
-        projectPartnerId: 30,
+        projectPartnerId: 30n,
       }),
-    ).toBe(30);
+    ).toBe(30n);
   });
 
   test('without a project the base partner is kept', () => {
     expect(
       computePartnerId({
-        basePartnerId: 40,
+        basePartnerId: 40n,
         projectId: null,
-        taskPartnerId: 20,
-        projectPartnerId: 30,
+        taskPartnerId: 20n,
+        projectPartnerId: 30n,
       }),
-    ).toBe(40);
+    ).toBe(40n);
   });
 });
 
@@ -209,12 +209,12 @@ describe('project', () => {
   // _compute_project_id (:144-148). Odoo case: test_task_with_timesheet_
   // project_change (tests/test_timesheet.py:396-437) follows the task project.
   test('the line follows the task project', () => {
-    expect(computeProjectId({ projectId: 10, taskProjectId: 20 })).toBe(20);
+    expect(computeProjectId({ projectId: 10n, taskProjectId: 20n })).toBe(20n);
   });
 
   test('a matching or missing task project keeps the line project', () => {
-    expect(computeProjectId({ projectId: 10, taskProjectId: 10 })).toBe(10);
-    expect(computeProjectId({ projectId: 10, taskProjectId: null })).toBe(10);
+    expect(computeProjectId({ projectId: 10n, taskProjectId: 10n })).toBe(10n);
+    expect(computeProjectId({ projectId: 10n, taskProjectId: null })).toBe(10n);
     expect(computeProjectId({ projectId: null, taskProjectId: null })).toBeNull();
   });
 });
@@ -222,11 +222,11 @@ describe('project', () => {
 describe('task', () => {
   // _compute_task_id (:151-152): lines without a project lose the task.
   test('a line without a project has no task', () => {
-    expect(computeTaskId({ projectId: null, taskId: 5 })).toBeNull();
+    expect(computeTaskId({ projectId: null, taskId: 5n })).toBeNull();
   });
 
   test('a line with a project keeps its task', () => {
-    expect(computeTaskId({ projectId: 10, taskId: 5 })).toBe(5);
+    expect(computeTaskId({ projectId: 10n, taskId: 5n })).toBe(5n);
   });
 });
 
@@ -234,16 +234,18 @@ describe('user', () => {
   // _compute_user_id (:163-165). Odoo case: test_timesheet_update_user_on_
   // employee (tests/test_timesheet.py:748-761) follows the employee user.
   test('the employee user is used when there is an employee', () => {
-    expect(computeUserId({ hasEmployee: true, employeeUserId: 7, defaultUserId: 3 })).toBe(7);
+    expect(computeUserId({ hasEmployee: true, employeeUserId: 7n, defaultUserId: 3n })).toBe(7n);
   });
 
   // An employee without a user leaves the many2one empty.
   test('an employee without a user leaves it empty', () => {
-    expect(computeUserId({ hasEmployee: true, employeeUserId: null, defaultUserId: 3 })).toBeNull();
+    expect(
+      computeUserId({ hasEmployee: true, employeeUserId: null, defaultUserId: 3n }),
+    ).toBeNull();
   });
 
   test('without an employee the default user is used', () => {
-    expect(computeUserId({ hasEmployee: false, employeeUserId: 7, defaultUserId: 3 })).toBe(3);
+    expect(computeUserId({ hasEmployee: false, employeeUserId: 7n, defaultUserId: 3n })).toBe(3n);
   });
 });
 
@@ -251,7 +253,7 @@ describe('department', () => {
   // _compute_department_id (:168-169): the employee department; the
   // version-fields search test (tests/test_timesheet.py:210-212) reads it.
   test('the employee department is propagated', () => {
-    expect(computeDepartmentId(9)).toBe(9);
+    expect(computeDepartmentId(9n)).toBe(9n);
     expect(computeDepartmentId(null)).toBeNull();
   });
 });
@@ -259,7 +261,7 @@ describe('department', () => {
 describe('message partners', () => {
   // _compute_message_partner_ids (:98-100): the task message partners.
   test('the task partners are propagated', () => {
-    expect(computeMessagePartnerIds([1, 2])).toEqual([1, 2]);
+    expect(computeMessagePartnerIds([1n, 2n])).toEqual([1n, 2n]);
   });
 
   test('a line without a task has none', () => {

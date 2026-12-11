@@ -106,6 +106,6 @@ export function hourlyCost(employeeHourlyCost: number | null): number {
  * `_default_user` (:516-517): the context user when set, else the
  * environment user.
  */
-export function defaultUser(contextUserId: number | null, envUserId: number): number {
+export function defaultUser(contextUserId: bigint | null, envUserId: bigint): bigint {
   return contextUserId ?? envUserId;
 }

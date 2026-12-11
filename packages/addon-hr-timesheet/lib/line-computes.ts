@@ -23,8 +23,8 @@ import { convertHoursToDays, pythonRound, type ConvertHoursToDaysValues } from '
  * message partners; a line without a task gets the empty set.
  */
 export function computeMessagePartnerIds(
-  taskMessagePartnerIds: readonly number[] | null,
-): readonly number[] {
+  taskMessagePartnerIds: readonly bigint[] | null,
+): readonly bigint[] {
   return taskMessagePartnerIds ?? [];
 }
 
@@ -71,7 +71,7 @@ export function computeReadonlyTimesheet(values: ReadonlyTimesheetValues): reado
 }
 
 /** `_compute_encoding_uom_id` (:132-134): the company timesheet encoding UoM. */
-export function computeEncodingUomId(companyTimesheetEncodeUomId: number | null): number | null {
+export function computeEncodingUomId(companyTimesheetEncodeUomId: bigint | null): bigint | null {
   return companyTimesheetEncodeUomId;
 }
 
@@ -80,17 +80,17 @@ export interface PartnerComputeValues {
    * The result of `super()._compute_partner_id()`: the account move line
    * partner or the current partner. The account move link is out of scope.
    */
-  readonly basePartnerId: number | null;
-  readonly projectId: number | null;
-  readonly taskPartnerId: number | null;
-  readonly projectPartnerId: number | null;
+  readonly basePartnerId: bigint | null;
+  readonly projectId: bigint | null;
+  readonly taskPartnerId: bigint | null;
+  readonly projectPartnerId: bigint | null;
 }
 
 /**
  * `_compute_partner_id` (:137-141): after the base compute, a line with a
  * project takes the task partner, else the project partner.
  */
-export function computePartnerId(values: PartnerComputeValues): number | null {
+export function computePartnerId(values: PartnerComputeValues): bigint | null {
   if (values.projectId == null) {
     return values.basePartnerId;
   }
@@ -98,15 +98,15 @@ export function computePartnerId(values: PartnerComputeValues): number | null {
 }
 
 export interface ProjectComputeValues {
-  readonly projectId: number | null;
-  readonly taskProjectId: number | null;
+  readonly projectId: bigint | null;
+  readonly taskProjectId: bigint | null;
 }
 
 /**
  * `_compute_project_id` (:144-148): a line with a task follows the task's
  * project; an unset task project or an already matching project is kept.
  */
-export function computeProjectId(values: ProjectComputeValues): number | null {
+export function computeProjectId(values: ProjectComputeValues): bigint | null {
   if (values.taskProjectId == null || values.projectId === values.taskProjectId) {
     return values.projectId;
   }
@@ -114,33 +114,33 @@ export function computeProjectId(values: ProjectComputeValues): number | null {
 }
 
 export interface TaskComputeValues {
-  readonly projectId: number | null;
-  readonly taskId: number | null;
+  readonly projectId: bigint | null;
+  readonly taskId: bigint | null;
 }
 
 /** `_compute_task_id` (:151-152): a line without a project loses its task. */
-export function computeTaskId(values: TaskComputeValues): number | null {
+export function computeTaskId(values: TaskComputeValues): bigint | null {
   return values.projectId == null ? null : values.taskId;
 }
 
 export interface UserComputeValues {
   readonly hasEmployee: boolean;
   /** `employee_id.user_id`; null when the employee has no user. */
-  readonly employeeUserId: number | null;
+  readonly employeeUserId: bigint | null;
   /** `_default_user()`; see `defaultUser` in ./units. */
-  readonly defaultUserId: number;
+  readonly defaultUserId: bigint;
 }
 
 /**
  * `_compute_user_id` (:163-165): the employee's user when there is an
  * employee, else the default user.
  */
-export function computeUserId(values: UserComputeValues): number | null {
+export function computeUserId(values: UserComputeValues): bigint | null {
   return values.hasEmployee ? values.employeeUserId : values.defaultUserId;
 }
 
 /** `_compute_department_id` (:168-169): the employee's department. */
-export function computeDepartmentId(employeeDepartmentId: number | null): number | null {
+export function computeDepartmentId(employeeDepartmentId: bigint | null): bigint | null {
   return employeeDepartmentId;
 }
 

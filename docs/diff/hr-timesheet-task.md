@@ -21,8 +21,8 @@ only that root file. The addon tier order is declared in
 `.dependency-cruiser.cjs`: `addon-hr-timesheet` sits in tier 4 with
 `addon-project`, above `addon-account` (tier 3), `addon-hr` (tier 2) and
 `addon-resource` (tier 1). The package depends on `@odoo/addon-uom` for
-Odoo's `float_round`; this slice's local rounding helpers are in
-`lib/timesheet-round.ts`.
+Odoo's `float_round`; this slice's exact Python `round(x, 2)` is in
+`lib/python-round.ts`.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`, `addons/hr_timesheet/models/project_task.py` and

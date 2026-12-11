@@ -40,7 +40,7 @@ export function extractAllocatedHours(
   if (!allowTimesheets || CANNOT_START_WITH_ALLOCATED_HOURS.test(displayName)) {
     return { allocatedHours: 0, displayName };
   }
-  const pattern = /\s(\d+(?:\.\d+)?)[hH]/g;
+  const pattern = new RegExp(ALLOCATED_HOURS_PATTERN, 'g');
   let allocatedHours = 0;
   for (const match of displayName.matchAll(pattern)) {
     allocatedHours += Number(match[1]);

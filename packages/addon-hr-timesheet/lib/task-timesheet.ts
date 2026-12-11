@@ -11,7 +11,7 @@
 // The `_read_group` calls, searches and field writes stay in the caller:
 // these functions take the already-read values and decide one task's value.
 
-import { pythonRound2 } from './timesheet-round';
+import { pythonRound } from './python-round';
 
 /** A timesheet row already read from `account.analytic.line`. */
 export interface TaskTimesheetLine {
@@ -84,7 +84,7 @@ export function computeProgressHours(
   if (allocatedHours > 0) {
     const totalHours = effectiveHours + subtaskEffectiveHours;
     return {
-      progress: pythonRound2(totalHours / allocatedHours),
+      progress: pythonRound(totalHours / allocatedHours, 2),
       overtime: Math.max(totalHours - allocatedHours, 0),
     };
   }

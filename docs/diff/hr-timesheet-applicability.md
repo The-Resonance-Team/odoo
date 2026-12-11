@@ -7,8 +7,8 @@ This slice ports the pure parts of the `hr_timesheet` extension of
 `account.analytic.line.calendar.employee`. The code lives in
 `packages/addon-hr-timesheet` (entry point `index.ts`, implementation private
 under `lib/`), which depends on `addon-uom` for Odoo's `float_round`. The
-addon tier is declared in `.dependency-cruiser.cjs` (tier 5, a peer of
-`addon-mrp`, above `addon-project` in tier 4).
+addon tier is declared in `.dependency-cruiser.cjs` (tier 4, a peer of
+`addon-project` and `addon-hr-expense`, above `addon-account` in tier 3).
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`. "Ported" means the pure body is in `addon-hr-timesheet` and

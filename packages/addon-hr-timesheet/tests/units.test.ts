@@ -72,11 +72,11 @@ describe('hourly cost', () => {
 describe('default user', () => {
   // _default_user (:516-517): context.get('user_id', env.user.id).
   test('the context user wins', () => {
-    expect(defaultUser(7, 3)).toBe(7);
+    expect(defaultUser(7n, 3n)).toBe(7n);
   });
 
   test('without a context user the environment user is used', () => {
-    expect(defaultUser(null, 3)).toBe(3);
+    expect(defaultUser(null, 3n)).toBe(3n);
   });
 });
 

@@ -21,9 +21,9 @@ Source: `odoo-old/addons/hr_work_entry/models/hr_work_entry_type.py`.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_check_code_unicity` | `54-97` | `checkCodeUnicity` | **Ported**: duplicates inside the batch raise first (grouped by code and country, the country name or "All"), then the searched records (`code in`, `country_id in ids + False`, `id not in`) raise with the matching message. Evidence: `tests/test_work_entry_type.py` (`test_duplicate_work_entry_type`, `test_duplicate_work_entry_type_all_countries`). |
+| `_check_code_unicity` | `54-97` | `checkCodeUnicity` | **Ported**: duplicates inside the batch raise first (grouped by code and country, the country name or "All"), then the searched records (`code in`, `country_id in ids + False`, `id not in`) raise with the same message semantics (the exact multi-line Odoo text is not reproduced). Evidence: `tests/test_work_entry_type.py` (`test_duplicate_work_entry_type`, `test_duplicate_work_entry_type_all_countries`). |
 | `_check_country_id` | `100-103` | `checkCountryId` | **Ported**: the calendars linked to the type's attendances must be in the type's country; returns the message or null. No Odoo test; derived from the source. |
-| `copy_data` | `105-111` | `copyWorkEntryTypeCode` | **Ported**: a copied type gets `code` suffixed with a random 6 hex chars unless the caller passes a code. The random suffix is an input. No Odoo test; derived from the source. |
+| `copy_data` | `105-111` | `copyWorkEntryTypeCode` | **Ported**: a copied type gets `code` suffixed with a random 6 hex chars unless the caller passes a code. The random suffix is an input. Evidence: `tests/test_work_entry_type.py` (`test_copy_work_entry_type_generates_unique_code`, `test_copy_work_entry_type_different_countries`). |
 | `_compute_resource_calendar_selectable` | `114-116` | `computeResourceCalendarSelectable` | **Ported**: selectable when `count_as == 'working_time'`. No Odoo test; derived from the source. |
 
 ## res.company
@@ -33,7 +33,7 @@ Source: `odoo-old/addons/hr_work_entry/models/res_company.py`.
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `_get_default_attendance_work_entry_type` | `13-26` | `getDefaultAttendanceWorkEntryTypeId` | **Ported**: the `002.00` type of the company country (else the environment company country), else the generic attendance type. The search and the xml id resolve to inputs. No Odoo test; derived from the source. |
-| `_compute_allowed_work_entry_type_ids` | `28-36` | `computeAllowedWorkEntryTypeIds` | **Ported**: the country's types when any exists, else the types without country. Evidence: `tests/test_work_entry_type_data.py`. |
+| `_compute_allowed_work_entry_type_ids` | `28-36` | `computeAllowedWorkEntryTypeIds` | **Ported**: the country's types when any exists, else the types without country. No Odoo test; derived from the source. Local test: `tests/company.test.ts`. |
 
 ## resource.calendar
 
@@ -41,7 +41,7 @@ Source: `odoo-old/addons/hr_work_entry/models/resource_calendar.py`.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_get_reference_hours_per_day` | `23-36` | `getReferenceHoursPerDay` | **Ported**: a day holding an absence attendance is at least the full span of the day's attendances, else the average day. Evidence: `tests/test_work_entry.py` (`test_reference_hours_per_day` style cases derive from the source). |
+| `_get_reference_hours_per_day` | `23-36` | `getReferenceHoursPerDay` | **Ported**: a day holding an absence attendance is at least the full span of the day's attendances, else the average day. No Odoo test; derived from the source. Local test: `tests/calendar.test.ts`. |
 | `_work_intervals_batch` | `38-68` | `removeAbsenceIntervals` | **Ported** as interval difference: the absence attendances are removed from the work intervals, only when computing leaves. The resource sets and interval engine come from `addon-resource`. Evidence: `tests/calendar.test.ts`. |
 | the `@api.depends` overrides | `9-21` | - | **Out of scope**: recompute triggers, not behavior. |
 

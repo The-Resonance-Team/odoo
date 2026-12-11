@@ -47,7 +47,7 @@ loop that call it stay with the caller.
 | `_get_valid_leave_intervals` | `225-239` | `getValidLeaveIntervals` | **Ported** base: the interval unchanged. hr_holidays attendance cutting is a hook. Evidence: `tests/work-entry-type.test.ts`. |
 | `_get_no_wet_or_wet_match` | `241-253` | `getNoWetOrWetMatch` | **Ported**: no type or the same type matches. Evidence: `tests/work-entry-type.test.ts`. |
 | `_get_real_attendance_work_entry_vals` | `255-281` | `getRealAttendanceWorkEntryVals` | **Ported**: one raw value per interval with UTC bounds, the payload or default type, employee/version/company ids and the `_get_more_vals_*` pairs applied after the base keys (later pairs win). Evidence: `tests/real-intervals.test.ts`. |
-| `_get_version_work_entries_values` | `283-459` | `getVersionWorkEntriesValues` | **Ported**: leaves clipped to the period and filtered per version; global/employee leaves; absence and working-time split; the fully flexible, flexible, static and attendance-based branches; split leaves; worked-leave boundaries; the leave-over-attendance values. Gaps: `_get_attendance_intervals` and `_get_resource_calendar_leaves` are inputs (searches and builders are out of scope); the timezone conversion of the clipping is instant-equivalent so only the one-day leave test needs the timezone. Evidence: `tests/version-generation.test.ts` (Odoo `test_work_entries_values_from_dates`, `test_work_entry_timezone`), `tests/version-generation-branches.test.ts` (Odoo `test_work_entry_different_calendars`, at the raw-values level). |
+| `_get_version_work_entries_values` | `283-459` | `getVersionWorkEntriesValues` | **Ported**: leaves clipped to the period and filtered per version; global/employee leaves; absence and working-time split; the fully flexible, flexible, static and attendance-based branches; split leaves; worked-leave boundaries; the leave-over-attendance values. Gaps: `_get_attendance_intervals` and `_get_resource_calendar_leaves` are inputs (searches and builders are out of scope); the timezone conversion of the clipping is instant-equivalent, so the timezone only changes the one-day/flexible split, tested in UTC and Asia/Hong_Kong. Evidence: `tests/version-generation.test.ts` (Odoo `test_work_entries_values_from_dates`, `test_work_entry_timezone`), `tests/version-generation-branches.test.ts` (Odoo `test_work_entry_different_calendars`, at the raw-values level). |
 | `_get_real_attendances` | `461-473` | `getRealAttendances` | **Ported**: attendances minus absence and worked leaves. Evidence: `tests/real-intervals.test.ts`. |
 | `_get_real_leaves_static` | `475-483` | `getRealLeavesStatic` | **Ported**: expected attendances intersected with leaves. Evidence: `tests/real-intervals.test.ts`, `tests/version-generation.test.ts`. |
 | `_get_real_leaves_static_attendance` | `485-493` | `getRealLeavesStaticAttendance` | **Ported**: working schedule intersected with leaves. Evidence: `tests/real-intervals.test.ts`, `tests/version-generation-branches.test.ts`. |
@@ -57,7 +57,7 @@ loop that call it stay with the caller.
 | `_enrich_work_entry_val` | `652-661` | `enrichWorkEntryVal` | **Ported** base: no-op. The in-place extension hook is a function argument. Evidence: `tests/postprocess.test.ts`. |
 | `_get_work_entry_merge_key` | `663-680` | `getWorkEntryMergeKey` | **Ported**: `(date, work_entry_type_id, employee_id, version_id, company_id)`, unset type/company as the empty component. Evidence: `tests/postprocess.test.ts`. |
 | `_generate_work_entries_postprocess_adapt_to_calendar` | `682-700` | `generateWorkEntriesPostprocessAdaptToCalendar` | **Ported**: an absence type is computed from the calendar, a working-time type from the real span, and a value without a type is not calendar adapted. Evidence: `tests/postprocess.test.ts`. |
-| `_get_work_days_data_by_period` | `702-750` | `getWorkDaysDataByPeriod` | **Ported**: the intervals are computed once for all periods only when there is more than one period, a calendar, and no flexible employee calendar; otherwise each period is delegated. The shared path groups employees by timezone, clips the intervals with `bisect_right` and reads days data per period. Gaps: `_attendance_intervals_batch` and `_get_work_days_data_batch` are callbacks; `localized()` is the identity for UTC-naive values. Evidence: `tests/postprocess.test.ts` (derived from the source; the Odoo tests reach it through `generate_work_entries`). |
+| `_get_work_days_data_by_period` | `702-758` | `getWorkDaysDataByPeriod` | **Ported**: the intervals are computed once for all periods only when there is more than one period, a calendar, and no flexible employee calendar; otherwise each period is delegated. The shared path groups employees by resource timezone, clips the intervals with `bisect_right` and reads days data per period. Gaps: `_attendance_intervals_batch` and `_get_work_days_data_batch` are callbacks; `localized()` is the identity for UTC-naive values. Evidence: `tests/postprocess.test.ts` (derived from the source; the Odoo tests reach it through `generate_work_entries`). |
 
 ### Related methods not in this slice
 
@@ -91,12 +91,15 @@ loop that call it stay with the caller.
   the order is observable when overlapping records of different types merge;
   this is an approximation, not verified parity.
 - The first `real_attendances` assignment of `_get_version_work_entries_values`
-  (:368) is overwritten before use (:399); the port keeps only the effective
+  (:369) is overwritten before use (:392); the port keeps only the effective
   assignment.
 - `_get_tz` / `_get_resources_per_tz` are resolved by the caller and carried on
   the version (`tz`, `resourceId`).
 - The generic attendance and leave work entry types are ids supplied by the
   caller instead of `env.ref` recordsets.
+- `endOfDay` is `23:59:59.999` where Odoo's `datetime.max.time()` is
+  `23:59:59.999999`: JS `Date` has millisecond resolution. Every period
+  boundary uses it.
 - A missing `expected_attendances_by_resource` entry is treated as empty
   intervals; Odoo indexes the dict and raises `KeyError`. The source docstring
   requires every resource to have an entry, so this only differs on a caller

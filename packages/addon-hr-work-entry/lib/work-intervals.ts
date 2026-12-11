@@ -21,6 +21,8 @@ export interface VersionPeriod {
   readonly stopDate: Date;
   readonly versionId: number;
   readonly resourceCalendarId: number | null;
+  /** `employee.tz`, 'UTC' when unset: the employee's local wall time. */
+  readonly tz: string;
   /** `version._is_fully_flexible()`. */
   readonly fullyFlexible: boolean;
 }
@@ -31,17 +33,20 @@ export interface CalendarIntervals {
   readonly publicLeaves: Intervals<Date, null>;
 }
 
+/** `tz` is the employee timezone the intervals are expressed in. */
 export type CalendarIntervalProvider = (
   calendarId: number | null,
   start: Date,
   end: Date,
+  tz: string,
 ) => CalendarIntervals;
 
+/** The resources of the batch grouped by timezone, as `resources_per_tz`. */
 export type LeaveIntervalProvider = (
   calendarId: number,
   start: Date,
   end: Date,
-  resourceIds: readonly number[],
+  resourcesByTimeZone: ReadonlyMap<string, ReadonlySet<number>>,
 ) => ReadonlyMap<number, Intervals<Date, null>>;
 
 export interface WorkIntervalsInput {
@@ -83,6 +88,7 @@ export function getWorkIntervals(input: WorkIntervalsInput): WorkIntervalsByType
       items: {
         employeeId: number;
         resourceId: number | null;
+        tz: string;
         period: Intervals<Date, null>;
       }[];
     }
@@ -103,10 +109,16 @@ export function getWorkIntervals(input: WorkIntervalsInput): WorkIntervalsByType
       }
       const scheduleCalendarId = input.scheduleCalendarId ?? versionPeriod.resourceCalendarId;
       const leaveCalendarId = versionPeriod.resourceCalendarId;
-      const cacheKey = `${scheduleCalendarId ?? 'none'}|${periodStart.getTime()}|${periodEnd.getTime()}`;
+      const tz = versionPeriod.tz;
+      const cacheKey = `${scheduleCalendarId ?? 'none'}|${tz}|${periodStart.getTime()}|${periodEnd.getTime()}`;
       let calendarIntervals = scheduleCache.get(cacheKey);
       if (!calendarIntervals) {
-        calendarIntervals = input.getCalendarIntervals(scheduleCalendarId, periodStart, periodEnd);
+        calendarIntervals = input.getCalendarIntervals(
+          scheduleCalendarId,
+          periodStart,
+          periodEnd,
+          tz,
+        );
         scheduleCache.set(cacheKey, calendarIntervals);
       }
       schedule.set(
@@ -127,6 +139,7 @@ export function getWorkIntervals(input: WorkIntervalsInput): WorkIntervalsByType
         const item = {
           employeeId: employee.id,
           resourceId: employee.resourceId ?? null,
+          tz,
           period,
         };
         if (request) request.items.push(item);
@@ -143,16 +156,18 @@ export function getWorkIntervals(input: WorkIntervalsInput): WorkIntervalsByType
   }
 
   for (const request of leaveRequests.values()) {
-    const resourceIds = [
-      ...new Set(
-        request.items.map((item) => item.resourceId).filter((id): id is number => id != null),
-      ),
-    ];
+    const resourcesByTimeZone = new Map<string, Set<number>>();
+    for (const item of request.items) {
+      if (item.resourceId == null) continue;
+      const resources = resourcesByTimeZone.get(item.tz) ?? new Set<number>();
+      resources.add(item.resourceId);
+      resourcesByTimeZone.set(item.tz, resources);
+    }
     const leaveBatch = input.getLeaveIntervals(
       request.calendarId,
       request.start,
       request.end,
-      resourceIds,
+      resourcesByTimeZone,
     );
     for (const item of request.items) {
       if (item.resourceId == null) continue;

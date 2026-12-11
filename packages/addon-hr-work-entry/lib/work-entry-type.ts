@@ -49,7 +49,8 @@ export interface CodeUnicityValues {
  * Odoo first rejects duplicates inside `self` (:62-70) and then a record whose
  * code and country already exist elsewhere (:72-97). The port replays the
  * search domain over `existingRecords` and returns the first message Odoo
- * would raise, or null.
+ * would raise, or null. Odoo's messages are multi-line; the port returns the
+ * same content on one line.
  */
 export function checkCodeUnicity(values: CodeUnicityValues): string | null {
   for (const group of groupByCodeAndCountry(values.records).values()) {

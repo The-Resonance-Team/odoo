@@ -56,7 +56,9 @@ describe('exceed', () => {
       schedule: dummyIntervals([]),
       sources: sources(source()),
     });
-    expect(result.excess.get(1)![0]).toMatchObject({ start: dt(9, 10), end: dt(9, 12) });
+    const [excess] = result.excess.get(1)!;
+    expect(excess.start.getTime()).toBe(dt(9, 10).getTime());
+    expect(excess.end.getTime()).toBe(dt(9, 12).getTime());
   });
 
   test('employer tolerance suppresses a small excess', () => {
@@ -139,10 +141,10 @@ describe('less than', () => {
       schedule: dummyIntervals([]),
       sources: sources(source()),
     });
-    expect(result.deficit.get(1)![0]).toMatchObject({
-      start: dt(9, 13),
-      end: dt(9, 17),
-    });
+    // The 3h deficit is trimmed from the start of the 13:00-17:00 gap.
+    const [deficit] = result.deficit.get(1)!;
+    expect(deficit.start.getTime()).toBe(dt(9, 14).getTime());
+    expect(deficit.end.getTime()).toBe(dt(9, 17).getTime());
   });
 });
 

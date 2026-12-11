@@ -144,7 +144,7 @@ export function makeEmployee(overrides: Partial<EmployeeRef> = {}): EmployeeRef 
 }
 
 export function makeWorkEntryType(overrides: Partial<WorkEntryTypeRef> = {}): WorkEntryTypeRef {
-  return { id: 1, amountRate: 0, countryId: null, ...overrides };
+  return { id: 1, amountRate: 1, countryId: null, ...overrides };
 }
 
 export function makeWorkIntervals(

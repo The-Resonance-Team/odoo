@@ -64,6 +64,40 @@ describe('flexible versions', () => {
     expect(values[0].workEntryTypeId).toBe(20n);
   });
 
+  test('the one-day split uses the version timezone, not UTC', () => {
+    const input = {
+      ...base,
+      dateStart: utc(2024, 0, 1),
+      dateStop: utc(2024, 0, 3),
+      expectedAttendancesByResource: new Map([[3n, intervals([])]]),
+      leaves: [
+        leave({
+          id: 1n,
+          // Two UTC days (Jan 1 18:00 - Jan 2 01:00) but one Hong Kong day.
+          dateFrom: utc(2024, 0, 1, 18),
+          dateTo: utc(2024, 0, 2, 1),
+          workEntryTypeId: 20n,
+        }),
+      ],
+      hooks: {
+        attendanceIntervals: () =>
+          intervals([[utc(2024, 0, 1, 13), utc(2024, 0, 1, 17), [attendance(1n)]]]),
+      },
+    };
+    const utcValues = getVersionWorkEntriesValues({
+      ...input,
+      versions: [version({ id: 1n, flexible: true })],
+    });
+    const hkValues = getVersionWorkEntriesValues({
+      ...input,
+      versions: [version({ id: 1n, flexible: true, tz: 'Asia/Hong_Kong' })],
+    });
+    // In UTC the leave is multi-day and misses the static schedule; in Hong
+    // Kong it is one day and keeps its exact span.
+    expect(utcValues).toEqual([]);
+    expect(hkValues.map(hours)).toEqual([7]);
+  });
+
   test('a multi-day leave is intersected with the static schedule', () => {
     const staticAttendances: SourceInterval[] = [
       [utc(2024, 0, 1, 13), utc(2024, 0, 1, 17), [attendance(1n)]],

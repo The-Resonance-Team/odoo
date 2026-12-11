@@ -24,15 +24,17 @@ export interface ConditionLabelValues {
   readonly timingStop: number;
 }
 
-/** Python's '%g' formatting, used by _compute_condition_label. */
+/** Python's '%g' formatting, used by _compute_condition_label (:307). */
 export function pythonG(value: number, precision = 6): string {
   if (Number.isNaN(value)) return 'nan';
   if (value === Number.POSITIVE_INFINITY) return 'inf';
   if (value === Number.NEGATIVE_INFINITY) return '-inf';
   if (value === 0) return '0';
-  const exponent = Math.floor(Math.log10(Math.abs(value)));
+  // C's %g rounds to the precision first: 999999.5 rounds up to 1e+06.
+  const rounded = Number(value.toPrecision(precision));
+  const exponent = Math.floor(Math.log10(Math.abs(rounded)));
   if (exponent < -4 || exponent >= precision) {
-    const [mantissa, exponentText] = value.toExponential(precision - 1).split('e');
+    const [mantissa, exponentText] = rounded.toExponential(precision - 1).split('e');
     const trimmed = mantissa.includes('.')
       ? mantissa.replace(/0+$/, '').replace(/\.$/, '')
       : mantissa;
@@ -41,11 +43,22 @@ export function pythonG(value: number, precision = 6): string {
     return `${trimmed}e${sign}${magnitude}`;
   }
   const digits = Math.max(0, precision - 1 - exponent);
-  return value.toFixed(digits).replace(/\.?0+$/, '');
+  const fixed = rounded.toFixed(digits);
+  // %g strips trailing zeros only from a fractional part: 100000 stays.
+  return fixed.includes('.') ? fixed.replace(/0+$/, '').replace(/\.$/, '') : fixed;
+}
+
+/** Python's round: half to even. */
+function roundHalfEven(value: number): number {
+  const floor = Math.floor(value);
+  const fraction = value - floor;
+  if (fraction > 0.5) return floor + 1;
+  if (fraction < 0.5) return floor;
+  return floor % 2 === 0 ? floor : floor + 1;
 }
 
 function formatHour(hours: number): string {
-  const totalMinutes = Math.round(hours * 60);
+  const totalMinutes = roundHalfEven(hours * 60);
   const hour = Math.floor(totalMinutes / 60);
   const minute = totalMinutes % 60;
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
@@ -114,7 +127,7 @@ export function computeCountryWorkEntryTypeIds(values: CountryWorkEntryTypeValue
 
 /** _compute_amount_rate (:345-348): the output type's rate, else 1. */
 export function computeAmountRate(workEntryType: WorkEntryTypeRef | null): number {
-  return workEntryType ? (workEntryType.amountRate ?? 0) : 1;
+  return workEntryType ? (workEntryType.amountRate ?? 1) : 1;
 }
 
 export interface CalendarSourceValues {

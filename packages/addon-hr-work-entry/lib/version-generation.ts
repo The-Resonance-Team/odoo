@@ -197,7 +197,7 @@ export function getVersionWorkEntriesValues(input: VersionGenerationInput): Work
 
     const realWorkedLeaves = realWorkedLeavesOf(workedLeaves, realLeaves);
     // The first real_attendances assignment of the source is overwritten
-    // before any use; only this one is effective (:368 and :399).
+    // before any use; only this one is effective (:369 and :392).
     const realAttendances = realAttendancesOf(expectedAttendances, leaves, workedLeaves);
 
     // A leave period can be linked to several resource.calendar.leaves (:401-408).

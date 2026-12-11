@@ -30,12 +30,9 @@ describe('excess planning', () => {
       }),
     );
     expect(result.created).toHaveLength(1);
-    expect(result.created![0]).toMatchObject({
-      kind: 'output',
-      ruleId: 2,
-      startUtc: dt(9, 17),
-      endUtc: dt(9, 19),
-    });
+    expect(result.created![0]).toMatchObject({ kind: 'output', ruleId: 2 });
+    expect((result.created![0].startUtc as Date).getTime()).toBe(dt(9, 17).getTime());
+    expect((result.created![0].endUtc as Date).getTime()).toBe(dt(9, 19).getTime());
     expect(result.sourceWrites).toHaveLength(1);
     expect(result.sourceWrites[0].values.spanEnd).toEqual(dt(9, 17));
     expect(result.sourceWrites[0].values.breakDuration).toBeCloseTo(1, 9);
@@ -71,16 +68,13 @@ describe('excess planning', () => {
     expect(result.sourceWrites[0].values).toMatchObject({
       workEntryTypeId: 2,
       timeRuleId: 2,
-      spanEnd: dt(9, 5),
       breakDuration: 0,
     });
+    expect((result.sourceWrites[0].values.spanEnd as Date).getTime()).toBe(dt(9, 5).getTime());
     expect(result.created).toHaveLength(1);
-    expect(result.created![0]).toMatchObject({
-      kind: 'remainder',
-      startUtc: dt(9, 5),
-      endUtc: dt(9, 12),
-      workEntryTypeId: 1,
-    });
+    expect(result.created![0]).toMatchObject({ kind: 'remainder', workEntryTypeId: 1 });
+    expect((result.created![0].startUtc as Date).getTime()).toBe(dt(9, 5).getTime());
+    expect((result.created![0].endUtc as Date).getTime()).toBe(dt(9, 12).getTime());
     expect(result.created![0].breakDuration as number).toBeCloseTo(1, 9);
   });
 

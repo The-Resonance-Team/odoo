@@ -16,12 +16,9 @@ describe('deficit planning', () => {
       }),
     );
     expect(result.created).toHaveLength(1);
-    expect(result.created![0]).toMatchObject({
-      kind: 'output',
-      ruleId: 2,
-      startUtc: dt(9, 11),
-      endUtc: dt(9, 11, 30),
-    });
+    expect(result.created![0]).toMatchObject({ kind: 'output', ruleId: 2 });
+    expect((result.created![0].startUtc as Date).getTime()).toBe(dt(9, 11).getTime());
+    expect((result.created![0].endUtc as Date).getTime()).toBe(dt(9, 11, 30).getTime());
     expect(result.deficitAlloc).toHaveLength(1);
     expect(result.deficitAlloc[0]).toMatchObject({
       hours: 0.5,
@@ -61,10 +58,8 @@ describe('deficit planning', () => {
     );
     expect(result.created).toHaveLength(2);
     expect(allocHours(result.deficitAlloc)).toBeCloseTo(0.4, 9);
-    expect(result.created![0]).toMatchObject({
-      startUtc: dt(9, 11),
-      endUtc: dt(9, 11, 10),
-    });
+    expect((result.created![0].startUtc as Date).getTime()).toBe(dt(9, 11).getTime());
+    expect((result.created![0].endUtc as Date).getTime()).toBe(dt(9, 11, 10).getTime());
     expect((result.created![1].endUtc as Date).getTime()).toBeGreaterThan(dt(9, 12).getTime());
   });
 

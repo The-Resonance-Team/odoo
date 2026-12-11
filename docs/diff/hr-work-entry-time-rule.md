@@ -62,7 +62,7 @@ at the employee boundary (see `lib/datetime.ts`).
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `_build_work_intervals_by_calendar` | `429-442` | `buildWorkIntervalsByCalendar` in `lib/work-intervals.ts` | **Ported**: one computation per baseline calendar, `false` for the employees' own schedules. Evidence: `tests/work-intervals.test.ts`. |
-| `_get_work_intervals` | `444-530` | `getWorkIntervals` | **Ported** for the assembly: version periods, clipping to the period, per-calendar caching, fully flexible marking and skipping, leave grouping by calendar and resource. Gaps: `_get_version_periods`, `version._is_fully_flexible()` and the employee timezone are inputs; `_attendance_intervals_batch` and `_leave_intervals_batch` are providers (the batch's per-timezone resource grouping included). Evidence: `tests/work-intervals.test.ts`. |
+| `_get_work_intervals` | `444-530` | `getWorkIntervals` | **Ported** for the assembly: version periods, clipping to the period, per-calendar caching, fully flexible marking and skipping, leave grouping by calendar and resource. Gaps: `_get_version_periods` and `version._is_fully_flexible()` are inputs; the employee timezone is carried on the version period and passed to the providers, and `_attendance_intervals_batch` / `_leave_intervals_batch` are providers taking it (the batch's per-timezone resource grouping included). Evidence: `tests/work-intervals.test.ts`. |
 
 ### Timing windows
 
@@ -124,6 +124,7 @@ base behavior above.
 | `_apply_output` returns source writes, created values and allocation rows instead of creating and writing records. | Intentional boundary; the DML is not ported. |
 | Interval payloads are the dummy `resource.calendar` in Odoo; here they are `null`, and the duration-based calendar check is an input. | Intentional. |
 | `float_compare` is reached through `pkg-currency`'s exported `compareCurrencyAmounts` at `1e-5`. | Intentional reuse of the existing port. |
+| `endOfDay` is `23:59:59.999` where Odoo's `datetime.max.time()` is `23:59:59.999999`. | Intentional: JS `Date` has millisecond resolution; every period boundary uses it. |
 
 ## Verified versus unknown
 

@@ -97,10 +97,10 @@ describe('_enrich_work_entry_val', () => {
 
 describe('_get_work_days_data_by_period', () => {
   const calendar = { id: 1n, hoursPerDay: 8 };
-  const employee = (id: bigint, tz = 'UTC'): WorkDaysEmployee => ({
+  const employee = (id: bigint, resourceTz = 'UTC'): WorkDaysEmployee => ({
     id,
     resourceId: id,
-    tz,
+    resourceTz,
     calendarIds: [1n],
   });
   const monday: WorkDaysPeriod = {

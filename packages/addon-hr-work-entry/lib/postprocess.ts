@@ -1,6 +1,6 @@
 // Pure merge and postprocess helpers of the hr.work.entry version generation.
 // Source: odoo-old/addons/hr_work_entry/models/hr_version.py:652-680,
-// :682-700 and :702-750 (pinned 67611077d3ee). The postprocess loop itself
+// :682-700 and :702-758 (pinned 67611077d3ee). The postprocess loop itself
 // (_generate_work_entries_postprocess :761) is out of this slice.
 
 import type { Attendance, CalendarDate, DaysData, Interval } from '@odoo/addon-resource';
@@ -68,7 +68,8 @@ export interface WorkDaysCalendar {
 export interface WorkDaysEmployee {
   readonly id: bigint;
   readonly resourceId: bigint | null;
-  readonly tz: string | null;
+  /** `resource.resource.tz` (grouped by `_get_resources_per_tz`), not hr.employee.tz. */
+  readonly resourceTz: string | null;
   /** resource_calendar_id plus every version calendar (archived versions too). */
   readonly calendarIds: readonly (bigint | null)[];
 }
@@ -119,7 +120,7 @@ function bisectRight(bounds: readonly Date[], value: Date): number {
 }
 
 /**
- * _get_work_days_data_by_period (:702-750): the planned time of employees on
+ * _get_work_days_data_by_period (:702-758): the planned time of employees on
  * several periods. The attendance intervals are computed once for all periods
  * and clipped to each of them, but only when that is valid: one period, no
  * calendar, or any employee calendar flexible (then the intervals depend on
@@ -148,7 +149,7 @@ export function getWorkDaysDataByPeriod(input: WorkDaysDataByPeriodInput): WorkD
   const employeesByTz = new Map<string, WorkDaysEmployee[]>();
   for (const period of periods) {
     for (const employee of period.employees) {
-      const tz = employee.tz ?? 'UTC';
+      const tz = employee.resourceTz ?? 'UTC';
       const employees = employeesByTz.get(tz) ?? [];
       employees.push(employee);
       employeesByTz.set(tz, employees);

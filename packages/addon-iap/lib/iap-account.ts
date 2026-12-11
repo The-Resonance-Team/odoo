@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 
 import type { OdooDomain } from './iap-common';
-import { formatPythonFloat, pythonRound } from './iap-common';
+import { formatPythonFloat, formatPythonInteger, pythonRound } from './iap-common';
 
 /** Default IAP endpoint (iap_account.py:22). */
 export const DEFAULT_IAP_ENDPOINT = 'https://iap.odoo.com';
@@ -48,7 +48,7 @@ export function computeBalance({
   unitName,
 }: IapBalanceInput): string {
   const rounded = pythonRound(balanceAmount, integerBalance ? 0 : 4);
-  const amount = integerBalance ? String(Math.trunc(rounded)) : formatPythonFloat(rounded);
+  const amount = integerBalance ? formatPythonInteger(rounded) : formatPythonFloat(rounded);
   return `${amount} ${unitName || ''}`;
 }
 

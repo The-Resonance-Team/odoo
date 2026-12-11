@@ -2,7 +2,7 @@
 // Source: odoo-old/addons/iap/models/iap_service.py and iap_service_pack.py
 // (pinned 67611077d3ee).
 
-import { formatPythonFloat, pythonRound } from './iap-common';
+import { formatPythonFloat, formatPythonInteger, pythonRound } from './iap-common';
 
 /** `iap.service` technical-name uniqueness message (iap_service.py:18-21). */
 export const SERVICE_TECHNICAL_NAME_UNIQUE_MESSAGE =
@@ -54,7 +54,7 @@ export function computeServicePackDisplayName({
   unitName,
 }: IapServicePackDisplayInput): string {
   const rounded = pythonRound(credit, integerBalance ? 0 : 4);
-  const creditText = integerBalance ? String(Math.trunc(rounded)) : formatPythonFloat(rounded);
+  const creditText = integerBalance ? formatPythonInteger(rounded) : formatPythonFloat(rounded);
   return `${name} - ${creditText} ${unitName} (${formatPythonFloat(price)} EUR)`;
 }
 

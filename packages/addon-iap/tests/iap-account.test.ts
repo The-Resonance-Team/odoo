@@ -1,3 +1,11 @@
+describe('formatPythonInteger (int f-string)', () => {
+  test('large integers keep full decimal digits', () => {
+    // String(1e21) is "1e+21"; Python's f"{int(1e21)}" is the full digits.
+    expect(formatPythonInteger(1e21)).toBe('1000000000000000000000');
+    expect(formatPythonInteger(2.9)).toBe('2');
+  });
+});
+
 import { describe, expect, test } from 'bun:test';
 
 import {
@@ -18,6 +26,7 @@ import {
   computeIsBalanceBelowWarningThreshold,
   computeNeutralizedAccountToken,
   computeWarningAlertPayload,
+  formatPythonInteger,
   hashIapToken,
   isCreditsUrlTestMode,
   matchAccountsByToken,

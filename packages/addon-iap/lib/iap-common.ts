@@ -101,6 +101,15 @@ export function formatPythonFloat(value: number): string {
 }
 
 /**
+ * Python's `f"{int(value)}"` for a truncated float: full decimal digits, never
+ * JS exponential notation (`String(1e21)` is "1e+21").
+ */
+export function formatPythonInteger(value: number): string {
+  const truncated = Math.trunc(value);
+  return Number.isSafeInteger(truncated) ? String(truncated) : BigInt(truncated).toString();
+}
+
+/**
  * `secrets.compare_digest` for two tokens: same length and no differing
  * character, with the work independent of where they differ. Used by
  * iap_account.py:187.

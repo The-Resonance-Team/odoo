@@ -5,7 +5,7 @@
 // scope.
 
 export type { DomainLeaf, OdooDomain } from './lib/iap-common';
-export { formatPythonFloat, pythonRound, tokensMatch } from './lib/iap-common';
+export { formatPythonFloat, formatPythonInteger, pythonRound, tokensMatch } from './lib/iap-common';
 
 export type {
   IapAccountInfoValues,

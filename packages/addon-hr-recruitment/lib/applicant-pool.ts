@@ -10,26 +10,6 @@
 
 import type { SimilarApplicantValues } from './similar-applicant';
 
-export interface TalentPoolRequiredValues {
-  readonly id: bigint;
-  /** `pool_applicant_id`. */
-  readonly poolApplicantId: bigint | null;
-  /** `talent_pool_ids`. */
-  readonly talentPoolIds: readonly bigint[];
-}
-
-/**
- * `_check_talent_pool_required` (:167-171): a talent (an application whose
- * pool applicant is itself) must belong to at least one talent pool. Odoo
- * raises `ValidationError`; the port returns the message or null.
- */
-export function checkTalentPoolRequired(values: TalentPoolRequiredValues): string | null {
-  if (values.poolApplicantId === values.id && values.talentPoolIds.length === 0) {
-    return 'Talent must belong to at least one Talent Pool.';
-  }
-  return null;
-}
-
 /**
  * `_compute_is_pool` (:318-320): `is_pool_applicant = talent_pool_ids`, the
  * truthiness of the many2many.

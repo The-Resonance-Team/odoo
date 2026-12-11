@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  checkTalentPoolRequired,
   computeIsApplicantInPool,
   computeIsPool,
   computeTalentPoolCount,
@@ -13,26 +12,6 @@ import {
 // Odoo 20 source: odoo-old/addons/hr_recruitment/models/hr_applicant.py.
 // _check_talent_pool_required: :167-171, _compute_talent_pool_count: :180-228,
 // _compute_is_pool: :318-320, _compute_is_applicant_in_pool: :352-394.
-
-describe('checkTalentPoolRequired (_check_talent_pool_required, :167-171)', () => {
-  test('a talent without a pool is rejected with the constraint message', () => {
-    // Odoo test: test_recruitment_talent_pools.py:380-390, clearing
-    // talent_pool_ids of a talent raises ValidationError.
-    expect(checkTalentPoolRequired({ id: 10n, poolApplicantId: 10n, talentPoolIds: [] })).toBe(
-      'Talent must belong to at least one Talent Pool.',
-    );
-  });
-
-  test('a talent with a pool passes', () => {
-    expect(
-      checkTalentPoolRequired({ id: 10n, poolApplicantId: 10n, talentPoolIds: [3n] }),
-    ).toBeNull();
-  });
-
-  test('an application linked to another pool applicant passes', () => {
-    expect(checkTalentPoolRequired({ id: 10n, poolApplicantId: 4n, talentPoolIds: [] })).toBeNull();
-  });
-});
 
 describe('computeIsPool (_compute_is_pool, :318-320)', () => {
   test('is_pool_applicant is the truthiness of talent_pool_ids', () => {

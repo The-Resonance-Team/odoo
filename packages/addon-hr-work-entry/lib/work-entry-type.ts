@@ -4,6 +4,8 @@
 // the caller: these functions only decide a value or return the message Odoo
 // would raise.
 
+import type { SourceInterval, WorkEntryType } from './types';
+
 /** `count_as` selection values. */
 export type CountAs = 'working_time' | 'absence';
 
@@ -136,8 +138,6 @@ export function computeResourceCalendarSelectable(countAs: CountAs): boolean {
 // :63-79, :81-94, :96-106, :210-223 and :241-253 (pinned 67611077d3ee).
 // The ORM searches behind _get_default_work_entry_type_id stay with the
 // caller: the types are passed in their search order.
-
-import type { SourceInterval, WorkEntryType } from './types';
 
 /** A hook value pair; later pairs override earlier keys, as Odoo's dict() does. */
 export type MoreVals = readonly (readonly [key: string, value: unknown])[];

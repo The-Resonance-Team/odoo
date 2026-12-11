@@ -6,7 +6,7 @@ import {
   dummyIntervals,
   endOfDay,
   startOfDay,
-} from '@odoo/addon-hr-work-entry';
+} from '../index';
 
 import { dt, makeRule, makeWorkIntervals } from './fixtures';
 

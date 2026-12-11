@@ -11,7 +11,7 @@ import { Intervals } from '@odoo/addon-resource';
 import type { Interval } from '@odoo/addon-resource';
 
 import { addDays, combineDayAndTime, floatToTime } from './datetime';
-import type { EmployeeRef, TimeRule, WorkIntervalsByType } from './types';
+import type { EmployeeRef, TimeRule, WorkIntervalsByType } from './rule-types';
 
 export interface VersionPeriod {
   readonly employeeId: number;

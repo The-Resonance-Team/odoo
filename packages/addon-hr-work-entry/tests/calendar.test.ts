@@ -115,7 +115,7 @@ describe('formatDuration (odoo/tools/misc.py:1627-1638)', () => {
   });
 });
 
-describe('computeAttendanceDisplayName (resource_calendar_attendance.py:33-53)', () => {
+describe('computeAttendanceDisplayName (resource_calendar_attendance.py:33-52)', () => {
   const formatHour = (hour: number) => {
     const h = String(Math.floor(hour)).padStart(2, '0');
     const m = String(Math.round((hour % 1) * 60)).padStart(2, '0');
@@ -216,7 +216,7 @@ describe('checkAttendanceWorkEntryTypeId (_check_work_entry_type_id, :58-67)', (
   });
 });
 
-describe('isWorkPeriod (_is_work_period, :69-78)', () => {
+describe('isWorkPeriod (_is_work_period, :69-79)', () => {
   test('the type must count as working time and the schedule must define work', () => {
     expect(isWorkPeriod(undefined, true)).toBe(true);
     expect(isWorkPeriod({ id: 1n, countAs: 'working_time' }, true)).toBe(true);

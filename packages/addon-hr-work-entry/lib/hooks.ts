@@ -1,6 +1,6 @@
 // The override seams of the hr.work.entry version generation, the pure form
 // of the methods extensions override in Odoo 20
-// (addons/hr_work_entry/models/hr_version.py, pinned 67611077d3ee).
+// (odoo-old/addons/hr_work_entry/models/hr_version.py, pinned 67611077d3ee).
 // Every hook is optional; the base module behavior is the default.
 
 import type { SourceInterval, VersionRef, WorkEntrySourceRecord } from './types';

@@ -6,7 +6,7 @@
 import type { Attendance, CalendarDate, DaysData, Interval } from '@odoo/addon-resource';
 import { getAttendanceIntervalsDaysData, Intervals } from '@odoo/addon-resource';
 import type { WorkEntryType, WorkEntryVal } from './types';
-import { calendarDateAt, startOfDay } from './local-datetime';
+import { calendarDateAt, localStartOfDay } from './local-datetime';
 
 /**
  * _enrich_work_entry_val (:652-661): hook called on each value once date and
@@ -184,7 +184,7 @@ export function getWorkDaysDataByPeriod(input: WorkDaysDataByPeriodInput): WorkD
           hasCalendar: calendar.hasCalendar ?? true,
           referenceHoursPerDay: calendar.referenceHoursPerDay,
           dayOf: (instant) => calendarDateAt(instant, tz),
-          startOfDay: (day) => startOfDay(day, tz),
+          startOfDay: (day) => localStartOfDay(day, tz),
         },
       );
       const periodResult = result.get(periodKey(period)) ?? new Map<bigint, DaysData>();

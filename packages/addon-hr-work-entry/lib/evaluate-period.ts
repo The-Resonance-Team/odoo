@@ -7,7 +7,7 @@ import { Intervals } from '@odoo/addon-resource';
 import { addHours, hoursBetween, secondsBetween } from './datetime';
 import { floatCompareAtDigits } from './float-utils';
 import { dummyIntervals, sumIntervals, trimHoursFromEnd, trimHoursFromStart } from './interval-ops';
-import type { PeriodSource, RecordInterval, SourceRuleInterval, TimeRule } from './types';
+import type { PeriodSource, RecordInterval, SourceRuleInterval, TimeRule } from './rule-types';
 
 export interface EvaluatePeriodInput {
   readonly rule: TimeRule;

@@ -49,10 +49,6 @@ export function addHours(value: Date, hours: number): Date {
   return new Date(value.getTime() + hours * MS_PER_HOUR);
 }
 
-export function addMilliseconds(value: Date, milliseconds: number): Date {
-  return new Date(value.getTime() + milliseconds);
-}
-
 /** YYYY-MM-DD of a naive date. */
 export function dateKey(value: Date): string {
   return `${String(value.getUTCFullYear()).padStart(4, '0')}-${String(
@@ -125,7 +121,7 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
 }
 
 /** Offset of `timeZone` at `instant`, in milliseconds, positive east of UTC. */
-export function timeZoneOffsetMs(instant: Date, timeZone: string): number {
+function timeZoneOffsetMs(instant: Date, timeZone: string): number {
   let year = 0;
   let month = 1;
   let day = 1;

@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { applyOutput, dummyIntervals, naiveDate } from '@odoo/addon-hr-work-entry';
-import type { PipelineInterval } from '@odoo/addon-hr-work-entry';
+import { applyOutput, dummyIntervals, naiveDate, type PipelineInterval } from '../index';
 
 import { applyInput, dt, excessMap, makeOutputSource, makeRule } from './fixtures';
 

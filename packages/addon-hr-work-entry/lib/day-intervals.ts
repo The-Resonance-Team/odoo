@@ -19,7 +19,7 @@ import {
   startOfDay,
 } from './datetime';
 import { weekdayFlags } from './rule-computes';
-import type { TimeRule, WorkIntervalsByType } from './types';
+import type { TimeRule, WorkIntervalsByType } from './rule-types';
 
 function emptyIntervalMap(): Intervals<Date, null> {
   return new Intervals<Date, null>();

@@ -12,7 +12,7 @@ function pythonModulo(value: number, divisor: number): number {
  * The period key of a day: the day itself for daily rules, the last day of
  * the week (given `week_start`, 0 = Monday) for weekly rules.
  */
-export function periodKey(day: Date, period: 'day' | 'week', weekStart?: string | null): Date {
+export function rulePeriodKey(day: Date, period: 'day' | 'week', weekStart?: string | null): Date {
   const base = startOfDay(day);
   if (period !== 'week') {
     return base;

@@ -10,7 +10,7 @@ import {
   mergeActiveIv,
   mergeRuleOutputs,
   toLocalDate,
-} from '@odoo/addon-hr-work-entry';
+} from '../index';
 
 import { dt, makeRule } from './fixtures';
 

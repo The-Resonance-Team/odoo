@@ -5,7 +5,7 @@ Pure `hr.version` work entry generation ports live in
 `@odoo/addon-hr-work-entry`. The functions take plain values: no ORM,
 recordset, database, context or translation. Odoo references are to the pinned
 `odoo-old` 20.0 checkout at commit `67611077d3ee`
-(`odoo/addons/hr_work_entry/models/hr_version.py` unless stated otherwise).
+(`odoo-old/addons/hr_work_entry/models/hr_version.py` unless stated otherwise).
 
 "Verified against source" means the listed unit tests assert the behavior
 derived from the cited source; it is not a differential claim against a
@@ -104,8 +104,7 @@ loop that call it stay with the caller.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-hr-work-entry/tests/` (53 tests, 89 expects
-across 5 files): default work entry type selection by country and fallback;
+**Verified** by `packages/addon-hr-work-entry/tests/`: default work entry type selection by country and fallback;
 interval type from payload and default; wet/no-wet matching; the empty base
 hooks; leave type dates delegation and override; interval leave type with
 containing, missing and merged leaves; valid leave intervals passthrough;

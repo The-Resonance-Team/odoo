@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { applyOutput, dummyIntervals } from '@odoo/addon-hr-work-entry';
+import { applyOutput, dummyIntervals } from '../index';
 
 import { allocHours, applyInput, dt, makeOutputSource, makeRule } from './fixtures';
 

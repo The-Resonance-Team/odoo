@@ -8,8 +8,9 @@
 
 import { Intervals, type CalendarDate } from '@odoo/addon-resource';
 
-/** `count_as` selection values. */
-export type CountAs = 'working_time' | 'absence';
+import type { CountAs } from './work-entry-type';
+
+export type { CountAs };
 
 /** `hr.work.entry.type` row, reduced to the fields the extensions read. */
 export interface WorkEntryTypeRef {
@@ -49,9 +50,6 @@ export function getReferenceHoursPerDay(
   const span = dayAttendances.reduce((total, attendance) => total + attendance.durationHours, 0);
   return Math.max(hoursPerDay, span);
 }
-
-/** One attendance interval with the attendance that produced it. */
-export type AttendanceInterval = readonly [start: Date, stop: Date, attendance: CalendarAttendance];
 
 /**
  * `_work_intervals_batch` (resource_calendar.py:38-68): when
@@ -136,7 +134,7 @@ function roundHalfEven(value: number): number {
 }
 
 /**
- * `_compute_display_name` (resource_calendar_attendance.py:33-53): a typed
+ * `_compute_display_name` (resource_calendar_attendance.py:33-52): a typed
  * attendance shows its type code (or name) with the duration, or the hour
  * range when not duration based; an untyped one keeps the default name.
  */
@@ -182,7 +180,7 @@ export function checkAttendanceWorkEntryTypeId(
 }
 
 /**
- * `_is_work_period` (resource_calendar_attendance.py:69-78): an attendance
+ * `_is_work_period` (resource_calendar_attendance.py:69-79): an attendance
  * whose type counts as absence is not working time, though it stays in the
  * schedule.
  */

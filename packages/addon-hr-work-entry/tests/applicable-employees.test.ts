@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { getApplicableEmployees } from '@odoo/addon-hr-work-entry';
+import { getApplicableEmployees } from '../index';
 
 import { makeEmployee, makeRule } from './fixtures';
 

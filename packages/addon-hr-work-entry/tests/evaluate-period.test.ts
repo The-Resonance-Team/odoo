@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test';
-import { dummyIntervals, endOfDay, evaluatePeriod, hoursBetween } from '@odoo/addon-hr-work-entry';
-import type { PeriodSource } from '@odoo/addon-hr-work-entry';
+import {
+  dummyIntervals,
+  endOfDay,
+  evaluatePeriod,
+  hoursBetween,
+  type PeriodSource,
+} from '../index';
 
 import { dt, makeRule } from './fixtures';
 

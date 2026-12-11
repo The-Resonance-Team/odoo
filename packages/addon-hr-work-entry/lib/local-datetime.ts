@@ -7,7 +7,7 @@
 
 import type { CalendarDate } from '@odoo/addon-resource';
 
-export interface WallClock {
+interface WallClock {
   readonly year: number;
   readonly month: number;
   readonly day: number;
@@ -38,7 +38,7 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
 }
 
 /** The wall clock `instant` reads as in `timeZone`. */
-export function wallClockAt(instant: Date, timeZone: string): WallClock {
+function wallClockAt(instant: Date, timeZone: string): WallClock {
   const values: Record<string, number> = {};
   for (const part of formatterFor(timeZone).formatToParts(instant)) {
     if (part.type !== 'literal') values[part.type] = Number(part.value);
@@ -55,7 +55,7 @@ export function wallClockAt(instant: Date, timeZone: string): WallClock {
 }
 
 /** Offset of `timeZone` at `instant`, in milliseconds, positive east of UTC. */
-export function timeZoneOffset(instant: Date, timeZone: string): number {
+function timeZoneOffset(instant: Date, timeZone: string): number {
   const wall = wallClockAt(instant, timeZone);
   const asUtc = Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute, wall.second);
   return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
@@ -66,7 +66,7 @@ export function timeZoneOffset(instant: Date, timeZone: string): number {
  * `wall.replace(tzinfo=timeZone).astimezone(UTC)`. The offset is looked up
  * twice, from the wall clock read as UTC and from the candidate instant.
  */
-export function wallClockToUtc(wall: WallClock, timeZone: string): Date {
+function wallClockToUtc(wall: WallClock, timeZone: string): Date {
   const asUtc = Date.UTC(
     wall.year,
     wall.month - 1,
@@ -89,7 +89,7 @@ export function calendarDateAt(instant: Date, timeZone: string): CalendarDate {
 }
 
 /** Midnight at the start of `day` in `timeZone`: datetime.combine(day, time.min, tzinfo=tz). */
-export function startOfDay(day: CalendarDate, timeZone: string): Date {
+export function localStartOfDay(day: CalendarDate, timeZone: string): Date {
   const [year, month, date] = day.split('-').map(Number);
   return wallClockToUtc(
     { year, month, day: date, hour: 0, minute: 0, second: 0, millisecond: 0 },

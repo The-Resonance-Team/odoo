@@ -13,7 +13,7 @@
 //   _weekday_flags                    :406-411
 //   _get_schedule_calendar            :413-427
 
-import type { EmployeeRef, TimeRule, WorkEntryTypeRef } from './types';
+import type { EmployeeRef, TimeRule, WorkEntryTypeRef } from './rule-types';
 import { parsePythonLiteral } from './python-literal';
 
 export interface ConditionLabelValues {

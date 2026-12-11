@@ -8,18 +8,18 @@ import { addDays, endOfDay, startOfDay } from './datetime';
 import { buildRuleDayIntervals } from './day-intervals';
 import { evaluatePeriod } from './evaluate-period';
 import { dummyIntervals, splitByWindow } from './interval-ops';
-import { periodKey } from './periods';
-import type {
-  EmployeeRef,
-  EvaluateRulesSource,
-  PipelineInterval,
-  SourceRuleInterval,
-  TimeRule,
-  WorkEntryTypeRef,
-  WorkIntervalsByCalendar,
-  WorkIntervalsByType,
-} from './types';
-import { emptyWorkIntervals } from './types';
+import { rulePeriodKey } from './periods';
+import {
+  emptyWorkIntervals,
+  type EmployeeRef,
+  type EvaluateRulesSource,
+  type PipelineInterval,
+  type SourceRuleInterval,
+  type TimeRule,
+  type WorkEntryTypeRef,
+  type WorkIntervalsByCalendar,
+  type WorkIntervalsByType,
+} from './rule-types';
 
 export interface EvaluateRulesInput {
   readonly rules: readonly TimeRule[];
@@ -198,7 +198,7 @@ export function evaluateRules(input: EvaluateRulesInput): EvaluateRulesResult {
         { date: Date; items: { start: Date; end: Date; sourceId: number }[] }
       >();
       for (const interval of inside) {
-        const key = periodKey(interval.start, period, rule.weekStart);
+        const key = rulePeriodKey(interval.start, period, rule.weekStart);
         const group = byPeriod.get(key.getTime());
         const item = { start: interval.start, end: interval.end, sourceId: interval.sourceId };
         if (group) group.items.push(item);

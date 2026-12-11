@@ -3,8 +3,7 @@
 // (pinned 67611077d3ee). The hr_holidays override (merging consecutive
 // slices) lives in addon-hr-holidays, outside this package's tier.
 
-import type { PipelineInterval, TimeRule } from './types';
-import { rulePp } from './types';
+import { rulePp, type PipelineInterval, type TimeRule } from './rule-types';
 
 export interface ResolvedOutputInterval extends PipelineInterval {
   readonly wet: number;

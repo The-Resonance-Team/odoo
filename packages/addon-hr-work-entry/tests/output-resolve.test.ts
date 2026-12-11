@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { resolveOutputIntervals } from '@odoo/addon-hr-work-entry';
-import type { PipelineInterval } from '@odoo/addon-hr-work-entry';
+import { resolveOutputIntervals, type PipelineInterval } from '../index';
 
 import { dt, makeRule } from './fixtures';
 

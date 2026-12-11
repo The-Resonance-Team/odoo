@@ -5,7 +5,7 @@
 
 import { planDeficitOutput } from './apply-output-deficit';
 import { planExcessOutput } from './apply-output-excess';
-import type { AllocationRow, ApplyOutputInput, ApplyOutputResult, SourceWrite } from './types';
+import type { AllocationRow, ApplyOutputInput, ApplyOutputResult, SourceWrite } from './rule-types';
 
 /**
  * _apply_output (:695-951): the values to write on the sources, the records

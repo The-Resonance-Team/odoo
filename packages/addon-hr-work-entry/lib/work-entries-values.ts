@@ -6,7 +6,7 @@
 import type { CalendarDate } from '@odoo/addon-resource';
 import { addCalendarDays } from '@odoo/addon-resource';
 import type { VersionRef, WorkEntryVal } from './types';
-import { startOfDay } from './local-datetime';
+import { localStartOfDay } from './local-datetime';
 import type { VersionGenerationInput } from './version-generation';
 import { getVersionWorkEntriesValues } from './version-generation';
 
@@ -41,8 +41,8 @@ export function getWorkEntriesValues(input: WorkEntriesValuesInput): WorkEntryVa
       ...getVersionWorkEntriesValues({
         ...input,
         versions,
-        dateStart: startOfDay(dateStart, tz),
-        dateStop: startOfDay(addCalendarDays(stopDay, 1), tz),
+        dateStart: localStartOfDay(dateStart, tz),
+        dateStop: localStartOfDay(addCalendarDays(stopDay, 1), tz),
       }),
     );
   }

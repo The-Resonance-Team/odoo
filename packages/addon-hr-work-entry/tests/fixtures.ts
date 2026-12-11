@@ -2,12 +2,24 @@
 // Records mirror the fields the ports read; no ORM is involved.
 
 import { Intervals } from '@odoo/addon-resource';
-import type {
-  CalendarLeave,
-  SourceInterval,
-  VersionRef,
-  WorkEntrySourceRecord,
-  WorkEntryVal,
+
+import {
+  dummyIntervals,
+  naiveDate,
+  type AllocationRow,
+  type ApplyOutputInput,
+  type ApplyOutputSource,
+  type CalendarLeave,
+  type EmployeeRef,
+  type EvaluateRulesSource,
+  type PipelineInterval,
+  type SourceInterval,
+  type TimeRule,
+  type TimeRuleWorkEntryTypeRef as WorkEntryTypeRef,
+  type VersionRef,
+  type WorkEntrySourceRecord,
+  type WorkEntryVal,
+  type WorkIntervalsByType,
 } from '../index';
 
 export type Payload = readonly WorkEntrySourceRecord[];
@@ -87,19 +99,6 @@ export function totalHours(values: readonly WorkEntryVal[]): number {
 
 // Shared test fixtures. Tests exercise the package through its entry point
 // (packages/README.md); this file is private to tests/.
-
-import { dummyIntervals, naiveDate } from '@odoo/addon-hr-work-entry';
-import type {
-  AllocationRow,
-  ApplyOutputInput,
-  ApplyOutputSource,
-  EmployeeRef,
-  EvaluateRulesSource,
-  PipelineInterval,
-  TimeRule,
-  TimeRuleWorkEntryTypeRef as WorkEntryTypeRef,
-  WorkIntervalsByType,
-} from '@odoo/addon-hr-work-entry';
 
 export function dt(day: number, hour = 0, minute = 0, month = 6, year = 2026): Date {
   return naiveDate(year, month, day, hour, minute);
@@ -217,8 +216,8 @@ export function excessMap(
   end: Date,
   wet?: number,
 ): Map<number, Map<number, PipelineInterval[]>> {
-  const intervals = [excessInterval(rule, start, end, wet)];
-  return new Map([[1, new Map([[1, intervals]])]]);
+  const excessIntervals = [excessInterval(rule, start, end, wet)];
+  return new Map([[1, new Map([[1, excessIntervals]])]]);
 }
 
 export function applyInput(overrides: Partial<ApplyOutputInput> = {}): ApplyOutputInput {

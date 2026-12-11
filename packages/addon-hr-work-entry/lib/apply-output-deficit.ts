@@ -4,9 +4,14 @@
 
 import { addDays, addHours, combineDayAndTime, floatToTime, hoursBetween, toUtc } from './datetime';
 import { dummyIntervals } from './interval-ops';
-import { periodKey } from './periods';
-import type { AllocationRow, ApplyOutputInput, SourceRuleInterval, TimeRule } from './types';
-import { rulePp } from './types';
+import { rulePeriodKey } from './periods';
+import {
+  rulePp,
+  type AllocationRow,
+  type ApplyOutputInput,
+  type SourceRuleInterval,
+  type TimeRule,
+} from './rule-types';
 
 function lowestSequenceRule(intervals: readonly SourceRuleInterval[]): TimeRule {
   let winner = intervals[0].rule;
@@ -37,7 +42,7 @@ export function planDeficitOutput(
       for (const interval of intervals) {
         if (interval.end.getTime() <= interval.start.getTime()) continue;
         const period = interval.rule.quantityPeriod === 'week' ? 'week' : 'day';
-        const key = periodKey(interval.start, period, interval.rule.weekStart);
+        const key = rulePeriodKey(interval.start, period, interval.rule.weekStart);
         const group = byPeriod.get(key.getTime());
         if (group) group.push(interval);
         else byPeriod.set(key.getTime(), [interval]);

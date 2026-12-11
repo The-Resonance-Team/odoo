@@ -17,8 +17,12 @@ import { dummyIntervals } from './interval-ops';
 import { resolveOutputIntervals } from './output-resolve';
 import type { ResolvedOutputInterval } from './output-resolve';
 import { minimumDate, sameSet } from './apply-output-shared';
-import type { AllocationRow, ApplyOutputInput, SourceWrite } from './types';
-import { ruleAnnotationVals } from './types';
+import {
+  ruleAnnotationVals,
+  type AllocationRow,
+  type ApplyOutputInput,
+  type SourceWrite,
+} from './rule-types';
 
 function poolSeconds(
   intervals: readonly { start: Date; end: Date; wet: number | null; pp: ReadonlySet<number> }[],

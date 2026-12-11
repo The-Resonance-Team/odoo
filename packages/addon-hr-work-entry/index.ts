@@ -33,7 +33,6 @@ export { computeAllowedWorkEntryTypeIds, getDefaultAttendanceWorkEntryTypeId } f
 export type {
   AttendanceAllowedWorkEntryTypeValues,
   AttendanceDisplayNameValues,
-  AttendanceInterval,
   CalendarAttendance,
   CheckAttendanceWorkEntryTypeValues,
   CountAs as CalendarCountAs,
@@ -61,11 +60,19 @@ export type { DateLike, GenerateWorkEntryDates } from './lib/employee';
 export { planGenerateWorkEntries, toDate } from './lib/employee';
 
 export type {
+  CalendarLeave,
+  SourceInterval,
+  VersionRef,
+  WorkEntrySourceRecord,
+  WorkEntryType,
+  WorkEntryVal,
+} from './lib/types';
+
+export type {
   AllocationRow,
   ApplyOutputInput,
   ApplyOutputResult,
   ApplyOutputSource,
-  CalendarLeave,
   CalendarSource,
   EmployeeRef,
   EvaluateRulesSource,
@@ -73,20 +80,15 @@ export type {
   PipelineInterval,
   QuantityPeriod,
   RecordInterval,
-  SourceInterval,
   SourceRuleInterval,
   SourceWrite,
   ThresholdOperator,
   TimeRule,
-  VersionRef,
-  WorkEntrySourceRecord,
-  WorkEntryType,
   WorkEntryTypeRef as TimeRuleWorkEntryTypeRef,
-  WorkEntryVal,
   WorkingHoursMode,
   WorkIntervalsByCalendar,
   WorkIntervalsByType,
-} from './lib/types';
+} from './lib/rule-types';
 
 export type { SourceIntervals } from './lib/intervals';
 
@@ -145,7 +147,6 @@ export {
   MS_PER_SECOND,
   addDays,
   addHours,
-  addMilliseconds,
   combineDayAndTime,
   dateKey,
   endOfDay,
@@ -167,8 +168,6 @@ export type { TimeOfDay } from './lib/datetime';
 
 export {
   dummyIntervals,
-  hoursOf,
-  pipelineIntervals,
   splitByWindow,
   sumIntervals,
   trimHoursFromEnd,
@@ -253,4 +252,4 @@ export {
 
 export type { DeficitAlreadyCoveredInput } from './lib/source-mixin';
 
-export { EMPTY_PP, emptyWorkIntervals, ruleAnnotationVals, rulePp } from './lib/types';
+export { EMPTY_PP, emptyWorkIntervals, ruleAnnotationVals, rulePp } from './lib/rule-types';

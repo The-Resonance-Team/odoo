@@ -11,7 +11,7 @@ import {
   getScheduleCalendar,
   pythonG,
   weekdayFlags,
-} from '@odoo/addon-hr-work-entry';
+} from '../index';
 
 import { makeRule, makeWorkEntryType } from './fixtures';
 

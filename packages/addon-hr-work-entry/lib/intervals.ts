@@ -7,7 +7,7 @@ import { Intervals } from '@odoo/addon-resource';
 import type { SourceInterval, WorkEntrySourceRecord } from './types';
 
 /** The payload of a source interval: the records that produced it. */
-export type SourcePayload = readonly WorkEntrySourceRecord[];
+type SourcePayload = readonly WorkEntrySourceRecord[];
 
 /** Source intervals of one resource. */
 export type SourceIntervals = Intervals<Date, SourcePayload>;
@@ -18,7 +18,7 @@ export type SourceIntervals = Intervals<Date, SourcePayload>;
  * keeps the first-seen order (left operand first) and documents that in the
  * ledger.
  */
-export function unionSourceRecords(left: SourcePayload, right: SourcePayload): SourcePayload {
+function unionSourceRecords(left: SourcePayload, right: SourcePayload): SourcePayload {
   const seen = new Set<bigint>();
   const result: WorkEntrySourceRecord[] = [];
   for (const record of [...left, ...right]) {

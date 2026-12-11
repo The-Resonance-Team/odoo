@@ -8,7 +8,7 @@ import { Intervals } from '@odoo/addon-resource';
 import type { Interval } from '@odoo/addon-resource';
 
 import { MS_PER_HOUR } from './datetime';
-import type { PipelineInterval } from './types';
+import type { PipelineInterval } from './rule-types';
 
 /** odoo/tools/date_utils.py sum_intervals: the total duration in hours. */
 export function sumIntervals(intervals: Iterable<Interval<Date, unknown>>): number {
@@ -112,23 +112,4 @@ export function dummyIntervals(
     [...intervals].map(([start, stop]) => [start, stop, null] as const),
     { keepDistinct },
   );
-}
-
-export function pipelineIntervals(
-  intervals: Iterable<PipelineInterval>,
-  keepDistinct = false,
-): Intervals<Date, null> {
-  return dummyIntervals(
-    [...intervals].map((interval) => [interval.start, interval.end] as const),
-    keepDistinct,
-  );
-}
-
-/** Hours of a plain [start, stop] list, as Odoo sums them. */
-export function hoursOf(intervals: Iterable<readonly [Date, Date]>): number {
-  let total = 0;
-  for (const [start, stop] of intervals) {
-    total += (stop.getTime() - start.getTime()) / MS_PER_HOUR;
-  }
-  return total;
 }

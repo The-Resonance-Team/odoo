@@ -5,8 +5,9 @@ import {
   getScheduleCalendar,
   getWorkIntervals,
   startOfDay,
-} from '@odoo/addon-hr-work-entry';
-import type { VersionPeriod, WorkIntervalsByType } from '@odoo/addon-hr-work-entry';
+  type VersionPeriod,
+  type WorkIntervalsByType,
+} from '../index';
 
 import { dt, makeEmployee, makeRule, makeWorkIntervals } from './fixtures';
 

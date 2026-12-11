@@ -14,7 +14,14 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  TURBO_UI: '0'
+  CI: 'true'
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
 jobs:
+  # The path filter runs once and every code job reads its output.
   changes:
     name: Detect changed surfaces
     runs-on: ubuntu-latest
@@ -47,16 +54,137 @@ jobs:
               - '.oxlintrc.json'
               - '.dependency-cruiser.cjs'
 
-  gates:
-    name: Format, lint, boundaries, typecheck, test, build
+  # Independent read-only checks: each runs on its own runner, in parallel.
+  format:
+    name: Format
     needs: changes
     if: >-
       github.event_name == 'push' ||
       (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
     runs-on: ubuntu-latest
-    # The suite has grown every wave and a loaded runner reached 25m10s,
-    # exactly the old limit, so the job was cancelled after its steps had all
-    # passed. Keep a hang guard, but above the observed worst case.
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Set up Bun canary
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: canary
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Format check
+        run: bun run format:check
+
+  lint:
+    name: Lint
+    needs: changes
+    if: >-
+      github.event_name == 'push' ||
+      (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Set up Bun canary
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: canary
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Lint
+        run: bun run lint
+
+  boundaries:
+    name: Deep-module boundaries
+    needs: changes
+    if: >-
+      github.event_name == 'push' ||
+      (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Set up Bun canary
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: canary
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Deep-module boundaries
+        run: bun run lint:boundaries
+
+  typecheck:
+    name: Typecheck
+    needs: changes
+    if: >-
+      github.event_name == 'push' ||
+      (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:5432/odoo_test
+      SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:5432/odoo_shadow
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Set up Bun canary
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: canary
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: bun --filter @odoo/pkg-db generate
+      - name: Typecheck
+        run: bun run check
+
+  build:
+    name: Build
+    needs: changes
+    if: >-
+      github.event_name == 'push' ||
+      (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:5432/odoo_test
+      SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:5432/odoo_shadow
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Set up Bun canary
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: canary
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: bun --filter @odoo/pkg-db generate
+      - name: Build
+        run: bun run build
+
+  # The only job that needs the database: it migrates it before the tests.
+  test:
+    name: Test
+    needs: changes
+    if: >-
+      github.event_name == 'push' ||
+      (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
+    runs-on: ubuntu-latest
+    # The suite has grown every wave and a loaded runner reached 25m10s, so
+    # keep a hang guard above the observed worst case.
     timeout-minutes: 40
     services:
       postgres:
@@ -73,10 +201,8 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      TURBO_UI: '0'
-      CI: 'true'
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+      DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
+      SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -89,23 +215,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Generate Prisma Client
-        env:
-          DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
-          SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
         run: bun --filter @odoo/pkg-db generate
-      - name: Format check
-        run: bun run format:check
-      - name: Lint
-        run: bun run lint
-      - name: Deep-module boundaries
-        run: bun run lint:boundaries
-      - name: Typecheck
-        run: bun run check
       - name: Apply migrations and check schema drift
         working-directory: packages/pkg-db
-        env:
-          DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
-          SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
         run: |
           docker exec ${{ job.services.postgres.id }} createdb -U odoo odoo_shadow
           bunx --bun prisma migrate deploy
@@ -118,6 +230,21 @@ jobs:
         env:
           SCHEMA_TEST_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
         run: bun --filter @odoo/pkg-db test:integration
+
+  # Workers are optional: the steps no-op while workers/**/Cargo.toml is absent.
+  rust:
+    name: Rust
+    needs: changes
+    if: >-
+      github.event_name == 'push' ||
+      (needs.changes.outputs.code == 'true' && github.event.pull_request.draft != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
       - name: Rust format
         if: hashFiles('workers/**/Cargo.toml') != ''
         run: cargo fmt --all --check
@@ -127,5 +254,3 @@ jobs:
       - name: Rust test
         if: hashFiles('workers/**/Cargo.toml') != ''
         run: cargo test --workspace
-      - name: Build
-        run: bun run build

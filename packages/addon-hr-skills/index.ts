@@ -1,9 +1,3 @@
-// Public entry point: pure ports of Odoo 20 hr.skill.type, hr.skill,
-// hr.skill.level, hr.job.skill and the hr.job skill extension.
-// Implementation lives in lib/ and is private (packages/README.md). ORM
-// wiring, views, data files and DML are not ported; docs/diff/hr-skills-master.md
-// maps every method to ported, gap or out of scope.
-
 export type {
   SkillCreateCommand,
   SkillTypeContent,
@@ -13,6 +7,7 @@ export type {
   SkillTypeLevelOnchangePlan,
   SkillTypeOrder,
 } from './lib/hr-skill-type';
+
 export {
   checkSkillTypeContent,
   compareSkillTypeOrder,
@@ -27,6 +22,7 @@ export {
 } from './lib/hr-skill-type';
 
 export type { SkillDisplayNameValues, SkillOrder } from './lib/hr-skill';
+
 export {
   compareSkillOrder,
   computeSkillColor,
@@ -35,6 +31,7 @@ export {
 } from './lib/hr-skill';
 
 export type { SkillLevelOrder, SkillLevelRef } from './lib/hr-skill-level';
+
 export {
   checkLevelProgress,
   compareSkillLevelOrder,
@@ -49,8 +46,9 @@ export type {
   IndividualSkillDisplayNameValues,
   SkillTypeCandidate,
 } from './lib/hr-job-skill';
+
 export {
-  canEditCertificationValidityPeriod,
+  canEditCertificationValidityPeriod as canEditJobSkillCertificationValidityPeriod,
   computeIndividualSkillDisplayName,
   computeSkillId,
   computeValidFromDefault,
@@ -65,6 +63,7 @@ export type {
   JobSkillLink,
   JobSkillValidity,
 } from './lib/hr-job';
+
 export {
   computeCurrentJobSkillIds,
   computeSkillIds,
@@ -74,3 +73,44 @@ export {
   searchCurrentJobSkillDomain,
   UnsupportedJobSkillSearchOperator,
 } from './lib/hr-job';
+
+export type { CreateIndividualSkillValues, IndividualSkillRef, SkillTypeRef } from './lib/types';
+
+export {
+  checkDate,
+  checkSkillLevel,
+  checkSkillType,
+  compareIndividualSkillOrder,
+  computeCertificationSkillTypeCount,
+  computeColor,
+  computeDisplayName,
+  computeDisplayWarningMessage,
+  computeIsCertification,
+  computeIsCertificationOnchange,
+  canEditCertificationValidityPeriod,
+  computeLevelProgress,
+  computeLevelsCount as computeSkillTypeLevelsCount,
+  getPassiveFields,
+  selectDefaultSkillTypeId,
+} from './lib/individual-skill';
+
+export type {
+  DateCheckSkill,
+  IndividualSkillOrderValues,
+  IsCertificationOnchangeResult,
+  IsCertificationOnchangeValues,
+  SkillLevelCheckValues,
+  SkillTypeCheckValues,
+} from './lib/individual-skill';
+
+export type { OverlappingIndividualSkill } from './lib/overlap';
+
+export { checkNotOverlappingRegularSkill, findOverlappingIndividualSkills } from './lib/overlap';
+
+export type { ExpireIndividualSkillsPlan, ExpireIndividualSkillsValues } from './lib/expire';
+
+export { planExpireIndividualSkills } from './lib/expire';
+
+export type { CreateIndividualSkillsPlan, CreateIndividualSkillsValues } from './lib/create';
+
+export { planCreateIndividualSkills } from './lib/create';

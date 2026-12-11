@@ -68,9 +68,9 @@ describe('computeTechnicalIsNewDefault (_compute_technical_is_new_default, :30-3
 
 describe('computeSkillLevelId (_compute_skill_level_id, mixin :241-247)', () => {
   const languages = [
-    { id: 1n, defaultLevel: true },
-    { id: 2n, defaultLevel: false },
-    { id: 3n, defaultLevel: false },
+    { id: 1n, name: 'Level 1', levelProgress: 0, defaultLevel: true },
+    { id: 2n, name: 'Level 2', levelProgress: 0, defaultLevel: false },
+    { id: 3n, name: 'Level 3', levelProgress: 0, defaultLevel: false },
   ];
 
   test('the default level is selected', () => {
@@ -80,8 +80,8 @@ describe('computeSkillLevelId (_compute_skill_level_id, mixin :241-247)', () => 
   test('without a default the first level in _order is selected', () => {
     expect(
       computeSkillLevelId(10n, [
-        { id: 2n, defaultLevel: false },
-        { id: 3n, defaultLevel: false },
+        { id: 2n, name: 'Level 2', levelProgress: 0, defaultLevel: false },
+        { id: 3n, name: 'Level 3', levelProgress: 0, defaultLevel: false },
       ]),
     ).toBe(2n);
   });
@@ -89,8 +89,8 @@ describe('computeSkillLevelId (_compute_skill_level_id, mixin :241-247)', () => 
   test('several defaults keep the first in _order', () => {
     expect(
       computeSkillLevelId(10n, [
-        { id: 2n, defaultLevel: true },
-        { id: 3n, defaultLevel: true },
+        { id: 2n, name: 'Level 2', levelProgress: 0, defaultLevel: true },
+        { id: 3n, name: 'Level 3', levelProgress: 0, defaultLevel: true },
       ]),
     ).toBe(2n);
   });

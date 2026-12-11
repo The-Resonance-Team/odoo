@@ -1,3 +1,4 @@
+import type { SkillLevelRef } from './types';
 // Pure port of Odoo 20 hr.skill.level master-data behavior.
 // Source: odoo-old/addons/hr_skills/models/hr_skill_level.py and the
 // default-level selection of hr_individual_skill_mixin.py (pinned
@@ -49,10 +50,7 @@ export function computeTechnicalIsNewDefault(): false {
   return false;
 }
 
-export interface SkillLevelRef {
-  readonly id: bigint;
-  readonly defaultLevel: boolean;
-}
+export type { SkillLevelRef } from './types';
 
 /**
  * `_compute_skill_level_id` (hr_individual_skill_mixin.py:241-247): without a

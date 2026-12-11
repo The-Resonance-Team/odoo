@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   JOB_SKILL_LINKED_FIELD,
   JOB_SKILL_REC_NAME,
-  canEditCertificationValidityPeriod,
+  canEditJobSkillCertificationValidityPeriod,
   computeIndividualSkillDisplayName,
   computeSkillId,
   computeValidFromDefault,
@@ -29,7 +29,7 @@ describe('hr.job.skill identity', () => {
   });
 
   test("a job skill cannot edit a certification's validity period", () => {
-    expect(canEditCertificationValidityPeriod()).toBe(false);
+    expect(canEditJobSkillCertificationValidityPeriod()).toBe(false);
   });
 });
 

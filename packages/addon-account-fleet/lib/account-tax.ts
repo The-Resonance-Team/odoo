@@ -12,13 +12,15 @@
 // the key fields). An unset many2one is Odoo False, represented as null like
 // pkg-tax's key ids.
 
+import { isTruthyId } from './shared';
+
 /** `kwargs` of the tax prep methods: only vehicle_id is read. */
-export interface VehicleExtraValues {
+interface VehicleExtraValues {
   readonly vehicleId?: bigint | null;
 }
 
 /** A record or dict the tax prep methods read: only vehicle_id is read. */
-export interface VehicleRecord {
+interface VehicleRecord {
   readonly vehicleId?: bigint | null;
 }
 
@@ -40,11 +42,6 @@ export function computeBaseLineFieldVehicleId(
     return isTruthyId(record.vehicleId) ? record.vehicleId : null;
   }
   return null;
-}
-
-/** Python truthiness of a record id: an empty recordset (null) or 0 is False. */
-function isTruthyId(id: bigint | null | undefined): id is bigint {
-  return id !== null && id !== undefined && id !== 0n;
 }
 
 /**

@@ -5,6 +5,8 @@
 // The searches, the read groups and the attendance interval builder stay in
 // the caller; this module only folds their results.
 
+import { unionById } from './shared';
+
 export interface CalendarLeaveRef {
   readonly id: bigint;
   /** `calendar_id`; null when the leave is company-wide. */
@@ -76,20 +78,6 @@ export interface CalendarLeaveData {
   readonly resourceIds: readonly bigint[];
   readonly dateFrom: Date;
   readonly dateTo: Date;
-}
-
-function unionById(
-  left: readonly CalendarLeave[],
-  right: readonly CalendarLeave[],
-): readonly CalendarLeave[] {
-  const seen = new Set<bigint>();
-  const result: CalendarLeave[] = [];
-  for (const leave of [...left, ...right]) {
-    if (seen.has(leave.id)) continue;
-    seen.add(leave.id);
-    result.push(leave);
-  }
-  return result;
 }
 
 function unionIds(left: readonly bigint[], right: readonly bigint[]): readonly bigint[] {

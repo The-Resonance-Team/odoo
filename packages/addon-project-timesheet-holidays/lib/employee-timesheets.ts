@@ -6,6 +6,7 @@
 // The searches, creates, writes and unlinks stay in the caller.
 
 import type { CalendarLeave, WorkTimeCalendarEntries } from './calendar-leaves';
+import { unionById } from './shared';
 import {
   prepareGlobalLeaveTimesheetValues,
   type GlobalLeaveEmployeeRef,
@@ -127,20 +128,6 @@ export interface FutureHolidayPlanInput {
   ) => WorkTimeCalendarEntries;
   /** `fields.Datetime.today()`: leaves before it are ignored. */
   readonly today: Date;
-}
-
-function unionById(
-  left: readonly CalendarLeave[],
-  right: readonly CalendarLeave[],
-): readonly CalendarLeave[] {
-  const seen = new Set<bigint>();
-  const result: CalendarLeave[] = [];
-  for (const leave of [...left, ...right]) {
-    if (seen.has(leave.id)) continue;
-    seen.add(leave.id);
-    result.push(leave);
-  }
-  return result;
 }
 
 /**

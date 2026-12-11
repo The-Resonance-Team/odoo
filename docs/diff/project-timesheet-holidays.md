@@ -9,9 +9,8 @@ files are 739 lines.
 
 This slice adds `packages/addon-project-timesheet-holidays`, a deep module
 with one root entry point, `index.ts`, and `lib/` private. It sits in tier 5
-of `.dependency-cruiser.cjs` (above `addon-hr-timesheet` and
-`addon-hr-holidays`, both tier 4) and declares those two addons as
-dependencies. Tests import the package through its root entry only.
+of `.dependency-cruiser.cjs` (above `addon-hr-timesheet`, tier 4, and
+`addon-hr-holidays`, tier 3) and declares those two addons as dependencies. Tests import the package through its root entry only.
 
 Out of scope: views, data, mail templates, security, controllers, the
 `account.analytic.line` and `hr.leave` field/schema declarations and every

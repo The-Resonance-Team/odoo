@@ -36,6 +36,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [MRP read service](mrp-read.md) | apps/api MRP production aggregate: applied, partial and unapplied computes, stored fields and unknowns |
 | [HR master data](hr-master.md) | Department complete/display names, hierarchy and company propagation, member counts; job employee counts, recruiter, company and recruitment checks |
 | [HR recruitment master data](hr-recruitment-master.md) | Recruitment stage sequence, warning visibility, default context and defaults; refuse reason template domain, active link and defaults; category color draw and unique name; degree score range and unique name; source has-domain, alias name, defaults and domain |
+| [HR recruitment applicant core](hr-recruitment-applicant.md) | `hr.applicant` contact, talent-pool, application-count, day/delay, meeting-display, status, company/department/stage/recruiter and display-name computes |
 | [Resource master data](resource-master.md) | Calendar full-time target, days/hours per week/day, work time rate, hours checks and attendance computes/validations |
 | [HR version](hr-version.md) | `hr.version` date start/end computes, contract date and overlap checks, wage helpers and company/employee consistency |
 | [HR attendance](hr-attendance.md) | `hr.attendance` record computes and checks: day/date/color/display name, manager and own rights, allowed time types and domain, worked hours, break duration, check-in/check-out order, overlap validity and localized break proration |

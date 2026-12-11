@@ -47,7 +47,11 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 | --- | --- | --- | --- |
 | `action_register` | `9-30` | `planDepartureEquipmentCleanup` | **Ported** as a plan: the employee message (singular reads the first departure's employee, as Odoo's `self.employee_id.name` does), one message per equipment and the final unassignment. Evidence: `tests/test_employee_departure_maintenance.py:10-29`. The `message_post` and the write stay in the caller. |
 
-## update wizard (`update.py`)
+## publisher warranty activity filter (`update.py`)
+
+`update.py` extends `publisher_warranty.contract`, not an equipment update
+wizard; the issue wording was stale. Odoo's `test_update.py` covers the
+resulting light-user count.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |

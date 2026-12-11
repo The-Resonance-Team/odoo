@@ -127,12 +127,14 @@ describe('getTrackLogDefaultSubtypeId (_track_log_get_default_subtype, :54-58)',
 
 describe('searchIsAssignedDomain (_search_is_assigned, :85-92)', () => {
   const fields = ['employee_id', 'department_id'];
-  test('assigned is the OR of the fields set', () => {
+  test('assigned is the prefixed OR of the fields set', () => {
     expect(searchIsAssignedDomain('=', true, fields)).toEqual([
+      '|',
       ['employee_id', '!=', false],
       ['department_id', '!=', false],
     ]);
     expect(searchIsAssignedDomain('!=', false, fields)).toEqual([
+      '|',
       ['employee_id', '!=', false],
       ['department_id', '!=', false],
     ]);

@@ -8,6 +8,8 @@ import { addHours, addMonths, addRepeatInterval, compareOdooDateTimes, dateOf } 
 describe('addHours (_compute_schedule_end, :348-350)', () => {
   test('one hour later on the same day', () => {
     expect(addHours('2026-01-05 10:15:00', 1)).toBe('2026-01-05 11:15:00');
+    // A fractional request duration must not be truncated to whole hours.
+    expect(addHours('2026-01-05 10:15:00', 1.5)).toBe('2026-01-05 11:45:00');
   });
 
   test('crosses midnight and the month boundary', () => {

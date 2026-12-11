@@ -107,8 +107,8 @@ export function getTrackLogDefaultSubtypeId(values: TrackLogSubtypeValues): bigi
   return tracksEmployee || tracksDepartment ? values.assignSubtypeId : values.defaultSubtypeId;
 }
 
-/** One OR/AND domain leaf; the caller turns it into the ORM domain. */
-export type AssignDomain = readonly (readonly [string, string, false])[];
+/** One domain element: the '|' prefix operator or a leaf. */
+export type AssignDomainElement = '|' | readonly [string, string, false];
 
 /**
  * `_search_is_assigned` (:85-92): only '=' and '!=' over a boolean are
@@ -119,8 +119,15 @@ export function searchIsAssignedDomain(
   operator: string,
   value: boolean,
   assignFields: readonly string[],
-): AssignDomain | null {
+): readonly AssignDomainElement[] | null {
   if ((operator !== '=' && operator !== '!=') || (value !== true && value !== false)) return null;
   const assigned = (operator === '=') === value;
-  return assignFields.map((field) => [field, assigned ? '!=' : '=', false] as const);
+  const leaves = assignFields.map((field) => [field, assigned ? '!=' : '=', false] as const);
+  if (!assigned) return leaves;
+  // Domain.OR folds right: '|', a, '|', b, c.
+  function or(items: readonly (readonly [string, string, false])[]): AssignDomainElement[] {
+    if (items.length <= 1) return [...items];
+    return ['|', items[0], ...or(items.slice(1))];
+  }
+  return or(leaves);
 }

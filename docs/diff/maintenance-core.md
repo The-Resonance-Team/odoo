@@ -162,17 +162,20 @@ pinned source. Each test names the Odoo method and line range it covers.
 - ORM compute/store/`depends` wiring, recompute triggers and cache
   behavior; the ported functions decide values only.
 - `_read_group` ordering: the stage compute depends on the group iteration
-  order and on recordset union order before the stable sequence sort; the
-  caller supplies the rows, so SQL group order is not claimed.
+  order before the stable sequence sort; the caller supplies the rows, so SQL
+  group order is not claimed. Within a group, an `id:recordset` aggregate is
+  `ARRAY_AGG(id ORDER BY id)` (odoo/orm/models.py:339), so the port takes the
+  group's ids in ascending id order.
 - Translations: messages are the English source strings (including the
   typographic apostrophe of the category unlink message); Odoo runs them
   through `_`/`self.env._`.
 - The SQL `UNIQUE` semantics beyond the pure comparator: collation, case
   sensitivity and PostgreSQL storage. The port treats null as NULL and the
   empty string as a value.
-- `_compute_duration` on extreme floating-point values: `pythonRound`
-  reproduces half-even rounding on the trimmed binary value, not CPython's
-  exact decimal shortest-representation algorithm for every double.
+- `_compute_duration` rounding: `pythonRound` now reproduces CPython's
+  `round()` exactly (ties to even over the exact binary value, then the
+  nearest double to the decimal). The conversion of the rounded value to an
+  integer field is the caller's.
 - `planRecurringCopy` with `repeat_type = 'until'` and no `repeat_until`:
   the Python source compares a date with False and would raise a TypeError;
   the port copies nothing and the behavior is unknown.

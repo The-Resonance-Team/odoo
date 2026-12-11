@@ -61,20 +61,23 @@ describe('computeStageId (_compute_stage_id, :390-423)', () => {
     expect(computeStageId([], [{ teamId: 1n, stageId: 10n }])).toEqual([{ stageId: null }]);
   });
 
-  test('equal sequences keep the recordset union order (stable sort)', () => {
+  // _read_group aggregates an id:recordset as ARRAY_AGG(id ORDER BY id)
+  // (odoo/orm/models.py:339), so a group is id-ordered, and the stable sort
+  // of equal sequences keeps the first id.
+  test('equal sequences keep the id-ordered recordset order (stable sort)', () => {
     expect(
       computeStageId(
         [
           {
             teamId: null,
             stages: [
-              { id: 21n, sequence: 1 },
               { id: 20n, sequence: 1 },
+              { id: 21n, sequence: 1 },
             ],
           },
         ],
         [{ teamId: null, stageId: null }],
       ),
-    ).toEqual([{ stageId: 21n }]);
+    ).toEqual([{ stageId: 20n }]);
   });
 });

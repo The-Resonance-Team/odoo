@@ -3,7 +3,7 @@
 // wiring, views, security and DML are not ported; docs/diff/hr-maintenance.md
 // maps every method to ported, gap or out of scope.
 
-export type { AssignDomain } from './lib/equipment';
+export type { AssignDomainElement } from './lib/equipment';
 export type {
   AssignmentHandlerValues,
   OwnerMethodValues,

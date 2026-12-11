@@ -56,10 +56,14 @@ function formatOdooDateTime(value: Date): OdooDateTime {
   return `${day} ${pad(value.getUTCHours())}:${pad(value.getUTCMinutes())}:${pad(value.getUTCSeconds())}`;
 }
 
-/** `datetime + relativedelta(hours=n)`; `_compute_schedule_end` uses one hour. */
+/**
+ * `datetime + relativedelta(hours=n)`; `_compute_schedule_end` uses one hour
+ * and `planRecurringCopy` a request duration, which can be fractional, so the
+ * hours are added as milliseconds (a `setUTCHours` would truncate them).
+ */
 export function addHours(value: OdooDateTime, hours: number): OdooDateTime {
   const date = toUtc(value);
-  date.setUTCHours(date.getUTCHours() + hours);
+  date.setTime(date.getTime() + hours * 3_600_000);
   return formatOdooDateTime(date);
 }
 

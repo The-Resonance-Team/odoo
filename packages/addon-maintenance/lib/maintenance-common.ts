@@ -30,13 +30,34 @@ export function isOdooTruthy(value: unknown): boolean {
  * decimal tie into a one-ulp miss; exact binary ties still round to even.
  */
 export function pythonRound(value: number, digits: number): number {
-  const factor = 10 ** digits;
-  const scaled = Number((value * factor).toPrecision(15));
-  const floor = Math.floor(scaled);
-  const fraction = scaled - floor;
-  if (fraction > 0.5) return (floor + 1) / factor;
-  if (fraction < 0.5) return floor / factor;
-  return (floor % 2 === 0 ? floor : floor + 1) / factor;
+  if (Number.isNaN(value)) throw new Error('cannot convert float NaN to integer');
+  if (!Number.isFinite(value)) throw new Error('cannot convert float infinity to integer');
+  if (value === 0) return value;
+  const view = new DataView(new ArrayBuffer(8));
+  view.setFloat64(0, value, false);
+  const high = view.getUint32(0, false);
+  const low = view.getUint32(4, false);
+  const negative = (high & 0x80000000) !== 0;
+  const exponentBits = (high >>> 20) & 0x7ff;
+  const fractionBits = (BigInt(high & 0xfffff) << 32n) | BigInt(low);
+  const mantissa = negative
+    ? -(exponentBits === 0 ? fractionBits : (1n << 52n) | fractionBits)
+    : exponentBits === 0
+      ? fractionBits
+      : (1n << 52n) | fractionBits;
+  const exponent = exponentBits === 0 ? -1074 : exponentBits - 1075;
+  let numerator = mantissa * 10n ** BigInt(digits);
+  let denominator = 1n;
+  if (exponent > 0) numerator <<= BigInt(exponent);
+  else if (exponent < 0) denominator <<= BigInt(-exponent);
+  let quotient = numerator / denominator;
+  const remainder = numerator % denominator;
+  const twice = 2n * (remainder < 0n ? -remainder : remainder);
+  if (twice > denominator || (twice === denominator && quotient % 2n !== 0n)) {
+    quotient += numerator < 0n ? -1n : 1n;
+  }
+  if (quotient === 0n) return value < 0 ? -0 : 0;
+  return Number(digits === 0 ? `${quotient}` : `${quotient}e-${digits}`);
 }
 
 /** `int(value or 0)`, the cache conversion of an Odoo Integer field. */

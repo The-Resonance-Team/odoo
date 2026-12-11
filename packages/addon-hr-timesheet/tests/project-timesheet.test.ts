@@ -71,6 +71,10 @@ describe('computeIsInternalProject (_compute_is_internal_project, :54-57)', () =
     expect(computeIsInternalProject(null, 1n)).toBe(false);
     expect(computeIsInternalProject(null, null)).toBe(false);
   });
+
+  test('an empty internal project id matches nothing', () => {
+    expect(computeIsInternalProject(7n, null)).toBe(false);
+  });
 });
 
 describe('computeRemainingHours (_compute_remaining_hours, :71-82)', () => {
@@ -98,6 +102,13 @@ describe('computeRemainingHours (_compute_remaining_hours, :71-82)', () => {
     );
     expect(computeRemainingHours({ unitAmountSum: 2.675, allocatedHours: 10 }).effectiveHours).toBe(
       2.67,
+    );
+  });
+
+  test('the effective hours round half to even', () => {
+    // Python round(0.125, 2) is 0.12, not 0.13.
+    expect(computeRemainingHours({ unitAmountSum: 0.125, allocatedHours: 1 }).effectiveHours).toBe(
+      0.12,
     );
   });
 });
@@ -165,6 +176,18 @@ describe('computeTimesheetStatValues (_compute_timesheet_stat_values, :84-120)',
       statSuccessRate: 133,
     });
   });
+
+  test('125% reports the excess hours and rate', () => {
+    // test_project_update_reflects_task_allocated_hours_and_timesheet
+    // (test_timesheet.py:837-877): 12h allocated, 15h spent -> 125%.
+    expect(
+      computeTimesheetStatValues({ ...hours, allocatedHours: 12, totalTimesheetTime: 15 }),
+    ).toEqual({
+      statTimesheetValue: '15 / 12 Hours',
+      statExtraTimeValue: '3 Hours (+25%)',
+      statSuccessRate: 125,
+    });
+  });
 });
 
 describe('computeTotalTimesheetTime (_compute_total_timesheet_time, :149-170)', () => {
@@ -221,6 +244,13 @@ describe('computeTotalTimesheetTime (_compute_total_timesheet_time, :149-170)', 
         rows: [{ productUomFactor: 1, unitAmount: 1 / 3 }],
       }),
     ).toBe(0.33);
+  });
+
+  test('no timesheet gives 0', () => {
+    // test_ensure_product_uom_set_in_timesheet (test_timesheet.py:575-598).
+    expect(
+      computeTotalTimesheetTime({ encodeUomInDays: false, encodeUomFactor: 1, rows: [] }),
+    ).toBe(0);
   });
 });
 

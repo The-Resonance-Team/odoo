@@ -61,6 +61,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Project master data](project-master.md) | Task counters, favorite flag, milestone selection and progress, company/team-member/working-time computes, status, rating, collaborator, feature-group, stage and tag pure behavior |
 | [Resource intervals](resource-intervals.md) | Interval engine, attendance date selection, days data, closest work time, unusual days and default attendances |
 | [Project task behavior](project-task.md) | `project.task` core computes: project propagation and display, dependency-driven state and is-closed, personal stage, task dependencies, recurrence, elapsed working time and sub-task allocated hours |
+| [HR timesheet task](hr-timesheet-task.md) | `project.task` timesheet computes: effective, remaining, total and sub-task hours, progress and overtime, allow-timesheets and allocated-hours parsing; the shared project encode UoM |
 | [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |

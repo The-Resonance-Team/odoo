@@ -6,7 +6,7 @@
 
 import type { CalendarDate } from '@odoo/addon-hr';
 
-import { addDays } from './calendar-date';
+import { addDays } from './dates';
 import { findOverlappingIndividualSkills } from './overlap';
 import type { IndividualSkillRef } from './types';
 

@@ -12,7 +12,7 @@ export const DATE_MIN: CalendarDate = '0001-01-01';
 /** Python date.max, the upper sentinel of an open period bound. */
 export const DATE_MAX: CalendarDate = '9999-12-31';
 
-export function compareCalendarDates(left: CalendarDate, right: CalendarDate): number {
+function compareCalendarDates(left: CalendarDate, right: CalendarDate): number {
   return left < right ? -1 : left > right ? 1 : 0;
 }
 

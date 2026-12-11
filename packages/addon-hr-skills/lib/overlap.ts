@@ -6,7 +6,7 @@
 // The Domain construction and the search stay in the caller: it supplies the
 // rows the search would return and receives the overlapping pairs.
 
-import { DATE_MAX } from './calendar-date';
+import { DATE_MAX } from './dates';
 import type { IndividualSkillRef } from './types';
 
 export interface OverlappingIndividualSkill {
@@ -31,7 +31,7 @@ function pushTo<K>(map: Map<K, IndividualSkillRef[]>, key: K, value: IndividualS
 }
 
 /**
- * The date comparison of :175-183, clause by clause. An open `valid_to`
+ * The date comparison of :186-192, clause by clause. An open `valid_to`
  * (null) reads as an open end; Odoo's second clause would compare a date to
  * `False` (a Python TypeError) when the new value has no stop date, so that
  * case is an intentional difference documented in the ledger.

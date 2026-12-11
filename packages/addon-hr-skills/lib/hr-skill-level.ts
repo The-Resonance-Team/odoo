@@ -1,9 +1,9 @@
-import type { SkillLevelRef } from './types';
 // Pure port of Odoo 20 hr.skill.level master-data behavior.
 // Source: odoo-old/addons/hr_skills/models/hr_skill_level.py and the
 // default-level selection of hr_individual_skill_mixin.py (pinned
 // 67611077d3ee). Recordsets, the ORM and DML stay in the caller.
 
+import type { SkillLevelRef } from './types';
 export interface SkillLevelOrder {
   /** `level_progress`; the column is nullable in the rewrite. */
   readonly levelProgress: number | null;

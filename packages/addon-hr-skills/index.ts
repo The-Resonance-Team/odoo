@@ -123,6 +123,7 @@ export {
   computeCertificationIds,
   computeCurrentEmployeeSkillIds,
   computeDisplayCertificationPage,
+  computeSkillIds as computeEmployeeSkillIds,
 } from './lib/employee-skill-computes';
 
 export type { InternalResumeLine, ResumeVersionRef } from './lib/internal-resume-lines';

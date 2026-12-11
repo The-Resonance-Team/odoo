@@ -4,7 +4,7 @@ import {
   computeCertificationIds,
   computeCurrentEmployeeSkillIds,
   computeDisplayCertificationPage,
-  computeSkillIds,
+  computeEmployeeSkillIds,
 } from '../index';
 
 // Odoo 20 source: odoo-old/addons/hr_skills/models/hr_employee.py
@@ -25,17 +25,22 @@ describe('computeCurrentEmployeeSkillIds (:27-31)', () => {
   });
 });
 
-describe('computeSkillIds (:33-36)', () => {
+describe('computeEmployeeSkillIds (:33-36)', () => {
   test('unions the skill ids without duplicates, first occurrence first', () => {
     // A many2one read over several records returns a recordset union
     // (odoo/orm/fields_relational.py:357-361).
     expect(
-      computeSkillIds([{ skillId: 10n }, { skillId: 11n }, { skillId: 10n }, { skillId: 12n }]),
+      computeEmployeeSkillIds([
+        { skillId: 10n },
+        { skillId: 11n },
+        { skillId: 10n },
+        { skillId: 12n },
+      ]),
     ).toEqual([10n, 11n, 12n]);
   });
 
   test('no skill rows give no ids', () => {
-    expect(computeSkillIds([])).toEqual([]);
+    expect(computeEmployeeSkillIds([])).toEqual([]);
   });
 });
 

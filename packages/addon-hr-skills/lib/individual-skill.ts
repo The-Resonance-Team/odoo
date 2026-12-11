@@ -130,32 +130,6 @@ export function computeIsCertificationOnchange(
 }
 
 /**
- * `_compute_skill_id` (:232-238): the first skill of the type, in
- * `hr.skill._order`; no type (or no skill) clears it. The ordered ids are the
- * caller's read.
- */
-export function computeSkillId(
-  skillTypeId: bigint | null,
-  skillIds: readonly bigint[],
-): bigint | null {
-  return skillTypeId === null ? null : (skillIds[0] ?? null);
-}
-
-/**
- * `_compute_skill_level_id` (:240-247): no skill clears the level; otherwise
- * the first level flagged `default_level`, else the first level. `levels` are
- * in `hr.skill.level._order` (level progress) and belong to the skill's type.
- */
-export function computeSkillLevelId(
-  skillId: bigint | null,
-  levels: readonly SkillLevelRef[],
-): bigint | null {
-  if (skillId === null) return null;
-  const defaultLevel = levels.find((level) => level.defaultLevel);
-  return defaultLevel?.id ?? levels[0]?.id ?? null;
-}
-
-/**
  * `_compute_display_name` (:249-252): `"<skill>: <level>"`. Python renders
  * an empty many2one as `False`, kept here for parity.
  */

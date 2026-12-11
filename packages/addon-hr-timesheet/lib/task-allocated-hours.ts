@@ -15,31 +15,39 @@
 /** The `allocated_hours` group pattern (project_task.py:182). */
 export const ALLOCATED_HOURS_PATTERN = '\\s(\\d+(?:\\.\\d+)?)[hH]';
 
-/**
- * The full group alternation of `_prepare_pattern_groups` (project_task.py:
- * 185-186 over project_task.py:771-777): allocated hours, tags and users,
- * priority. Odoo wraps it as `(?:...)*` (project_task.py:784-787).
- */
-const GROUPS_PATTERN = `(?:\\s(\\d+(?:\\.\\d+)?)[hH]|\\s([#@][^\\s]+)|(?:^|\\s)(!{1,3})(?=\\s|$))*`;
+type GroupTokenKind = 'hours' | 'tag' | 'priority';
 
-/**
- * `_inverse_display_name` (project_task.py:829-846): the anchored
- * `^gate.+?groups*$` match. Both gates are lookaheads
- * (project_task.py:788, hr_timesheet project_task.py:188-189): the name may
- * not start with #, !, @, whitespace or an hours group.
- */
-const ANCHORED_GATE = new RegExp(`^(?![#!@\\s])(?!\\d+(?:\\.\\d+)?[hH]).+?${GROUPS_PATTERN}$`);
-
-/**
- * The match of ANCHORED_GATE with the allocated-hours capture (group 1). The
- * group alternation may match zero times, so a name that matches only through
- * `.+?` has no capture: Odoo then extracts nothing (project_task.py:829-846
- * reads `match.group(n)` per extractor).
- */
-function matchAllocatedGate(displayName: string): RegExpExecArray | null {
-  const match = ANCHORED_GATE.exec(displayName);
-  return match && match[1] !== undefined ? match : null;
+interface TrailingGroups {
+  readonly kinds: readonly GroupTokenKind[];
+  /** Where the tokenized suffix starts; Odoo's `.+?` needs at least one char before it. */
+  readonly start: number;
 }
+
+/**
+ * The group tokens the `(?:groups)*$` part of the anchored pattern consumes at
+ * the end of the name, scanned from the end like the backtracking engine's
+ * first success. Odoo calls an extractor only when `match.group(n)` is
+ * truthy (project_task.py:829-846); Python keeps the last capture of a
+ * repeated group while JS resets it, so participation is decided here instead
+ * of from a JS capture.
+ */
+function trailingGroupTokens(displayName: string): TrailingGroups {
+  const token = /\s(\d+(?:\.\d+)?)[hH]$|\s([#@][^\s]+)$|(?:^|\s)(!{1,3})$/;
+  const kinds: GroupTokenKind[] = [];
+  let text = displayName;
+  let start = displayName.length;
+  for (;;) {
+    const match = token.exec(text);
+    if (!match) break;
+    kinds.push(match[1] !== undefined ? 'hours' : match[2] !== undefined ? 'tag' : 'priority');
+    start = match.index;
+    text = text.slice(0, match.index);
+  }
+  return { kinds, start };
+}
+
+/** The base gate `(?![#!@\s])` (project_task.py:788). */
+const CANNOT_START_WITH_GROUP = /^[#!@\s]/;
 
 export interface AllocatedHoursExtraction {
   /** The summed hour groups, or null when Odoo leaves the field unchanged. */
@@ -49,17 +57,22 @@ export interface AllocatedHoursExtraction {
 
 /**
  * `_extract_allocated_hours` (project_task.py:191-195): only a task allowing
- * timesheets (:193) extracts, and only when the anchored gate matches the
- * whole name (:191-195 runs through `_get_groups`, project_task.py:197-198,
- * called from `_inverse_display_name`, project_task.py:829-846). It then sums
- * every hour group (:194) and removes them all (:195). When the gate blocks,
- * Odoo assigns nothing: `allocatedHours` is null (unchanged), not 0.
+ * timesheets (:193) extracts, and only when the anchored gate
+ * `^gate.+?groups*$` matches (project_task.py:829-846): the name may not start
+ * with #, !, @, whitespace or an hours group, and the allocated group must
+ * participate in the trailing token run. It then sums every hour group
+ * (:194) and removes them all (:195). When the gate blocks, Odoo assigns
+ * nothing: `allocatedHours` is null (unchanged), not 0.
  */
 export function extractAllocatedHours(
   displayName: string,
   allowTimesheets: boolean,
 ): AllocatedHoursExtraction {
-  if (!allowTimesheets || !matchAllocatedGate(displayName)) {
+  if (!allowTimesheets || CANNOT_START_WITH_GROUP.test(displayName)) {
+    return { allocatedHours: null, displayName };
+  }
+  const groups = trailingGroupTokens(displayName);
+  if (!groups.kinds.includes('hours') || groups.start < 1) {
     return { allocatedHours: null, displayName };
   }
   const pattern = new RegExp(ALLOCATED_HOURS_PATTERN, 'g');

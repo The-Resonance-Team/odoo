@@ -73,8 +73,9 @@ export function computeSkillLevelId(
  * `create` (:33-39) and `write` (:41-45): when a level becomes the default,
  * every other level of its skill type is cleared. Returns the ids to write
  * `default_level = False`; the caller calls it only when the changed level is
- * default. Creating several defaults in one call keeps the last one, because
- * each iteration writes the earlier levels back to false.
+ * default. Creating several defaults in one call keeps the first one: the
+ * clearing write updates the record cache, so a later level of the batch
+ * already reads `default_level` as false when the loop reaches it.
  */
 export function getDefaultLevelClearIds(
   levelId: bigint,

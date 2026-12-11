@@ -173,6 +173,19 @@ describe('hooks', () => {
 });
 
 describe('order (_order, :14)', () => {
+  test('null order keys sort like PostgreSQL: ASC last, DESC first', () => {
+    const rows = [
+      { skillTypeSequence: null, skillTypeName: 'A', skillLevelProgress: 50 },
+      { skillTypeSequence: 1, skillTypeName: 'B', skillLevelProgress: null },
+      { skillTypeSequence: 1, skillTypeName: 'B', skillLevelProgress: 90 },
+    ];
+    expect(
+      [...rows]
+        .sort(compareIndividualSkillOrder)
+        .map((row) => row.skillTypeName + row.skillLevelProgress),
+    ).toEqual(['B90', 'Bnull', 'Anull50'.replace('null', '')]);
+  });
+
   test('skill type sequence then name, then level progress descending', () => {
     const rows = [
       { skillTypeSequence: 1, skillTypeName: 'Languages', skillLevelProgress: 10 },

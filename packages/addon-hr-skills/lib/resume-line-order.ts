@@ -11,7 +11,7 @@ import type { CalendarDate } from '@odoo/addon-hr';
 
 /** The hr.resume.line.type fields `_order` reads. */
 export interface ResumeLineTypeOrderValues {
-  readonly sequence: number;
+  readonly sequence: number | null;
 }
 
 /**
@@ -22,7 +22,7 @@ export function compareResumeLineTypeOrder(
   left: ResumeLineTypeOrderValues,
   right: ResumeLineTypeOrderValues,
 ): number {
-  return left.sequence < right.sequence ? -1 : left.sequence > right.sequence ? 1 : 0;
+  return compareNullableAscending(left.sequence, right.sequence);
 }
 
 /** The hr.resume.line fields `_order` reads. */

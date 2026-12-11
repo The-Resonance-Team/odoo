@@ -107,24 +107,24 @@ describe('getDefaultLevelClearIds (create :33-39, write :41-45)', () => {
   });
 
   // tests/test_resource.py:33-49 sets default_level = x % 2 while creating
-  // ten levels; each write of a new default clears the others, so exactly one
-  // default remains (the last one created).
-  test('the Odoo test_resource sequence ends with one default', () => {
+  // ten levels. Odoo creates them all first, then clears the others for each
+  // default in create order; the clearing write updates the cache, so later
+  // defaults of the batch read as false and exactly the first one survives.
+  test('the Odoo test_resource sequence ends with the first default', () => {
     const levels = new Map<bigint, boolean>();
     for (let x = 0; x < 10; x += 1) {
-      const id = BigInt(x);
-      const becomesDefault = x % 2 === 1;
-      levels.set(id, becomesDefault);
-      if (becomesDefault) {
-        for (const cleared of getDefaultLevelClearIds(
-          id,
-          [...levels.keys()].map((levelId) => ({ id: levelId })),
-        )) {
-          levels.set(cleared, false);
-        }
+      levels.set(BigInt(x), x % 2 === 1);
+    }
+    for (const id of [...levels.keys()]) {
+      if (!levels.get(id)) continue;
+      for (const cleared of getDefaultLevelClearIds(
+        id,
+        [...levels.keys()].map((levelId) => ({ id: levelId })),
+      )) {
+        levels.set(cleared, false);
       }
     }
-    expect([...levels.entries()].filter(([, isDefault]) => isDefault)).toEqual([[9n, true]]);
+    expect([...levels.entries()].filter(([, isDefault]) => isDefault)).toEqual([[1n, true]]);
   });
 
   // tests/test_ui.py:36-43: the tour checks Beginner, Intermediate and Expert,

@@ -16,6 +16,13 @@
 //   _onchange_valid_date               :254-256
 // The `_order` declaration (:14) is ported as compareIndividualSkillOrder.
 
+/**
+ * `_order = "skill_type_id, skill_level_id desc"` (:14). Ordering on a
+ * many2one delegates to the comodel's `_order` (odoo/orm/models.py
+ * `_order_field_to_sql`): `hr.skill.type` orders by sequence then name, and
+ * the descending level reverses `hr.skill.level`'s level progress. Equal keys
+ * keep the input order; the SQL collation of names is not reproduced.
+ */
 import type { CalendarDate } from '@odoo/addon-hr';
 
 import type { SkillLevelRef, SkillTypeRef } from './types';
@@ -67,35 +74,42 @@ export function computeIsCertification(skillType: SkillTypeRef | null): boolean 
 }
 
 export interface IndividualSkillOrderValues {
-  /** `skill_type_id.sequence`, the first key of `hr.skill.type._order`. */
-  readonly skillTypeSequence: number;
-  /** `skill_type_id.name`, the second key of `hr.skill.type._order`. */
-  readonly skillTypeName: string;
-  /** `skill_level_id.level_progress`, the key of `hr.skill.level._order`. */
-  readonly skillLevelProgress: number;
+  /** `skill_type_id.sequence`, the first key of `hr.skill.type._order`; nullable. */
+  readonly skillTypeSequence: number | null;
+  /** `skill_type_id.name`, the second key of `hr.skill.type._order`; nullable. */
+  readonly skillTypeName: string | null;
+  /** `skill_level_id.level_progress`, the key of `hr.skill.level._order`; nullable. */
+  readonly skillLevelProgress: number | null;
 }
 
-/**
- * `_order = "skill_type_id, skill_level_id desc"` (:14). Ordering on a
- * many2one delegates to the comodel's `_order` (odoo/orm/models.py
- * `_order_field_to_sql`): `hr.skill.type` orders by sequence then name, and
- * the descending level reverses `hr.skill.level`'s level progress. Equal keys
- * keep the input order; the SQL collation of names is not reproduced.
- */
 export function compareIndividualSkillOrder(
   left: IndividualSkillOrderValues,
   right: IndividualSkillOrderValues,
 ): number {
-  if (left.skillTypeSequence !== right.skillTypeSequence) {
-    return left.skillTypeSequence < right.skillTypeSequence ? -1 : 1;
-  }
-  if (left.skillTypeName !== right.skillTypeName) {
-    return left.skillTypeName < right.skillTypeName ? -1 : 1;
-  }
-  if (left.skillLevelProgress !== right.skillLevelProgress) {
-    return left.skillLevelProgress > right.skillLevelProgress ? -1 : 1;
-  }
-  return 0;
+  return (
+    compareNullableAscending(left.skillTypeSequence, right.skillTypeSequence) ||
+    compareNullableAscending(left.skillTypeName, right.skillTypeName) ||
+    compareNullableDescending(left.skillLevelProgress, right.skillLevelProgress)
+  );
+}
+
+/** ASC with PostgreSQL's default NULLS LAST. */
+function compareNullableAscending<T extends number | string>(
+  left: T | null,
+  right: T | null,
+): number {
+  if (left === right) return 0;
+  if (left === null) return 1;
+  if (right === null) return -1;
+  return left < right ? -1 : 1;
+}
+
+/** DESC with PostgreSQL's default NULLS FIRST. */
+function compareNullableDescending(left: number | null, right: number | null): number {
+  if (left === right) return 0;
+  if (left === null) return -1;
+  if (right === null) return 1;
+  return left > right ? -1 : 1;
 }
 
 /** `_compute_certification_skill_type_count` (:221-224): the search_count is the caller's. */

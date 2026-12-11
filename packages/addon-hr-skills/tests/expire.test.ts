@@ -9,7 +9,7 @@ import { individualSkill } from './fixtures';
 // Odoo cases: addons/hr_skills/tests/test_employee_skill.py
 //   test_archiving_vs_deleting_regular_skill :304-349,
 //   test_archiving_vs_deleting_certification :350-372,
-//   test_expire_current_certification_with_one_expired_for_the_same_date :553-.
+//   test_expire_current_certification_with_one_expired_for_the_same_date :553-579.
 
 const TODAY = '2024-06-01';
 const YESTERDAY = '2024-05-31';
@@ -28,7 +28,8 @@ describe('planExpireIndividualSkills (_expire_individual_skills, :258-295)', () 
   });
 
   test('an already stopped skill is removed', () => {
-    // test_expire_current_certification_with_one_expired_for_the_same_date.
+    // Derived from the source (:258-295): a skill whose stop is yesterday or
+    // earlier is unlinked, not archived.
     const plan = planExpireIndividualSkills({
       skills: [individualSkill({ id: 2n, validFrom: '2023-01-01', validTo: YESTERDAY })],
       today: TODAY,
@@ -36,6 +37,31 @@ describe('planExpireIndividualSkills (_expire_individual_skills, :258-295)', () 
       canEditCertificationValidityPeriod: true,
     });
     expect(plan).toEqual({ removeIds: [2n], archiveIds: [] });
+  });
+
+  // test_expire_current_certification_with_one_expired_for_the_same_date
+  // (:553-579): removing a current certification is a delete when an expired
+  // certification shares its validity range (the shortened range overlaps it).
+  test('a current certification is removed when an expired one has the same range', () => {
+    const current = individualSkill({
+      id: 5n,
+      validFrom: '2022-06-01',
+      validTo: '2026-06-01',
+      isCertification: true,
+    });
+    const expired = individualSkill({
+      id: 6n,
+      validFrom: '2022-06-01',
+      validTo: YESTERDAY,
+      isCertification: true,
+    });
+    const plan = planExpireIndividualSkills({
+      skills: [current],
+      today: TODAY,
+      existingSkills: [current, expired],
+      canEditCertificationValidityPeriod: true,
+    });
+    expect(plan).toEqual({ removeIds: [5n], archiveIds: [] });
   });
 
   test('an older active skill is archived at yesterday', () => {

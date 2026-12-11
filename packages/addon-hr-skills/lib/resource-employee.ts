@@ -13,8 +13,11 @@
  * one2many read deduplicates ids.
  *
  * `employeesSkillIds` holds the skill ids of the resource's employees in that
- * order. Odoo test: addons/hr_skills/tests/test_resource.py:8-49 asserts the
- * resource value equals the employee's.
+ * order. The one2many domain `[('skill_type_id.active', '=', True)]` is ANDed
+ * into the final read (odoo/orm/fields_relational.py:1007), so archived skill
+ * types are hidden on the resource too; the ids passed here are already
+ * filtered by that read. Odoo test: addons/hr_skills/tests/test_resource.py:8-49
+ * asserts the resource value equals the employee's.
  */
 export function computeResourceEmployeeSkillIds(
   employeesSkillIds: readonly (readonly bigint[])[],

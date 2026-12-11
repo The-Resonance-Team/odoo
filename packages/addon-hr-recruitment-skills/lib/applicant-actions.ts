@@ -5,17 +5,6 @@
 // The super() action, the searches and the context assignment stay in the
 // caller: it passes the rows the searches would return.
 
-/** Recordset union: unique ids in first-seen order. */
-function unionIds(...groups: readonly (readonly bigint[])[]): bigint[] {
-  const result: bigint[] = [];
-  for (const group of groups) {
-    for (const id of group) {
-      if (!result.includes(id)) result.push(id);
-    }
-  }
-  return result;
-}
-
 export interface JobAddApplicantsContextValues {
   /** `len(self.ids)`; the context is only extended for a single applicant. */
   readonly applicantCount: number;
@@ -41,8 +30,10 @@ export interface JobAddApplicantsContext {
 
 /**
  * `action_job_add_applicants` (:165-177): for a single applicant, expose its
- * skills, its id and the union of its job with the jobs of its pool's linked
- * applicants (or of the similar applicants when it is not in a pool).
+ * skills, its id and the concatenation of its job with the jobs of its pool's
+ * linked applicants (or of the similar applicants when it is not in a pool).
+ * `applicant_job_ids += ...` is BaseModel.__add__, which concatenates and
+ * keeps duplicates (odoo/orm/models.py:6015-6025); `.ids` preserves them.
  * Returns null when the context is not extended (more than one applicant).
  */
 export function getJobAddApplicantsContext(
@@ -54,6 +45,6 @@ export function getJobAddApplicantsContext(
   return {
     activeApplicantSkillIds: [...values.applicantSkillIds],
     activeApplicantId: values.applicantId,
-    activeApplicantJobIds: unionIds(values.jobId === null ? [] : [values.jobId], relatedJobIds),
+    activeApplicantJobIds: [...(values.jobId === null ? [] : [values.jobId]), ...relatedJobIds],
   };
 }

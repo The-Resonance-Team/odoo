@@ -38,7 +38,7 @@ and dates, `0` for numeric fields and the empty list for x2many results.
 | `_get_matching_scores` | `79-105` | `computeMatchingScores` | **Ported**: job total (skill progress plus degree * 100), degree part only above job degree 1, per-skill `min(level, job level * 2)`, Python half-to-even rounding, matching = degree + skills (can exceed 100). Evidence: the Odoo example (degree 41, skills 37, matching 78) and the context example (skills 200, matching 200) in the tests above; `test_job_with_no_skills_and_degree_with_score_zero` `:499-505`. |
 | `_get_employee_create_vals` | `107-121` | `getEmployeeSkillCreateVals` | **Partial**: the skill values are ported; the super values and the CREATE command wrapping are the caller's. Evidence: `tests/test_recruitment_skills.py` `test_create_employee_from_skilled_applicant` `:351-378`. |
 | `_map_applicant_skill_ids_to_other_applicant_skill_ids` | `123-163` | `mapApplicantSkillCommands` | **Ported**: update maps to the target row for the same skill or becomes a create with the source skill/type and the new level; delete maps to a delete or is dropped; other commands pass through. Evidence: `test_update_skill_on_applicant_with_talent_and_linked_applicants` `:190-220`, `test_delete_skill_on_applicant_with_talent_and_linked_applicants` `:222-249`. |
-| `action_job_add_applicants` | `165-177` | `getJobAddApplicantsContext` | **Partial**: the context fields are ported for a single applicant. **Gap**: the super action, the context assignment, the similar-applicant search and the pool records are the caller's; the search rows are inputs. Evidence: `test_move_applicant_to_matching_job` `:317-349` goes through the action. |
+| `action_job_add_applicants` | `165-177` | `getJobAddApplicantsContext` | **Partial**: the context fields are ported for a single applicant, with `active_applicant_job_ids` as the concatenation `self.job_id + ...`, duplicates kept (`BaseModel.__add__`, odoo/orm/models.py:6015-6025; `.ids`, :5391-5395). **Gap**: the super action, the context assignment, the similar-applicant search and the pool records are the caller's; the search rows are inputs. Evidence: `test_move_applicant_to_matching_job` `:317-349` goes through the action, which does not assert the job ids. |
 | `action_add_to_job` | `179-188` | - | **Out of scope**: ORM write, xml id reference and the `literal_eval` action context. |
 | `create` | `190-197` | `mergeApplicantSkillCommands` | **Partial**: the current commands are prepended to the applicant commands, reusing `addon-hr-skills` `mergeJobSkillCommands`. **Gap**: `_get_transformed_commands` and the create are the caller's. |
 | `write` | `199-213` | `mergeApplicantSkillCommands`, `mapApplicantSkillCommands` | **Partial**: the command merge and the talent-pool remap are ported. **Gap**: `_get_transformed_commands` (out of scope in `addon-hr-skills` too), the grouping and the sync writes. |
@@ -71,7 +71,8 @@ values; matching and missing skill ids with and without a job, the degree
 match flag, and the matching scores including Odoo's 41/37/78 and 0/200/200
 and Python's half-to-even rounding; applicant display-name suffixes and
 name-search ranking; job-side matching score, display name and name-search
-ordering; and the action context/domain/sequence plans. Expected values are
+ordering; and the action context/domain/sequence plans, including the
+applicant job id concatenation with duplicates. Expected values are
 transcribed from the Odoo source, and the cases with an Odoo test are cited
 above. No differential run against a live Odoo is included.
 

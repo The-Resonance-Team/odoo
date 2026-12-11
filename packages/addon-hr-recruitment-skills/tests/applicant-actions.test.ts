@@ -26,7 +26,9 @@ describe('getJobAddApplicantsContext (action_job_add_applicants, :165-177)', () 
     });
   });
 
-  test('a pool member unions its pool linked applicants job ids', () => {
+  test('a pool member concatenates its pool linked applicants job ids', () => {
+    // applicant_job_ids = self.job_id; applicant_job_ids += ... keeps duplicates
+    // (BaseModel.__add__ at odoo/orm/models.py:6015-6025, .ids at :5391-5395).
     expect(
       getJobAddApplicantsContext({
         applicantCount: 1,
@@ -36,10 +38,10 @@ describe('getJobAddApplicantsContext (action_job_add_applicants, :165-177)', () 
         poolLinkedJobIds: [2n, 1n, 3n],
         similarApplicantJobIds: [9n],
       })?.activeApplicantJobIds,
-    ).toEqual([1n, 2n, 3n]);
+    ).toEqual([1n, 2n, 1n, 3n]);
   });
 
-  test('the recordset union deduplicates and keeps the first-seen order', () => {
+  test('the concatenation keeps duplicates and the input order', () => {
     expect(
       getJobAddApplicantsContext({
         applicantCount: 1,
@@ -49,7 +51,7 @@ describe('getJobAddApplicantsContext (action_job_add_applicants, :165-177)', () 
         poolLinkedJobIds: null,
         similarApplicantJobIds: [7n, 7n, 6n],
       })?.activeApplicantJobIds,
-    ).toEqual([7n, 6n]);
+    ).toEqual([7n, 7n, 6n]);
   });
 
   test('more than one applicant is not extended', () => {

@@ -35,7 +35,7 @@ unit-tested; it does not mean the ORM wiring is ported.
 | Odoo 20 method or field | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
 | `_get_work_entry_type_domain` | `15-16` | `getAttendanceWorkEntryTypeDomain` | **Ported**: the addon-hr-attendance base domain plus `requires_allocation = False`. Odoo case: `test_work_entry_attendance.test_allowed_work_entry_types_exclude_allocation_types`. |
-| `write` (credit reversal) | `18-35` | `planAttendanceCreditReversal` | **Ported** as the id decision: a write of `check_in`, `check_out` or `employee_id` reverses every attendance unless `skip_time_rules`, and a write to `refused` or `draft` reverses the validated ones; the union preserves recordset order. The `_reverse_allocation_credits` call and `super().write` are the caller's. Odoo cases: `test_time_rule_allocation_log.test_source_write_reverses_inplace_credit`, `test_source_write_no_change_when_non_time_field`; `test_time_rule_pipeline.test_skip_time_rules_context_prevents_trigger`. |
+| `write` (credit reversal) | `18-35` | `planAttendanceCreditReversal` | **Ported** as the id decision: a write of `check_in`, `check_out` or `employee_id` reverses every attendance unless `skip_time_rules`, and a write to `refused` or `draft` reverses the validated ones; the union preserves recordset order. The `_reverse_allocation_credits` call and `super().write` are the caller's. Odoo cases: `test_time_rule_allocation_log.test_source_write_reverses_inplace_credit`, `test_source_write_no_change_when_non_time_field`; `test_time_rule_pipeline.test_attendance_write_triggers_time_rule_recompute` writes an attendance and re-evaluates its rules. The `skip_time_rules` branch is source-transcribed: no Odoo test writes an attendance under that context (`test_skip_time_rules_context_prevents_trigger` creates a leave with `skip_rules` and never writes an attendance). |
 | `_reverse_credits_on_unlink` | `37-40` | `attendanceIdsOnUnlink` | **Ported** as the id list. The `@api.ondelete(at_uninstall=False)` registration is ORM wiring, out of scope. |
 
 ### `hr.employee` (`hr_employee.py`)
@@ -83,7 +83,7 @@ Odoo cases: `test_accrual_allocations.test_frequency_hourly_attendance` and
 | `has_static_work_entries` | `15-20` | `hasStaticWorkEntries` | **Ported**: `not attendance_based`. |
 | `_get_attendance_intervals` | `22-35` | `planAttendanceIntervals` | **Ported** as the mapping: attendance-based resources get empty intervals, the super result is merged over them. The calendar read is the caller's. |
 | `_get_work_entry_source_fields` | `37-40` | `getWorkEntrySourceFields` | **Ported**: appends `attendance_based` and `attendance_ids`. |
-| `_resolve_attendance_intervals` | `42-44` | `resolveIntervalsBySequence` | **Ported**: the helper itself is hr_work_entry `hr_time_rule.py:31-47`; each slice takes the covering payload of lowest sequence, ties keeping the first in input order. |
+| `_resolve_attendance_intervals` | `42-44` | `resolveIntervalsBySequence` | **Ported**: the helper itself is hr_work_entry `hr_time_rule.py:31-47`; each slice takes the covering payload of lowest sequence, ties keeping the first in input order, and a slice whose winner is an empty work entry type recordset (`id` 0n, from a False `_get_default_work_entry_type_id()`) is dropped by Odoo's `if best:`. |
 | `_get_version_work_entries_values` | `46-172` | `planVersionAttendanceWorkEntries` | **Ported** as the attendance plan: it builds the three context interval maps (`knocked_day_intervals`, `time_on_intervals`, `att_coverage_intervals`, all `keep_distinct=True`) and the attendance work entry values (type, employee, version, company, `_from_attendance`, `attendance_ids`), resolving attendances against working-time leaves by sequence. The knocked day bounds are the employee's local days (`check_in.astimezone(tz).date()` / `check_out.astimezone(tz).date()`, :115-116), not the UTC days. The searches, the base generation and `base_vals + attendance_vals` are the caller's. Odoo cases: `test_work_entry_attendance.test_basic_generation`, `test_attendance_based_break_duration_reduces_work_entry`, `test_timezones`, `test_attendance_within_period`, `test_attendance_spanning_days`, `test_multiple_attendances_same_day`, `test_gto_flexible_calendar`, `test_working_time_leave_keeps_attendances_of_its_type_on_other_days`; `test_time_rule_pipeline.test_working_time_leave_before_attendance_overlapping`, `test_attendance_before_working_time_leave_overlapping`. |
 | `_get_real_attendances` | `174-179` | `getRealAttendances` | **Ported**: `(attendances - knocked) - leaves - worked_leaves` with the interval engine. |
 | `_generate_work_entries_postprocess_adapt_to_calendar` | `181-189` | `shouldAdaptToCalendar` | **Ported** as the decision: attendance values and fully flexible versions keep their real duration. The super decision is the caller's. |
@@ -119,7 +119,7 @@ controllers, not model behavior. The existing report tests
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-hr-holidays-attendance/tests/` (79 tests
+**Verified** by `packages/addon-hr-holidays-attendance/tests/` (80 tests
 across 11 files): the wall-clock timezone helpers and Python rounding; the
 reversal decision (time fields, skip context, invalid states, union order) and
 the work entry type domains; the local month bounds, overtime window, sum and
@@ -128,7 +128,7 @@ yearly gain and hourly list; the attendance prorata (clipping, union of
 overlaps, exclusive end); the time-rule leave display name; the output credit
 plan (rate, hours-per-day batch, deficit deduction, aggregation, zero netting);
 the version helpers (static work entries, interval mapping, source fields,
-sequence resolution with ties and gaps, real attendances, postprocess
+sequence resolution with ties, gaps and the empty-type drop, real attendances, postprocess
 decision, attendance vals, valid leave cuts); and the attendance plan (break
 exclusion, working-time leave priority both ways, local knocked days across the
 UTC/local date boundary (including Odoo's `test_timezones` case), deficit

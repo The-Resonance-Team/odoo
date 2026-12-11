@@ -48,6 +48,17 @@ export function getWorkEntrySourceFields(base: readonly string[]): string[] {
 /** A payload with the work entry type sequence `resolve_intervals_by_sequence` orders by. */
 export interface SequencedPayload {
   readonly sequence: number;
+  /**
+   * The record id. Odoo's payload is an `hr.work.entry.type` recordset, and
+   * `0n` is its empty form (`browse(False)`), which is falsy; an absent id
+   * is a non-empty payload.
+   */
+  readonly id?: bigint;
+}
+
+/** `bool(payload)` of Odoo's recordset: an empty one is falsy. */
+function isTruthyPayload(payload: SequencedPayload): boolean {
+  return payload.id !== 0n;
 }
 
 /**
@@ -55,7 +66,9 @@ export interface SequencedPayload {
  * for each non-overlapping sub-interval of the boundary times, the covering
  * payload with the lowest sequence; empty slices are dropped and a slice with
  * no covering payload is skipped. Ties keep the first payload in input order,
- * like Python's `min`.
+ * like Python's `min`. The `if best:` guard is the payload's truthiness: an
+ * empty work entry type recordset (`id` 0n, when
+ * `_get_default_work_entry_type_id()` returned False) drops the slice.
  */
 export function resolveIntervalsBySequence<T extends SequencedPayload>(
   intervals: Iterable<readonly [Date, Date, T]>,
@@ -75,7 +88,9 @@ export function resolveIntervalsBySequence<T extends SequencedPayload>(
         if (best === null || payload.sequence < best.sequence) best = payload;
       }
     }
-    if (best !== null) result.push([new Date(start), new Date(stop), best]);
+    if (best !== null && isTruthyPayload(best)) {
+      result.push([new Date(start), new Date(stop), best]);
+    }
   }
   return result;
 }

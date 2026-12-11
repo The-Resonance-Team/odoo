@@ -101,6 +101,23 @@ describe('resolveIntervalsBySequence (hr_work_entry/hr_time_rule.py:31-47)', () 
     ).toBe(2);
   });
 
+  test('an empty work entry type payload drops the slice', () => {
+    // Odoo's `if best:`: hr.work.entry.type.browse(False) is an empty, falsy
+    // recordset (odoo/orm/models.py:5957-5959), so the slice is not emitted.
+    const intervalWithId = (start: string, stop: string, id: bigint) =>
+      [at(start), at(stop), { sequence: 1, id }] as const;
+    expect(
+      resolveIntervalsBySequence([
+        intervalWithId('2022-12-12T08:00:00Z', '2022-12-12T12:00:00Z', 0n),
+      ]),
+    ).toEqual([]);
+    expect(
+      resolveIntervalsBySequence([
+        intervalWithId('2022-12-12T08:00:00Z', '2022-12-12T12:00:00Z', 5n),
+      ]),
+    ).toHaveLength(1);
+  });
+
   test('a sequence tie keeps the first payload in input order', () => {
     const first = { sequence: 1, name: 'first' };
     const second = { sequence: 1, name: 'second' };

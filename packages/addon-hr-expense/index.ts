@@ -135,3 +135,62 @@ export {
   computeIsExpenseExceedingJobPositionLimit,
   getExpenseJobPositionLimit,
 } from './lib/job-limit';
+
+export type {
+  O2oPaymentErrorCode,
+  O2oPaymentValues,
+  RequiredFieldsErrorCode,
+  RequiredFieldsValues,
+} from './lib/checks';
+export { checkO2oPayment, checkRequiredFields } from './lib/checks';
+
+export type {
+  ApprovalState,
+  CreateMoveErrorCode,
+  CreateMoveExpense,
+  DoApproveExpense,
+  DoApproveResult,
+  DoApproveValues,
+  DoRefuseErrorCode,
+  DoRefuseResult,
+  DoResetApprovalResult,
+  RefuseMove,
+  ResetApprovalCheckValues,
+  ResetApprovalErrorCode,
+} from './lib/approval';
+export {
+  checkCanApprove,
+  checkCanCreateMove,
+  checkCanRefuse,
+  checkCanResetApproval,
+  doApprove,
+  doRefuse,
+  doResetApproval,
+} from './lib/approval';
+
+export type {
+  ApproveDuplicate,
+  ApprovePlan,
+  ApproveValues,
+  RefuseExpense,
+  RefusePlan,
+  SubmitErrorCode,
+  SubmitExpense,
+  SubmitManagerAssignment,
+  SubmitPlan,
+  SubmitValues,
+} from './lib/actions';
+export { computePaymentPartnerBankId, planApprove, planRefuse, planSubmit } from './lib/actions';
+
+export type {
+  CapReimbursementErrorCode,
+  CapReimbursementPlan,
+  CapReimbursementValues,
+  ResetMove,
+  ResetPlan,
+  ResetValues,
+} from './lib/state-actions';
+export { planCapReimbursement, planReset } from './lib/state-actions';
+
+export type { SplitExpenseValues, SplitValuesInput } from './lib/split';
+export { getSplitValues } from './lib/split';

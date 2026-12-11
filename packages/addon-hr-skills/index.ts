@@ -114,3 +114,38 @@ export { planExpireIndividualSkills } from './lib/expire';
 export type { CreateIndividualSkillsPlan, CreateIndividualSkillsValues } from './lib/create';
 
 export { planCreateIndividualSkills } from './lib/create';
+
+export type { EmployeeSkillRef } from './lib/employee-skill';
+
+export { getCurrentSkillsByEmployee } from './lib/employee-skill';
+
+export {
+  computeCertificationIds,
+  computeCurrentEmployeeSkillIds,
+  computeDisplayCertificationPage,
+} from './lib/employee-skill-computes';
+
+export type { InternalResumeLine, ResumeVersionRef } from './lib/internal-resume-lines';
+
+export {
+  checkResumeAccess,
+  getInternalResumeLines,
+  RESUME_ACCESS_MESSAGE,
+} from './lib/internal-resume-lines';
+
+export {
+  checkResumeLineDates,
+  computeExternalUrl,
+  computeResumeLineColor,
+  computeResumeLineName,
+} from './lib/resume-line';
+
+export type { ResumeLineOrderValues, ResumeLineTypeOrderValues } from './lib/resume-line-order';
+
+export { compareResumeLineOrder, compareResumeLineTypeOrder } from './lib/resume-line-order';
+
+export { computeResourceEmployeeSkillIds } from './lib/resource-employee';
+
+export type { SkillTypeActiveRef } from './lib/skill-type-domain';
+
+export { selectActiveSkillTypeSkillIds } from './lib/skill-type-domain';

@@ -19,7 +19,10 @@ export function createFixtureSocket(): FixtureSocket {
   if (process.platform !== 'linux' || !process.getuid) {
     throw new MigrationOwnershipError('fixture Unix sockets require a local Linux host');
   }
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'odoo-pg-')));
+  // A TMPDIR that does not exist yet (a fresh runner) would make mkdtemp fail.
+  const tempRoot = tmpdir();
+  mkdirSync(tempRoot, { recursive: true });
+  const root = realpathSync(mkdtempSync(join(tempRoot, 'odoo-pg-')));
   const shared = join(root, 'shared');
   const host = join(shared, 'socket');
   try {

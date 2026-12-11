@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+  DEFAULT_IAP_ENDPOINT,
+  IAP_TOKEN_INVALID_MESSAGE,
   NO_SERVICE_MESSAGE,
+  ROTATE_TOKEN_BUSY_MESSAGE,
   ROTATE_TOKEN_UNEXPECTED_MESSAGE,
   TEST_CREDITS_URL,
   WARNING_THRESHOLD_NEGATIVE_MESSAGE,
@@ -88,6 +91,11 @@ describe('validateWarningAlerts', () => {
 });
 
 describe('account values', () => {
+  // iap_account.py:22 (DEFAULT_ENDPOINT)
+  test('the default endpoint is the IAP server', () => {
+    expect(DEFAULT_IAP_ENDPOINT).toBe('https://iap.odoo.com');
+  });
+
   // iap_account.py:209-215 (_get_account_info)
   test('server information maps to account values', () => {
     expect(
@@ -126,6 +134,7 @@ describe('hashIapToken', () => {
     expect(hashIapToken('')).toBeNull();
     expect(hashIapToken('+suffix')).toBeNull();
     expect(hashIapToken(null)).toBeNull();
+    expect(IAP_TOKEN_INVALID_MESSAGE).toBe('The IAP token provided is invalid or empty.');
   });
 });
 
@@ -217,6 +226,9 @@ describe('server synchronization', () => {
       ROTATE_TOKEN_UNEXPECTED_MESSAGE,
     );
     expect(checkRotateTokenResponse({ new_account_token: 'new' })).toBeNull();
+    expect(ROTATE_TOKEN_BUSY_MESSAGE).toBe(
+      'Unable to rotate token, another process is busy. Please try later.',
+    );
   });
 
   // iap_account.py:167-173 (_get_account_information_from_iap params)

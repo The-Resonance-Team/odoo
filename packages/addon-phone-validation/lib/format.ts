@@ -1,13 +1,13 @@
 // Pure ports of the phone number parsing and formatting decisions.
 // Sources: odoo-old/addons/phone_validation
 //   tools/phone_validation.py
-//     phone_parse                     :20-70
-//     phone_format                    :72-111
-//     phone_get_region_data_for_number :113-131
+//     phone_parse                     :17-59
+//     phone_format                    :61-91
+//     phone_get_region_data_for_number :97-110
 //   models/models.py
 //     _phone_format_number           :98-116
 //     _phone_get_formatted           :118-131
-//     _phone_update_companion_fields :133-145
+//     _phone_update_companion_fields :133-141
 // The real phonenumbers library stays behind PhoneNumberProvider: this module
 // only decides when to parse, retry, reject or which format to ask for. ORM
 // records, translations and writes stay in the caller.
@@ -76,7 +76,7 @@ function errorMessage(error: unknown): string {
 }
 
 /**
- * `phone_parse` (tools/phone_validation.py:20-70): parse, re-parse the
+ * `phone_parse` (tools/phone_validation.py:17-59): parse, re-parse the
  * INTERNATIONAL form (so metadata patches apply), reject impossible numbers
  * with Odoo's messages, retry a too-long number with a `+` or without its
  * `00` prefix, then reject invalid numbers.
@@ -146,7 +146,7 @@ export interface FormatPhoneOptions {
 }
 
 /**
- * `phone_format` (tools/phone_validation.py:72-111): E164 and RFC3966 are
+ * `phone_format` (tools/phone_validation.py:61-91): E164 and RFC3966 are
  * explicit; INTERNATIONAL is forced when asked or when the number belongs to
  * another country than `countryPhoneCode`; NATIONAL otherwise. A parse failure
  * returns `number` unchanged unless `raiseException` is set.
@@ -239,7 +239,7 @@ export function formatPhoneForDisplay<Parsed>(
 }
 
 /**
- * `phone_get_region_data_for_number` (tools/phone_validation.py:113-131): the
+ * `phone_get_region_data_for_number` (tools/phone_validation.py:97-110): the
  * region, national number and dialing code, or the empty record on failure.
  */
 export function getRegionData<Parsed>(
@@ -264,7 +264,7 @@ export interface CompanionPhoneFields {
 }
 
 /**
- * `_phone_update_companion_fields` (models.py:133-145): the
+ * `_phone_update_companion_fields` (models.py:133-141): the
  * `<fname>_sanitized` / `<fname>_formatted` companion field names. The values
  * are computed by the caller with formatPhoneNumber and formatPhoneForDisplay.
  */

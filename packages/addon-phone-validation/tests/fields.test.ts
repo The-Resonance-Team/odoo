@@ -18,7 +18,7 @@ import { createFakeProvider } from './fake-provider';
 //   _phone_get_country       :23-46
 //   _phone_get_country_field :48-51
 //   _phone_format            :53-96
-//   _phone_get_recipients_info :147-246
+//   _phone_get_recipients_info :147-251
 // No Odoo unit test covers these helpers directly; expected values are
 // transcribed from the source. See docs/diff/phone-validation.md.
 

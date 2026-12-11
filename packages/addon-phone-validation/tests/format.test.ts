@@ -12,10 +12,10 @@ import {
 import { type FakeParsedPhone, createFakeProvider } from './fake-provider';
 
 // Odoo 20 source: odoo-old/addons/phone_validation.
-//   tools/phone_validation.py phone_parse :20-70, phone_format :72-111,
-//     phone_get_region_data_for_number :113-131
+//   tools/phone_validation.py phone_parse :17-59, phone_format :61-91,
+//     phone_get_region_data_for_number :97-110
 //   models/models.py _phone_format_number :98-116, _phone_get_formatted :118-131,
-//     _phone_update_companion_fields :133-145
+//     _phone_update_companion_fields :133-141
 // Odoo test cases: addons/phone_validation/tests/test_phonenumbers.py
 //   test_country_code_falsy, test_phone_format_error,
 //   test_get_region_data_for_number (Belgian case only: the fake provider has

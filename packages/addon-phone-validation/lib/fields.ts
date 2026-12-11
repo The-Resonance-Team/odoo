@@ -4,7 +4,7 @@
 //   _phone_get_country         :23-46
 //   _phone_get_country_field   :48-51
 //   _phone_format              :53-96
-//   _phone_get_recipients_info :147-246
+//   _phone_get_recipients_info :147-251
 // Recordsets, ORM fields, the company fallback and formatting provider stay in
 // the caller; these functions take plain values.
 
@@ -176,7 +176,7 @@ export interface RecipientsInfoOptions {
 }
 
 /**
- * `_phone_get_recipients_info` (models.py:147-246): the first formattable
+ * `_phone_get_recipients_info` (models.py:147-251): the first formattable
  * record number wins; otherwise the first formattable partner number; otherwise
  * the first non-empty raw value. The recipient partner is returned by index.
  *

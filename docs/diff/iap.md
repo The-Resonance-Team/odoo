@@ -33,7 +33,7 @@ around it are ported.
 | `validate_warning_alerts` | `67-77` | `validateWarningAlerts` | **Ported** as the message decision; the `UserError` raise is the caller's. |
 | `web_read` | `79-81` | none | **Out of scope**: HTTP fetch plus `super().web_read`. |
 | `action_manage` | `83-89` | none | **Out of scope**: action dict around `get_credits_url` (HTTP). |
-| `action_rotate_token` | `91-134` | `checkRotateTokenResponse` | **Ported** for the response checks; the HTTP calls, token write, commit and logging are out of scope. |
+| `action_rotate_token` | `91-134` | `checkRotateTokenResponse` | **Ported** for the response checks; the HTTP calls, token write, commit and logging are out of scope. `ROTATE_TOKEN_BUSY_MESSAGE` is the lock message. |
 | `write` | `136-158` | `shouldUpdateWarningAlerts`, `computeWarningAlertPayload` | **Ported** for the sync decision and payload; the write and JSON-RPC call are out of scope. |
 | `_get_account_information_from_iap` | `160-207` | `computeAccountInformationParams`, `matchAccountsByToken`, `computeServiceInformationValues` | **Ported** for the params, token matching and service/pack write values; the RPC, bus notification, write and unlink are out of scope. |
 | `_get_account_info` | `209-215` | `computeAccountInfo` | **Ported**; the unused `account_id` parameter is dropped. |
@@ -41,12 +41,13 @@ around it are ported.
 | `get` | `230-281` | `computeAccountDomain`, `selectIapAccount` | **Ported** for the domain and account preference; the searches, cursors, unlink, create and token cache update are out of scope. `NO_SERVICE_MESSAGE` is the missing-service message. |
 | `get_account_id` | `283-285` | none | **Out of scope**: `get(...).id`. |
 | `get_credits_url` | `287-306` | `isCreditsUrlTestMode` | **Ported** for the test short circuit (`TEST_CREDITS_URL`); URL joining and the HTTP call are out of scope. |
-| `_hash_iap_token` | `308-314` | `hashIapToken` | **Ported**; returns null for an empty key instead of raising `UserError`. |
+| `_hash_iap_token` | `308-314` | `hashIapToken` | **Ported**; returns null for an empty key instead of raising `UserError`. `IAP_TOKEN_INVALID_MESSAGE` is the empty-key message. |
 | `action_buy_credits` | `316-323` | none | **Out of scope**: action dict. |
 | `action_open_iap_account` | `325-332` | none | **Out of scope**: action dict. |
 | `action_view_my_services` | `334-349` | none | **Out of scope**: HTTP call and action dict. |
 | `get_config_account_url` | `351-362` | `computeConfigAccountUrl` | **Ported**. |
 | `get_credits` | `364-384` | `resolveCredit` | **Ported** for the 0/-1 fallback; the JSON-RPC call is out of scope. |
+| `DEFAULT_ENDPOINT` | `22` | `DEFAULT_IAP_ENDPOINT` | **Ported** as the constant; endpoint selection via `iap_tools.iap_get_endpoint` is out of scope. |
 
 ### `iap.service` (`iap_service.py`)
 
@@ -75,7 +76,7 @@ is the HTTP call, so the file is **out of scope** for this slice.
 ## Verified
 
 Evidence: `packages/addon-iap/tests/` imports only `../index` and runs with
-`bun test` in the package: 34 tests across 3 files, all passing on the pinned
+`bun test` in the package: 35 tests across 3 files, all passing on the pinned
 source. Each test names the Odoo method and line range it covers.
 
 - Balance and warning threshold: integer balances round to an int,

@@ -5,7 +5,7 @@
 Odoo 20 `iap_mail` is the auto-installed bridge between `iap` and `mail`. It
 extends `iap.account` with `mail.thread` tracking on three fields and adds four
 bus notification helpers; the whole Python side is
-`models/iap_account.py`, 44 lines. The rest of the addon is presentation:
+`models/iap_account.py`, 40 lines. The rest of the addon is presentation:
 a chatter on the IAP account form, company-enrichment mail templates, a
 webclient service for the `iap_notification` bus payload and a stylesheet.
 

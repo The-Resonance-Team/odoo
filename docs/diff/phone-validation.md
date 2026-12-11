@@ -36,8 +36,8 @@ mail logging or DML around it are ported. The model files total 723 lines;
 | `_phone_format` | `53-96` | `resolvePhoneNumber`, `resolvePhoneCountry`, `formatRecordPhone` | **Ported** for the decision: explicit number, then field, then first non-empty number field; explicit country, then record country, then company country; E164 by default and a non-raising failure. `ensure_one` and recordset lookups stay in the caller. |
 | `_phone_format_number` | `98-116` | `formatPhoneNumber` | **Ported**, verified for an empty number, a failure returning null, a failure raising on request and E164 default. |
 | `_phone_get_formatted` | `118-131` | `formatPhoneForDisplay` | **Ported**, verified for an empty number, an INTERNATIONAL value and the raw-number fallback. |
-| `_phone_update_companion_fields` | `133-145` | `companionPhoneFields` | **Ported** for the companion field names; the writes and the per-record loop are the caller's. |
-| `_phone_get_recipients_info` | `147-246` | `getRecipientsInfo` | **Ported** for the decision: first formattable record number, then first formattable partner number, then first raw fallback; `forceField` and `partnerFallback` honored. Verified for each branch. Partners are returned by index; formatting results are inputs. |
+| `_phone_update_companion_fields` | `133-141` | `companionPhoneFields` | **Ported** for the companion field names; the writes and the per-record loop are the caller's. |
+| `_phone_get_recipients_info` | `147-251` | `getRecipientsInfo` | **Ported** for the decision: first formattable record number, then first formattable partner number, then first raw fallback; `forceField` and `partnerFallback` honored. Verified for each branch. Partners are returned by index; formatting results are inputs. |
 
 ### `phone.blacklist` (`models/phone_blacklist.py`)
 
@@ -88,11 +88,11 @@ model methods call; they are ported behind the provider seam.
 
 | Odoo 20 function | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
-| `phone_parse` | `20-70` | `parsePhone` | **Ported** for the decision: parse, re-parse the INTERNATIONAL form, impossible-number branches (invalid country, too short, too long with the `+`/`00` retry), then validity. Verified for the retry success and failure paths and the parse error. The provider owns the metadata. |
-| `phone_format` | `72-111` | `formatPhone` | **Ported** for the format choice (E164, RFC3966, INTERNATIONAL when forced or foreign, NATIONAL otherwise) and the non-raising fallback. Verified for each format and the fallback. |
-| `phone_get_country_code_for_number` | `113-115` | `getRegionData` | **Ported** as the `code` of the region data. |
-| `phone_get_region_data_for_number` | `117-131` | `getRegionData` | **Ported**, verified for the Belgian number of `test_get_region_data_for_number` and the empty fallback. |
-| `ImportError` fallback | `133-160` | none | **Out of scope**: the provider decides what happens when the library is missing. |
+| `phone_parse` | `17-59` | `parsePhone` | **Ported** for the decision: parse, re-parse the INTERNATIONAL form, impossible-number branches (invalid country, too short, too long with the `+`/`00` retry), then validity. Verified for the retry success and failure paths and the parse error. The provider owns the metadata. |
+| `phone_format` | `61-91` | `formatPhone` | **Ported** for the format choice (E164, RFC3966, INTERNATIONAL when forced or foreign, NATIONAL otherwise) and the non-raising fallback. Verified for each format and the fallback. |
+| `phone_get_country_code_for_number` | `93-95` | `getRegionData` | **Ported** as the `code` of the region data. |
+| `phone_get_region_data_for_number` | `97-110` | `getRegionData` | **Ported**, verified for the Belgian number of `test_get_region_data_for_number` and the empty fallback. |
+| `ImportError` fallback | `112-135` | none | **Out of scope**: the provider decides what happens when the library is missing. |
 
 ## Verified versus unknown
 

@@ -84,3 +84,153 @@ export function hours(span: { readonly dateStart?: Date; readonly dateStop?: Dat
 export function totalHours(values: readonly WorkEntryVal[]): number {
   return values.reduce((total, value) => total + hours(value), 0);
 }
+
+// Shared test fixtures. Tests exercise the package through its entry point
+// (packages/README.md); this file is private to tests/.
+
+import { dummyIntervals, naiveDate } from '@odoo/addon-hr-work-entry';
+import type {
+  AllocationRow,
+  ApplyOutputInput,
+  ApplyOutputSource,
+  EmployeeRef,
+  EvaluateRulesSource,
+  PipelineInterval,
+  TimeRule,
+  TimeRuleWorkEntryTypeRef as WorkEntryTypeRef,
+  WorkIntervalsByType,
+} from '@odoo/addon-hr-work-entry';
+
+export function dt(day: number, hour = 0, minute = 0, month = 6, year = 2026): Date {
+  return naiveDate(year, month, day, hour, minute);
+}
+
+export function makeRule(overrides: Partial<TimeRule> = {}): TimeRule {
+  return {
+    id: 1,
+    sequence: 10,
+    thresholdOperator: 'exceed',
+    workingHoursMode: 'schedule_day',
+    calendarSource: 'employee',
+    expectedHours: 0,
+    quantityPeriod: 'day',
+    weekStart: '0',
+    applyMonday: true,
+    applyTuesday: true,
+    applyWednesday: true,
+    applyThursday: true,
+    applyFriday: true,
+    applySaturday: true,
+    applySunday: true,
+    applyOnPublicHolidays: true,
+    timingStart: 0,
+    timingStop: 24,
+    employeeTolerance: 0,
+    employerTolerance: 0,
+    conditionWorkEntryTypeIds: [],
+    workEntryTypeId: null,
+    ...overrides,
+  };
+}
+
+export function makeEmployee(overrides: Partial<EmployeeRef> = {}): EmployeeRef {
+  return {
+    id: 1,
+    timeZone: 'UTC',
+    companyId: 1,
+    companyCountryId: null,
+    resourceId: 1,
+    ...overrides,
+  };
+}
+
+export function makeWorkEntryType(overrides: Partial<WorkEntryTypeRef> = {}): WorkEntryTypeRef {
+  return { id: 1, amountRate: 0, countryId: null, ...overrides };
+}
+
+export function makeWorkIntervals(
+  overrides: Partial<WorkIntervalsByType> = {},
+): WorkIntervalsByType {
+  return {
+    schedule: new Map(),
+    leave: new Map(),
+    publicLeave: new Map(),
+    fullyFlexible: new Map(),
+    ...overrides,
+  };
+}
+
+export function makeEvaluateSource(
+  overrides: Partial<EvaluateRulesSource> = {},
+): EvaluateRulesSource {
+  const spanStart = overrides.spanStart ?? dt(9, 8);
+  const spanEnd = overrides.spanEnd ?? dt(9, 17);
+  return {
+    id: 1,
+    employeeId: 1,
+    spanStart,
+    spanEnd,
+    workEntryTypeId: 1,
+    breakHours: 0,
+    // The mixin default: the whole span, in the employee timezone (UTC here).
+    getPipelineIntervalsLocal: () => [[spanStart, spanEnd]],
+    ...overrides,
+  };
+}
+
+export function makeOutputSource(overrides: Partial<ApplyOutputSource> = {}): ApplyOutputSource {
+  return {
+    id: 1,
+    employeeId: 1,
+    spanStart: dt(9, 8),
+    spanEnd: dt(9, 19),
+    workEntryTypeId: 1,
+    timeRuleId: null,
+    getBreakHours: () => 0,
+    getEndWriteVals: (endUtc) => ({ spanEnd: endUtc }),
+    getOutputVals: (rule, startUtc, endUtc, pp) => ({
+      kind: 'output',
+      ruleId: rule.id,
+      startUtc,
+      endUtc,
+      pp: [...pp],
+    }),
+    getRemainderVals: (startUtc, endUtc) => ({ kind: 'remainder', startUtc, endUtc }),
+    getDeficitOccupied: () => dummyIntervals([]),
+    getDeficitAlreadyCovered: () => 0,
+    ...overrides,
+  };
+}
+
+export function excessInterval(
+  rule: TimeRule,
+  start: Date,
+  end: Date,
+  wet: number | null = rule.workEntryTypeId ?? 1,
+): PipelineInterval {
+  return { start, end, wet, sourceId: 1, rule, acc: [], pp: new Set() };
+}
+
+export function excessMap(
+  rule: TimeRule,
+  start: Date,
+  end: Date,
+  wet?: number,
+): Map<number, Map<number, PipelineInterval[]>> {
+  const intervals = [excessInterval(rule, start, end, wet)];
+  return new Map([[1, new Map([[1, intervals]])]]);
+}
+
+export function applyInput(overrides: Partial<ApplyOutputInput> = {}): ApplyOutputInput {
+  return {
+    excess: new Map(),
+    deficit: new Map(),
+    sources: new Map(),
+    employeeTimeZones: new Map([[1, 'UTC']]),
+    ...overrides,
+  };
+}
+
+export function allocHours(rows: readonly AllocationRow[]): number {
+  return rows.reduce((total, row) => total + row.hours, 0);
+}

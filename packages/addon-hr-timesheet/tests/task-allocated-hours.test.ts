@@ -68,7 +68,7 @@ describe('extractAllocatedHours', () => {
 
   test('a name without an hour group is unchanged', () => {
     expect(extractAllocatedHours('task A #tag1', true)).toEqual({
-      allocatedHours: 0,
+      allocatedHours: null,
       displayName: 'task A #tag1',
     });
   });

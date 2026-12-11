@@ -2,7 +2,7 @@
 // Source: odoo-old/addons/hr_timesheet/models/account_analytic_line.py
 // (pinned 67611077d3ee)
 //   _compute_message_partner_ids   :98-100
-//   _compute_display_name          :103-109
+//   _compute_display_name          :103-110
 //   _is_readonly                   :112-115
 //   _compute_readonly_timesheet    :117-125
 //   _compute_encoding_uom_id       :132-134
@@ -38,7 +38,7 @@ export interface DisplayNameValues {
 }
 
 /**
- * `_compute_display_name` (:103-109): a line with a project shows
+ * `_compute_display_name` (:103-110): a line with a project shows
  * "project - task", or the project alone without a task; a line without a
  * project keeps the base display name (`name`, odoo/orm/models.py:1504-1516).
  */

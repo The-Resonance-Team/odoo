@@ -135,11 +135,12 @@ export function getRelevantPlans(
     forced: false,
   }));
   for (const id of forcedIds) {
+    // `browse(ids).exists()` (analytic_plan.py:229) silently drops an id
+    // that no longer exists, so a missing plan is skipped, not an error.
     const plan = plansById.get(id);
-    if (!plan) {
-      throw new Error(`unknown analytic root plan ${id} for an existing account`);
+    if (plan) {
+      entries.push({ plan, forced: true });
     }
-    entries.push({ plan, forced: true });
   }
   entries.sort((left, right) => left.plan.sequence - right.plan.sequence);
   return entries.map(({ plan, forced }) => ({

@@ -12,11 +12,11 @@ import {
 //   _compute_has_timesheet :15-30, _compute_display_name :32-50,
 //   action_unlink_wizard :52-68, action_timesheet_from_employee :70-74.
 // Odoo cases: hr_timesheet/tests/test_employee_delete_wizard.py
-// (test_delete_employee_without_timesheet :17-26,
-// test_archive_employee_with_timesheet :28-34,
-// test_delete_archived_employee_with_timesheet_as_approver :36-49,
+// (test_delete_employee_without_timesheet :18-26,
+// test_archive_employee_with_timesheet :26-34,
+// test_delete_archived_employee_with_timesheet_as_approver :35-49,
 // test_delete_archived_employee_with_timesheet_without_approval_rights
-// :51-58).
+// :49-58).
 
 describe('computeHasTimesheet (_compute_has_timesheet, hr_employee.py:15-30)', () => {
   const hasTimesheet = new Map<bigint, boolean>([
@@ -92,7 +92,7 @@ describe('computeEmployeeDisplayName (_compute_display_name, hr_employee.py:32-5
 
 describe('checkEmployeeUnlinkAllowed (action_unlink_wizard, hr_employee.py:52-57)', () => {
   test('refuses an archived employee with timesheets without approval rights', () => {
-    // test_delete_archived_employee_with_timesheet_without_approval_rights:51-58.
+    // test_delete_archived_employee_with_timesheet_without_approval_rights:49-58.
     expect(
       checkEmployeeUnlinkAllowed({
         hasApproverGroup: false,
@@ -103,7 +103,7 @@ describe('checkEmployeeUnlinkAllowed (action_unlink_wizard, hr_employee.py:52-57
   });
 
   test('an approver reaches the wizard', () => {
-    // test_delete_archived_employee_with_timesheet_as_approver:36-49.
+    // test_delete_archived_employee_with_timesheet_as_approver:35-49.
     expect(
       checkEmployeeUnlinkAllowed({
         hasApproverGroup: true,
@@ -114,7 +114,7 @@ describe('checkEmployeeUnlinkAllowed (action_unlink_wizard, hr_employee.py:52-57
   });
 
   test('an employee without timesheets is not refused', () => {
-    // test_delete_employee_without_timesheet:17-26.
+    // test_delete_employee_without_timesheet:18-26.
     expect(
       checkEmployeeUnlinkAllowed({
         hasApproverGroup: false,
@@ -125,7 +125,7 @@ describe('checkEmployeeUnlinkAllowed (action_unlink_wizard, hr_employee.py:52-57
   });
 
   test('an active employee with timesheets is archived, not refused', () => {
-    // test_archive_employee_with_timesheet:28-34.
+    // test_archive_employee_with_timesheet:26-34.
     expect(
       checkEmployeeUnlinkAllowed({
         hasApproverGroup: false,

@@ -17,7 +17,7 @@ import type { AnalyticPlan, ApplicabilityRule } from '../index';
 // Odoo cases: analytic/tests/test_analytic_account.py:44-81
 // (test_get_plans_without_options, test_get_plans_with_option),
 // analytic/tests/test_plan_operations.py:113-150 (test_validate_company_plans)
-// and hr_timesheet/tests/test_timesheet.py:811-822
+// and hr_timesheet/tests/test_timesheet.py:811-825
 // (test_mandatory_plan_timesheet_applicability).
 
 function rule(overrides: Partial<ApplicabilityRule> = {}): ApplicabilityRule {
@@ -74,7 +74,7 @@ describe('getApplicability (_get_applicability, analytic_plan.py:244-266)', () =
   });
 
   test('a timesheet mandatory rule makes the plan mandatory', () => {
-    // Odoo case: test_mandatory_plan_timesheet_applicability (test_timesheet.py:811-822).
+    // Odoo case: test_mandatory_plan_timesheet_applicability (test_timesheet.py:811-825).
     const rules = [rule({ applicability: 'mandatory' })];
     expect(getApplicability('optional', rules, { businessDomain: 'timesheet' })).toBe('mandatory');
   });
@@ -165,6 +165,11 @@ describe('getRelevantPlans (get_relevant_plans, analytic_plan.py:211-242)', () =
       { planId: 1n, applicability: 'optional' },
       { planId: 4n, applicability: 'optional' },
     ]);
+  });
+
+  test('an existing account whose root plan is gone is dropped', () => {
+    const plans = [plan({ id: 1n, sequence: 20 })];
+    expect(getRelevantPlans(plans, [99n], {})).toEqual([{ planId: 1n, applicability: 'optional' }]);
   });
 
   test('an existing account plan already available is not duplicated', () => {

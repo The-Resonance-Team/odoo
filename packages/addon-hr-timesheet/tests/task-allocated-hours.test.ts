@@ -37,16 +37,31 @@ describe('extractAllocatedHours', () => {
   test('a name starting with an hour group is left untouched', () => {
     for (const expression of ['30H #tag1 @raouf1 @raouf2 !', '30h #tag1 @raouf1 @raouf2 !']) {
       expect(extractAllocatedHours(expression, true)).toEqual({
-        allocatedHours: 0,
+        allocatedHours: null,
         displayName: expression,
       });
     }
   });
 
+  // The gate is `^gate.+?groups*$` (:829-846): the other group alternatives
+  // (tags, users, priority) must be able to consume the rest of the name.
+  test('the whole name must match the anchored gate', () => {
+    for (const expression of ['#tag 5h', '! 5h', ' 5h task', 'task A 5h foo']) {
+      expect(extractAllocatedHours(expression, true)).toEqual({
+        allocatedHours: null,
+        displayName: expression,
+      });
+    }
+    expect(extractAllocatedHours('task A foo 5h', true)).toEqual({
+      allocatedHours: 5,
+      displayName: 'task A foo',
+    });
+  });
+
   // :193: only a task allowing timesheets extracts.
   test('a task not allowing timesheets extracts nothing', () => {
     expect(extractAllocatedHours('task A 5h', false)).toEqual({
-      allocatedHours: 0,
+      allocatedHours: null,
       displayName: 'task A 5h',
     });
   });

@@ -22,7 +22,7 @@ const digits = 2;
 describe('convert hours to days', () => {
   // _convert_hours_to_days (:498-501): round(uom_hour._compute_quantity(
   // time, uom_day), 2). Odoo case: test_uom_change_timesheet
-  // (tests/test_timesheet.py:652-689) expects 8 hours to be 1 day.
+  // (tests/test_timesheet.py:879-896) expects 8 hours to be 1 day.
   test('8 hours is one day', () => {
     expect(convertHoursToDays({ unitAmount: 8, hourUnit: hour, dayUnit: day, digits })).toBe(1);
   });
@@ -82,7 +82,7 @@ describe('default user', () => {
 
 describe('split amount field', () => {
   // _split_amount_fname (:485-488): 'unit_amount' on a timesheet line, else
-  // the analytic base 'amount' (addons/analytic/models/analytic_line.py:298).
+  // the analytic base 'amount' (addons/analytic/models/analytic_line.py:279-280).
   test('a line with a project splits its quantity', () => {
     expect(splitAmountFname(true)).toBe('unit_amount');
   });

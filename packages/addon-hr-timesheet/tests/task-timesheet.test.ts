@@ -63,7 +63,7 @@ describe('computeProgressHours', () => {
     expect(computeProgressHours(2, 3, 10)).toEqual({ progress: 0.5, overtime: 0 });
   });
 
-  // :120: overtime is the positive excess only.
+  // :119: overtime is the positive excess only.
   test('overtime is the excess over the allocation', () => {
     expect(computeProgressHours(4, 3, 5)).toEqual({ progress: 1.4, overtime: 2 });
   });
@@ -73,7 +73,7 @@ describe('computeProgressHours', () => {
     expect(computeProgressHours(7, 1, 0)).toEqual({ progress: 0, overtime: 0 });
   });
 
-  // :121 calls Python round, which is half to even: 0.125 -> 0.12.
+  // :120 calls Python round, which is half to even: 0.125 -> 0.12.
   test('progress rounds like Python, half to even', () => {
     expect(computeProgressHours(0.125, 0, 1).progress).toBe(0.12);
     expect(computeProgressHours(1, 0, 3).progress).toBe(0.33);

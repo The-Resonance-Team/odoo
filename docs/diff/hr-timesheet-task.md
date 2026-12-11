@@ -74,8 +74,8 @@ Out of scope by ticket: the grid views, the timer, mail/chatter and ORM/DML.
 ### `project.project` timesheet extension (`project_project.py`)
 
 The `project.project` computes and checks are documented in
-[hr-timesheet-applicability.md](hr-timesheet-applicability.md), whose slice
-(#275) merged after this one. Its `lib/project-timesheet.ts` and
+[hr-timesheet-applicability.md](hr-timesheet-applicability.md); slice #275
+is this branch's parent commit, so the counts below include its tests too. Its `lib/project-timesheet.ts` and
 `lib/project-timesheet-checks.ts` are the canonical implementations, shared
 with `project.task` for `computeEncodeUomInDays`; this slice keeps no
 duplicate export.
@@ -88,7 +88,7 @@ duplicate export.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-hr-timesheet/tests/` (131 tests across 9 files
+**Verified** by `packages/addon-hr-timesheet/tests/` (133 tests across 9 files
 for the package; this slice contributes 29 across `task-timesheet.test.ts` and
 `task-allocated-hours.test.ts`, and the shared `project-timesheet.test.ts`
 cases are documented in [hr-timesheet-applicability.md](hr-timesheet-applicability.md)):

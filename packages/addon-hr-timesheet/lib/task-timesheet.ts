@@ -72,8 +72,8 @@ export interface ProgressHours {
 /**
  * `_compute_progress_hours` (project_task.py:114-123): with positive
  * allocated hours, overtime is the positive excess of effective plus
- * sub-task hours over the allocation (:120) and progress is that total over
- * the allocation at 2 decimals (:121); without an allocation both are 0
+ * sub-task hours over the allocation (:119) and progress is that total over
+ * the allocation at 2 decimals (:120); without an allocation both are 0
  * (:122-123).
  */
 export function computeProgressHours(

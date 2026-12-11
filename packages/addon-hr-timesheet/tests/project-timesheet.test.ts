@@ -16,10 +16,10 @@ import {
 //   _compute_allow_timesheets :49-52, _compute_is_internal_project :54-57,
 //   _compute_remaining_hours :71-82, _compute_timesheet_stat_values :84-120,
 //   _compute_total_timesheet_time :149-170, _compute_display_name :204-213.
-// Odoo cases: hr_timesheet/tests/test_project_project.py:73-90
+// Odoo cases: hr_timesheet/tests/test_project_project.py:66-90
 // (test_compute_total_timesheet_time), hr_timesheet/tests/test_timesheet.py
 // :660-690 (test_uom_change_timesheet), :879-896 (test_calendar_display_name)
-// and :1176-1210 (test_is_project_overtime_filter).
+// and :1177-1215 (test_is_project_overtime_filter).
 
 describe('computeEncodeUomInDays (_compute_encode_uom_in_days, :40-41)', () => {
   test('true only when the company unit is the day unit', () => {

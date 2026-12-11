@@ -21,7 +21,7 @@ const day: UnitOfMeasure = { id: 2n, factor: 8 };
 const digits = 2;
 
 describe('display name', () => {
-  // _compute_display_name (:103-109). Odoo case: test_compute_display_name
+  // _compute_display_name (:103-110). Odoo case: test_compute_display_name
   // (tests/test_timesheet.py:439-446) expects "Test Project - Test Task".
   test('a line with a project and a task shows both', () => {
     expect(
@@ -57,7 +57,7 @@ describe('display name', () => {
 });
 
 describe('calendar display name', () => {
-  // _compute_calendar_display_name (:172-206). Odoo case:
+  // _compute_calendar_display_name (:172-205). Odoo case:
   // test_calendar_display_name (tests/test_timesheet.py:879-896) expects
   // "Project (1h)", "Project (1h30)", "Project (1d)" and "Project (1.5d)".
   test('hours and minutes in the hour encoding', () => {

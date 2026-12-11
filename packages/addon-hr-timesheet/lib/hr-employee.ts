@@ -2,7 +2,7 @@
 // Source: odoo-old/addons/hr_timesheet/models/hr_employee.py (pinned
 // 67611077d3ee). The SQL read group, the wizard records and the action
 // dictionaries stay in the caller.
-//   _compute_has_timesheet                   :13-30
+//   _compute_has_timesheet                   :15-30
 //   _compute_display_name                    :32-50
 //   action_unlink_wizard check               :52-57
 //   action_timesheet_from_employee create flag :70-74

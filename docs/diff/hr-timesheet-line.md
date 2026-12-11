@@ -37,7 +37,7 @@ does not mean the ORM wiring is ported.
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `_compute_message_partner_ids` | `98-100` | `computeMessagePartnerIds` | **Ported**: the line follows its task's message partners; no task gives the empty set. No Odoo test covers it; cases derive from the source. |
-| `_compute_display_name` | `103-109` | `computeDisplayName` | **Ported**: "project - task", the project alone without a task, and the analytic base name without a project. Evidence: `tests/test_timesheet.py:439-446` (`test_compute_display_name`, "Test Project - Test Task"). |
+| `_compute_display_name` | `103-110` | `computeDisplayName` | **Ported**: "project - task", the project alone without a task, and the analytic base name without a project. Evidence: `tests/test_timesheet.py:439-446` (`test_compute_display_name`, "Test Project - Test Task"). |
 | `_is_readonly` | `112-115` | input `lineIsReadonly` | **Not ported as behavior**: the base returns false and other modules override it (`project_timesheet_holidays` returns true for holiday lines). It is an input to the readonly compute. |
 | `_compute_readonly_timesheet` | `117-125` | `computeReadonlyTimesheet` | **Ported**: a non-internal user gets no writable line; an internal user follows each line's `_is_readonly()`. No Odoo test covers it; cases derive from the source. |
 | `_compute_encoding_uom_id` | `132-134` | `computeEncodingUomId` | **Ported**: the company `timesheet_encode_uom_id`. No Odoo test covers it directly; `test_uom_change_timesheet` reads the project's encoding UoM. |
@@ -47,10 +47,10 @@ does not mean the ORM wiring is ported.
 | `_compute_user_id` | `163-165` | `computeUserId` | **Ported**: the employee's user when there is an employee (empty when the employee has no user), else the default user. Evidence: `tests/test_timesheet.py:748-761` (`test_timesheet_update_user_on_employee`). |
 | `_compute_department_id` | `168-169` | `computeDepartmentId` | **Ported**: the employee's department. No direct Odoo test; `tests/test_timesheet.py:210-212` searches on `employee_id.department_id`. |
 | `_compute_calendar_display_name` | `172-205` | `computeCalendarDisplayName` | **Ported**: empty without a project; in the day encoding the rounded day count from `_get_timesheet_time_day`; otherwise hours and minutes from Python `round()` and `divmod` on the absolute minutes, with a minus sign for a negative amount. Evidence: `tests/test_timesheet.py:879-896` (`test_calendar_display_name`, "1h", "1h30", "1d", "1.5d"). |
-| `_split_amount_fname` | `485-488` | `splitAmountFname` | **Ported**: `unit_amount` on a timesheet line, else the analytic base `amount` (`addons/analytic/models/analytic_line.py:298`). No Odoo test covers it directly; `test_split_analytic_dynamic_update` exercises the split. |
+| `_split_amount_fname` | `485-488` | `splitAmountFname` | **Ported**: `unit_amount` on a timesheet line, else the analytic base `amount` (`addons/analytic/models/analytic_line.py:279-280`). No Odoo test covers it directly; `test_split_analytic_dynamic_update` exercises the split. |
 | `_is_timesheet_encode_uom_day` | `490-492` | `isTimesheetEncodeUomDay` | **Ported**: the company UoM equals `uom.product_uom_day`. No Odoo test covers it; cases derive from the source. |
 | `_is_updatable_timesheet` | `494-495` | `isUpdatableTimesheet` | **Ported**: the base line is updatable. No Odoo test covers it; cases derive from the source. |
-| `_convert_hours_to_days` | `498-501` | `convertHoursToDays` | **Ported**: `_compute_quantity` at the Product Unit precision (rounds UP), then Python `round(..., 2)`. Evidence: `tests/test_timesheet.py:652-689` (`test_uom_change_timesheet`, 8 hours = 1 day) and `:879-896` (8 hours = 1 day, 12 hours = 1.5 days). |
+| `_convert_hours_to_days` | `498-501` | `convertHoursToDays` | **Ported**: `_compute_quantity` at the Product Unit precision (rounds UP), then Python `round(..., 2)`. Evidence: `tests/test_timesheet.py:879-896` (`test_calendar_display_name`, 8 hours = 1 day, 12 hours = 1.5 days). |
 | `_get_timesheet_time_day` | `503-504` | `getTimesheetTimeDay` | **Ported**: the same conversion on `unit_amount`. Evidence: `tests/test_timesheet.py:879-896`. |
 | `_hourly_cost` | `506-508` | `hourlyCost` | **Ported**: `employee_id.hourly_cost or 0.0` (an unset or zero cost is 0). No Odoo test covers it; cases derive from the source. |
 | `_default_user` | `516-517` | `defaultUser` | **Ported**: the context user when set, else the environment user. No Odoo test covers it directly. |
@@ -93,10 +93,9 @@ tests. No differential run against a live Odoo is included in this slice.
 
 **Unknown**:
 
-- Python `round(value, 2)` on arbitrary binary ties: the port rounds
-  `value * 100` half to even. The only caller rounds an Odoo `float_round`
-  result, which is already a 2-decimal double, where the port is exact; other
-  inputs are not reproduced.
+- Python `round(value, 2)` on arbitrary binary ties: ported exactly in
+  `lib/python-round.ts` (ties to even over the exact binary value, then the
+  nearest double), and every rounding caller in the package uses it.
 - Multi-company recordsets: Odoo builds the day/hour encoding per company from
   the recordset; the port takes `encodeInDays` per line from the caller.
 - Translations: the calendar display name is not translated in the port.
@@ -118,7 +117,7 @@ tests. No differential run against a live Odoo is included in this slice.
   the two ids instead of the context and environment.
 - The UoM conversion takes `addon-uom` units and an explicit precision instead
   of the environment.
-- Python `round` is reimplemented as half to even; see the unknown above.
+- Python `round` is ported exactly (`lib/python-round.ts`), not as the `value * 100` shift.
 
 Evidence: `odoo-old/addons/hr_timesheet/models/account_analytic_line.py`,
 `odoo-old/addons/analytic/models/analytic_line.py`,

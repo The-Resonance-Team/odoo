@@ -13,34 +13,26 @@
 
 import { computeQuantity, type UnitOfMeasure } from '@odoo/addon-uom';
 
+import { pythonRound as pythonRoundExact } from './python-round';
+
 /**
- * Python's `round()` on a float: halves round to even, unlike `Math.round`
- * (halves away from zero). The calendar display name and the hours-to-days
- * helper round with it (account_analytic_line.py:180,501).
+ * Python's `round()` on a float: halves round to even over the exact binary
+ * value, unlike `Math.round` (halves away from zero). The calendar display
+ * name and the hours-to-days helper round with it
+ * (account_analytic_line.py:180,501).
  */
 export function pythonRound(value: number): number {
-  const floor = Math.floor(value);
-  const fraction = value - floor;
-  if (fraction > 0.5) {
-    return floor + 1;
-  }
-  if (fraction < 0.5) {
-    return floor;
-  }
-  return floor % 2 === 0 ? floor : floor + 1;
+  return pythonRoundExact(value, 0);
 }
 
-// Python round(value, 2) as the shift by 100. The caller rounds an Odoo
-// float_round result, which is already a 2-decimal double, so the shift is
-// exact there; arbitrary binary ties are not reproduced (see the ledger).
 function pythonRound2(value: number): number {
-  return pythonRound(value * 100) / 100;
+  return pythonRoundExact(value, 2);
 }
 
 /**
  * `_split_amount_fname` (:485-488): a timesheet line splits its quantity, not
  * its amount, because the amount is postprocessed from the quantity. A line
- * without a project keeps the analytic base `amount` (analytic_line.py:298).
+ * without a project keeps the analytic base `amount` (analytic_line.py:279-280).
  */
 export function splitAmountFname(hasProject: boolean): 'unit_amount' | 'amount' {
   return hasProject ? 'unit_amount' : 'amount';

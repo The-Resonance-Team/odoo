@@ -1,7 +1,7 @@
 // Exact Python round() for the timesheet computes.
 // Source: Python's round() on a float rounds to the nearest decimal with
 // ndigits, ties to even, over the exact binary value of the double; Odoo calls
-// it in project_project.py:80,97,100,107,109,114. Odoo's float_round
+// it in project_project.py:80,97,100,101,107,109,114. Odoo's float_round
 // (HALF-UP with an epsilon) is a different function: use addon-uom's
 // floatRound for that.
 

@@ -73,7 +73,7 @@ searches, record assignment, action dictionaries).
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `employee_skill_ids` related | `9` | `computeResourceEmployeeSkillIds` | **Ported** for the value resolution: Odoo traverses a related chain field by field and slices every intermediate relational value to its first record (`value[name][:1]`, `odoo/orm/fields.py:759-762`), so the resource sees the skills of its first employee (`hr.employee._order = "name, id"`) and none without an employee. **Out of scope**: the ORM related field. Evidence: Odoo `test_resource.py:8-49` (`test_availability_skills_infos_resource` asserts the resource value equals the employee's) in `tests/related-extensions.test.ts`. |
+| `employee_skill_ids` related | `9` | `computeResourceEmployeeSkillIds` | **Ported** for the value resolution: Odoo traverses a related chain field by field and slices every intermediate relational value to its first record (`value[name][:1]`, `odoo/orm/fields.py:759-762`), so the resource sees the skills of its first employee (`hr.employee._order = "name, id"`) and none without an employee. The one2many domain `[('skill_type_id.active', '=', True)]` is ANDed into the final read (`odoo/orm/fields_relational.py:1007`), so archived skill types are hidden on the resource too; the ids handed to the port are already filtered by that read. **Out of scope**: the ORM related field. Evidence: Odoo `test_resource.py:8-49` (`test_availability_skills_infos_resource` asserts the resource value equals the employee's) in `tests/related-extensions.test.ts`. |
 
 ### `hr.employee.public` (`hr_employee_public.py`)
 

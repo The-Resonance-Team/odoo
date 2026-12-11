@@ -17,7 +17,7 @@ const PACKAGES_ROOT = 'packages';
  * never above it. Declared when real addons land (packages/README.md).
  * Tier 1: addon-base, addon-uom, addon-resource. Tier 2: addon-mail, addon-product, addon-analytic, addon-hr, addon-slides.
  * Tier 3: addon-account, addon-stock, addon-crm, addon-hr-holidays, addon-hr-attendance, addon-hr-recruitment.
- * Tier 4: addon-sale, addon-purchase, addon-project, addon-hr-expense.
+ * Tier 4: addon-sale, addon-purchase, addon-project, addon-hr-expense, addon-hr-timesheet.
  * Tier 5: addon-mrp.
  * @type {readonly (readonly string[])[]}
  */
@@ -32,7 +32,7 @@ const ADDON_TIERS = [
     'addon-hr-attendance',
     'addon-hr-recruitment',
   ],
-  ['addon-sale', 'addon-purchase', 'addon-project', 'addon-hr-expense'],
+  ['addon-sale', 'addon-purchase', 'addon-project', 'addon-hr-expense', 'addon-hr-timesheet'],
   ['addon-mrp'],
 ];
 

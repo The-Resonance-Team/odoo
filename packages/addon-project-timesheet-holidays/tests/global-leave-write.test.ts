@@ -96,9 +96,31 @@ describe('selectGlobalLeavesToRegenerate (write, :269-273)', () => {
     ).toEqual([1n]);
   });
 
-  test('a calendar key without value selects every leave', () => {
+  test('a calendar key without value selects the leaves that have a calendar', () => {
     expect(
       selectGlobalLeavesToRegenerate(leaves, { hasCalendarId: true, calendarId: null }),
     ).toEqual([1n, 2n]);
+  });
+
+  test('a calendar key without value does not select a leave without a calendar', () => {
+    // Odoo compares `r.calendar_id.id`, False for an empty recordset, with
+    // `calendar_id` from vals. False is not None, and a leave without a
+    // calendar compares False != False, so it is not selected.
+    const withNoCalendar = [
+      ...leaves,
+      {
+        id: 3n,
+        dateFrom: d('2021-01-06T07:00:00Z'),
+        dateTo: d('2021-01-06T18:00:00Z'),
+        calendarId: null as bigint | null,
+      },
+    ];
+    expect(
+      selectGlobalLeavesToRegenerate(withNoCalendar, { hasCalendarId: true, calendarId: null }),
+    ).toEqual([1n, 2n]);
+    // A set calendar still differs from the empty recordset id (False != 10).
+    expect(
+      selectGlobalLeavesToRegenerate(withNoCalendar, { hasCalendarId: true, calendarId: 10n }),
+    ).toEqual([2n, 3n]);
   });
 });

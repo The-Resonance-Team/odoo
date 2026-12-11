@@ -236,16 +236,19 @@ export interface GlobalLeaveWriteValues {
   /** A value is only compared when it is given (Odoo's `is not None`). */
   readonly dateFrom?: Date | null;
   readonly dateTo?: Date | null;
-  /** `'calendar_id' in vals`. */
+  /** `'calendar_id' in vals` (the outer guard). */
   readonly hasCalendarId?: boolean;
+  /** `vals['calendar_id']`: null is Odoo False, undefined an absent key. */
   readonly calendarId?: bigint | null;
 }
 
 /**
  * `write` (:269-273): the leaves whose timesheets are regenerated. The
  * outer guard needs a date value or a `calendar_id` key; inside it, an
- * absent or empty `calendar_id` matches every leave (Odoo's
- * `calendar_id is None or ...`), so a date-only write selects all.
+ * absent `calendar_id` matches every leave (Odoo's `calendar_id is None`),
+ * while a present one only matches leaves whose calendar differs: Odoo
+ * compares `r.calendar_id.id`, False for an empty recordset, so a leave
+ * without a calendar does not match `calendar_id: False`.
  */
 export function selectGlobalLeavesToRegenerate(
   leaves: readonly GlobalLeaveWriteRef[],
@@ -253,14 +256,14 @@ export function selectGlobalLeavesToRegenerate(
 ): readonly bigint[] {
   const dateFrom = vals.dateFrom ?? null;
   const dateTo = vals.dateTo ?? null;
-  const calendarId = vals.calendarId ?? null;
+  const calendarId = vals.calendarId;
   if (dateFrom === null && dateTo === null && !vals.hasCalendarId) return [];
   return leaves
     .filter(
       (leave) =>
         (dateFrom !== null && leave.dateFrom.getTime() !== dateFrom.getTime()) ||
         (dateTo !== null && leave.dateTo.getTime() !== dateTo.getTime()) ||
-        calendarId === null ||
+        calendarId === undefined ||
         leave.calendarId !== calendarId,
     )
     .map((leave) => leave.id);

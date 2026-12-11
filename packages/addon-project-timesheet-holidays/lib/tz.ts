@@ -1,6 +1,7 @@
 // Timezone helpers of the holiday timesheet ports.
 // Source: Python's zoneinfo datetime semantics as used by
-// odoo-old/addons/hr_holidays/models/hr_leave.py (_generate_timesheets :44-62).
+// odoo-old/addons/project_timesheet_holidays/models/hr_leave.py
+// (_generate_timesheets :44-62).
 // The addon-hr-holidays wall-clock helpers are private to that package (not an
 // entry point), so this package keeps the two conversions it needs, through
 // Intl: no timezone database is bundled.

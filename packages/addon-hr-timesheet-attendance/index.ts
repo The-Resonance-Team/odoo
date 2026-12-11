@@ -2,4 +2,5 @@
 // Implementation lives in lib/ and is private (packages/README.md).
 // docs/diff/hr-timesheet-attendance.md maps the method.
 
+export { formatReadGroupOrder } from './lib/attendance-report';
 export { loadMenusBlacklist } from './lib/ir-ui-menu';

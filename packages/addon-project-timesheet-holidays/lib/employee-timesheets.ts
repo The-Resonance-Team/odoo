@@ -115,7 +115,11 @@ export interface FutureHolidayPlanInput {
   readonly employees: readonly FutureHolidayEmployee[];
   /** `calendar.global_leave_ids` per calendar. */
   readonly calendarGlobalLeaves: ReadonlyMap<bigint, readonly CalendarLeave[]>;
-  /** Company-wide leaves (no calendar, no resource) per company. */
+  /**
+   * Company-wide leaves per company, pre-filtered by the caller to
+   * `calendar_id = False`, `resource_id = False` and `date_from >= today`
+   * (Odoo's read group); this plan does not filter them again.
+   */
   readonly companyGlobalLeaves: ReadonlyMap<bigint | null, readonly CalendarLeave[]>;
   /**
    * `global_leaves._work_time_per_day(calendar)` for one calendar and its
@@ -126,14 +130,17 @@ export interface FutureHolidayPlanInput {
     calendarId: bigint,
     leaves: readonly CalendarLeave[],
   ) => WorkTimeCalendarEntries;
-  /** `fields.Datetime.today()`: leaves before it are ignored. */
+  /** `fields.Datetime.today()`: calendar leaves before it are ignored. */
   readonly today: Date;
 }
 
 /**
  * `_create_future_public_holidays_timesheets` (:51-85): for each active
- * employee, the calendar's future public holidays plus the company-wide ones,
- * one line per worked day, with the work hours cached per (calendar, company).
+ * employee, the calendar's future public holidays (filtered to
+ * `date_from >= today`) plus the company-wide ones, one line per worked day,
+ * with the work hours cached per (calendar, company). The caller pre-filters
+ * `companyGlobalLeaves` to `calendar_id = False`, `resource_id = False` and
+ * `date_from >= today` (Odoo's read group); this plan does not filter them.
  */
 export function planFuturePublicHolidayTimesheetValues(
   input: FutureHolidayPlanInput,

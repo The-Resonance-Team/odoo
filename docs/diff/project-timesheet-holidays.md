@@ -32,7 +32,7 @@ unit-tested; it does not mean the ORM wiring is ported.
 | Odoo 20 method or field | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
 | `holiday_id`, `global_leave_id`, `task_id` domain, indexes | `11-16` | none | **Out of scope**: schema and search domain |
-| `_is_readonly` | `18-19` | `isReadonlyTimesheet` | **Ported**: a line linked to a time off or a public holiday is readonly on top of the base decision. Odoo case: the write guard of `test_timesheet_time_off_including_public_holiday`. |
+| `_is_readonly` | `18-19` | `isReadonlyTimesheet` | **Ported**: a line linked to a time off or a public holiday is readonly on top of the base decision. No Odoo test; derived from the source. |
 | `_get_redirect_action` | `21-33` | `getTimesheetRedirectAction` | **Ported**: the time off list/form action on the holiday ids, or the form alone with `res_id` for one holiday. |
 | `_unlink_except_linked_leave` | `35-44` | `checkTimesheetUnlink` | **Ported** as the decision: a public holiday line is always a user error; a time off line is a redirect warning for holidays users and the holiday's users, a plain error otherwise. The `@api.ondelete` registration and the raises are the caller's. Odoo case: `test_unlink_timesheet_with_global_time_off`. |
 | `_check_can_write` | `46-51` | `checkTimesheetWrite` | **Ported**: without superuser rights a public holiday line and a time off line return their error message. Odoo case: `test_timesheet_time_off_including_public_holiday`. |
@@ -122,7 +122,7 @@ The addon's views, data and security files are out of scope too.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-project-timesheet-holidays/tests/` (95 tests
+**Verified** by `packages/addon-project-timesheet-holidays/tests/` (96 tests
 across 9 files): calendar selection from calendar and company leaves (multi
 company, company-less); the read group merge (leaves and resources union,
 min/max window, company filter); the work time intersection (clipping, strict
@@ -174,7 +174,9 @@ above.
 - Methods are split into functions taking plain values: each returns a plan
   (values, ids or a domain) instead of writing.
 - The `write` guard `calendar_id is None or ...` is preserved as Odoo writes
-  it, so a date-only write selects every leave.
+  it: an absent `calendar_id` selects every leave, while `calendar_id: False`
+  selects only leaves that have a calendar (an empty recordset id is `False`,
+  not `None`).
 - The day key of the work hours is a callback (the interval timezone in
   Odoo), not a bundled timezone database.
 

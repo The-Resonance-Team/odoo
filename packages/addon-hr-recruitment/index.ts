@@ -1,15 +1,9 @@
-// Public entry point: pure ports of Odoo 20 hr.recruitment.stage,
-// hr.applicant.refuse.reason, hr.applicant.category, hr.recruitment.degree
-// and hr.recruitment.source field behavior. Implementation lives in lib/ and
-// is private (packages/README.md). Views, mail aliases, UTM relations and
-// ORM/DML are not ported; docs/diff/hr-recruitment-master.md maps every
-// method to ported, gap or out of scope.
-
 export type {
   StageDefaultContext,
   StageSequence,
   StageWarningValues,
 } from './lib/hr-recruitment-stage';
+
 export {
   compareStageSequence,
   computeIsWarningVisible,
@@ -22,6 +16,7 @@ export type {
   RefuseReasonTemplateLink,
   TemplateModelDomain,
 } from './lib/hr-applicant-refuse-reason';
+
 export {
   getRefuseReasonTemplateDomain,
   REFUSE_REASON_DEFAULT_ACTIVE,
@@ -53,9 +48,104 @@ export type {
   SourceAliasNameValues,
   SourceHasDomainValues,
 } from './lib/hr-recruitment-source';
+
 export {
   computeAliasDomainId,
   computeHasDomain,
   computeSourceAliasName,
   getSourceAliasDefaults,
 } from './lib/hr-recruitment-source';
+
+export type {
+  SimilarApplicantValues,
+} from './lib/similar-applicant';
+
+export type {
+  InPoolApplicantValues,
+  IsApplicantInPoolValues,
+  TalentPoolCountValues,
+  TalentPoolRequiredValues,
+} from './lib/applicant-pool';
+
+export {
+  checkTalentPoolRequired,
+  computeIsApplicantInPool,
+  computeIsPool,
+  computeTalentPoolCount,
+} from './lib/applicant-pool';
+
+export type {
+  PartnerPhoneEmail,
+  PartnerPhoneEmailValues,
+  PartnerPhoneSanitizedValues,
+} from './lib/applicant-contact';
+
+export {
+  computePartnerPhoneEmail,
+  computePartnerPhoneSanitized,
+} from './lib/applicant-contact';
+
+export type {
+  ApplicationCountValues,
+  SimilarApplicantRow,
+} from './lib/applicant-count';
+
+export {
+  computeApplicationCount,
+} from './lib/applicant-count';
+
+export type {
+  DateClosedValues,
+  DayResult,
+  DayValues,
+  DelayValues,
+} from './lib/applicant-dates';
+
+export {
+  computeDateClosed,
+  computeDay,
+  computeDelay,
+} from './lib/applicant-dates';
+
+export type {
+  MeetingDisplay,
+  MeetingDisplayValues,
+} from './lib/applicant-meeting';
+
+export {
+  computeMeetingDisplay,
+  LAST_MEETING,
+  NEXT_MEETING,
+  NO_MEETING,
+  ONE_MEETING,
+} from './lib/applicant-meeting';
+
+export type {
+  ApplicationStatus,
+  ApplicationStatusValues,
+} from './lib/applicant-status';
+
+export {
+  computeApplicationStatus,
+} from './lib/applicant-status';
+
+export type {
+  CompanyValues,
+  StageRow,
+  StageValues,
+} from './lib/applicant-relations';
+
+export {
+  computeCompany,
+  computeDepartment,
+  computeRecruiter,
+  computeStage,
+} from './lib/applicant-relations';
+
+export type {
+  DisplayNameValues,
+} from './lib/applicant-display';
+
+export {
+  computeDisplayName,
+} from './lib/applicant-display';

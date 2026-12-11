@@ -1,0 +1,150 @@
+# HR expense record computes
+
+## Scope
+
+Odoo 20 `hr.expense` (Expense) is the expense record of the HR Expense
+addon: it derives its currency and currency rate, computes the tax-included
+totals and the tax/untaxed parts through the tax engine, applies per-job
+position reimbursement limits, chooses the payment method line and journal,
+derives the unit of measure, taxes and account from the product, computes the
+state from its journal entry and approval state, picks the employee and the
+default approver, groups expenses by receipt checksum and by duplicate keys,
+counts split siblings and attachments, and decides the edit, reset, account
+edit and approve rights.
+
+The rewrite's storage already exists (`packages/pkg-db`, `HrExpense`).
+Storage is not behavior. This slice adds the pure behavior in
+`packages/addon-hr-expense`: one root entry point,
+`packages/addon-hr-expense/index.ts`, with `lib/` private. Tests import
+only that root file. The addon tier order is declared in
+`.dependency-cruiser.cjs`: `addon-hr-expense` sits in tier 4, above
+`addon-account` (tier 3), `addon-hr` and `addon-product` (tier 2) and
+`addon-uom` (tier 1).
+
+Out of scope: the checks (`_check_required_fields`, `_check_o2o_payment`),
+the state actions, the move and payment values, mail alias import,
+attachment storage and ORM/DML (`create`, `write`, `unlink`, `ondelete`).
+The split wizard, the duplicate wizard and the job-position uniqueness
+constraint are actions or checks, not computes.
+
+Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
+`67611077d3ee`; `addons/hr_expense/models/hr_expense.py` unless stated
+otherwise.
+
+"Ported" means the pure body is in `addon-hr-expense` and unit-tested; it
+does not mean the ORM wiring is ported.
+
+## Method mapping
+
+| Odoo 20 method | Source | Rewrite entry point | Status and evidence |
+| --- | --- | --- | --- |
+| `_compute_currency_id` | `373-377` | `computeCurrencyId` | **Ported**: a draft expense of a product with a cost takes the company currency, else the field keeps its value. Cases derive from the source. |
+| `_compute_is_own_expense` | `379-383` | `computeIsOwnExpense` | **Ported**: the employee's user is the current user; an empty many2one is never equal. Cases derive from the source. |
+| `_compute_is_editable` | `385-447` | `computeIsEditable` | **Ported**: no company or a closed/posted expense locks (unless superuser), HR admins always edit, owners edit drafts, designated/approver managers edit others. Group membership, `env.su` and the sudo search are inputs. Evidence: `tests/test_expenses_access_rights.py:16-51,349-373`. |
+| `_get_default_currency_rate` | `466-474` | `getDefaultCurrencyRate` | **Ported** through `pkg-currency`'s rate selection: `res.currency._get_conversion_rate` is the inverse of the rate ratio (`res_currency.py:225-240,348-357`). Evidence: `tests/test_expenses.py:343-441` (HRK 1:2 and GBP 1:1.52). |
+| `_set_expense_currency_rate` | `476-478` | folded into `computeCurrencyRate` (`defaultRate` input) | **Ported** as the default-rate fallback of the rate compute; the per-record write is the caller's. |
+| `_compute_currency_rate` | `480-500` | `computeCurrencyRate` | **Ported**: company total over currency total (or the default rate without one) and the `1 X = N Y` label at 6 digits; 1 and no label in the company currency. Evidence: `tests/test_expenses.py:386-391`. |
+| `_compute_is_multiple_currency` | `502-507` | `computeIsMultipleCurrency` | **Ported**: the expense currency differs from the company one, both falling back to the environment company currency. |
+| `_compute_from_product` | `509-513` | `computeFromProduct` | **Ported**: a non-zero standard price at the company currency rounding is a cost; a supplier tax of the company (or of no company) is a tax. Evidence: `tests/test_expenses.py:488-511`. |
+| `_compute_uom_id` | `515-518` | `computeUomId` | **Ported**: the product unit of measure. Evidence: `tests/test_expenses.py:505-507`. |
+| `_compute_state` | `520-559` | `computeState` | **Ported**: the documented priority list over the move state/payment state/origin payment state, the payment mode, an existing bill, the residual and the approval state. `account.move._get_invoice_in_payment_state()` is an input. Evidence: `tests/test_expenses_states.py` (regular flow, cancel/unlink/reverse, employee-specific flows, company-specific flow, autovalidation). |
+| `_compute_from_employee_id` | `561-565` | `computeFromEmployeeId` | **Ported**: the employee's department and `_get_default_responsible_for_approval()`. |
+| `_compute_total_amount_currency` | `567-574` | `computeTotalAmountCurrency` | **Ported** for the `product_has_cost` filter (an input): the tax-included total of the price/quantity base line. The tax math is `pkg-tax`'s `computeBaseLinesTaxDetails`. Evidence: `tests/test_expenses.py:79-84`. |
+| `_compute_total_amount` | `587-653` | `computeTotalAmount` | **Ported**: nothing without a company, the currency total in the company currency, the converted tax-included total in a foreign currency (skipped when currency, currency total, date and company are unchanged). Faithful quirk: the source passes `currency=company_currency_id`, which the base-line loader ignores (it reads `currency_id`). Evidence: `tests/test_expenses.py:386-391,396-405`. |
+| `_get_expense_job_position_limit` | `655-661` | `getExpenseJobPositionLimit` | **Ported**: first line matching the employee job, else the first generic line, else none; the product lines are inputs in `sequence, id` order. Evidence: `tests/test_expense_job_position_limits.py`. |
+| `_compute_has_expense_job_position_limit` | `663-679` | `computeHasExpenseJobPositionLimit` | **Ported**: an employee-paid expense with a limit. Evidence: `tests/test_expense_job_position_limits.py:118-130`. |
+| `_compute_expense_job_position_limit_amount` | `682-694` | `computeExpenseJobPositionLimitAmount` | **Ported**: 0 without a limit, else the limit amount. |
+| `_compute_expense_job_position_limit_amount_currency` | `696-707` | `computeExpenseJobPositionLimitAmountCurrency` | **Ported**: the limit at the expense rate, rounded in the expense (or company) currency; 0 without a rate. |
+| `_compute_is_expense_exceeding_job_position_limit` | `709-718` | `computeIsExpenseExceedingJobPositionLimit` | **Ported**: the total compared to the limit at the company currency rounding. Evidence: `tests/test_expense_job_position_limits.py:30-45,89-101`. |
+| `_compute_tax_ids` | `720-726` | `computeTaxIds` | **Ported**: the product supplier taxes of the company (or of no company); a record without company is skipped (null). Evidence: `tests/test_expenses.py:508-509`. |
+| `_compute_split_expense_count` | `727-741` | `computeSplitExpenseCount` | **Ported**: the read-group count of the split origin, 0 without one. The read group is an input. |
+| `_compute_tax_amount_currency` | `743-766` | `computeTaxAmountCurrency` | **Ported**: tax and untaxed parts of the currency total through `pkg-tax`. Evidence: `tests/test_expenses.py:81-84,282-334`. |
+| `_compute_tax_amount` | `768-796` | `computeTaxAmount` | **Ported**: the currency values in the company currency, recomputed from the company total in a foreign one (same `currency` kwarg quirk). Evidence: `tests/test_expenses.py:430-441`. |
+| `_compute_price_unit` | `798-824` | `computePriceUnit` | **Ported**: draft only; the product standard price in the expense UoM (`addon-product`'s `priceCompute`, `product_product.py:1355-1384`) or the rounded total over the quantity (total at zero quantity). Evidence: `tests/test_expenses.py:218-228`. `_needs_product_price_computation` (`:1881-1884`) is the `needsProductPriceComputation` input. |
+| `_compute_payment_method_line_id` | `826-829` | `computePaymentMethodLineId` | **Ported**: the first selectable line. Evidence: `tests/test_expenses.py:614-636`. |
+| `_compute_selectable_payment_method_line_ids` | `831-856` | `computeSelectablePaymentMethodLineIds` | **Ported**: the company allowed lines when non-empty, else the searched ones. The search is an input. |
+| `_compute_account_id` | `858-874` | `computeAccountId` | **Ported**: existing bill payable, vendor (or company) payable, product expense, company expense. The product accounts and payable-line filter are inputs. Evidence: `tests/test_expenses.py:510-511`. |
+| `_compute_employee_id` | `876-880` | `computeEmployeeId` | **Ported**: without a context default, the current user's employee in the expense company (null when none); with one, the field is untouched. Evidence: `tests/test_expenses_access_rights.py:349-373`. |
+| `_compute_same_receipt_expense_ids` | `882-904` | `computeSameReceiptExpenseIds` | **Ported**: the other expenses sharing an attachment checksum, excluding split children; the checksum read group is an input. Odoo raises `KeyError` when the group misses the expense; the port throws. No Odoo test covers it. |
+| `_compute_duplicate_expense_ids` | `906-930` | `computeDuplicateExpenseIds` | **Ported**: the SQL join and `HAVING COUNT > 1` over the six compared fields, replayed in memory; each selected expense of a group gets the whole group. The table and selection are inputs. No Odoo test covers it. |
+| `_compute_analytic_distribution` | `932-942` | `computeAnalyticDistribution` | **Ported**: a non-empty model distribution wins, else the current one. The `_get_distribution` search is an input. |
+| `_compute_nb_attachment` | `944-954` | `computeNbAttachment` | **Ported**: the attachment read-group count of `_origin.id`, 0 for a new record. The read group is an input. |
+| `_compute_can_reset` | `956-981` | `computeCanReset` | **Ported**: a valid company and an all approver (`has_groups` is AND), a managed employee, the expense manager, or the owner of a draft/submitted expense. Groups and the sudo search are inputs. Evidence: `tests/test_expenses_access_rights.py:44-51`. |
+| `_compute_can_edit_account` | `983-990` | `computeCanEditAccount` | **Ported**: an invoicing user edits an approved expense whose move is not posted. |
+| `_compute_can_approve` | `992-996` | `computeCanApprove` | **Ported**: no cannot-approve reason. |
+| `_get_cannot_approve_reason` | `1659-1714` | `getCannotApproveReason` | **Ported** as a reason code (`company`, `not-team-approver`, `own-expense`, `not-your-department`); the source returns a translated message with the expense name. Evidence: `tests/test_expenses_access_rights.py:75-107`. |
+| `_compute_journal_id` | `998-1006` | `computeJournalId` | **Ported**: the payment method journal for a company card, the default journal for an employee expense, none otherwise. Evidence: `tests/test_expenses.py:614-636`. |
+| `_get_default_journal` | `2317-2330` | `getDefaultJournalId` | **Ported**: the company expense journal, the closest parent company's, the first purchase journal. The parent order and search are inputs. |
+| `_get_expense_managers` | `hr_employee.py:55-61` | `getExpenseManagerIds` | **Ported**: the union of expense manager, parent user and department manager user. |
+| `_get_default_responsible_for_approval` | `1862-1878` | `getDefaultResponsibleForApproval` | **Ported**: expense manager, then the department manager when a team approver, then the parent user, each dropped when it is the employee's own user. |
+| `_needs_product_price_computation` | `1881-1884` | inlined as `computePriceUnit`'s `needsProductPriceComputation` | **Ported**: the hook returns `product_has_cost`. |
+| `_prepare_base_line_for_taxes_computation` | `2219-2224` | `prepareExpenseBaseLine` | **Ported** on top of `account.tax._prepare_base_line_for_taxes_computation` (`account_tax.py:1596-1685`) as a `pkg-tax` base line: special mode `total_included`, rate `currency_rate`, partner vendor. |
+| `product._price_compute` / `_get_product_accounts` / `_get_distribution` | product, account, analytic | `addon-product`'s `priceCompute`; accounts and distribution are inputs | **Reused or caller-resolved**: the standard price in another UoM is addon-product behavior; the account and distribution model reads are ORM searches supplied as values. |
+
+## Verified versus unknown
+
+**Verified** by `packages/addon-hr-expense/tests/` (115 tests across ten files): the
+tax-included totals and tax/untaxed parts of the 15% and two-tax products
+(1600/208.70/1391.30, 160/36.92/123.08, 1000/130.43/869.57) and the split
+lines (500/115.38/384.62, 300/39.13/260.87), the unit price from a total with a
+zero quantity, the product standard price converted across units of measure,
+the currency rate (0.5, 1.52, overrides, label at 6 digits), the currency
+compute fallbacks, the whole state machine (draft/submitted/approved/posted/
+in_payment/paid/refused, cancelled moves, existing bills, residuals at the
+currency rounding), the editable/reset/account-edit/approve rights and reasons,
+the product-derived cost/tax/UoM/tax ids/account, the analytic distribution
+fallback, the payment method line and journal selection, the job-position
+limit selection (specific, any job, generic, override, sequence, company-paid,
+conversion, exceeding at the rounding), the employee/approver resolution and
+subordinate search, and the same-receipt, duplicate, split-count and
+attachment grouping. Expected values are transcribed from the Odoo source;
+the amount, currency, state, rights, product, payment and job-limit cases also
+follow the cited Odoo tests. No differential run against a live Odoo is
+included in this slice.
+
+**Unknown**: ORM compute/store/`depends` wiring and recompute triggers;
+multi-record recordsets (each function takes one record's values, while Odoo
+loops and sometimes assigns a value built from all records); context-dependent
+values (`uid`, `lang`, `allowed_company_ids`, `default_employee_id`); access
+rules; translations (the reason codes and the currency-rate label are English);
+group implication (`has_group` is an input boolean, not resolved from the
+group hierarchy); the server timezone behind `fields.Date.context_today`
+(dates and default rates are inputs); the `account.move` payment state values
+and `_get_invoice_in_payment_state()` (the accountant/enterprise override is
+an input); the `hr_expense` job-position limit line ordering and the product's
+limit lines; the PostgreSQL order of `ARRAY_AGG(DISTINCT ...)` (the port sorts
+ids) and its float equality (the port compares JS numbers); the Python set
+order of the same-receipt ids (the port sorts); the attachment, split and
+duplicate read groups; the `_get_distribution` model search; the product
+account lookup and the existing bill payable-line filter; the purchase journal
+search and the parent company order of the default journal; the
+`with_company` employee resolution; the tax engine's repartition and
+price-include behavior (`pkg-tax`); the `currency` kwarg quirk documented
+above; the empty-recordset field reads the source relies on (the port returns
+0 or null).
+
+**Unknown** for the tax computes: the company's `tax_calculation_rounding_method`
+is an input; cash rounding and the tax option sets are not part of an expense;
+the foreign-currency tax amount reads the document-currency totals into the
+company-currency `tax_amount` field, exactly like the source (a faithful
+quirk, not a fix).
+
+Evidence: `odoo-old/addons/hr_expense/models/hr_expense.py`,
+`odoo-old/addons/hr_expense/models/hr_employee.py`,
+`odoo-old/addons/hr_expense/tests/`,
+`odoo-old/addons/account/models/account_tax.py`,
+`odoo-old/odoo/addons/base/models/res_currency.py` and the tests under
+`packages/addon-hr-expense/tests/`.
+
+## Intentional differences
+
+- Odoo's `False` is `null` (ids, dates, numbers, selection values); record ids
+  are `bigint`, while the `pkg-tax`/currency engine keeps its own numeric ids.
+- A compute that Odoo skips (`continue`) returns `null` ("no assignment")
+  instead of writing the field.
+- `_get_cannot_approve_reason` returns a reason code, not a translated message
+  with the expense name.
+- Set-ordered many2many values and SQL aggregates are sorted by id.
+- The SQL duplicate join is replayed in memory with SQL's NULL semantics; the
+  `COUNT` of joined rows is equivalent to the count of distinct table rows
+  because the selected expenses are themselves table rows.

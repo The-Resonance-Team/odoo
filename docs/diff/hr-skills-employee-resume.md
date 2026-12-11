@@ -40,7 +40,7 @@ searches, record assignment, action dictionaries).
 | --- | --- | --- | --- |
 | fields `resume_line_ids`, `employee_skill_ids`, `current_employee_skill_ids`, `skill_ids`, `certification_ids`, `display_certification_page` | `18-25` | value inputs, `selectActiveSkillTypeSkillIds` | **Out of scope**: storage, one2many and related wiring. The `employee_skill_ids` domain `[('skill_type_id.active', '=', True)]` (:19-20) is ported as the active skill-type selection. |
 | `_compute_current_employee_skill_ids` | `27-31` | `computeCurrentEmployeeSkillIds` | **Ported**: reads the employee entry of the current-skills map; the defaultdict's empty recordset for a missing key reads as empty. **Gap**: the search and the record assignment. |
-| `_compute_skill_ids` | `33-36` | `computeEmployeeSkillIds` | **Ported**: the many2one read over several records is a recordset union without duplicates in first-occurrence order (`odoo/orm/fields_relational.py:357-361`). |
+| `_compute_skill_ids` | `33-36` | `computeEmployeeSkillIds` (aliased: `hr.job` has its own `computeSkillIds`) | **Ported**: the many2one read over several records is a recordset union without duplicates in first-occurrence order (`odoo/orm/fields_relational.py:357-361`). |
 | `_compute_certification_ids` | `38-41` | `computeCertificationIds` | **Ported**: `filtered('is_certification')` in record order. |
 | `_compute_display_certification_page` | `43-44` | `computeDisplayCertificationPage` | **Ported** for the decision: any positive count shows the page (the search is limited to one). **Gap**: `search_count`. |
 | `create` | `46-52` | none | **Out of scope**: ORM create and command merge. |

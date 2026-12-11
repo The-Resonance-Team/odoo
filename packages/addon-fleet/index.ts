@@ -1,11 +1,5 @@
-// Public entry point: pure ports of Odoo 20 fleet.vehicle, fleet.vehicle.model,
-// fleet.vehicle.model.brand, fleet.vehicle.model.category, fleet.vehicle.state,
-// fleet.vehicle.tag, fleet.service.type and the fleet mail.activity.type
-// override. Implementation lives in lib/ and is private (packages/README.md).
-// ORM wiring, views, security, crons and DML are not ported;
-// docs/diff/fleet-vehicle.md maps every method to ported, gap or out of scope.
-
 export type { Co2EmissionUnit, RangeUnit, YearSelection } from './lib/fleet-common';
+
 export { computeCo2EmissionUnit, getYearSelection } from './lib/fleet-common';
 
 export type {
@@ -15,6 +9,7 @@ export type {
   VehicleCounts,
   VehicleNameValues,
 } from './lib/fleet-vehicle';
+
 export {
   computeAnalyticName,
   computeCountAll,
@@ -24,20 +19,36 @@ export {
   computeVehicleName,
 } from './lib/fleet-vehicle';
 
-export type { OdometerEntry, OdometerLogWrite, OdometerVehicle } from './lib/fleet-odometer';
-export { checkOdometerWrite, computeOdometerValue, planOdometerWrites } from './lib/fleet-odometer';
+export type {
+  OdometerEntry,
+  OdometerLogWrite,
+  OdometerVehicle,
+  OdometerDriverValues,
+  OdometerLogNameValues,
+  OdometerOrder,
+} from './lib/fleet-odometer';
+
+export {
+  checkOdometerWrite,
+  computeOdometerValue,
+  planOdometerWrites,
+  compareOdometerOrder,
+  computeOdometerDriverId,
+  computeOdometerLogName,
+  selectLatestOdometerValue,
+} from './lib/fleet-odometer';
 
 export type {
-  ContractExpirationRow,
   ContractReminder,
-  ContractRow,
-  DateOnly,
+  ContractReminderInput,
+  ContractReminderRow,
+  RenewalContract,
 } from './lib/fleet-contract-reminder';
+
 export {
-  computeContractReminder,
   matchesContractRenewalDueSoon,
-  matchesOverdueContractSearch,
-  selectLatestContractExpiration,
+  computeContractReminders,
+  matchesContractRenewalOverdue,
 } from './lib/fleet-contract-reminder';
 
 export type {
@@ -51,6 +62,7 @@ export type {
   VehicleCreateValues,
   VehicleStateValues,
 } from './lib/fleet-driver-change';
+
 export {
   collectPlanToChangeTargets,
   matchesDriverChangeCleanup,
@@ -66,6 +78,7 @@ export type {
   AcceptDriverChangeVehicle,
   DriverHistoryData,
 } from './lib/fleet-driver-history';
+
 export {
   computeDriverHistoryData,
   planAcceptDriverChange,
@@ -73,6 +86,7 @@ export {
 } from './lib/fleet-driver-history';
 
 export type { ModelDisplayNameDomain, ModelDisplayNameValues } from './lib/fleet-vehicle-model';
+
 export {
   computeModelDisplayName,
   computeVehicleCount,
@@ -80,6 +94,7 @@ export {
 } from './lib/fleet-vehicle-model';
 
 export type { BrandModelRow } from './lib/fleet-model-brand';
+
 export { computeModelCount } from './lib/fleet-model-brand';
 
 export {
@@ -90,4 +105,58 @@ export {
 } from './lib/fleet-master-data';
 
 export type { ActivityModelInfo, ActivityModelInfoMap } from './lib/mail-activity-type';
+
 export { computeModelInfoByXmlid } from './lib/mail-activity-type';
+
+export type { CalendarDate } from './lib/dates';
+
+export type { AssignationDisplayValues, AssignationOrder } from './lib/fleet-assignation-log';
+
+export {
+  compareAssignationLogOrder,
+  computeAssignationDisplayName,
+} from './lib/fleet-assignation-log';
+
+export type {
+  ContractKey,
+  ContractNameValues,
+  ContractOrder,
+  ContractState,
+  ContractStateValues,
+  DaysLeft,
+  DaysLeftValues,
+} from './lib/fleet-log-contract';
+
+export {
+  compareContractOrder,
+  computeContractName,
+  computeContractState,
+  computeDaysLeft,
+  computeHasOpenContract,
+  computeNextYearDate,
+} from './lib/fleet-log-contract';
+
+export type {
+  ServiceDateValues,
+  ServiceOdometerCreateInput,
+  ServiceOdometerCreatePlan,
+  ServiceOdometerCreateValues,
+  ServiceValuesWithOdometer,
+} from './lib/fleet-log-services';
+
+export {
+  checkServiceDates,
+  computeServiceOdometer,
+  EMPTY_ODOMETER_MESSAGE,
+  normalizeServiceOdometerValues,
+  planServiceOdometerCreate,
+  SERVICE_DATE_RANGE_MESSAGE,
+} from './lib/fleet-log-services';
+
+export { computePartnerCarsCount, PARTNER_CARS_COUNT_FIELD } from './lib/res-partner';
+
+export {
+  DELAY_ALERT_CONTRACT_DEFAULT,
+  DELAY_ALERT_CONTRACT_PARAM,
+  getDelayAlertContract,
+} from './lib/res-config-settings';

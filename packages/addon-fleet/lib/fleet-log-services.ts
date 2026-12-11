@@ -98,17 +98,19 @@ export function planServiceOdometerCreate(
 // create (:72-80)
 // ---------------------------------------------------------------------------
 
-export type ServiceValuesWithOdometer = { odometer?: number | null } & Record<string, unknown>;
+export type ServiceValuesWithOdometer = {
+  odometer?: number | null | false | '';
+} & Record<string, unknown>;
 
 /**
- * create: an empty odometer value is dropped from the values so no zero
+ * create: a falsy odometer value is dropped from the values so no zero
  * odometer log is created. Odoo mutates the dicts in place; the port returns
- * a copy. NaN is kept (Python truthiness).
+ * a copy. Python truthiness: 0, -0, False and None are dropped, NaN is kept.
  */
 export function normalizeServiceOdometerValues<T extends ServiceValuesWithOdometer>(
   vals: T,
 ): Omit<T, 'odometer'> & { odometer?: number } {
-  if (vals.odometer === undefined || vals.odometer === null || vals.odometer === 0) {
+  if (!vals.odometer) {
     const { odometer: _odometer, ...rest } = vals;
     return rest;
   }

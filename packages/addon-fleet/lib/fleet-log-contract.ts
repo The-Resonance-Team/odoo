@@ -61,15 +61,15 @@ export interface ContractNameValues {
 
 /**
  * _compute_contract_name: the vehicle name, prefixed by the contract type
- * name when both exist. An empty vehicle name leaves the name empty, exactly
- * as Odoo assigns the (falsy) vehicle name.
+ * name when both exist. Odoo assigns the vehicle name itself, so an empty
+ * vehicle name stays '' and an unset one stays null.
  */
 export function computeContractName(values: ContractNameValues): string | null {
   const name = values.vehicleName;
   if (name && values.costSubtypeName) {
     return values.costSubtypeName + ' ' + name;
   }
-  return name || null;
+  return name;
 }
 
 // ---------------------------------------------------------------------------

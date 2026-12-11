@@ -9,9 +9,10 @@ slice ports the pure computes and checks of `fleet_vehicle.py`,
 `fleet_vehicle_tag.py`, `fleet_service_type.py` and the fleet override in
 `mail_activity_type.py`. The rewrite's package is `packages/addon-fleet`: one
 root entry point, `packages/addon-fleet/index.ts`, with `lib/` private and
-tests importing only that root file. The addon tier order is declared in
-`.dependency-cruiser.cjs`: `addon-fleet` sits in tier 3, above
-`addon-mail` (tier 2) and `addon-base`/`addon-uom` (tier 1).
+tests importing only that root file. The package declares no addon
+dependency; its tier-3 entry in `.dependency-cruiser.cjs` is declared for
+future imports, above `addon-mail` (tier 2) and `addon-base`/`addon-uom`
+(tier 1).
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`. Line numbers are that checkout's.
@@ -34,10 +35,8 @@ mean the ORM wiring, access rules, views, crons or DML around it are ported.
 | `_compute_category`, `_compute_range_unit`, `_compute_vehicle_range`, `_compute_electric_assistance`, `_compute_co2_standard`, `_compute_co2`, `_compute_power`, `_compute_horsepower`, `_compute_fuel_type`, `_compute_transmission`, `_compute_doors`, `_compute_model_year`, `_compute_seats` | `188-238` | `computeModelFieldValues` | **Ported** through the shared loader; each compute loads one field. |
 | `_compute_vehicle_name` | `240-249` | `computeVehicleName` | **Ported**. |
 | `_compute_co2_emission_unit` | `251-257` | `computeCo2EmissionUnit` | **Ported**, shared with the model. |
-| `_get_odometer` | `259-266` | `selectLatestOdometerValue` | **Ported** for the value; the ordered search is an input. |
 | `_set_odometer` | `268-276` | `planOdometerWrites` | **Ported**; the create is DML. |
 | `_compute_count_all` | `278-306` | `computeCountAll` | **Ported** for the per-record mapping; the four `_read_group` results are inputs. |
-| `_compute_contract_reminder` | `308-343` | `computeContractReminders` | **Ported**; the `_read_group` rows and `hr_fleet.delay_alert_contract` are inputs. |
 | `_get_analytic_name` | `345-347` | `computeAnalyticName` | **Ported**. |
 | `_search_contract_renewal_due_soon` | `349-361` | `matchesContractRenewalDueSoon` | **Ported** as a predicate; building the domain is the caller's. |
 | `_search_get_overdue_contract_reminder` | `363-381` | `matchesContractRenewalOverdue` | **Ported** as a predicate. |
@@ -48,6 +47,10 @@ mean the ORM wiring, access rules, views, crons or DML around it are ported.
 | `action_accept_driver_change` | `500-512` | `planAcceptDriverChange` | **Ported** for one record; on a multi-record set Odoo raises `ensure_one` when reading `self.vehicle_type`. |
 | `_track_log_get_default_subtype` | `544-548` | `selectTrackLogSubtype` | **Ported** for the decision; the subtype xmlid is a string. |
 | `return_action_to_open`, `act_show_log_cost`, `open_assignation_logs`, `action_send_email`, `action_open_odometer_report` | `514-580` | none | **Out of scope**: window actions. |
+
+`_get_odometer` (`259-266`) and `_compute_contract_reminder` (`308-343`)
+are mapped by the fleet-logs ledger (`docs/diff/fleet-logs.md`), which owns
+their implementation.
 
 There are no cost computes in the pinned source: `car_value`,
 `net_car_value` and `residual_value` (`:138-140`) are plain stored fields, so

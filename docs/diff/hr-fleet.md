@@ -127,12 +127,15 @@ this slice.
 multi-record recordsets, context and company-dependent values, the exact
 serialization of Odoo's Domain AST (the port returns prefix notation), the
 SQL search itself (the overlap predicate is evaluated with three-valued logic
-in the port), database collation, translation resolution, `message_post`
-behavior on an empty employee recordset (the port emits the driver message
-only when a driver employee exists), access rules, views, data files and DML.
-`packages/addon-fleet` exists (tier 3), but `addon-hr-fleet` does not import
-it yet; how the HR package will consume its vehicle types is deferred and
-tracked.
+in the port), database collation, translation resolution, access rules,
+views, data files and DML.
+The `addon-fleet` integration is deferred: `packages/addon-fleet` exists
+(tier 3), but `addon-hr-fleet` does not import it yet, so how the HR package
+will consume its vehicle types is tracked and not decided.
+`planVehicleDriverFromAssignation` also differs on multi-record batches:
+Odoo writes each vehicle's driver as it loops, so a second assignation for
+the same still-driverless vehicle in one batch is skipped by Odoo (the
+vehicle now has a driver) but planned by the port from its input snapshot.
 
 Evidence: `odoo-old/addons/hr_fleet/models/{hr_employee,hr_employee_departure,
 fleet_vehicle,fleet_vehicle_assignation_log,fleet_vehicle_log_contract,
@@ -158,3 +161,8 @@ fleet_vehicle_log_services,fleet_vehicle_odometer,ir_attachment}.py`,
 - Date comparisons use ISO `YYYY-MM-DD` strings; SQL NULL comparison in the
   overlap check is reproduced as three-valued logic.
 - The overlap message is the English source string; Odoo translates it.
+- `_unassign_company_car` posts the driver-employee message unconditionally
+  (`hr_employee_departure.py:32`, `:45`); `mail_thread.message_post` calls
+  `ensure_one()` (`addons/mail/models/mail_thread.py:2323`), so Odoo raises
+  when `driver_employee_id`/`future_driver_employee_id` is empty. The port
+  skips that message and still posts the vehicle message.

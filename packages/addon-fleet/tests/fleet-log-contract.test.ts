@@ -68,9 +68,10 @@ describe('computeContractName (_compute_contract_name, :68-74)', () => {
     expect(computeContractName({ vehicleName: 'A3', costSubtypeName: null })).toBe('A3');
   });
 
-  test('without a vehicle the name is empty, even with a contract type', () => {
+  test('without a vehicle the name is the falsy vehicle name itself', () => {
+    // Odoo assigns record.vehicle_id.name: False stays False, '' stays ''.
     expect(computeContractName({ vehicleName: null, costSubtypeName: 'Insurance' })).toBeNull();
-    expect(computeContractName({ vehicleName: '', costSubtypeName: 'Insurance' })).toBeNull();
+    expect(computeContractName({ vehicleName: '', costSubtypeName: 'Insurance' })).toBe('');
   });
 });
 

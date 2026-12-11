@@ -90,6 +90,20 @@ describe('normalizeServiceOdometerValues (create, :72-80)', () => {
     expect(normalizeServiceOdometerValues({ odometer: null, amount: 5 })).toEqual({ amount: 5 });
   });
 
+  test('a NaN odometer is falsy in Python and is dropped', () => {
+    expect(normalizeServiceOdometerValues({ odometer: Number.NaN, amount: 5 })).toEqual({
+      amount: 5,
+    });
+  });
+
+  test('a False odometer is dropped', () => {
+    expect(normalizeServiceOdometerValues({ odometer: false, amount: 5 })).toEqual({ amount: 5 });
+  });
+
+  test('an empty-string odometer is dropped', () => {
+    expect(normalizeServiceOdometerValues({ odometer: '', amount: 5 })).toEqual({ amount: 5 });
+  });
+
   test('a positive odometer is kept', () => {
     expect(normalizeServiceOdometerValues({ odometer: 42, amount: 5 })).toEqual({
       odometer: 42,

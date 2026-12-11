@@ -7,9 +7,9 @@ extension of `res.partner` and `res.config.settings`, plus the contract
 reminder and odometer value read of `fleet.vehicle`.
 
 The behavior lives in `packages/addon-fleet` (entry point `index.ts`,
-implementation private under `lib/`). The package has no addon dependencies,
-so it needs no tier entry in `.dependency-cruiser.cjs`; the `addon-fleet`
-tier is declared by the vehicle-core slice (#289).
+implementation private under `lib/`). The package declares no addon
+dependency; its tier-3 entry in `.dependency-cruiser.cjs` is declared for
+future imports (the vehicle-core slice #289).
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`.
@@ -18,7 +18,9 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 package entry point; it does not mean the ORM wiring, the searches, the mail
 or the cron are ported. "Verified" means the listed unit tests assert the
 behavior derived from the cited source; it is not a differential claim
-against a running Odoo.
+against a running Odoo. Odoo's `addons/fleet/tests/test_send_mail.py` is not
+cited: it only tests the "Mail to Driver" wizard (`fleet.vehicle.send.mail`),
+which the epic keeps out of scope.
 
 ## Method mapping
 

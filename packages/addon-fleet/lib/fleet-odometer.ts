@@ -29,7 +29,8 @@ export interface OdometerLogWrite {
 
 /**
  * `_set_odometer` (fleet_vehicle.py:268-276): one log per vehicle whose
- * odometer is truthy (zero is skipped), dated today, with its driver.
+ * odometer is truthy in Python (zero and negative zero are skipped, NaN is
+ * kept), dated today, with its driver.
  */
 export function planOdometerWrites(
   vehicles: ReadonlyArray<OdometerVehicle>,
@@ -37,7 +38,8 @@ export function planOdometerWrites(
 ): OdometerLogWrite[] {
   const writes: OdometerLogWrite[] = [];
   for (const vehicle of vehicles) {
-    if (vehicle.odometer) {
+    // Python truthiness: only zero is falsy for a float, NaN is truthy.
+    if (vehicle.odometer !== 0) {
       writes.push({
         value: vehicle.odometer,
         date: today,

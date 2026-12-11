@@ -33,6 +33,22 @@ describe('planOdometerWrites (_set_odometer, :268-276)', () => {
       planOdometerWrites([{ id: 1n, odometer: -5, driverId: null }], '2026-12-11'),
     ).toHaveLength(1);
   });
+
+  test('NaN is truthy in Python and is written', () => {
+    // Odoo: `for vehicle in self if vehicle.odometer` (fleet_vehicle.py:273).
+    const writes = planOdometerWrites(
+      [{ id: 1n, odometer: Number.NaN, driverId: null }],
+      '2026-12-11',
+    );
+    expect(writes).toHaveLength(1);
+    expect(writes[0]?.value).toBeNaN();
+  });
+
+  test('negative zero is falsy in Python and is skipped', () => {
+    expect(planOdometerWrites([{ id: 1n, odometer: -0, driverId: null }], '2026-12-11')).toEqual(
+      [],
+    );
+  });
 });
 
 describe('checkOdometerWrite (write, :415-417)', () => {

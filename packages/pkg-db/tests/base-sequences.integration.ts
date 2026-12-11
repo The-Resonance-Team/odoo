@@ -160,7 +160,9 @@ test('partner product pricelist scope is unique and pricelist deletion clears th
         pricelistId: pricelist.id,
       };
       await tx.partnerProductPricelist.create({ data });
-      await expect(tx.partnerProductPricelist.create({ data })).rejects.toMatchObject({
+      await expect(
+        Promise.resolve(tx.partnerProductPricelist.create({ data })),
+      ).rejects.toMatchObject({
         code: 'P2002',
       });
       throw rollback;

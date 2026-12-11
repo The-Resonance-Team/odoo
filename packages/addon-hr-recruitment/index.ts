@@ -56,19 +56,15 @@ export {
   getSourceAliasDefaults,
 } from './lib/hr-recruitment-source';
 
-export type {
-  SimilarApplicantValues,
-} from './lib/similar-applicant';
+export type { SimilarApplicantValues } from './lib/similar-applicant';
 
 export type {
   InPoolApplicantValues,
   IsApplicantInPoolValues,
   TalentPoolCountValues,
-  TalentPoolRequiredValues,
 } from './lib/applicant-pool';
 
 export {
-  checkTalentPoolRequired,
   computeIsApplicantInPool,
   computeIsPool,
   computeTalentPoolCount,
@@ -80,37 +76,17 @@ export type {
   PartnerPhoneSanitizedValues,
 } from './lib/applicant-contact';
 
-export {
-  computePartnerPhoneEmail,
-  computePartnerPhoneSanitized,
-} from './lib/applicant-contact';
+export { computePartnerPhoneEmail, computePartnerPhoneSanitized } from './lib/applicant-contact';
 
-export type {
-  ApplicationCountValues,
-  SimilarApplicantRow,
-} from './lib/applicant-count';
+export type { ApplicationCountValues, SimilarApplicantRow } from './lib/applicant-count';
 
-export {
-  computeApplicationCount,
-} from './lib/applicant-count';
+export { computeApplicationCount } from './lib/applicant-count';
 
-export type {
-  DateClosedValues,
-  DayResult,
-  DayValues,
-  DelayValues,
-} from './lib/applicant-dates';
+export type { DateClosedValues, DayResult, DayValues, DelayValues } from './lib/applicant-dates';
 
-export {
-  computeDateClosed,
-  computeDay,
-  computeDelay,
-} from './lib/applicant-dates';
+export { computeDateClosed, computeDay, computeDelay } from './lib/applicant-dates';
 
-export type {
-  MeetingDisplay,
-  MeetingDisplayValues,
-} from './lib/applicant-meeting';
+export type { MeetingDisplay, MeetingDisplayValues } from './lib/applicant-meeting';
 
 export {
   computeMeetingDisplay,
@@ -120,20 +96,11 @@ export {
   ONE_MEETING,
 } from './lib/applicant-meeting';
 
-export type {
-  ApplicationStatus,
-  ApplicationStatusValues,
-} from './lib/applicant-status';
+export type { ApplicationStatus, ApplicationStatusValues } from './lib/applicant-status';
 
-export {
-  computeApplicationStatus,
-} from './lib/applicant-status';
+export { computeApplicationStatus } from './lib/applicant-status';
 
-export type {
-  CompanyValues,
-  StageRow,
-  StageValues,
-} from './lib/applicant-relations';
+export type { CompanyValues, StageRow, StageValues } from './lib/applicant-relations';
 
 export {
   computeCompany,
@@ -142,10 +109,62 @@ export {
   computeStage,
 } from './lib/applicant-relations';
 
-export type {
-  DisplayNameValues,
-} from './lib/applicant-display';
+export type { DisplayNameValues } from './lib/applicant-display';
+
+export { computeDisplayName } from './lib/applicant-display';
+
+export type { ApplicantRow, JobEmployeeRow } from './lib/job-applications';
 
 export {
-  computeDisplayName,
-} from './lib/applicant-display';
+  computeAllApplicationCount,
+  computeApplicantHired,
+  computeEmployeeCount,
+  computeExtendedInterviewerIds,
+  computeJobApplicationCount,
+  computeNoOfHiredEmployee,
+  computeOldApplicationCount,
+  computeOpenApplicationCount,
+} from './lib/job-applications';
+
+export type {
+  AliasDefaultsValues,
+  DefaultAddressValues,
+  RecruitmentStageRef,
+  SalaryRange,
+} from './lib/job-relations';
+
+export {
+  computeAliasDefaults,
+  computeCompanyPartnerId,
+  computeDefaultAddressId,
+  computeSalaryRange,
+  getFirstStage,
+} from './lib/job-relations';
+
+export type {
+  FavoriteJob,
+  FavoriteRecruiterWrites,
+  RecruitmentRecruiterCandidate,
+} from './lib/job-recruiters';
+
+export {
+  computeIsFavorite,
+  getDefaultFavoriteRecruiterIds,
+  isRecruitmentRecruiterEligible,
+  planFavoriteRecruiterWrites,
+} from './lib/job-recruiters';
+
+export type {
+  TalentPoolDefaults,
+  TalentPoolDefaultsValues,
+  TalentPoolRequiredValues,
+  TalentRow,
+} from './lib/talent-pool';
+
+export {
+  checkTalentPoolName,
+  checkTalentPoolRequired,
+  computeTalentCount,
+  getDefaultTalentPoolColor,
+  getTalentPoolDefaults,
+} from './lib/talent-pool';

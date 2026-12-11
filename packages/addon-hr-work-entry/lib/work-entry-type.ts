@@ -130,3 +130,85 @@ export function copyWorkEntryTypeCode(values: CopyWorkEntryTypeValues): string {
 export function computeResourceCalendarSelectable(countAs: CountAs): boolean {
   return countAs === 'working_time';
 }
+
+// Pure work-entry-type helpers of the hr.work.entry version generation.
+// Source: odoo-old/addons/hr_work_entry/models/hr_version.py:20-37,
+// :63-79, :81-94, :96-106, :210-223 and :241-253 (pinned 67611077d3ee).
+// The ORM searches behind _get_default_work_entry_type_id stay with the
+// caller: the types are passed in their search order.
+
+import type { SourceInterval, WorkEntryType } from './types';
+
+/** A hook value pair; later pairs override earlier keys, as Odoo's dict() does. */
+export type MoreVals = readonly (readonly [key: string, value: unknown])[];
+
+export interface DefaultWorkEntryTypeValues {
+  /** version.country_code. */
+  readonly countryCode: string | null;
+  /** The hr.work.entry.type records the search would return, in order. */
+  readonly workEntryTypes: readonly WorkEntryType[];
+  /** hr_work_entry.generic_work_entry_type_attendance, the env.ref fallback. */
+  readonly genericAttendanceWorkEntryTypeId: bigint | null;
+}
+
+/**
+ * _get_default_work_entry_type_id (:20-37): the '002.00' attendance type of
+ * the version country when there is one, else the generic attendance type.
+ * Odoo searches with limit 1, so the first matching type wins.
+ */
+export function getDefaultWorkEntryTypeId(values: DefaultWorkEntryTypeValues): bigint | null {
+  const countryAttendance = values.workEntryTypes.find(
+    (type) => type.code === '002.00' && type.countryCode === values.countryCode,
+  );
+  return countryAttendance?.id ?? values.genericAttendanceWorkEntryTypeId;
+}
+
+/**
+ * _get_interval_work_entry_type (:210-223): the payload's work entry type
+ * (first record) when set, else the version's default type.
+ */
+export function getIntervalWorkEntryType(
+  interval: SourceInterval,
+  defaultWorkEntryTypeId: bigint | null,
+): bigint | null {
+  const first = interval[2][0];
+  return first?.workEntryTypeId ?? defaultWorkEntryTypeId;
+}
+
+/**
+ * _get_no_wet_or_wet_match (:241-253): true when the source record has no
+ * work entry type or the same type as the generated leave entry.
+ */
+export function getNoWetOrWetMatch(
+  record: { readonly workEntryTypeId: bigint | null },
+  leaveEntryTypeId: bigint | null,
+): boolean {
+  return record.workEntryTypeId == null || record.workEntryTypeId === leaveEntryTypeId;
+}
+
+/**
+ * _get_more_vals_attendance_interval (:63-79): extension hook, empty in the
+ * base module.
+ */
+export function getMoreValsAttendanceInterval(_interval: SourceInterval): MoreVals {
+  return [];
+}
+
+/**
+ * _get_more_vals_leave_interval (:81-94): extension hook, empty in the base
+ * module.
+ */
+export function getMoreValsLeaveInterval(
+  _interval: SourceInterval,
+  _leaves: readonly SourceInterval[],
+): MoreVals {
+  return [];
+}
+
+/**
+ * _get_bypassing_work_entry_type_codes (:96-106): extension hook, empty in
+ * the base module. Codes of leave types that win over public holidays.
+ */
+export function getBypassingWorkEntryTypeCodes(): readonly string[] {
+  return [];
+}

@@ -17,8 +17,8 @@ const PACKAGES_ROOT = 'packages';
  * never above it. Declared when real addons land (packages/README.md).
  * Tier 1: addon-base, addon-uom, addon-resource. Tier 2: addon-mail, addon-product, addon-analytic, addon-hr, addon-hr-skills, addon-hr-work-entry, addon-slides.
  * Tier 3: addon-account, addon-stock, addon-crm, addon-hr-holidays, addon-hr-attendance, addon-hr-recruitment, addon-fleet, addon-maintenance.
- * Tier 4: addon-sale, addon-purchase, addon-project, addon-hr-expense, addon-hr-timesheet, addon-hr-fleet, addon-hr-maintenance, addon-hr-holidays-attendance, addon-hr-recruitment-skills, addon-hr-skills-slides.
- * Tier 5: addon-mrp.
+ * Tier 4: addon-account-fleet, addon-hr-expense, addon-hr-fleet, addon-hr-holidays-attendance, addon-hr-maintenance, addon-hr-recruitment-skills, addon-hr-skills-slides, addon-hr-timesheet, addon-hr-timesheet-attendance, addon-project, addon-purchase, addon-sale.
+ * Tier 5: addon-mrp, addon-project-timesheet-holidays.
  * @type {readonly (readonly string[])[]}
  */
 const ADDON_TIERS = [
@@ -50,11 +50,13 @@ const ADDON_TIERS = [
     'addon-hr-timesheet',
     'addon-hr-fleet',
     'addon-hr-maintenance',
+    'addon-hr-timesheet-attendance',
     'addon-hr-holidays-attendance',
     'addon-hr-recruitment-skills',
     'addon-hr-skills-slides',
+    'addon-account-fleet',
   ],
-  ['addon-mrp'],
+  ['addon-mrp', 'addon-project-timesheet-holidays'],
 ];
 
 // --- derived patterns (no need to edit) -------------------------------------

@@ -50,6 +50,7 @@ const ADDON_TIERS = [
     'addon-hr-timesheet',
     'addon-hr-fleet',
     'addon-hr-maintenance',
+    'addon-hr-timesheet-attendance',
     'addon-hr-holidays-attendance',
     'addon-hr-recruitment-skills',
     'addon-hr-skills-slides',

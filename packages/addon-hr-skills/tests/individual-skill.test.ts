@@ -183,7 +183,7 @@ describe('order (_order, :14)', () => {
       [...rows]
         .sort(compareIndividualSkillOrder)
         .map((row) => row.skillTypeName + row.skillLevelProgress),
-    ).toEqual(['B90', 'Bnull', 'Anull50'.replace('null', '')]);
+    ).toEqual(['Bnull', 'B90', 'A50']);
   });
 
   test('skill type sequence then name, then level progress descending', () => {

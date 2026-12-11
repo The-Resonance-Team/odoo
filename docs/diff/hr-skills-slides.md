@@ -5,19 +5,20 @@
 Odoo 20 `hr_skills_slides` ("Skills e-learning", depends on `hr_skills` and
 `website_slides`) bridges employee resume lines and courses: it extends
 `hr.employee`, `hr.employee.public`, `hr.resume.line`, `slide.channel` and
-`slide.channel.partner`. The addon's `models/` folder is 211 lines:
-`hr_employee.py` (39), `hr_employee_public.py` (15), `hr_resume_line.py`
-(41) and `slide_channel.py` (110).
+`slide.channel.partner`. The addon's `models/` folder (including
+`__init__.py`) is 211 lines: `hr_employee.py` (39), `hr_employee_public.py`
+(15), `hr_resume_line.py` (41), `slide_channel.py` (110) and `__init__.py`
+(6).
 
 The behavior lives in `packages/addon-hr-skills-slides` (entry point
 `index.ts`, implementation private under `lib/`). The addon tier is declared
 in `.dependency-cruiser.cjs`: tier 4, above `addon-hr-skills` and
 `addon-slides` (tier 2) and as a peer of `addon-hr-maintenance`.
-`package.json` declares both bridge packages; the pure functions import
-`@odoo/addon-hr-skills` (`computeResumeLineColor` for the `super()` call of
-`_compute_color`) and `@odoo/addon-hr` (`CalendarDate`), while
-`@odoo/addon-slides` has no entry point this slice needs (its constraint
-validators serve the future slides write service).
+`package.json` declares the two bridge packages the slice uses; the pure
+functions import `@odoo/addon-hr-skills` (`computeResumeLineColor` for the
+`super()` call of `_compute_color`) and `@odoo/addon-hr` (`CalendarDate`).
+`@odoo/addon-slides` is not declared: no entry point this slice needs (its
+constraint validators serve the future slides write service).
 
 The storage already exists: the `hr_skills_slides` sidecar of
 `hr_resume_line` (`channel_id`) is in
@@ -97,6 +98,9 @@ run against a running Odoo in this slice.
   returns a flat employee id list instead of recordsets.
 - Message bodies are plain strings carrying the escaped link markup; the
   `message_post` is the caller's.
+- `planCompletionResumeLines` throws an `Error` when an employee has no
+  completed-course partner (slide_channel.py:39); Odoo's dict lookup raises
+  `KeyError`.
 
 ## Verified versus unknown
 

@@ -6,7 +6,8 @@ Odoo 20 `hr_holidays_attendance` is the bridge between time off and
 attendances: it lets time rules produce overtime and extra hours, lets
 attendance hours feed `worked_hours` accrual levels, and extends the work
 entry generation of `hr.version` with attendance, working-time leave and
-public holiday inputs. Its ten model files are 570 lines.
+public holiday inputs. Its models folder (including `__init__.py`) is 570 lines; the
+ten model files alone are 558.
 
 This slice adds `packages/addon-hr-holidays-attendance`, a deep module with
 one root entry point, `index.ts`, and `lib/` private. It sits in tier 4 of
@@ -83,7 +84,7 @@ Odoo cases: `test_accrual_allocations.test_frequency_hourly_attendance` and
 | `_get_attendance_intervals` | `22-35` | `planAttendanceIntervals` | **Ported** as the mapping: attendance-based resources get empty intervals, the super result is merged over them. The calendar read is the caller's. |
 | `_get_work_entry_source_fields` | `37-40` | `getWorkEntrySourceFields` | **Ported**: appends `attendance_based` and `attendance_ids`. |
 | `_resolve_attendance_intervals` | `42-44` | `resolveIntervalsBySequence` | **Ported**: the helper itself is hr_work_entry `hr_time_rule.py:31-47`; each slice takes the covering payload of lowest sequence, ties keeping the first in input order. |
-| `_get_version_work_entries_values` | `46-172` | `planVersionAttendanceWorkEntries` | **Ported** as the attendance plan: it builds the three context interval maps (`knocked_day_intervals`, `time_on_intervals`, `att_coverage_intervals`, all `keep_distinct=True`) and the attendance work entry values (type, employee, version, company, `_from_attendance`, `attendance_ids`), resolving attendances against working-time leaves by sequence. The searches, the base generation and `base_vals + attendance_vals` are the caller's. Odoo cases: `test_work_entry_attendance.test_basic_generation`, `test_attendance_based_break_duration_reduces_work_entry`, `test_timezones`, `test_attendance_within_period`, `test_attendance_spanning_days`, `test_multiple_attendances_same_day`, `test_gto_flexible_calendar`, `test_working_time_leave_keeps_attendances_of_its_type_on_other_days`; `test_time_rule_pipeline.test_working_time_leave_before_attendance_overlapping`, `test_attendance_before_working_time_leave_overlapping`. |
+| `_get_version_work_entries_values` | `46-172` | `planVersionAttendanceWorkEntries` | **Ported** as the attendance plan: it builds the three context interval maps (`knocked_day_intervals`, `time_on_intervals`, `att_coverage_intervals`, all `keep_distinct=True`) and the attendance work entry values (type, employee, version, company, `_from_attendance`, `attendance_ids`), resolving attendances against working-time leaves by sequence. The knocked day bounds are the employee's local days (`check_in.astimezone(tz).date()` / `check_out.astimezone(tz).date()`, :115-116), not the UTC days. The searches, the base generation and `base_vals + attendance_vals` are the caller's. Odoo cases: `test_work_entry_attendance.test_basic_generation`, `test_attendance_based_break_duration_reduces_work_entry`, `test_timezones`, `test_attendance_within_period`, `test_attendance_spanning_days`, `test_multiple_attendances_same_day`, `test_gto_flexible_calendar`, `test_working_time_leave_keeps_attendances_of_its_type_on_other_days`; `test_time_rule_pipeline.test_working_time_leave_before_attendance_overlapping`, `test_attendance_before_working_time_leave_overlapping`. |
 | `_get_real_attendances` | `174-179` | `getRealAttendances` | **Ported**: `(attendances - knocked) - leaves - worked_leaves` with the interval engine. |
 | `_generate_work_entries_postprocess_adapt_to_calendar` | `181-189` | `shouldAdaptToCalendar` | **Ported** as the decision: attendance values and fully flexible versions keep their real duration. The super decision is the caller's. |
 | `_get_more_vals_attendance_interval` | `191-197` | `getMoreValsAttendanceInterval` | **Ported** as the extra `('attendance_ids', attendance)` vals; the base vals are the caller's. |
@@ -118,7 +119,7 @@ controllers, not model behavior. The existing report tests
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-hr-holidays-attendance/tests/` (75 tests
+**Verified** by `packages/addon-hr-holidays-attendance/tests/` (79 tests
 across 11 files): the wall-clock timezone helpers and Python rounding; the
 reversal decision (time fields, skip context, invalid states, union order) and
 the work entry type domains; the local month bounds, overtime window, sum and
@@ -129,7 +130,8 @@ plan (rate, hours-per-day batch, deficit deduction, aggregation, zero netting);
 the version helpers (static work entries, interval mapping, source fields,
 sequence resolution with ties and gaps, real attendances, postprocess
 decision, attendance vals, valid leave cuts); and the attendance plan (break
-exclusion, working-time leave priority both ways, local knocked days, deficit
+exclusion, working-time leave priority both ways, local knocked days across the
+UTC/local date boundary (including Odoo's `test_timezones` case), deficit
 outputs excluded from worked time, keep-distinct adjacent spans, split-segment
 source fallback, default type, zero-hour leave). Odoo test cases are cited in
 the test headers and in the mapping above.
@@ -140,14 +142,21 @@ the test headers and in the mapping above.
   instants; Python's `fold=0` choice is not reproduced.
 - `time.max` microseconds (`23:59:59.999999`) are truncated to milliseconds
   (`23:59:59.999`) in the knocked day intervals.
-- `hr.attendance.write` passes a `set` of ids to the reversal; the port
-  returns them in recordset order for determinism.
 - `round(x, 2)` is approximated by scaling and half-even rounding; Python's
   correctly-rounded decimal conversion can differ on adversarial float sums.
-- The interval payloads are plain values: Odoo recordset union becomes
-  first-seen id union (when the caller supplies a merge), and work entry type
-  equality in the attendance resolution is compared by id.
 - The timezone conversion uses `Intl`, so no timezone database is bundled;
   the environment's tz data is the reference.
 - `_get_time_rule_affected` receives the employee universe; if a caller's
   search applies extra filters the port cannot see them.
+
+## Intentional differences
+
+- `hr.attendance.write` passes a `set` of ids to the reversal; the port
+  returns them in recordset order for determinism.
+- The interval payloads are plain values: Odoo recordset union becomes
+  first-seen id union (when the caller supplies a merge), and work entry type
+  equality in the attendance resolution is compared by id.
+- Odoo's `False` is `null` (ids, dates), `0` (numeric fields) or `[]`
+  (x2many results); ids are `bigint`.
+- The pure ports take plain rows and return plans or maps instead of
+  recordsets, and perform no DML.

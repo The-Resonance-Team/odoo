@@ -7,7 +7,7 @@
 // Intl, so no timezone database is bundled. The same helper lives privately in
 // addon-hr-holidays; package boundaries forbid importing its internals.
 
-import { utcStartOfDay } from '@odoo/addon-resource';
+import { formatCalendarDate, utcStartOfDay } from '@odoo/addon-resource';
 import type { CalendarDate } from '@odoo/addon-resource';
 
 /** One clock reading: a day and a time of day, without a timezone. */
@@ -58,6 +58,16 @@ export function wallClockAt(instant: Date, timeZone: string): WallClock {
     second: values.second ?? 0,
     millisecond: instant.getUTCMilliseconds(),
   };
+}
+
+/** The calendar day `instant` reads as on the wall clock of `timeZone`: `dt.astimezone(tz).date()`. */
+export function localDayOf(instant: Date, timeZone: string): CalendarDate {
+  const wall = wallClockAt(instant, timeZone);
+  const date = new Date(0);
+  // Date.UTC maps years 0..99 to 1900..1999; set the year explicitly.
+  date.setUTCFullYear(wall.year, wall.month - 1, wall.day);
+  date.setUTCHours(0, 0, 0, 0);
+  return formatCalendarDate(date);
 }
 
 /**

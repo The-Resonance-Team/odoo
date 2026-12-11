@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   localDayEnd,
+  localDayOf,
   localDayStart,
   pythonRound,
   startOfLocalMonth,
@@ -38,6 +39,14 @@ describe('wall-clock helpers', () => {
     expect(wallClockToUtc(wallClockAt(instant, 'Europe/Brussels'), 'Europe/Brussels')).toEqual(
       instant,
     );
+  });
+
+  test('the local day of an instant can differ from its UTC day', () => {
+    // 23:30Z is 00:30 the next day in Brussels (winter, +01:00).
+    expect(localDayOf(new Date('2022-12-12T23:30:00Z'), 'Europe/Brussels')).toBe('2022-12-13');
+    expect(localDayOf(new Date('2022-12-12T23:30:00Z'), 'UTC')).toBe('2022-12-12');
+    // 22:30Z is still 23:30 the same day in Brussels.
+    expect(localDayOf(new Date('2022-12-12T22:30:00Z'), 'Europe/Brussels')).toBe('2022-12-12');
   });
 
   test('local day bounds are midnight and end of day in UTC', () => {

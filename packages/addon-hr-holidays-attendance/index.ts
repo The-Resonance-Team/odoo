@@ -86,6 +86,7 @@ export type { AffectedEmployee, CalendarLeave, CalendarLeaveEmployee } from './l
 export type { WallClock } from './lib/tz';
 export {
   localDayEnd,
+  localDayOf,
   localDayStart,
   pythonRound,
   startOfLocalMonth,

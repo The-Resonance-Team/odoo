@@ -3,8 +3,9 @@
 Status of the `hr_recruitment_skills` bridge slice: the skill computes,
 defaults and pure helpers of `hr.applicant`, `hr.applicant.skill` and
 `hr.job`. Reference: Odoo 20.0 at `67611077d3ee`,
-`addons/hr_recruitment_skills/models/` (381 lines across
-`hr_applicant.py` 236, `hr_applicant_skill.py` 36 and `hr_job.py` 103).
+`addons/hr_recruitment_skills/models/` (381 lines across the three model
+files plus `__init__.py`: `hr_applicant.py` 236, `hr_applicant_skill.py` 36,
+`hr_job.py` 103 and `__init__.py` 6).
 
 The behavior lives in `packages/addon-hr-recruitment-skills` (entry point
 `index.ts`, implementation private under `lib/`). The addon tier is declared
@@ -97,7 +98,10 @@ above. No differential run against a live Odoo is included.
 - One2many commands are plan objects (`create`/`update`/`delete`/
   `passthrough`) with camelCase values instead of ORM tuples.
 - A command that names a row outside the supplied lists throws an `Error`;
-  Odoo raises `KeyError`.
+  Odoo raises `KeyError`. Likewise `mapApplicantSkillCommands` throws when
+  an update command has no `skillLevelId` to build the create from
+  (applicant-skill.ts:191); Odoo's `values["skill_level_id"]` raises
+  `KeyError` (hr_applicant.py:153).
 - The current-skills helper returns a `Map` of ids per applicant instead of
   assigning a recordset.
 - Matching scores use a shared Python half-to-even rounding helper; the

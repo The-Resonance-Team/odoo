@@ -3,9 +3,9 @@
 // (pinned 67611077d3ee). The searches, the ZoneInfo lookup, the super call and
 // the dict-to-recordset wiring stay in the caller.
 
-import { Intervals, utcDayOf } from '@odoo/addon-resource';
+import { Intervals } from '@odoo/addon-resource';
 
-import { localDayEnd, localDayStart } from './tz';
+import { localDayEnd, localDayOf, localDayStart } from './tz';
 import { hasStaticWorkEntries, resolveIntervalsBySequence } from './version-attendance';
 
 /** One work entry type reduced to what the resolution orders by. */
@@ -143,8 +143,9 @@ export function planVersionAttendanceWorkEntries(
         push(timeOnRaw, resourceId, [checkIn, checkOut, null]);
       }
       if (staticWorkEntries) {
-        const startDay = utcDayOf(checkIn);
-        const endDay = utcDayOf(checkOut);
+        // `check_in.astimezone(tz).date()`: the employee's local day, not the UTC day.
+        const startDay = localDayOf(checkIn, version.tz);
+        const endDay = localDayOf(checkOut, version.tz);
         push(knockedRaw, resourceId, [
           localDayStart(startDay, version.tz),
           localDayEnd(endDay, version.tz),

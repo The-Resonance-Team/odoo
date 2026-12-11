@@ -133,6 +133,49 @@ describe('planVersionAttendanceWorkEntries (:46-172)', () => {
     ).toEqual([['2022-12-11T23:00:00.000Z', '2022-12-13T22:59:59.999Z']]);
   });
 
+  test('the knocked days follow the local day, not the UTC day', () => {
+    const plan = planVersionAttendanceWorkEntries({
+      versions: [version({ tz: 'Europe/Brussels' })],
+      attendances: [
+        // 23:30Z is already 2022-12-13 00:30 in Brussels: the check-in day is the 13th.
+        attendance({ checkIn: at('2022-12-12T23:30:00Z'), checkOut: at('2022-12-13T06:00:00Z') }),
+      ],
+      workingTimeLeaves: [],
+    });
+    expect(
+      [...(plan.knockedDayIntervals.get(1n) ?? [])].map(([start, stop]) => [iso(start), iso(stop)]),
+    ).toEqual([['2022-12-12T23:00:00.000Z', '2022-12-13T22:59:59.999Z']]);
+  });
+
+  test('the knocked end day follows the local day too', () => {
+    const plan = planVersionAttendanceWorkEntries({
+      versions: [version({ tz: 'Europe/Brussels' })],
+      attendances: [
+        // 22:30Z is the 12th locally; 23:30Z is already the 13th.
+        attendance({ checkIn: at('2022-12-12T22:30:00Z'), checkOut: at('2022-12-12T23:30:00Z') }),
+      ],
+      workingTimeLeaves: [],
+    });
+    expect(
+      [...(plan.knockedDayIntervals.get(1n) ?? [])].map(([start, stop]) => [iso(start), iso(stop)]),
+    ).toEqual([['2022-12-11T23:00:00.000Z', '2022-12-13T22:59:59.999Z']]);
+  });
+
+  test('the knocked days match Odoo test_timezones', () => {
+    // Odoo 20 tests/test_work_entry_attendance.py:46-63: 2024-10-20T22:00Z
+    // (7:00 Monday in Asia/Tokyo) to 2024-10-21T06:00Z, 8 hours.
+    const plan = planVersionAttendanceWorkEntries({
+      versions: [version({ tz: 'Asia/Tokyo' })],
+      attendances: [
+        attendance({ checkIn: at('2024-10-20T22:00:00Z'), checkOut: at('2024-10-21T06:00:00Z') }),
+      ],
+      workingTimeLeaves: [],
+    });
+    expect(
+      [...(plan.knockedDayIntervals.get(1n) ?? [])].map(([start, stop]) => [iso(start), iso(stop)]),
+    ).toEqual([['2024-10-20T15:00:00.000Z', '2024-10-21T14:59:59.999Z']]);
+  });
+
   test('an attendance-based version knocks out nothing', () => {
     const plan = planVersionAttendanceWorkEntries({
       versions: [version({ attendanceBased: true })],

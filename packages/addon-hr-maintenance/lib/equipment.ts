@@ -40,10 +40,12 @@ export interface OwnerMethodValues {
  * selection keeps the stored owner, and an unknown value takes the current
  * user.
  */
-export function computeOwnerUserId(values: OwnerMethodValues): bigint {
+export function computeOwnerUserId(values: OwnerMethodValues): bigint | null {
   switch (values.equipmentAssignTo) {
     case null:
-      return values.ownerUserId ?? values.currentUserId;
+      // No owner method for an unset selection keeps the stored owner,
+      // even an empty one (maintenance.py:172-180).
+      return values.ownerUserId;
     case 'other':
       return values.currentUserId;
     case 'employee':
@@ -71,6 +73,8 @@ export interface AssignmentHandlerValues {
 export function computeAssignmentHandlerValues(
   values: AssignmentHandlerValues,
 ): Record<string, unknown> {
+  // An unset selection has no handler, so no field is touched.
+  if (values.equipmentAssignTo === null) return {};
   const kept =
     values.equipmentAssignTo === 'employee'
       ? 'employee_id'

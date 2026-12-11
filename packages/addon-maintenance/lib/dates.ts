@@ -51,7 +51,7 @@ function toUtc(value: OdooDateTime): Date {
   return date;
 }
 
-export function formatOdooDateTime(value: Date): OdooDateTime {
+function formatOdooDateTime(value: Date): OdooDateTime {
   const day = formatCalendarDate(value);
   return `${day} ${pad(value.getUTCHours())}:${pad(value.getUTCMinutes())}:${pad(value.getUTCSeconds())}`;
 }

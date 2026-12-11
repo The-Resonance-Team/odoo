@@ -4,7 +4,7 @@
 
 Odoo 20 `maintenance` keeps equipment and requests in
 `addons/maintenance/models/`. This slice ports the pure computes and checks of
-`maintenance.py` and the pure parts of `res_config_settings.py` into
+`maintenance.py` into
 `packages/addon-maintenance`: one root entry point,
 `packages/addon-maintenance/index.ts`, with `lib/` private and tests importing
 only that root file.

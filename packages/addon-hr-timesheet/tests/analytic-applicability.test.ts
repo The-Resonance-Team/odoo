@@ -190,7 +190,9 @@ describe('getRelevantPlans (get_relevant_plans, analytic_plan.py:211-242)', () =
     ]);
   });
 
-  test('an unknown existing root plan is rejected', () => {
-    expect(() => getRelevantPlans([plan()], [9n], {})).toThrow('unknown analytic root plan 9');
+  test('an unknown existing root plan is dropped like browse().exists()', () => {
+    expect(getRelevantPlans([plan()], [9n], {})).toEqual([
+      { planId: 1n, applicability: 'optional' },
+    ]);
   });
 });

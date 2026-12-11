@@ -2,11 +2,14 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   computeEmployeeId,
+  computeExpenseManager,
   computeFromEmployeeId,
   computeIsOwnExpense,
   getDefaultResponsibleForApproval,
   getEmployeeIdsUnderUser,
+  getExpenseManagerDomain,
   getExpenseManagerIds,
+  getUserM2oToEmptyOnArchivedEmployees,
 } from '@odoo/addon-hr-expense';
 
 // Odoo 20 source: odoo-old/addons/hr_expense/models/hr_expense.py (pinned
@@ -138,6 +141,70 @@ describe('getEmployeeIdsUnderUser (:395-405 and friends)', () => {
     ]);
     expect(getEmployeeIdsUnderUser({ userEmployeeIds: [1n], childIdsByParentId: cyclic })).toEqual([
       2n,
+    ]);
+  });
+});
+
+describe('computeExpenseManager (_compute_expense_manager, hr_employee.py:63-71)', () => {
+  test('a manager that was the previous parent user follows the new parent', () => {
+    expect(
+      computeExpenseManager({
+        expenseManagerId: 7n,
+        previousParentUserId: 7n,
+        newParentUserId: 8n,
+      }),
+    ).toEqual({ assign: true, expenseManagerId: 8n });
+  });
+
+  test('an empty manager stays empty', () => {
+    expect(
+      computeExpenseManager({
+        expenseManagerId: null,
+        previousParentUserId: 7n,
+        newParentUserId: 8n,
+      }),
+    ).toEqual({ assign: true, expenseManagerId: null });
+  });
+
+  test('anything else keeps the field', () => {
+    expect(
+      computeExpenseManager({
+        expenseManagerId: 9n,
+        previousParentUserId: 7n,
+        newParentUserId: 8n,
+      }),
+    ).toEqual({ assign: false, expenseManagerId: null });
+    expect(
+      computeExpenseManager({
+        expenseManagerId: 7n,
+        previousParentUserId: 7n,
+        newParentUserId: null,
+      }),
+    ).toEqual({ assign: false, expenseManagerId: null });
+  });
+});
+
+describe('getExpenseManagerDomain (_group_hr_expense_user_domain, hr_employee.py:10-20)', () => {
+  test('without the approver group the employees below self', () => {
+    expect(getExpenseManagerDomain({ employeeIds: [1n, 2n], approverGroupIds: null })).toEqual([
+      ['id', 'parent_of', [1n, 2n]],
+    ]);
+  });
+
+  test('with the group, self and its children or the group members', () => {
+    expect(getExpenseManagerDomain({ employeeIds: [1n], approverGroupIds: [5n] })).toEqual([
+      '|',
+      ['id', 'parent_of', [1n]],
+      ['all_group_ids', 'in', [5n]],
+    ]);
+  });
+});
+
+describe('getUserM2oToEmptyOnArchivedEmployees (hr_employee.py:73-74)', () => {
+  test('the expense manager is added to the super fields', () => {
+    expect(getUserM2oToEmptyOnArchivedEmployees(['user_id'])).toEqual([
+      'user_id',
+      'expense_manager_id',
     ]);
   });
 });

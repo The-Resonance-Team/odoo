@@ -3,9 +3,11 @@ import { describe, expect, test } from 'bun:test';
 import {
   computeAccountId,
   computeAnalyticDistribution,
+  computeExpenseValsFromStandardPrice,
   computeFromProduct,
   computeTaxIds,
   computeUomId,
+  getStandardPriceUpdateWarning,
 } from '@odoo/addon-hr-expense';
 
 // Odoo 20 source: odoo-old/addons/hr_expense/models/hr_expense.py (pinned
@@ -149,5 +151,86 @@ describe('computeAnalyticDistribution (_compute_analytic_distribution, :932-942)
       computeAnalyticDistribution({ distribution: null, currentDistribution: null }),
     ).toBeNull();
     expect(computeAnalyticDistribution({ distribution: {}, currentDistribution: {} })).toEqual({});
+  });
+});
+
+describe('getStandardPriceUpdateWarning (product_product.py:14-31)', () => {
+  // test_expenses.py:761-805: a standard price change warns when draft
+  // expenses use the product.
+  test('no draft expense means no warning', () => {
+    expect(
+      getStandardPriceUpdateWarning({
+        newStandardPrice: 200,
+        companyCurrencyRounding: 0.01,
+        undoneExpensePriceUnits: [],
+      }),
+    ).toBe(false);
+  });
+
+  test('one distinct price equal to the new one means no warning', () => {
+    expect(
+      getStandardPriceUpdateWarning({
+        newStandardPrice: 100,
+        companyCurrencyRounding: 0.01,
+        undoneExpensePriceUnits: [100],
+      }),
+    ).toBe(false);
+    // The company currency rounds both sides first.
+    expect(
+      getStandardPriceUpdateWarning({
+        newStandardPrice: 100.004,
+        companyCurrencyRounding: 0.01,
+        undoneExpensePriceUnits: [100.001],
+      }),
+    ).toBe(false);
+  });
+
+  test('a different price or several distinct prices warns', () => {
+    expect(
+      getStandardPriceUpdateWarning({
+        newStandardPrice: 200,
+        companyCurrencyRounding: 0.01,
+        undoneExpensePriceUnits: [100],
+      }),
+    ).toBe(true);
+    expect(
+      getStandardPriceUpdateWarning({
+        newStandardPrice: 100,
+        companyCurrencyRounding: 0.01,
+        undoneExpensePriceUnits: [100, 100],
+      }),
+    ).toBe(true);
+  });
+});
+
+describe('computeExpenseValsFromStandardPrice (product_product.py:33-60)', () => {
+  test('a product with a cost takes the standard price', () => {
+    // test_expenses.py:761-805: price_unit 200 after the product price change.
+    expect(
+      computeExpenseValsFromStandardPrice({
+        standardPrice: 200,
+        companyCurrencyRounding: 0.01,
+        totalAmount: 100,
+      }),
+    ).toEqual({ productHasCost: true, priceUnit: 200 });
+  });
+
+  test('a product without a cost resets the quantity and keeps the total', () => {
+    // test_expenses.py:797-805: quantity 1 and price_unit 1000 after the price
+    // is set to 0.
+    expect(
+      computeExpenseValsFromStandardPrice({
+        standardPrice: 0,
+        companyCurrencyRounding: 0.01,
+        totalAmount: 1000,
+      }),
+    ).toEqual({ productHasCost: false, quantity: 1, priceUnit: 1000 });
+    expect(
+      computeExpenseValsFromStandardPrice({
+        standardPrice: 0.004,
+        companyCurrencyRounding: 0.01,
+        totalAmount: 1000,
+      }).productHasCost,
+    ).toBe(false);
   });
 });

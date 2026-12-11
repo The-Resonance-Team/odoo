@@ -149,7 +149,6 @@ export interface CannotApproveValues extends ExpenseUserGroups {
 export function getCannotApproveReason(values: CannotApproveValues): CannotApproveReason | null {
   const isTeamApprover = values.hasTeamApproverGroup || values.isSuperuser;
   const isApprover = values.hasUserGroup || values.isSuperuser;
-  const isHrAdminUser = values.hasManagerGroup || values.isSuperuser;
   if (values.companyId === null || !values.validCompanyIds.includes(values.companyId)) {
     return 'company';
   }
@@ -158,7 +157,7 @@ export function getCannotApproveReason(values: CannotApproveValues): CannotAppro
     (values.employeeId !== null && values.employeeIdsUnderUser.includes(values.employeeId)) ||
     (values.employeeExpenseManagerId !== null && values.employeeExpenseManagerId === values.userId);
   if (!isExpenseTeamApprover) return 'not-team-approver';
-  if (!isHrAdminUser) {
+  if (!isHrAdmin(values)) {
     const managers = new Set(
       getExpenseManagerIds({
         expenseManagerId: values.employeeExpenseManagerId,

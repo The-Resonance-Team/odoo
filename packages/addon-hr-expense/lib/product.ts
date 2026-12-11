@@ -9,7 +9,7 @@
 // Products, accounts, taxes and distribution models are plain values here;
 // the ORM reads (and the company context) stay in the caller.
 
-import { isCurrencyZero } from '@odoo/pkg-currency';
+import { isCurrencyZero, roundCurrency } from '@odoo/pkg-currency';
 
 /** A tax the product supplies, with the company it belongs to (null = shared). */
 export interface ProductTaxRef {
@@ -118,4 +118,52 @@ export function computeAnalyticDistribution(
     return values.distribution;
   }
   return values.currentDistribution;
+}
+
+export interface StandardPriceUpdateWarningValues {
+  readonly newStandardPrice: number;
+  readonly companyCurrencyRounding: number;
+  /** The `price_unit` of each read group row over draft expenses of the product. */
+  readonly undoneExpensePriceUnits: readonly number[];
+}
+
+/**
+ * product.product.get_standard_price_update_warning (product_product.py:14-31):
+ * a warning is needed when draft expenses use the product and their rounded
+ * price units are not exactly the new rounded standard price. Odoo returns the
+ * translated message or False; the port returns the boolean.
+ */
+export function getStandardPriceUpdateWarning(values: StandardPriceUpdateWarningValues): boolean {
+  if (values.undoneExpensePriceUnits.length === 0) return false;
+  const priceUnits = values.undoneExpensePriceUnits.map((price) =>
+    roundCurrency(price, values.companyCurrencyRounding),
+  );
+  const roundedPrice = roundCurrency(values.newStandardPrice, values.companyCurrencyRounding);
+  return priceUnits.length > 1 || (priceUnits.length === 1 && !priceUnits.includes(roundedPrice));
+}
+
+export interface StandardPriceExpenseValues {
+  readonly standardPrice: number;
+  readonly companyCurrencyRounding: number;
+  readonly totalAmount: number;
+}
+
+export interface StandardPriceExpenseResult {
+  readonly productHasCost: boolean;
+  readonly priceUnit: number;
+  /** Present only without a cost: the quantity is reset to 1. */
+  readonly quantity?: number;
+}
+
+/**
+ * product.product.write's expense update (product_product.py:33-60): a draft
+ * expense of the product takes the new standard price as unit price when the
+ * product has a cost, else quantity 1 and its current total as unit price.
+ */
+export function computeExpenseValsFromStandardPrice(
+  values: StandardPriceExpenseValues,
+): StandardPriceExpenseResult {
+  const productHasCost = !isCurrencyZero(values.standardPrice, values.companyCurrencyRounding);
+  if (productHasCost) return { productHasCost, priceUnit: values.standardPrice };
+  return { productHasCost, quantity: 1, priceUnit: values.totalAmount };
 }

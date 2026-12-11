@@ -1,4 +1,5 @@
 # HR expense behavior
+# HR expense record computes and accounting bridge
 
 ## Scope
 
@@ -13,6 +14,9 @@ counts split siblings and attachments, decides the edit, reset, account edit
 and approve rights, validates the required fields and the one-expense-per-
 payment constraint, and plans the submit, approve, refuse, pay, reset and
 policy-cap actions with their guards.
+counts split siblings and attachments, decides the edit, reset, account
+edit and approve rights, and prepares the accounting move and payment values
+of an expense.
 
 The rewrite's storage already exists (`packages/pkg-db`, `HrExpense`).
 Storage is not behavior. This slice adds the pure behavior in
@@ -30,6 +34,13 @@ and notifications, move creation/reversal and payment execution. The split
 wizard, the duplicate wizard, the refuse wizard and the job-position
 uniqueness constraint are UI actions or checks over stored values, not pure
 plans.
+Out of scope: the checks (`_check_required_fields`, `_check_o2o_payment`),
+the state actions, mail alias import, attachment storage, creating, posting
+and paying the moves, and ORM/DML (`create`, `write`, `unlink`, `ondelete`).
+The split wizard, the duplicate wizard and the job-position uniqueness
+constraint are actions or checks, not computes. The move and payment values
+are pure functions (the accounting bridge); the ORM calls that create them
+are not ported.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`; `addons/hr_expense/models/hr_expense.py` unless stated
@@ -99,11 +110,35 @@ does not mean the ORM wiring is ported.
 | `_get_split_values` | `1841-1860` | `getSplitValues` | **Ported**: the expense halved at the currency decimals, rounded up on the first line and down on the second (`pkg-currency`'s `floatRound`), carrying the origin fields. Evidence: `tests/test_expenses.py:238-343`. |
 | `_needs_product_price_computation` | `1881-1884` | inlined as `computePriceUnit`'s `needsProductPriceComputation` | **Ported**: the hook returns `product_has_cost`. |
 | `_prepare_base_line_for_taxes_computation` | `2219-2224` | `prepareExpenseBaseLine` | **Ported** on top of `account.tax._prepare_base_line_for_taxes_computation` (`account_tax.py:1596-1685`) as a `pkg-tax` base line: special mode `total_included`, rate `currency_rate`, partner vendor. |
+| `_get_company_paid_move_creation_context` | `1739-1744` | `getCompanyPaidMoveCreationContext` | **Ported**: the hook adds no context (`{}`). |
+| `_prepare_move_vals` | `2195-2202` | `prepareMoveVals` | **Ported**: the forced `'/'` name and the expense set. |
+| `_get_move_line_name` | `2226-2230` | `getMoveLineName` | **Ported**: "employee: expense", first line, 64 characters. Evidence: `tests/test_expenses.py:98-104`. |
+| `_prepare_move_lines_vals` | `2204-2217` | `prepareMoveLinesVals` | **Ported**: the base line of a receipt move (account, quantity or 1, price, product, UoM, analytic distribution, expense, partner by payment mode, taxes). `_get_base_account` is an input. Evidence: `tests/test_expenses.py:92-106,140-148`. |
+| `_prepare_receipts_vals` | `1897-1918` | `prepareReceiptsVals` | **Ported**: one `in_receipt` move per employee group with the expense lines, the employee work contact and user partner, the company currency and company and the employee bank account. The attachment copy is out of scope. Evidence: `tests/test_expenses.py:92-106`. |
+| `_prepare_payments_vals` | `1920-2005` | `preparePaymentsVals` | **Ported**: the payment method guard, the linked-bill delegation, and otherwise the price-included tax base line through `pkg-tax`, the base/tax/outstanding lines, the payment and the move. The tax lines reuse `addon-account`'s `computeMoveLineTaxLines` (`_prepare_tax_lines`, `account_tax.py:3103-3178`). `_get_base_account`, `_get_expense_account_destination` and the tax names are inputs. Evidence: `tests/test_expenses.py:104-120,343-421,883-924,1047-1069`. |
+| `_prepare_linked_bill_payment_vals` | `2007-2056` | `prepareLinkedBillPaymentVals` | **Ported**: the payable and outstanding lines, the payment and the move of a company-paid expense with an existing bill. Evidence: `tests/test_expenses.py:1168-1272`. |
+| `_prepare_linked_bill_paid_by_employee_payment_vals` | `2092-2193` | `prepareLinkedBillPaidByEmployeePaymentVals` | **Ported**: the debt transfer entry (vendor payable to employee payable), the payment values without journal, the payment move on the bank journal and the employee outstanding line. The bank journal search and `_get_outstanding_account_id` are inputs; the attachment copies are out of scope. Evidence: `tests/test_expenses.py:1287-1403`. |
+| `account.move._compute_nb_expenses` | `account_move.py:17-19` | `computeNbExpenses` | **Ported**: the linked expense count. |
+| `account.move._compute_commercial_partner_id` | `account_move.py:22-31` | `computeCommercialPartnerId` | **Ported**: an own-account expense move takes the partner's commercial partner unless it is the company, then the partner; other moves return `assign: false` for the standard compute. Evidence: `tests/test_expenses.py:163-171`. |
+| `account.move._compute_bill_paid_by_employee` | `account_move.py:34-37` | `computeBillPaidByEmployee` | **Ported**: a non-empty linked expense set with any non-company-paid mode. |
+| `account.move._check_expense_ids` | `account_move.py:39-44` | `checkExpenseIds` | **Ported**: returns the constraint message when a company-paid expense shares its move. |
+| `account.move._compute_needed_terms` | `account_move.py:86-105` | `computeNeededTerms` | **Ported**: one term line balancing the non-term lines on the expense destination account, due today. The line filter and destination account are inputs. |
+| `account.move._prepare_product_base_line_for_taxes_computation` | `account_move.py:107-113` | `prepareProductBaseLineForTaxesComputation` | **Ported**: an employee-paid expense forces `special_mode = total_included`. |
+| `product.product.get_standard_price_update_warning` | `product_product.py:14-31` | `getStandardPriceUpdateWarning` | **Ported** as the warning boolean (the source returns a translated message or `False`); the read-group price units are an input. Evidence: `tests/test_expenses.py:761-805`. |
+| `product.product.write` expense update | `product_product.py:33-60` | `computeExpenseValsFromStandardPrice` | **Ported** as the values written to each draft expense (cost flag, standard price, or quantity 1 and the total); the write is DML. Evidence: `tests/test_expenses.py:761-805`. |
+| `hr.employee._group_hr_expense_user_domain` | `hr_employee.py:10-20` | `getExpenseManagerDomain` | **Ported**: the legacy domain list (employees below self by id, or those or the approver group members when the group exists). |
+| `hr.employee._compute_expense_manager` | `hr_employee.py:63-71` | `computeExpenseManager` | **Ported**: a manager that was the previous parent user follows the new parent, an empty manager stays empty, otherwise the field keeps its value. |
+| `hr.employee._get_user_m2o_to_empty_on_archived_employees` | `hr_employee.py:73-74` | `getUserM2oToEmptyOnArchivedEmployees` | **Ported**: the super fields plus `expense_manager_id`. |
+| `_create_move`, `_create_entry_for_expense_with_linked_bill` | `1746-1859`, `2058-2090` | - | **Not ported**: they create, post, pay and reconcile the moves (ORM/DML), out of scope. |
+| `_get_base_account`, `_get_expense_account_destination`, `_get_outstanding_account_id` | `2232-2315` | the `baseAccountId`, `expenseAccountDestinationId` and `outstandingAccountId` inputs | **Not ported**: ORM searches and chart-template side effects; the branching of the destination is resolved by the caller. |
+| `account.move._reset_linked_expense_to_submitted`, `action_open_expense`, `_check_journal_move_type`, `_creation_message`, `_reverse_moves`, `button_cancel` | `account_move.py:46-84,115-126` | - | **Not ported**: ORM writes, window actions, messages and workflow. |
+| `hr.employee._search_filter_for_expense` | `hr_employee.py:34-53` | - | **Not ported**: an ORM search domain; the caller resolves the filter. |
 | `product._price_compute` / `_get_product_accounts` / `_get_distribution` | product, account, analytic | `addon-product`'s `priceCompute`; accounts and distribution are inputs | **Reused or caller-resolved**: the standard price in another UoM is addon-product behavior; the account and distribution model reads are ORM searches supplied as values. |
 
 ## Verified versus unknown
 
 **Verified** by `packages/addon-hr-expense/tests/` (159 tests across fifteen files): the
+**Verified** by `packages/addon-hr-expense/tests/` (160 tests across fourteen files): the
 tax-included totals and tax/untaxed parts of the 15% and two-tax products
 (1600/208.70/1391.30, 160/36.92/123.08, 1000/130.43/869.57) and the split
 lines (500/115.38/384.62, 300/39.13/260.87), the unit price from a total with a
@@ -125,6 +160,26 @@ values, and the split values (halving, the odd cent up/down). Expected values
 are transcribed from the Odoo source; the amount, currency, state, rights,
 product, payment, job-limit, check and action cases also follow the cited Odoo
 tests. No differential run against a live Odoo is included in this slice.
+subordinate search, and the same-receipt, duplicate, split-count and
+attachment grouping. The accounting bridge covers the move line name and
+receipt base line, the receipt move grouping (one or several expenses,
+employee and commercial partners, company currency and company, bank
+account), the company-paid payment move with its base, tax and outstanding
+lines (1000 + 15%: 869.57/130.43/-1000; 160 + 2*15%: 123.08/18.46/18.46; the
+no-autobalancing 100 + 15% case: 86.96/13.04/-100), a foreign-currency payment
+(1000 in currency at rate 0.5: base 869.57/1739.14, tax 130.43/260.86,
+outstanding -1000/-2000), the cash-basis tax account and tags for a
+company-paid versus an employee-paid expense, the linked-bill payment of a
+company-paid expense (with and without vendor), and the employee-paid bill
+variants (debt transfer, payment move, payment values). The account.move
+extension covers the expense count, commercial partner, bill-paid-by-employee
+flag, expense constraint message, needed terms and the price-included product
+base line; the product extension covers the standard-price warning and the
+values written to draft expenses on a price change; the employee extension
+covers the expense manager compute and domain. Expected values are transcribed from the Odoo source;
+the amount, currency, state, rights, product, payment and job-limit cases also
+follow the cited Odoo tests. No differential run against a live Odoo is
+included in this slice.
 
 **Unknown**: ORM compute/store/`depends` wiring and recompute triggers;
 multi-record recordsets (each function takes one record's values, while Odoo
@@ -145,7 +200,15 @@ search and the parent company order of the default journal; the
 `with_company` employee resolution; the tax engine's repartition and
 price-include behavior (`pkg-tax`); the `currency` kwarg quirk documented
 above; the empty-recordset field reads the source relies on (the port returns
-0 or null).
+0 or null); the attachment copying of the receipt, payment and payment-move
+values (out of scope); the resolved base account, expense destination,
+outstanding account and bank journal (inputs); the ORM spreading of the tax
+line grouping key into `account.move.line` fields; the matching of existing
+tax lines to update or delete (`tax_lines_to_update`/`tax_lines_to_delete`
+are ORM wiring, only the tax lines to add are built); the posting, payment and
+reconciliation of the generated moves; the `payment_term` display-type filter
+of the needed terms (an input); and the translated messages (the port returns
+the English constraint text, throws an `Error`, or returns a boolean).
 
 **Unknown** for the checks, actions and approval: the ORM write order and the
 transaction rollback behind a submit/approve/refuse raise (the plans assume no
@@ -164,7 +227,10 @@ company-currency `tax_amount` field, exactly like the source (a faithful
 quirk, not a fix).
 
 Evidence: `odoo-old/addons/hr_expense/models/hr_expense.py`,
+`odoo-old/addons/hr_expense/models/account_move.py`,
+`odoo-old/addons/hr_expense/models/product_product.py`,
 `odoo-old/addons/hr_expense/models/hr_employee.py`,
+`odoo-old/addons/hr_expense/tests/test_expenses.py`,
 `odoo-old/addons/hr_expense/tests/`,
 `odoo-old/addons/account/models/account_tax.py`,
 `odoo-old/odoo/addons/base/models/res_currency.py` and the tests under
@@ -186,3 +252,10 @@ Evidence: `odoo-old/addons/hr_expense/models/hr_expense.py`,
 - The SQL duplicate join is replayed in memory with SQL's NULL semantics; the
   `COUNT` of joined rows is equivalent to the count of distinct table rows
   because the selected expenses are themselves table rows.
+- The move and payment values are plain objects: `Command.set(...)` is an
+  array, `Command.create(...)` is the value itself, and the attachments are
+  omitted (out of scope).
+- The missing-payment-method `UserError` is an `Error`; the standard-price
+  warning returns a boolean, not the translated message.
+- The tax line builder returns the tax lines to add with their grouping key;
+  spreading that key into `account.move.line` fields is ORM wiring.

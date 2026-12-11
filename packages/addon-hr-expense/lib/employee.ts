@@ -138,3 +138,65 @@ export function getEmployeeIdsUnderUser(values: EmployeeIdsUnderUserValues): big
   const scope = new Set(values.expenseEmployeeIds);
   return subordinateIds.filter((id) => scope.has(id));
 }
+
+export interface ExpenseManagerComputeValues {
+  readonly expenseManagerId: bigint | null;
+  /** `employee._origin.parent_id.user_id.id`. */
+  readonly previousParentUserId: bigint | null;
+  /** `employee.parent_id.user_id.id`. */
+  readonly newParentUserId: bigint | null;
+}
+
+export interface ExpenseManagerComputeResult {
+  readonly assign: boolean;
+  readonly expenseManagerId: bigint | null;
+}
+
+/**
+ * _compute_expense_manager (hr_employee.py:63-71): a manager that was the
+ * previous parent's user follows the new parent, and an empty manager stays
+ * empty; otherwise the field keeps its value.
+ */
+export function computeExpenseManager(
+  values: ExpenseManagerComputeValues,
+): ExpenseManagerComputeResult {
+  if (
+    values.newParentUserId !== null &&
+    values.expenseManagerId !== null &&
+    values.expenseManagerId === values.previousParentUserId
+  ) {
+    return { assign: true, expenseManagerId: values.newParentUserId };
+  }
+  if (values.expenseManagerId === null) return { assign: true, expenseManagerId: null };
+  return { assign: false, expenseManagerId: null };
+}
+
+/** Odoo's legacy domain list: a leaf triple plus polish-notation operators. */
+export type DomainLeaf = readonly [field: string, operator: string, value: unknown];
+export type Domain = readonly (DomainLeaf | '&' | '|' | '!')[];
+
+export interface ExpenseManagerDomainValues {
+  /** `self.ids`, the employees the domain is evaluated from. */
+  readonly employeeIds: readonly bigint[];
+  /** `group_hr_expense_team_approver.ids`, null when the group is not found. */
+  readonly approverGroupIds: readonly bigint[] | null;
+}
+
+/**
+ * _group_hr_expense_user_domain (hr_employee.py:10-20): the employees below
+ * self by id, or those ids or the approver group members when the group
+ * exists.
+ */
+export function getExpenseManagerDomain(values: ExpenseManagerDomainValues): Domain {
+  if (values.approverGroupIds === null) return [['id', 'parent_of', values.employeeIds]];
+  return [
+    '|',
+    ['id', 'parent_of', values.employeeIds],
+    ['all_group_ids', 'in', values.approverGroupIds],
+  ];
+}
+
+/** _get_user_m2o_to_empty_on_archived_employees (hr_employee.py:73-74): the super fields plus the expense manager. */
+export function getUserM2oToEmptyOnArchivedEmployees(superFields: readonly string[]): string[] {
+  return [...superFields, 'expense_manager_id'];
+}

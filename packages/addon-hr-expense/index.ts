@@ -1,9 +1,3 @@
-// Public entry point: pure ports of Odoo 20 hr.expense record computes.
-// Implementation lives in lib/ and is private (packages/README.md).
-// ORM wiring, checks, state actions, move/payment values, mail alias import,
-// attachment storage and DML are not ported; docs/diff/hr-expense.md maps
-// every method.
-
 export type {
   CurrencyIdValues,
   CurrencyRateResult,
@@ -11,6 +5,7 @@ export type {
   DefaultCurrencyRateValues,
   IsMultipleCurrencyValues,
 } from './lib/currency';
+
 export {
   computeCurrencyId,
   computeCurrencyRate,
@@ -19,6 +14,7 @@ export {
 } from './lib/currency';
 
 export type { ExpenseTaxValues } from './lib/taxes';
+
 export { computeExpenseTaxDetails, prepareExpenseBaseLine } from './lib/taxes';
 
 export type {
@@ -31,6 +27,7 @@ export type {
   TotalAmountUnchanged,
   TotalAmountValues,
 } from './lib/amounts';
+
 export {
   computePriceUnit,
   computeTaxAmount,
@@ -40,6 +37,7 @@ export {
 } from './lib/amounts';
 
 export type { ExpenseMoveState, StateValues } from './lib/state';
+
 export { computeState } from './lib/state';
 
 export type {
@@ -51,7 +49,13 @@ export type {
   FromEmployeeResult,
   FromEmployeeValues,
   IsOwnExpenseValues,
+  Domain,
+  DomainLeaf,
+  ExpenseManagerComputeResult,
+  ExpenseManagerComputeValues,
+  ExpenseManagerDomainValues,
 } from './lib/employee';
+
 export {
   computeEmployeeId,
   computeFromEmployeeId,
@@ -59,6 +63,9 @@ export {
   getDefaultResponsibleForApproval,
   getEmployeeIdsUnderUser,
   getExpenseManagerIds,
+  computeExpenseManager,
+  getExpenseManagerDomain,
+  getUserM2oToEmptyOnArchivedEmployees,
 } from './lib/employee';
 
 export type {
@@ -69,6 +76,7 @@ export type {
   ExpenseUserGroups,
   IsEditableValues,
 } from './lib/rights';
+
 export {
   computeCanApprove,
   computeCanEditAccount,
@@ -84,13 +92,19 @@ export type {
   FromProductValues,
   ProductTaxRef,
   TaxIdsValues,
+  StandardPriceExpenseResult,
+  StandardPriceExpenseValues,
+  StandardPriceUpdateWarningValues,
 } from './lib/product';
+
 export {
   computeAccountId,
   computeAnalyticDistribution,
   computeFromProduct,
   computeTaxIds,
   computeUomId,
+  computeExpenseValsFromStandardPrice,
+  getStandardPriceUpdateWarning,
 } from './lib/product';
 
 export type {
@@ -98,6 +112,7 @@ export type {
   JournalIdValues,
   SelectablePaymentMethodLineValues,
 } from './lib/payment';
+
 export {
   computeJournalId,
   computePaymentMethodLineId,
@@ -113,6 +128,7 @@ export type {
   SameReceiptValues,
   SplitExpenseCountValues,
 } from './lib/grouping';
+
 export {
   computeDuplicateExpenseIds,
   computeNbAttachment,
@@ -128,6 +144,7 @@ export type {
   JobPositionLimitLine,
   JobPositionLimitValues,
 } from './lib/job-limit';
+
 export {
   computeExpenseJobPositionLimitAmount,
   computeExpenseJobPositionLimitAmountCurrency,
@@ -142,6 +159,7 @@ export type {
   RequiredFieldsErrorCode,
   RequiredFieldsValues,
 } from './lib/checks';
+
 export { checkO2oPayment, checkRequiredFields } from './lib/checks';
 
 export type {
@@ -158,6 +176,7 @@ export type {
   ResetApprovalCheckValues,
   ResetApprovalErrorCode,
 } from './lib/approval';
+
 export {
   checkCanApprove,
   checkCanCreateMove,
@@ -180,6 +199,7 @@ export type {
   SubmitPlan,
   SubmitValues,
 } from './lib/actions';
+
 export { computePaymentPartnerBankId, planApprove, planRefuse, planSubmit } from './lib/actions';
 
 export type {
@@ -190,7 +210,64 @@ export type {
   ResetPlan,
   ResetValues,
 } from './lib/state-actions';
+
 export { planCapReimbursement, planReset } from './lib/state-actions';
 
 export type { SplitExpenseValues, SplitValuesInput } from './lib/split';
+
 export { getSplitValues } from './lib/split';
+
+export type {
+  MoveLineVals,
+  MoveLinesValsValues,
+  MoveVals,
+  ReceiptEmployeeGroup,
+  ReceiptExpenseVals,
+  ReceiptMoveVals,
+} from './lib/accounting-move';
+
+export {
+  getCompanyPaidMoveCreationContext,
+  getMoveLineName,
+  prepareMoveLinesVals,
+  prepareMoveVals,
+  prepareReceiptsVals,
+} from './lib/accounting-move';
+
+export type {
+  LinkedBillPaymentValues,
+  PaymentCommonValues,
+  PaymentMoveVals,
+  PaymentVals,
+  PaymentsVals,
+  PaymentsValsInput,
+  PlainPaymentsValues,
+  TaxMoveLineVals,
+} from './lib/accounting-payment';
+
+export { prepareLinkedBillPaymentVals, preparePaymentsVals } from './lib/accounting-payment';
+
+export type {
+  DebtTransferMoveVals,
+  LinkedBillPaidByEmployeeVals,
+  LinkedBillPaidByEmployeeValues,
+} from './lib/accounting-employee-payment';
+
+export { prepareLinkedBillPaidByEmployeePaymentVals } from './lib/accounting-employee-payment';
+
+export type {
+  CommercialPartnerIdResult,
+  CommercialPartnerIdValues,
+  NeededTermsLine,
+  NeededTermsResult,
+  NeededTermsValues,
+} from './lib/account-move';
+
+export {
+  checkExpenseIds,
+  computeBillPaidByEmployee,
+  computeCommercialPartnerId,
+  computeNeededTerms,
+  computeNbExpenses,
+  prepareProductBaseLineForTaxesComputation,
+} from './lib/account-move';

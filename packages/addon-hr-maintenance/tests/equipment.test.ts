@@ -66,7 +66,9 @@ describe('computeOwnerUserId (owner methods, :63-69)', () => {
   test('other takes the current user and no selection keeps the stored owner', () => {
     expect(computeOwnerUserId({ ...base, equipmentAssignTo: 'other' })).toBe(3n);
     expect(computeOwnerUserId({ ...base, equipmentAssignTo: null, ownerUserId: 5n })).toBe(5n);
-    expect(computeOwnerUserId({ ...base, equipmentAssignTo: null })).toBe(3n);
+    // A lambda is truthy, so Odoo assigns the empty owner unchanged and never
+    // reaches the current-user fallback (maintenance.py:172-180).
+    expect(computeOwnerUserId({ ...base, equipmentAssignTo: null })).toBeNull();
   });
 });
 

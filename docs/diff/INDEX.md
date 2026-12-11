@@ -83,8 +83,4 @@ This index points to the canonical, evidence-backed differences and current impl
 `docs/DIFF.md` remains as an anchor-preserving compatibility index for older links. Add current content to the focused files above, not to that compatibility page.
 | [Project miscellaneous](project-misc.md) | Milestone ordering, deadline status, task counts, completion, display name and search domain; recurrence period, next-occurrence predicate and checks; task type defaults, ordering, rating deadline, owner compute and personal-stage check; role color and user domain |
 | [HR holidays allocation](hr-holidays-allocation.md) | `hr.leave.allocation` duration, dates, employee/company/department propagation, negative and state checks; `hr.leave.accrual.plan` and `hr.leave.accrual.level` pure computes, accrual dates, boundaries, caps and carry-over |
-<<<<<<< HEAD
-=======
-| [HR work entry master data](hr-work-entry-master.md) | Work entry type code unicity and country checks, copy code, selectable flag; company default attendance type and allowed types; calendar reference hours and absence removal; attendance allowed types, display name and duration format, country check, work period; leave type defaults and copy; employee generate work entries entry point |
 | [HR skills individual skill mixin](hr-skills-mixin.md) | `hr.individual.skill.mixin` related computes (level progress, color, level count, certification), default skill type and level selection, display name, validity warning and certification onchange, `_order` comparator, date/skill-type/skill-level checks, overlap matching and message, expire planning and create dedupe/archive selection |
->>>>>>> 4bc489bc (feat(addon-hr-skills): individual skill mixin (#284))

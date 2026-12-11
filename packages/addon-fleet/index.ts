@@ -20,7 +20,6 @@ export {
 } from './lib/fleet-vehicle';
 
 export type {
-  OdometerEntry,
   OdometerLogWrite,
   OdometerVehicle,
   OdometerDriverValues,
@@ -30,7 +29,6 @@ export type {
 
 export {
   checkOdometerWrite,
-  computeOdometerValue,
   planOdometerWrites,
   compareOdometerOrder,
   computeOdometerDriverId,

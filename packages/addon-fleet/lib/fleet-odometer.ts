@@ -1,25 +1,18 @@
-// Pure ports of fleet.vehicle odometer behavior.
-// Source: odoo-old/addons/fleet/models/fleet_vehicle.py (pinned 67611077d3ee).
-// The search/create DML stays in the caller.
+// Pure ports of Odoo 20 fleet.vehicle.odometer behavior and the odometer
+// value read of fleet.vehicle.
+// Source: odoo-old/addons/fleet/models/fleet_vehicle_odometer.py (pinned
+// 67611077d3ee):
+//   _order                    :10
+//   _compute_driver_id        :19-23
+//   _compute_vehicle_log_name :25-33
+// Source: odoo-old/addons/fleet/models/fleet_vehicle.py (pinned 67611077d3ee):
+//   _get_odometer             :259-266
+//   _set_odometer             :268-276
+//   write                     :415-417
+// Recordsets, the ORM and the search/create DML stay in the caller.
 
-export interface OdometerEntry {
-  readonly value: number;
-}
-
-/**
- * `_get_odometer` (fleet_vehicle.py:259-266): the search is
- * `order='value desc', limit=1`, so the displayed value is the highest
- * odometer value, or zero when the vehicle has no odometer log.
- */
-export function computeOdometerValue(entries: ReadonlyArray<OdometerEntry>): number {
-  let value: number | null = null;
-  for (const entry of entries) {
-    if (value === null || entry.value > value) {
-      value = entry.value;
-    }
-  }
-  return value ?? 0;
-}
+import { type CalendarDate, compareCalendarDates, dateToPythonString } from './dates';
+import { compareNullsFirst, descending } from './ordering';
 
 export interface OdometerVehicle {
   readonly id: bigint;
@@ -66,20 +59,6 @@ export function checkOdometerWrite(currentOdometer: number, nextOdometer: number
   }
   return null;
 }
-
-// Pure port of Odoo 20 fleet.vehicle.odometer behavior and the odometer
-// value read of fleet.vehicle.
-// Source: odoo-old/addons/fleet/models/fleet_vehicle_odometer.py (pinned
-// 67611077d3ee):
-//   _order                    :10
-//   _compute_driver_id        :19-23
-//   _compute_vehicle_log_name :25-33
-// Source: odoo-old/addons/fleet/models/fleet_vehicle.py:
-//   _get_odometer             :259-266
-// Recordsets, the ORM and DML stay in the caller.
-
-import { type CalendarDate, compareCalendarDates, dateToPythonString } from './dates';
-import { compareNullsFirst, descending } from './ordering';
 
 // ---------------------------------------------------------------------------
 // _order = 'date desc' (:10)

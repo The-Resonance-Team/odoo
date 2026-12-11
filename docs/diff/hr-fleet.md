@@ -18,13 +18,14 @@ one root entry point, `packages/addon-hr-fleet/index.ts`, with `lib/`
 private. Tests import only that root file.
 
 The addon tier order is declared in `.dependency-cruiser.cjs`:
-`addon-hr-fleet` sits in tier 4, above `addon-hr` (tier 2). The ticket
-describes this package as importing `addon-fleet` as well, but no
-`addon-fleet` package exists on this branch (wave 18 base `68d56320`), so
-the package currently declares and imports only `@odoo/addon-hr`; the
-`addon-fleet` integration is **unknown/pending** until that package lands.
-The ports here take plain vehicle and employee values instead of addon types,
-so they do not depend on where the fleet package lands.
+`addon-hr-fleet` sits in tier 4, above `addon-hr` (tier 2) and `addon-fleet`
+(tier 3). The ticket describes this package as importing `addon-fleet` as
+well, but the code does not import it yet: `packages/addon-fleet` exists on
+this branch, while `addon-hr-fleet` currently declares and imports only
+`@odoo/addon-hr`. The `addon-fleet` integration is **deferred and tracked**,
+not a missing package. The ports here take plain vehicle and employee values
+instead of addon types, so they do not depend on where the fleet package
+lands.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee` (`addons/hr_fleet/models/` unless stated otherwise).
@@ -129,8 +130,9 @@ SQL search itself (the overlap predicate is evaluated with three-valued logic
 in the port), database collation, translation resolution, `message_post`
 behavior on an empty employee recordset (the port emits the driver message
 only when a driver employee exists), access rules, views, data files and DML.
-The `addon-fleet` package is absent on this branch, so how `addon-hr-fleet`
-will import its vehicle types is unknown.
+`packages/addon-fleet` exists (tier 3), but `addon-hr-fleet` does not import
+it yet; how the HR package will consume its vehicle types is deferred and
+tracked.
 
 Evidence: `odoo-old/addons/hr_fleet/models/{hr_employee,hr_employee_departure,
 fleet_vehicle,fleet_vehicle_assignation_log,fleet_vehicle_log_contract,

@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
   checkOdometerWrite,
-  computeOdometerValue,
   planOdometerWrites,
   compareOdometerOrder,
   computeOdometerDriverId,
@@ -11,17 +10,6 @@ import {
 
 // Odoo 20 source: odoo-old/addons/fleet/models/fleet_vehicle.py
 // (pinned 67611077d3ee).
-
-describe('computeOdometerValue (_get_odometer, :259-266)', () => {
-  test('the highest odometer value is shown', () => {
-    // The source searches order='value desc', limit=1.
-    expect(computeOdometerValue([{ value: 1200 }, { value: 3400 }, { value: 900 }])).toBe(3400);
-  });
-
-  test('a vehicle without logs shows zero', () => {
-    expect(computeOdometerValue([])).toBe(0);
-  });
-});
 
 describe('planOdometerWrites (_set_odometer, :268-276)', () => {
   test('one log per vehicle with a truthy odometer', () => {

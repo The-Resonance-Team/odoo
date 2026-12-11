@@ -58,7 +58,7 @@ The rest of `fleet_vehicle.py` belongs to the vehicle-core slice (#289).
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_get_odometer` | `259-266` | `selectLatestOdometerValue` | **Ported**: the `order='value desc', limit=1` search reads the highest value, 0 without a log. The search stays in the caller. No Odoo test; derived from the source. |
+| `_get_odometer` | `259-266` | `selectLatestOdometerValue` | **Ported**: the `order='value desc', limit=1` search reads the highest value (NaN included, as PostgreSQL orders it), 0 without a log. The search stays in the caller. No Odoo test; derived from the source. |
 | `_compute_contract_reminder` | `308-343` | `computeContractReminders` | **Ported**: the latest expiration of the non-closed contracts decides overdue and due soon per vehicle; done contracts warn no more but keep their state. The `_read_group` stays in the caller. Evidence: `tests/fleet-contract-reminder.test.ts`; Odoo cases `test_overdue.py:10-46`, `:48-78`, `:80-109`. |
 | `_search_contract_renewal_due_soon` | `349-361` | `matchesContractRenewalDueSoon` | **Ported** as the predicate of the domain body: expiration strictly between today and today + delay, state open or expired. The operator protocol and the search stay in the caller. Evidence: `test_overdue.py:10-46`. |
 | `_search_get_overdue_contract_reminder` | `363-381` | `matchesContractRenewalOverdue` | **Ported** as the predicate: an overdue contract (expired before today, open or expired) and no contract still running or coming (expiration today or later, open or futur). Evidence: `test_overdue.py` all three cases. |

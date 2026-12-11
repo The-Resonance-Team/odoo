@@ -34,13 +34,13 @@ mean the ORM wiring, access rules, views, crons or DML around it are ported.
 | `_compute_category`, `_compute_range_unit`, `_compute_vehicle_range`, `_compute_electric_assistance`, `_compute_co2_standard`, `_compute_co2`, `_compute_power`, `_compute_horsepower`, `_compute_fuel_type`, `_compute_transmission`, `_compute_doors`, `_compute_model_year`, `_compute_seats` | `188-238` | `computeModelFieldValues` | **Ported** through the shared loader; each compute loads one field. |
 | `_compute_vehicle_name` | `240-249` | `computeVehicleName` | **Ported**. |
 | `_compute_co2_emission_unit` | `251-257` | `computeCo2EmissionUnit` | **Ported**, shared with the model. |
-| `_get_odometer` | `259-266` | `computeOdometerValue` | **Ported** for the value; the ordered search is an input. |
+| `_get_odometer` | `259-266` | `selectLatestOdometerValue` | **Ported** for the value; the ordered search is an input. |
 | `_set_odometer` | `268-276` | `planOdometerWrites` | **Ported**; the create is DML. |
 | `_compute_count_all` | `278-306` | `computeCountAll` | **Ported** for the per-record mapping; the four `_read_group` results are inputs. |
-| `_compute_contract_reminder` | `308-343` | `computeContractReminder`, `selectLatestContractExpiration` | **Ported**; the `_read_group` rows and `hr_fleet.delay_alert_contract` are inputs. |
+| `_compute_contract_reminder` | `308-343` | `computeContractReminders` | **Ported**; the `_read_group` rows and `hr_fleet.delay_alert_contract` are inputs. |
 | `_get_analytic_name` | `345-347` | `computeAnalyticName` | **Ported**. |
 | `_search_contract_renewal_due_soon` | `349-361` | `matchesContractRenewalDueSoon` | **Ported** as a predicate; building the domain is the caller's. |
-| `_search_get_overdue_contract_reminder` | `363-381` | `matchesOverdueContractSearch` | **Ported** as a predicate. |
+| `_search_get_overdue_contract_reminder` | `363-381` | `matchesContractRenewalOverdue` | **Ported** as a predicate. |
 | `create` | `383-413` | `collectPlanToChangeTargets`, `selectPlanToChangeVehicleIds` | **Ported** for the plan-to-change decisions; the searches, writes and driver-history create are DML. |
 | `write` | `415-482` | `checkOdometerWrite`, `selectFutureDriverVehicleTypes`, `selectFutureDriverExistingVehicleIds`, `planDriverChangeCleanup`, `matchesDriverChangeCleanup` | **Ported** for the odometer and driver decisions; activity cleanup and log archiving are DML. |
 | `_get_driver_history_data` | `484-490` | `computeDriverHistoryData` | **Ported**. |
@@ -105,8 +105,8 @@ selection validation and storage are **out of scope**.
 ## Verified
 
 Evidence: `packages/addon-fleet/tests/` imports only `../index` and runs with
-`bun test` in the package (91 tests, 7 files, all passing on the pinned
-source). Each test names the Odoo method and line range it covers.
+`bun test` in the package, all passing on the pinned source. Each test
+names the Odoo method and line range it covers.
 
 - Vehicle name joins, including the `brand/name` strip and the
   "Unnamed Vehicle" fallback, and the license-plate default.
@@ -141,9 +141,9 @@ source). Each test names the Odoo method and line range it covers.
 - The SQL `UNIQUE` semantics beyond the pure comparator: collation, case
   sensitivity and how PostgreSQL stores a given Char value. The port assumes
   Odoo's False-to-NULL conversion and treats an empty string as a value.
-- `_read_group` ordering and tie behavior: `selectLatestContractExpiration`
-  keeps the first row on equal expiration dates, matching the strict `<` in
-  the source but not any SQL row order guarantee.
+- `_read_group` ordering and tie behavior: `computeContractReminders` keeps
+  the first row on equal expiration dates, matching the strict `<` in the
+  source but not any SQL row order guarantee.
 - Multi-record `action_accept_driver_change` (the source raises `ensure_one`)
   and multi-record context effects in `default_get`.
 - `_search_vehicle_count` operator semantics and the window actions.

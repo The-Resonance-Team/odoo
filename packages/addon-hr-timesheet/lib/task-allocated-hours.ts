@@ -30,6 +30,17 @@ const GROUPS_PATTERN = `(?:\\s(\\d+(?:\\.\\d+)?)[hH]|\\s([#@][^\\s]+)|(?:^|\\s)(
  */
 const ANCHORED_GATE = new RegExp(`^(?![#!@\\s])(?!\\d+(?:\\.\\d+)?[hH]).+?${GROUPS_PATTERN}$`);
 
+/**
+ * The match of ANCHORED_GATE with the allocated-hours capture (group 1). The
+ * group alternation may match zero times, so a name that matches only through
+ * `.+?` has no capture: Odoo then extracts nothing (project_task.py:829-846
+ * reads `match.group(n)` per extractor).
+ */
+function matchAllocatedGate(displayName: string): RegExpExecArray | null {
+  const match = ANCHORED_GATE.exec(displayName);
+  return match && match[1] !== undefined ? match : null;
+}
+
 export interface AllocatedHoursExtraction {
   /** The summed hour groups, or null when Odoo leaves the field unchanged. */
   readonly allocatedHours: number | null;
@@ -48,7 +59,7 @@ export function extractAllocatedHours(
   displayName: string,
   allowTimesheets: boolean,
 ): AllocatedHoursExtraction {
-  if (!allowTimesheets || !ANCHORED_GATE.test(displayName)) {
+  if (!allowTimesheets || !matchAllocatedGate(displayName)) {
     return { allocatedHours: null, displayName };
   }
   const pattern = new RegExp(ALLOCATED_HOURS_PATTERN, 'g');

@@ -140,3 +140,60 @@ export {
   planScheduledMessageEditForm,
   planScheduledMessagePost,
 } from './lib/mail-scheduled-message';
+
+export type {
+  NotificationUpdatePlan,
+  NotificationWriteValues,
+  ProviderErrorUpdate,
+  SmsNotificationStatus,
+  SmsWriteValues,
+} from './lib/sms-tracker';
+
+export {
+  getIgnoredNotificationStatuses,
+  planNotificationUpdate,
+  planProviderErrorUpdate,
+  planSmsStateUpdate as planSmsTrackerStateUpdate,
+  planSmsWriteFromState,
+  SMS_BOUNCE_DELIVERY_ERRORS,
+  SMS_DELIVERY_ERRORS,
+  SMS_STATE_TO_NOTIFICATION_STATUS,
+  smsStateToNotificationStatus,
+} from './lib/sms-tracker';
+
+export type { SmsApiProvider } from './lib/res-company';
+
+export { DEFAULT_SMS_API_PROVIDER, getSmsApiProvider } from './lib/res-company';
+
+export type {
+  SmsActionModel,
+  SmsActionRunInput,
+  SmsActionWarningInput,
+  SmsComposerContextDefaults,
+} from './lib/ir-actions-server';
+
+export {
+  generateSmsActionName,
+  getSmsActionWarnings,
+  isSmsAvailableModel,
+  planSmsActionRun,
+  shouldResetSmsTemplate,
+  smsNameDepends,
+  smsWarningDepends,
+} from './lib/ir-actions-server';
+
+export type {
+  MailThreadSmsCandidate,
+  MailThreadSmsDomain,
+  MailThreadSmsModel,
+} from './lib/ir-model';
+
+export { isMailThreadSms, planMailThreadSmsSearch, smsPotentialFields } from './lib/ir-model';
+
+export type { SmsAccountWizardAction, SmsAccountWizardModel } from './lib/iap-account';
+
+export {
+  buildRegistrationWizardAction,
+  buildSenderNameWizardAction,
+  extendAccountInfo,
+} from './lib/iap-account';

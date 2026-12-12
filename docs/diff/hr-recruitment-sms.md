@@ -37,7 +37,8 @@ The `ir.actions.act_window._for_xml_id('sms.sms_composer_action_form')` call
 (:10) is not ported: it reads the action record
 (`sms/wizard/sms_composer_views.xml:99-104`: name `Send SMS`,
 `res_model sms.composer`, `view_mode form`, `target new`) and `_get_action_dict`
-(`odoo/addons/base/models/ir_actions.py:206-226`) filters its readable fields.
+(`_for_xml_id` `odoo/addons/base/models/ir_actions.py:206-215`, then
+`_get_action_dict` `:217-226`) filters its readable fields.
 The port takes the resulting dict.
 
 ## Verified versus unknown

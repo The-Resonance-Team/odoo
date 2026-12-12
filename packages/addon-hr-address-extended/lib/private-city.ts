@@ -1,18 +1,19 @@
 // Pure port of the hr.version private-address helpers.
-// Sources: odoo-old/addons/hr_address_extended/models/hr_version.py
-// _compute_private_city_id :17-21 and _inverse_private_city_id :23-28, and
-// odoo-old/addons/hr_address_extended/models/hr_employee.py
-// _onchange_private_city_id :7-9, which delegates to the version inverse.
+// Source: odoo-old/addons/hr_address_extended/models/hr_version.py and
+// hr_employee.py (pinned 67611077d3ee)
+//   _compute_private_city_id  :17-21
+//   _inverse_private_city_id  :23-28
+//   _onchange_private_city_id :7-9 (delegates to the version inverse)
 // Plain values only: no ORM, recordsets or database.
 
-/** The `res.city` values the Odoo methods read, already resolved. */
-export interface CityRef {
-  readonly id: bigint;
-  readonly name: string;
-  readonly zipcode?: string | null;
-  /** `city.state_id`; Odoo's False is `null`. */
-  readonly stateId?: bigint | null;
-}
+import type { CityValue } from '@odoo/addon-base-address-extended';
+
+/**
+ * The `res.city` values the Odoo methods read, already resolved. It is the
+ * shared `CityValue` of addon-base-address-extended; `id` is kept because
+ * the type is shared, though these methods read only name, zip and state.
+ */
+export type CityRef = CityValue;
 
 /** The fields `_inverse_private_city_id` writes on the version. */
 export interface PrivateCityInversePlan {

@@ -11,7 +11,10 @@ inverse. This slice adds the pure behavior in
 import only that root file. The addon tier order is declared in
 `.dependency-cruiser.cjs`: `addon-hr-address-extended` sits in tier 2 next to
 `addon-hr`, whose `hr.version` it extends, and above
-`addon-base-address-extended`, whose `res.city` it reads.
+`addon-base-address-extended`, whose `res.city` values it reads as the
+shared `CityValue` type (the only declared workspace dependency). The port
+takes the other values as plain inputs, so `addon-hr` is represented by the
+tier order, not an import.
 
 The `hr_version.private_city_id` column already exists as a `pkg-db` sidecar
 (`packages/pkg-db/prisma/models/hr_address_extended/sidecars.prisma`); this
@@ -45,8 +48,9 @@ rules or DML around it are ported.
 
 **Verified** by `packages/addon-hr-address-extended/tests/` (9 tests in one
 file): the compute keeps a same-state city, clears a different-state city,
-keeps the city without a version state, clears a stateless city against a set
-state, and stays empty without a city; the inverse plans state, name and zip
+keeps the city without a version state, keeps a stateless city when the
+version has no state, clears a stateless city against a set state, and stays
+empty without a city; the inverse plans state, name and zip
 for the city used by `test_onchange_private_city_id_fills_state_new_employee`
 (`test_hr_version.py:25-32`),
 `test_onchange_private_city_id_fills_state_existing_employee` (`35-44`) and

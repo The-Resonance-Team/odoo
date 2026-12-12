@@ -13,6 +13,11 @@
 import { roundHalfEven } from './text';
 import type { AccessMode, QuestionsLayout, ScoringType } from './types';
 
+/**
+ * `_check_scoring_after_page_availability` (survey_survey.py:449-455):
+ * going back is incompatible with after-page scoring. Returns the
+ * ValidationError message, or null.
+ */
 export function checkScoringAfterPageAvailability(values: {
   readonly scoringType: ScoringType | null;
   readonly usersCanGoBack: boolean;

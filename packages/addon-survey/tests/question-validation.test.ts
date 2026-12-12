@@ -1,11 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  areValidAnswers,
-  emailNormalize,
-  validateQuestion,
-  type QuestionValidationValues,
-} from '../index';
+import { emailNormalize } from '../email';
+import { areValidAnswers, validateQuestion, type QuestionValidationValues } from '../index';
 
 // Odoo 20 source: odoo-old/addons/survey/models/survey_question.py (pinned
 // 67611077d3ee)
@@ -277,7 +273,7 @@ describe('areValidAnswers (_are_valid_answers, :582-588)', () => {
 describe('emailNormalize', () => {
   test('one address is normalized and the domain lowercased', () => {
     expect(emailNormalize('email@example.com')).toBe('email@example.com');
-    expect(emailNormalize('Name <NaMe@DoMaIn.CoM>')).toBe('NaMe@domain.com');
+    expect(emailNormalize('Name <NaMe@DoMaIn.CoM>')).toBe('name@domain.com');
     expect(emailNormalize('not an email')).toBeNull();
     expect(emailNormalize('a@b.com, c@d.com')).toBeNull();
   });

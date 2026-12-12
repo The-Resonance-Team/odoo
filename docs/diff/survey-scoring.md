@@ -8,14 +8,16 @@ an older Odoo layout. In the pinned Odoo 20 checkout the same behavior lives in
 `survey_user_input.py` (`survey.user_input`, `survey.user_input.line`),
 `survey_question.py` (`survey.question`, `survey.question.answer`) and
 `survey_survey.py` (`survey.survey`). This slice ports the pure answer and
-scoring functions of those files into `packages/addon-survey`, with one root
-entry point, `packages/addon-survey/index.ts`, and `lib/` private. Tests
-import only the root entry.
+scoring functions of those files into `packages/addon-survey`, with `lib/`
+private and six entry points at the package root: `index.ts`,
+`statistics.ts`, `flow.ts`, `invite.ts`, `email.ts` and `mail.ts`. Tests
+import only those entry points.
 
 The addon tier order is declared in `.dependency-cruiser.cjs`:
 `addon-survey` sits in tier 3, above `addon-mail` (tier 2), matching the
-`survey` manifest dependency on `mail`. No pure function in this slice needs a
-mail helper, so the package does not import `@odoo/addon-mail` yet.
+`survey` manifest dependency on `mail`. The package imports only the `Domain`
+type from `@odoo/addon-mail` (`lib/user-input-answer.ts`); no pure function
+in this slice needs a mail helper at runtime.
 
 Out of scope: views, assets, the frontend, controllers, the portal and
 ORM/DML, and the answer input flow (saving lines, conditional questions,
@@ -52,7 +54,7 @@ caller loops, injects the current datetime and decides whether to raise.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_compute_is_scored_question` | `survey_question.py:384-404` | `computeIsScoredQuestion` | **Ported**: a missing value or no-scoring survey is false; date/datetime need their correct answer, numerical a non-zero one; choice questions are scored when any suggested answer is correct; other types are false. No direct Odoo test. |
+| `_compute_is_scored_question` | `survey_question.py:385-406` | `computeIsScoredQuestion` | **Ported**: a missing value or no-scoring survey is false; date/datetime need their correct answer, numerical a non-zero one; choice questions are scored when any suggested answer is correct; other types are false. No direct Odoo test. |
 | `survey.question.answer._get_answer_matching_domain` | `survey_question.py:936-942` | `getSuggestedAnswerMatchingDomain` | **Ported**: the matrix domain carries the row, choice questions the suggested answer, other types are empty. Evidence: the matrix and choice filters of `tests/test_survey_results.py:54-108`. |
 | `_prepare_statistics`, `_get_stats_data`, `validate_question` | `survey_question.py:456-631` (validation), `:632-822` (statistics helpers) | — | **Out of scope**: answer validation and statistics tables/graphs (JSON, translations, chart data). The per-input correctness totals are in `prepareUserInputStatistics`. |
 
@@ -60,7 +62,7 @@ caller loops, injects the current datetime and decides whether to raise.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_compute_scoring_max_obtainable` | `survey_survey.py:219-230` | `computeScoringMaxObtainable` | **Ported**: a question counts for its own score when non-zero, else for its positive suggested answers. No direct Odoo test. |
+| `_compute_scoring_max_obtainable` | `survey_survey.py:224-230` | `computeScoringMaxObtainable` | **Ported**: a question counts for its own score when non-zero, else for its positive suggested answers. No direct Odoo test. |
 | `_compute_session_show_leaderboard` | `survey_survey.py:352-356` | `computeSessionShowLeaderboard` | **Ported**: a scoring survey with any nickname question. `tests/test_survey.py:823-874` renders the leaderboard but does not assert this compute. |
 | `_compute_certification` | `survey_survey.py:363-367` | `computeCertification` | **Ported**: no scoring clears the certification flag. No direct Odoo test. |
 | `_compute_scoring_type` | `survey_survey.py:377-383` | `computeScoringType` | **Ported**: a certification with no scoring becomes scoring without answers, an unset type becomes no scoring. No direct Odoo test. |

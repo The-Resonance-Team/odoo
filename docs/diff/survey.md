@@ -47,7 +47,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_compute_scoring_values` | `67-87` | `computeScoringValues` (`lib/user-input-scoring.ts`, `index.ts`) | **Ported**: the obtainable score per question type, the answered total, the percentage rounded like Python. Evidence: `tests/user-input-scoring.test.ts`; `test_partial_scores_simple_choice` (test_survey.py:312-350). |
+| `_compute_scoring_values` | `67-87` | `computeUserInputScoringValues` (`lib/user-input-scoring.ts`, `index.ts`) | **Ported**: the obtainable score per question type, the answered total, the percentage rounded like Python. Evidence: `tests/user-input-scoring.test.ts`; `test_partial_scores_simple_choice` (test_survey.py:312-350). |
 | `_compute_scoring_success` | `89-92` | `computeScoringSuccess` | **Ported**: the percentage reaches `scoring_success_min`. |
 | `_compute_survey_time_limit_reached` | `94-107` | `computeSurveyTimeLimitReached` (`lib/user-input-time.ts`) | **Ported** for the start plus the minute limit, never for a session answer. `now` is an input. Evidence: `tests/user-input-time.test.ts`; the time-limited survey of `test_survey_time_limits_results` (test_survey.py:1002-1070). |
 | `_compute_question_time_limit_reached` | `109-124` | `computeQuestionTimeLimitReached` | **Ported** for the session question start plus the second limit. Evidence: same test; the boundary is derived from the source. |
@@ -82,8 +82,8 @@ calendar date is a `'YYYY-MM-DD'` string.
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `_compute_display_name` | `756-783` | `computeLineDisplayName` (`lib/user-input-display.ts`, `index.ts`) | **Ported** for every answer type, the shortened text box, the user-timezone datetime and the 'Skipped' fallback. The translation is the caller's. Evidence: `tests/user-input-display.test.ts`; `test_answer_display_name` (test_survey.py:91-135). |
-| `_compute_answer_score` | `786-845` | `computeAnswerScore` (`lib/user-input-answer.ts`) | **Ported** for the suggestion and date/datetime/numerical branches and the session speed rating. Evidence: `tests/user-input-answer.test.ts`; `test_survey_time_limits_results` (test_survey.py:1002-1070), `test_survey_session_leaderboard` (:823-873). |
-| `_check_answer_type_skipped` | `847-867` | `checkAnswerTypeSkipped` | **Ported** as the first failing message (null when valid): skipped XOR answered, zero numerical/scale allowed, value required. Evidence: `tests/user-input-answer.test.ts`. |
+| `_compute_answer_score` | `786-845` | `computeUserInputAnswerScore` (`lib/user-input-answer.ts`) | **Ported** for the suggestion and date/datetime/numerical branches and the session speed rating. Evidence: `tests/user-input-answer.test.ts`; `test_survey_time_limits_results` (test_survey.py:1002-1070), `test_survey_session_leaderboard` (:823-873). |
+| `_check_answer_type_skipped` | `847-867` | `checkUserInputAnswerTypeSkipped` | **Ported** as the first failing message (null when valid): skipped XOR answered, zero numerical/scale allowed, value required. Evidence: `tests/user-input-answer.test.ts`. |
 | `_get_answer_matching_domain` | `869-891` | `computeAnswerMatchingDomain` | **Ported** for the simple value operators and the suggested answer delegation (`survey_question.py:936-942`). Evidence: `tests/user-input-answer.test.ts`. |
 | `_get_answer_value` | `892-907` | `computeAnswerValue` | **Ported**: the typed value per answer type. Evidence: same file. |
 
@@ -108,7 +108,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 | `_get_done_partners_emails` | `207-227` | `planDonePartnersEmails` | **Ported**: the invited partners and emails with the most recent answer for each. Evidence: `tests/invite-mail.test.ts` (derived). |
 | `_get_answers_values` | `229-232` | part of `planPrepareAnswers` | **Ported**: `{ deadline }`. |
 | `_send_mail` | `234-267` | `computeMailComputeLang`, `planMailValues` | **Ported** for the language flag, the sender resolution and error, and the mail.mail values (attachments, author, body, recipient ids or email_to, subject, scheduled date, layout xmlid). The field rendering, the layout encapsulation and the create are the caller's. Evidence: `tests/invite-mail.test.ts`; `test_survey_invite_email_from` (test_survey_invite.py:200-217). |
-| `action_invite` | `269-291` | `planInviteRecipients` (`invite.ts`) | **Ported** for the recipient merge and the no-recipient error given the resolved partners; the partner search and the sends are the caller's. Evidence: `test_survey_invite_public`, `test_survey_invite_token` (:240-258). |
+| `action_invite` | `269-298` | `planInviteRecipients` (`invite.ts`) | **Ported** for the recipient merge and the no-recipient error given the resolved partners; the partner search and the sends are the caller's. Evidence: `test_survey_invite_public`, `test_survey_invite_token` (:240-258). |
 
 ### `survey_mail.py` and `survey_mail_registration.py`
 
@@ -128,7 +128,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 | `formataddr` | `:1048-1090` | `formatAddress` | **Ported** for the quoted/escaped ASCII name and bare address; IDNA domain encoding and RFC 2047 base64 names are not. |
 | `textwrap.shorten` | CPython `Lib/textwrap.py` | `shorten` (`lib/textwrap.ts`) | **Ported** for the max_lines=1 path, mirrored from `packages/addon-mail/lib/textwrap.ts`. |
 | `float_is_zero` | `odoo/tools/float_utils.py:170-197` | `floatIsZero` (`lib/round.ts`) | **Ported** with half-up rounding instead of Odoo's float_round epsilon handling. |
-| Python `round` | CPython float rounding | `pythonRound` | **Ported** as half-even on the decimal expansion read from `toFixed(20)`. |
+| Python `round` | CPython float rounding | `pythonRound` (`lib/python-round.ts`) | **Ported** as half-even on the exact IEEE 754 binary value (bigint mantissa/exponent decomposition); NaN and infinity raise like CPython. |
 | `relativedelta(minutes=…, seconds=…)` | dateutil | `addMinutes`, `addSeconds` (`lib/dates.ts`) | **Ported**: exact spans. |
 | `fields.Datetime.context_timestamp` | `odoo/fields.py` | `contextTimestamp` | **Ported** through `Intl`. |
 
@@ -148,9 +148,8 @@ calendar date is a `'YYYY-MM-DD'` string.
 - `survey_mail_registration.py`: its model and behavior are not established.
 - The email parser's non-ASCII cases: IDNA domains and RFC 2047 encoded names
   are not implemented, and address groups are not parsed.
-- `pythonRound` on values whose decimal expansion ties after the 20th digit,
-  and `floatIsZero` exactly at the rounding boundary: both are approximations
-  of the Python/odoo helpers, documented in their source comments.
+- `floatIsZero` exactly at the rounding boundary: it is an approximation of
+  Odoo's `float_round` epsilon handling, documented in its source comment.
 - `pythonFloatString` for very large or exponent-form floats: Python's repr
   switches to an exponent where JS does not.
 - A simple choice input with several answer lines: Odoo reads fields on the

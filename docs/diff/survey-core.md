@@ -5,9 +5,10 @@
 Odoo 20 `survey` is a large addon: surveys, questions and pages, suggested
 answers, user inputs and answer lines, scoring, sessions, certification
 badges, the portal controllers and the website frontend. This slice adds the
-pure behavior of the survey core models in `packages/addon-survey`: one root
-entry point, `packages/addon-survey/index.ts`, with `lib/` private. Tests
-import only that root file.
+pure behavior of the survey core models in `packages/addon-survey`, with
+`lib/` private and six entry points at the package root: `index.ts`,
+`statistics.ts`, `flow.ts`, `invite.ts`, `email.ts` and `mail.ts`. Tests
+import only those entry points.
 
 Odoo 20 has no `survey_stage.py` and no `survey_question_answer.py`: the
 `survey.stage` model does not exist in this version and the
@@ -152,7 +153,7 @@ The answer sequence default is exported as `ANSWER_DEFAULTS` (`survey_question.p
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-survey/tests/` (139 tests across 12 files):
+**Verified** by `packages/addon-survey/tests/` (316 tests across 27 files):
 the survey and question field defaults; the access token and default_get
 helpers; the background image URLs; the scoring maximum; signup scope; the
 survey statistic folding and answer duration; page/question splitting;

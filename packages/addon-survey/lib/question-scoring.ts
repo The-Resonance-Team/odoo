@@ -14,31 +14,6 @@ export interface ScoredQuestionInput {
   readonly suggestedAnswerIsCorrect: readonly boolean[];
 }
 
-/**
- * `_compute_is_scored_question` (survey_question.py:384-404): a missing
- * value or a no-scoring survey is not scored; date, datetime and a non-zero
- * numerical answer are scored from their correct answer; choice questions
- * are scored when any suggested answer is correct; other types are not.
- */
-export function computeIsScoredQuestion(input: ScoredQuestionInput): boolean {
-  if (input.isScoredQuestion === null || input.scoringType === 'no_scoring') {
-    return false;
-  }
-  if (input.questionType === 'date') {
-    return input.answerDate !== null && input.answerDate !== '';
-  }
-  if (input.questionType === 'datetime') {
-    return input.answerDatetime !== null && input.answerDatetime !== '';
-  }
-  if (input.questionType === 'numerical_box') {
-    return input.answerNumericalBox !== null && input.answerNumericalBox !== 0;
-  }
-  if (input.questionType === 'simple_choice' || input.questionType === 'multiple_choice') {
-    return input.suggestedAnswerIsCorrect.some(Boolean);
-  }
-  return false;
-}
-
 /** A domain leaf is Odoo's `(field, operator, value)` tuple. */
 export type DomainLeaf = readonly [field: string, operator: string, value: unknown];
 

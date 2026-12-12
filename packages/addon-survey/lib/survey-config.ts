@@ -106,12 +106,6 @@ export function onchangeSurveyType(surveyType: SurveyType): SurveyTypeOnchangeVa
   }
 }
 
-/**
- * `_check_scoring_after_page_availability` (survey_survey.py:449-455):
- * going back is incompatible with after-page scoring. Returns the
- * ValidationError message, or null.
- */
-
 export interface RestrictUserIdsValues {
   readonly restrictUserIds: readonly number[];
   readonly userId: number | null;

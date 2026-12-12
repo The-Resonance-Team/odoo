@@ -1,21 +1,16 @@
 // Pure ports of survey.user_input scoring and attempt computes.
 // Source: odoo-old/addons/survey/models/survey_user_input.py (pinned
 // 67611077d3ee)
-//   _compute_scoring_values :67-87
-//   _compute_scoring_success :89-92
+//   _compute_scoring_values :67-87   (the canonical port is in lib/scoring.ts)
 //   _compute_attempts_info  :125-167
 // The writes and the SQL query of the attempts count stay in the caller: the
 // rows and their aggregate are inputs here.
 
-import { pythonRound } from './round';
-
-export interface ScoringQuestion {
-  readonly questionType: string;
-  readonly isScoredQuestion: boolean;
-  readonly answerScore: number;
-  /** survey.question.answer.answer_score of every suggested answer. */
-  readonly suggestedAnswerScores: readonly number[];
-}
+import {
+  type ScoringQuestion,
+  type ScoringValues,
+  computeScoringValues as computeSurveyScoringValues,
+} from './scoring';
 
 export interface UserInputScoringValuesInput {
   /** survey.user_input.predefined_question_ids, in recordset order. */
@@ -24,54 +19,16 @@ export interface UserInputScoringValuesInput {
   readonly lineAnswerScores: readonly number[];
 }
 
-export interface ScoringValues {
-  readonly scoringPercentage: number;
-  readonly scoringTotal: number;
-}
-
 /**
- * _compute_scoring_values (:67-87): the maximum obtainable score from the
- * predefined questions (best positive answer for a single choice, all positive
- * ones for a multi choice, the question score otherwise), and the answered
- * score as a rounded percentage. Rounding is Python's half-even.
+ * _compute_scoring_values (:67-87) with the line-shaped input of this slice:
+ * delegates to the canonical port in lib/scoring.ts, which uses exact Python
+ * half-even rounding.
  */
 export function computeScoringValues(input: UserInputScoringValuesInput): ScoringValues {
-  let totalPossibleScore = 0;
-  for (const question of input.predefinedQuestions) {
-    if (question.questionType === 'simple_choice') {
-      totalPossibleScore += Math.max(
-        0,
-        ...question.suggestedAnswerScores.filter((score) => score > 0),
-      );
-    } else if (question.questionType === 'multiple_choice') {
-      totalPossibleScore += question.suggestedAnswerScores
-        .filter((score) => score > 0)
-        .reduce((sum, score) => sum + score, 0);
-    } else if (question.isScoredQuestion) {
-      totalPossibleScore += question.answerScore;
-    }
-  }
-
-  if (totalPossibleScore === 0) {
-    return { scoringPercentage: 0, scoringTotal: 0 };
-  }
-  const scoreTotal = input.lineAnswerScores.reduce((sum, score) => sum + score, 0);
-  const scorePercentage = (scoreTotal / totalPossibleScore) * 100;
-  return {
-    scoringPercentage: scorePercentage > 0 ? pythonRound(scorePercentage, 2) : 0,
-    scoringTotal: scoreTotal,
-  };
-}
-
-export interface ScoringSuccessInput {
-  readonly scoringPercentage: number;
-  /** survey.survey.scoring_success_min. */
-  readonly scoringSuccessMin: number;
-}
-
-/** _compute_scoring_success (:89-92): the required score is reached. */
-export function computeScoringSuccess(input: ScoringSuccessInput): boolean {
-  return input.scoringPercentage >= input.scoringSuccessMin;
+  return computeSurveyScoringValues({
+    predefinedQuestions: input.predefinedQuestions,
+    lineScores: input.lineAnswerScores,
+  });
 }
 
 export interface AttemptRow {

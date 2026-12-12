@@ -11,14 +11,8 @@
 // Odoo returns {question.id: error}; one question at a time here, so the port
 // returns the error message (or null) and the caller keys it by question id.
 
-import {
-  asAnswerList,
-  emailNormalize,
-  parseDate,
-  parseDatetime,
-  toFloat,
-  toInt,
-} from './question-answer-values';
+import { emailNormalize } from './email';
+import { asAnswerList, parseDate, parseDatetime, toFloat, toInt } from './question-answer-values';
 import type { QuestionType } from './types';
 
 export type QuestionAnswerInput =

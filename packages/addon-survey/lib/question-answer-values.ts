@@ -1,27 +1,8 @@
 // Low-level value parsing for survey.question validation.
 // Source: odoo-old/addons/survey/models/survey_question.py (pinned 67611077d3ee)
 // Used by validate_question (:456-490) and its _validate_* helpers
-// (:492-588). The Odoo helpers come from odoo.tools (email_normalize) and the
-// ORM fields (float, int, Date/Datetime.from_string).
-
-export function emailNormalize(text: string): string | null {
-  const trimmed = text.trim();
-  const angle = /<([^<>]*)>\s*$/.exec(trimmed);
-  const candidate = (angle ? angle[1] : trimmed).trim();
-  if (/[,;]/.test(candidate)) {
-    return null;
-  }
-  const match = /^([^\s@<>]+)@([^\s@<>]+)$/.exec(candidate);
-  if (!match) {
-    return null;
-  }
-  const local = match[1];
-  const domain = match[2].toLowerCase();
-  if (!domain.includes('.') && !/^[a-z0-9-]+$/i.test(domain)) {
-    return null;
-  }
-  return `${local}@${domain}`;
-}
+// (:492-588) for the ORM field casts (float, int, Date/Datetime.from_string);
+// the email check uses lib/email.ts.
 
 /** Python float() for the values an answer field receives; null on error. */
 export function toFloat(value: unknown): number | null {

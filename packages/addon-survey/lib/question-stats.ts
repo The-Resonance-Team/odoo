@@ -40,33 +40,6 @@ export interface MatrixRow {
   readonly value: string;
 }
 
-export interface StatsTableAnswer {
-  readonly value: string;
-  readonly suggestedAnswer: number | null;
-  readonly count: number;
-  readonly countText: string;
-}
-
-export interface StatsGraphAnswer {
-  readonly text: string;
-  readonly count: number;
-}
-
-export interface StatsMatrixColumn {
-  readonly suggestedAnswer: number;
-  readonly count: number;
-}
-
-export interface StatsMatrixRow {
-  readonly row: number;
-  readonly columns: readonly StatsMatrixColumn[];
-}
-
-export interface StatsMatrixGraph {
-  readonly key: string;
-  readonly values: readonly { readonly text: string; readonly count: number }[];
-}
-
 export interface StatsData {
   readonly tableData: readonly unknown[];
   readonly graphData: readonly unknown[];
@@ -165,14 +138,14 @@ export function getStatsGraphDataMatrix(values: StatsDataValues): StatsData {
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
   }
-  const tableData: StatsMatrixRow[] = values.matrixRows.map((row) => ({
+  const tableData = values.matrixRows.map((row) => ({
     row: row.id,
     columns: values.suggestedAnswers.map((answer) => ({
       suggestedAnswer: answer.id,
       count: counts.get(`${row.id}:${answer.id}`) ?? 0,
     })),
   }));
-  const graphData: StatsMatrixGraph[] = values.suggestedAnswers.map((answer) => ({
+  const graphData = values.suggestedAnswers.map((answer) => ({
     key: answer.value,
     values: values.matrixRows.map((row) => ({
       text: row.value,
@@ -186,10 +159,7 @@ export function getStatsGraphDataMatrix(values: StatsDataValues): StatsData {
  * `_get_stats_data_scale` (survey_question.py:748-769): one entry per scale
  * value from min to max, skipped lines ignored.
  */
-export function getStatsDataScale(values: StatsDataValues): {
-  tableData: StatsTableAnswer[];
-  graphData: StatsGraphAnswer[];
-} {
+export function getStatsDataScale(values: StatsDataValues) {
   const scaleValues: number[] = [];
   for (let value = values.scaleMin; value <= values.scaleMax; value += 1) {
     scaleValues.push(value);

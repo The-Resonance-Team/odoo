@@ -39,11 +39,6 @@ export interface AnswerScoreInput {
   readonly speedRating?: SpeedRatingInput | null;
 }
 
-export interface AnswerScoreValues {
-  readonly answerIsCorrect: boolean;
-  readonly answerScore: number;
-}
-
 function sameValue(left: number | Date | null, right: number | Date | null): boolean {
   if (left instanceof Date && right instanceof Date) {
     return left.getTime() === right.getTime();
@@ -57,7 +52,10 @@ function sameValue(left: number | Date | null, right: number | Date | null): boo
  * score when late or not on the current question, a linear decrease between
  * 2 seconds and the limit otherwise).
  */
-export function computeAnswerScore(input: AnswerScoreInput): AnswerScoreValues {
+export function computeAnswerScore(input: AnswerScoreInput): {
+  readonly answerIsCorrect: boolean;
+  readonly answerScore: number;
+} {
   let answerIsCorrect = false;
   let answerScore = 0;
   if (input.answerType) {

@@ -24,7 +24,7 @@ import {
 //   _prepare_answers              :191-205
 //   _get_done_partners_emails     :207-227
 //   _send_mail                    :234-267
-//   action_invite                 :269-291
+//   action_invite                 :269-298
 // Odoo cases: odoo-old/addons/survey/tests/test_survey_invite.py
 //   test_survey_invite            :111-145
 //   test_survey_invite_authentication_nosignup :147-172
@@ -199,7 +199,7 @@ describe('checkPartnerIdsOnchange (_onchange_partner_ids, :142-154)', () => {
   });
 });
 
-describe('planInviteRecipients (action_invite, :269-291)', () => {
+describe('planInviteRecipients (action_invite, :269-298)', () => {
   test('no recipient is an error', () => {
     expect(planInviteRecipients({ partnerIds: [], candidates: [] })).toEqual({
       partnerIds: [],

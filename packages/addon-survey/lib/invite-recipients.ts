@@ -8,7 +8,7 @@
 //   _compute_existing_text       :96-112
 //   _onchange_emails             :124-140
 //   _onchange_partner_ids        :142-154
-//   action_invite                :269-291
+//   action_invite                :269-298
 // The searches, creates and writes stay in the caller.
 
 import { emailSplitAndFormat, splitEmailList } from './email';
@@ -203,7 +203,7 @@ export interface InviteRecipientsPlan {
 }
 
 /**
- * action_invite (:275-289): emails resolved to partners join the selected
+ * action_invite (:269-298): emails resolved to partners join the selected
  * ones, the others are kept formatted; no recipient is an error.
  */
 export function planInviteRecipients(input: InviteRecipientsInput): InviteRecipientsPlan {

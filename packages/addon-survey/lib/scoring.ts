@@ -76,56 +76,6 @@ export function computeScoringSuccess(input: ScoringSuccessInput): boolean {
   return input.scoringPercentage >= input.scoringSuccessMin;
 }
 
-export interface MaxObtainableQuestion {
-  readonly answerScore: number;
-  readonly suggestedAnswerScores: readonly number[];
-}
-
-/**
- * `_compute_scoring_max_obtainable` (survey_survey.py:219-230): a question
- * counts for its own score when set, else for the positive suggested answers.
- * Python's `or` treats only 0.0 as false here.
- */
-export function computeScoringMaxObtainable(questions: readonly MaxObtainableQuestion[]): number {
-  return questions.reduce(
-    (total, question) =>
-      total +
-      (question.answerScore !== 0
-        ? question.answerScore
-        : positiveSum(question.suggestedAnswerScores)),
-    0,
-  );
-}
-
-export interface ScoringTypeInput {
-  readonly certification: boolean;
-  readonly scoringType: ScoringType | null;
-}
-
-/**
- * `_compute_scoring_type` (survey_survey.py:377-383): a certification is
- * scored without answers, an unset scoring type is no scoring.
- */
-export function computeScoringType(input: ScoringTypeInput): ScoringType {
-  if (input.certification && (input.scoringType === null || input.scoringType === 'no_scoring')) {
-    return 'scoring_without_answers';
-  }
-  if (input.scoringType === null) {
-    return 'no_scoring';
-  }
-  return input.scoringType;
-}
-
-export interface CertificationInput {
-  readonly certification: boolean;
-  readonly scoringType: ScoringType;
-}
-
-/** `_compute_certification` (survey_survey.py:363-367): no scoring clears it. */
-export function computeCertification(input: CertificationInput): boolean {
-  return input.certification && input.scoringType !== 'no_scoring';
-}
-
 export interface SessionShowLeaderboardInput {
   readonly scoringType: ScoringType;
   readonly saveAsNicknameFlags: readonly boolean[];

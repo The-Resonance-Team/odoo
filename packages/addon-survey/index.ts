@@ -75,7 +75,7 @@ export type { NextPageOrQuestionValues } from './lib/survey-navigation';
 export { isFirstPageOrQuestion, isLastPageOrQuestion } from './lib/survey-navigation';
 export type { FirstPageOrQuestionValues, LastPageOrQuestionValues } from './lib/survey-navigation';
 export { getConditionalMaps } from './lib/survey-navigation';
-export type { ConditionalMaps } from './lib/survey-navigation';
+export type { ConditionalMaps as SurveyConditionalMaps } from './lib/survey-navigation';
 
 // survey.survey randomized question selection (survey-predefined.ts).
 export { prepareUserInputPredefinedQuestions } from './lib/survey-predefined';
@@ -134,7 +134,6 @@ export {
   validateScale,
 } from './lib/question-validation';
 export type { QuestionAnswerInput, QuestionValidationValues } from './lib/question-validation';
-export { emailNormalize } from './lib/question-answer-values';
 
 // survey.question.answer display and domain helpers (question-answer.ts).
 export {
@@ -212,14 +211,11 @@ export type {
 export { getSuggestedAnswerMatchingDomain } from './lib/question-scoring';
 
 export type {
-  CertificationInput,
   GlobalSuccessInput,
   GlobalSuccessStatistics,
-  MaxObtainableQuestion,
   ScoringAfterPageSurvey,
   ScoringQuestion,
   ScoringSuccessInput,
-  ScoringTypeInput,
   ScoringValues,
   ScoringValuesInput,
   SessionShowLeaderboardInput,
@@ -237,12 +233,12 @@ export { computeSessionShowLeaderboard as computeSessionShowLeaderboardFromFlags
 
 export type {
   MultipleChoiceAnswerResultInput,
-  SectionCounts,
+  SectionCounts as UserInputSectionCounts,
   SimpleChoiceAnswerResultInput,
   StatisticsAnswerLine,
   StatisticsQuestion,
   StatisticsSuggestedAnswer,
-  StatisticsTotal,
+  StatisticsTotal as UserInputStatisticsTotal,
   UserInputStatistics,
   UserInputStatisticsInput,
 } from './lib/user-input-statistics';

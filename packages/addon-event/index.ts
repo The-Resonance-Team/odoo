@@ -1,8 +1,3 @@
-// Public entry point: pure ports of Odoo 20 event core behavior.
-// Implementation lives in lib/ and is private (packages/README.md). ORM
-// wiring, views, assets, controllers, the portal and DML are not ported;
-// docs/diff/event-core.md maps every method to ported, gap or out of scope.
-
 export type {
   DateRangeValues,
   DateTzValues,
@@ -12,6 +7,7 @@ export type {
   OngoingValues,
   OneDayValues,
 } from './lib/event-event-dates';
+
 export {
   computeDateTz,
   computeIsFinished,
@@ -32,6 +28,7 @@ export type {
   SeatsValues,
   TicketSaleDates,
 } from './lib/event-event-seats';
+
 export {
   computeRegistrationsStarted,
   computeSeats,
@@ -51,6 +48,7 @@ export type {
   TicketVerification,
   VerifySeatsInput,
 } from './lib/event-seats-availability';
+
 export {
   getSeatsAvailability,
   SeatsAvailabilityError,
@@ -64,6 +62,7 @@ export type {
   TicketOpenValues,
   TicketSoldOutValues,
 } from './lib/event-registrations';
+
 export { computeRegistrationsOpen, computeRegistrationsSoldOut } from './lib/event-registrations';
 
 export type {
@@ -74,6 +73,7 @@ export type {
   TagIdsValues,
   TicketInstructionsValues,
 } from './lib/event-event-config';
+
 export {
   computeDisplayName,
   computeEventShareUrl,
@@ -90,6 +90,7 @@ export type {
   SlotDates,
   SlotsDatesInput,
 } from './lib/event-event-checks';
+
 export {
   checkClosingDate,
   checkEventUrl,
@@ -102,17 +103,21 @@ export type {
   EventMailTypeValues,
   EventTypeSeatsMaxInput,
 } from './lib/event-type';
+
 export { computeEventTypeSeatsMax, defaultEventMailTypeIds } from './lib/event-type';
 
 export type { EventStageDefaults } from './lib/event-stage';
+
 export { EVENT_STAGE_DEFAULTS } from './lib/event-stage';
 
 export { defaultTagCategorySequence, defaultTagColor } from './lib/event-tag';
 
 export type { DigestKpiSettings } from './lib/digest';
+
 export { getKpiCustomSettings } from './lib/digest';
 
 export type { GoogleMapSignedImgInput, MapLocation, StaticMapUrlInput } from './lib/res-partner';
+
 export { computeStaticMapUrl, googleMapSignedImg } from './lib/res-partner';
 
 export type {
@@ -122,6 +127,7 @@ export type {
   WebsiteEventTrackInput,
   WebsiteEventTrackValues,
 } from './lib/res-config-settings';
+
 export {
   checkGoogleMapsStaticApiSecret,
   computeMapsStaticApiKey,
@@ -129,3 +135,101 @@ export {
   defaultUseGoogleMapsStaticApi,
   onchangeModuleWebsiteEventTrack,
 } from './lib/res-config-settings';
+
+export type { QuestionType, RegistrationState } from './lib/types';
+
+export type {
+  PartnerContactValues,
+  PartnerSyncField,
+  PartnerSyncValues,
+  RegistrationPartnerSyncValues,
+  RegistrationPartnerValues,
+} from './lib/registration-partner';
+
+export {
+  computeRegistrationPartnerValues,
+  synchronizePartnerValues,
+} from './lib/registration-partner';
+
+export type { DateClosedValues } from './lib/registration-dates';
+
+export {
+  buildEventEndDateDomain,
+  computeDateClosed,
+  computeEventBeginDate,
+  computeEventEndDate,
+} from './lib/registration-dates';
+
+export type {
+  RemainingEntriesValues,
+  SeatCheckRegistration,
+  SeatCheckRow,
+} from './lib/registration-seats';
+
+export { computeRemainingEntries, planSeatAvailabilityChecks } from './lib/registration-seats';
+
+export type {
+  EventOnchangeResult,
+  EventOnchangeValues,
+  EventSlotCheckRegistration,
+  EventTicketCheckRegistration,
+} from './lib/registration-validation';
+
+export { checkEventSlot, checkEventTicket, planEventOnchange } from './lib/registration-validation';
+
+export type {
+  AttendeeScanResult,
+  AttendeeScanStatus,
+  AttendeeScanValues,
+  AttendEventAction,
+  AttendEventPlan,
+  CancelLastSubRegistrationPlan,
+  MainRegistrationRow,
+  SubRegistrationRow,
+} from './lib/registration-actions';
+
+export {
+  computeAttendeeScan,
+  computeRegistrationDisplayName,
+  planAttendEvent,
+  planCancelLastSubRegistration,
+} from './lib/registration-actions';
+
+export type {
+  RegistrationMailTemplateDefaults,
+  RegistrationMessageSubjectValues,
+} from './lib/registration-mail';
+
+export {
+  computeRegistrationMailTemplateDefaults,
+  computeRegistrationMessageSubject,
+} from './lib/registration-mail';
+
+export type { DateClosedTodayValues } from './lib/registration-summary';
+
+export { computeIsDateClosedToday } from './lib/registration-summary';
+
+export type {
+  DefaultQuestionReusableValues,
+  QuestionActionContext,
+  QuestionReusableValues,
+} from './lib/question';
+
+export {
+  checkAnsweredQuestionUnlink,
+  checkDefaultQuestionReusable,
+  checkDefaultQuestionUnlink,
+  checkQuestionTypeChange,
+  computeQuestionAnswersAction,
+  computeQuestionEventAction,
+  computeQuestionEventCounts,
+  computeQuestionIsReusable,
+} from './lib/question';
+
+export type { RegistrationAnswerDisplayValues, RegistrationAnswerValues } from './lib/answer';
+
+export {
+  checkRegistrationAnswerValue,
+  checkSelectedQuestionAnswerUnlink,
+  computeRegistrationAnswerDisplayName,
+} from './lib/answer';

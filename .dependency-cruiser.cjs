@@ -48,6 +48,7 @@ const ADDON_TIERS = [
     'addon-fleet',
     'addon-maintenance',
     'addon-iap-mail',
+    'addon-event',
   ],
   [
     'addon-sale',

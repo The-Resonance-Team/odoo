@@ -48,11 +48,13 @@ export interface RegistrationsOpenInput {
 /**
  * `_compute_event_registrations_open` (event_event.py:298-336): open while
  * not cancelled, started, not ended, with seats and a sellable ticket (or
- * slot/ticket availability in the multi-slot case).
+ * slot/ticket availability in the multi-slot case). Odoo tests the seat
+ * values for truthiness, so a negative availability (overbooked) is still
+ * open and a negative maximum still limits.
  */
 export function computeRegistrationsOpen(input: RegistrationsOpenInput): boolean {
   const dateEndOpen = input.dateEnd ? input.dateEnd >= input.now : true;
-  const seatsOpen = !input.seatsLimited || !input.seatsMax || input.seatsAvailable > 0;
+  const seatsOpen = !input.seatsLimited || !input.seatsMax || input.seatsAvailable !== 0;
   const entries = input.slotTicketRegistrations ?? [];
   const ticketsOpen = input.isMultiSlots
     ? input.tickets.length === 0 ||
@@ -99,7 +101,8 @@ export interface RegistrationsSoldOutInput {
 /**
  * `_compute_event_registrations_sold_out` (event_event.py:346-370): sold out
  * when the event limit is exhausted, or every ticket (or slot/ticket pair for
- * multi-slot events) is sold out.
+ * multi-slot events) is sold out. A non-zero maximum limits even when
+ * negative, as Odoo's truthiness does.
  */
 export function computeRegistrationsSoldOut(input: RegistrationsSoldOutInput): boolean {
   const entries = input.slotTicketRegistrations ?? [];
@@ -120,6 +123,6 @@ export function computeRegistrationsSoldOut(input: RegistrationsSoldOutInput): b
         }).some((available) => available === null || available > 0)
       : input.tickets.every((ticket) => ticket.isSoldOut));
   return (
-    (input.seatsLimited && input.seatsMax > 0 && !(input.seatsAvailable > 0)) || ticketsSoldOut
+    (input.seatsLimited && input.seatsMax !== 0 && !(input.seatsAvailable > 0)) || ticketsSoldOut
   );
 }

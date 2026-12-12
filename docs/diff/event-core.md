@@ -5,15 +5,18 @@
 Odoo 20 `event` is a large addon: events, registrations, mail scheduling,
 slots, tickets, questions and the front-end. The rewrite's storage already
 exists (`packages/pkg-db`); storage is not behavior. This slice adds the pure
-behavior of seven model files in `packages/addon-event`: one root entry point,
-`packages/addon-event/index.ts`, with `lib/` private. Tests import only that
-root file.
+behavior of seven model files in `packages/addon-event`, which has three
+public entry points with `lib/` private: `packages/addon-event/index.ts` for
+the event core, `registration.ts` for registrations and questions, and
+`mail.ts` for mail, tickets and slots. Tests import the entry point they
+exercise.
 
 The addon tier order is declared in `.dependency-cruiser.cjs`:
 `addon-event` sits in tier 3, above `addon-mail` (tier 2), matching the
 `event` manifest dependency on `mail`. The package imports `@odoo/addon-mail`
-for the shared `CalendarDate` type only; no runtime mail helper is needed by
-these pure functions.
+for the shared `Domain` and `DomainLeaf` types (`lib/domain.ts`,
+`lib/registration-dates.ts`); no runtime mail helper is needed by these pure
+functions.
 
 Out of scope: views, assets, the frontend, controllers, the portal and
 ORM/DML, and the models `event.registration`, `event.mail`, `event.slot`,
@@ -114,7 +117,9 @@ tests; no differential run against a live Odoo is included in this slice.
 **Unknown**: the ORM compute/store/`depends` wiring and recompute triggers
 (including `_compute_seats_limited` depending only on `event_type_id`);
 multi-record recordsets; translations and locale-dependent output
-(`formatLang` is en_US, the medium date is English); `is_html_empty` for
+(`formatLang` is en_US, the medium date is English); the user timezone
+conversion of Odoo's `format_date` before the medium date in
+`getDateRangeStr` (the port formats the naive UTC day); `is_html_empty` for
 entities other than the common editor ones; the context timezone conversion
 of Odoo's `context_timestamp` beyond comparing instants; the exact werkzeug
 `url_encode` behavior for characters outside the tested address; HTTP

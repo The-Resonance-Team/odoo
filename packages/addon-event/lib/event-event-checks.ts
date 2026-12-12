@@ -58,24 +58,45 @@ export interface EventUrlInput {
   readonly eventUrl: string | null;
 }
 
-function parseUrl(value: string): URL | null {
-  try {
-    return new URL(value);
-  } catch {
-    return null;
+interface SplitUrl {
+  readonly scheme: string;
+  readonly netloc: string;
+}
+
+/**
+ * The scheme and netloc parts of Python's `urllib.parse.urlparse`: the scheme
+ * is the prefix before ':' when it is a valid scheme, and the netloc is the
+ * authority after '//' up to the next '/', '?' or '#'. Unlike the WHATWG `URL`
+ * parser it neither validates the host nor treats a special scheme without
+ * '//' as an authority, so 'http:example.com' has an empty netloc while
+ * 'https://exa mple.com' keeps its netloc.
+ */
+function splitUrl(value: string): SplitUrl {
+  const colon = value.indexOf(':');
+  let scheme = '';
+  let rest = value;
+  if (colon > 0 && /^[a-zA-Z][a-zA-Z0-9+.-]*$/.test(value.slice(0, colon))) {
+    scheme = value.slice(0, colon).toLowerCase();
+    rest = value.slice(colon + 1);
   }
+  let netloc = '';
+  if (rest.startsWith('//')) {
+    const end = rest.slice(2).search(/[/?#]/);
+    netloc = end === -1 ? rest.slice(2) : rest.slice(2, 2 + end);
+  }
+  return { scheme, netloc };
 }
 
 /**
  * `_check_event_url` (event_event.py:606-611): a set URL needs a scheme and
- * a host, like Python's urlparse scheme and netloc.
+ * a netloc, like Python's urlparse scheme and netloc.
  */
 export function checkEventUrl(input: EventUrlInput): string | null {
   if (!input.eventUrl) {
     return null;
   }
-  const url = parseUrl(input.eventUrl);
-  if (!url || !url.protocol || !url.hostname) {
+  const url = splitUrl(input.eventUrl);
+  if (!url.scheme || !url.netloc) {
     return 'Please enter a valid event URL.';
   }
   return null;
@@ -89,8 +110,7 @@ export function onchangeEventUrl(input: EventUrlInput): string | null {
   if (!input.eventUrl) {
     return input.eventUrl;
   }
-  const url = parseUrl(input.eventUrl);
-  const scheme = url ? url.protocol.replace(/:$/, '') : '';
+  const { scheme } = splitUrl(input.eventUrl);
   if (scheme !== 'http' && scheme !== 'https') {
     return `https://${input.eventUrl}`;
   }

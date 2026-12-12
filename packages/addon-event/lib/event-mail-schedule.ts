@@ -84,7 +84,7 @@ export interface ExecuteScheduler {
   readonly id: number;
   readonly intervalType: IntervalType;
   readonly mailDone: boolean;
-  /** Null for Odoo's False, which compares like 0 (:122). */
+  /** Null for Odoo's False; the port compares it as 0 (:122). */
   readonly scheduledDate: Date | null;
   readonly eventIsMultiSlots: boolean;
   readonly eventDateEnd: Date | null;
@@ -95,7 +95,11 @@ export interface ExecutePlan {
   readonly action: ExecuteAction;
 }
 
-/** Odoo compares a False datetime as 0, before every real date. */
+/**
+ * The port compares a null datetime as 0, before every real date. Odoo's
+ * `False <= datetime` raises TypeError in Python; `schedule_communications`
+ * filters a false scheduled date, so the port's choice is unreachable there.
+ */
 function timeOrZero(value: Date | null): number {
   return value ? value.getTime() : 0;
 }

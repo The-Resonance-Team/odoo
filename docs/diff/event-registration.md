@@ -5,9 +5,10 @@
 Odoo 20 `event` owns event registrations (`event.registration`), the
 questions asked when registering (`event.question`, `event.question.answer`)
 and the attendee answers (`event.registration.answer`). This slice adds the
-pure behavior in `packages/addon-event`: one root entry point,
-`packages/addon-event/index.ts`, with `lib/` private. Tests import only that
-root file.
+pure behavior in `packages/addon-event`, which has three public entry
+points with `lib/` private: `packages/addon-event/index.ts` for the event
+core, `registration.ts` for registrations and questions, and `mail.ts` for
+mail, tickets and slots. Tests import the entry point they exercise.
 
 The addon tier order is declared in `.dependency-cruiser.cjs`:
 `addon-event` sits in tier 3, above `addon-mail` (tier 2), matching the
@@ -81,7 +82,7 @@ ported.
 
 | Odoo 20 method or field | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_value_check` | `event_registration_answer.py:23-27` | `checkRegistrationAnswerValue` | **Ported**: the SQL CHECK requires a suggested answer or a non-empty text; returns its message. |
+| `_value_check` | `event_registration_answer.py:23-26` | `checkRegistrationAnswerValue` | **Ported**: the SQL CHECK requires a suggested answer or a non-empty text; returns its message. |
 | `_compute_display_name` | `event_registration_answer.py:29-32` | `computeRegistrationAnswerDisplayName` | **Ported**: the suggested answer name for a selection question, else the text answer. Odoo case: `test_event_configuration_questions_from_type` (creates a text answer). |
 | `_unlink_except_selected_answer` | `event_question_answer.py:18-21` | `checkSelectedQuestionAnswerUnlink` | **Ported**: the message when attendees selected the answer. |
 
@@ -123,6 +124,10 @@ run against a live Odoo is included in this slice.
 - The mail tooling (`email_normalize`, `formataddr`) and the rendered mail
   of the registration templates.
 - Access rights, record rules, translations and the web client behavior.
+- The server timezone: Odoo's `date_closed.astimezone(event_tz)` runs on a
+  naive datetime, so it assumes the server local timezone, while the port
+  treats `dateClosed` as a UTC instant. The server timezone is an input;
+  only a UTC server matches the port.
 
 ## Intentional differences
 

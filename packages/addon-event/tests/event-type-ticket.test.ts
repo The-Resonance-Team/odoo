@@ -10,8 +10,9 @@ import { computeTicketSeatsLimited, getEventTicketFieldsWhitelist } from '../mai
 //   test_event_ticket_fields :1062-1204 (seats_limited mirrors seats_max)
 
 describe('event.type.ticket', () => {
-  test('a positive maximum limits the seats', () => {
+  test('a non-zero maximum limits the seats', () => {
     expect(computeTicketSeatsLimited(30)).toBe(true);
+    expect(computeTicketSeatsLimited(-1)).toBe(true);
     expect(computeTicketSeatsLimited(0)).toBe(false);
   });
 

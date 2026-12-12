@@ -144,8 +144,10 @@ export interface DateRangeValues {
 
 /**
  * `_get_date_range_str` (event_event.py:828-844): a relative label for the
- * event start. Both days are read in the event timezone, but the final date is
- * formatted from the naive value, as Odoo does. Translations are not ported.
+ * event start. Both days are read in the event timezone. The final medium
+ * date is formatted from the naive UTC value; Odoo's `format_date` converts
+ * it to the user timezone first, which is not an input here. Translations are
+ * not ported.
  */
 export function getDateRangeStr(values: DateRangeValues): string {
   const today = calendarDayInTimeZone(values.now, values.dateTz);

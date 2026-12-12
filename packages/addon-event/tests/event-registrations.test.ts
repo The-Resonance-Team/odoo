@@ -157,6 +157,11 @@ describe('computeRegistrationsOpen (_compute_event_registrations_open, :298-336)
     expect(
       computeRegistrationsOpen({ ...base, seatsLimited: true, seatsMax: 1, seatsAvailable: 1 }),
     ).toBe(true);
+    // Odoo tests seats_available for truthiness: a negative availability
+    // (overbooked) still counts as open.
+    expect(
+      computeRegistrationsOpen({ ...base, seatsLimited: true, seatsMax: 1, seatsAvailable: -1 }),
+    ).toBe(true);
   });
 
   test('tickets must be sellable', () => {
@@ -236,6 +241,13 @@ describe('computeRegistrationsSoldOut (_compute_event_registrations_sold_out, :3
     expect(computeRegistrationsSoldOut(base)).toBe(true);
     expect(computeRegistrationsSoldOut({ ...base, seatsAvailable: 1 })).toBe(false);
     expect(computeRegistrationsSoldOut({ ...base, seatsLimited: false })).toBe(false);
+  });
+
+  test('a negative maximum limits and a negative availability is exhausted', () => {
+    // Odoo tests seats_max and seats_available for truthiness: a negative
+    // maximum still limits, and an overbooked availability is not > 0.
+    expect(computeRegistrationsSoldOut({ ...base, seatsMax: -1, seatsAvailable: 0 })).toBe(true);
+    expect(computeRegistrationsSoldOut({ ...base, seatsMax: 1, seatsAvailable: -1 })).toBe(true);
   });
 
   test('all tickets sold out', () => {

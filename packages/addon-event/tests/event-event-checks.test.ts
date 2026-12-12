@@ -73,7 +73,7 @@ describe('checkClosingDate (_check_closing_date, :600-604)', () => {
 });
 
 describe('checkEventUrl and onchangeEventUrl (:606-619)', () => {
-  test('a set URL needs a scheme and a host', () => {
+  test('a set URL needs a scheme and a netloc', () => {
     expect(checkEventUrl({ eventUrl: null })).toBeNull();
     expect(checkEventUrl({ eventUrl: 'https://example.com/event' })).toBeNull();
     expect(checkEventUrl({ eventUrl: 'example.com/event' })).toBe(
@@ -82,6 +82,12 @@ describe('checkEventUrl and onchangeEventUrl (:606-619)', () => {
     expect(checkEventUrl({ eventUrl: 'mailto:event@example.com' })).toBe(
       'Please enter a valid event URL.',
     );
+    // urlparse('http:example.com') has scheme 'http' and an empty netloc, so
+    // Odoo rejects it even though the WHATWG parser reads a host.
+    expect(checkEventUrl({ eventUrl: 'http:example.com' })).toBe('Please enter a valid event URL.');
+    // urlparse does not validate the host: 'https://exa mple.com' keeps the
+    // netloc 'exa mple.com' and Odoo accepts it.
+    expect(checkEventUrl({ eventUrl: 'https://exa mple.com' })).toBeNull();
   });
 
   test('a missing scheme is prefixed with https://', () => {
@@ -90,5 +96,6 @@ describe('checkEventUrl and onchangeEventUrl (:606-619)', () => {
     expect(onchangeEventUrl({ eventUrl: 'http://example.com' })).toBe('http://example.com');
     expect(onchangeEventUrl({ eventUrl: 'www.example.com' })).toBe('https://www.example.com');
     expect(onchangeEventUrl({ eventUrl: 'ftp://example.com' })).toBe('https://ftp://example.com');
+    expect(onchangeEventUrl({ eventUrl: 'https://exa mple.com' })).toBe('https://exa mple.com');
   });
 });

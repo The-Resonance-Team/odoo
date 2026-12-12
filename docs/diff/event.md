@@ -15,10 +15,11 @@ computes, scheduling decisions and checks of eight model files:
 - `models/mail_template.py`: the event extensions of mail templates.
 
 The behavior lives in `packages/addon-event`, a tier 3 addon above
-`addon-mail` (tier 2) in `.dependency-cruiser.cjs`. It has one root entry
-point, `packages/addon-event/index.ts`, and its `lib/` is private; tests
-import only the root file. The package reuses the mail package's `Domain`
-and `DomainLeaf` types.
+`addon-mail` (tier 2) in `.dependency-cruiser.cjs`. It has three public entry
+points, `packages/addon-event/index.ts` (event core), `registration.ts`
+(registrations and questions) and `mail.ts` (mail, tickets and slots), and its
+`lib/` is private; tests import the entry point they exercise. The package
+reuses the mail package's `Domain` and `DomainLeaf` types.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee` (`addons/event/`). Line numbers are that checkout's.
@@ -39,7 +40,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 
 | Odoo 20 method or field | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_INTERVALS` | `16-22` | `addInterval` (`lib/dates.ts`), used by `computeScheduledDate`, `computeMailRegistrationScheduledDate` and `computeMailSlotScheduledDate` | **Ported** for the five units: hours/days/weeks are exact spans, months clamp the day like dateutil (2021-01-31 + 1 month is 2021-02-28), now is a no-op. Evidence: `tests/scheduled-date.test.ts`, 30 table cases from `test_scheduled_date` (test_event_mail_schedule.py:848-900) plus the clamp case derived from dateutil. |
+| `_INTERVALS` | `16-22` | `addInterval` (`lib/dates.ts`), used by `computeScheduledDate`, `computeMailRegistrationScheduledDate` and `computeMailSlotScheduledDate` | **Ported** for the five units: hours/days/weeks are exact spans, months clamp the day like dateutil (2021-01-31 + 1 month is 2021-02-28), now is a no-op. Evidence: `tests/scheduled-date.test.ts`, 25 table cases from `test_scheduled_date` (test_event_mail_schedule.py:848-900) plus the clamp case derived from dateutil. |
 | `_compute_scheduled_date` | `72-85` | `computeScheduledDate` (`lib/event-mail-schedule.ts`) | **Ported** for the date selection, the second truncation and the signed interval. The cron `_trigger` (`:83-85`) is the caller's. Evidence: `tests/scheduled-date.test.ts` (`test_scheduled_date`). |
 | `_compute_mail_state` | `88-103` | `computeMailState` | **Ported**: error, cancelled, running, sent or scheduled, in Odoo's order. Evidence: `tests/scheduled-date.test.ts`; `test_assert_initial_values` (:109-151) asserts running/scheduled, `test_scheduler_on_archived_cancelled_event` (:1044-1119) cancelled, the failure tests error_datetime. |
 | `_compute_notification_type` | `106-108` | `computeNotificationType` (`lib/mail-scheduler.ts`) | **Ported**: always 'mail'. No Odoo test; derived from the source. |
@@ -83,7 +84,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 | `_compute_sale_available` | `79-82` | `computeSaleAvailable` | **Ported**: launched, not expired, not sold out. Evidence: same. |
 | `_compute_seats` | `84-112` | `computeTicketSeats` (`lib/event-ticket.ts`) | **Ported** given the per-state counts of active registrations: open is reserved, done is used, availability only under a positive maximum, taken is their sum. The SQL GROUP BY is the caller's. Evidence: `tests/event-ticket-seats.test.ts`; `test_event_ticket_fields` archiving sequence. |
 | `_compute_seats` helper | `84-112` | `computeSeatsFromCounts` | **Ported**: the per-state counts folded into seats_max/reserved/used/available, the arithmetic the compute above uses. |
-| `_compute_seats_limited` | event_type_ticket.py | `computeTicketSeatsLimited` | **Ported**: a positive maximum limits the seats. The event-level `computeSeatsLimited` is a different method of `event.event` (`event-seats`). |
+| `_compute_seats_limited` | event_type_ticket.py | `computeTicketSeatsLimited` | **Ported**: a non-zero maximum limits the seats. The event-level `computeSeatsLimited` is a different method of `event.event` (`event-seats`). |
 | `_compute_is_sold_out` | `114-120` | `computeIsSoldOut` | **Ported**: limited without availability, or the event is sold out. Evidence: `tests/event-ticket-seats.test.ts` (derived). |
 | `_constrains_dates_coherency` | `122-127` | `checkTicketDatesCoherency` (`lib/event-ticket-checks.ts`) | **Ported** as a message (null when valid); the raise is the caller's. Evidence: `tests/event-ticket-checks.test.ts`; incoherent dates in `test_event_ticket_fields`. |
 | `_constrains_limit_max_per_order` | `129-140` | `checkTicketLimitMaxPerOrder` | **Ported**: the three rules in order, first failure. Evidence: `tests/event-ticket-checks.test.ts` (derived). |
@@ -154,3 +155,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 - `computeScheduleCommunicationsDomain` takes one `now`; Odoo uses `fields.Datetime.now()` for the scheduled date and `cr.now()` for the event end date, which can differ inside a transaction.
 - `computeMailCountDone` models the slot branch with the scheduler's other mail-slot counts, because Odoo sums the mail slots after writing the current one.
 - `checkTicketUnlink` and `checkSlotUnlink` return the message instead of raising, like the other checks.
+- `planExecute` compares a null `scheduled_date` as 0 (due); Odoo's
+  `False <= datetime` raises TypeError in Python 3. The
+  `schedule_communications` domain filters `scheduled_date <= now`, so the
+  null case is unreachable through it.

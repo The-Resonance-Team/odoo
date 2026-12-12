@@ -13,14 +13,17 @@ that root file. The addon tier order is declared in
 `.dependency-cruiser.cjs`: `addon-hr-presence` sits in tier 5, above
 `addon-hr` (tier 2), `addon-hr-holidays` (tier 3) and `addon-sms` (tier 4),
 matching the `hr_presence` manifest dependencies (`hr`, `hr_holidays`,
-`sms`).
+`sms`). The package declares no workspace dependency: every port takes
+plain values (the employee state, working-now and absence inputs), so
+the tier order, not an import, represents the Odoo dependency.
 
 Out of scope: the websocket code (`ir_websocket.py`), views, data, mail and
 SMS templates, assets, security and ORM/DML.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`; `addons/hr_presence/models/` unless stated otherwise (the
-directory is 243 lines across seven files; the websocket file is excluded).
+directory is 243 lines across seven files including `__init__.py`; 212
+lines without the excluded `ir_websocket.py` and `__init__.py`).
 
 "Ported" means the pure body is in `addon-hr-presence` and unit-tested; it
 does not mean the ORM wiring is ported.
@@ -42,7 +45,7 @@ move or import it; Odoo's `hr_attendance` does not depend on `hr_presence`.
 | `action_open_leave_request` | `hr_employee.py:94-115` | — | **Out of scope**: a window action over the leave models (views/UI). |
 | `action_send_sms` | `hr_employee.py:121-143` | — | **Out of scope**: the SMS composer action, template lookup and translated body (SMS/UI). |
 | `_compute_presence_state` | `hr_employee.py:145-161` | `computePresenceState` | **Ported** after `super()`: the control settings, last compute date (only its day of month is compared), working-now membership, activity flags, absence and the super state are inputs. Evidence: `hr_attendance/tests/test_hr_attendance_process.py:61-71` reads the state; `hr_presence` ships no test. |
-| `hr_presence_state` values and labels | base field `hr/models/hr_employee.py:129-132`, extended by `hr_employee.py:145` | `HrPresenceState`, `HR_PRESENCE_STATE_LABELS`, `presenceStateLabel` | **Ported** as the three values and their display labels (Present, Absent, Off-Hours). Evidence: `hr/tests/test_hr_employee.py:906-955` (`test_presence_state_groupby`) asserts the three values. |
+| `hr_presence_state` values and labels | base field `hr/models/hr_employee.py:129-132`; `hr_presence` overrides `_compute_presence_state` (`hr_employee.py:145-161`) | `HrPresenceState`, `HR_PRESENCE_STATE_LABELS`, `presenceStateLabel` | **Ported** as the three values and their display labels (Present, Absent, Off-Hours). Evidence: `hr/tests/test_hr_employee.py:906-956` (`test_presence_state_groupby`) asserts the three values. |
 | `hr.employee.public` presence flags | `hr_employee_public.py:6-12` | `computePublicPresenceState` | **Ported** as the inherited delegation: `hr/models/hr_employee_public.py:165-166` copies `hr_presence_state` from the employee with `_compute_from_employee`; the public flags are plain fields. |
 | `res.users.log.ip` | `res_users_log.py:6-9` | `PresenceCheckValues.employeeIps` | **Storage only**: the field is the IP log the check reads; the websocket write (`ir_websocket.py`) is out of scope. |
 | `res.company.hr_presence_last_compute_date` | `res_company.py:7-10` | `PresenceStateValues.lastComputeDate` | **Storage only**: the date is an input to the state compute. |

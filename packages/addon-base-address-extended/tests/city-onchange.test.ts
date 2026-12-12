@@ -5,7 +5,7 @@ import { clearsCityOnCountryChange, planCityOnchange } from '../index';
 // Odoo 20 source: odoo-old/addons/base_address_extended/models/res_partner.py
 // _onchange_city_id :47-58 and _onchange_country_id :60-64.
 // Odoo test cases: addons/base_address_extended/tests/test_street_fields.py
-// test_parent_zip :79-105 covers the parent zip guard.
+// test_parent_zip (test_street_fields.py:71-101) covers the parent zip guard.
 
 describe('planCityOnchange', () => {
   test('a city sets the city name, state and zip', () => {

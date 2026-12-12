@@ -105,4 +105,13 @@ describe('joinStreet', () => {
     expect(joinStreet({})).toBe('');
     expect(joinStreet({ streetName: null, streetNumber: null, streetNumber2: null })).toBe('');
   });
+
+  test('a Unicode decimal digit counts as a door number', () => {
+    // Python \\d matches every Nd digit; JS \\d is ASCII only, so the port uses \\p{Nd}.
+    expect(splitStreet('Rue 12 - ٣')).toEqual({
+      streetName: 'Rue',
+      streetNumber: '12',
+      streetNumber2: '٣',
+    });
+  });
 });

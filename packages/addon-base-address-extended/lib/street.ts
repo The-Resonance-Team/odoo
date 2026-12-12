@@ -23,7 +23,7 @@ export interface StreetFields {
 // _ADDRESS_REGEXES[0] (business_data.py:8-14): the building number leads.
 // Python's DOTALL is the `s` flag; `u` keeps `.` on code points like Python.
 const BUILDING_FIRST =
-  /^([0-9][a-zA-Z0-9/-]*)[,\s]+(.*?)(?:\s*[-,/]\s*((?=.*\d)(?:(?!\s*,\s*|\s+-\s+).)+))?$/su;
+  /^([0-9][a-zA-Z0-9/-]*)[,\s]+(.*?)(?:\s*[-,/]\s*((?=.*\p{Nd})(?:(?!\s*,\s*|\s+-\s+).)+))?$/su;
 
 // _ADDRESS_REGEXES[1] (business_data.py:16-29): the street leads, then the
 // building and door numbers. Python's `(?(comma)|...)` conditional is emulated
@@ -33,7 +33,7 @@ const BUILDING_FIRST =
 // length the comma branch is tried before the no-comma one.
 // Groups: 1 street, 3/4 comma-branch building/door, 6/7 no-comma building/door.
 const STREET_FIRST =
-  /^(.*?)\s*(?:,(\s*)([0-9][a-zA-Z0-9/-]*)?(?:\s*[-,/]\s*((?=.*\d)(?:(?!\s*,\s*|\s+-\s+).)+))?|(\s*)([0-9][a-zA-Z0-9/-]*)?(?=\s+[,-/]|\s*$)(?:\s*[-,/]\s*((?=.*\d)(?:(?!\s*,\s*|\s+-\s+).)+))?)/su;
+  /^(.*?)\s*(?:,(\s*)([0-9][a-zA-Z0-9/-]*)?(?:\s*[-,/]\s*((?=.*\p{Nd})(?:(?!\s*,\s*|\s+-\s+).)+))?|(\s*)([0-9][a-zA-Z0-9/-]*)?(?=\s+[,-/]|\s*$)(?:\s*[-,/]\s*((?=.*\p{Nd})(?:(?!\s*,\s*|\s+-\s+).)+))?)/su;
 
 interface RawAddressMatch {
   readonly street?: string;

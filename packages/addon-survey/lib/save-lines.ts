@@ -72,11 +72,36 @@ export interface LineAnswerValues {
   readonly valueDatetime?: string;
 }
 
+/** Python int(): truncates a float but raises ValueError on a non-integer string. */
+function pythonInt(answer: string | number): number {
+  if (typeof answer === 'number') {
+    return Math.trunc(answer);
+  }
+  const value = Number(answer.trim());
+  if (answer.trim() === '' || !Number.isInteger(value)) {
+    throw new Error(`invalid literal for int() with base 10: '${answer}'`);
+  }
+  return value;
+}
+
+/** Python float(): raises ValueError on a string that is not a number. */
+function pythonFloat(answer: string | number): number {
+  if (typeof answer === 'number') {
+    return answer;
+  }
+  const value = Number(answer.trim());
+  if (answer.trim() === '' || Number.isNaN(value)) {
+    throw new Error(`could not convert string to float: '${answer}'`);
+  }
+  return value;
+}
+
 /**
  * _get_line_answer_values (:355-375): the line values for one answer. An
  * empty answer saves a skipped line with no answer type; choice answers are
- * cast to an id, numerical to a float and scale to an int, the other values
- * are kept as given (the ORM parses dates).
+ * cast to an id, numerical to a float and scale to an int (malformed values
+ * raise like Python's int()/float()), the other values are kept as given (the
+ * ORM parses dates).
  */
 export function computeLineAnswerValues(input: LineAnswerValuesInput): LineAnswerValues {
   const base = {
@@ -91,13 +116,13 @@ export function computeLineAnswerValues(input: LineAnswerValuesInput): LineAnswe
     return { ...base, skipped: true, answerType: null };
   }
   if (input.answerType === 'suggestion') {
-    return { ...base, suggestedAnswerId: Math.trunc(Number(answer)) };
+    return { ...base, suggestedAnswerId: pythonInt(answer) };
   }
   if (input.answerType === 'numerical_box') {
-    return { ...base, valueNumericalBox: Number(answer) };
+    return { ...base, valueNumericalBox: pythonFloat(answer) };
   }
   if (input.answerType === 'scale') {
-    return { ...base, valueScale: Math.trunc(Number(answer)) };
+    return { ...base, valueScale: pythonInt(answer) };
   }
   if (input.answerType === 'char_box') {
     return { ...base, valueCharBox: String(answer) };

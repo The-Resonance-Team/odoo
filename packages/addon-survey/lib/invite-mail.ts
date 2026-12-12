@@ -163,7 +163,7 @@ export interface MailValues {
   readonly subject: string;
   readonly scheduledDate: Date | null;
   readonly recipientIds?: readonly (readonly [number, number])[];
-  readonly emailTo?: string;
+  readonly emailTo?: string | null;
 }
 
 export interface MailValuesPlan {
@@ -202,7 +202,7 @@ export function planMailValues(input: MailValuesInput): MailValuesPlan {
     scheduledDate: input.scheduledDate,
     ...(input.answerPartnerId !== null
       ? { recipientIds: [[4, input.answerPartnerId] as const] }
-      : { emailTo: input.answerEmail ?? '' }),
+      : { emailTo: input.answerEmail }),
   };
   return { error: null, emailFrom, values, emailLayoutXmlid: input.emailLayoutXmlid };
 }

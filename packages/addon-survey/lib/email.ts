@@ -4,7 +4,7 @@
 //   email_split            :870-873
 //   email_split_and_format :875-878
 //   email_normalize        :894-928
-//   _normalize_email       :930-961
+//   _normalize_email       :942-971
 //   formataddr             :1048-1090
 // The survey's own separator regex is survey_invite.py:14. Only the forms the
 // survey invite uses are ported: IDNA domains and non-ASCII names (RFC 2047
@@ -111,7 +111,7 @@ export function emailSplitAndFormat(text: string): string[] {
   return parseEmailTuples(text).map((tuple) => formatAddress(tuple.name, tuple.email));
 }
 
-/** _normalize_email (:930-961): lower the ASCII local part and the domain. */
+/** _normalize_email (:942-971): lower the ASCII local part and the domain. */
 export function normalizeEmailAddress(email: string): string {
   const at = email.lastIndexOf('@');
   const local = at < 0 ? '' : email.slice(0, at);

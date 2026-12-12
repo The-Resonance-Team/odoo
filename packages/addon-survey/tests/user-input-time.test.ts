@@ -7,7 +7,7 @@ import { computeQuestionTimeLimitReached, computeSurveyTimeLimitReached } from '
 //   _compute_survey_time_limit_reached   :94-107
 //   _compute_question_time_limit_reached :109-124
 // Odoo cases: odoo-old/addons/survey/tests/test_survey.py
-//   test_survey_time_limits_results :1002-1070 (time-limited survey and question)
+//   test_survey_time_limits_results :1002-1047 (time-limited survey and question)
 // The boundary is derived from the source: now >= start + limit.
 
 describe('computeSurveyTimeLimitReached (_compute_survey_time_limit_reached, :94-107)', () => {

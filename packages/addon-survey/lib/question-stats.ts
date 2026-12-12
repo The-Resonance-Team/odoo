@@ -99,9 +99,14 @@ export function getStatsDataAnswers(values: StatsDataValues): StatsData {
   for (const line of values.lines) {
     const countsComment = Boolean(line.valueCharBox) && values.commentCountAsAnswer;
     if (counts.has(line.suggestedAnswerId) || countsComment) {
-      if (counts.has(line.suggestedAnswerId)) {
-        counts.set(line.suggestedAnswerId, (counts.get(line.suggestedAnswerId) ?? 0) + 1);
+      if (!counts.has(line.suggestedAnswerId)) {
+        // Odoo indexes count_data with the line's answer: a line outside the
+        // question raises KeyError instead of being ignored.
+        throw new Error(
+          `KeyError: suggested answer ${line.suggestedAnswerId} is not part of the question`,
+        );
       }
+      counts.set(line.suggestedAnswerId, (counts.get(line.suggestedAnswerId) ?? 0) + 1);
     }
   }
   const label = (id: number | null): string =>
@@ -135,6 +140,13 @@ export function getStatsGraphDataMatrix(values: StatsDataValues): StatsData {
   for (const line of values.lines) {
     if (line.matrixRowId !== null && line.suggestedAnswerId !== null) {
       const key = `${line.matrixRowId}:${line.suggestedAnswerId}`;
+      if (!counts.has(key)) {
+        // count_data is keyed by the question's rows and answers: Odoo raises
+        // KeyError for a line outside them.
+        throw new Error(
+          `KeyError: matrix row ${line.matrixRowId} / suggested answer ${line.suggestedAnswerId} is not part of the question`,
+        );
+      }
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
   }

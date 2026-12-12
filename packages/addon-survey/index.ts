@@ -218,7 +218,6 @@ export type {
   ScoringSuccessInput,
   ScoringValues,
   ScoringValuesInput,
-  SessionShowLeaderboardInput,
   SuggestedAnswerScore,
   SurveyScoringValidityInput,
 } from './lib/scoring';
@@ -229,7 +228,7 @@ export {
   computeScoringValues,
 } from './lib/scoring';
 export { checkScoringAfterPageAvailability as checkSurveysScoringAfterPageAvailability } from './lib/scoring';
-export { computeSessionShowLeaderboard as computeSessionShowLeaderboardFromFlags } from './lib/scoring';
+export { computeSessionShowLeaderboard as computeSessionShowLeaderboardFromFlags } from './lib/survey';
 
 export type {
   MultipleChoiceAnswerResultInput,

@@ -163,6 +163,6 @@ describe('getAnswerLineMatchingDomain', () => {
   test('no answer type has no domain', () => {
     expect(
       getAnswerLineMatchingDomain({ ...line(), questionId: 1n, suggestedAnswer: null }),
-    ).toEqual([]);
+    ).toBeNull();
   });
 });

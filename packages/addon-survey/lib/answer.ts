@@ -209,10 +209,12 @@ const VALUE_FIELDS = {
 
 /**
  * `_get_answer_matching_domain` (survey_user_input.py:869-890): the domain
- * matching an existing answer line. Text answers match with ilike, the others
- * with equality, and a suggested answer delegates to its own domain.
+ * matching an existing answer line, or null when Odoo falls through (no
+ * answer type, or a suggestion without its suggested answer). Text answers
+ * match with ilike, the others with equality, and a suggested answer delegates
+ * to its own domain.
  */
-export function getAnswerMatchingDomain(input: AnswerMatchingInput): Domain {
+export function getAnswerMatchingDomain(input: AnswerMatchingInput): Domain | null {
   const { answerType } = input;
   if (
     answerType === 'char_box' ||
@@ -232,5 +234,5 @@ export function getAnswerMatchingDomain(input: AnswerMatchingInput): Domain {
   if (answerType === 'suggestion' && input.suggestedAnswer !== null) {
     return getSuggestedAnswerMatchingDomain(input.suggestedAnswer);
   }
-  return [];
+  return null;
 }

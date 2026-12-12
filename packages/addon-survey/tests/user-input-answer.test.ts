@@ -15,7 +15,7 @@ import {
 //   _get_answer_matching_domain :869-891
 //   _get_answer_value           :892-907
 // Odoo cases: odoo-old/addons/survey/tests/test_survey.py
-//   test_survey_time_limits_results :1002-1070 (speed rated scores)
+//   test_survey_time_limits_results :1002-1047 (speed rated scores)
 
 const score = (
   values: Partial<AnswerScoreInput>,

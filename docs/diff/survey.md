@@ -47,9 +47,9 @@ calendar date is a `'YYYY-MM-DD'` string.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_compute_scoring_values` | `67-87` | `computeUserInputScoringValues` (`lib/user-input-scoring.ts`, `index.ts`) | **Ported**: the obtainable score per question type, the answered total, the percentage rounded like Python. Evidence: `tests/user-input-scoring.test.ts`; `test_partial_scores_simple_choice` (test_survey.py:312-350). |
+| `_compute_scoring_values` | `67-87` | `computeUserInputScoringValues` (`lib/user-input-scoring.ts`, `index.ts`; delegates to `computeScoringValues` in `lib/scoring.ts`) | **Ported**: the obtainable score per question type, the answered total, the percentage rounded like Python. Evidence: `tests/user-input-scoring.test.ts`; `test_partial_scores_simple_choice` (test_survey.py:312-350). |
 | `_compute_scoring_success` | `89-92` | `computeScoringSuccess` | **Ported**: the percentage reaches `scoring_success_min`. |
-| `_compute_survey_time_limit_reached` | `94-107` | `computeSurveyTimeLimitReached` (`lib/user-input-time.ts`) | **Ported** for the start plus the minute limit, never for a session answer. `now` is an input. Evidence: `tests/user-input-time.test.ts`; the time-limited survey of `test_survey_time_limits_results` (test_survey.py:1002-1070). |
+| `_compute_survey_time_limit_reached` | `94-107` | `computeSurveyTimeLimitReached` (`lib/user-input-time.ts`) | **Ported** for the start plus the minute limit, never for a session answer. `now` is an input. Evidence: `tests/user-input-time.test.ts`; the time-limited survey of `test_survey_time_limits_results` (test_survey.py:1002-1047). |
 | `_compute_question_time_limit_reached` | `109-124` | `computeQuestionTimeLimitReached` | **Ported** for the session question start plus the second limit. Evidence: same test; the boundary is derived from the source. |
 | `_compute_attempts_info` | `125-167` | `planAttemptsInfo` (`lib/user-input-scoring.ts`) | **Ported** given the rows: the count and 1-based number per attempt with the SQL's NULL matching (same survey, done, not test, invite token, partner OR email). The search and writes are the caller's. Evidence: `tests/user-input-scoring.test.ts`; `test_answer_attempts_count` (test_survey.py:58-90). |
 | `create` | `169-179` | none | **Out of scope**: ORM create with the predefined questions. |
@@ -82,7 +82,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `_compute_display_name` | `756-783` | `computeLineDisplayName` (`lib/user-input-display.ts`, `index.ts`) | **Ported** for every answer type, the shortened text box, the user-timezone datetime and the 'Skipped' fallback. The translation is the caller's. Evidence: `tests/user-input-display.test.ts`; `test_answer_display_name` (test_survey.py:91-135). |
-| `_compute_answer_score` | `786-845` | `computeUserInputAnswerScore` (`lib/user-input-answer.ts`) | **Ported** for the suggestion and date/datetime/numerical branches and the session speed rating. Evidence: `tests/user-input-answer.test.ts`; `test_survey_time_limits_results` (test_survey.py:1002-1070), `test_survey_session_leaderboard` (:823-873). |
+| `_compute_answer_score` | `786-845` | `computeUserInputAnswerScore` (`lib/user-input-answer.ts`) | **Ported** for the suggestion and date/datetime/numerical branches and the session speed rating. Evidence: `tests/user-input-answer.test.ts`; `test_survey_time_limits_results` (test_survey.py:1002-1047), `test_survey_session_leaderboard` (:823-873). |
 | `_check_answer_type_skipped` | `847-867` | `checkUserInputAnswerTypeSkipped` | **Ported** as the first failing message (null when valid): skipped XOR answered, zero numerical/scale allowed, value required. Evidence: `tests/user-input-answer.test.ts`. |
 | `_get_answer_matching_domain` | `869-891` | `computeAnswerMatchingDomain` | **Ported** for the simple value operators and the suggested answer delegation (`survey_question.py:936-942`). Evidence: `tests/user-input-answer.test.ts`. |
 | `_get_answer_value` | `892-907` | `computeAnswerValue` | **Ported**: the typed value per answer type. Evidence: same file. |
@@ -124,7 +124,7 @@ calendar date is a `'YYYY-MM-DD'` string.
 | `email_split_tuples` | `odoo/tools/mail.py:823-868` | `parseEmailTuples` (`lib/email.ts`, `email.ts`) | **Ported** for angle addresses, bare addresses and the space-separated fallback; groups and full RFC 2822 parsing are not. |
 | `email_split` | `:870-873` | `emailSplit` | **Ported**. |
 | `email_split_and_format` | `:875-878` | `emailSplitAndFormat` | **Ported**. |
-| `email_normalize`, `_normalize_email` | `:894-928`, `:930-961` | `emailNormalize`, `normalizeEmailAddress` | **Ported** for the strict single-address rule, the ASCII local part lowercase and the domain lowercase. |
+| `email_normalize`, `_normalize_email` | `:894-928`, `:942-971` | `emailNormalize`, `normalizeEmailAddress` | **Ported** for the strict single-address rule, the ASCII local part lowercase and the domain lowercase. |
 | `formataddr` | `:1048-1090` | `formatAddress` | **Ported** for the quoted/escaped ASCII name and bare address; IDNA domain encoding and RFC 2047 base64 names are not. |
 | `textwrap.shorten` | CPython `Lib/textwrap.py` | `shorten` (`lib/textwrap.ts`) | **Ported** for the max_lines=1 path, mirrored from `packages/addon-mail/lib/textwrap.ts`. |
 | `float_is_zero` | `odoo/tools/float_utils.py:170-197` | `floatIsZero` (`lib/round.ts`) | **Ported** with half-up rounding instead of Odoo's float_round epsilon handling. |
@@ -170,5 +170,11 @@ calendar date is a `'YYYY-MM-DD'` string.
   still one.
 - `checkAnswerTypeSkipped` returns the ValidationError message instead of
   raising; the caller raises it.
+- `toFloat` and `toInt` return `null` where Python `float()`/`int()` raise
+  `ValueError`; this matches the validation callers that catch the error
+  (survey_question.py:582-588), while `computeLineAnswerValues` raises on a
+  malformed cast like the saving path (survey_user_input.py:355-375).
+- `emailTo` stays `null` when the answer has neither a partner nor an email,
+  as Odoo's `email_to` Char reads `False`.
 - `planMailValues` returns `bodyHtml` before the optional layout encapsulation
   and hands the layout xmlid back to the caller.

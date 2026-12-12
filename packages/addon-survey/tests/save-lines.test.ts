@@ -92,6 +92,14 @@ describe('computeLineAnswerValues (_get_line_answer_values, :355-375)', () => {
     expect(values('3', 'scale').valueScale).toBe(3);
   });
 
+  test('a malformed cast raises like Python int()/float()', () => {
+    expect(() => values('1.5', 'suggestion')).toThrow();
+    expect(() => values('1abc', 'numerical_box')).toThrow();
+    expect(() => values('1.5', 'scale')).toThrow();
+    // int() of a float truncates, as in Python.
+    expect(values(1.5, 'scale').valueScale).toBe(1);
+  });
+
   test('the other values are kept for the ORM', () => {
     expect(values('abc', 'char_box').valueCharBox).toBe('abc');
     expect(values('a text', 'text_box').valueTextBox).toBe('a text');

@@ -50,7 +50,7 @@ caller loops and supplies relations as ids.
 | `_compute_session_answer_count` | `survey_survey.py:300-313` | — | **Gap**: a read_group count over user inputs filtered by session start; needs the ORM aggregate. |
 | `_compute_session_question_answer_count` | `survey_survey.py:316-328` | — | **Gap**: a read_group count over answer lines; needs the ORM aggregate. |
 | `_compute_session_code` | `survey_survey.py:331-338` | `computeSessionCode` | **Ported**: an existing code is kept, an empty one gets a unique generated code. Evidence: `test_survey.py:352-364` (30 surveys, unique non-empty codes). |
-| `_compute_session_link` | `survey_survey.py:341-350` | `computeSessionLink` (with `joinUrl`) | **Ported**: the short session URL with a code, else the start URL. `joinUrl` ports `odoo/tools/urls.py:20-84` for the documented cases. No Odoo test. |
+| `_compute_session_link` | `survey_survey.py:341-350` | `computeSessionLink` (with `joinUrl`) | **Ported**: the short session URL with a code, else the start URL. `joinUrl` ports `odoo/tools/urls.py:20-81` for the documented cases. No Odoo test. |
 | `_compute_session_show_leaderboard` | `survey_survey.py:353-356` | `computeSessionShowLeaderboard` | **Ported**: a scored survey with a nickname-saving question. Evidence: `test_survey.py:823-873` builds such a session survey. |
 | `_compute_has_conditional_questions` | `survey_survey.py:359-361` | `computeHasConditionalQuestions` | **Ported**: any triggering answer. Evidence: `test_survey_flow_with_conditions.py:11-140`. |
 | `_compute_certification` | `survey_survey.py:364-367` | `computeCertification` | **Ported**: certification needs a scoring type. Evidence: `test_survey_ui_certification.py:23` configures certification with scoring. |
@@ -98,7 +98,7 @@ Field defaults are exported as `SURVEY_DEFAULTS` (`survey_survey.py:48,58,68,83,
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `default_get` | `survey_question.py:51-59` | `defaultQuestionGet` | **Ported**: an unset time limit takes the survey's speed-rating values. Evidence: `test_survey.py:953-1000` (`test_survey_session_speed_reward_default_applied`). |
-| `_check_question_type_for_pages` | `survey_question.py:237-244` | `checkQuestionTypeForPages` | **Ported** as the error message: a page has no question type. No Odoo test. |
+| `_check_question_type_for_pages` | `survey_question.py:237-240` | `checkQuestionTypeForPages` | **Ported** as the error message: a page has no question type. No Odoo test. |
 | `_compute_question_placeholder` | `survey_question.py:247-251` | `computeQuestionPlaceholder` | **Ported**: choice/matrix questions and empty placeholders are cleared. No Odoo test. |
 | `_compute_scale_min_label_placeholder` | `survey_question.py:254-256` | `computeScaleMinLabelPlaceholder` | **Ported**: `Label for <min>`. Translations not ported. No Odoo test. |
 | `_compute_scale_max_label_placeholder` | `survey_question.py:259-261` | `computeScaleMaxLabelPlaceholder` | **Ported**: `Label for <max>`. No Odoo test. |
@@ -127,8 +127,8 @@ Field defaults are exported as `SURVEY_DEFAULTS` (`survey_survey.py:48,58,68,83,
 | `_update_time_limit_from_survey` | `survey_question.py:602-630` | `updateTimeLimitFromSurvey` | **Ported**: non-customized questions take the survey values, matching customized ones stop being customized. Evidence: `test_survey.py:897-951`. |
 | `_prepare_statistics` | `survey_question.py:632-675` | — | **Gap**: the per-question assembly, JSON serialization and print URLs are not ported; its sub-computes below are. Evidence: `test_survey_results.py:126-151`. |
 | `_get_stats_data` | `survey_question.py:677-688` | `getStatsData` | **Ported**: dispatch by type; other types list the lines. Evidence: `test_survey_results.py:126-151` (scale). |
-| `_get_stats_data_answers` | `survey_question.py:690-718` | `getStatsDataAnswers` | **Ported**: counts per answer plus the comment bucket. No direct Odoo test. |
-| `_get_stats_graph_data_matrix` | `survey_question.py:720-746` | `getStatsGraphDataMatrix` | **Ported**: rows by columns and one series per answer. Evidence: `test_survey_results.py:54-124` builds matrix answers. |
+| `_get_stats_data_answers` | `survey_question.py:690-718` | `getStatsDataAnswers` | **Ported**: counts per answer plus the comment bucket; a line whose answer is not part of the question raises KeyError as in Odoo. No direct Odoo test. |
+| `_get_stats_graph_data_matrix` | `survey_question.py:720-746` | `getStatsGraphDataMatrix` | **Ported**: rows by columns and one series per answer; a line outside the question's rows or answers raises KeyError as in Odoo. Evidence: `test_survey_results.py:54-124` builds matrix answers. |
 | `_get_stats_data_scale` | `survey_question.py:748-769` | `getStatsDataScale` | **Ported**: one entry per scale value, skipped lines ignored. Evidence: `test_survey_results.py:126-151` (`test_statistics_scale`, including the skipped line). |
 | `_get_stats_summary_data` | `survey_question.py:771-782` | `getStatsSummaryData` | **Ported**: merges the type summary and the scored summary. Evidence: `test_survey_results.py:126-151` (max 7, min 5, average 6). |
 | `_get_stats_summary_data_choice` | `survey_question.py:784-800` | `getStatsSummaryDataChoice` | **Ported**: right and partial inputs; a strict subset of the correct answers is partial. No direct Odoo test. |
@@ -206,6 +206,7 @@ None-versus-False distinction (the port takes concrete booleans).
   missing codes; Odoo returns an unordered set and `False`.
 - `prepareMostVotedAnswers` ports only the vote counting, not the fake
   audience `user_input` and its lines.
-- `computeAnswerDisplayName` uses a private `shorten`; addon-mail keeps the
-  same CPython helper private (the entry-point boundary forbids importing it).
+- `computeAnswerDisplayName` uses `lib/textwrap.ts` (the CPython
+  `textwrap.shorten` port); addon-mail keeps the same helper private (the
+  entry-point boundary forbids importing it across packages).
 - `getCorrectAnswers` takes the already-filtered `is_correct` search rows.

@@ -110,15 +110,50 @@ function stripLeadingPathCharacters(path: string): string {
   return path.slice(index);
 }
 
-function hasDotSegments(path: string): boolean {
-  return path.split('/').some((segment) => segment === '.' || segment === '..');
+/**
+ * _is_within_path (urls.py:13-17): the path is the base path itself, a child of
+ * it, or the base path already ends with a slash.
+ */
+function isWithinPath(path: string, basePath: string): boolean {
+  if (!path.startsWith(basePath)) {
+    return false;
+  }
+  const remainder = path.slice(basePath.length);
+  return remainder === '' || remainder.startsWith('/') || basePath.endsWith('/');
 }
 
 /**
- * Odoo `tools.urls.urljoin` (odoo/tools/urls.py:20-84): append a relative URL
+ * urllib.parse.unquote(path, errors='strict'): percent escapes become bytes and
+ * decode as UTF-8; a malformed escape is kept literally, invalid UTF-8 throws.
+ */
+function unquote(path: string): string {
+  const bytes: number[] = [];
+  const encoder = new TextEncoder();
+  for (let index = 0; index < path.length; index += 1) {
+    const char = path[index] as string;
+    const hex = path.slice(index + 1, index + 3);
+    if (char === '%' && /^[0-9A-Fa-f]{2}$/.test(hex)) {
+      bytes.push(Number.parseInt(hex, 16));
+      index += 2;
+    } else {
+      bytes.push(...encoder.encode(char));
+    }
+  }
+  return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes));
+}
+
+/** _contains_dot_segments (urls.py:7-10): dot segments after percent-decoding. */
+function hasDotSegments(path: string): boolean {
+  return unquote(path)
+    .split('/')
+    .some((segment) => segment === '.' || segment === '..');
+}
+
+/**
+ * Odoo `tools.urls.urljoin` (odoo/tools/urls.py:20-81): append a relative URL
  * to a trusted base, keep the base scheme/host, normalize duplicate slashes
- * and refuse dot segments. The absolute-extra branch checks that the extra
- * path starts with the base path.
+ * and refuse dot segments (after percent-decoding). The absolute-extra branch
+ * checks that the extra path is within the base path (_is_within_path).
  */
 export function joinUrl(base: string, extra: string): string {
   const baseUrl = splitUrl(base);
@@ -128,7 +163,7 @@ export function joinUrl(base: string, extra: string): string {
     if (
       extraUrl.scheme !== baseUrl.scheme ||
       extraUrl.netloc !== baseUrl.netloc ||
-      !extraPath.startsWith(baseUrl.path)
+      !isWithinPath(extraPath, baseUrl.path)
     ) {
       throw new Error('Extra URL must use same scheme and host as base, and begin with base path');
     }

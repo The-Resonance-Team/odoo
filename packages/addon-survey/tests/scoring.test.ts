@@ -155,19 +155,19 @@ describe('computeSessionShowLeaderboard', () => {
     expect(
       computeSessionShowLeaderboardFromFlags({
         scoringType: 'scoring_with_answers',
-        saveAsNicknameFlags: [false, true],
+        saveAsNickname: [false, true],
       }),
     ).toBe(true);
     expect(
       computeSessionShowLeaderboardFromFlags({
         scoringType: 'no_scoring',
-        saveAsNicknameFlags: [true],
+        saveAsNickname: [true],
       }),
     ).toBe(false);
     expect(
       computeSessionShowLeaderboardFromFlags({
         scoringType: 'scoring_with_answers',
-        saveAsNicknameFlags: [],
+        saveAsNickname: [],
       }),
     ).toBe(false);
   });

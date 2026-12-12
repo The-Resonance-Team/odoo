@@ -76,19 +76,6 @@ export function computeScoringSuccess(input: ScoringSuccessInput): boolean {
   return input.scoringPercentage >= input.scoringSuccessMin;
 }
 
-export interface SessionShowLeaderboardInput {
-  readonly scoringType: ScoringType;
-  readonly saveAsNicknameFlags: readonly boolean[];
-}
-
-/**
- * `_compute_session_show_leaderboard` (survey_survey.py:352-356): the
- * leaderboard needs a scoring survey and a question that saves a nickname.
- */
-export function computeSessionShowLeaderboard(input: SessionShowLeaderboardInput): boolean {
-  return input.scoringType !== 'no_scoring' && input.saveAsNicknameFlags.some(Boolean);
-}
-
 export interface ScoringAfterPageSurvey {
   readonly scoringType: ScoringType;
   readonly usersCanGoBack: boolean;

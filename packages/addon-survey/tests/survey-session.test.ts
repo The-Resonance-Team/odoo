@@ -15,7 +15,7 @@ import {
 //   _get_session_most_voted_answers:934-972
 //   _generate_session_codes        :1298-1323
 // Odoo tests: odoo-old/addons/survey/tests/test_survey.py
-// (test_session_code_generation :240-253).
+// (test_session_code_generation :352-364).
 
 describe('generateSessionCodes (_generate_session_codes, :1298-1323)', () => {
   test('the Odoo case: 30 surveys get 30 unique non-empty codes', () => {
@@ -99,7 +99,7 @@ describe('computeSessionCode (_compute_session_code, :331-338)', () => {
   });
 });
 
-describe('joinUrl (odoo/tools/urls.py:20-84)', () => {
+describe('joinUrl (odoo/tools/urls.py:20-81)', () => {
   test('the Odoo docstring examples', () => {
     expect(joinUrl('https://api.example.com/v1/?bar=fiz', '/users/42?bar=bob')).toBe(
       'https://api.example.com/v1/users/42?bar=bob',
@@ -117,6 +117,15 @@ describe('joinUrl (odoo/tools/urls.py:20-84)', () => {
 
   test('an absolute extra URL must match the base', () => {
     expect(() => joinUrl('https://example.com/foo', 'http://8.8.8.8/foo')).toThrow();
+    expect(() => joinUrl('https://example.com/foo', 'https://example.com/foobar')).toThrow();
+    expect(joinUrl('https://example.com/foo/', 'https://example.com/foo/bar')).toBe(
+      'https://example.com/foo/bar',
+    );
+  });
+
+  test('dot segments are refused after percent-decoding', () => {
+    expect(() => joinUrl('https://example.com/foo', '/%2e%2e/bar')).toThrow();
+    expect(() => joinUrl('https://example.com/foo', '/%2E%2E/bar')).toThrow();
   });
 });
 

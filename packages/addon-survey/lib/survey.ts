@@ -192,16 +192,16 @@ export function computeIsAttemptsLimited(values: IsAttemptsLimitedValues): boole
   return values.isAttemptsLimited;
 }
 
-/** `_compute_session_show_leaderboard` (survey_survey.py:353-356). */
+/**
+ * `_compute_session_show_leaderboard` (survey_survey.py:353-356): an unset
+ * scoring type is not 'no_scoring' in Odoo's comparison, so only that exact
+ * value disables the leaderboard.
+ */
 export function computeSessionShowLeaderboard(values: {
   readonly scoringType: ScoringType | null;
   readonly saveAsNickname: readonly boolean[];
 }): boolean {
-  return (
-    values.scoringType !== null &&
-    values.scoringType !== 'no_scoring' &&
-    values.saveAsNickname.some(Boolean)
-  );
+  return values.scoringType !== 'no_scoring' && values.saveAsNickname.some(Boolean);
 }
 
 /** `_compute_has_conditional_questions` (survey_survey.py:359-361). */

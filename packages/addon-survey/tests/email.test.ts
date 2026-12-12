@@ -15,7 +15,7 @@ import {
 //   email_split            :870-873
 //   email_split_and_format :875-878
 //   email_normalize        :894-928
-//   _normalize_email       :930-961
+//   _normalize_email       :942-971
 //   formataddr             :1048-1090
 // and odoo-old/addons/survey/wizard/survey_invite.py:14 (the separator regex).
 // Odoo cases: odoo-old/addons/survey/tests/test_survey_invite.py

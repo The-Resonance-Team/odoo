@@ -147,6 +147,14 @@ describe('getStatsDataAnswers (_get_stats_data_answers, :690-718)', () => {
       { value: 'B', suggestedAnswer: 11, count: 1, countText: '1 Votes' },
     ]);
   });
+
+  test('a comment line with an answer outside the question raises like Odoo', () => {
+    const values = {
+      ...base,
+      lines: [line({ id: 1, suggestedAnswerId: 99, valueCharBox: 'a comment' })],
+    };
+    expect(() => getStatsDataAnswers(values)).toThrow(/KeyError/);
+  });
 });
 
 describe('getStatsGraphDataMatrix (_get_stats_graph_data_matrix, :720-746)', () => {
@@ -204,6 +212,20 @@ describe('getStatsGraphDataMatrix (_get_stats_graph_data_matrix, :720-746)', () 
         ],
       },
     ]);
+  });
+
+  test('a line with a row or answer outside the question raises like Odoo', () => {
+    const values: StatsDataValues = {
+      questionType: 'matrix',
+      title: 'M',
+      lines: [line({ id: 1, matrixRowId: 99, suggestedAnswerId: 20 })],
+      suggestedAnswers: [{ id: 20, value: 'Spring', valueLabel: 'Spring', isCorrect: false }],
+      matrixRows: [{ id: 10, value: 'Apples' }],
+      commentCountAsAnswer: false,
+      scaleMin: 0,
+      scaleMax: 0,
+    };
+    expect(() => getStatsGraphDataMatrix(values)).toThrow(/KeyError/);
   });
 });
 

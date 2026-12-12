@@ -9,7 +9,7 @@
 // survey_question.py. The ORM stays in the caller.
 
 import type { QuestionType } from './types';
-import { shorten } from './text';
+import { shorten } from './textwrap';
 
 /** MAX_ANSWER_NAME_LENGTH (survey_question.py:871): client dropdown limit. */
 export const MAX_ANSWER_NAME_LENGTH = 90;

@@ -4,7 +4,7 @@ import {
   computeRegistrationDisplayName,
   planAttendEvent,
   planCancelLastSubRegistration,
-} from '@odoo/addon-event';
+} from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), register_attendee :246-272, _compute_display_name

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { checkEventSlot, checkEventTicket, planEventOnchange } from '@odoo/addon-event';
+import { checkEventSlot, checkEventTicket, planEventOnchange } from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), _check_event_slot :211-217, _check_event_ticket

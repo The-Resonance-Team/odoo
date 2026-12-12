@@ -5,8 +5,6 @@
 // the record timezone. Datetimes are Date instants; Odoo's naive UTC values
 // are read as UTC.
 
-import type { CalendarDate } from '@odoo/addon-mail';
-
 export interface CalendarDay {
   readonly year: number;
   readonly month: number;
@@ -44,10 +42,6 @@ export function calendarDayInTimeZone(
 }
 
 /** The calendar day `instant` reads as in `timeZone`, as a repo CalendarDate. */
-export function calendarDateInTimeZone(instant: Date, timeZone?: string | null): CalendarDate {
-  const day = calendarDayInTimeZone(instant, timeZone);
-  return `${String(day.year).padStart(4, '0')}-${String(day.month).padStart(2, '0')}-${String(day.day).padStart(2, '0')}`;
-}
 
 function utcMillis(day: CalendarDay): number {
   const date = new Date(Date.UTC(2000, day.month - 1, day.day));

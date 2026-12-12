@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { RegistrationsOpenInput, SeatAvailabilityCombination } from '../index';
 import {
   computeRegistrationsOpen,
   computeRegistrationsSoldOut,
   getSeatsAvailability,
   SeatsAvailabilityError,
   verifySeatsAvailability,
-  type RegistrationsOpenInput,
-  type SeatAvailabilityCombination,
 } from '../index';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_event.py (pinned

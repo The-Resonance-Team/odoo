@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { checkSlotHours, checkSlotTimeRange, checkSlotUnlink } from '@odoo/addon-event';
+import { checkSlotHours, checkSlotTimeRange, checkSlotUnlink } from '../index';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_slot.py (pinned
 // 67611077d3ee)

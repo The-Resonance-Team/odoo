@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { computeRegistrationPartnerValues, synchronizePartnerValues } from '@odoo/addon-event';
+import { computeRegistrationPartnerValues, synchronizePartnerValues } from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), _synchronize_partner_values :223-232 and the

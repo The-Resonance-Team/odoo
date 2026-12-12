@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { computeTicketSeatsLimited, getEventTicketFieldsWhitelist } from '@odoo/addon-event';
+import { computeTicketSeatsLimited, getEventTicketFieldsWhitelist } from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_type_ticket.py (pinned
 // 67611077d3ee)

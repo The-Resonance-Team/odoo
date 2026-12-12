@@ -1,10 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  computeMailSlotScheduledDate,
-  type IntervalType,
-  type IntervalUnit,
-} from '@odoo/addon-event';
+import type { IntervalUnit } from '../index';
+import type { IntervalType } from '../mail';
+import { computeMailSlotScheduledDate } from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_mail_slot.py (pinned
 // 67611077d3ee)

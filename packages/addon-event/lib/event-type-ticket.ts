@@ -5,7 +5,7 @@
 //   _get_event_ticket_fields_whitelist :32-36
 
 /** `_compute_seats_limited` (:27-30): a non-zero maximum limits the seats. */
-export function computeSeatsLimited(seatsMax: number): boolean {
+export function computeTicketSeatsLimited(seatsMax: number): boolean {
   return seatsMax !== 0;
 }
 

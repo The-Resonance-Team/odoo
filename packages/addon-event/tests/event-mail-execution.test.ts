@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { MailSlotRow } from '../mail';
 import {
   buildEventBasedRegistrationDomain,
   planEventBasedExecution,
   planSlotBasedExecution,
-  type MailSlotRow,
-} from '@odoo/addon-event';
+} from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_mail.py (pinned
 // 67611077d3ee)

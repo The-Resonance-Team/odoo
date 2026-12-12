@@ -5,7 +5,7 @@ import {
   checkTicketEntryLimit,
   checkTicketLimitMaxPerOrder,
   checkTicketUnlink,
-} from '@odoo/addon-event';
+} from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_ticket.py (pinned
 // 67611077d3ee)

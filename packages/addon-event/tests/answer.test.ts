@@ -3,7 +3,7 @@ import {
   checkRegistrationAnswerValue,
   checkSelectedQuestionAnswerUnlink,
   computeRegistrationAnswerDisplayName,
-} from '@odoo/addon-event';
+} from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration_answer.py
 // and event_question_answer.py (pinned 67611077d3ee). Odoo case:

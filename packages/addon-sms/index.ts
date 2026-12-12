@@ -1,3 +1,9 @@
+// Public entry point: pure ports of Odoo 20 sms. Implementation lives in lib/
+// and is private (packages/README.md). ORM wiring, recordsets, searches,
+// writes, IAP calls, the bus, the cron, views, data, controllers and the
+// wizards are not ported; docs/diff/sms-core.md, docs/diff/sms-mail.md and
+// docs/diff/sms-misc.md map every method to ported, gap or out of scope.
+
 export type {
   SmsState,
   SmsStateUpdatePlan,
@@ -147,16 +153,15 @@ export type {
   ProviderErrorUpdate,
   SmsNotificationStatus,
   SmsWriteValues,
+  TrackerStateUpdatePlan,
 } from './lib/sms-tracker';
 
 export {
   getIgnoredNotificationStatuses,
   planNotificationUpdate,
   planProviderErrorUpdate,
-  planSmsStateUpdate as planSmsTrackerStateUpdate,
   planSmsWriteFromState,
-  SMS_BOUNCE_DELIVERY_ERRORS,
-  SMS_DELIVERY_ERRORS,
+  planTrackerStateUpdate,
   SMS_STATE_TO_NOTIFICATION_STATUS,
   smsStateToNotificationStatus,
 } from './lib/sms-tracker';

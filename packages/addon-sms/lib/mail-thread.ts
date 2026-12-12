@@ -5,7 +5,7 @@
 // - message_post                   :47-53
 // - _message_sms_schedule_mass     :55-77
 // - _message_sms                  :96-136
-// and sms_content_to_rendered_html (addons/sms/tools/sms_tools.py:8-14),
+// and sms_content_to_rendered_html (addons/sms/tools/sms_tools.py:11-17),
 // html_escape = markupsafe.escape and create_link (odoo/tools/mail.py:613-614).
 // ORM recordsets, searches, creates, sends and the html2plaintext conversion
 // stay in the caller.
@@ -17,6 +17,7 @@ import {
 } from '@odoo/addon-phone-validation';
 
 import type { Domain } from './domain';
+import { resolveSmsRecipients } from './sms-recipients';
 
 // markupsafe.escape (odoo/tools/misc.py:1274).
 const HTML_ESCAPES: Readonly<Record<string, string>> = {
@@ -45,7 +46,7 @@ function createLink(url: string, label: string): string {
 }
 
 /**
- * sms_content_to_rendered_html (sms_tools.py:8-14): the plain text is escaped,
+ * sms_content_to_rendered_html (sms_tools.py:11-17): the plain text is escaped,
  * every URL found in the original text becomes a clickable link, and newlines
  * become <br/>. Returns the HTML the source returns (a Markup string).
  */
@@ -120,7 +121,7 @@ export function formatSmsNumber<Parsed>(
   country: CountryPhoneInfo | null,
   provider: PhoneNumberProvider<Parsed>,
 ): string | null {
-  if (!number) {
+  if (number === null || number === undefined) {
     return null;
   }
   return formatPhoneNumber(number, country, provider) || number;
@@ -163,25 +164,28 @@ export interface MessageSmsRecipients {
  * notification.
  */
 export function planMessageSmsRecipients(values: MessageSmsRecipientValues): MessageSmsRecipients {
-  const smsPidToNumber = new Map(values.smsPidToNumber ?? []);
-  let partnerIds: readonly bigint[] = values.partnerIds ?? [];
-  let smsNumbers: readonly (string | null)[] | null = values.smsNumbers ?? null;
-  const infoPartnerIds = values.info.partnerIds;
-  const infoNumber = values.info.sanitized || values.info.number || '';
-
-  if (values.numberField || (values.partnerIds == null && values.smsNumbers == null)) {
-    if (infoPartnerIds.length > 0 && infoNumber) {
-      smsPidToNumber.set(infoPartnerIds[0], infoNumber);
-    }
-    if (infoPartnerIds.length > 0) {
-      partnerIds = [...infoPartnerIds, ...partnerIds];
-    } else if (infoNumber) {
-      smsNumbers = [infoNumber, ...(smsNumbers ?? [])];
-    } else if (!smsNumbers || smsNumbers.length === 0) {
-      smsNumbers = [null];
-    }
+  const runs =
+    Boolean(values.numberField) || (values.partnerIds == null && values.smsNumbers == null);
+  if (!runs) {
+    return {
+      partnerIds: values.partnerIds ?? [],
+      smsNumbers: values.smsNumbers ?? [],
+      smsPidToNumber: values.smsPidToNumber ?? new Map(),
+    };
   }
-  return { partnerIds, smsNumbers: smsNumbers ?? [], smsPidToNumber };
+  return resolveSmsRecipients({
+    info: {
+      partnerIndex: values.info.partnerIds.length > 0 ? 0 : null,
+      sanitized: values.info.sanitized ?? null,
+      number: values.info.number ?? null,
+      partnerStore: false,
+      fieldStore: null,
+    },
+    partners: values.info.partnerIds.map((id) => ({ id })),
+    partnerIds: values.partnerIds,
+    smsNumbers: values.smsNumbers,
+    smsPidToNumber: values.smsPidToNumber,
+  });
 }
 
 export interface SmsScheduleMassValues {

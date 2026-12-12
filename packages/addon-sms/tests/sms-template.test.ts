@@ -13,8 +13,8 @@ import {
 // Odoo 20 source: odoo-old/addons/sms/models/sms_template.py:12-37 and
 // odoo-old/addons/mail/models/mail_render_mixin.py:292-298, :323-329,
 // :331-337. Odoo test cases: odoo-old/addons/sms/tests/test_sms_template.py
-// test_sms_template_rendering_restricted (:74-96),
-// test_sms_template_rendering_unrestricted (:98-116) and the access rights
+// test_sms_template_rendering_restricted (:74-95),
+// test_sms_template_rendering_unrestricted (:98-117) and the access rights
 // tests (:39-72); the body cases follow tests/test_sms_template.xml.
 
 describe('_unrestricted_rendering and _is_restricted (sms_template.py:12, mail_render_mixin.py:292-298)', () => {

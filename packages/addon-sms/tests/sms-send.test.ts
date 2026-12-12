@@ -10,10 +10,10 @@ import {
 // Odoo 20 source: odoo-old/addons/sms/models/sms_sms.py:195-199, :202-210,
 // :212-230 and :238-246; sms_api.py:37-41, :56-65 for the failure map.
 // Odoo test cases: odoo-old/addons/test_mail_sms/tests/test_sms_sms.py
-// test_sms_send_delete_none (:74-88), test_sms_send_raise (:90-96),
-// test_sms_send_raise_catch (:98-102), test_sms_send_to_process (:104-108),
-// test_sms_send_to_unknown_error (:110-114) and test_sms_send_delete_all
-// (:55-72).
+// test_sms_send_delete_none (:94-106), test_sms_send_raise (:108-112),
+// test_sms_send_raise_catch (:114-117), test_sms_send_to_process (:119-122),
+// test_sms_send_to_unknown_error (:124-127) and test_sms_send_delete_all
+// (:51-76).
 
 describe('buildSmsMessages (_send_with_api, :195-199)', () => {
   test('groups by body and keeps the first-seen order', () => {

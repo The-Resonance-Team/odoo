@@ -10,25 +10,10 @@
 
 import type { NotificationStatus } from '@odoo/addon-mail';
 
-/** `sms.sms.state` (sms_sms.py:47-54). */
-export type SmsState = 'outgoing' | 'process' | 'pending' | 'sent' | 'error' | 'canceled';
+import { BOUNCE_DELIVERY_ERRORS, DELIVERY_ERRORS, type SmsState } from './sms-state';
 
 /** `mail.notification.notification_status`, extended by sms states. */
 export type SmsNotificationStatus = NotificationStatus | 'process' | 'pending';
-
-/** `sms.sms.BOUNCE_DELIVERY_ERRORS` (sms_sms.py:33-35). */
-export const SMS_BOUNCE_DELIVERY_ERRORS: ReadonlySet<string> = new Set([
-  'sms_invalid_destination',
-  'sms_not_allowed',
-  'sms_rejected',
-]);
-
-/** `sms.sms.DELIVERY_ERRORS` (sms_sms.py:37-39). */
-export const SMS_DELIVERY_ERRORS: ReadonlySet<string> = new Set([
-  'sms_expired',
-  'sms_not_delivered',
-  ...SMS_BOUNCE_DELIVERY_ERRORS,
-]);
 
 /** `SMS_STATE_TO_NOTIFICATION_STATUS` (sms_tracker.py:22-31). */
 export const SMS_STATE_TO_NOTIFICATION_STATUS: Readonly<Record<SmsState, SmsNotificationStatus>> = {
@@ -64,8 +49,8 @@ export interface ProviderErrorUpdate {
 export function planProviderErrorUpdate(
   providerError: string,
   failureReason: string | null = null,
-  deliveryErrors: ReadonlySet<string> = SMS_DELIVERY_ERRORS,
-  bounceDeliveryErrors: ReadonlySet<string> = SMS_BOUNCE_DELIVERY_ERRORS,
+  deliveryErrors: ReadonlySet<string> = DELIVERY_ERRORS,
+  bounceDeliveryErrors: ReadonlySet<string> = BOUNCE_DELIVERY_ERRORS,
 ): ProviderErrorUpdate {
   let failureType = `sms_${providerError}`;
   let reason = failureReason;
@@ -170,7 +155,7 @@ export function planNotificationUpdate(
   };
 }
 
-export interface SmsStateUpdatePlan {
+export interface TrackerStateUpdatePlan {
   readonly notificationStatus: SmsNotificationStatus;
   readonly smsWrite: SmsWriteValues | null;
   readonly notificationUpdate: NotificationUpdatePlan;
@@ -180,13 +165,13 @@ export interface SmsStateUpdatePlan {
  * `_action_update_from_sms_state` (sms_tracker.py:58-61): map the SMS state,
  * then plan the SMS write and the notification update.
  */
-export function planSmsStateUpdate(
+export function planTrackerStateUpdate(
   smsState: SmsState,
   failureType: string | null = null,
   failureReason: string | null = null,
   currentStatuses: readonly (SmsNotificationStatus | null)[] = [],
   skipMessageNotification = false,
-): SmsStateUpdatePlan {
+): TrackerStateUpdatePlan {
   const notificationStatus = smsStateToNotificationStatus(smsState);
   return {
     notificationStatus,

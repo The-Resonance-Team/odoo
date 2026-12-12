@@ -11,7 +11,7 @@ import {
 // Odoo 20 source: odoo-old/addons/sms/models/sms_sms.py:23-39, :90-96,
 // :98-105 and :232-236. Odoo test cases: odoo-old/addons/test_mail_sms/tests/
 // test_sms_management.py test_sms_set_cancel/error/outgoing (:91-145) and
-// odoo-old/addons/test_mail_sms/tests/test_sms_sms.py (:74-99) for the states.
+// odoo-old/addons/test_mail_sms/tests/test_sms_sms.py (:51-127, including test_sms_send_delete_none 94-106 for pending) for the states.
 
 describe('IAP_TO_SMS_STATE_SUCCESS (:23-31)', () => {
   test('maps the send success states', () => {

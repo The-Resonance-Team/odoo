@@ -87,7 +87,8 @@ DML around it are ported.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-sms/tests/` (73 tests across six files):
+**Verified** by the six SMS-core test files of `packages/addon-sms/tests/`
+(73 tests; the whole package has 199 across 18 files):
 the IAP success and failure vocabulary, bounce and delivery error sets,
 tracker assignment, the state-update plan, body grouping, the send failure
 fallback, the result plan (success, process, sent, known and unknown failure,

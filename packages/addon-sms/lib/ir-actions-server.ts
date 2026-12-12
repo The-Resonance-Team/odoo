@@ -67,12 +67,15 @@ export interface SmsActionWarningInput {
   readonly modelTransient: boolean;
   readonly modelIsMailThread: boolean;
   readonly actionModelId: number | null;
+  /** Whether `sms_template_id` is set; its model can be empty. */
+  readonly hasTemplate: boolean;
   readonly templateModelId: number | null;
 }
 
 /**
  * `_get_warning_messages` (ir_actions_server.py:57-71): the SMS warnings,
- * after the base ones. A template without a model never warns.
+ * after the base ones. A template whose model differs from the action's
+ * warns, including a template without a model when the action has one.
  */
 export function getSmsActionWarnings(input: SmsActionWarningInput): string[] {
   const warnings: string[] = [];
@@ -82,7 +85,7 @@ export function getSmsActionWarnings(input: SmsActionWarningInput): string[] {
   if (input.modelTransient || !input.modelIsMailThread) {
     warnings.push('Sending SMS can only be done on a not transient mail.thread model');
   }
-  if (input.templateModelId !== null && input.templateModelId !== input.actionModelId) {
+  if (input.hasTemplate && input.templateModelId !== input.actionModelId) {
     warnings.push(`SMS template model of ${input.actionName} does not match action model.`);
   }
   return warnings;

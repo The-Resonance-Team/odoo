@@ -1,19 +1,19 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+  BOUNCE_DELIVERY_ERRORS,
+  DELIVERY_ERRORS,
   getIgnoredNotificationStatuses,
   planNotificationUpdate,
   planProviderErrorUpdate,
-  planSmsTrackerStateUpdate,
   planSmsWriteFromState,
-  SMS_BOUNCE_DELIVERY_ERRORS,
-  SMS_DELIVERY_ERRORS,
+  planTrackerStateUpdate,
   SMS_STATE_TO_NOTIFICATION_STATUS,
   smsStateToNotificationStatus,
 } from '../index';
 
 // Odoo 20 source: odoo-old/addons/sms/models/sms_tracker.py:22-99 and the
-// sms.sms delivery error sets (sms_sms.py:33-39).
+// sms.sms delivery error sets (sms_sms.py:33-39, canonical in sms-state.ts).
 // Odoo tests: addons/sms/tests/test_sms_composer.py exercises only the
 // pending and sent notification paths
 // (test_message_post_sms_vs_notification :19-47,
@@ -74,12 +74,12 @@ describe('planProviderErrorUpdate (_action_update_from_provider_error, :41-56)',
   });
 
   test('the delivery error sets come from sms.sms', () => {
-    expect([...SMS_BOUNCE_DELIVERY_ERRORS]).toEqual([
+    expect([...BOUNCE_DELIVERY_ERRORS]).toEqual([
       'sms_invalid_destination',
       'sms_not_allowed',
       'sms_rejected',
     ]);
-    expect([...SMS_DELIVERY_ERRORS].sort()).toEqual([
+    expect([...DELIVERY_ERRORS].sort()).toEqual([
       'sms_expired',
       'sms_invalid_destination',
       'sms_not_allowed',
@@ -166,9 +166,9 @@ describe('planNotificationUpdate (_update_sms_notifications, :77-99)', () => {
   });
 });
 
-describe('planSmsTrackerStateUpdate (_action_update_from_sms_state, :58-61)', () => {
+describe('planTrackerStateUpdate (_action_update_from_sms_state, :58-61)', () => {
   test('plans the state mapping, the SMS write and the notification update', () => {
-    expect(planSmsTrackerStateUpdate('sent', null, null, ['pending'])).toEqual({
+    expect(planTrackerStateUpdate('sent', null, null, ['pending'])).toEqual({
       notificationStatus: 'sent',
       smsWrite: { state: 'sent', failure_type: null },
       notificationUpdate: {
@@ -184,7 +184,7 @@ describe('planSmsTrackerStateUpdate (_action_update_from_sms_state, :58-61)', ()
   });
 
   test('an error state maps to exception and writes no SMS', () => {
-    const plan = planSmsTrackerStateUpdate('error', 'sms_server', 'gateway down', ['ready']);
+    const plan = planTrackerStateUpdate('error', 'sms_server', 'gateway down', ['ready']);
     expect(plan.notificationStatus).toBe('exception');
     expect(plan.smsWrite).toBeNull();
     expect(plan.notificationUpdate.writeValues).toEqual({

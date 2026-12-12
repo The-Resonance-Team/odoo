@@ -30,8 +30,8 @@ The addon tier order is declared in `.dependency-cruiser.cjs`:
 the Odoo manifest dependencies (`base`, `iap_mail`, `mail`,
 `phone_validation`). The ported functions import `addon-mail` (the
 `NotificationStatus` type) and `addon-phone-validation`
-(`getNumberFields`); `addon-iap-mail` is a manifest dependency represented
-by the tier order, and no ported function needs its exports yet.
+(`getNumberFields`); `addon-iap-mail` is imported by `sms-send.ts`
+(`buildNoCreditNotification`).
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee` (`addons/sms/` unless stated otherwise). Line numbers are
@@ -136,3 +136,7 @@ Everything else derives from the source and is marked so in the tests.
   of a mail recordset.
 - The SMS delivery error sets, which live on `sms.sms`, are exported
   constants with `sms.sms` as their source.
+- Record ids are `bigint` in the ORM-facing ports. The JSON-serialized values
+  of `iap_account.ts` and `ir_actions_server.ts` (context entries, action
+  model and template ids) stay `number`: bigint is not JSON-serializable and
+  Odoo sends them as plain integers over RPC.

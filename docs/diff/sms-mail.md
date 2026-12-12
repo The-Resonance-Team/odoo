@@ -14,8 +14,10 @@ point, `packages/addon-sms/index.ts`, with `lib/` private. Tests import only
 that root file. The addon tier order is declared in `.dependency-cruiser.cjs`:
 `addon-sms` sits in tier 4, above `addon-mail` and `addon-phone-validation`
 (tier 2) and `addon-iap-mail` (tier 3). The package declares all three as
-workspace dependencies; only `addon-phone-validation` is imported today, by
-`formatSmsNumber`.
+workspace dependencies. Across the package, `addon-mail` is imported by
+`sms-template.ts` and `sms-tracker.ts`, `addon-iap-mail` by `sms-send.ts`, and
+`addon-phone-validation` by `ir-model.ts`, `sms-recipients.ts`, `mail-thread.ts`
+and `formatSmsNumber`.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee` (`addons/sms/` unless stated otherwise). Line numbers are that
@@ -58,7 +60,7 @@ the source.
 | `message_post` SMS body handling | `47-53` | `planSmsMessagePost`, `smsContentToRenderedHtml` | **Ported** for the branch: an `sms` message keeps the original body as `sms_content` and posts the rendered HTML; other types are unchanged. `html2plaintext`, sanitization, the post itself and the notification are the caller's. Evidence: `addons/sms/tests/test_sms_composer.py` `test_message_post_sms_vs_notification`. |
 | `_message_sms_schedule_mass` | `55-77` | `planSmsScheduleMass` | **Ported** for the composer context and create values (mass mode, res model/ids, template id, body only without a template, `mass_force_send = False`, `mass_keep_log = True`, caller overrides). Creating and sending the composer is the caller's. Evidence: `addons/test_mail_sms/tests/test_sms_post.py` `test_message_schedule_sms*` (context shape derived from the source). |
 | `_message_sms_with_template` | `79-94` | none | **Gap**: template/xmlid selection and rendering are `sms.template` + inline-template + ORM work. Odoo tests `test_message_sms_with_template*` exercise it end to end. |
-| `_message_sms` recipient preparation | `96-136` | `planMessageSmsRecipients` | **Ported** for the recipient preparation: a forced number field (or no partner/number given) reads the record phone info, sets the first partner number, prepends the info partners, adds a partnerless number, and falls back to one falsy entry so the failure is fixable. `_phone_get_recipients_info`, `message_post` and the subtype xmlid are the caller's. Evidence: `addons/test_mail_sms/tests/test_sms_post.py` `test_message_sms_on_*` and `test_message_sms_model_*`. |
+| `_message_sms` recipient preparation | `96-136` | `planMessageSmsRecipients` | **Ported** as a wrapper over the canonical `resolveSmsRecipients` (`docs/diff/sms-core.md` owns the recipient mapping at `113-126`): it applies the number-field/empty-argument gate, then the same first-partner number, info-partner prepend, partnerless number and one-falsy-entry fallback. `_phone_get_recipients_info`, `message_post` and the subtype xmlid are the caller's. Evidence: `addons/test_mail_sms/tests/test_sms_post.py` `test_message_sms_on_*` and `test_message_sms_model_*`. |
 | `_notify_thread` SMS override | `138-144` | none | **Gap**: the scheduled-date branch uses `mail.message.schedule`; scheduling is not ported. Odoo test `test_message_sms_schedule`. |
 | `_notify_thread_by_sms` | `146-230` | `planSmsNotifications` | **Ported** for the plan: body choice (`sms_content or html2plaintext(body)`), partner recipients with forced or phone number formatted when possible, additional numbers formatted and deduplicated against partner numbers, falsy numbers as `sms_number_missing` errors, and the ready/exception notification values. `sms.sms` create/send, database ids, uuids, IAP failures and `html2plaintext` are the caller's; `trackSms` marks the tracker creation. Evidence: `addons/test_mail_sms/tests/test_sms_post.py` `test_message_sms_internals_*`, `test_message_sms_on_numbers*`, `test_message_sms_on_partner_ids*`. |
 | `_get_notify_valid_parameters` | `232-236` | `getNotifyValidParameters` | **Ported**: the base set plus `put_in_queue`, `sms_numbers`, `sms_pid_to_number`, `sms_content`, `sms_type`. No Odoo test. |

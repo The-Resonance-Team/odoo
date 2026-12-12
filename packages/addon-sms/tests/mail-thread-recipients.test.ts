@@ -203,9 +203,10 @@ describe('formatSmsNumber (phone_validation _phone_format)', () => {
     expect(formatSmsNumber('bad', { code: 'BE', phoneCode: 32 }, provider)).toBe('bad');
   });
 
-  test('an empty number stays Odoo False', () => {
+  test('an unset number stays Odoo False, an empty string stays empty', () => {
+    // `_phone_format(...) or number`: False stays False, '' stays ''.
     expect(formatSmsNumber(null, { code: 'BE', phoneCode: 32 }, provider)).toBeNull();
-    expect(formatSmsNumber('', { code: 'BE', phoneCode: 32 }, provider)).toBeNull();
+    expect(formatSmsNumber('', { code: 'BE', phoneCode: 32 }, provider)).toBe('');
   });
 });
 

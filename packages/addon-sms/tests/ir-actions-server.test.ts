@@ -76,6 +76,7 @@ describe('getSmsActionWarnings (_get_warning_messages, :57-71)', () => {
     modelTransient: false,
     modelIsMailThread: true,
     actionModelId: 3,
+    hasTemplate: true,
     templateModelId: 3,
   };
 
@@ -100,6 +101,19 @@ describe('getSmsActionWarnings (_get_warning_messages, :57-71)', () => {
     expect(getSmsActionWarnings({ ...base, templateModelId: 4 })).toEqual([
       'SMS template model of Send Welcome does not match action model.',
     ]);
+  });
+
+  test('a template without a model warns when the action has one', () => {
+    // Odoo tests sms_template_id and its model_id, not the model alone.
+    expect(getSmsActionWarnings({ ...base, templateModelId: null })).toEqual([
+      'SMS template model of Send Welcome does not match action model.',
+    ]);
+  });
+
+  test('no template never warns', () => {
+    expect(getSmsActionWarnings({ ...base, hasTemplate: false, templateModelId: null })).toEqual(
+      [],
+    );
   });
 
   test('both warnings are kept in source order', () => {

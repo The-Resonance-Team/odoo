@@ -1,10 +1,10 @@
-// Public entry point: pure ports of Odoo 20 sms.sms and sms.template
-// behavior. Implementation lives in lib/ and is private
-// (packages/README.md). ORM wiring, searches, record locks, writes, IAP calls,
-// the bus and the cron, views, data and controllers are not ported;
-// docs/diff/sms-core.md maps every method to ported, out of scope or unknown.
+export type {
+  SmsState,
+  SmsStateUpdatePlan,
+  SmsTrackerCandidate,
+  SmsTrackerRecord,
+} from './lib/sms-state';
 
-export type { SmsState } from './lib/sms-state';
 export {
   BOUNCE_DELIVERY_ERRORS,
   computeSmsTrackerIds,
@@ -12,7 +12,6 @@ export {
   IAP_TO_SMS_STATE_SUCCESS,
   planSmsStateUpdate,
 } from './lib/sms-state';
-export type { SmsStateUpdatePlan, SmsTrackerCandidate, SmsTrackerRecord } from './lib/sms-state';
 
 export type {
   SmsIapMessage,
@@ -25,6 +24,7 @@ export type {
   SmsTrackerUpdate,
   SmsUuidRecord,
 } from './lib/sms-send';
+
 export {
   buildSmsMessages,
   collectNoCreditNotifications,
@@ -39,6 +39,7 @@ export type {
   SmsResendPlan,
   SmsResendRecord,
 } from './lib/sms-queue';
+
 export {
   getSendBatchSize,
   planResendFailed,
@@ -48,6 +49,7 @@ export {
 } from './lib/sms-queue';
 
 export type { SmsGcOptions, SmsGcPlan, SmsGcRecord } from './lib/sms-gc';
+
 export { planSmsGc } from './lib/sms-gc';
 
 export type {
@@ -55,6 +57,7 @@ export type {
   SmsTemplateAccessValues,
   SmsTemplateModelRecord,
 } from './lib/sms-template';
+
 export {
   applySmsTemplateDefaultGet,
   checkSmsTemplateAccessRight,
@@ -70,4 +73,70 @@ export type {
   SmsRecipientResolution,
   SmsRecipientResolutionInput,
 } from './lib/sms-recipients';
+
 export { resolveSmsRecipients } from './lib/sms-recipients';
+
+export type { Domain, DomainLeaf } from './lib/domain';
+
+export type { SmsErrorNotification } from './lib/mail-message';
+
+export { computeHasSmsError, searchHasSmsError } from './lib/mail-message';
+
+export type { SmsIdNotification, SmsRecordRef } from './lib/mail-notification';
+
+export { computeSmsIdAssignment } from './lib/mail-notification';
+
+export type {
+  SmsFollowerRecord,
+  SmsRecipientDataValues,
+  SmsRecipientInfo,
+} from './lib/mail-followers';
+
+export { computeSmsRecipientData } from './lib/mail-followers';
+
+export type {
+  MessageSmsRecipientValues,
+  MessageSmsRecipients,
+  PhoneRecipientInfo,
+  SmsMessagePostPlan,
+  SmsScheduleMassPlan,
+  SmsScheduleMassValues,
+} from './lib/mail-thread';
+
+export {
+  computeMessageHasSmsError,
+  formatSmsNumber,
+  planMessageSmsRecipients,
+  planSmsMessagePost,
+  planSmsScheduleMass,
+  searchMessageHasSmsError,
+  smsContentToRenderedHtml,
+} from './lib/mail-thread';
+
+export type {
+  PartnerPhone,
+  PlannedSms,
+  PlannedSmsNotification,
+  SmsMessageRef,
+  SmsNotificationPlan,
+  SmsNotificationValues,
+  SmsRecipientRow,
+} from './lib/mail-thread-notify';
+
+export {
+  getNotifyValidParameters,
+  planSmsNotifications,
+  shouldCancelSmsNotifications,
+} from './lib/mail-thread-notify';
+
+export type {
+  ScheduledMessageEditFormAction,
+  ScheduledMessageEditFormValues,
+  ScheduledMessagePostPlan,
+  ScheduledMessagePostValues,
+} from './lib/mail-scheduled-message';
+
+export {
+  planScheduledMessageEditForm,
+  planScheduledMessagePost,
+} from './lib/mail-scheduled-message';

@@ -13,6 +13,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
 | [Base address extended](base-address-extended.md) | Street split/join helpers, `res.city` display name and `res.partner` city/country onchange decisions |
 | [Calendar event core](calendar-event.md) | `calendar.event` pure computes: start/stop dates, duration, stop, date inverse, display name and privacy check, default alarm links, weekday occurrence |
+| [Event core](event-core.md) | `event.event` pure computes: default dates, seats and registration open/sold-out decisions, ongoing/finished and one-day dates, date timezone and relative range, seats maximum/limitation, tags/note/kanban/ticket instructions/URL/display name, slot and closing-date and URL checks, seat availability and verification; `event.type` mail defaults and seats maximum; `event.stage` defaults; `event.tag` sequence/color defaults; `digest` KPI settings; `res.partner` Google Maps signed image; `res.config.settings` Google Maps helpers |
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Vietnam localization](l10n-vn.md) | VietQR payload builder, proxy types, QR error messages and the Form 01/GTGT report structure |

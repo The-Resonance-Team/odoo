@@ -1,3 +1,8 @@
+// Pure port of the calendar.event weekday occurrence.
+// Source: odoo-old/addons/calendar/models/calendar_event.py (pinned
+// 67611077d3ee)
+//   get_weekday_occurence :80-93
+
 import type { CalendarDate } from '@odoo/addon-mail';
 
 /**

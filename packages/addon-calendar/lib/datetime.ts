@@ -1,6 +1,9 @@
 // Naive-UTC datetime and timezone wall-clock helpers shared by the calendar
 // ports. The repo convention: Odoo naive datetimes are Date values whose UTC
 // fields carry the wall clock, and timezones resolve through Intl.
+// Source: odoo-old/odoo/fields.py (pinned 67611077d3ee)
+//   Datetime.to_string :9215-9224
+//   Date.to_string     :9145-9154
 
 import type { CalendarDate } from '@odoo/addon-mail';
 
@@ -44,7 +47,7 @@ export function wallParts(
 }
 
 /** Offset of `timeZone` at `instant`, in ms, positive east of UTC. */
-export function timeZoneOffset(instant: Date, timeZone: string): number {
+function timeZoneOffset(instant: Date, timeZone: string): number {
   const [year, month, day, hour, minute, second] = wallParts(instant, timeZone);
   const asUtc = Date.UTC(year, month, day, hour, minute, second);
   return asUtc - Math.floor(instant.getTime() / 1000) * 1000;

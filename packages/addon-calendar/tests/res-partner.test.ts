@@ -1,12 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
-import type { AttendeeRecord, BusyEvent, MeetingRow, PartnerNode } from '../index';
+import type { BusyEvent, MeetingRow, PartnerNode } from '../index';
 import {
   computeCreationMessage,
   computeMeeting,
   computeMeetingCount,
   computeMeetingDisplay,
-  getAttendeeDetail,
   getBusyCalendarEvents,
 } from '../index';
 
@@ -107,98 +106,6 @@ describe('computeMeetingDisplay', () => {
       nextMeetingStart: new Map(),
     });
     expect(display.get(3)).toEqual({ label: 'No Meetings', nextDate: null });
-  });
-});
-
-describe('getAttendeeDetail', () => {
-  // get_attendee_detail :82-106.
-  const attendees: readonly AttendeeRecord[] = [
-    {
-      id: 1001,
-      partnerId: 10,
-      state: 'accepted',
-      eventId: 100,
-      eventUserId: 1,
-      eventUserPartnerId: 50,
-      eventIsOrganizerAlone: true,
-      partnerDisplayName: 'Alice',
-      partnerShare: false,
-    },
-    {
-      id: 1002,
-      partnerId: 11,
-      state: 'needsAction',
-      eventId: 100,
-      eventUserId: 1,
-      eventUserPartnerId: 50,
-      eventIsOrganizerAlone: true,
-      partnerDisplayName: 'Bob',
-      partnerShare: true,
-    },
-    {
-      id: 1003,
-      partnerId: 12,
-      state: 'declined',
-      eventId: 100,
-      eventUserId: 1,
-      eventUserPartnerId: 50,
-      eventIsOrganizerAlone: true,
-      partnerDisplayName: 'Carol',
-      partnerShare: false,
-    },
-    {
-      id: 1004,
-      partnerId: 50,
-      state: 'accepted',
-      eventId: 100,
-      eventUserId: 1,
-      eventUserPartnerId: 50,
-      eventIsOrganizerAlone: true,
-      partnerDisplayName: 'Zoe',
-      partnerShare: false,
-    },
-  ];
-
-  test('attendees of the given partners are described in order', () => {
-    expect(
-      getAttendeeDetail({
-        partnerIds: [10, 11, 50],
-        currentUserId: 1,
-        currentUserPartnerId: 10,
-        attendees,
-      }),
-    ).toEqual([
-      {
-        id: 10,
-        name: 'Alice',
-        status: 'accepted',
-        eventId: 100,
-        attendeeId: 1001,
-        isAlone: true,
-        isOrganizer: 0,
-        isInternal: true,
-      },
-      {
-        id: 11,
-        name: 'Bob',
-        status: 'needsAction',
-        eventId: 100,
-        attendeeId: 1002,
-        isAlone: false,
-        isOrganizer: 0,
-        isInternal: false,
-      },
-      {
-        id: 50,
-        name: 'Zoe',
-        status: 'accepted',
-        eventId: 100,
-        attendeeId: 1004,
-        isAlone: false,
-        isOrganizer: 1,
-        isInternal: true,
-      },
-    ]);
   });
 });
 

@@ -29,15 +29,7 @@ export const RRULE_WEEKDAYS: Readonly<Record<WeekdaySelection, RruleWeekday>> = 
 };
 
 /** Field order used by `_get_week_days` (:567-582), Monday first. */
-export const WEEKDAY_KEYS: readonly WeekdayKey[] = [
-  'mon',
-  'tue',
-  'wed',
-  'thu',
-  'fri',
-  'sat',
-  'sun',
-];
+const WEEKDAY_KEYS: readonly WeekdayKey[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 /** dateutil weekday index (0 = Monday) to code. */
 export const RRULE_WEEKDAYS_BY_INDEX: readonly RruleWeekday[] = [
   'MO',

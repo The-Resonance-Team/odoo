@@ -135,55 +135,6 @@ export interface AttendeeRecord {
   readonly partnerShare: boolean;
 }
 
-export interface AttendeeDetailInput {
-  /** res.partner ids in `self`. */
-  readonly partnerIds: readonly number[];
-  readonly currentUserId: number;
-  readonly currentUserPartnerId: number;
-  /** `meetings.attendee_ids`, meetings in browse order. */
-  readonly attendees: readonly AttendeeRecord[];
-}
-
-export interface AttendeeDetail {
-  readonly id: number;
-  readonly name: string;
-  readonly status: string;
-  readonly eventId: number;
-  readonly attendeeId: number;
-  readonly isAlone: boolean;
-  readonly isOrganizer: 0 | 1;
-  readonly isInternal: boolean;
-}
-
-/**
- * `get_attendee_detail` (res_partner.py:82-106): attendee rows for meetings,
- * restricted to the partners in `self`, flagging the organizer and whether the
- * organizer is alone.
- */
-export function getAttendeeDetail(input: AttendeeDetailInput): AttendeeDetail[] {
-  const partnerIds = new Set(input.partnerIds);
-  const details: AttendeeDetail[] = [];
-  for (const attendee of input.attendees) {
-    if (!partnerIds.has(attendee.partnerId)) {
-      continue;
-    }
-    const attendeeIsOrganizer =
-      input.currentUserId === attendee.eventUserId &&
-      attendee.partnerId === input.currentUserPartnerId;
-    details.push({
-      id: attendee.partnerId,
-      name: attendee.partnerDisplayName,
-      status: attendee.state,
-      eventId: attendee.eventId,
-      attendeeId: attendee.id,
-      isAlone: attendee.eventIsOrganizerAlone && attendeeIsOrganizer,
-      isOrganizer: attendee.partnerId === attendee.eventUserPartnerId ? 1 : 0,
-      isInternal: !attendee.partnerShare,
-    });
-  }
-  return details;
-}
-
 export interface BusyEvent {
   readonly id: number;
   readonly partnerIds: readonly number[];

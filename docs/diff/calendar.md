@@ -8,7 +8,7 @@ behavior of five model files in `packages/addon-calendar`: one root entry
 point, `packages/addon-calendar/index.ts`, with `lib/` private. Tests import
 only that root file. The addon tier order is declared in
 `.dependency-cruiser.cjs`: `addon-calendar` sits in tier 3, above
-`addon-mail` (tier 2) and `addon-resource` (tier 1), matching the Odoo
+`addon-mail` (tier 2), the only addon dependency, matching the Odoo
 manifest dependency on `mail`.
 
 Out of scope: views, assets, the frontend, controllers, security, data and
@@ -108,7 +108,7 @@ not mean the ORM wiring, dateutil objects or DML around it are ported.
 | `_compute_meeting_count` | `:23-27` | `computeMeetingCount` | **Ported**, verified through the meeting map. |
 | `_compute_meeting_display` | `:29-47` | `computeMeetingDisplay` | **Ported**, verified for a next meeting in two timezones, past meetings only and no meeting. The `_read_group` result and partner timezone are inputs. |
 | `_compute_meeting` | `:49-80` | `computeMeeting` | **Ported**, verified by test_meeting_count (test_res_partner.py:10): the parent/child counts 7, 2, 6, 3, 2, 1, 1 and the subtree union. The SQL rows after ir.rules are inputs; the multi-company access case (:81) is caller access behavior. |
-| `get_attendee_detail` | `:82-106` | `getAttendeeDetail` | **Ported**, verified for partner filtering, organizer/alone flags, internal flag and order. |
+| `get_attendee_detail` | `:82-106` | `computeAttendeeDetails` | **Ported** in [calendar-attendee.md](calendar-attendee.md); this ledger keeps no second port. |
 | `_creation_message` | `:108-113` | `computeCreationMessage` | **Ported**, verified for the calendar-sync context and the base fallback. |
 | `_set_calendar_last_notif_ack` | `:115-117` | none | **Out of scope**: write. |
 | `action_schedule_meeting` | `:119-134` | none | **Out of scope**: window action and views (UI). |

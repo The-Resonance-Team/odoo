@@ -221,7 +221,6 @@ export {
 } from './lib/res-users';
 
 export type {
-  AttendeeDetailInput,
   AttendeeRecord,
   BusyCalendarEventsInput,
   BusyEvent,
@@ -237,6 +236,5 @@ export {
   computeMeeting,
   computeMeetingCount,
   computeMeetingDisplay,
-  getAttendeeDetail,
   getBusyCalendarEvents,
 } from './lib/res-partner';

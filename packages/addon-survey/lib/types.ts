@@ -35,6 +35,19 @@ export type QuestionType =
   | 'datetime'
   | 'matrix';
 
+/** survey.user_input.line answer_type selection (survey_user_input.py:731-739). */
+export type AnswerType =
+  | 'text_box'
+  | 'char_box'
+  | 'numerical_box'
+  | 'scale'
+  | 'date'
+  | 'datetime'
+  | 'suggestion';
+
+/** The four buckets of survey.user_input._prepare_statistics. */
+export type AnswerResult = 'correct' | 'partial' | 'incorrect' | 'skipped';
+
 /** session_state selection (survey_survey.py:164-167). */
 export type SessionState = 'ready' | 'in_progress' | null;
 

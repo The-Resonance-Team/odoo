@@ -182,3 +182,73 @@ export type {
   CorrectAnswerQuestion,
   SuggestedAnswerRow,
 } from './lib/question-stats-summary';
+
+// survey.user_input answer, scoring and statistics helpers (survey answers
+// and scoring slice, docs/diff/survey-scoring.md). Names the survey core above
+// already exports keep their core meaning; the answer-side duplicates are
+// aliased to a domain name here.
+
+export type {
+  AnswerLineValues,
+  AnswerMatchingInput,
+  AnswerScoreContext,
+  AnswerScoreValues,
+  AnswerTypeCheckValues,
+  AnswerValueFields,
+  SessionAnswerContext,
+} from './lib/answer';
+export type { AnswerQuestionValues as AnswerLineQuestionValues } from './lib/answer';
+export { checkAnswerTypeSkipped, computeAnswerScore, getAnswerValue } from './lib/answer';
+export { getAnswerMatchingDomain as getAnswerLineMatchingDomain } from './lib/answer';
+
+export type {
+  Domain,
+  DomainLeaf,
+  ScoredQuestionInput,
+  SuggestedAnswerDomainInput,
+} from './lib/question-scoring';
+export { getSuggestedAnswerMatchingDomain } from './lib/question-scoring';
+
+export type {
+  CertificationInput,
+  GlobalSuccessInput,
+  GlobalSuccessStatistics,
+  MaxObtainableQuestion,
+  ScoringAfterPageSurvey,
+  ScoringQuestion,
+  ScoringSuccessInput,
+  ScoringTypeInput,
+  ScoringValues,
+  ScoringValuesInput,
+  SessionShowLeaderboardInput,
+  SuggestedAnswerScore,
+  SurveyScoringValidityInput,
+} from './lib/scoring';
+export {
+  checkSurveyScoringValidity,
+  computeGlobalSuccessStatistics,
+  computeScoringSuccess,
+  computeScoringValues,
+} from './lib/scoring';
+export { checkScoringAfterPageAvailability as checkSurveysScoringAfterPageAvailability } from './lib/scoring';
+export { computeSessionShowLeaderboard as computeSessionShowLeaderboardFromFlags } from './lib/scoring';
+
+export type {
+  MultipleChoiceAnswerResultInput,
+  SectionCounts,
+  SimpleChoiceAnswerResultInput,
+  StatisticsAnswerLine,
+  StatisticsQuestion,
+  StatisticsSuggestedAnswer,
+  StatisticsTotal,
+  UserInputStatistics,
+  UserInputStatisticsInput,
+} from './lib/statistics';
+export {
+  classifyMultipleChoiceAnswer,
+  classifySimpleAnswer,
+  classifySimpleChoiceAnswer,
+  prepareUserInputStatistics,
+} from './lib/statistics';
+
+export type { AnswerResult, AnswerType } from './lib/types';

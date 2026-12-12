@@ -7,14 +7,13 @@
 export type { PresenceCheckResult, PresenceCheckValues } from './lib/presence-check';
 export { computePresenceCheck } from './lib/presence-check';
 
-export type { PresenceStateValues } from './lib/presence-state';
+export type { HrPresenceState, PresenceStateValues } from './lib/presence-state';
 export {
   computePresenceState,
   computePublicPresenceState,
   HR_PRESENCE_STATE_LABELS,
   presenceStateLabel,
 } from './lib/presence-state';
-export type { HrPresenceState } from './lib/presence-state';
 
 export type { ManualPresenceValues } from './lib/manual-presence';
 export { checkManualPresenceAccess, manualPresenceValues } from './lib/manual-presence';

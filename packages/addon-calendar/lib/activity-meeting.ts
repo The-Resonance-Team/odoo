@@ -145,7 +145,8 @@ export interface ActivityCreateContext {
   readonly default_res_model: string | null;
   readonly default_name: string | null;
   readonly default_description: string;
-  readonly default_meeting_activity_ids: readonly [6, 0, readonly bigint[]];
+  /** Odoo's context value is `[(6, 0, ids)]`: a list containing the command. */
+  readonly default_meeting_activity_ids: readonly [readonly [6, 0, readonly bigint[]]];
   readonly default_partner_ids: readonly bigint[];
   readonly default_user_id: bigint | null;
   readonly initial_date: CalendarDate;
@@ -169,7 +170,7 @@ export function computeActivityCreateContext(
     default_res_model: values.defaultResModel ?? null,
     default_name: values.resName,
     default_description: values.description,
-    default_meeting_activity_ids: [6, 0, [...values.meetingActivityIds]],
+    default_meeting_activity_ids: [[6, 0, [...values.meetingActivityIds]]],
     default_partner_ids: [...values.partnerIds],
     default_user_id: values.userId,
     initial_date: values.initialDate,

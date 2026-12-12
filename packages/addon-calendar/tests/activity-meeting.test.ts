@@ -188,7 +188,7 @@ describe('computeActivityCreateContext', () => {
       default_res_model: 'res.partner',
       default_name: 'Meeting with partner',
       default_description: '<p>Agenda</p>',
-      default_meeting_activity_ids: [6, 0, [1n]],
+      default_meeting_activity_ids: [[6, 0, [1n]]],
       default_partner_ids: [3n, 4n],
       default_user_id: 2n,
       initial_date: '2025-06-19',

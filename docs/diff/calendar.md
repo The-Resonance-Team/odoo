@@ -93,7 +93,7 @@ not mean the ORM wiring, dateutil objects or DML around it are ported.
 | `_compute_primary_calendar` | `:20-24` | `computePrimaryCalendar` | **Ported**, verified for a primary owner, a primary reader and no match. |
 | `_compute_calendar_ids` | `:26-34` | `computeCalendarIds` | **Ported**, verified for all/owned/writable sets and a user without membership (test_res_users_calendars.py). |
 | `_find_or_create_primary_calendar` | `:36-43` | none | **Out of scope**: creation. |
-| `_generate_primary_calendar` | `:45-60` | `computePrimaryCalendarCreateValues` | **Ported** as the create values, verified for the public default and a configured privacy (test_res_users.py:8); the create is caller behavior. |
+| `_generate_primary_calendar` | `:45-60` | `computePrimaryCalendarCreateValues` | **Ported** as the create values, verified for the public default and a configured privacy (test_res_users.py:9); the create is caller behavior. |
 | `get_selected_calendars_partner_ids` | `:62-79` | `computeSelectedCalendarPartnerIds` | **Ported**, verified for the default include, `includeUser` false and no user partner. The filters search is an input. |
 | `create`, `unlink` | `:81-90` | none | **Out of scope**: DML and cascading membership removal. |
 | `_systray_get_calendar_event_domain` | `:92-153` | `computeSystrayDateBounds`, `computeSystrayCalendarEventDomain` | **Ported** for the date bounds and domain; verified against test_notification_event_timezone (test_event_notifications.py:652) with Brussels, Lima, Manila and no timezone, and the exact prefix domain. The attendee search is an input. |
@@ -116,8 +116,8 @@ not mean the ORM wiring, dateutil objects or DML around it are ported.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-calendar/tests/` (112 tests across seven
-files): recurrence names for every type and end type plus weekday order,
+**Verified** by `packages/addon-calendar/tests/` (111 tests in this slice's
+seven files): recurrence names for every type and end type plus weekday order,
 labels and the all-day score; RRULE parsing (X- extensions, prefix-less
 strings, weekday and month-day fields, UNTIL timezone conversion across
 Buenos Aires, UTC and Kolkata), serialization validation, rrule parameters
@@ -143,6 +143,10 @@ milliseconds); DST fold/hole resolution through `Intl` (the ports approximate
 Python's `fold` semantics).
 
 ## Intentional differences
+
+- `_get_rrule` with `end_type = 'end_date'` and no `until`: Odoo combines False with
+  time.max and raises TypeError; the port returns an unbounded rule (no UNTIL)
+  and records it here instead of raising.
 
 - Odoo's `False` is `null`; ids are numbers.
 - Odoo returns `list(set(...))` for meeting ids; the port sorts ascending,

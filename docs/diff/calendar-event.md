@@ -43,6 +43,7 @@ not mean the ORM wiring is ported.
 | `_compute_display_name` | `calendar_event.py:1163-1168` | `computeEventDisplayName` | **Ported**: a hidden event displays `Busy`, a visible one its `name` (the base display name for `calendar.event`). Evidence: `tests/test_access_rights.py:45-90`. |
 | Field values, defaults, `privacy_placeholder`, `effective_privacy`, `user_can_edit`, attendee counts, recurrence fields, `display_time`, Google URL, video call fields | `calendar_event.py` (various) | — | **Out of scope**: ORM computes that read context, groups, mail or other models, and formatting (`_get_display_time`, `get_formatted_date_and_time`). |
 | `create`, `write`, `unlink`, `copy`, `_fetch_query`, `_read_group`, message and activity methods, recurrence and alarm setup, iCal | `calendar_event.py` (various) | — | **Out of scope**: ORM/DML, access rules, mail, controllers and the frontend. |
+| `_check_closing_date`, `_check_organizer_validation_conditions`, `get_default_duration`, `_get_public_fields`, `_get_valid_event_domain`, `_get_today_domain`, `_onchange_date` | `calendar_event.py` (various) | — | **Gap**: pure enough to port later, not in this slice; the constraints, default duration, public-field filtering, search domains and date onchange are not yet mapped function by function. |
 
 ## Verified versus unknown
 

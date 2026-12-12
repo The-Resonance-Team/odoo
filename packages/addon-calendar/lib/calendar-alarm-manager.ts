@@ -104,7 +104,18 @@ export function formatNotificationMessage(input: NotificationMessageInput): stri
   }
   const location = input.location || 'Online';
   const body = input.body || '';
-  return `<br/>${schedule}<br/>${location}<br/>${body}`;
+  // Odoo builds a Markup and markupsafe escapes every plain-str argument.
+  return `<br/>${escapeMarkup(schedule)}<br/>${escapeMarkup(location)}<br/>${escapeMarkup(body)}`;
+}
+
+/** markupsafe.escape for a plain string. */
+function escapeMarkup(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&#34;')
+    .replaceAll("'", '&#39;');
 }
 
 export interface NotificationReminderInput {

@@ -91,7 +91,8 @@ export function computePrimaryCalendarCreateValues(
   users: readonly PrimaryCalendarUser[],
   defaultPrivacy: string | null,
 ): PrimaryCalendarCreateValues[] {
-  const privacy = defaultPrivacy || 'public';
+  // get_str(..., 'public'): the default only applies when the key is unset.
+  const privacy = defaultPrivacy ?? 'public';
   return users.map((user) => ({
     name: user.displayName,
     calendarDefaultPrivacy: privacy,

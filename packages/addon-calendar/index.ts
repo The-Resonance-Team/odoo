@@ -124,3 +124,119 @@ export {
   computeActivitySyncValues,
   planActivityDeadlineSync,
 } from './lib/activity-meeting';
+
+export type {
+  EndType,
+  MonthBy,
+  RecurrenceNameInput,
+  RruleFreq,
+  RruleType,
+  RruleWeekday,
+  WeekdayKey,
+  WeekdaySelection,
+} from './lib/calendar-recurrence';
+
+export {
+  computeIsAllDay,
+  computeRecurrenceName,
+  computeWeekDays,
+  freqToRrule,
+  freqToSelect,
+  MAX_RECURRENT_EVENT,
+  RRULE_WEEKDAYS,
+  weekdayToField,
+} from './lib/calendar-recurrence';
+
+export type {
+  RruleParams,
+  RruleParamsInput,
+  RruleSerializeInput,
+  RruleWeekdaySpec,
+  StartOfPeriodInput,
+} from './lib/calendar-rrule';
+
+export {
+  checkRruleSerialize,
+  computeRruleParams,
+  computeStartOfPeriod,
+} from './lib/calendar-rrule';
+
+export type { ParsedRrule } from './lib/calendar-rrule-parse';
+
+export { computeUntilDate, parseRrule } from './lib/calendar-rrule-parse';
+
+export type {
+  AlarmInterval,
+  AlarmType,
+  DurationMinutesInput,
+  MailTemplateIdInput,
+  OnchangeDurationIntervalInput,
+  OnchangeDurationIntervalValues,
+} from './lib/calendar-alarm';
+
+export {
+  ALARM_INTERVAL_LABELS,
+  ALARM_TYPE_LABELS,
+  computeDurationMinutes,
+  computeMailTemplateId,
+  computeOnchangeDurationInterval,
+  searchDurationMinutes,
+} from './lib/calendar-alarm';
+
+export type {
+  AlarmCheck,
+  AlarmCheckEvent,
+  AlarmCheckInput,
+  AlarmForCheck,
+  NotificationMessageInput,
+  NotificationReminder,
+  NotificationReminderInput,
+} from './lib/calendar-alarm-manager';
+
+export {
+  checkAlarmsForOneDate,
+  computeNotificationReminder,
+  formatNotificationMessage,
+} from './lib/calendar-alarm-manager';
+
+export type {
+  AccessRole,
+  CalendarIdSets,
+  CalendarMembership,
+  PrimaryCalendarCreateValues,
+  PrimaryCalendarMembershipValues,
+  PrimaryCalendarUser,
+  SelectedCalendarsPartnerIdsInput,
+  SystrayCalendarEventDomainInput,
+  SystrayDateBounds,
+} from './lib/res-users';
+
+export {
+  computeCalendarIds,
+  computePrimaryCalendar,
+  computePrimaryCalendarCreateValues,
+  computeSelectedCalendarPartnerIds,
+  computeSystrayCalendarEventDomain,
+  computeSystrayDateBounds,
+} from './lib/res-users';
+
+export type {
+  AttendeeDetailInput,
+  AttendeeRecord,
+  BusyCalendarEventsInput,
+  BusyEvent,
+  MeetingDisplay,
+  MeetingDisplayInput,
+  MeetingInput,
+  MeetingRow,
+  PartnerNode,
+} from './lib/res-partner';
+
+export {
+  computeCreationMessage,
+  computeMeeting,
+  computeMeetingCount,
+  computeMeetingDisplay,
+  getAttendeeDetail,
+  getBusyCalendarEvents,
+} from './lib/res-partner';

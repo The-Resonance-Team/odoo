@@ -88,6 +88,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR timesheet task](hr-timesheet-task.md) | `project.task` timesheet computes: effective, remaining, total and sub-task hours, progress and overtime, allow-timesheets and allocated-hours parsing; the shared project encode UoM |
 | [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
+| [Calendar recurrence, alarms and user/partner extensions](calendar.md) | `calendar.recurrence` names, RRULE parse/serialize checks, rrule parameters and period starts; `calendar.alarm` duration/template/search/onchange; `calendar.alarm_manager` alert selection and notification formatting; `res.users` calendar sets, primary calendar values, selected partner ids and systray domain; `res.partner` meeting aggregation/display, attendee details and busy events |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

@@ -11,6 +11,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Phone validation](phone-validation.md) | Phone number parse/format decisions, blacklist plans, `mail.thread.phone` computes and search decisions, activity phone helpers |
 | [SMS core](sms-core.md) | `sms.sms` state mappings, tracker and send plans, queue, resend and garbage-collection decisions; `sms.template` defaults, render model, unrestricted rendering and access checks; `_message_sms` recipient resolution |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
+| [Base address extended](base-address-extended.md) | Street split/join helpers, `res.city` display name and `res.partner` city/country onchange decisions |
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Vietnam localization](l10n-vn.md) | VietQR payload builder, proxy types, QR error messages and the Form 01/GTGT report structure |

@@ -1,6 +1,8 @@
 // Public entry point: pure ports of Odoo 20 survey core behavior.
 // Implementation lives in lib/ and is private (packages/README.md).
-// docs/diff/survey-core.md maps every method to ported, gap or out of scope.
+// docs/diff/survey-core.md, survey-scoring.md and survey.md map every method
+// to ported, gap or out of scope. ./statistics, ./flow, ./invite, ./email and
+// ./mail are the survey.user_input entry points of the input slice.
 // Odoo 20 has no survey_stage.py or survey_question_answer.py: survey.question
 // and survey.question.answer both live in survey_question.py.
 
@@ -243,12 +245,44 @@ export type {
   StatisticsTotal,
   UserInputStatistics,
   UserInputStatisticsInput,
-} from './lib/statistics';
+} from './lib/user-input-statistics';
 export {
   classifyMultipleChoiceAnswer,
   classifySimpleAnswer,
   classifySimpleChoiceAnswer,
   prepareUserInputStatistics,
-} from './lib/statistics';
+} from './lib/user-input-statistics';
 
 export type { AnswerResult, AnswerType } from './lib/types';
+
+// survey.user_input, invite and mail entry points (survey input slice,
+// docs/diff/survey.md). The ./statistics, ./flow, ./invite, ./email and ./mail
+// entry points re-export the rest. Names the survey core, the answers slice or
+// this index already exports keep their established meaning; the input-side
+// duplicates of the same Odoo method are aliased to a domain name here.
+
+export type { AttemptRow, AttemptsInfoRow } from './lib/user-input-scoring';
+export { planAttemptsInfo } from './lib/user-input-scoring';
+export type { UserInputScoringValuesInput } from './lib/user-input-scoring';
+export { computeScoringValues as computeUserInputScoringValues } from './lib/user-input-scoring';
+
+export type { QuestionTimeLimitInput, SurveyTimeLimitInput } from './lib/user-input-time';
+export {
+  computeQuestionTimeLimitReached,
+  computeSurveyTimeLimitReached,
+} from './lib/user-input-time';
+
+export type {
+  AnswerMatchingDomainInput,
+  AnswerScoreInput,
+  AnswerTypeSkippedInput,
+  AnswerValueInput,
+  SpeedRatingInput,
+  SuggestedAnswerRef,
+} from './lib/user-input-answer';
+export { computeAnswerMatchingDomain, computeAnswerValue } from './lib/user-input-answer';
+export { checkAnswerTypeSkipped as checkUserInputAnswerTypeSkipped } from './lib/user-input-answer';
+export { computeAnswerScore as computeUserInputAnswerScore } from './lib/user-input-answer';
+
+export type { LineDisplayNameInput } from './lib/user-input-display';
+export { computeLineDisplayName } from './lib/user-input-display';

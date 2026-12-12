@@ -1,129 +1,44 @@
-// Pure ports of survey.user_input._prepare_statistics and its answer-result
-// helpers. Source: odoo-old/addons/survey/models/survey_user_input.py
-// (pinned 67611077d3ee). One user input is one value in the port: the caller
-// builds the per-input lines and questions and loops over inputs.
+// Pure port of survey.user_input._prepare_statistics.
+// Source: odoo-old/addons/survey/models/survey_user_input.py (pinned
+// 67611077d3ee)
+//   _prepare_statistics                    :389-489
+//   _multiple_choice_question_answer_result :491-501
+//   _simple_choice_question_answer_result   :503-512
+//   _simple_question_answer_result         :514-524
+// One user input is one call here; the caller loops over the recordset. The
+// English source labels are returned untranslated.
 
-import type { AnswerResult, AnswerType, QuestionType } from './types';
+import type { AnswerType } from './types';
 
-/** One survey.user_input.line, as the statistics read it. */
-export interface StatisticsAnswerLine {
-  readonly questionId: bigint;
-  readonly answerType: AnswerType | null;
-  readonly skipped: boolean;
-  readonly answerIsCorrect: boolean;
-  readonly suggestedAnswerId: bigint | null;
-}
-
-export interface StatisticsSuggestedAnswer {
-  readonly id: bigint;
+export interface StatisticSuggestedAnswer {
+  readonly id: number;
   readonly isCorrect: boolean;
   readonly answerScore: number;
 }
 
-/** One predefined question of the user input. */
-export interface StatisticsQuestion {
-  readonly id: bigint;
-  readonly pageTitle: string | null;
-  readonly questionType: QuestionType;
+export interface StatisticQuestion {
+  readonly id: number;
+  readonly questionType: string;
   readonly isScoredQuestion: boolean;
+  /** page_id.title; null when the section has no title. */
+  readonly pageTitle: string | null;
   readonly commentCountAsAnswer: boolean;
-  readonly suggestedAnswers: readonly StatisticsSuggestedAnswer[];
+  readonly suggestedAnswers: readonly StatisticSuggestedAnswer[];
 }
 
-export interface SimpleChoiceAnswerResultInput {
-  readonly line: StatisticsAnswerLine | null;
-  readonly correctAnswerIds: ReadonlySet<bigint>;
-  readonly incorrectScoredAnswerIds: ReadonlySet<bigint>;
+export interface StatisticLine {
+  readonly questionId: number;
+  readonly answerType: AnswerType | null;
+  readonly suggestedAnswerId: number | null;
+  readonly skipped: boolean;
+  readonly answerIsCorrect: boolean;
 }
 
-/**
- * `_simple_choice_question_answer_result` (survey_user_input.py:503-512):
- * a correct answer is correct, a wrong answer with a positive score is
- * partial, any other selected answer is incorrect, no answer is skipped.
- */
-export function classifySimpleChoiceAnswer(input: SimpleChoiceAnswerResultInput): AnswerResult {
-  const userAnswer =
-    input.line !== null && !input.line.skipped ? input.line.suggestedAnswerId : null;
-  if (userAnswer !== null && input.correctAnswerIds.has(userAnswer)) {
-    return 'correct';
-  }
-  if (userAnswer !== null && input.incorrectScoredAnswerIds.has(userAnswer)) {
-    return 'partial';
-  }
-  if (userAnswer !== null) {
-    return 'incorrect';
-  }
-  return 'skipped';
-}
-
-function setsEqual(left: ReadonlySet<bigint>, right: ReadonlySet<bigint>): boolean {
-  if (left.size !== right.size) {
-    return false;
-  }
-  for (const value of left) {
-    if (!right.has(value)) {
-      return false;
-    }
-  }
-  return true;
-}
-
-function isProperSubset(left: ReadonlySet<bigint>, right: ReadonlySet<bigint>): boolean {
-  if (left.size === 0 || left.size >= right.size) {
-    return false;
-  }
-  for (const value of left) {
-    if (!right.has(value)) {
-      return false;
-    }
-  }
-  return true;
-}
-
-export interface MultipleChoiceAnswerResultInput {
-  readonly lines: readonly StatisticsAnswerLine[];
-  readonly correctAnswerIds: ReadonlySet<bigint>;
-}
-
-/**
- * `_multiple_choice_question_answer_result` (survey_user_input.py:491-501):
- * exactly the correct answers is correct, a non-empty proper subset is
- * partial, no correct answer but a wrong one is incorrect, else skipped.
- * Odoo compares recordsets, so the ids are sets here.
- */
-export function classifyMultipleChoiceAnswer(input: MultipleChoiceAnswerResultInput): AnswerResult {
-  const correctIds = new Set(
-    input.lines
-      .filter((line) => line.answerIsCorrect && !line.skipped)
-      .map((line) => line.suggestedAnswerId)
-      .filter((id): id is bigint => id !== null),
-  );
-  const hasIncorrect = input.lines.some((line) => !line.answerIsCorrect && !line.skipped);
-  if (input.correctAnswerIds.size > 0 && setsEqual(correctIds, input.correctAnswerIds)) {
-    return 'correct';
-  }
-  if (isProperSubset(correctIds, input.correctAnswerIds)) {
-    return 'partial';
-  }
-  if (correctIds.size === 0 && hasIncorrect) {
-    return 'incorrect';
-  }
-  return 'skipped';
-}
-
-/**
- * `_simple_question_answer_result` (survey_user_input.py:514-524): a skipped
- * line is skipped, a correct one correct, anything else incorrect (including
- * no line at all, as an empty Odoo recordset reads as not skipped).
- */
-export function classifySimpleAnswer(line: StatisticsAnswerLine | null): AnswerResult {
-  if (line !== null && line.skipped) {
-    return 'skipped';
-  }
-  if (line !== null && line.answerIsCorrect) {
-    return 'correct';
-  }
-  return 'incorrect';
+export interface StatisticsInput {
+  /** survey.user_input.predefined_question_ids. */
+  readonly predefinedQuestions: readonly StatisticQuestion[];
+  /** survey.user_input.line rows of this input. */
+  readonly lines: readonly StatisticLine[];
 }
 
 export interface SectionCounts {
@@ -139,80 +54,151 @@ export interface StatisticsTotal {
   readonly count: number;
 }
 
-export interface UserInputStatistics {
-  readonly bySection: Readonly<Record<string, SectionCounts>>;
+export interface StatisticsResult {
+  readonly bySection: Record<string, SectionCounts>;
   readonly totals: readonly StatisticsTotal[];
 }
 
-export interface UserInputStatisticsInput {
-  readonly questions: readonly StatisticsQuestion[];
-  readonly lines: readonly StatisticsAnswerLine[];
+type AnswerResult = 'correct' | 'partial' | 'incorrect' | 'skipped';
+
+function multipleChoiceAnswerResult(
+  lines: readonly StatisticLine[],
+  correctSuggestedIds: readonly number[],
+): AnswerResult {
+  // Odoo recordsets compare as sets, up to reordering (models.py:6123-6138).
+  const correctLineIds = new Set(
+    lines
+      .filter((line) => line.answerIsCorrect && !line.skipped)
+      .map((line) => line.suggestedAnswerId)
+      .filter((id): id is number => id !== null),
+  );
+  const hasIncorrect = lines.some((line) => !line.answerIsCorrect && !line.skipped);
+  const correctSet = new Set(correctSuggestedIds);
+  const isSubset = [...correctLineIds].every((id) => correctSet.has(id));
+  if (correctSet.size > 0 && correctLineIds.size === correctSet.size && isSubset) {
+    return 'correct';
+  }
+  if (correctLineIds.size > 0 && isSubset && correctLineIds.size < correctSet.size) {
+    return 'partial';
+  }
+  if (correctLineIds.size === 0 && hasIncorrect) {
+    return 'incorrect';
+  }
+  return 'skipped';
 }
 
-/**
- * `_prepare_statistics` (survey_user_input.py:389-489): scored questions are
- * bucketed per section, with comments read as answers only when the question
- * counts them, then the four totals are summed. The section label is the page
- * title or Uncategorized.
- */
-export function prepareUserInputStatistics(input: UserInputStatisticsInput): UserInputStatistics {
-  const bySection: Record<
-    string,
-    { questionCount: number; correct: number; partial: number; incorrect: number; skipped: number }
-  > = {};
+function simpleChoiceAnswerResult(
+  line: StatisticLine,
+  correctSuggestedIds: readonly number[],
+  incorrectScoredIds: readonly number[],
+): AnswerResult {
+  const userAnswer = line.skipped ? null : line.suggestedAnswerId;
+  if (userAnswer !== null && correctSuggestedIds.includes(userAnswer)) {
+    return 'correct';
+  }
+  if (userAnswer !== null && incorrectScoredIds.includes(userAnswer)) {
+    return 'partial';
+  }
+  if (userAnswer !== null) {
+    return 'incorrect';
+  }
+  return 'skipped';
+}
 
-  for (const question of input.questions.filter((candidate) => candidate.isScoredQuestion)) {
-    const correctAnswerIds = new Set(
-      question.suggestedAnswers.filter((answer) => answer.isCorrect).map((answer) => answer.id),
-    );
-    const incorrectScoredAnswerIds =
-      question.questionType === 'simple_choice'
-        ? new Set(
-            question.suggestedAnswers
-              .filter((answer) => !answer.isCorrect && answer.answerScore > 0)
-              .map((answer) => answer.id),
-          )
-        : new Set<bigint>();
+function simpleAnswerResult(line: StatisticLine): AnswerResult {
+  if (line.skipped) {
+    return 'skipped';
+  }
+  return line.answerIsCorrect ? 'correct' : 'incorrect';
+}
+
+const EMPTY_SECTION: SectionCounts = {
+  questionCount: 0,
+  correct: 0,
+  partial: 0,
+  incorrect: 0,
+  skipped: 0,
+};
+
+/**
+ * _prepare_statistics (:389-489): per section the question count and the
+ * correct/partial/incorrect/skipped split, then the totals. A char box line
+ * only counts when the question counts comments as answers.
+ */
+export function prepareStatistics(input: StatisticsInput): StatisticsResult {
+  const bySection: Record<string, SectionCounts> = {};
+  const seen = new Set<number>();
+  const scoredQuestions = input.predefinedQuestions.filter((question) => {
+    if (!question.isScoredQuestion || seen.has(question.id)) {
+      return false;
+    }
+    seen.add(question.id);
+    return true;
+  });
+
+  for (const question of scoredQuestions) {
+    const correctSuggestedIds = question.suggestedAnswers
+      .filter((answer) => answer.isCorrect)
+      .map((answer) => answer.id);
+    const incorrectScoredIds = question.suggestedAnswers
+      .filter((answer) => !answer.isCorrect && answer.answerScore > 0)
+      .map((answer) => answer.id);
+    const section = question.pageTitle || 'Uncategorized';
     const lines = input.lines.filter(
       (line) =>
         line.questionId === question.id &&
         (line.answerType !== 'char_box' || question.commentCountAsAnswer),
     );
-
     let result: AnswerResult;
     if (question.questionType === 'simple_choice') {
-      result = classifySimpleChoiceAnswer({
-        line: lines[0] ?? null,
-        correctAnswerIds,
-        incorrectScoredAnswerIds,
-      });
+      result = simpleChoiceAnswerResult(
+        lines[0] ?? emptyLine(question.id),
+        correctSuggestedIds,
+        incorrectScoredIds,
+      );
     } else if (question.questionType === 'multiple_choice') {
-      result = classifyMultipleChoiceAnswer({ lines, correctAnswerIds });
+      result = multipleChoiceAnswerResult(lines, correctSuggestedIds);
     } else {
-      result = classifySimpleAnswer(lines[0] ?? null);
+      result = simpleAnswerResult(lines[0] ?? emptyLine(question.id));
     }
-
-    const section = question.pageTitle ?? 'Uncategorized';
-    const counts = (bySection[section] ??= {
-      questionCount: 0,
-      correct: 0,
-      partial: 0,
-      incorrect: 0,
-      skipped: 0,
-    });
-    counts.questionCount += 1;
-    counts[result] += 1;
+    const counts = bySection[section] ?? EMPTY_SECTION;
+    bySection[section] = {
+      questionCount: counts.questionCount + 1,
+      correct: counts.correct + (result === 'correct' ? 1 : 0),
+      partial: counts.partial + (result === 'partial' ? 1 : 0),
+      incorrect: counts.incorrect + (result === 'incorrect' ? 1 : 0),
+      skipped: counts.skipped + (result === 'skipped' ? 1 : 0),
+    };
   }
 
-  const sum = (key: keyof SectionCounts): number =>
-    Object.values(bySection).reduce((total, counts) => total + counts[key], 0);
+  let correct = 0;
+  let partial = 0;
+  let incorrect = 0;
+  let skipped = 0;
+  for (const counts of Object.values(bySection)) {
+    correct += counts.correct;
+    partial += counts.partial;
+    incorrect += counts.incorrect;
+    skipped += counts.skipped;
+  }
   return {
     bySection,
     totals: [
-      { text: 'Correct', count: sum('correct') },
-      { text: 'Partially', count: sum('partial') },
-      { text: 'Incorrect', count: sum('incorrect') },
-      { text: 'Unanswered', count: sum('skipped') },
+      { text: 'Correct', count: correct },
+      { text: 'Partially', count: partial },
+      { text: 'Incorrect', count: incorrect },
+      { text: 'Unanswered', count: skipped },
     ],
+  };
+}
+
+/** An empty recordset: Boolean fields read False there. */
+function emptyLine(questionId: number): StatisticLine {
+  return {
+    questionId,
+    answerType: null,
+    suggestedAnswerId: null,
+    skipped: false,
+    answerIsCorrect: false,
   };
 }

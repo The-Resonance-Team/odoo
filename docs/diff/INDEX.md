@@ -12,6 +12,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [SMS core](sms-core.md) | `sms.sms` state mappings, tracker and send plans, queue, resend and garbage-collection decisions; `sms.template` defaults, render model, unrestricted rendering and access checks; `_message_sms` recipient resolution |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
 | [Base address extended](base-address-extended.md) | Street split/join helpers, `res.city` display name and `res.partner` city/country onchange decisions |
+| [Calendar event core](calendar-event.md) | `calendar.event` pure computes: start/stop dates, duration, stop, date inverse, display name and privacy check, default alarm links, weekday occurrence |
 | [Analytic behavior](base-analytic.md) | Analytic distribution format, parsing, normalization, validation and plan columns |
 | [Currency and units](currency-uom.md) | Currency rate selection, rounding and unit conversion |
 | [Vietnam localization](l10n-vn.md) | VietQR payload builder, proxy types, QR error messages and the Form 01/GTGT report structure |
@@ -76,6 +77,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [SMS mail integration](sms-mail.md) | SMS parts of `mail.message`, `mail.notification`, `mail.thread`, `mail.followers` and `mail.scheduled.message`, plus `sms_content_to_rendered_html`: SMS error flags, sms_id resolution, recipient notif rewrite, SMS body rendering, recipient/number planning, notification plans and scheduled SMS send/edit plans |
 | [Mail template](mail-template.md) | Placeholder parsing and static rendering, partner list parsing and conversion, category compute/search, field defaults, render plan and the QWeb boundary |
 | [Mail read service](mail-read.md) | apps/api mail aggregate of one record: message preview and notification flags, follower display name, activity state, done date, summary, display name and delay label |
+| [Calendar attendee and mail integration](calendar-attendee.md) | `calendar.attendee` state, invitation and notification decisions; `calendar.event` attendee computes and mailing helpers; `mail.activity` meeting integration; attendee details |
 | [CRM master data](crm-master.md) | Stage ordering, folding and visibility; team capacity, members, alias and company checks |
 | [CRM read service](crm-read.md) | apps/api CRM lead aggregate: stage/team, probability and won status, expected and prorated revenue, stored fields and unknowns |
 | [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
@@ -86,6 +88,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR timesheet task](hr-timesheet-task.md) | `project.task` timesheet computes: effective, remaining, total and sub-task hours, progress and overtime, allow-timesheets and allocated-hours parsing; the shared project encode UoM |
 | [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
+| [Calendar recurrence, alarms and user/partner extensions](calendar.md) | `calendar.recurrence` names, RRULE parse/serialize checks, rrule parameters and period starts; `calendar.alarm` duration/template/search/onchange; `calendar.alarm_manager` alert selection and notification formatting; `res.users` calendar sets, primary calendar values, selected partner ids and systray domain; `res.partner` meeting aggregation/display, attendee details and busy events |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

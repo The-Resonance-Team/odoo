@@ -19,7 +19,7 @@ const PACKAGES_ROOT = 'packages';
  * Tier 2: addon-analytic, addon-hr, addon-hr-skills, addon-hr-work-entry, addon-mail, addon-phone-validation, addon-product, addon-slides.
  * Tier 3: addon-account, addon-crm, addon-fleet, addon-hr-attendance, addon-hr-holidays, addon-hr-recruitment, addon-iap-mail, addon-maintenance, addon-stock.
  * Tier 4: addon-account-fleet, addon-hr-expense, addon-hr-fleet, addon-hr-holidays-attendance, addon-hr-maintenance, addon-hr-recruitment-skills, addon-hr-skills-slides, addon-hr-timesheet, addon-hr-timesheet-attendance, addon-project, addon-purchase, addon-sale, addon-sms.
- * Tier 5: addon-mrp, addon-project-timesheet-holidays.
+ * Tier 5: addon-hr-presence, addon-mrp, addon-project-timesheet-holidays.
  * @type {readonly (readonly string[])[]}
  */
 const ADDON_TIERS = [
@@ -60,7 +60,7 @@ const ADDON_TIERS = [
     'addon-account-fleet',
     'addon-sms',
   ],
-  ['addon-mrp', 'addon-project-timesheet-holidays'],
+  ['addon-hr-presence', 'addon-mrp', 'addon-project-timesheet-holidays'],
 ];
 
 // --- derived patterns (no need to edit) -------------------------------------

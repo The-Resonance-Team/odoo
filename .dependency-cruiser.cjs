@@ -38,6 +38,7 @@ const ADDON_TIERS = [
   [
     'addon-account',
     'addon-calendar',
+    'addon-event',
     'addon-stock',
     'addon-crm',
     'addon-event',

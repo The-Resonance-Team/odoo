@@ -1,9 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import {
-  computeRemainingEntries,
-  planSeatAvailabilityChecks,
-  type SeatCheckRegistration,
-} from '@odoo/addon-event';
+import type { SeatCheckRegistration } from '../registration';
+import { computeRemainingEntries, planSeatAvailabilityChecks } from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), _check_seats_availability :102-113 and

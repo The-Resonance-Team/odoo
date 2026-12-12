@@ -4,7 +4,7 @@ import {
   computeDateClosed,
   computeEventBeginDate,
   computeEventEndDate,
-} from '@odoo/addon-event';
+} from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), :164-210. Odoo case:

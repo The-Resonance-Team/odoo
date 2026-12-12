@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   computeRegistrationMailTemplateDefaults,
   computeRegistrationMessageSubject,
-} from '@odoo/addon-event';
+} from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), _mail_template_default_values :441-448 and

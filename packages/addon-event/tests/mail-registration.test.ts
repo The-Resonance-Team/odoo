@@ -5,7 +5,7 @@ import {
   computeMailRegistrationScheduledDate,
   getSkipDomain,
   planExecuteOnRegistrations,
-} from '@odoo/addon-event';
+} from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_mail_registration.py
 // (pinned 67611077d3ee)

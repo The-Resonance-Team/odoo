@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { filterTemplateOnEventDomain, planTemplateUnlinkCleanup } from '@odoo/addon-event';
+import { filterTemplateOnEventDomain, planTemplateUnlinkCleanup } from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/mail_template.py (pinned
 // 67611077d3ee)

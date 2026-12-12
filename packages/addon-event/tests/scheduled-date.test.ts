@@ -1,13 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  computeMailState,
-  computeScheduledDate,
-  type ExecuteScheduler,
-  type IntervalType,
-  type IntervalUnit,
-  planExecute,
-} from '@odoo/addon-event';
+import type { IntervalUnit } from '../index';
+import type { ExecuteScheduler, IntervalType } from '../mail';
+import { computeMailState, computeScheduledDate, planExecute } from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_mail.py (pinned
 // 67611077d3ee)

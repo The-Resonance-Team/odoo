@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { planWarnError, type WarnErrorInput } from '@odoo/addon-event';
+import type { WarnErrorInput } from '../mail';
+import { planWarnError } from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_mail.py (pinned
 // 67611077d3ee)

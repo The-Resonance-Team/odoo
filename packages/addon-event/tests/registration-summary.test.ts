@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { computeIsDateClosedToday } from '@odoo/addon-event';
+import { computeIsDateClosedToday } from '../registration';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_registration.py
 // (pinned 67611077d3ee), _get_registration_summary :500-505. Odoo case:

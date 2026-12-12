@@ -1,12 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  computeIsSoldOut,
-  computeSeatsFromCounts,
-  computeSlotIsSoldOut,
-  computeSlotSeats,
-  computeTicketSeats,
-} from '@odoo/addon-event';
+import { computeSeatsFromCounts, computeSlotIsSoldOut, computeSlotSeats } from '../index';
+import { computeIsSoldOut, computeTicketSeats } from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_ticket.py:84-120 and
 // event_slot.py:106-139 (pinned 67611077d3ee).

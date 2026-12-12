@@ -16,8 +16,9 @@ export function computeNotificationType(): NotificationType {
 }
 
 /** `_template_model_by_notification_type` (event_mail.py:383-386). */
-export function templateModelByNotificationType(notificationType: NotificationType): string {
-  return notificationType === 'mail' ? 'mail.template' : 'mail.template';
+export function templateModelByNotificationType(_notificationType: NotificationType): string {
+  // Only 'mail' exists today, so the model is constant.
+  return 'mail.template';
 }
 
 export interface EventMailValuesInput {

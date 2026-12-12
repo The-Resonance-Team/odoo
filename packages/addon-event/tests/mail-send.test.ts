@@ -5,7 +5,7 @@ import {
   computeScheduleCommunicationsDomain,
   filterTemplateRef,
   selectMailAuthor,
-} from '@odoo/addon-event';
+} from '../mail';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_mail.py (pinned
 // 67611077d3ee)

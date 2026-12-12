@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { computeSlotDatetimes, computeSlotDisplayName } from '@odoo/addon-event';
+import { computeSlotDatetimes, computeSlotDisplayName } from '../index';
 
 // Odoo 20 source: odoo-old/addons/event/models/event_slot.py (pinned
 // 67611077d3ee)

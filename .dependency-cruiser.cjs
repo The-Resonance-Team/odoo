@@ -15,16 +15,18 @@ const PACKAGES_ROOT = 'packages';
 /**
  * Addon tier order, lowest tier first. An addon may import addons below it,
  * never above it. Declared when real addons land (packages/README.md).
- * Tier 1: addon-base, addon-uom, addon-resource. Tier 2: addon-mail, addon-product, addon-analytic, addon-hr, addon-hr-skills, addon-hr-work-entry, addon-slides.
- * Tier 3: addon-account, addon-stock, addon-crm, addon-hr-holidays, addon-hr-attendance, addon-hr-recruitment, addon-fleet, addon-maintenance.
+ * Tier 1: addon-base, addon-iap, addon-resource, addon-uom.
+ * Tier 2: addon-analytic, addon-hr, addon-hr-skills, addon-hr-work-entry, addon-mail, addon-phone-validation, addon-product, addon-slides.
+ * Tier 3: addon-account, addon-crm, addon-fleet, addon-hr-attendance, addon-hr-holidays, addon-hr-recruitment, addon-iap-mail, addon-maintenance, addon-stock.
  * Tier 4: addon-account-fleet, addon-hr-expense, addon-hr-fleet, addon-hr-holidays-attendance, addon-hr-maintenance, addon-hr-recruitment-skills, addon-hr-skills-slides, addon-hr-timesheet, addon-hr-timesheet-attendance, addon-project, addon-purchase, addon-sale.
  * Tier 5: addon-mrp, addon-project-timesheet-holidays.
  * @type {readonly (readonly string[])[]}
  */
 const ADDON_TIERS = [
-  ['addon-base', 'addon-uom', 'addon-resource'],
+  ['addon-base', 'addon-uom', 'addon-resource', 'addon-iap'],
   [
     'addon-mail',
+    'addon-phone-validation',
     'addon-product',
     'addon-analytic',
     'addon-hr',
@@ -41,6 +43,7 @@ const ADDON_TIERS = [
     'addon-hr-recruitment',
     'addon-fleet',
     'addon-maintenance',
+    'addon-iap-mail',
   ],
   [
     'addon-sale',

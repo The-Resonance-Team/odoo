@@ -30,9 +30,12 @@ for (const name of WORKFLOWS) {
     const installers = Object.values(workflow.jobs)
       .flatMap((job) => job.steps ?? [])
       .filter((step) => (step.uses ?? '').includes('setup-bun'));
-    expect(installers).toHaveLength(1);
-    expect(installers[0]?.uses).toBe(ACTION);
-    expect(installers[0]?.with).toEqual({ 'bun-version': 'canary' });
+    // One installer per parallel job; every one goes through the same pin.
+    expect(installers.length).toBeGreaterThan(0);
+    for (const installer of installers) {
+      expect(installer.uses).toBe(ACTION);
+      expect(installer.with).toEqual({ 'bun-version': 'canary' });
+    }
     expect(raw).toContain(`uses: ${ACTION} # v2`);
 
     // The channel is explicit: no strict semver, version-file, mutable tag,

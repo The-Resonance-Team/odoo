@@ -37,6 +37,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Account payment behavior](account-payments.md) | `account.payment` name, journal, company, method-line, state and signed amount computes |
 | [Stock move and quant behavior](stock-move-quant.md) | `stock.move` quantity and availability computes, `stock.quant` available and inventory computes |
 | [Stock reservation](stock-reservation.md) | Reservation quantities: available/reserved on gathered quants, per-quant allocation, move-line grouping and assignment decisions |
+| [Stock account valuation](stock-account-valuation.md) | `stock_account` pure valuation: quant cost method, owner exclusion and value; move in/out/dropship/return direction, remaining value, valued quantity, price unit and value sources; product lot valuation, AVCO replay, FIFO stack value, standard price updates and change rows; product category selections |
 | [MRP workorder](mrp-workorder.md) | Workorder expected duration (cycle/capacity), state, remaining time, progress and time-tracking totals |
 | [MRP production](mrp-production.md) | `mrp.production` core computes: product quantity, state decision, dates, components availability and raw/finished move generation |
 | [MRP master data](mrp-master.md) | BoM counts, cycle and validation, workcenter capacity/load/OEE, routing durations and dependencies |

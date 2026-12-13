@@ -225,13 +225,3 @@ export {
 } from './lib/stock-account';
 
 export { MULTI_PRODUCT_PRICE_UNIT_ERROR } from './lib/stock-account';
-
-// The account-move side of the shared names (the stock-move side keeps the
-// plain names).
-export {
-  computePriceUnit as computeAccountMovePriceUnit,
-  computeValuedQty as computeAccountMoveValuedQty,
-} from './lib/stock-account';
-
-export type { PriceUnitMove as AccountMovePriceUnit } from './lib/stock-account';
-export type { CostMethod as AccountMoveLineCostMethod } from './lib/account-move-line';

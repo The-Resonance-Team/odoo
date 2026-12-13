@@ -15,8 +15,8 @@ const PACKAGES_ROOT = 'packages';
 /**
  * Addon tier order, lowest tier first. An addon may import addons below it,
  * never above it. Declared when real addons land (packages/README.md).
- * Tier 1: addon-base, addon-base-address-extended, addon-barcodes, addon-iap, addon-resource, addon-uom.
- * Tier 2: addon-analytic, addon-hr, addon-hr-address-extended, addon-hr-skills, addon-hr-work-entry, addon-mail, addon-phone-validation, addon-product, addon-slides.
+ * Tier 1: addon-barcodes, addon-base, addon-base-address-extended, addon-iap, addon-resource, addon-uom.
+ * Tier 2: addon-analytic, addon-hr, addon-hr-address-extended, addon-hr-skills, addon-hr-work-entry, addon-mail, addon-phone-validation, addon-product, addon-slides, addon-utm.
  * Tier 3: addon-account, addon-calendar, addon-crm, addon-digest, addon-event, addon-fleet, addon-hr-attendance, addon-hr-holidays, addon-hr-recruitment, addon-iap-mail, addon-maintenance, addon-stock, addon-survey.
  * Tier 4: addon-account-fleet, addon-hr-expense, addon-hr-fleet, addon-hr-holidays-attendance, addon-hr-maintenance, addon-hr-recruitment-skills, addon-hr-skills-slides, addon-hr-timesheet, addon-hr-timesheet-attendance, addon-project, addon-purchase, addon-sale, addon-sms.
  * Tier 5: addon-hr-presence, addon-hr-recruitment-sms, addon-mrp, addon-project-timesheet-holidays.
@@ -41,6 +41,7 @@ const ADDON_TIERS = [
     'addon-hr-skills',
     'addon-hr-work-entry',
     'addon-slides',
+    'addon-utm',
   ],
   [
     'addon-account',

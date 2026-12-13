@@ -8,8 +8,9 @@ timeout to the `ir.http` session info. This slice adds the pure behavior in
 `packages/addon-barcodes`: one root entry point,
 `packages/addon-barcodes/index.ts`, with `lib/` private. Tests import only
 that root file. The addon tier order is declared in `.dependency-cruiser.cjs`:
-`addon-barcodes` sits in tier 1 next to `addon-base`, the only Odoo addon it
-depends on.
+`addon-barcodes` sits in tier 1 next to `addon-base`; Odoo's `barcodes`
+manifest depends on `web` (which pulls in `base`), and the package imports no
+addon at all.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee` (`addons/barcodes/`). Line numbers are that checkout's.
@@ -48,7 +49,7 @@ controllers or DML around it are ported.
 
 | Odoo 20 method | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
-| `_get_default_nomenclature` | `9-10` | `DEFAULT_NOMENCLATURE_XML_ID` | **Partly ported**: the XML id is exported. The `env.ref` lookup and the ORM field default are out of scope. |
+| `_get_default_nomenclature` | `9-10` | `DEFAULT_NOMENCLATURE_XML_ID` | **Out of scope**: the XML id constant is exported; the `env.ref` lookup and the ORM field default are not ported. |
 | `nomenclature_id` field | `12-16` | none | **Out of scope**: schema and ORM default. |
 
 ### `ir.http` (`models/ir_http.py`)
@@ -96,8 +97,10 @@ difference is unknown for patterns outside it.
   `barcode[0]` before the length check); the port treats it as no match.
 - A non-numeric barcode passed to the check-digit helper raises `ValueError`
   in Odoo; the port raises `BarcodeError` with code `invalid-digit`.
-- `whole_part.isdigit()` accepts Unicode digits in Python; the port checks
-  ASCII digits only.
+- Python's digit checks accept Unicode digits (`whole_part.isdigit()` in
+  `match_pattern`, `re.match(r"^\d+$", ...)` in `check_barcode_encoding` and
+  `int(digit)` in `get_barcode_check_digit`); the port accepts ASCII digits
+  only (`matchPattern`, `checkBarcodeEncoding`, `getBarcodeCheckDigit`).
 - `parse_uri` unpacks the last two colon parts; a URI with fewer parts raises
   `ValueError` in Odoo and is treated as an unknown identifier here.
 

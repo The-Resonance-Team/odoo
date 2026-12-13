@@ -72,8 +72,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: canary
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      # bun fmt is a Bun built-in: formatting needs no installed packages.
       - name: Format check
         run: bun run format:check
 
@@ -94,6 +93,12 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: canary
+      - name: Cache Bun packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Lint
@@ -116,6 +121,12 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: canary
+      - name: Cache Bun packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Deep-module boundaries
@@ -143,8 +154,21 @@ jobs:
           bun-version: canary
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Restore generated Prisma Client
+        id: prisma-client
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: packages/pkg-db/src/generated/prisma
+          key: prisma-client-v1-${{ hashFiles('packages/pkg-db/prisma/schema.prisma', 'packages/pkg-db/prisma/models/**', 'packages/pkg-db/prisma.config.ts', 'packages/pkg-db/package.json', 'bun.lock') }}
       - name: Generate Prisma Client
+        if: steps.prisma-client.outputs.cache-hit != 'true'
         run: bun --filter @odoo/pkg-db generate
+      - name: Save generated Prisma Client
+        if: success() && steps.prisma-client.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: packages/pkg-db/src/generated/prisma
+          key: prisma-client-v1-${{ hashFiles('packages/pkg-db/prisma/schema.prisma', 'packages/pkg-db/prisma/models/**', 'packages/pkg-db/prisma.config.ts', 'packages/pkg-db/package.json', 'bun.lock') }}
       - name: Typecheck
         run: bun run check
 
@@ -170,8 +194,21 @@ jobs:
           bun-version: canary
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Restore generated Prisma Client
+        id: prisma-client
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: packages/pkg-db/src/generated/prisma
+          key: prisma-client-v1-${{ hashFiles('packages/pkg-db/prisma/schema.prisma', 'packages/pkg-db/prisma/models/**', 'packages/pkg-db/prisma.config.ts', 'packages/pkg-db/package.json', 'bun.lock') }}
       - name: Generate Prisma Client
+        if: steps.prisma-client.outputs.cache-hit != 'true'
         run: bun --filter @odoo/pkg-db generate
+      - name: Save generated Prisma Client
+        if: success() && steps.prisma-client.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: packages/pkg-db/src/generated/prisma
+          key: prisma-client-v1-${{ hashFiles('packages/pkg-db/prisma/schema.prisma', 'packages/pkg-db/prisma/models/**', 'packages/pkg-db/prisma.config.ts', 'packages/pkg-db/package.json', 'bun.lock') }}
       - name: Build
         run: bun run build
 
@@ -211,11 +248,24 @@ jobs:
           bun-version: canary
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Restore generated Prisma Client
+        id: prisma-client
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: packages/pkg-db/src/generated/prisma
+          key: prisma-client-v1-${{ hashFiles('packages/pkg-db/prisma/schema.prisma', 'packages/pkg-db/prisma/models/**', 'packages/pkg-db/prisma.config.ts', 'packages/pkg-db/package.json', 'bun.lock') }}
       - name: Generate Prisma Client
+        if: steps.prisma-client.outputs.cache-hit != 'true'
         env:
           DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_test
           SHADOW_DATABASE_URL: postgresql://odoo:odoo@127.0.0.1:${{ job.services.postgres.ports[5432] }}/odoo_shadow
         run: bun --filter @odoo/pkg-db generate
+      - name: Save generated Prisma Client
+        if: success() && steps.prisma-client.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: packages/pkg-db/src/generated/prisma
+          key: prisma-client-v1-${{ hashFiles('packages/pkg-db/prisma/schema.prisma', 'packages/pkg-db/prisma/models/**', 'packages/pkg-db/prisma.config.ts', 'packages/pkg-db/package.json', 'bun.lock') }}
       - name: Apply migrations and check schema drift
         working-directory: packages/pkg-db
         env:

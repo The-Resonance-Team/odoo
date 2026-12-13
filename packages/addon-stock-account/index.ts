@@ -1,15 +1,7 @@
-// Public entry point: pure ports of Odoo 20 stock_account valuation
-// behavior for stock.move, stock.quant, product, product.category and
-// stock.lot. Implementation lives in lib/ and is private (packages/README.md).
-// Views, data, report SQL, accounting entries and ORM/DML are not ported.
-//
-// Odoo 20 replaced stock.valuation.layer with stock.move.value and the
-// product.value history; see docs/diff/stock-account-valuation.md and
-// docs/diff/stock-account-valuation-layers.md.
-
 export type { CostMethod, ValuationMode } from './lib/types';
 
 export type { OwnerExclusionInput, QuantCostMethodInput, QuantValueInput } from './lib/stock-quant';
+
 export {
   computeCostMethod,
   computeQuantValue,
@@ -27,6 +19,7 @@ export type {
   ReturnedMoveInput,
   ValuedType,
 } from './lib/stock-move-direction';
+
 export {
   computeIsDropship,
   computeIsIn,
@@ -42,6 +35,7 @@ export {
 } from './lib/stock-move-direction';
 
 export type { RemainingValueInput, ValuedQtyInput } from './lib/stock-move-value';
+
 export { computeRemainingValue, computeValuedQty } from './lib/stock-move-value';
 
 export type {
@@ -55,6 +49,7 @@ export type {
   StdPriceValueInput,
   ValuePart,
 } from './lib/stock-move-price';
+
 export {
   computePriceUnit,
   computePriceUnitDelivery,
@@ -71,6 +66,7 @@ export type {
   ValueFromReturnsInput,
   ValueFromStdPriceInput,
 } from './lib/price-unit';
+
 export {
   computeValueFromPreviousCompany,
   computeValueFromReturns,
@@ -90,6 +86,7 @@ export type {
   StandardValuation,
   Tracking,
 } from './lib/product-value';
+
 export {
   computeFifoValueFromStack,
   computeLotValuated,
@@ -111,6 +108,7 @@ export type {
   StandardPriceChangeInput,
   StandardPriceUpdateInput,
 } from './lib/product-cost';
+
 export {
   computeLotStandardPrice,
   computeStandardPriceChange,
@@ -119,6 +117,7 @@ export {
 } from './lib/product-cost';
 
 export type { AvcoLotMove, AvcoState, ProductAverageCostInput } from './lib/valuation';
+
 export {
   applyAvcoMove,
   applyWarehouseRatio,
@@ -133,6 +132,7 @@ export type {
   FifoShortageFill,
   FifoStackValueInput,
 } from './lib/fifo';
+
 export { computeFifoValue, consumeFifoLayers, fillFifoShortage } from './lib/fifo';
 
 export type {
@@ -143,6 +143,7 @@ export type {
   LotValue,
   LotValueInput,
 } from './lib/stock-lot';
+
 export {
   buildLotCostUpdate,
   computeLotStandardPriceUpdate,
@@ -155,9 +156,82 @@ export type {
   CostMethodWriteProduct,
   LotValuatedProduct,
 } from './lib/product-category';
+
 export {
   computeAngloSaxonAccounting,
   selectLotValuatedProducts,
   selectProductsForCostMethodChange,
   selectProductsForTemplateCategoryChange,
 } from './lib/product-category';
+
+export type {
+  CancelCogsLine,
+  CancelCogsPlan,
+  CogsMoveFlag,
+  CogsMoveLine,
+  CogsRevaluationPlan,
+  CopyDataVals,
+  ExtraInvoicedLotValues,
+  LotPropertyDefinition,
+  MoveLineCommand,
+  PostCogsInput,
+  ProductValueAction,
+} from './lib/account-move';
+
+export {
+  buildProductValueAction,
+  extractExtraInvoicedLotValues,
+  filterCopiedCogsLines,
+  planCancelCogs,
+  planDraftCogs,
+  planPostCogs,
+  selectLinesOnchangeCurrency,
+  selectMovesToSetValue,
+} from './lib/account-move';
+
+export type {
+  CogsCorrection,
+  CostMethod as AccountMoveLineCostMethod,
+  CogsLine,
+  CogsLineVals,
+  CogsOriginMove,
+  CogsPlan,
+  CogsQtyInput,
+  CogsSetInput,
+  CogsValueInput,
+  CogsWrite,
+} from './lib/account-move-line';
+
+export {
+  computeCogsMoveIds,
+  computeCogsQty,
+  computeCogsValue,
+  planCogsCorrection,
+} from './lib/account-move-line';
+
+export { LOT_ON_INVOICE_IMPLIED_GROUP, STOCK_LANDED_COSTS_MODULE } from './lib/res-config-settings';
+
+export type {
+  PriceUnitMove as AccountMovePriceUnit,
+  PriceUnitOptions,
+  StockMoveState,
+  ValuedQtyMove,
+  ValuedQtyOptions,
+} from './lib/stock-account';
+
+export {
+  computePriceUnit as computeAccountMovePriceUnit,
+  computeValuedQty as computeAccountMoveValuedQty,
+} from './lib/stock-account';
+
+export { MULTI_PRODUCT_PRICE_UNIT_ERROR } from './lib/stock-account';
+
+// The account-move side of the shared names (the stock-move side keeps the
+// plain names).
+export {
+  computePriceUnit as computeAccountMovePriceUnit,
+  computeValuedQty as computeAccountMoveValuedQty,
+} from './lib/stock-account';
+
+export type { PriceUnitMove as AccountMovePriceUnit } from './lib/stock-account';
+export type { CostMethod as AccountMoveLineCostMethod } from './lib/account-move-line';

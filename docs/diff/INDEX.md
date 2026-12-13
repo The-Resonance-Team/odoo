@@ -9,6 +9,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |
 | [Mail activity core](mail-activity.md) | `mail.activity` state, deadline, assignment, phone and display-name computes; `mail.activity.type` delay helpers and model-change flag |
 | [Phone validation](phone-validation.md) | Phone number parse/format decisions, blacklist plans, `mail.thread.phone` computes and search decisions, activity phone helpers |
+| [Barcode nomenclatures](barcodes.md) | `barcode.nomenclature` parse decisions (GS1 check digit/encoding, pattern matching, UPC/EAN conversion, URI conversion, default-delete check), `barcode.rule` defaults and pattern validation, `res.company` default nomenclature id, `ir.http` barcode key timeout |
 | [SMS core](sms-core.md) | `sms.sms` state mappings, tracker and send plans, queue, resend and garbage-collection decisions; `sms.template` defaults, render model, unrestricted rendering and access checks; `_message_sms` recipient resolution |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
 | [Base address extended](base-address-extended.md) | Street split/join helpers, `res.city` display name and `res.partner` city/country onchange decisions |

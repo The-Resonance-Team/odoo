@@ -8,6 +8,7 @@ import {
   getFifoValue,
   runStandard,
 } from '../index';
+import { computeProductValueAdjustment, computeProductValuePriceUnit } from '../product-value';
 
 // Odoo 20 source: odoo-old/addons/stock_account/models/product.py.
 
@@ -221,5 +222,54 @@ describe('getFifoValue (product.py:632-669)', () => {
         digits: 2,
       }),
     ).toBe(24);
+  });
+});
+
+// Odoo 20 source: odoo-old/addons/stock_account/models/product_value.py.
+
+describe('computeProductValuePriceUnit (product_value.py:60-70)', () => {
+  test('a move detail is its value over its quantity', () => {
+    expect(computeProductValuePriceUnit({ hasMove: true, moveQuantity: 4, moveValue: 100 })).toBe(
+      25,
+    );
+  });
+
+  test('no move or a zero quantity has no detail', () => {
+    // test_stockvaluation.py::test_product_value_details_computation_with_move_zero_quantity
+    expect(
+      computeProductValuePriceUnit({ hasMove: false, moveQuantity: 4, moveValue: 100 }),
+    ).toBeNull();
+    expect(
+      computeProductValuePriceUnit({ hasMove: true, moveQuantity: 0, moveValue: 100 }),
+    ).toBeNull();
+  });
+});
+
+describe('computeProductValueAdjustment (product_value.py:82-89)', () => {
+  test('a move-backed row adjusts by the value difference', () => {
+    expect(
+      computeProductValueAdjustment({
+        hasMove: true,
+        oldValue: 100,
+        newValue: 140,
+        oldCost: 10,
+        newCost: 14,
+        quantity: 10,
+      }),
+    ).toBe(40);
+  });
+
+  test('a cost row adjusts by the unit-cost difference times quantity', () => {
+    // test_lot_valuation.py::test_change_lot_cost: 3 units, 5 -> 10.
+    expect(
+      computeProductValueAdjustment({
+        hasMove: false,
+        oldValue: 0,
+        newValue: 0,
+        oldCost: 5,
+        newCost: 10,
+        quantity: 3,
+      }),
+    ).toBe(15);
   });
 });

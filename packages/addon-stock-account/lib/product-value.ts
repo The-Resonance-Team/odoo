@@ -209,3 +209,41 @@ export function getFifoValue(input: FifoValueInput): number {
   }
   return fifoCost;
 }
+
+// Pure ports of the Odoo 20 stock_account product.value computes.
+// Source: odoo-old/addons/stock_account/models/product_value.py (pinned 20.0).
+//   _compute_current_value_details :60-70
+//   _compute_adjustment            :82-89
+
+/**
+ * _compute_current_value_details (product_value.py:60-70): the unit price
+ * shown next to a move is its value over its quantity; without a move or a
+ * non-zero quantity there is no detail.
+ */
+export function computeProductValuePriceUnit(input: {
+  readonly hasMove: boolean;
+  readonly moveQuantity: number;
+  readonly moveValue: number;
+}): number | null {
+  if (!input.hasMove || !input.moveQuantity) return null;
+  return input.moveValue / input.moveQuantity;
+}
+
+export interface ProductValueAdjustmentInput {
+  readonly hasMove: boolean;
+  readonly oldValue: number;
+  readonly newValue: number;
+  readonly oldCost: number;
+  readonly newCost: number;
+  readonly quantity: number;
+}
+
+/**
+ * _compute_adjustment (product_value.py:82-89): a move-backed row adjusts by
+ * the value difference; a cost row adjusts by the unit-cost difference times
+ * the quantity.
+ */
+export function computeProductValueAdjustment(input: ProductValueAdjustmentInput): number {
+  if (input.hasMove) return input.newValue - input.oldValue;
+  return (input.newCost - input.oldCost) * input.quantity;
+}

@@ -1,7 +1,11 @@
 // Public entry point: pure ports of Odoo 20 stock_account valuation
-// behavior for stock.move, stock.quant, product and product.category.
-// Implementation lives in lib/ and is private (packages/README.md).
+// behavior for stock.move, stock.quant, product, product.category and
+// stock.lot. Implementation lives in lib/ and is private (packages/README.md).
 // Views, data, report SQL, accounting entries and ORM/DML are not ported.
+//
+// Odoo 20 replaced stock.valuation.layer with stock.move.value and the
+// product.value history; see docs/diff/stock-account-valuation.md and
+// docs/diff/stock-account-valuation-layers.md.
 
 export type { CostMethod, ValuationMode } from './lib/types';
 
@@ -61,12 +65,26 @@ export {
 } from './lib/stock-move-price';
 
 export type {
+  DeliveryMove,
+  PriceUnitProduct,
+  ValueFromPreviousCompanyInput,
+  ValueFromReturnsInput,
+  ValueFromStdPriceInput,
+} from './lib/price-unit';
+export {
+  computeValueFromPreviousCompany,
+  computeValueFromReturns,
+  computeValueFromStdPrice,
+} from './lib/price-unit';
+
+export type {
   FifoStackMove,
   FifoStackValuation,
   FifoStackValuationInput,
   FifoValueInput,
   LotValuatedInput,
   ProductAvgCostInput,
+  ProductValueAdjustmentInput,
   ProductValueRatioInput,
   StandardProduct,
   StandardValuation,
@@ -76,6 +94,8 @@ export {
   computeFifoValueFromStack,
   computeLotValuated,
   computeProductAvgCost,
+  computeProductValueAdjustment,
+  computeProductValuePriceUnit,
   computeProductValueRatio,
   getFifoValue,
   runStandard,
@@ -97,6 +117,37 @@ export {
   computeStandardPriceUpdate,
   replayAverageCost,
 } from './lib/product-cost';
+
+export type { AvcoLotMove, AvcoState, ProductAverageCostInput } from './lib/valuation';
+export {
+  applyAvcoMove,
+  applyWarehouseRatio,
+  computeProductAverageCost,
+  computeQuantValueShare,
+  runAvco,
+} from './lib/valuation';
+
+export type {
+  FifoCandidate,
+  FifoConsumption,
+  FifoShortageFill,
+  FifoStackValueInput,
+} from './lib/fifo';
+export { computeFifoValue, consumeFifoLayers, fillFifoShortage } from './lib/fifo';
+
+export type {
+  LotCostMethod,
+  LotCostUpdate,
+  LotCostUpdateInput,
+  LotStandardPriceUpdateInput,
+  LotValue,
+  LotValueInput,
+} from './lib/stock-lot';
+export {
+  buildLotCostUpdate,
+  computeLotStandardPriceUpdate,
+  computeLotValue,
+} from './lib/stock-lot';
 
 export type {
   CategoryProduct,

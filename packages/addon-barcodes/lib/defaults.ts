@@ -1,9 +1,9 @@
 // Pure defaults and session helpers around the barcode models.
 // Sources: odoo-old/addons/barcodes/models
-//   res_company.py _get_default_nomenclature :9-16
+//   res_company.py _get_default_nomenclature :9-10
 //   ir_http.py     session_info              :10-14
 
-/** The XML id `res.company._get_default_nomenclature` resolves (res_company.py:9-16). */
+/** The XML id `res.company._get_default_nomenclature` resolves (res_company.py:9-10). */
 export const DEFAULT_NOMENCLATURE_XML_ID = 'barcodes.default_barcode_nomenclature';
 
 /** The fallback for `barcode.max_time_between_keys_in_ms` (ir_http.py:13). */

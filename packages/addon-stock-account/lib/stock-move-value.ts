@@ -1,12 +1,9 @@
-// Pure ports of Odoo 20 stock.move valuation quantities.
-// Sources: odoo-old/addons/stock_account/models/stock_move.py
-//   _compute_remaining_value   :163-173
-//   _get_valued_qty            :661-675
+// Pure port of the Odoo 20 stock.move remaining value.
+// Source: odoo-old/addons/stock_account/models/stock_move.py
+//   _compute_remaining_value :164-174
 //
-// The functions take plain values: no recordset, ORM cache, database or
-// access.
-
-import type { MoveState } from '@odoo/addon-stock';
+// The function takes plain values: no recordset, ORM cache, database or
+// access. _get_valued_qty is ported once, in ./stock-account.
 
 import type { CostMethod } from './types';
 
@@ -35,43 +32,4 @@ export function computeRemainingValue(input: RemainingValueInput): number {
     return ratio ? ratio * input.value : 0;
   }
   return input.remainingQty * input.standardPrice;
-}
-
-export interface ValuedQtyInput {
-  readonly state: MoveState;
-  /** The stored is_in field. */
-  readonly isIn: boolean;
-  /** _is_in() resolved for the current move lines. */
-  readonly isInNow: boolean;
-  /** The stored is_out field. */
-  readonly isOut: boolean;
-  /** _is_out() resolved for the current move lines. */
-  readonly isOutNow: boolean;
-  /** The stored is_dropship field. */
-  readonly isDropship: boolean;
-  /** Sum of quantity_product_uom over _get_in_move_lines(lot). */
-  readonly inLineQuantity: number;
-  /** Sum of quantity_product_uom over _get_out_move_lines(lot). */
-  readonly outLineQuantity: number;
-  /** uom_id._compute_quantity(quantity, product_id.uom_id) for a dropship. */
-  readonly dropshipQuantity: number;
-  /** When true an outgoing quantity is returned negative, matching its value. */
-  readonly signed?: boolean;
-}
-
-/**
- * _get_valued_qty (stock_move.py:661-675): the quantity a move values. A
- * done move uses its stored direction fields, a non-done move recomputes the
- * direction from its lines, a dropship uses its converted quantity and
- * anything else values nothing.
- */
-export function computeValuedQty(input: ValuedQtyInput): number {
-  if ((input.state === 'done' && input.isIn) || (input.state !== 'done' && input.isInNow)) {
-    return input.inLineQuantity;
-  }
-  if ((input.state === 'done' && input.isOut) || (input.state !== 'done' && input.isOutNow)) {
-    return input.signed ? -input.outLineQuantity : input.outLineQuantity;
-  }
-  if (input.isDropship) return input.dropshipQuantity;
-  return 0;
 }

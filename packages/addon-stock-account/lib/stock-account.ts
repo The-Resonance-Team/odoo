@@ -8,7 +8,7 @@
 
 import type { MoveState } from '@odoo/addon-stock';
 
-/** The `stock.move.state` selection (stock_move.py:107-114), shared with addon-stock. */
+/** The `stock.move.state` selection (stock/models/stock_move.py:107-121), shared with addon-stock. */
 export type StockMoveState = MoveState;
 
 /** One stock.move projected to the values `_get_valued_qty` reads. */

@@ -8,8 +8,10 @@
 // Source: odoo-old/addons/stock_account (pinned 20.0 checkout).
 //   product.py _run_avco              :378-514
 //   product.py _compute_value         :99-186
-//   stock_move.py _compute_remaining_value :164-175
-//   stock_quant.py _compute_value     :48-65
+//   stock_quant.py _compute_value     :48-66
+//
+// The average-cost line of _compute_value (product.py:184) is ported once, as
+// computeProductAvgCost in ./product-value.
 
 /** Running per-product (or per-lot) valuation state used by _run_avco. */
 export interface AvcoState {
@@ -39,7 +41,7 @@ export interface AvcoLotMove {
 }
 
 /**
- * The in/out branch of _run_avco (product.py:483-521) for one move.
+ * The in/out branch of _run_avco (product.py:474-508) for one move.
  *
  * An incoming move after a positive stock adds its value and recomputes the
  * average; after zero or negative stock the average restarts from the
@@ -98,38 +100,23 @@ export function runAvco(
   return state;
 }
 
-export interface ProductAverageCostInput {
-  /** product.total_value after the cost-method run. */
-  readonly totalValue: number;
-  /** qty_available in the valuation context. */
-  readonly qtyAvailable: number;
-  readonly standardPrice: number;
-}
-
 /**
- * The avg_cost line of _compute_value (product.py:170-176): average cost is
- * total value over on-hand quantity, falling back to the standard price.
- */
-export function computeProductAverageCost(input: ProductAverageCostInput): number {
-  return input.qtyAvailable ? input.totalValue / input.qtyAvailable : input.standardPrice;
-}
-
-/**
- * The warehouse ratio of _compute_value (product.py:124-128, 165-168): when
- * the valuation context narrows the on-hand quantity to a warehouse, the
+ * The value part of _compute_value (product.py:152-155, 156-158, 177): a zero
+ * whole-company quantity takes the standard-price branch, otherwise the
  * total value is scaled by warehouse quantity over whole-company quantity.
  */
 export function applyWarehouseRatio(input: {
   readonly totalValue: number;
   readonly qtyAvailable: number;
   readonly wholeCompanyQtyAvailable: number;
+  readonly standardPrice: number;
 }): number {
-  if (!input.wholeCompanyQtyAvailable) return input.totalValue;
+  if (!input.wholeCompanyQtyAvailable) return input.standardPrice * input.qtyAvailable;
   return (input.totalValue * input.qtyAvailable) / input.wholeCompanyQtyAvailable;
 }
 
 /**
- * stock.quant._compute_value (stock_quant.py:48-65): a quant's share of the
+ * stock.quant._compute_value (stock_quant.py:48-66): a quant's share of the
  * product or lot total value, proportional to its quantity. Odoo leaves the
  * value at zero when the total quantity is zero.
  */

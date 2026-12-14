@@ -1,7 +1,7 @@
 // Pure ports of Odoo 20 product valuation computes.
 // Sources: odoo-old/addons/stock_account/models/product.py
 //   ProductTemplate._compute_lot_valuated   :30-34
-//   ProductProduct._compute_value          :99-184
+//   ProductProduct._compute_value          :99-186
 //   ProductProduct._run_standard           :342-377
 //   ProductProduct._run_fifo               :516-560
 //   ProductProduct._get_fifo_value         :632-669
@@ -39,33 +39,12 @@ export interface ProductAvgCostInput {
 }
 
 /**
- * _compute_value (product.py:99-184), final assignment: the average cost is
- * the total value per available quantity, falling back to the standard price
+ * _compute_value (product.py:184), final assignment: the average cost is the
+ * total value per available quantity, falling back to the standard price
  * when nothing is available.
  */
 export function computeProductAvgCost(input: ProductAvgCostInput): number {
   return input.qtyAvailable ? input.totalValue / input.qtyAvailable : input.standardPrice;
-}
-
-export interface ProductValueRatioInput {
-  /** product.qty_available (warehouse scoped). */
-  readonly qtyAvailable: number;
-  /** The same product's qty_available without a warehouse. */
-  readonly wholeCompanyQty: number;
-}
-
-/**
- * _compute_value (product.py:99-184): when the warehouse quantity differs
- * from the whole-company quantity the product's value is prorated by this
- * ratio; otherwise the ratio is 1. Odoo takes the standard-price branch
- * before this when the whole-company quantity is zero, so a zero here is a
- * caller error rather than a ratio.
- */
-export function computeProductValueRatio(input: ProductValueRatioInput): number {
-  if (input.wholeCompanyQty === 0) {
-    throw new Error('whole-company quantity is zero: the caller takes the standard-price branch');
-  }
-  return input.qtyAvailable / input.wholeCompanyQty;
 }
 
 export interface StandardProduct {

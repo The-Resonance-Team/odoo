@@ -1,3 +1,10 @@
+// Public entry point: pure ports of Odoo 20 stock_account valuation
+// (stock.move, stock.quant, product, product.category, stock.lot and
+// account.move.line), the account-move COGS plans and the product.value
+// computes. Implementation lives in lib/ and is private (packages/README.md).
+// docs/diff/stock-account-valuation.md, stock-account-valuation-layers.md and
+// stock-account-account-move.md map every method to ported, gap or out of scope.
+
 export type { CostMethod, ValuationMode } from './lib/types';
 
 export type { OwnerExclusionInput, QuantCostMethodInput, QuantValueInput } from './lib/stock-quant';
@@ -34,16 +41,14 @@ export {
   shouldExcludeRestrictedPartnerFromValuation,
 } from './lib/stock-move-direction';
 
-export type { RemainingValueInput, ValuedQtyInput } from './lib/stock-move-value';
+export type { RemainingValueInput } from './lib/stock-move-value';
 
-export { computeRemainingValue, computeValuedQty } from './lib/stock-move-value';
+export { computeRemainingValue } from './lib/stock-move-value';
 
 export type {
   DeliveryPriceMove,
   DeliveryPriceUnitInput,
   DropshipPriceMove,
-  PriceUnitInput,
-  PriceUnitMove,
   PreviousCompanyValueInput,
   ReturnValueInput,
   StdPriceValueInput,
@@ -51,27 +56,12 @@ export type {
 } from './lib/stock-move-price';
 
 export {
-  computePriceUnit,
   computePriceUnitDelivery,
   computePriceUnitDropshipped,
   getValueFromPreviousCompany,
   getValueFromReturns,
   getValueFromStdPrice,
 } from './lib/stock-move-price';
-
-export type {
-  DeliveryMove,
-  PriceUnitProduct,
-  ValueFromPreviousCompanyInput,
-  ValueFromReturnsInput,
-  ValueFromStdPriceInput,
-} from './lib/price-unit';
-
-export {
-  computeValueFromPreviousCompany,
-  computeValueFromReturns,
-  computeValueFromStdPrice,
-} from './lib/price-unit';
 
 export type {
   FifoStackMove,
@@ -81,7 +71,6 @@ export type {
   LotValuatedInput,
   ProductAvgCostInput,
   ProductValueAdjustmentInput,
-  ProductValueRatioInput,
   StandardProduct,
   StandardValuation,
   Tracking,
@@ -93,7 +82,6 @@ export {
   computeProductAvgCost,
   computeProductValueAdjustment,
   computeProductValuePriceUnit,
-  computeProductValueRatio,
   getFifoValue,
   runStandard,
 } from './lib/product-value';
@@ -116,24 +104,18 @@ export {
   replayAverageCost,
 } from './lib/product-cost';
 
-export type { AvcoLotMove, AvcoState, ProductAverageCostInput } from './lib/valuation';
+export type { AvcoLotMove, AvcoState } from './lib/valuation';
 
 export {
   applyAvcoMove,
   applyWarehouseRatio,
-  computeProductAverageCost,
   computeQuantValueShare,
   runAvco,
 } from './lib/valuation';
 
-export type {
-  FifoCandidate,
-  FifoConsumption,
-  FifoShortageFill,
-  FifoStackValueInput,
-} from './lib/fifo';
+export type { FifoCandidate, FifoConsumption, FifoShortageFill } from './lib/fifo';
 
-export { computeFifoValue, consumeFifoLayers, fillFifoShortage } from './lib/fifo';
+export { consumeFifoLayers, fillFifoShortage } from './lib/fifo';
 
 export type {
   LotCostMethod,
@@ -191,27 +173,24 @@ export {
 
 export type {
   CogsCorrection,
-  CostMethod as AccountMoveLineCostMethod,
   CogsLine,
   CogsLineVals,
   CogsOriginMove,
   CogsPlan,
-  CogsQtyInput,
   CogsSetInput,
-  CogsValueInput,
   CogsWrite,
 } from './lib/account-move-line';
 
-export {
-  computeCogsMoveIds,
-  computeCogsQty,
-  computeCogsValue,
-  planCogsCorrection,
-} from './lib/account-move-line';
+export { computeCogsMoveIds, planCogsCorrection } from './lib/account-move-line';
+
+export type { CogsQtyInput, CogsValueInput } from './lib/cogs';
+
+export { computeCogsQty, computeCogsValue } from './lib/cogs';
 
 export { LOT_ON_INVOICE_IMPLIED_GROUP, STOCK_LANDED_COSTS_MODULE } from './lib/res-config-settings';
 
 export type {
+  PriceUnitMove,
   PriceUnitMove as AccountMovePriceUnit,
   PriceUnitOptions,
   StockMoveState,
@@ -220,7 +199,9 @@ export type {
 } from './lib/stock-account';
 
 export {
+  computePriceUnit,
   computePriceUnit as computeAccountMovePriceUnit,
+  computeValuedQty,
   computeValuedQty as computeAccountMoveValuedQty,
 } from './lib/stock-account';
 

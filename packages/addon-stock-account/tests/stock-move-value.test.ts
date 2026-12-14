@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import { computeRemainingValue, computeValuedQty } from '../index';
+import { computeRemainingValue } from '../index';
 
 // Odoo 20 source: odoo-old/addons/stock_account/models/stock_move.py.
 
-describe('computeRemainingValue (stock_move.py:163-173)', () => {
+describe('computeRemainingValue (stock_move.py:164-174)', () => {
   test('an outgoing move keeps no remaining value', () => {
     expect(
       computeRemainingValue({
@@ -71,45 +71,5 @@ describe('computeRemainingValue (stock_move.py:163-173)', () => {
     };
     expect(computeRemainingValue({ ...base, costMethod: 'average' })).toBe(100);
     expect(computeRemainingValue({ ...base, costMethod: 'standard' })).toBe(100);
-  });
-});
-
-describe('computeValuedQty (stock_move.py:661-675)', () => {
-  const base = {
-    state: 'done' as const,
-    isIn: false,
-    isInNow: false,
-    isOut: false,
-    isOutNow: false,
-    isDropship: false,
-    inLineQuantity: 10,
-    outLineQuantity: 4,
-    dropshipQuantity: 7,
-  };
-
-  test('a done incoming move values its incoming lines', () => {
-    expect(computeValuedQty({ ...base, isIn: true })).toBe(10);
-  });
-
-  test('a done outgoing move values its outgoing lines', () => {
-    expect(computeValuedQty({ ...base, isOut: true })).toBe(4);
-  });
-
-  test('a signed outgoing quantity is negative', () => {
-    // _get_valued_qty(signed=True) keeps value/qty ratios positive.
-    expect(computeValuedQty({ ...base, isOut: true, signed: true })).toBe(-4);
-  });
-
-  test('a non-done move recomputes its direction from the lines', () => {
-    expect(computeValuedQty({ ...base, state: 'assigned', isInNow: true })).toBe(10);
-    expect(computeValuedQty({ ...base, state: 'assigned', isOutNow: true })).toBe(4);
-  });
-
-  test('a dropship values its converted quantity', () => {
-    expect(computeValuedQty({ ...base, isDropship: true })).toBe(7);
-  });
-
-  test('any other move values nothing', () => {
-    expect(computeValuedQty({ ...base, state: 'draft' })).toBe(0);
   });
 });

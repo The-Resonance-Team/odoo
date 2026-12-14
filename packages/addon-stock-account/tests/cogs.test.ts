@@ -16,11 +16,8 @@ function inMove(overrides: Partial<PriceUnitMove> = {}): PriceUnitMove {
     value: 100,
     isStorable: true,
     isOut: false,
-    quantity: 10,
-    uom: unit,
-    productUom: unit,
+    quantityProductUom: 10,
     valuedQtySigned: 10,
-    valuedQty: 10,
     ...overrides,
   };
 }
@@ -90,7 +87,7 @@ describe('computeCogsValue (account_move_line.py:48-65)', () => {
       computeCogsValue({
         ...base,
         product,
-        cogsMoves: [inMove({ value: 100, valuedQtySigned: 10, valuedQty: 10 })],
+        cogsMoves: [inMove({ value: 100, valuedQtySigned: 10 })],
       }),
     ).toBe(10);
   });

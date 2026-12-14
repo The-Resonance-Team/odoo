@@ -1,6 +1,5 @@
 // Pure ports of Odoo 20 stock.move valuation prices and value sources.
 // Sources: odoo-old/addons/stock_account/models/stock_move.py
-//   _get_price_unit                  :401-425
 //   _get_value_from_returns          :702-711
 //   _get_value_from_std_price        :713-729
 //   _get_value_from_previous_company :731-741
@@ -10,7 +9,7 @@
 // The functions take plain values: no recordset, ORM cache, database or
 // access. UoM conversion comes from @odoo/addon-uom.
 
-import { computeQuantity, isZeroProductUnit, type UnitOfMeasure } from '@odoo/addon-uom';
+import { isZeroProductUnit, type UnitOfMeasure } from '@odoo/addon-uom';
 
 import type { CostMethod } from './types';
 
@@ -18,77 +17,6 @@ import type { CostMethod } from './types';
 export interface ValuePart {
   readonly value: number;
   readonly quantity: number;
-}
-
-export interface PriceUnitMove {
-  /** move.value. */
-  readonly value: number;
-  /** move.quantity, in the move UoM. */
-  readonly quantity: number;
-  /** move.uom_id. */
-  readonly uom: UnitOfMeasure;
-  /** move.product_id.uom_id. */
-  readonly productUom: UnitOfMeasure;
-  readonly isOut: boolean;
-  readonly isStorable: boolean;
-  /** _get_valued_qty(signed=True). */
-  readonly valuedQtySigned: number;
-  /** _get_value(), used for consumables. */
-  readonly computedValue: number;
-}
-
-export interface PriceUnitInput {
-  /** Number of distinct products on the move recordset. */
-  readonly productCount: number;
-  readonly moves: readonly PriceUnitMove[];
-  /** The finished product's standard_price, for kit moves. */
-  readonly productStandardPrice?: number;
-  /** include_consigned: divide by the full moved quantity. */
-  readonly includeConsigned?: boolean;
-  /** include_consumable: value consumables at their standard price. */
-  readonly includeConsumable?: boolean;
-  /** decimal.precision 'Product Unit' digits, for the UoM conversions. */
-  readonly digits: number;
-}
-
-/**
- * _get_price_unit (stock_move.py:401-425): the weighted unit price of a set
- * of moves. With several products a finished product must be supplied for
- * kit valuation. The quantity basis depends on the flags: signed valued
- * quantity by default, all moved quantity (consigned included) or the
- * product-UoM quantity of consumables.
- */
-export function computePriceUnit(input: PriceUnitInput): number {
-  if (input.productCount > 1) {
-    if (input.productStandardPrice === undefined) {
-      throw new Error('Product should be passed as an argument to value moves in a kit.');
-    }
-    return input.productStandardPrice;
-  }
-  let totalValue = input.moves.reduce((sum, move) => sum + move.value, 0);
-  let totalQty: number;
-  if (input.includeConsumable) {
-    totalValue = input.moves.reduce(
-      (sum, move) => sum + (move.isStorable ? Math.abs(move.value) : move.computedValue),
-      0,
-    );
-    totalQty = input.moves.reduce(
-      (sum, move) =>
-        sum + computeQuantity(move.uom, move.quantity, move.productUom, { digits: input.digits }),
-      0,
-    );
-  } else if (input.includeConsigned) {
-    totalQty = input.moves.reduce(
-      (sum, move) =>
-        sum +
-        computeQuantity(move.uom, move.quantity, move.productUom, { digits: input.digits }) *
-          (move.isOut ? -1 : 1),
-      0,
-    );
-  } else {
-    totalQty = input.moves.reduce((sum, move) => sum + move.valuedQtySigned, 0);
-  }
-  return totalQty ? totalValue / totalQty : 0;
 }
 
 export interface ReturnValueInput {
@@ -137,7 +65,7 @@ export interface StdPriceValueInput {
 export function getValueFromStdPrice(input: StdPriceValueInput): ValuePart {
   let stdPrice = input.forcedStdPrice || input.productStandardPrice;
   if (input.lotValuated && input.lotCount === 1) {
-    stdPrice = input.lotStandardPrice ?? stdPrice;
+    stdPrice = input.lotStandardPrice ?? 0;
   } else if (!stdPrice && input.costMethod === 'fifo' && input.valuedQty) {
     stdPrice = input.moveValue / input.valuedQty;
   }

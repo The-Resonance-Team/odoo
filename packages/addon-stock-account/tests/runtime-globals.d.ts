@@ -1,5 +1,5 @@
-// Ambient declarations for `bun:test`. This package declares no @types/bun
-// dependency just to typecheck its tests.
+// Ambient declarations for `bun:test`. This pure package declares no
+// dependencies, so it does not pull in @types/bun just to typecheck tests.
 declare module 'bun:test' {
   export function describe(name: string, fn: () => void): void;
 

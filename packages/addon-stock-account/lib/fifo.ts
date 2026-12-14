@@ -1,7 +1,8 @@
-// Pure ports of the Odoo 20 FIFO valuation stack.
+// Pure ports of the Odoo 20 FIFO valuation stack mutation.
 // Source: odoo-old/addons/stock_account/models/product.py (pinned 20.0).
-//   _run_fifo      :516-630
-//   _get_fifo_value :632-669
+//   _run_fifo :516-630 (the incoming and outgoing stack branches)
+//
+// _get_fifo_value is ported once, as getFifoValue in ./product-value.
 
 /** One FIFO layer: a quantity and the value attached to it. */
 export interface FifoCandidate {
@@ -9,62 +10,6 @@ export interface FifoCandidate {
   readonly value: number;
   /** The out move that created a negative (oversold) layer, for re-costing. */
   readonly outMoveId?: bigint;
-}
-
-export interface FifoStackValueInput {
-  /** Quantity to value. */
-  readonly quantity: number;
-  /** The on-hand stack, oldest layer first. */
-  readonly stack: readonly FifoCandidate[];
-  /** product.standard_price, the fallback when the stack is exhausted. */
-  readonly standardPrice: number;
-  /** _get_fifo_stack's remaining quantity on the oldest layer. */
-  readonly quantityOnFirstMove?: number;
-}
-
-/**
- * _get_fifo_value (product.py:632-669): consume the stack oldest first and
- * extrapolate with the last known unit price (or the standard price) when the
- * requested quantity exceeds the stack.
- */
-export function computeFifoValue(input: FifoStackValueInput): number {
-  if (input.quantity <= 0) return input.quantity * input.standardPrice;
-
-  const stack = [...input.stack];
-  let remaining = input.quantity;
-  let quantityOnFirstMove = input.quantityOnFirstMove ?? 0;
-  let cost = 0;
-  let last: FifoCandidate | undefined;
-
-  while (remaining > 0 && stack.length > 0) {
-    const move = stack.shift();
-    if (!move) break;
-    last = move;
-    let inQuantity: number;
-    let inValue: number;
-    if (quantityOnFirstMove) {
-      inQuantity = quantityOnFirstMove;
-      inValue = move.quantity ? (move.value * quantityOnFirstMove) / move.quantity : 0;
-      quantityOnFirstMove = 0;
-    } else {
-      inQuantity = move.quantity;
-      inValue = move.value;
-    }
-    if (inQuantity > remaining) {
-      inValue = inQuantity ? (inValue * remaining) / inQuantity : 0;
-      inQuantity = remaining;
-    }
-    cost += inValue;
-    remaining -= inQuantity;
-  }
-
-  if (remaining > 0) {
-    cost +=
-      last && last.quantity
-        ? remaining * (last.value / last.quantity)
-        : remaining * input.standardPrice;
-  }
-  return cost;
 }
 
 export interface FifoConsumption {
@@ -75,7 +20,7 @@ export interface FifoConsumption {
 }
 
 /**
- * The outgoing branch of _run_fifo (product.py:580-605): consume positive
+ * The outgoing branch of _run_fifo (product.py:602-624): consume positive
  * layers, then push the shortage as negative layers priced at `unitPrice`.
  */
 export function consumeFifoLayers(
@@ -121,7 +66,7 @@ export interface FifoShortageFill {
 }
 
 /**
- * The incoming branch of _run_fifo (product.py:566-579): an incoming move
+ * The incoming branch of _run_fifo (product.py:580-601): an incoming move
  * first fills negative (oversold) layers, re-costing their out moves, then
  * pushes its remainder as a positive layer.
  */

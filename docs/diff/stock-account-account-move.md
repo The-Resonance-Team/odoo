@@ -6,11 +6,13 @@ Odoo 20 `stock_account` extends `account.move` and `account.move.line` with the
 Cost of Goods Sold (COGS) entries of customer invoices and bills, and extends
 `stock.move` with the valuation helpers those entries use.
 
-The rewrite's pure behavior lives in `packages/addon-stock-account`: one root
-entry point, `packages/addon-stock-account/index.ts`, with `lib/` private.
-Tests import only that root file. The package declares and imports
-`@odoo/addon-account` (move types and selections) and `@odoo/addon-stock`
-(the `stock.move` state selection).
+The rewrite's pure behavior lives in `packages/addon-stock-account` with
+`lib/` private. It has four entry points: the root `index.ts`, plus
+`price-unit.ts`, `product-value.ts` and `stock-lot.ts` (declared in
+`package.json` exports); the tests import those entry points. The package
+declares and imports `@odoo/addon-account` (move types and selections),
+`@odoo/addon-stock` (the `stock.move` state selection) and
+`@odoo/addon-uom` (conversions).
 
 The addon tier order is declared in `.dependency-cruiser.cjs`:
 `addon-stock-account` sits in tier 4, above `addon-stock` and
@@ -49,14 +51,14 @@ does not mean the ORM wiring, views, data or DML around it are ported.
 | `cogs_move_ids` | `8-12` | none | **Storage only**: many2many, computed below. |
 | `_compute_cogs_move_ids` | `14-15` | `computeCogsMoveIds` | **Ported**: the compute always clears the field; the stock moves fill it from the other side. No Odoo test; derived from the source. |
 | `_set_cogs` | `17-46` | `planCogsCorrection` | **Ported** for the decision: lines are grouped by `cogs_origin_id`, a group whose origin move is not posted is skipped, and for every `_get_cogs_lines_vals` result the matching COGS line (same move, account and origin) either receives the balance delta in place when the period is open, or is returned as a "move - product" correction. `sudo`, the lock-date read, `_get_cogs_lines_vals`, the write and the `check_move_validity=False` context are the caller's. Odoo cases: `tests/test_account_move.py` `test_cogs_analytic_accounting` (both COGS lines carry the analytic distribution), `test_stockvaluationlayer.py` `test_avco_and_credit_note` (reversed invoice COGS revalued). |
-| `_get_cogs_value` | `48-65` | `computeCogsValue` | **Ported**: without a product or with a zero quantity the line price is kept; COGS stock moves use `_get_price_unit(include_consigned=True)`; standard and average cost products use the standard price; FIFO divides `_get_fifo_value(cogsQty)` by the COGS quantity. The result is `abs(price * cogsQty / lineQty)`. `_get_fifo_value` (`product.py:632`) and the UoM conversions are the caller's. Odoo cases: `tests/test_account_move.py` `test_cogs_foreign_currency_invoice_no_date` (standard price 100), `test_stockvaluation.py` `test_journal_entry_with_packaging_uom_cogs` (pack of 6). |
-| `_get_cogs_qty` | `67-72` | `computeCogsQty` | **Ported**: the line quantity in the product UoM, negated on a customer refund. The UoM conversion is the caller's. Odoo case: `tests/test_account_move.py` `test_cogs_analytic_accounting` uses an `out_refund`. |
+| `_get_cogs_value` | `48-65` | `computeCogsValue` | **Ported**: without a product or with a zero quantity the line price is kept; COGS stock moves use `_get_price_unit(include_consigned=True)`; standard and average cost products use the standard price; FIFO divides `_get_fifo_value(cogsQty)` by the COGS quantity. The result is `abs(price * cogsQty / lineQty)`, with the UoM conversions done by the port. `_get_fifo_value` (`product.py:632`) is the caller's. Odoo cases: `tests/test_account_move.py` `test_cogs_foreign_currency_invoice_no_date` (standard price 100), `test_stockvaluation.py` `test_journal_entry_with_packaging_uom_cogs` (pack of 6). |
+| `_get_cogs_qty` | `67-72` | `computeCogsQty` | **Ported**: the line quantity in the product UoM, negated on a customer refund. The UoM conversion is done by the port. Odoo case: `tests/test_account_move.py` `test_cogs_analytic_accounting` uses an `out_refund`. |
 
 ### `stock.move` common helpers (`models/stock_move.py`)
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_get_price_unit` | `401-425` | `computePriceUnit` | **Ported**: moves of several products need the finished product and use its standard price; otherwise the total value is divided by the moved quantity (consumable: `_get_value()` for a consumable and `abs(value)` for a storable), the signed moved quantity (consigned) or the signed valued quantity; a zero denominator gives 0. The UoM conversions and `_get_value()` are the caller's. Odoo cases: `tests/test_stockvaluation.py` `test_fifo_perpetual_1` (`:101` price unit 10, `:700` price unit 12), `tests/test_stockvaluationlayer.py:1120` (price unit equals the standard price). |
+| `_get_price_unit` | `401-425` | `computePriceUnit` | **Ported**: moves of several products need the finished product and use its standard price; otherwise the total value is divided by the moved quantity (consumable: `_get_value()` for a consumable and `abs(value)` for a storable), the signed moved quantity (consigned) or the signed valued quantity; a zero denominator gives 0. The UoM conversions and `_get_value()` are the caller's. Odoo cases: `tests/test_stockvaluation.py` `test_fifo_perpetual_1` (`:101` price unit 10) and `test_fifo_edit_done_move1` (`:700` price unit 12), `tests/test_stockvaluationlayer.py:1120` (price unit equals the standard price). |
 | `_get_valued_qty` | `661-675` | `computeValuedQty` | **Ported**: a done move trusts its stored `is_in`/`is_out`, a non-done move asks `_is_in()`/`_is_out()`; an out quantity is negated when signed; a dropshipped move values its moved quantity or its lot move lines; anything else values 0. `_get_in_move_lines`/`_get_out_move_lines`, `_is_in`/`_is_out` and the UoM conversion are the caller's. Odoo case: `tests/test_stockvaluation.py` `test_fifo_perpetual_1` (the price unit is value over valued quantity). |
 | Rest of `stock_move.py` (`_set_value`, `_get_value`, `_get_value_data`, `_is_in`, `_is_out`, `_is_dropshipped`, the valuation layers and the accounting entries) | `427-959` | none | **Out of scope** for this slice: the valuation engine. |
 
@@ -84,9 +86,8 @@ Unknown or caller-supplied:
   same order gives the same IEEE-754 result, but a different order can differ
   in the last bit; exact parity is not claimed.
 - `computeCogsValue` keeps Odoo's division by the line quantity in the product
-  UoM. A non-zero line quantity that rounds to a zero product-UoM quantity is
-  not handled: Odoo raises at the same point and the port returns a
-  non-finite number. That edge is unknown and unclaimed.
+  UoM. A non-zero line quantity that rounds to a zero product-UoM quantity
+  throws, mirroring Odoo's `ZeroDivisionError`; the error type differs.
 - The COGS lines themselves (`_get_cogs_common_vals`, `_get_cogs_lines_vals`,
   `_create_cogs_lines`) live in `account`, not `stock_account`, and are not
   part of this package.

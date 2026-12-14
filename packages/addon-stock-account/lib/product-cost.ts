@@ -1,8 +1,8 @@
 // Pure ports of Odoo 20 product cost methods.
 // Sources: odoo-old/addons/stock_account/models/product.py
 //   ProductProduct._change_standard_price   :208-240
-//   ProductProduct._run_avco                :378-515
-//   ProductProduct._update_standard_price   :732-760
+//   ProductProduct._run_avco                :378-514
+//   ProductProduct._update_standard_price   :732-773
 //
 // The functions take plain values: no recordset, ORM cache, database or
 // access. The move search, product.value history and account moves stay
@@ -11,6 +11,7 @@
 import { compareProductUnit } from '@odoo/addon-uom';
 
 import type { CostMethod } from './types';
+import { applyAvcoMove, type AvcoState } from './valuation';
 
 export interface AvcoMove {
   readonly isIn: boolean;
@@ -44,40 +45,24 @@ export interface AvcoReplay {
 }
 
 /**
- * _run_avco (product.py:378-515), move loop: an incoming move adds its value
- * to a positive stock and recomputes the average cost, while a non-positive
- * stock takes the incoming unit cost. An outgoing move leaves at the current
- * average cost. The correction replay and the product.value writes are not
- * reproduced here.
+ * _run_avco (product.py:378-514) replayed step by step: each move goes through
+ * the canonical applyAvcoMove (./valuation), and the running state is recorded.
+ * The correction replay and the product.value writes are not reproduced here.
  */
 export function replayAverageCost(opening: AvcoOpening, moves: readonly AvcoMove[]): AvcoReplay {
-  let quantity = opening.quantity;
-  let averageCost = opening.averageCost;
-  let value = opening.value;
+  let state: AvcoState = opening;
   const steps: AvcoStep[] = [];
   for (const move of moves) {
-    if (move.isIn) {
-      const inQty = move.valuedQty;
-      const inValue = move.value;
-      const previousQty = quantity;
-      quantity += inQty;
-      if (previousQty > 0) {
-        value += inValue;
-        averageCost = value / quantity;
-      } else {
-        averageCost = inQty ? inValue / inQty : averageCost;
-        value = averageCost * quantity;
-      }
-    }
-    if (move.isOut) {
-      const outQty = move.valuedQty;
-      const outValue = outQty * averageCost;
-      value -= outValue;
-      quantity -= outQty;
-    }
-    steps.push({ quantity, averageCost, value });
+    state = applyAvcoMove(state, {
+      isIn: move.isIn,
+      isOut: move.isOut,
+      inQuantity: move.valuedQty,
+      inValue: move.value,
+      outQuantity: move.valuedQty,
+    });
+    steps.push(state);
   }
-  return { steps, quantity, averageCost, value };
+  return { steps, ...state };
 }
 
 export interface StandardPriceUpdateInput {
@@ -93,7 +78,7 @@ export interface StandardPriceUpdateInput {
 }
 
 /**
- * _update_standard_price (product.py:732-760): standard products keep their
+ * _update_standard_price (product.py:732-773): standard products keep their
  * price; FIFO products take the total value per available quantity, or the
  * last incoming price when out of stock; AVCO products take the replayed
  * average cost. Undefined means no write.

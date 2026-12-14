@@ -3,8 +3,6 @@ import { describe, expect, test } from 'bun:test';
 import {
   applyAvcoMove,
   applyWarehouseRatio,
-  computeFifoValue,
-  computeProductAverageCost,
   computeQuantValueShare,
   computeRemainingValue,
   consumeFifoLayers,
@@ -91,63 +89,7 @@ describe('runAvco (product.py:378-514)', () => {
   });
 });
 
-describe('computeFifoValue (product.py:632-669)', () => {
-  test('consume oldest layers first', () => {
-    // test_stockvaluation.py::test_fifo_perpetual_1: after 10@10 and 10@8,
-    // a sale of 3 is valued 30.
-    expect(
-      computeFifoValue({
-        quantity: 3,
-        stack: [
-          { quantity: 10, value: 100 },
-          { quantity: 10, value: 80 },
-        ],
-        standardPrice: 0,
-      }),
-    ).toBe(30);
-  });
-
-  test('extrapolate with the last known unit price when the stack is short', () => {
-    // test_stockvaluation.py::test_fifo_perpetual_1: only 10@8 is on hand and
-    // a sale of 20 is valued 10*8 + 10*8 = 160.
-    expect(
-      computeFifoValue({
-        quantity: 20,
-        stack: [{ quantity: 10, value: 80 }],
-        standardPrice: 999,
-      }),
-    ).toBe(160);
-  });
-
-  test('fall back to the standard price without any layer', () => {
-    expect(computeFifoValue({ quantity: 4, stack: [], standardPrice: 2.5 })).toBe(10);
-  });
-
-  test('a non-positive quantity is worth quantity * standard price', () => {
-    expect(
-      computeFifoValue({
-        quantity: -3,
-        stack: [{ quantity: 10, value: 100 }],
-        standardPrice: 5,
-      }),
-    ).toBe(-15);
-  });
-
-  test('honor the remaining quantity on the oldest layer', () => {
-    // _get_fifo_stack returns the partially consumed quantity of the bottom
-    // layer; it is valued at that layer's unit price.
-    expect(
-      computeFifoValue({
-        quantity: 4,
-        stack: [{ quantity: 10, value: 100 }],
-        standardPrice: 0,
-        quantityOnFirstMove: 4,
-      }),
-    ).toBe(40);
-  });
-});
-
-describe('consumeFifoLayers (product.py:580-605)', () => {
+describe('consumeFifoLayers (product.py:602-624)', () => {
   const stack = [
     { quantity: 68, value: 1020 },
     { quantity: 140, value: 2170 },
@@ -186,7 +128,7 @@ describe('consumeFifoLayers (product.py:580-605)', () => {
   });
 });
 
-describe('fillFifoShortage (product.py:566-579)', () => {
+describe('fillFifoShortage (product.py:580-601)', () => {
   test('an incoming move re-costs the oversold out move', () => {
     const oversold = consumeFifoLayers([], 5, 20, 7n);
     const filled = fillFifoShortage({
@@ -211,26 +153,27 @@ describe('fillFifoShortage (product.py:566-579)', () => {
 });
 
 describe('product valuation helpers', () => {
-  test('computeProductAverageCost uses total value over quantity (product.py:170-176)', () => {
-    // test_lot_valuation.py::test_avco_lot_multi_in_out: 425 / 25.
+  test('applyWarehouseRatio scales by the warehouse share (product.py:156-158, 177)', () => {
     expect(
-      computeProductAverageCost({ totalValue: 425, qtyAvailable: 25, standardPrice: 10 }),
-    ).toBe(17);
-    expect(computeProductAverageCost({ totalValue: 0, qtyAvailable: 0, standardPrice: 10 })).toBe(
-      10,
-    );
-  });
-
-  test('applyWarehouseRatio scales by the warehouse share (product.py:124-128,165-168)', () => {
-    expect(
-      applyWarehouseRatio({ totalValue: 100, qtyAvailable: 4, wholeCompanyQtyAvailable: 8 }),
+      applyWarehouseRatio({
+        totalValue: 100,
+        qtyAvailable: 4,
+        wholeCompanyQtyAvailable: 8,
+        standardPrice: 8,
+      }),
     ).toBe(50);
+    // A zero whole-company quantity takes the standard-price branch (152-155).
     expect(
-      applyWarehouseRatio({ totalValue: 100, qtyAvailable: 4, wholeCompanyQtyAvailable: 0 }),
-    ).toBe(100);
+      applyWarehouseRatio({
+        totalValue: 100,
+        qtyAvailable: 4,
+        wholeCompanyQtyAvailable: 0,
+        standardPrice: 8,
+      }),
+    ).toBe(32);
   });
 
-  test('computeRemainingValue (stock_move.py:164-175)', () => {
+  test('computeRemainingValue (stock_move.py:164-174)', () => {
     expect(
       computeRemainingValue({
         isIn: true,
@@ -273,7 +216,7 @@ describe('product valuation helpers', () => {
     ).toBe(0);
   });
 
-  test('computeQuantValueShare pro-rates by quantity (stock_quant.py:48-65)', () => {
+  test('computeQuantValueShare pro-rates by quantity (stock_quant.py:48-66)', () => {
     // test_lot_valuation.py::test_lot_normal_1: quant 3 of 15 total value 15.
     expect(computeQuantValueShare({ quantity: 3, totalValue: 15, totalQuantity: 3 })).toBe(15);
     expect(computeQuantValueShare({ quantity: 2, totalValue: 100, totalQuantity: 10 })).toBe(20);

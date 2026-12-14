@@ -8,12 +8,7 @@
 // Recordset writes, sudo, the lock-date read and `_get_cogs_lines_vals` stay in
 // the caller: these functions only decide values.
 
-import type { MoveState, MoveType } from '@odoo/addon-account';
-
-import { computePriceUnit, type PriceUnitMove } from './stock-account';
-
-/** The `product.category.property_cost_method` selection. */
-export type CostMethod = 'standard' | 'fifo' | 'average';
+import type { MoveState } from '@odoo/addon-account';
 
 // ---------------------------------------------------------------------------
 // _compute_cogs_move_ids (:14-15)
@@ -25,73 +20,6 @@ export type CostMethod = 'standard' | 'fifo' | 'average';
  */
 export function computeCogsMoveIds(): readonly bigint[] {
   return [];
-}
-
-// ---------------------------------------------------------------------------
-// _get_cogs_qty (:67-72)
-// ---------------------------------------------------------------------------
-
-export interface CogsQtyInput {
-  /** `product_uom_id._compute_quantity(quantity, product_id.uom_id)`. */
-  readonly lineQuantityInProductUom: number;
-  /** `move_id.move_type`. */
-  readonly moveType: MoveType;
-}
-
-/**
- * `_get_cogs_qty` (:67-72): the line quantity in the product UoM, negated on a
- * customer refund. The UoM conversion is the caller's.
- */
-export function computeCogsQty(input: CogsQtyInput): number {
-  return input.lineQuantityInProductUom * (input.moveType === 'out_refund' ? -1 : 1);
-}
-
-// ---------------------------------------------------------------------------
-// _get_cogs_value (:48-65)
-// ---------------------------------------------------------------------------
-
-export interface CogsValueInput extends CogsQtyInput {
-  /** `product_id`. */
-  readonly productId: bigint | null;
-  /** `product_uom_id.is_zero(quantity)`. */
-  readonly productUomIsZero: boolean;
-  /** The line's `price_unit`. */
-  readonly priceUnit: number;
-  /** `product_id.standard_price`. */
-  readonly standardPrice: number;
-  /** `product_id.cost_method`. */
-  readonly costMethod: CostMethod;
-  /** `cogs_move_ids`. */
-  readonly cogsMoves: readonly PriceUnitMove[];
-  /** `product_id._get_fifo_value(cogsQty)`, read only by the FIFO branch. */
-  readonly fifoValue: number;
-}
-
-/**
- * `_get_cogs_value` (:48-65): the COGS price unit in the product's default UoM.
- * Without a product or with a zero quantity the line price is kept. With COGS
- * stock moves the price is their `_get_price_unit(include_consigned=True)`;
- * standard and average cost products use the standard price; FIFO divides the
- * FIFO value of the COGS quantity by it. The result is
- * `abs(price * cogsQty / lineQty)`.
- */
-export function computeCogsValue(input: CogsValueInput): number {
-  if (!input.productId || input.productUomIsZero) {
-    return input.priceUnit;
-  }
-  const cogsQty = computeCogsQty(input);
-  let priceUnit: number;
-  if (input.cogsMoves.length > 0) {
-    priceUnit = computePriceUnit(input.cogsMoves, {
-      includeConsigned: true,
-      productStandardPrice: input.standardPrice,
-    });
-  } else if (input.costMethod === 'standard' || input.costMethod === 'average') {
-    priceUnit = input.standardPrice;
-  } else {
-    priceUnit = cogsQty ? input.fifoValue / cogsQty : 0;
-  }
-  return Math.abs((priceUnit * cogsQty) / input.lineQuantityInProductUom);
 }
 
 // ---------------------------------------------------------------------------

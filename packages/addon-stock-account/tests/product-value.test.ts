@@ -4,7 +4,6 @@ import {
   computeFifoValueFromStack,
   computeLotValuated,
   computeProductAvgCost,
-  computeProductValueRatio,
   getFifoValue,
   runStandard,
 } from '../index';
@@ -24,7 +23,7 @@ describe('computeLotValuated (product.py:30-34)', () => {
   });
 });
 
-describe('computeProductAvgCost (product.py:99-184)', () => {
+describe('computeProductAvgCost (product.py:184)', () => {
   test('the average cost is total value per available quantity', () => {
     // test_change_cost_method_2 (test_stockvaluation.py:1813-1843):
     // 240 / 19 = 12.6315789...
@@ -35,18 +34,6 @@ describe('computeProductAvgCost (product.py:99-184)', () => {
 
   test('no quantity falls back to the standard price', () => {
     expect(computeProductAvgCost({ totalValue: 240, qtyAvailable: 0, standardPrice: 10 })).toBe(10);
-  });
-});
-
-describe('computeProductValueRatio (product.py:99-184)', () => {
-  test('a warehouse-scoped quantity is prorated against the whole company', () => {
-    expect(computeProductValueRatio({ qtyAvailable: 5, wholeCompanyQty: 20 })).toBe(0.25);
-  });
-
-  test('a zero whole-company quantity is handled before the ratio', () => {
-    expect(() => computeProductValueRatio({ qtyAvailable: 5, wholeCompanyQty: 0 })).toThrow(
-      'whole-company quantity is zero',
-    );
   });
 });
 

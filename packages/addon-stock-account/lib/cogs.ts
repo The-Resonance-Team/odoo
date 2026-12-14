@@ -6,7 +6,7 @@
 import type { MoveType } from '@odoo/addon-account';
 import { computeQuantity, isZeroProductUnit, type UnitOfMeasure } from '@odoo/addon-uom';
 
-import { computePriceUnit, type PriceUnitMove } from './price-unit';
+import { computePriceUnit, type PriceUnitMove } from './stock-account';
 
 export interface CogsQtyInput {
   /** account.move.line.quantity. */
@@ -74,11 +74,9 @@ export function computeCogsValue(input: CogsValueInput): number {
 
   let priceUnit: number;
   if (input.cogsMoves && input.cogsMoves.length > 0) {
-    priceUnit = computePriceUnit({
-      moves: input.cogsMoves,
-      product: { standardPrice: input.product.standardPrice },
+    priceUnit = computePriceUnit(input.cogsMoves, {
+      productStandardPrice: input.product.standardPrice,
       includeConsigned: true,
-      digits: input.digits,
     });
   } else if (input.product.costMethod === 'standard' || input.product.costMethod === 'average') {
     priceUnit = input.product.standardPrice;

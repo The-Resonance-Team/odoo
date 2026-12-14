@@ -3,7 +3,6 @@ import { describe, expect, test } from 'bun:test';
 import {
   applyAvcoMove,
   applyWarehouseRatio,
-  computeQuantValueShare,
   computeRemainingValue,
   consumeFifoLayers,
   fillFifoShortage,
@@ -214,12 +213,5 @@ describe('product valuation helpers', () => {
         standardPrice: 3,
       }),
     ).toBe(0);
-  });
-
-  test('computeQuantValueShare pro-rates by quantity (stock_quant.py:48-66)', () => {
-    // test_lot_valuation.py::test_lot_normal_1: quant 3 of 15 total value 15.
-    expect(computeQuantValueShare({ quantity: 3, totalValue: 15, totalQuantity: 3 })).toBe(15);
-    expect(computeQuantValueShare({ quantity: 2, totalValue: 100, totalQuantity: 10 })).toBe(20);
-    expect(computeQuantValueShare({ quantity: 2, totalValue: 100, totalQuantity: 0 })).toBe(0);
   });
 });

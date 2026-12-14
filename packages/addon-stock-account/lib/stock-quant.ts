@@ -1,8 +1,8 @@
 // Pure ports of Odoo 20 stock.quant valuation computes.
 // Sources: odoo-old/addons/stock_account/models/stock_quant.py
-//   _compute_cost_method            :27-36
-//   _should_exclude_for_valuation   :38-45
-//   _compute_value                  :47-65
+//   _compute_cost_method            :27-38
+//   _should_exclude_for_valuation   :38-47
+//   _compute_value                  :48-66
 //
 // The functions take plain values: no recordset, ORM cache, database or
 // access. UoM rounding helpers come from @odoo/addon-uom.

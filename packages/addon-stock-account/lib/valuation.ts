@@ -114,17 +114,3 @@ export function applyWarehouseRatio(input: {
   if (!input.wholeCompanyQtyAvailable) return input.standardPrice * input.qtyAvailable;
   return (input.totalValue * input.qtyAvailable) / input.wholeCompanyQtyAvailable;
 }
-
-/**
- * stock.quant._compute_value (stock_quant.py:48-66): a quant's share of the
- * product or lot total value, proportional to its quantity. Odoo leaves the
- * value at zero when the total quantity is zero.
- */
-export function computeQuantValueShare(input: {
-  readonly quantity: number;
-  readonly totalValue: number;
-  readonly totalQuantity: number;
-}): number {
-  if (!input.totalQuantity) return 0;
-  return (input.quantity * input.totalValue) / input.totalQuantity;
-}

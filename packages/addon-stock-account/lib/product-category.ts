@@ -1,7 +1,7 @@
 // Pure ports of Odoo 20 product.category valuation behavior.
 // Source: odoo-old/addons/stock_account/models/product.py
 //   ProductCategory._compute_anglo_saxon_accounting :773-776
-//   ProductCategory.write                          :777-796
+//   ProductCategory.write                          :777-790
 // Odoo 20 ships no product_category.py in stock_account: the model is extended
 // from product.py.
 //
@@ -30,7 +30,7 @@ export interface CostMethodChangeInput {
 }
 
 /**
- * ProductCategory.write (product.py:777-796): when the cost method changes,
+ * ProductCategory.write (product.py:777-790): when the cost method changes,
  * every product of the changed categories is revalued and its standard price
  * recomputed.
  */
@@ -47,7 +47,7 @@ export interface LotValuatedProduct {
 }
 
 /**
- * ProductCategory.write (product.py:777-796): after the revaluation, the
+ * ProductCategory.write (product.py:777-790): after the revaluation, the
  * lots of the lot-valuated products among the updated ones also get their
  * standard price recomputed.
  */
@@ -63,7 +63,7 @@ export interface CostMethodWriteProduct {
 }
 
 /**
- * ProductTemplate.write (product.py:36-58): when a product's category is
+ * ProductTemplate.write (product.py:36-80): when a product's category is
  * written, its variants are revalued only if their cost method differs from
  * the new category's (or the company's when the category is empty).
  */

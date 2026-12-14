@@ -16,7 +16,7 @@ describe('computeAngloSaxonAccounting (product.py:773-776)', () => {
   });
 });
 
-describe('selectProductsForCostMethodChange (product.py:777-796)', () => {
+describe('selectProductsForCostMethodChange (product.py:777-790)', () => {
   test('every product of a changed category is revalued', () => {
     // test_change_cost_method_1 (test_stockvaluation.py:1782-1812): changing
     // the category method revalues its products.
@@ -42,7 +42,7 @@ describe('selectProductsForCostMethodChange (product.py:777-796)', () => {
   });
 });
 
-describe('selectLotValuatedProducts (product.py:777-796)', () => {
+describe('selectLotValuatedProducts (product.py:777-790)', () => {
   test('only lot-valuated updated products get their lots repriced', () => {
     expect(
       selectLotValuatedProducts([
@@ -53,7 +53,7 @@ describe('selectLotValuatedProducts (product.py:777-796)', () => {
   });
 });
 
-describe('selectProductsForTemplateCategoryChange (product.py:36-58)', () => {
+describe('selectProductsForTemplateCategoryChange (product.py:36-80)', () => {
   test('only variants whose cost method differs are revalued', () => {
     expect(
       selectProductsForTemplateCategoryChange({

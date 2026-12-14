@@ -106,12 +106,7 @@ export {
 
 export type { AvcoLotMove, AvcoState } from './lib/valuation';
 
-export {
-  applyAvcoMove,
-  applyWarehouseRatio,
-  computeQuantValueShare,
-  runAvco,
-} from './lib/valuation';
+export { applyAvcoMove, applyWarehouseRatio, runAvco } from './lib/valuation';
 
 export type { FifoCandidate, FifoConsumption, FifoShortageFill } from './lib/fifo';
 

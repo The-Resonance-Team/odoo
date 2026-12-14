@@ -117,9 +117,7 @@ export { EVENT_STAGE_DEFAULTS } from './lib/event-stage';
 
 export { defaultTagCategorySequence, defaultTagColor } from './lib/event-tag';
 
-export type { DigestKpiSettings } from './lib/digest';
-
-export { getKpiCustomSettings } from './lib/digest';
+export { extendKpiCustomSettings } from './lib/digest';
 
 export type { GoogleMapSignedImgInput, MapLocation, StaticMapUrlInput } from './lib/res-partner';
 

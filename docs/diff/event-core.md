@@ -84,7 +84,7 @@ caller loops.
 
 | Odoo 20 method | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `_get_kpi_custom_settings` | `digest.py:18-22` | `getKpiCustomSettings` | **Ported**: adds `event.action_registration` at KPI sequence 10500 to the parent maps. Odoo mutates the parent result; the port returns a new object. No Odoo test. |
+| `_get_kpi_custom_settings` | `digest.py:18-22` | `extendKpiCustomSettings` | **Ported**: adds `event.action_registration` at KPI sequence 10500 to the parent maps. The parent map and its type are `addon-digest`'s `getKpiCustomSettings`/`DigestKpiSettings` (Odoo's event depends on digest). Odoo mutates the parent result; the port returns a new object. No Odoo test. |
 | `_compute_static_map_url` | `res_partner.py:27-30` | `computeStaticMapUrl` | **Ported**: the signed image at zoom 13, 598 by 200. No Odoo test. |
 | `_google_map_signed_img` | `res_partner.py:63-87` | `googleMapSignedImg` | **Ported**: the address string, the ordered parameters, quote_plus encoding, the url-decoded secret, HMAC-SHA1 and the padded base64url signature. No Odoo test; the expected URL is computed with the same algorithm in Python. |
 | `_default_use_google_maps_static_api` | `res_config_settings.py:13-17` | `defaultUseGoogleMapsStaticApi` | **Ported**: enabled only when both key and secret are set. No Odoo test. |

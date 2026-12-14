@@ -9,6 +9,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |
 | [Mail activity core](mail-activity.md) | `mail.activity` state, deadline, assignment, phone and display-name computes; `mail.activity.type` delay helpers and model-change flag |
 | [Phone validation](phone-validation.md) | Phone number parse/format decisions, blacklist plans, `mail.thread.phone` computes and search decisions, activity phone helpers |
+| [Barcode nomenclatures](barcodes.md) | `barcode.nomenclature` parse decisions (GS1 check digit/encoding, pattern matching, UPC/EAN conversion, URI conversion, default-delete check), `barcode.rule` defaults and pattern validation, `res.company` default nomenclature id, `ir.http` barcode key timeout |
 | [SMS core](sms-core.md) | `sms.sms` state mappings, tracker and send plans, queue, resend and garbage-collection decisions; `sms.template` defaults, render model, unrestricted rendering and access checks; `_message_sms` recipient resolution |
 | [Base partner](base-partner.md) | Partner display name, commercial entity, address formatting and validators |
 | [Base address extended](base-address-extended.md) | Street split/join helpers, `res.city` display name and `res.partner` city/country onchange decisions |
@@ -87,24 +88,13 @@ This index points to the canonical, evidence-backed differences and current impl
 | [CRM lead behavior](crm-lead.md) | `crm.lead` core computes: allowed companies, company currency and coherency, sales team, stage, assignment and day dates, name/contact/company fields, language, partner address, email_from and phone |
 | [CRM lead conversion](crm-convert.md) | Conversion values, partner creation inputs, salesman assignment, won-stage forcing, lost reason and stage probability reset |
 | [Project master data](project-master.md) | Task counters, favorite flag, milestone selection and progress, company/team-member/working-time computes, status, rating, collaborator, feature-group, stage and tag pure behavior |
-| [Resource intervals](resource-intervals.md) | Interval engine, attendance date selection, days data, closest work time, unusual days and default attendances |
+| [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Project task behavior](project-task.md) | `project.task` core computes: project propagation and display, dependency-driven state and is-closed, personal stage, task dependencies, recurrence, elapsed working time and sub-task allocated hours |
 | [HR timesheet task](hr-timesheet-task.md) | `project.task` timesheet computes: effective, remaining, total and sub-task hours, progress and overtime, allow-timesheets and allocated-hours parsing; the shared project encode UoM |
-| [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
-| [Resource intervals](resource-intervals.md) | Interval engine (union, intersection, difference, inversion), attendance date matching and selection, days data, closest work time and unusual days |
 | [Calendar recurrence, alarms and user/partner extensions](calendar.md) | `calendar.recurrence` names, RRULE parse/serialize checks, rrule parameters and period starts; `calendar.alarm` duration/template/search/onchange; `calendar.alarm_manager` alert selection and notification formatting; `res.users` calendar sets, primary calendar values, selected partner ids and systray domain; `res.partner` meeting aggregation/display, attendee details and busy events |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |
-
-## Related references
-
-- [External contract map](../CONTRACT-MAP.md)
-- [Database documentation and storage maps](../../packages/pkg-db/docs/README.md)
-- [Domain terminology](../../GLOSSARY-MAP.md)
-- [Architecture decisions](../adr/)
-
-`docs/DIFF.md` remains as an anchor-preserving compatibility index for older links. Add current content to the focused files above, not to that compatibility page.
 | [Project miscellaneous](project-misc.md) | Milestone ordering, deadline status, task counts, completion, display name and search domain; recurrence period, next-occurrence predicate and checks; task type defaults, ordering, rating deadline, owner compute and personal-stage check; role color and user domain |
 | [HR holidays allocation](hr-holidays-allocation.md) | `hr.leave.allocation` duration, dates, employee/company/department propagation, negative and state checks; `hr.leave.accrual.plan` and `hr.leave.accrual.level` pure computes, accrual dates, boundaries, caps and carry-over |
 | [HR skills individual skill mixin](hr-skills-mixin.md) | `hr.individual.skill.mixin` related computes (level progress, color, level count, certification), default skill type and level selection, display name, validity warning and certification onchange, `_order` comparator, date/skill-type/skill-level checks, overlap matching and message, expire planning and create dedupe/archive selection |
@@ -114,3 +104,14 @@ This index points to the canonical, evidence-backed differences and current impl
 | [HR timesheet attendance](hr-timesheet-attendance.md) | `hr_timesheet_attendance`: the attendance report menu blacklist for users without the timesheet group; the report SQL view is out of scope |
 | [Event registration and questions](event-registration.md) | `event.registration` partner sync, dates, seat/entry counts, checks, scan status and attendance plans; `event.question` computes, checks and window actions; registration and question answer display and checks |
 | [Survey user input, invites and mail](survey.md) | `survey.user_input` scoring, time limits, attempts, line display/scoring/checks/domains, answer saving branches, statistics and conditional/post-submit flow; `survey.invite` recipient checks, existing-answer warnings, subject, answer reuse and mail values; the email address helpers; `survey_mail.py` and `survey_mail_registration.py` absence |
+| [Digest core](digest.md) | `digest.digest` selections, defaults, subscription computes and decisions, available KPI fields, KPI company parameters, next run dates, timeframe windows, preference paragraphs, margin and currency display, KPI discovery/settings/icons/ordering/domain/read-group/value resolution; `digest.tip` defaults, order and tip search domain; `res.config.settings` digest parameters; `res.users` default-digest subscription plan |
+| [UTM](utm.md) | Name uniqueness, find-or-create, tracking fields and defaults, protected references and unlink checks, source display name, tag color and the UTM cookie dispatch plan |
+
+## Related references
+
+- [External contract map](../CONTRACT-MAP.md)
+- [Database documentation and storage maps](../../packages/pkg-db/docs/README.md)
+- [Domain terminology](../../GLOSSARY-MAP.md)
+- [Architecture decisions](../adr/)
+
+`docs/DIFF.md` remains as an anchor-preserving compatibility index for older links. Add current content to the focused files above, not to that compatibility page.

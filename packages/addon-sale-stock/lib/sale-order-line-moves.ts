@@ -115,7 +115,7 @@ export interface LocationFacts {
   readonly usage: string;
   /** _child_of(stock.stock_location_inter_company), for stock_location._is_outgoing. */
   readonly intercompanyTransit?: boolean;
-  /** Whether the location has no company, for stock_move._is_incoming/_is_outgoing. */
+  /** Whether the location has a company, for stock_move._is_incoming/_is_outgoing. */
   readonly hasCompany?: boolean;
 }
 

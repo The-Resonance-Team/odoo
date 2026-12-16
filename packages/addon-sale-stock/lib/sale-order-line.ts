@@ -186,7 +186,7 @@ export interface QtyDeliveredInput {
  * warehouse changes access, not the arithmetic.
  */
 export function computeQtyDelivered(input: QtyDeliveredInput): number {
-  if (input.qtyDeliveredMethod !== 'stock_move') return input.baseQty;
+  if (input.qtyDeliveredMethod !== CONSU_QTY_DELIVERED_METHOD) return input.baseQty;
   const converted = (move: DeliveredMove): number =>
     computeQuantityProductUom({
       quantity: move.quantity,

@@ -4,7 +4,6 @@
 // The draft/sent branch reads product quantities from the database and is not
 // ported (see docs/diff/sale-stock.md).
 
-import { getMainUom } from '@odoo/addon-product';
 import { computeQuantity } from '@odoo/addon-uom';
 
 import type { ProductUomFields } from '@odoo/addon-product';
@@ -60,7 +59,6 @@ export interface SaleLineForecast {
  * from the database and is not ported.
  */
 export function computeSaleLineForecast(input: SaleLineForecastInput): SaleLineForecast {
-  const productUomId = getMainUom(input.product);
   const moves = input.moves.filter(
     (move) => move.productMatches && move.state !== 'cancel' && move.state !== 'done',
   );

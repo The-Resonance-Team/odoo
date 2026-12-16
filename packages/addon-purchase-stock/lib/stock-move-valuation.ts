@@ -110,6 +110,8 @@ export interface AccountMoveValuationInput {
   };
   /** The quantity requested from this source. */
   readonly quantity: number;
+  /** product_id.uom_id.name, rendered in the value description. */
+  readonly unitName?: string;
   readonly digits: number;
   /** account.move.line ids by bill line index, for the description. */
   readonly billNames?: readonly string[];
@@ -191,7 +193,7 @@ export function computeValueFromAccountMove(input: AccountMoveValuationInput): V
       description: input.describe({
         value: result.value,
         quantity: amlQuantity,
-        unitName: '',
+        unitName: input.unitName ?? '',
         billNames: input.billNames ?? [],
       }),
     };

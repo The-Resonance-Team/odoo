@@ -80,10 +80,8 @@ export function sortNameSearchVendors(input: {
   results = results
     .map((entry, index) => ({ entry, index }))
     .sort((left, right) => {
-      const leftVendor =
-        left.entry.id !== null && input.sellerPartnerIds.includes(left.entry.id) ? 0 : 1;
-      const rightVendor =
-        right.entry.id !== null && input.sellerPartnerIds.includes(right.entry.id) ? 0 : 1;
+      const leftVendor = input.sellerPartnerIds.includes(left.entry.id) ? 0 : 1;
+      const rightVendor = input.sellerPartnerIds.includes(right.entry.id) ? 0 : 1;
       return leftVendor - rightVendor || left.index - right.index;
     })
     .map(({ entry }) => entry);

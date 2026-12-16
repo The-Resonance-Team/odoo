@@ -101,6 +101,24 @@ describe('computeValueFromAccountMove (_get_value_from_account_move, stock_move.
     expect(computeValueFromAccountMove(input({ hasPurchaseLine: false }))).toEqual(current);
   });
 
+  test('the description callback gets the value, quantity, unit name and bill names', () => {
+    const details: unknown[] = [];
+    const result = computeValueFromAccountMove(
+      input({
+        billNames: ['BILL/2026/0001'],
+        unitName: 'Units',
+        describe: (detail) => {
+          details.push(detail);
+          return 'rendered';
+        },
+      }),
+    );
+    expect(result.description).toBe('rendered');
+    expect(details).toEqual([
+      { value: 50, quantity: 5, unitName: 'Units', billNames: ['BILL/2026/0001'] },
+    ]);
+  });
+
   test('a posted bill values the requested quantity', () => {
     expect(computeValueFromAccountMove(input())).toEqual({ value: 50, quantity: 5 });
   });

@@ -3,6 +3,8 @@
 // 67611077d3ee). These functions decide values only: recordsets, searches,
 // writes and the translated warnings stay in the caller.
 
+import { CONSU_QTY_DELIVERED_METHOD } from './sale-order-line';
+
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
 // ---------------------------------------------------------------------------
@@ -59,7 +61,7 @@ export function computeDeliveryStatus(input: DeliveryStatusInput): DeliveryStatu
   const allFinished = input.pickingStates.every((state) => state === 'done' || state === 'cancel');
   const anyDone = input.pickingStates.some((state) => state === 'done');
   const anyStockDelivered = input.lines.some(
-    (line) => line.qtyDeliveredMethod === 'stock_move' && !line.qtyDeliveredIsZero,
+    (line) => line.qtyDeliveredMethod === CONSU_QTY_DELIVERED_METHOD && !line.qtyDeliveredIsZero,
   );
   if (input.pickingStates.length === 0) return null;
   if (allFinished && !anyStockDelivered) return null;

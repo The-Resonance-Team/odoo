@@ -103,7 +103,10 @@ export interface AccountMoveValuationInput {
     readonly id: bigint;
     readonly productId: bigint;
     readonly date: Date;
+    /** self.uom_id, used for the earlier-moves comparison. */
     readonly uom: UnitOfMeasure;
+    /** self.product_id.uom_id, used for the bill quantity conversion. */
+    readonly productUom: UnitOfMeasure;
   };
   /** The quantity requested from this source. */
   readonly quantity: number;
@@ -138,7 +141,7 @@ export function computeValueFromAccountMove(input: AccountMoveValuationInput): V
       amlQuantity += computeQuantityFromBill({
         quantity: bill.quantity,
         billUom: bill.productUom,
-        productUom: input.self.uom,
+        productUom: input.self.productUom,
         digits: input.digits,
       });
       value += computeValueFromBill(bill);
@@ -146,7 +149,7 @@ export function computeValueFromAccountMove(input: AccountMoveValuationInput): V
       amlQuantity -= computeQuantityFromBill({
         quantity: bill.quantity,
         billUom: bill.productUom,
-        productUom: input.self.uom,
+        productUom: input.self.productUom,
         digits: input.digits,
       });
       value -= computeValueFromBill(bill);

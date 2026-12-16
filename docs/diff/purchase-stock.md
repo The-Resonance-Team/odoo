@@ -5,7 +5,7 @@ Pure `purchase_stock` behavior lives in
 `@odoo/addon-purchase-stock`. The functions take plain values: no ORM,
 recordset, database or translation. Odoo references are to the pinned
 `odoo-old` 20.0 checkout at commit `67611077d3ee`
-(`odoo/addons/purchase_stock/models/` unless stated otherwise); the line
+(`addons/purchase_stock/models/` unless stated otherwise); the line
 ranges below were read from that checkout.
 
 "Verified against source" means the listed unit tests assert the behavior
@@ -77,7 +77,7 @@ translated labels and actions. Stored fields are storage, not behavior.
 | Write | `write` (:109-133) | - | **Out of scope** (DML): move price, picking and valuation writes. The date and picking decisions it calls are ported separately. |
 | Forecast report | `action_product_forecast_report` (:135-147) | - | **Out of scope**: action and context. |
 | Unlink | `unlink` (:149-169) | - | **Out of scope** (DML): cancellation and procure-method writes. |
-| Move dates | `_update_move_dates` (:171-185) | `updateMoveDates` | **Ported**: incoming receipts take the planned date as schedule date, others as deadline; the promise only sets the incoming deadline. Evidence: `tests/purchase-order-line-received.test.ts`. |
+| Move dates | `_update_move_dates` (:171-185) | `updateMoveDates` | **Ported**: incoming receipts take the planned date as schedule date, others as deadline; the promise only sets the incoming deadline. Evidence: `tests/purchase-order-line-received.test.ts` (updateMoveDates). |
 | Picking choice | `_create_or_update_picking` (:187-225) | `selectPickingForLine` in `lib/purchase-order-line-picking.ts` | **Ported** for the picking selection, the negative-difference fallback and the skip rule; activity scheduling and move creation are ORM. Evidence: `tests/purchase-order-line-picking.test.ts`. |
 | Destination demand | `_get_move_dests_initial_demand` (:227-230) | `computeMoveDestsInitialDemand` | **Ported**: non-cancelled, non-supplier destination demand converted to the line UoM. Evidence: `tests/purchase-order-line-moves.test.ts`. |
 | Prepare moves | `_prepare_stock_moves` (:232-263) | `prepareStockMoves` and `adjustUomQuantities` | **Ported**: the consumable guard, attach and push quantities and the UoM adjustment (`stock/models/product.py:1383-1394`). Gap: `_prepare_stock_move_vals` record references. Evidence: `tests/purchase-order-line-moves.test.ts`. |
@@ -202,7 +202,7 @@ translated labels and actions. Stored fields are storage, not behavior.
 | Quantity in progress | `_get_quantity_in_progress` (:164-185) | `accumulatePurchaseLineQuantityInProgress` in `lib/product-supplier.ts` | **Ported**: the location choice and the unrounded product UoM quantity added to the location and warehouse maps. Evidence: `tests/product-supplier.test.ts`. |
 | Lines domain | `_get_lines_domain` (:187-219) | - | **Out of scope**: search-domain composition. |
 | Monthly demand range | `_get_monthly_demand_range` (:221-247) | `getMonthlyDemandRange` | **Ported**: the 30-day default, week, three months, one year and the named last-year month or quarter. Evidence: `tests/product.test.ts`. |
-| Routes actions | `get_routes_actions` (:249-253) | `computeRoutesActions` | **Ported**: a seller adds `buy`. Evidence: `tests/product.test.ts`. |
+| Routes actions | `get_routes_actions` (:249-253) | `computeRoutesActions` | **Ported**: a seller adds `buy`. Evidence: `tests/product-demand.test.ts`. |
 | Last purchase date | `ProductSupplierinfo._compute_last_purchase_date` (:263-279) | `computeLastPurchaseDate` | **Ported**: the most recent purchase of a template variant from the supplier's partner. Evidence: `tests/product-supplier.test.ts`. |
 | Set-supplier button | `_compute_show_set_supplier_button` (:281-290) | `computeShowSetSupplierButton` | **Ported**: hidden on the orderpoint's chosen supplier. Evidence: `tests/product-supplier.test.ts`. |
 | Supplier display name | `_compute_display_name` (:292-299) | `computeSupplierDisplayName` | **Ported**: "partner (min qty uom - price)" unless the simplified context. Evidence: `tests/product-supplier.test.ts`. |

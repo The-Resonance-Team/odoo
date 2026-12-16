@@ -78,7 +78,13 @@ describe('computeQuantityFromBill (_get_quantity_from_bill, stock_move.py:254-25
 });
 
 describe('computeValueFromAccountMove (_get_value_from_account_move, stock_move.py:186-238)', () => {
-  const self = { id: 10n, productId: 1n, date: new Date('2026-02-01T00:00:00Z'), uom: unit };
+  const self = {
+    id: 10n,
+    productId: 1n,
+    date: new Date('2026-02-01T00:00:00Z'),
+    uom: unit,
+    productUom: unit,
+  };
   const current: ValuationPart = { value: 0, quantity: 0 };
   const input = (overrides: Partial<Parameters<typeof computeValueFromAccountMove>[0]> = {}) => ({
     current,

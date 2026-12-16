@@ -130,7 +130,7 @@ only" means the field has no behavior of its own.
 | `_prepare_return_picking_default_values` | `413-418` | `prepareReturnPickingDefaultValues` | **Ported**: the sale of the picking is carried. Evidence: `tests/stock-picking.test.ts`. |
 | `stock.lot.sale_order_ids`, `sale_order_count` | `422-425` | none | **Unknown**: computed from done customer move lines with an access check; the search, the user access and the command set are ORM. |
 | `_compute_sale_order_ids` | `427-442` | none | **Unknown**: as above, no pure decision is isolated. |
-| `action_view_so` | `444-452` | none | **Out of scope**: a window action. |
+| `action_view_so` | `444-449` | none | **Out of scope**: a window action. |
 
 ### `account.move` and `account.move.line` (`models/account_move.py`)
 

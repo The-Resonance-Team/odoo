@@ -109,11 +109,11 @@ describe('computeLateAvailability and searchLateAvailability (sale_order.py:102-
     expect(searchLateAvailability('ilike', true, pickings)).toBeNull();
   });
 
-  test('the operator selects the late state', () => {
+  test('the operator selects the late state, ignoring the boolean value (Odoo does)', () => {
     expect(searchLateAvailability('=', true, pickings)).toEqual([['picking_ids', 'in', [1n]]]);
-    expect(searchLateAvailability('=', false, pickings)).toEqual([['picking_ids', 'in', [2n]]]);
+    expect(searchLateAvailability('=', false, pickings)).toEqual([['picking_ids', 'in', [1n]]]);
     expect(searchLateAvailability('!=', true, pickings)).toEqual([['picking_ids', 'in', [2n]]]);
-    expect(searchLateAvailability('!=', false, pickings)).toEqual([['picking_ids', 'in', [1n]]]);
+    expect(searchLateAvailability('!=', false, pickings)).toEqual([['picking_ids', 'in', [2n]]]);
   });
 
   test('pickings without a sale are excluded', () => {

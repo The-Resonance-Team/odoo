@@ -187,7 +187,7 @@ describe('computePurchaseOrderDate (_prepare_purchase_order, stock_rule.py:293-3
 describe('computePoDateRange (_make_po_get_domain, stock_rule.py:325-359)', () => {
   const date = new Date('2026-01-07T10:30:00Z'); // a Wednesday
 
-  test('the default grouping and dropship have no date range', () => {
+  test('the default grouping has no date range, a dropship still keeps the day', () => {
     expect(
       computePoDateRange({
         groupRfq: 'default',
@@ -196,6 +196,7 @@ describe('computePoDateRange (_make_po_get_domain, stock_rule.py:325-359)', () =
         datePlanned: date,
       }),
     ).toBeNull();
+    // The dropship condition guards only the reference ids, not the dates.
     expect(
       computePoDateRange({
         groupRfq: 'day',
@@ -203,7 +204,10 @@ describe('computePoDateRange (_make_po_get_domain, stock_rule.py:325-359)', () =
         pickingTypeCode: 'dropship',
         datePlanned: date,
       }),
-    ).toBeNull();
+    ).toEqual({
+      start: new Date('2026-01-07T00:00:00Z'),
+      end: new Date('2026-01-07T23:59:59.999Z'),
+    });
   });
 
   test('a daily grouping keeps the planned day', () => {
@@ -220,7 +224,7 @@ describe('computePoDateRange (_make_po_get_domain, stock_rule.py:325-359)', () =
     });
   });
 
-  test('a weekly grouping on the expected date keeps the ISO week', () => {
+  test('a weekly grouping on the expected date keeps the Sunday-Saturday week', () => {
     expect(
       computePoDateRange({
         groupRfq: 'week',
@@ -229,8 +233,8 @@ describe('computePoDateRange (_make_po_get_domain, stock_rule.py:325-359)', () =
         datePlanned: date,
       }),
     ).toEqual({
-      start: new Date('2026-01-05T00:00:00Z'),
-      end: new Date('2026-01-11T23:59:59.999Z'),
+      start: new Date('2026-01-04T00:00:00Z'),
+      end: new Date('2026-01-10T23:59:59.999Z'),
     });
   });
 

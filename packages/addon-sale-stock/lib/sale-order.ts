@@ -99,8 +99,10 @@ export interface LateAvailabilitySearchPicking {
 /**
  * _search_late_availability (sale_order.py:114-121): only a boolean value with
  * '=' or '!=' is searchable (null is Odoo's NotImplemented); the order is
- * matched when one of its pickings has a sale and the availability state the
- * operator selects. Odoo returns [('picking_ids', 'in', sub_query)].
+ * matched when one of its pickings has a sale and a 'late' availability state
+ * for '=', or any other state for '!='. Odoo ignores the boolean's value and
+ * always compares the state with 'late', which this reproduces. Odoo returns
+ * [('picking_ids', 'in', sub_query)].
  */
 export function searchLateAvailability(
   operator: string,
@@ -110,10 +112,11 @@ export function searchLateAvailability(
   if ((operator !== '=' && operator !== '!=') || typeof value !== 'boolean') return null;
   const matching = pickings
     .filter((picking) => picking.saleId !== null)
-    .filter((picking) => {
-      const isLate = picking.productsAvailabilityState === 'late';
-      return operator === '=' ? isLate === value : isLate !== value;
-    })
+    .filter((picking) =>
+      operator === '='
+        ? picking.productsAvailabilityState === 'late'
+        : picking.productsAvailabilityState !== 'late',
+    )
     .map((picking) => picking.id);
   return [['picking_ids', 'in', matching]];
 }

@@ -11,6 +11,7 @@ import {
   computeQtyReceivedMethod,
   decideDatePlannedUpdate,
   selectPoLineMoves,
+  updateMoveDates,
 } from '../index';
 
 import type { ReceivedMove } from '../index';
@@ -202,5 +203,52 @@ describe('decideDatePlannedUpdate (_update_date_planned, purchase_order_line.py:
       updateLine: false,
       updateMoves: false,
     });
+  });
+});
+
+describe('updateMoveDates (_update_move_dates, purchase_order_line.py:171-185)', () => {
+  const dateMove = (overrides: Record<string, unknown> = {}) => ({
+    state: 'assigned',
+    pickingTypeCode: 'incoming',
+    date: null,
+    dateDeadline: null,
+    ...overrides,
+  });
+  const planned = new Date('2026-02-01T10:00:00Z');
+  const promised = new Date('2026-02-03T10:00:00Z');
+
+  test('no planned or promised date changes nothing', () => {
+    expect(updateMoveDates([dateMove()], null, null)).toEqual([
+      { move: dateMove(), changed: false },
+    ]);
+  });
+
+  test('an incoming receipt takes the planned date as schedule date', () => {
+    expect(updateMoveDates([dateMove()], planned, null)).toEqual([
+      { move: dateMove({ date: planned }), changed: true },
+    ]);
+  });
+
+  test('a non-incoming move takes the planned date as deadline', () => {
+    expect(updateMoveDates([dateMove({ pickingTypeCode: 'internal' })], planned, null)).toEqual([
+      { move: dateMove({ pickingTypeCode: 'internal', dateDeadline: planned }), changed: true },
+    ]);
+  });
+
+  test('the promised date only updates the incoming deadline', () => {
+    expect(updateMoveDates([dateMove()], null, promised)).toEqual([
+      { move: dateMove({ dateDeadline: promised }), changed: true },
+    ]);
+    expect(updateMoveDates([dateMove({ pickingTypeCode: 'internal' })], null, promised)).toEqual([
+      { move: dateMove({ pickingTypeCode: 'internal' }), changed: false },
+    ]);
+  });
+
+  test('closed moves are left alone', () => {
+    for (const state of ['done', 'cancel']) {
+      expect(updateMoveDates([dateMove({ state })], planned, promised)).toEqual([
+        { move: dateMove({ state }), changed: false },
+      ]);
+    }
   });
 });

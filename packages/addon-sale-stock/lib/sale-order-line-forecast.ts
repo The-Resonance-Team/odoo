@@ -5,7 +5,7 @@
 // ported (see docs/diff/sale-stock.md).
 
 import { getMainUom } from '@odoo/addon-product';
-import { computeQuantityProductUom } from '@odoo/addon-stock';
+import { computeQuantity } from '@odoo/addon-uom';
 
 import type { ProductUomFields } from '@odoo/addon-product';
 
@@ -55,9 +55,9 @@ export interface SaleLineForecast {
  * product count. The forecast date is the latest expected date of those
  * moves. Available quantities add the move quantities converted to the line
  * UoM, and the free quantities add the forecast availability converted from
- * the product UoM - only converted when the line UoM differs, like Odoo, so
- * an identical UoM does not round. The draft/sent branch reads product
- * quantities from the database and is not ported.
+ * the product UoM. Both use _compute_quantity's default UP rounding, even
+ * when the UoMs are identical. The draft/sent branch reads product quantities
+ * from the database and is not ported.
  */
 export function computeSaleLineForecast(input: SaleLineForecastInput): SaleLineForecast {
   const productUomId = getMainUom(input.product);
@@ -69,20 +69,12 @@ export function computeSaleLineForecast(input: SaleLineForecastInput): SaleLineF
     .filter((date): date is Date => date !== null)
     .map((date) => date.getTime());
   const convertToLineUom = (quantity: number, uom: UomRef): number =>
-    computeQuantityProductUom({
-      quantity,
-      uom,
-      productUom: input.lineUom,
-      digits: input.digits,
-    });
-  const needsConversion = input.lineUom.id !== productUomId;
+    computeQuantity(uom, quantity, input.lineUom, { digits: input.digits });
   let qtyAvailableToday = 0;
   let freeQtyToday = 0;
   for (const move of moves) {
     qtyAvailableToday += convertToLineUom(move.quantity, move.uom);
-    freeQtyToday += needsConversion
-      ? convertToLineUom(move.forecastAvailability, input.productUom)
-      : move.forecastAvailability;
+    freeQtyToday += convertToLineUom(move.forecastAvailability, input.productUom);
   }
   return {
     forecastExpectedDate: expectedTimes.length === 0 ? null : new Date(Math.max(...expectedTimes)),

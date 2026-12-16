@@ -4,7 +4,7 @@ Pure `mrp_account` behavior lives in `packages/addon-mrp-account/lib/` and is
 exported from `@odoo/addon-mrp-account`. The functions take plain values: no
 ORM, recordset, database or translation. Odoo references are to the pinned
 `odoo-old` 20.0 checkout at commit `67611077d3ee`
-(`odoo/addons/mrp_account/models/` unless stated otherwise).
+(`addons/mrp_account/models/` unless stated otherwise).
 
 "Verified against source" means the listed unit tests assert the behavior
 derived from the cited source; it is not a differential claim against a running

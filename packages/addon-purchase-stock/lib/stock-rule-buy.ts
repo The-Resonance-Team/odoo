@@ -232,10 +232,11 @@ export interface PoDateRangeInput {
 
 /**
  * _make_po_get_domain (stock_rule.py:325-359), date part: with the default
- * grouping (or a dropship operation) there is no date restriction; a daily
- * grouping keeps the planned day; a weekly grouping keeps its week, either the
- * ISO week of the date or the week ending on the partner's fixed weekday.
- * Returns null for Odoo's absent date conditions.
+ * grouping there is no date restriction; a daily grouping keeps the planned
+ * day; a weekly grouping keeps Sunday-Saturday around the date (Odoo
+ * subtracts isoweekday from the date), or the week containing the partner's
+ * fixed weekday. The dropship condition only guards the reference ids, not
+ * these dates. Returns null for Odoo's absent date conditions.
  */
 export function computePoDateRange(input: PoDateRangeInput): { start: Date; end: Date } | null {
   const date = input.datePlanned;
@@ -245,14 +246,14 @@ export function computePoDateRange(input: PoDateRangeInput): { start: Date; end:
   const dayEnd = new Date(
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 23, 59, 59, 999),
   );
-  if (input.groupRfq === 'default' || input.pickingTypeCode === 'dropship') return null;
+  if (input.groupRfq === 'default') return null;
   if (input.groupRfq === 'day') return { start: dayStart, end: dayEnd };
   if (input.groupRfq !== 'week') return null;
   const isoWeekday = ((date.getUTCDay() + 6) % 7) + 1;
   if (input.groupOn === 'default') {
     return {
-      start: new Date(dayStart.getTime() - (isoWeekday - 1) * 24 * 60 * 60 * 1000),
-      end: new Date(dayEnd.getTime() + (7 - isoWeekday) * 24 * 60 * 60 * 1000),
+      start: new Date(dayStart.getTime() - isoWeekday * 24 * 60 * 60 * 1000),
+      end: new Date(dayEnd.getTime() + (6 - isoWeekday) * 24 * 60 * 60 * 1000),
     };
   }
   const deltaDays = (7 + Number.parseInt(input.groupOn, 10) - isoWeekday) % 7;

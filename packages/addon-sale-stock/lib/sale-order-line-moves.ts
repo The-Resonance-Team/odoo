@@ -226,7 +226,8 @@ export function classifyOutgoingIncomingMoves(input: ClassifyMovesInput): Classi
       if (move.originReturnedMoveId === null || move.toRefund) outgoingIds.push(move.id);
     } else if (
       move.toRefund &&
-      ((strict && (isIncomingMove(move) || isOutgoingLocation(move.location))) ||
+      ((strict && isIncomingMove(move)) ||
+        isOutgoingLocation(move.location) ||
         (!strict && startsChain && destOrForecast.usage === 'internal'))
     ) {
       incomingIds.push(move.id);

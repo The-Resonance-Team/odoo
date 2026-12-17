@@ -150,7 +150,7 @@ export function isValidStructuredReferenceSi(reference: string): boolean {
   const weights = Array.from({ length: 12 }, (_, index) => index + 2).slice(0, digits.length);
   let weightedSum = 0;
   [...digits].reverse().forEach((digit, index) => {
-    weightedSum += Number(digit) * weights[index];
+    weightedSum += Number(digit) * (weights[index] ?? 0);
   });
   let expected = 11 - (weightedSum % 11);
   if (expected === 10 || expected === 11) {

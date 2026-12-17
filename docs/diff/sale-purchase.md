@@ -30,7 +30,7 @@ SQL, controllers, wizards and ORM/DML are out of scope.
 | Vendor check on create/write | `create` (`:29-34`), `write` (`:36-40`) | `checkVendorForSubcontract` in `lib/product-template.ts` | **Partial**: the validation decision and message are ported. **Out of scope**: the create/write and the seller search. Evidence: `tests/product-template.test.ts`, 2 tests, after `test_no_supplier` (`tests/test_sale_purchase.py:129-135`). |
 | Copy values | `copy_data` (`:42-48`) | `computeCopiedServiceTracking` in `lib/product-template.ts` | **Ported**: a copied subcontracting service without vendors is not subcontracted. Evidence: `tests/product-template.test.ts`, 3 tests, after `test_copy_service_tracking_subcontract` (`tests/test_sale_purchase.py:137-141`). |
 | Tooltip | `_prepare_service_tracking_tooltip` (`:50-53`) | none | **Out of scope**: a translated UI tooltip. |
-| Vendor validation | `_check_vendor_for_service_tracking_subcontract` (`:55-57`) | `checkVendorForSubcontract` in `lib/product-template.ts` | **Ported**: the message is returned, the caller raises. Evidence: `tests/product-template.test.ts`, 2 tests. |
+| Vendor validation | `_check_vendor_for_service_tracking_subcontract` (`:55-57`) | `checkVendorForSubcontract` in `lib/product-template.ts` | **Ported**: the message is returned, the caller raises. Evidence: the same 2 tests as the vendor check above. |
 
 ## purchase_order.py
 

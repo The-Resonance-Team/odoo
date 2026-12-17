@@ -185,7 +185,10 @@ export interface DisplayTypeChangeInput {
  * the caller decides how to fail.
  */
 export function checkDisplayTypeChange(input: DisplayTypeChangeInput): string | null {
-  return input.currentDisplayTypes.some((current) => current !== input.newDisplayType)
+  // Odoo's display_type is a Selection whose empty value is False; the JS null
+  // is the same value, so both normalize to null before the comparison.
+  const next = input.newDisplayType || null;
+  return input.currentDisplayTypes.some((current) => (current || null) !== next)
     ? DISPLAY_TYPE_CHANGE_ERROR
     : null;
 }

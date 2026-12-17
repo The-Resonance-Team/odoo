@@ -118,7 +118,7 @@ the only direction the addon tier order allows; Odoo's `hr_attendance` does
 not depend on `hr_presence`, so this is a rewrite layering decision, not an
 Odoo dependency.
 
-**Verified** by the three test files added in this slice (39 tests):
+**Verified** by the three test files added in this slice (32 tests):
 `packages/addon-hr-attendance/tests/presence.test.ts` (IP matching without
 trimming, an employee without a logged IP, the inclusive email threshold on
 the employees left, both controls off, the zero threshold, and the state

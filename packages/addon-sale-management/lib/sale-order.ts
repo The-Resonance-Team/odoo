@@ -31,6 +31,19 @@ export function computeTemplateNote(input: TemplateNoteInput): string {
 }
 
 export interface TemplateFieldOverridesInput {
+  /** Whether sale_order_template_id is set. */
+  readonly hasTemplate: boolean;
+  /** The order's super-computed values. */
+  readonly requireSignature: boolean;
+  readonly prepaymentPercent: number;
+  readonly journalId: bigint | null;
+  /** sale_order_template_id values. */
+  readonly templateRequireSignature: boolean;
+  readonly templatePrepaymentPercent: number;
+  readonly templateJournalId: bigint | null;
+}
+
+export interface TemplateFieldOverrides {
   readonly requireSignature: boolean;
   readonly prepaymentPercent: number;
   readonly journalId: bigint | null;
@@ -39,16 +52,22 @@ export interface TemplateFieldOverridesInput {
 /**
  * _compute_require_signature, _compute_prepayment_percent and
  * _compute_journal_id (:38-62): for an order with a template, the template
- * values replace the order's. The caller applies them only when a template is
- * set.
+ * values replace the order's; without one the order's values are kept.
  */
 export function computeTemplateFieldOverrides(
   input: TemplateFieldOverridesInput,
-): TemplateFieldOverridesInput {
+): TemplateFieldOverrides {
+  if (!input.hasTemplate) {
+    return {
+      requireSignature: input.requireSignature,
+      prepaymentPercent: input.prepaymentPercent,
+      journalId: input.journalId,
+    };
+  }
   return {
-    requireSignature: input.requireSignature,
-    prepaymentPercent: input.prepaymentPercent,
-    journalId: input.journalId,
+    requireSignature: input.templateRequireSignature,
+    prepaymentPercent: input.templatePrepaymentPercent,
+    journalId: input.templateJournalId,
   };
 }
 

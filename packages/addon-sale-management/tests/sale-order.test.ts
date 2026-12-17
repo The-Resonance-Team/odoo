@@ -33,14 +33,30 @@ describe('computeTemplateNote (_compute_note, :31-36)', () => {
 });
 
 describe('computeTemplateFieldOverrides (:38-62)', () => {
+  const base = {
+    hasTemplate: true,
+    requireSignature: false,
+    prepaymentPercent: 0,
+    journalId: null,
+    templateRequireSignature: true,
+    templatePrepaymentPercent: 0.25,
+    templateJournalId: 7n,
+  };
+
   test('the template values replace the order ones', () => {
-    expect(
-      computeTemplateFieldOverrides({
-        requireSignature: true,
-        prepaymentPercent: 0.25,
-        journalId: 7n,
-      }),
-    ).toEqual({ requireSignature: true, prepaymentPercent: 0.25, journalId: 7n });
+    expect(computeTemplateFieldOverrides(base)).toEqual({
+      requireSignature: true,
+      prepaymentPercent: 0.25,
+      journalId: 7n,
+    });
+  });
+
+  test('without a template the order values are kept', () => {
+    expect(computeTemplateFieldOverrides({ ...base, hasTemplate: false })).toEqual({
+      requireSignature: false,
+      prepaymentPercent: 0,
+      journalId: null,
+    });
   });
 });
 

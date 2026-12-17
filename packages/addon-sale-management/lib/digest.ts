@@ -30,7 +30,7 @@ export function planSaleTotalKpi(input: SaleTotalKpiInput): KpiReadGroupPlan {
     ...input,
     dateField: 'date',
     companyField: 'company_id',
-    additionalDomain: [['state', 'not in', ['draft', 'cancel', 'sent']]],
+    additionalDomain: SALE_TOTAL_STATE_DOMAIN,
     isCrossCompany: false,
     sumField: 'price_total',
   });

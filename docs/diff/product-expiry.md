@@ -67,10 +67,10 @@ does not mean the ORM wiring, views, wizard or DML around it are ported.
 
 | Odoo 20 method or field | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
-| `_compute_expiration_date` | `20-31` | `computeMoveLineExpirationDate` | **Ported**: lot date first, then the create-lots receipt default from the scheduled date or today. Evidence: `tests/stock-move.test.ts`, 5 tests, after `test_compute_expiration_date_from_scheduled_date` (`tests/test_stock_lot.py:668-689`) and `test_apply_lot_date_on_sml` (`:520-563`). |
-| `_compute_removal_date` | `33-42` | `computeMoveLineRemovalDate` | **Ported**. Evidence: `tests/stock-move.test.ts`, 3 tests, after `test_lot_dates_form_update` (`:746-778`). |
+| `_compute_expiration_date` | `20-31` | `computeMoveLineExpirationDate` | **Ported**: lot date first, then the create-lots receipt default from the scheduled date or today. Evidence: `tests/stock-move-line.test.ts`, 5 tests, after `test_compute_expiration_date_from_scheduled_date` (`tests/test_stock_lot.py:668-689`) and `test_apply_lot_date_on_sml` (`:520-563`). |
+| `_compute_removal_date` | `33-42` | `computeMoveLineRemovalDate` | **Ported**. Evidence: `tests/stock-move-line.test.ts`, 4 tests, after `test_lot_dates_form_update` (`:746-778`). |
 | `is_expired`, `use_expiration_date` related fields | `16-18` | none | **Out of scope**: related fields. |
-| `_prepare_new_lot_vals` | `44-48` | `computeNewLotVals` | **Ported**. Evidence: `tests/stock-move.test.ts`, 1 test. |
+| `_prepare_new_lot_vals` | `44-48` | `computeNewLotVals` | **Ported**. Evidence: `tests/stock-move-line.test.ts`, 1 test. |
 
 ### `stock.move` (`stock_move.py`)
 

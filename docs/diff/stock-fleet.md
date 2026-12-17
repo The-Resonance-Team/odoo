@@ -48,7 +48,7 @@ does not mean the ORM wiring or DML around it is ported.
 | `_compute_vehicle_category_id` | `40-43` | `computeVehicleCategoryId` | **Ported**. Evidence: `tests/stock-picking-batch.test.ts`, 1 test. |
 | `_compute_dock_id` | `45-51` | `computeDockId` | **Ported**: a changed type clears the dock, a single allowed picking location sets it. Evidence: `tests/stock-picking-batch.test.ts`, 4 tests. |
 | `_compute_weight_uom_name`, `_compute_volume_uom_name` | `53-57` | none | **Out of scope**: ir.config_parameter reads; the labels are inputs. |
-| `_compute_driver_id` | `59-62` | `computeDriverId` | **Ported**. Evidence: `tests/stock-picking-batch.test.ts`, 1 test. |
+| `_compute_driver_id` | `59-62` | `computeDriverId` | **Ported**. Evidence: the shared vehicle compute test of the row above. |
 | `_compute_capacity_percentage` | `64-73` | `computeCapacityPercentage` | **Ported**: 100 times load over capacity, False without capacity. Evidence: `tests/stock-picking-batch.test.ts`, 2 tests. |
 | `create` | `77-82` | none | **Out of scope**: an ORM create; its ordering and dock side effects are ported separately. |
 | `write` | `84-88` | none | **Out of scope**: an ORM write; the dock side effect is ported separately. |

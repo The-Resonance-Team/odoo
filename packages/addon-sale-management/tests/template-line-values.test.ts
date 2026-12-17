@@ -204,6 +204,15 @@ describe('checkDisplayTypeChange (write, :336-346)', () => {
       }),
     ).toBeNull();
   });
+
+  test('False and null are the same empty display type', () => {
+    expect(
+      checkDisplayTypeChange({ currentDisplayTypes: [false], newDisplayType: null }),
+    ).toBeNull();
+    expect(
+      checkDisplayTypeChange({ currentDisplayTypes: [null], newDisplayType: false }),
+    ).toBeNull();
+  });
 });
 
 describe('prepareOrderLineValues (_prepare_order_line_values, :355-412)', () => {

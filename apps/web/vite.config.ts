@@ -41,11 +41,34 @@ export default defineConfig({
     ],
   },
   plugins: [owlClassicScript(root)],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // Odoo's asset pipeline resolves Sass imports against the addon's
+        // static roots; the copied tree keeps them at vendor/ and web/.
+        loadPaths: [
+          resolve(root, 'vendor'),
+          resolve(root, 'vendor/bootstrap/scss'),
+          resolve(root, 'web'),
+          resolve(root, 'web/scss'),
+        ],
+        silenceDeprecations: [
+          'import',
+          'global-builtin',
+          'mixed-decls',
+          'color-functions',
+          'slash-div',
+        ],
+      },
+    },
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     sourcemap: true,
     target: 'es2022',
+    // lightningcss rejects some of Odoo's CSS hacks; keep the CSS unminified.
+    cssMinify: false,
   },
   server: {
     port: 8069,

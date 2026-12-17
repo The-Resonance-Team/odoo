@@ -7,6 +7,7 @@ const owl = globalThis.owl;
 // Added to the owl object at runtime by @web/owl2/owl3_compatibility_layer and
 // @web/owl2/utils; the wrappers read them when called, not when loaded.
 export const status = (...args) => owl.status(...args);
+export const props = (...args) => owl.props(...args);
 export const onWillRender = (...args) => owl.onWillRender(...args);
 export const useLayoutEffect = (...args) => owl.useLayoutEffect(...args);
 export const useEnv = (...args) => owl.useEnv(...args);

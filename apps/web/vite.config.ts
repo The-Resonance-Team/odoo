@@ -74,6 +74,7 @@ export default defineConfig({
     port: 8069,
     proxy: {
       '/api': 'http://127.0.0.1:3000',
+      '/session': 'http://127.0.0.1:3000',
     },
   },
 });

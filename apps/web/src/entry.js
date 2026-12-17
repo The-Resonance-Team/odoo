@@ -1,16 +1,14 @@
 // Entry point of the web client in the monorepo build.
 //
-// The order matters: the session global must exist before @web/session loads,
-// every module of the asset bundle must run (patches, services) before the
-// webclient starts, and every XML template must be registered before mount.
-import './session-bootstrap';
-import './generated/asset-modules';
-import './generated/asset-styles';
-import './templates-registry';
-import { rpc } from '@web/core/network/rpc';
+// The session must be in place before any module reads it (session.js
+// snapshots it at load and deletes the global), so it is loaded first and the
+// rest of the app is imported afterwards, in order: every module of the asset
+// bundle (patches, services), the styles, the XML templates, and finally the
+// webclient entry point.
+import { loadSession } from './session-bootstrap';
 
-import { installRpcBridge } from './core/network/rpc-bridge';
-
-installRpcBridge({ transport: rpc, fallback: true });
-
-import '@web/main';
+await loadSession();
+await import('./generated/asset-modules');
+await import('./generated/asset-styles');
+await import('./templates-registry');
+await import('@web/main');

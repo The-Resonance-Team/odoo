@@ -6,20 +6,22 @@
 // anonymous instead of inventing a user.
 import { toOdooSession } from './core/session';
 
-globalThis.odoo ||= {};
-
-async function loadSession() {
+export async function loadSession() {
+  globalThis.odoo ||= {};
+  if (globalThis.odoo.__session_info__) return;
   try {
     const response = await fetch('/session', {
       credentials: 'include',
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) throw new Error('session request failed with ' + response.status);
-    return toOdooSession(await response.json());
+    globalThis.odoo.__session_info__ = toOdooSession(await response.json());
   } catch (error) {
     console.warn('web: using an anonymous session', error);
-    return toOdooSession({ authenticated: false, user: null, expiresAt: null });
+    globalThis.odoo.__session_info__ = toOdooSession({
+      authenticated: false,
+      user: null,
+      expiresAt: null,
+    });
   }
 }
-
-globalThis.odoo.__session_info__ ||= await loadSession();

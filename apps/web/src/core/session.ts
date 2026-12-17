@@ -22,10 +22,11 @@ export interface OdooSessionInfo {
   readonly is_public_user: boolean;
   readonly group_ids: readonly number[];
   readonly user_settings: Readonly<Record<string, unknown>>;
+  /** Null when anonymous: the web client expects at least the current company. */
   readonly user_companies: {
     readonly allowed_companies: Readonly<Record<string, unknown>>;
     readonly current_company: number | string | null;
-  };
+  } | null;
   readonly db: string;
   readonly server_version: string;
   readonly server_version_info: readonly (number | string)[];
@@ -58,7 +59,8 @@ export function toOdooSession(api: ApiSession): OdooSessionInfo {
     is_public_user: false,
     group_ids: idsOf(user.groupIds ?? user.group_ids),
     user_settings: {},
-    user_companies: { allowed_companies: {}, current_company: companyId },
+    user_companies:
+      companyId === null ? null : { allowed_companies: {}, current_company: companyId },
     // Odoo's server identity; the rewrite serves one database.
     db: 'odoo',
     server_version: '20.0',

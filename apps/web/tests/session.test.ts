@@ -9,6 +9,7 @@ describe('toOdooSession', () => {
     expect(session.user_id).toBe(false);
     expect(session.name).toBe('');
     expect(session.authenticated).toBe(false);
+    expect(session.user_companies).toBeNull();
   });
 
   test('an authenticated user fills the fields the web client reads', () => {
@@ -32,7 +33,7 @@ describe('toOdooSession', () => {
     expect(session.is_admin).toBe(true);
     expect(session.is_system_user).toBe(true);
     expect(session.group_ids).toEqual([1, 2]);
-    expect(session.user_companies.current_company).toBe(5);
+    expect(session.user_companies?.current_company).toBe(5);
     expect(session.expires_at).toBe('2027-01-01T00:00:00.000Z');
   });
 
@@ -45,6 +46,6 @@ describe('toOdooSession', () => {
     expect(session.uid).toBe(2);
     expect(session.partner_id).toBe(9);
     expect(session.is_admin).toBe(false);
-    expect(session.user_companies.current_company).toBe(4);
+    expect(session.user_companies?.current_company).toBe(4);
   });
 });

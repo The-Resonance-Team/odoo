@@ -28,7 +28,7 @@ export class SessionController {
   getSession(
     @CurrentUser() user: Record<string, unknown> | null,
     @CurrentSession() session: { readonly expiresAt?: Date } | null,
-  ): SessionInfo {
+  ) {
     return {
       authenticated: Boolean(user),
       user: user ?? null,

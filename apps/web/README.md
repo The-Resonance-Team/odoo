@@ -33,6 +33,31 @@ registry to the rewrite's REST API (`apps/api`). A call without a route
 throws `UnmappedRpcError` carrying the parsed call, so each new API endpoint
 is wired by adding one route.
 
+## Boot compatibility with the rewrite API
+
+The copied client expects Odoo's HTTP bootstrap endpoints, which the rewrite
+API does not all serve yet. `src/entry.js` bridges the gaps at boot, each one
+documented where it lives:
+
+- `load_menus` is POST in the API but the menu service fetches it with GET;
+  the boot preloads it into `odoo.loadMenusPromise`.
+- the translations response carries the same (empty) hash as the request, so
+  `LocalizationPlugin` never applies its `lang_parameters`; the boot applies
+  them instead.
+- the first menu opens the `home` client action, which waits on
+  `/web/webclient/version_info` (not exposed) and reloads the page; the boot
+  keeps Odoo's redirect for deep links but stays at the root URL.
+- the API has no company yet, while Odoo's navbar requires one; the session
+  mapping carries a placeholder company and an empty user context
+  (`src/core/session.ts`).
+
+Still served by nothing: `/web/service-worker.js` (offline mode) and
+`/web/image` (avatars), so the browser logs those 404s.
+
+The production build emits a single JS chunk: OWL derives plugin ids from
+class names, and per-chunk minification can give two unrelated plugin classes
+the same minified name (Vite splits the boot's dynamic imports by default).
+
 ## Status and next steps
 
 - [x] Frontend copied verbatim into the monorepo and building with Vite.

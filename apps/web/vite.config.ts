@@ -95,6 +95,11 @@ export default defineConfig({
     target: 'es2022',
     // lightningcss rejects some of Odoo's CSS hacks; keep the CSS unminified.
     cssMinify: false,
+    rolldownOptions: {
+      output: {
+        inlineDynamicImports: true,
+      },
+    },
   },
   server: {
     port: 8069,

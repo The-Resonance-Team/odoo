@@ -22,11 +22,13 @@ export interface OdooSessionInfo {
   readonly is_public_user: boolean;
   readonly group_ids: readonly number[];
   readonly user_settings: Readonly<Record<string, unknown>>;
-  /** Null when anonymous: the web client expects at least the current company. */
+  /** Context the server applies to every request; the client extends it. */
+  readonly user_context: Readonly<Record<string, unknown>>;
+  /** Odoo's client requires at least the current company (see _makeUser). */
   readonly user_companies: {
     readonly allowed_companies: Readonly<Record<string, unknown>>;
-    readonly current_company: number | string | null;
-  } | null;
+    readonly current_company: number | string;
+  };
   readonly db: string;
   /** Cache namespace of the asset registry (the IndexedDB names). */
   readonly registry_hash: string;
@@ -49,7 +51,8 @@ export function toOdooSession(api: ApiSession): OdooSessionInfo {
   const uid = api.authenticated ? idOf(user.id) : null;
   const name = String(user.name ?? user.displayName ?? user.email ?? '');
   const username = String(user.username ?? user.email ?? name);
-  const companyId = idOf(user.companyId ?? user.company_id);
+  const companyId = idOf(user.companyId ?? user.company_id) ?? 1;
+  const companyName = String(user.companyName ?? user.company_name ?? 'Odoo');
   return {
     uid,
     user_id: uid === null ? false : [uid, name],
@@ -61,8 +64,14 @@ export function toOdooSession(api: ApiSession): OdooSessionInfo {
     is_public_user: false,
     group_ids: idsOf(user.groupIds ?? user.group_ids),
     user_settings: {},
-    user_companies:
-      companyId === null ? null : { allowed_companies: {}, current_company: companyId },
+    user_context: {},
+    // The API does not expose companies yet. Odoo's client assumes one (its
+    // navbar reads user.activeCompany), so the session carries a placeholder
+    // company until GET /session names the real one.
+    user_companies: {
+      allowed_companies: { [companyId]: { id: companyId, name: companyName } },
+      current_company: companyId,
+    },
     // Odoo's server identity; the rewrite serves one database.
     db: 'odoo',
     registry_hash: 'odoo-rewrite',

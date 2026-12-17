@@ -10,7 +10,10 @@ describe('toOdooSession', () => {
     expect(session.name).toBe('');
     expect(session.authenticated).toBe(false);
     expect(session.registry_hash).toBe('odoo-rewrite');
-    expect(session.user_companies).toBeNull();
+    // Odoo's client requires a current company, even when the API has none.
+    expect(session.user_companies.current_company).toBe(1);
+    expect(session.user_companies.allowed_companies[1]).toEqual({ id: 1, name: 'Odoo' });
+    expect(session.user_context).toEqual({});
   });
 
   test('an authenticated user fills the fields the web client reads', () => {

@@ -16,4 +16,47 @@ await import('./templates-registry');
 const { rpc } = await import('@web/core/network/rpc');
 installRpcBridge({ transport: rpc, fallback: true });
 
+// The copied menu service fetches /web/webclient/load_menus with GET, while
+// the API exposes it as POST: preload it through the route registry so the
+// service reuses this promise (odoo.loadMenusPromise) instead of its request.
+odoo.loadMenusPromise = rpc('/web/webclient/load_menus', {});
+
+// The API's translations response has the same (empty) hash as the request, so
+// LocalizationPlugin skips applying its lang_parameters; apply them here.
+const translations = await (await fetch('/web/webclient/translations')).json();
+const { localization } = await import('@web/core/l10n/localization');
+const { strftimeToLuxonFormat } = await import('@web/core/l10n/dates');
+const params = translations.lang_parameters;
+const dateFormat = strftimeToLuxonFormat(params.date_format);
+const timeFormat = strftimeToLuxonFormat(params.time_format);
+Object.assign(localization, {
+  dateFormat,
+  timeFormat,
+  dateTimeFormat: `${dateFormat} ${timeFormat}`,
+  decimalPoint: params.decimal_point,
+  direction: params.direction,
+  grouping: [3, 0],
+  multiLang: false,
+  thousandsSep: params.thousands_sep,
+  weekStart: params.week_start,
+  code: 'en_US',
+  locale: 'en_US',
+});
+
+// The API's first app opens Odoo's "home" client action, which waits on
+// /web/webclient/version_info (not exposed by the API) and then reloads the
+// page: at the root URL that retries or reloads forever. Keep Odoo's redirect
+// for a deep link, and stay put when the URL is already the root.
+const { registry } = await import('@web/core/registry');
+registry.category('actions').add(
+  'home',
+  () => {
+    const url = '/' + (location.search || '');
+    if (location.pathname + location.search !== url) {
+      location.assign(url);
+    }
+  },
+  { force: true },
+);
+
 await import('@web/main');

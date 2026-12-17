@@ -37,9 +37,19 @@ is wired by adding one route.
 
 - [x] Frontend copied verbatim into the monorepo and building with Vite.
 - [x] API client transport, RPC parsing, route registry and tests.
-- [ ] Register the full module list in Odoo's asset order (the current build
-      only follows static imports; patches and services from the rest of the
-      bundle are missing).
-- [ ] Include the SCSS bundles in Odoo's order so the styles match.
+- [x] The full module and template list in Odoo's asset order
+      (`build/generate-assets.ts` -> `src/generated/`).
+- [x] The SCSS bundle in Odoo's order, compiled as one stylesheet.
 - [ ] Wire `rpc.js` to `ApiClient` and add the session endpoint.
 - [ ] Populate the route registry as `apps/api` exposes model operations.
+- [ ] Replace the dev session stub with the API session.
+
+## Deviations from the verbatim copy
+
+The copied tree is byte-for-byte Odoo 20 except for three build-required
+normalizations, each documented where it lives:
+- three missing semicolons in `web/views/fields/iframe_wrapper/iframe_wrapper_field.scss`
+  (libsass tolerates them, Dart Sass does not);
+- the removal of `getImageSrcFromRecordInfo` from the import/re-export of
+  `web/views/kanban/kanban_record.js` (the name is never defined; Odoo's
+  loader tolerates the missing export, native ESM does not).

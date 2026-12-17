@@ -12,6 +12,8 @@
 // is an input here, resolved by the caller. The tax category selection lists
 // themselves are storage and stay in the database.
 
+import { TAX_EXEMPTION_MAPPING } from './tax-exemption-mapping';
+
 // The EEA country codes of odoo-old/odoo/addons/base/models/res_country.py:30-37.
 export const EUROPEAN_ECONOMIC_AREA_COUNTRY_CODES: ReadonlySet<string> = new Set([
   'AT',
@@ -71,8 +73,6 @@ export const GST_COUNTRY_CODES: ReadonlySet<string> = new Set([
   'VC',
   'TT',
 ]);
-
-import { TAX_EXEMPTION_MAPPING } from './tax-exemption-mapping';
 
 export interface PartnerTaxRef {
   readonly countryCode?: string | null;

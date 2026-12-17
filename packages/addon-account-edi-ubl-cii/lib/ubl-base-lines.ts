@@ -62,7 +62,7 @@ export interface TaxCategoryGroupingKey {
  * data the key describes a 0% exempt tax.
  */
 export function ublDefaultTaxCategoryGroupingKey(
-  baseLine: BaseLineRef,
+  _baseLine: BaseLineRef,
   taxData: TaxDataRef | null | undefined,
   context: TaxCategoryGroupingContext,
 ): TaxCategoryGroupingKey | undefined {

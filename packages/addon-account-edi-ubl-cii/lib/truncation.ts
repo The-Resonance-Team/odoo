@@ -24,16 +24,18 @@ export interface TruncatedAddressTexts {
   readonly zip?: string | null;
 }
 
+/** Python slicing `value[:length]` counts code points, not UTF-16 units. */
 function truncate(value: string | null | undefined, length: number): string | null | undefined {
   if (typeof value !== 'string') {
     return value;
   }
-  return value.slice(0, length);
+  const chars = [...value];
+  return chars.length > length ? chars.slice(0, length).join('') : value;
 }
 
 /** _ubl_add_notes_nodes (account_edi_ubl_cen_en16931.py:15-22). */
 export function truncateEn16931Notes(notes: readonly string[]): string[] {
-  return notes.map((note) => note.slice(0, 1024));
+  return notes.map((note) => truncate(note, 1024) as string);
 }
 
 /** _ubl_get_partner_address_node (account_edi_ubl_cen_en16931.py:23-38). */

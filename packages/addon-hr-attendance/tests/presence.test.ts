@@ -57,6 +57,20 @@ describe('presence check', () => {
     ).toEqual({ ipConnected: [], emailSent: [], remaining: [1] });
   });
 
+  test('an employee without a logged IP is not connected', () => {
+    expect(
+      computePresenceCheck({
+        employeeIds: [1, 2],
+        controlIp: true,
+        ipList: '10.0.0.1',
+        controlEmail: false,
+        emailAmount: 0,
+        employeeIps: new Map([[2, ['10.0.0.1']]]),
+        sentEmails: new Map(),
+      }).ipConnected,
+    ).toEqual([2]);
+  });
+
   test('the email threshold runs on the employees left by the IP control', () => {
     expect(
       computePresenceCheck({
@@ -73,6 +87,24 @@ describe('presence check', () => {
         ]),
       }),
     ).toEqual({ ipConnected: [1], emailSent: [2], remaining: [3] });
+  });
+
+  test('the threshold is inclusive', () => {
+    // sent_emails >= threshold.
+    expect(
+      computePresenceCheck({
+        employeeIds: [1, 2],
+        controlIp: false,
+        ipList: null,
+        controlEmail: true,
+        emailAmount: 3,
+        employeeIps: new Map(),
+        sentEmails: new Map([
+          [1, 3],
+          [2, 2],
+        ]),
+      }).emailSent,
+    ).toEqual([1]);
   });
 
   test('both controls off leave every employee', () => {
@@ -156,6 +188,10 @@ describe('presence state', () => {
     expect(computePresenceState({ ...base, isAbsent: true })).toBe('absent');
   });
 
+  test('an activity flag wins over absence', () => {
+    expect(computePresenceState({ ...base, isAbsent: true, emailSent: true })).toBe('present');
+  });
+
   test('a flag without a last compute date is off-hours', () => {
     expect(
       computePresenceState({
@@ -169,6 +205,12 @@ describe('presence state', () => {
 
   test('a non-working employee is off-hours', () => {
     expect(computePresenceState({ ...base, isWorkingNow: false, isAbsent: true })).toBe(
+      'out_of_working_hour',
+    );
+  });
+
+  test('a non-working employee with a flag is off-hours', () => {
+    expect(computePresenceState({ ...base, isWorkingNow: false, ipConnected: true })).toBe(
       'out_of_working_hour',
     );
   });

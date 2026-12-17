@@ -74,7 +74,7 @@ export function computeWarehouseId(input: WarehouseIdInput): bigint | null {
   return null;
 }
 
-function isInSubtree(
+export function isInSubtree(
   id: bigint,
   rootId: bigint,
   byId: ReadonlyMap<bigint, LocationTreeNode>,

@@ -10,6 +10,7 @@ import { ThrottlerGuard, ThrottlerModule, seconds } from '@nestjs/throttler';
 import { PrismaModule } from '@odoo/pkg-db';
 import { envSchema } from './config/env.schema';
 import { HealthModule } from './health/health.module';
+import { SessionModule } from './session/session.module';
 import { createMailOptions } from './mail/mail.config';
 import { TaxRateVersionModule } from './tax-rate-version/tax-rate-version.module';
 import { createStorageOptions } from './storage/storage.config';
@@ -65,6 +66,7 @@ export function createObserveOptions(config: ConfigService): ObserveOptions {
       useFactory: createStorageOptions,
     }),
     HealthModule,
+    SessionModule,
     TaxRateVersionModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

@@ -36,11 +36,9 @@ export function planEdiFormatWrite(input: {
   readonly newFormatIds: readonly string[];
   readonly documents: readonly JournalEdiDocument[];
 }): JournalEdiWritePlan {
-  // Odoo guards on `if vals.get('edi_format_ids')`: clearing the selection is
-  // falsy and skips the protection entirely.
-  if (input.newFormatIds.length === 0) {
-    return { kind: 'noop' };
-  }
+  // Odoo guards on `if vals.get('edi_format_ids')`: a many2many value is a
+  // command list, truthy even for a clear ([(5,)] or [(6, 0, [])]), so the
+  // protection also runs when every format is removed.
   const removedFormatIds = input.oldFormatIds.filter(
     (formatId) => !input.newFormatIds.includes(formatId),
   );

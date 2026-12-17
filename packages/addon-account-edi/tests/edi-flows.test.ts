@@ -94,10 +94,15 @@ describe('account.journal EDI selections (account_journal.py:24-83)', () => {
     });
   });
 
-  test('clearing the selection skips the protection, like the falsy Odoo check', () => {
+  test('clearing the selection still runs the protection', () => {
+    // Odoo's guard is truthy for a many2many clear, so the pending documents
+    // are checked (doc1 needs a web service) and the write is blocked.
     expect(planEdiFormatWrite({ oldFormatIds: ['f1', 'f2'], newFormatIds: [], documents })).toEqual(
       {
-        kind: 'noop',
+        kind: 'blocked',
+        formatDisplayNames: ['UBL', 'CII'],
+        message:
+          'Cannot deactivate (UBL, CII) on this journal because not all documents are synchronized',
       },
     );
   });

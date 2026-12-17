@@ -96,7 +96,7 @@ export function prepareEmbeddedAttachment(
   const baseName = fileName.split('.')[0] ?? 'invoice';
   return {
     name: baseName + extension,
-    raw: text + '='.repeat(text.length % 4),
+    raw: text + '='.repeat((4 - (text.length % 4)) % 4),
     mimetype: input.mimetype,
   };
 }

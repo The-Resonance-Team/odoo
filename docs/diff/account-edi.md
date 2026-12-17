@@ -60,7 +60,7 @@ The XML/HTTP transport and the web-service calls are out of scope.
 | Odoo 20 method or field | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
 | `edi_format_ids`, `compatible_edi_ids` fields | `13-22` | none | **Out of scope**: storage and compute fields; their decisions are the two computes below. |
-| `write` | `24-44` | `planEdiFormatWrite` | **Ported** for the decision: removing formats with pending documents blocks when one needs a web service, otherwise the documents are unlinked; clearing the selection is falsy in Odoo and skips the guard. The write and unlink are the caller's. |
+| `write` | `24-44` | `planEdiFormatWrite` | **Ported** for the decision: removing formats with pending documents blocks when one needs a web service, otherwise the documents are unlinked. Clearing the selection also runs the guard: Odoo checks a many2many command list, which is truthy even when empty. The write and unlink are the caller's. |
 | `_compute_compatible_edi_ids` | `46-52` | `computeCompatibleEdiIds` | **Ported**. |
 | `_compute_edi_format_ids` | `54-83` | `computeEdiFormatIds` | **Ported** for the selection: compatible formats that are default or already selected, plus the protected ones; the SQL collecting protected formats is caller-supplied. |
 
@@ -129,8 +129,9 @@ The XML/HTTP transport and the web-service calls are out of scope.
   English strings; Odoo renders them with `_` in the user language.
 - `_prepare_jobs` receives the already-resolved custom batching values instead
   of calling the applicability callback.
-- The journal write guard reproduces Odoo's falsy check on
-  `vals.get('edi_format_ids')`: clearing the selection is not protected.
+- The journal write guard takes the resolved format-id list, not Odoo's raw
+  many2many command list; an empty list is a clear (the guard runs), so a
+  caller that does not write the field must not call the plan.
 
 ## Unknown
 

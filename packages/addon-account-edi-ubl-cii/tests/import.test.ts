@@ -68,10 +68,10 @@ describe('embedded attachments (account_edi_common.py:68-104)', () => {
         name: 'C:\\factures\\invoice.xml',
         text: 'abcde',
       }),
-    ).toEqual({ name: 'invoice.pdf', raw: 'abcde=', mimetype: 'application/pdf' });
+    ).toEqual({ name: 'invoice.pdf', raw: 'abcde===', mimetype: 'application/pdf' });
     expect(
       prepareEmbeddedAttachment({ mimetype: 'text/csv', name: 'a/b/c.csv', text: ' ABC ' }),
-    ).toEqual({ name: 'c.csv', raw: 'ABC===', mimetype: 'text/csv' });
+    ).toEqual({ name: 'c.csv', raw: 'ABC=', mimetype: 'text/csv' });
   });
 
   test('a missing name defaults to invoice', () => {

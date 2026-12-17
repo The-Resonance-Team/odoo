@@ -28,6 +28,8 @@ export interface OdooSessionInfo {
     readonly current_company: number | string | null;
   } | null;
   readonly db: string;
+  /** Cache namespace of the asset registry (the IndexedDB names). */
+  readonly registry_hash: string;
   readonly server_version: string;
   readonly server_version_info: readonly (number | string)[];
   readonly web_tours: readonly unknown[];
@@ -63,6 +65,7 @@ export function toOdooSession(api: ApiSession): OdooSessionInfo {
       companyId === null ? null : { allowed_companies: {}, current_company: companyId },
     // Odoo's server identity; the rewrite serves one database.
     db: 'odoo',
+    registry_hash: 'odoo-rewrite',
     server_version: '20.0',
     server_version_info: [20, 0, 0, 'final', 0, ''],
     web_tours: [],

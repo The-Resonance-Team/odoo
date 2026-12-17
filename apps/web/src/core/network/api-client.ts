@@ -35,7 +35,9 @@ export interface ApiRequest {
 /** A route for one Odoo RPC call. */
 export interface ApiRoute {
   /** The call this route serves: a model method, or a controller path. */
-  readonly match: { readonly model: string; readonly method: string } | { readonly url: string };
+  readonly match?: { readonly model: string; readonly method: string } | { readonly url: string };
+  /** A last-resort predicate, tried after every exact match. */
+  readonly test?: (call: RpcCall) => boolean;
   readonly request: (call: RpcCall) => ApiRequest;
 }
 
@@ -105,13 +107,18 @@ export class ApiClient {
     if (call.model && call.method) {
       const byMethod = this.routes.find(
         (route) =>
+          route.match !== undefined &&
           'model' in route.match &&
           route.match.model === call.model &&
           route.match.method === call.method,
       );
       if (byMethod) return byMethod;
     }
-    return this.routes.find((route) => 'url' in route.match && route.match.url === call.url);
+    const byUrl = this.routes.find(
+      (route) => route.match !== undefined && 'url' in route.match && route.match.url === call.url,
+    );
+    if (byUrl) return byUrl;
+    return this.routes.find((route) => route.test?.(call) ?? false);
   }
 
   /** Runs an Odoo RPC call against the new API. */

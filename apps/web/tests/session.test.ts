@@ -9,6 +9,7 @@ describe('toOdooSession', () => {
     expect(session.user_id).toBe(false);
     expect(session.name).toBe('');
     expect(session.authenticated).toBe(false);
+    expect(session.registry_hash).toBe('odoo-rewrite');
     expect(session.user_companies).toBeNull();
   });
 

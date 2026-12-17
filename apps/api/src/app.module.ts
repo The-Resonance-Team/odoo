@@ -11,6 +11,7 @@ import { PrismaModule } from '@odoo/pkg-db';
 import { envSchema } from './config/env.schema';
 import { HealthModule } from './health/health.module';
 import { SessionModule } from './session/session.module';
+import { WebModule } from './web/web.module';
 import { createMailOptions } from './mail/mail.config';
 import { TaxRateVersionModule } from './tax-rate-version/tax-rate-version.module';
 import { createStorageOptions } from './storage/storage.config';
@@ -67,6 +68,7 @@ export function createObserveOptions(config: ConfigService): ObserveOptions {
     }),
     HealthModule,
     SessionModule,
+    WebModule,
     TaxRateVersionModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

@@ -75,8 +75,14 @@ const globToRegExp = (glob: string): RegExp => {
     const ch = glob[i];
     if (ch === '*') {
       if (glob[i + 1] === '*') {
-        out += '.*';
-        i += 1;
+        // '**/' matches zero or more path segments, '**' any suffix.
+        if (glob[i + 2] === '/') {
+          out += '(?:.*/)?';
+          i += 2;
+        } else {
+          out += '.*';
+          i += 1;
+        }
       } else out += '[^/]*';
     } else if (ch === '?') out += '[^/]';
     else out += ch.replace(/[.+^$()[\]{}|\\]/g, '\\$&');
@@ -120,7 +126,8 @@ function resolve(name: string, seen: Set<string> = new Set()): string[] {
       for (let i = out.length - 1; i >= 0; i -= 1) if (regexp.test(out[i])) out.splice(i, 1);
     }
   }
-  return out;
+  // Odoo's asset bundler keeps one copy of a file however many globs match it.
+  return [...new Set(out)];
 }
 
 function classify(files: string[]) {

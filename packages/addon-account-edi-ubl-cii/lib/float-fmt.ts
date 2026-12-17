@@ -4,16 +4,11 @@
 //   AccountEdiCommon.format_float     :219-222
 // and odoo-old/odoo/tools/float_utils.py:313-329 (float_repr).
 
-import { floatIsZero, floatRound } from '@odoo/pkg-currency/float-round';
+import { floatRound } from '@odoo/pkg-currency/float-round';
+import { floatRepr } from '@odoo/pkg-tax';
 
-/**
- * float_repr (float_utils.py:313-329): a fixed number of decimals, with a
- * value that is zero at that precision normalized to 0 first.
- */
-export function floatRepr(value: number, precisionDigits: number): string {
-  const normalized = floatIsZero(value, { precisionDigits }) ? 0 : value;
-  return normalized.toFixed(precisionDigits);
-}
+// float_repr is ported once, in @odoo/pkg-tax; this package re-exports it.
+export { floatRepr };
 
 /**
  * FloatFmt (account_edi_common.py:150-186): a float carrying the number of

@@ -358,8 +358,6 @@ ORM, the QWeb templates, the wizards or the views around it are ported.
   use the formatted value.
 - Functions Odoo mutates in place (`_turn_price_unit_positive`,
   `_ubl_turn_...`, allowance/charge grouping keys) return copies.
-- `floatRepr` uses JavaScript `toFixed`; Python's `%f` formatting can differ
-  on an exact half-way binary value.
 
 ## Unknown
 

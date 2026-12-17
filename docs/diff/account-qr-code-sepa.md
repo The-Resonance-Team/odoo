@@ -57,7 +57,7 @@ port; it can move to `@odoo/addon-account` later without changing behavior.
 
 | Odoo 20 function | Source | Rewrite entry point | Status and evidence |
 | --- | --- | --- | --- |
-| `float_repr` | `odoo/tools/float_utils.py:313-330` | `floatRepr` | **Ported**: zero at the precision becomes 0.0, then fixed fractional digits. Rounding itself comes from `@odoo/pkg-currency` (`roundCurrency`). |
+| `float_repr` | `odoo/tools/float_utils.py:313-330` | `floatRepr` | **Ported** by `@odoo/pkg-tax` (`lib/float-repr.ts`) and re-exported here: zero at the precision becomes 0.0, then Python's `%.*f` semantics (exact binary value, ties to even). |
 
 ## Out of scope
 
@@ -76,10 +76,6 @@ port; it can move to `@odoo/addon-account` later without changing behavior.
 
 - No differential run against Odoo. Expected values come from the source and
   the cited test cases.
-- `float_repr` is C `%.*f`; JS uses `toFixed`. Both print the exact binary
-  value with fixed digits, but exact ties round differently in principle (C
-  honours the process rounding mode, JS rounds ties away from zero). No case
-  with such a tie was verified.
 - The Luhn and ISO 11649 checks are reimplemented from the python-stdnum
   documented algorithms; the library itself was not run in this environment.
 - The SEPA zone country list is data, not behavior: no list is shipped, so the

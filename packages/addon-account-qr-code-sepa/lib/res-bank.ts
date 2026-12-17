@@ -4,7 +4,7 @@
 // 67611077d3ee). Recordsets, ORM fields, translations and barcode rendering
 // stay in the caller: these functions decide the SEPA Credit Transfer QR
 // values, a generated value, or the message Odoo would raise.
-import { isCurrencyZero, roundCurrency } from '@odoo/pkg-currency';
+import { roundCurrency } from '@odoo/pkg-currency';
 
 import { isValidStructuredReference, sanitizeStructuredReference } from './structured-reference';
 
@@ -75,14 +75,10 @@ const NON_IBAN_CODES: ReadonlySet<string> = new Set([
   'IM',
 ]);
 
-/**
- * `float_repr` (odoo/tools/float_utils.py:313-330): zero at the precision
- * becomes 0.0, then a fixed number of fractional digits.
- */
-export function floatRepr(value: number, precisionDigits: number): string {
-  const normalized = isCurrencyZero(value, 10 ** -precisionDigits) ? 0 : value;
-  return normalized.toFixed(precisionDigits);
-}
+import { floatRepr } from '@odoo/pkg-tax';
+
+// float_repr is ported once, in @odoo/pkg-tax; this package re-exports it.
+export { floatRepr };
 
 /** Python slicing `value[:max]` by code point. */
 function truncateCodePoints(value: string, max: number): string {

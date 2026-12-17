@@ -56,10 +56,10 @@ describe('sale order state domains (crm_lead.py:68-75)', () => {
     expect(isLeadSaleOrderState('cancel')).toBe(false);
   });
 
-  test('an empty state is excluded like a SQL NULL', () => {
+  test('an empty state is included like filtered_domain', () => {
     expect(isLeadQuotationState(null)).toBe(false);
-    expect(isLeadSaleOrderState(null)).toBe(false);
-    expect(isLeadSaleOrderState(false)).toBe(false);
+    expect(isLeadSaleOrderState(null)).toBe(true);
+    expect(isLeadSaleOrderState(false)).toBe(true);
   });
 });
 

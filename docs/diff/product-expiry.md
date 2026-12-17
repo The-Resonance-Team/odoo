@@ -40,9 +40,9 @@ does not mean the ORM wiring, views, wizard or DML around it are ported.
 | `expiration_date`, `use_date`, `removal_date`, `alert_date` fields | `12-20` | `computeExpirationDate`, `computeLotDates` | **Ported** for the computes; the field storage and inverse are the ORM's. |
 | `_compute_display_name` | `24-39` | `computeLotDisplayName` | **Ported**: the expiry markers of the `formatted_display_name` context; null delegates to the base compute. Evidence: `tests/lot.test.ts`, 4 tests, after `test_compute_display_name` (`tests/test_stock_lot.py:691-710`). |
 | `_compute_product_expiry_alert` | `41-48` | `computeProductExpiryAlert` | **Ported**. Evidence: `tests/lot.test.ts`, 2 tests. |
-| `_compute_expiration_date` | `50-56` | `computeExpirationDate` | **Ported** for the default date. Gap: the leading `self.expiration_date = False` is an ORM cache assignment; the port keeps an existing date, the guard the following branch is written for. Evidence: `tests/lot.test.ts`, 2 tests, after `test_03_onchange_expiration_date` (`tests/test_stock_lot.py:236-291`). |
-| `_compute_dates` | `58-79` | `computeLotDates` | **Ported** for the three date branches (new lot, product change, shifted expiration). Evidence: `tests/lot.test.ts`, 5 tests, after `test_03_onchange_expiration_date`, `test_apply_same_date_on_expiry_fields` (`:565-584`) and `test_no_expiration_wizard_when_tracking_removed` (`:780-808`). |
-| `_alert_date_exceeded` | `81-107` | `planAlertDateExceeded` | **Ported** as a plan: the alert lots, the positive internal quants, the activity user fallback and the reminded ids. **Out of scope**: the search, `activity_schedule` and the write. Evidence: `tests/lot.test.ts`, 4 tests, after `test_00_stock_production_lot` (`:33-128`), `test_01_stock_production_lot` (`:130-185`) and `test_02_stock_production_lot` (`:187-234`). |
+| `_compute_expiration_date` | `50-56` | `computeExpirationDate` | **Ported**: the leading clear makes the guard always true, so an expirable lot gets `now + expiration_time` and a non-expirable one null. Evidence: `tests/lot.test.ts`, 2 tests, after `test_03_onchange_expiration_date` (`tests/test_stock_lot.py:236-291`). |
+| `_compute_dates` | `58-79` | `computeLotDates` | **Ported** for the three date branches (new lot, product change, shifted expiration). Evidence: `tests/lot.test.ts`, 6 tests, after `test_03_onchange_expiration_date`, `test_apply_same_date_on_expiry_fields` (`:565-584`) and `test_no_expiration_wizard_when_tracking_removed` (`:780-808`). |
+| `_alert_date_exceeded` | `81-107` | `planAlertDateExceeded` | **Ported** as a plan: the alert lots, the positive internal quants, the activity user fallback and the reminded ids. **Out of scope**: the search, `activity_schedule` and the write. Evidence: `tests/alert-plan.test.ts`, 4 tests, after `test_00_stock_production_lot` (`:33-128`), `test_01_stock_production_lot` (`:130-185`) and `test_02_stock_production_lot` (`:187-234`). |
 
 ### `product.product` and `product.template` (`product_product.py`)
 
@@ -108,8 +108,8 @@ does not mean the ORM wiring, views, wizard or DML around it are ported.
 
 | Odoo 20 method or field | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
-| `_run_scheduler_tasks` | `8-13` | `planSchedulerRun` | **Ported** as the plan (run the lot alert, commit progress with a new cursor). **Out of scope**: the cron cursor and commit. Evidence: `tests/settings.test.ts`, 2 tests. |
-| `_get_scheduler_tasks_to_do` | `15-17` | `computeSchedulerTasksToDo` | **Ported**. Evidence: `tests/settings.test.ts`, 2 tests. |
+| `_run_scheduler_tasks` | `8-13` | `planSchedulerRun` | **Ported** as the plan (run the lot alert, commit progress with a new cursor). **Out of scope**: the cron cursor and commit. Evidence: `tests/settings.test.ts`, 1 test. |
+| `_get_scheduler_tasks_to_do` | `15-17` | `computeSchedulerTasksToDo` | **Ported**. Evidence: `tests/settings.test.ts`, 1 test. |
 
 ### Wizard, reports and data
 

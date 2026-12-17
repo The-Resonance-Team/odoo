@@ -92,26 +92,24 @@ describe('computeExpirationDate (_compute_expiration_date, :50-56)', () => {
     expect(
       computeExpirationDate({
         productUseExpirationDate: true,
-        expirationDate: null,
         expirationTime: 10,
         now: NOW,
       }),
     ).toBe('2026-12-27 10:00:00');
   });
 
-  test('an existing date is kept and a non-expirable product is cleared', () => {
+  test('an existing date is cleared and a non-expirable product is cleared', () => {
+    // self.expiration_date = False precedes the guard, so the date recomputes.
     expect(
       computeExpirationDate({
         productUseExpirationDate: true,
-        expirationDate: '2027-01-01 00:00:00',
         expirationTime: 10,
         now: NOW,
       }),
-    ).toBe('2027-01-01 00:00:00');
+    ).toBe('2026-12-27 10:00:00');
     expect(
       computeExpirationDate({
         productUseExpirationDate: false,
-        expirationDate: '2027-01-01 00:00:00',
         expirationTime: 10,
         now: NOW,
       }),

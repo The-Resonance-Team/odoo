@@ -117,9 +117,14 @@ export function checkTemplateCompany(input: TemplateCompanyCheckInput): Template
   };
 }
 
-/** _check_prepayment_percent: the percent is a fraction between 0 and 1. */
-export function checkPrepaymentPercent(prepaymentPercent: number): boolean {
-  return prepaymentPercent >= 0 && prepaymentPercent <= 1;
+export const PREPAYMENT_PERCENT_ERROR = 'Prepayment percentage must be a valid percentage.';
+
+/**
+ * _check_prepayment_percent (:192-197): the percent must be a fraction between
+ * 0 and 1. Returns the error message, or null when valid; the caller raises.
+ */
+export function checkPrepaymentPercent(prepaymentPercent: number): string | null {
+  return prepaymentPercent >= 0 && prepaymentPercent <= 1 ? null : PREPAYMENT_PERCENT_ERROR;
 }
 
 /** unlink_section_template: only a section template may be unlinked (with sudo). */

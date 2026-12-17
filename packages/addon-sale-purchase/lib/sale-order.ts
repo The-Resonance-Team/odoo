@@ -62,6 +62,7 @@ export interface PurchaseLineActivityFilter {
 
 /**
  * _activity_cancel_on_purchase search domain: a non-cancelled purchase line
+ * (SQL != excludes NULL and False)
  * of a subcontracting service, in one of the sale order companies, whose sale
  * line belongs to the cancelled orders.
  */
@@ -73,6 +74,8 @@ export function matchesCancelActivityPurchaseLine(
     line.saleLineId !== null &&
     filter.saleLineIds.includes(line.saleLineId) &&
     line.state !== 'cancel' &&
+    line.state !== null &&
+    line.state !== false &&
     line.serviceTracking === 'subcontract' &&
     line.companyId !== null &&
     filter.companyIds.includes(line.companyId)

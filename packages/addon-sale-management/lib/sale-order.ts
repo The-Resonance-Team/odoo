@@ -124,7 +124,7 @@ function sameField(
   right: ComparableOrderLine,
   field: keyof ComparableOrderLine,
 ): boolean {
-  if (field === 'displayType') return Boolean(left[field]) === Boolean(right[field]);
+  if (field === 'displayType') return (left[field] || null) === (right[field] || null);
   return left[field] === right[field];
 }
 

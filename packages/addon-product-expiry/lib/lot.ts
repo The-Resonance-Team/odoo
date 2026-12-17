@@ -58,23 +58,19 @@ export function computeProductExpiryAlert(
 
 export interface ExpirationDateInput {
   readonly productUseExpirationDate: boolean;
-  readonly expirationDate: OdooDateTime | null;
   readonly expirationTime: number;
   readonly now: OdooDateTime;
 }
 
 /**
- * `_compute_expiration_date` (:50-56): the compute clears every lot first and
- * then gives an expirable product's lot without an expiration date
- * `now + expiration_time` days.
- *
- * The leading clear is an ORM cache assignment; the port keeps the value the
- * following `not lot.expiration_date` guard is written to protect and returns
- * null for a non-expirable product.
+ * `_compute_expiration_date` (:50-56): the compute first assigns False to
+ * every lot's expiration date, so the following `not lot.expiration_date`
+ * guard is always true and an expirable product's lot always receives
+ * `now + expiration_time` days. A non-expirable product keeps the cleared
+ * False (null here).
  */
 export function computeExpirationDate(input: ExpirationDateInput): OdooDateTime | null {
   if (!input.productUseExpirationDate) return null;
-  if (input.expirationDate) return input.expirationDate;
   return addDays(input.now, input.expirationTime);
 }
 
@@ -183,8 +179,9 @@ export const ALERT_ACTIVITY_SUMMARY = 'Alert Date Reached';
 
 /**
  * `_alert_date_exceeded` (:81-107) as a plan. The lots whose alert date is
- * reached and that were not reminded yet, in search order, are kept only when
- * an internal quant has positive stock; each gets a to-do activity for the
+ * reached and that were not reminded yet are kept only when an internal quant
+ * has positive stock, and Odoo maps those quants, so the order is the quant
+ * search order; each gets a to-do activity for the
  * product's company responsible, else its responsible, else the superuser, and
  * is then marked reminded.
  *

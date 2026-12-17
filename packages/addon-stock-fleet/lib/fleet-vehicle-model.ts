@@ -22,15 +22,20 @@ export interface VehicleModelCategoryDisplayInput {
  * `_compute_display_name` (:15-25): a category with a weight or volume
  * capacity shows them after its name, in parentheses, joined by `format_list`.
  */
+/** Python str(float) of a capacity: a whole number keeps its .0. */
+function formatCapacity(value: number): string {
+  return Number.isInteger(value) ? value.toFixed(1) : String(value);
+}
+
 export function computeVehicleModelCategoryDisplayName(
   input: VehicleModelCategoryDisplayInput,
 ): string {
   const additionalInfo: string[] = [];
   if (input.weightCapacity) {
-    additionalInfo.push(`${input.weightCapacity} ${input.weightUomName}`);
+    additionalInfo.push(`${formatCapacity(input.weightCapacity)} ${input.weightUomName}`);
   }
   if (input.volumeCapacity) {
-    additionalInfo.push(`${input.volumeCapacity} ${input.volumeUomName}`);
+    additionalInfo.push(`${formatCapacity(input.volumeCapacity)} ${input.volumeUomName}`);
   }
   if (additionalInfo.length === 0) return input.displayName;
   const formatList = input.formatList ?? ((items: readonly string[]) => items.join(', '));

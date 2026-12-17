@@ -105,3 +105,5 @@ export {
   computeAssignDecision,
   summarizeReservedQuantity,
 } from './lib/stock-reservation-move';
+
+export { isInSubtree } from './lib/stock-location';

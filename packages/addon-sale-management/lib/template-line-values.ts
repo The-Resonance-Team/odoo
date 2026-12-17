@@ -237,11 +237,11 @@ export interface PreparedOrderLineValues {
   readonly section_qty: number | null;
   readonly section_uom_id: bigint | null;
   readonly name?: string;
-  readonly tax_ids?: TaxSetCommand;
+  readonly tax_ids?: readonly TaxSetCommand[];
   readonly discount?: number;
   readonly price_unit?: number;
   readonly product_id?: bigint;
-  readonly product_no_variant_attribute_value_ids?: IdSetCommand;
+  readonly product_no_variant_attribute_value_ids?: readonly IdSetCommand[];
   readonly product_custom_attribute_value_ids?: readonly CreateCommand[];
 }
 
@@ -275,7 +275,7 @@ export function prepareOrderLineValues(input: OrderLineValuesInput): PreparedOrd
     );
     return {
       ...named,
-      tax_ids: [6, 0, taxIds],
+      tax_ids: [[6, 0, taxIds]],
       discount: input.discount,
       price_unit: (input.convertPrice ?? ((price: number) => price))(input.priceUnit),
     };
@@ -283,7 +283,7 @@ export function prepareOrderLineValues(input: OrderLineValuesInput): PreparedOrd
   return {
     ...named,
     product_id: input.productId,
-    product_no_variant_attribute_value_ids: [6, 0, [...input.noVariantAttributeValueIds]],
+    product_no_variant_attribute_value_ids: [[6, 0, [...input.noVariantAttributeValueIds]]],
     product_custom_attribute_value_ids: input.customAttributeValues.map((value): CreateCommand => [
       0,
       0,

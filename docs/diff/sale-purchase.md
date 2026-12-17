@@ -4,7 +4,7 @@ Pure `sale_purchase` behavior lives in `packages/addon-sale-purchase/lib/` and i
 exported from `@odoo/addon-sale-purchase`. The functions take plain values: no
 ORM, recordset, database or translation. Odoo references are to the pinned
 `odoo-old` 20.0 checkout at commit `67611077d3ee`
-(`odoo/addons/sale_purchase/models/` unless stated otherwise).
+(`addons/sale_purchase/models/` unless stated otherwise).
 
 "Verified against source" means the listed unit tests assert the behavior
 derived from the cited source; it is not a differential claim against a running
@@ -47,6 +47,7 @@ SQL, controllers, wizards and ORM/DML are out of scope.
 
 | Behavior | Odoo 20 | Rewrite | Status and evidence |
 | --- | --- | --- | --- |
+| Create | `create` (`:42-49`) | none | **Out of scope**: an ORM create; its generation is ported as `planPurchaseServiceGeneration` and the state/expense filter is a one-line lambda. |
 | Purchase line count | `_compute_purchase_count` (`:19-23`) | none | **Out of scope**: an ORM `_read_group`; the id-to-count mapping is trivial. |
 | Quantity onchange warning | `_onchange_service_product_uom_qty` (`:26-36`) | `computePurchaseServiceWarning` in `lib/purchase-service.ts` | **Ported**: a decreased quantity on a confirmed subcontracting service line warns unless already delivered above it. The English strings are exported. Evidence: `tests/purchase-service.test.ts`, 4 tests. |
 | Quantity write classification | `write` (`:51-69`) | `classifyQuantityChanges` in `lib/purchase-service.ts` | **Partial**: the increased/decreased line maps (subcontracting service with purchase lines, `floatCompare` at Product Unit precision) are ported. **Out of scope**: the write and the activity calls. Evidence: `tests/purchase-service.test.ts`, 2 tests. |

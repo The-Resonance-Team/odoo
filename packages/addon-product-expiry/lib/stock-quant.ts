@@ -20,8 +20,8 @@ export interface Gs1BarcodeInput {
 
 /**
  * `_get_gs1_barcode` (:15-22): an expirable quant prefixes the expiration
- * date as AI 17 and the best-before date as AI 15, each 'YYMMDD', expiration
- * first in the final string (it is prepended before the use date).
+ * date as AI 17 and the best-before date as AI 15, each 'YYMMDD'. The use date
+ * is prepended last, so it comes first in the final string.
  */
 export function computeGs1Barcode(input: Gs1BarcodeInput): string {
   let barcode = input.barcode;

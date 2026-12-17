@@ -25,8 +25,8 @@ SMS templates, assets, security and ORM/DML.
 
 Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 `67611077d3ee`; `addons/hr_presence/models/` unless stated otherwise (the
-directory is 243 lines across seven files including `__init__.py`; 212
-lines without the excluded `ir_websocket.py` and `__init__.py`).
+directory is 243 lines across seven files including `__init__.py`; 204
+lines without the excluded `ir_websocket.py` (31) and `__init__.py` (8)).
 
 "Ported" means the pure body is in `addon-hr-presence` (or, for the
 presence check and state, in `addon-hr-attendance` and re-exported here) and

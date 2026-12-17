@@ -15,7 +15,7 @@ describe('computeVehicleModelCategoryDisplayName (_compute_display_name, :15-25)
         volumeCapacity: 20,
         volumeUomName: 'm³',
       }),
-    ).toBe('Truck (3.5 t, 20 m³)');
+    ).toBe('Truck (3.5 t, 20.0 m³)');
   });
 
   test("the locale list format is the caller's", () => {
@@ -38,7 +38,7 @@ describe('computeVehicleModelCategoryDisplayName (_compute_display_name, :15-25)
         volumeUomName: 'm³',
         formatList: (items) => items.join(' and '),
       }),
-    ).toBe('Truck (3.5 t and 20 m³)');
+    ).toBe('Truck (3.5 t and 20.0 m³)');
   });
 
   test('no capacity keeps the plain name', () => {

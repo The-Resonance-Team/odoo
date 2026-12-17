@@ -141,11 +141,11 @@ describe('checkTemplateCompany (_check_company_id, :143-189)', () => {
 
 describe('checkPrepaymentPercent (_check_prepayment_percent, :191-197)', () => {
   test('a fraction between 0 and 1 is valid', () => {
-    expect(checkPrepaymentPercent(0)).toBe(true);
-    expect(checkPrepaymentPercent(0.5)).toBe(true);
-    expect(checkPrepaymentPercent(1)).toBe(true);
-    expect(checkPrepaymentPercent(-0.1)).toBe(false);
-    expect(checkPrepaymentPercent(1.1)).toBe(false);
+    expect(checkPrepaymentPercent(0)).toBeNull();
+    expect(checkPrepaymentPercent(0.5)).toBeNull();
+    expect(checkPrepaymentPercent(1)).toBeNull();
+    expect(checkPrepaymentPercent(-0.1)).toBe('Prepayment percentage must be a valid percentage.');
+    expect(checkPrepaymentPercent(1.1)).toBe('Prepayment percentage must be a valid percentage.');
   });
 });
 

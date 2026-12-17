@@ -4,7 +4,7 @@ Pure `sale_management` behavior lives in `packages/addon-sale-management/lib/`
 and is exported from `@odoo/addon-sale-management`. The functions take plain
 values: no ORM, recordset, database or translation. Odoo references are to the
 pinned `odoo-old` 20.0 checkout at commit `67611077d3ee`
-(`odoo/addons/sale_management/models/` unless stated otherwise).
+(`addons/sale_management/models/` unless stated otherwise).
 
 "Verified against source" means the listed unit tests assert the behavior
 derived from the cited source; it is not a differential claim against a running
@@ -121,7 +121,8 @@ settings reuse `@odoo/addon-digest`; tax mapping is `pkg-tax`'s `mapTax`.
 
 - Odoo's empty recordset and `False` are `null`; record ids are `bigint`.
 - `Command` tuples are modelled as readonly tuples (`[5]`, `[0, 0, vals]`,
-  `[6, 0, ids]`).
+  `[6, 0, ids]`); an x2many field value is the list of its commands
+  (`[[6, 0, ids]]`), as the ORM expects.
 - The portfolio functions return new objects and never mutate their inputs
   (Odoo's `_get_kpi_custom_settings` and the onchange commands do mutate).
 - Validation constraints return a decision or message instead of raising

@@ -31,10 +31,12 @@ export function isLeadQuotationState(state: SaleOrderState): boolean {
 
 /**
  * _get_lead_sale_order_domain (:74-75): anything but draft, sent or cancelled.
- * A false state is Odoo's NULL, which a SQL NOT IN excludes.
+ * _compute_sale_data evaluates it with filtered_domain, whose not-in is
+ * "not (state in ...)", so an empty (false/null) state is included. The same
+ * domain evaluated in SQL (the action domain) excludes NULL instead.
  */
 export function isLeadSaleOrderState(state: SaleOrderState): boolean {
-  return typeof state === 'string' && !['draft', 'sent', 'cancel'].includes(state);
+  return !stateIn(state, ['draft', 'sent', 'cancel']);
 }
 
 /** A sale order with the fields _compute_sale_data reads. */
@@ -57,7 +59,7 @@ export interface LeadSaleDataInput {
   readonly orders: readonly LeadSaleOrder[];
   /** res.currency.rate rows, pkg-currency's selectRate input. */
   readonly rateRows: readonly RateRow[];
-  /** The root company of the rate lookup; the caller resolves each order company. */
+  /** The rate-lookup company when an order has none. */
   readonly rootCompanyId: bigint;
 }
 
@@ -82,7 +84,7 @@ export function computeLeadSaleData(input: LeadSaleDataInput): LeadSaleData {
       order.currencyId,
       companyCurrencyId,
       input.rateRows,
-      input.rootCompanyId,
+      order.companyId ?? input.rootCompanyId,
       order.dateOrder,
       input.companyCurrencyRounding,
     );

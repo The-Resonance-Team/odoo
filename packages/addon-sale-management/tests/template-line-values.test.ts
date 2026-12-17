@@ -255,7 +255,7 @@ describe('prepareOrderLineValues (_prepare_order_line_values, :355-412)', () => 
       section_qty: null,
       section_uom_id: null,
       name: 'Line',
-      tax_ids: [6, 0, [11, 2]],
+      tax_ids: [[6, 0, [11, 2]]],
       discount: 5,
       price_unit: 200,
     });
@@ -287,7 +287,7 @@ describe('prepareOrderLineValues (_prepare_order_line_values, :355-412)', () => 
       section_qty: null,
       section_uom_id: null,
       product_id: 8n,
-      product_no_variant_attribute_value_ids: [6, 0, [4n]],
+      product_no_variant_attribute_value_ids: [[6, 0, [4n]]],
       product_custom_attribute_value_ids: [
         [0, 0, { custom_product_template_attribute_value_id: 5n, custom_value: 'engraved' }],
       ],

@@ -68,7 +68,7 @@ export function computeMoveLineRemovalDate(input: MoveLineRemovalInput): OdooDat
 export function computeNewLotVals<T extends Readonly<Record<string, unknown>>>(
   baseVals: T,
   expirationDate: OdooDateTime | null,
-): T | (T & { readonly expiration_date: OdooDateTime }) {
+): T & { readonly expiration_date?: OdooDateTime } {
   if (!expirationDate) return baseVals;
   return { ...baseVals, expiration_date: expirationDate };
 }

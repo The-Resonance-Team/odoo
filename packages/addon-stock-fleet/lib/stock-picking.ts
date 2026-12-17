@@ -5,7 +5,7 @@
 // The ORM writes, the report rendering and the action cleanup stay in the
 // caller.
 
-import type { LocationTreeNode } from '@odoo/addon-stock';
+import { isInSubtree, type LocationTreeNode } from '@odoo/addon-stock';
 
 /**
  * `_compute_dock_ids` (stock_picking.py:27-31): a changed warehouse clears
@@ -73,21 +73,6 @@ export function planPickingBatchWrite(input: {
 export interface PickingMoveLocation {
   readonly id: bigint;
   readonly locationDestId: bigint | null;
-}
-
-function isInSubtree(
-  id: bigint,
-  rootId: bigint,
-  byId: ReadonlyMap<bigint, LocationTreeNode>,
-): boolean {
-  const seen = new Set<bigint>();
-  let current: bigint | null = id;
-  while (current !== null && !seen.has(current)) {
-    if (current === rootId) return true;
-    seen.add(current);
-    current = byId.get(current)?.locationId ?? null;
-  }
-  return false;
 }
 
 /**

@@ -64,7 +64,8 @@ export function exportInvoiceFilename(input: ExportFilenameInput): string {
       return `${name}_sg.xml`;
     case 'efff': {
       const vat = input.companyVat ?? '';
-      return `efff_${vat}${vat ? '_' : ''}${name.replaceAll(/[\W_]/g, '')}.xml`;
+      // Python's str \\w is Unicode: keep letters and numbers, drop the underscore too.
+      return `efff_${vat}${vat ? '_' : ''}${name.replaceAll(/[^\p{L}\p{N}]/gu, '')}.xml`;
     }
     case 'facturx':
       return input.customerCountryCode === 'DE' ? `${name}_zugferd.xml` : `${name}_factur_x.xml`;

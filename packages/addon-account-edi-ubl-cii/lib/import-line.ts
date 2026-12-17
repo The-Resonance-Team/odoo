@@ -2,7 +2,7 @@
 // Source: odoo-old/addons/account_edi_ubl_cii/models/account_edi_common.py
 //   SUPPORTED_FILE_TYPES                          :140-147
 //   _import_fix_line_price_unit_quantity_discount :606-616
-//   _import_attachments (name/raw normalization)   :68-104
+//   _import_attachments (name/raw normalization)   :687-723
 //   _import_description                           :865-871
 //   _retrieve_rebate_val                          :969-980
 //   _retrieve_charge_allowance_vals                :983-1000

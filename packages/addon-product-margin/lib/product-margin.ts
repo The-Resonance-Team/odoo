@@ -14,6 +14,8 @@ export interface ProductMarginContext {
   readonly invoiceState?: string;
   /** `force_company` when the context carries it. */
   readonly forceCompanyId?: number;
+  /** env.company.id, used when force_company is absent. */
+  readonly currentCompanyId?: number;
 }
 
 export interface ProductMarginContextValues {
@@ -33,7 +35,7 @@ export function computeMarginContext(
     dateFrom: context.dateFrom ?? `${year}-01-01`,
     dateTo: context.dateTo ?? `${year}-12-31`,
     invoiceState: context.invoiceState ?? 'open_paid',
-    companyId: context.forceCompanyId ?? null,
+    companyId: context.forceCompanyId ?? context.currentCompanyId ?? null,
   };
 }
 

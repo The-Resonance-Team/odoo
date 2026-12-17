@@ -1,4 +1,6 @@
-// Pure ports of the hr_presence employee methods.
+// Pure ports of the hr_presence employee methods. This is the canonical
+// presence port: addon-hr-presence (tier 5) re-exports it instead of keeping
+// its own copy (#369).
 // Source: odoo-old/addons/hr_presence/models/hr_employee.py (pinned
 // 67611077d3ee)
 //   _check_presence         :22-66

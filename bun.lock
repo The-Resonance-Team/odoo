@@ -277,6 +277,9 @@
     "packages/addon-hr-presence": {
       "name": "@odoo/addon-hr-presence",
       "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-hr-attendance": "workspace:*",
+      },
       "devDependencies": {
         "@types/bun": "^1.3.3",
         "@types/node": "^26.6.12",
@@ -495,6 +498,14 @@
         "@odoo/pkg-currency": "workspace:*",
       },
     },
+    "packages/addon-product-expiry": {
+      "name": "@odoo/addon-product-expiry",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-product": "workspace:*",
+        "@odoo/addon-stock": "workspace:*",
+      },
+    },
     "packages/addon-project": {
       "name": "@odoo/addon-project",
       "version": "0.0.0",
@@ -582,6 +593,32 @@
         "@odoo/pkg-tax": "workspace:*",
       },
     },
+    "packages/addon-sale-crm": {
+      "name": "@odoo/addon-sale-crm",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-crm": "workspace:*",
+        "@odoo/addon-sale": "workspace:*",
+        "@odoo/pkg-currency": "workspace:*",
+      },
+    },
+    "packages/addon-sale-management": {
+      "name": "@odoo/addon-sale-management",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-digest": "workspace:*",
+        "@odoo/pkg-tax": "workspace:*",
+      },
+    },
+    "packages/addon-sale-purchase": {
+      "name": "@odoo/addon-sale-purchase",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-purchase": "workspace:*",
+        "@odoo/addon-uom": "workspace:*",
+        "@odoo/pkg-tax": "workspace:*",
+      },
+    },
     "packages/addon-sale-sms": {
       "name": "@odoo/addon-sale-sms",
       "version": "0.0.0",
@@ -632,6 +669,21 @@
         "@odoo/addon-account": "workspace:*",
         "@odoo/addon-stock": "workspace:*",
         "@odoo/addon-uom": "workspace:*",
+      },
+    },
+    "packages/addon-stock-fleet": {
+      "name": "@odoo/addon-stock-fleet",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-stock": "workspace:*",
+      },
+    },
+    "packages/addon-stock-maintenance": {
+      "name": "@odoo/addon-stock-maintenance",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-maintenance": "workspace:*",
+        "@odoo/addon-stock": "workspace:*",
       },
     },
     "packages/addon-stock-sms": {
@@ -841,8 +893,6 @@
 
     "@nestjs/platform-node": ["@nestjs/platform-node@12.6.3", "", { "dependencies": { "@fastify/proxy-addr": "5.1.3", "content-type": "2.1.0", "cookie": "0.7.2", "cookie-signature": "1.2.2", "cors": "2.8.6", "encodeurl": "2.0.3", "fast-querystring": "1.1.2", "find-my-way": "9.10.2", "light-my-request": "6.8.1", "mime-types": "3.0.2", "multer": "2.5.0", "on-finished": "2.4.2", "path-to-regexp": "8.4.2", "qs": "6.17.1", "secure-json-parse": "4.1.1", "send": "1.2.1", "serve-static": "2.2.1", "tslib": "2.9.1", "type-is": "2.1.0" }, "peerDependencies": { "@nestjs/common": "^12.0.0", "@nestjs/core": "^12.0.0", "rxjs": "^7.1.0" } }, "sha512-501JCqmRnh+l5hT4fKrNfvjmZsU8+ZErJ/r1lUZvzEqudEWvZF7d/dtCpQy+qsNgEkFZA6rz1IfhioAN5RZnHw=="],
 
-    "@nestjs/schematics": ["@nestjs/schematics@12.0.17", "", { "dependencies": { "@angular-devkit/core": "22.2.7", "@angular-devkit/schematics": "22.2.7", "comment-json": "5.0.0", "jsonc-parser": "3.3.1", "pluralize": "8.0.0" }, "peerDependencies": { "prettier": "^3.0.0", "typescript": "^6.0.0" }, "optionalPeers": ["prettier"] }, "sha512-gvYhkBjfK9NfDneVQkEpbne+z7Tq2A4/dwpTBdfYfjxSS/gV6w8DoMx2roYv9Ig5Dr3WWW9RXXE5SXTNDV+TZw=="],
-
     "@nestjs/storage": ["@nestjs/storage@1.0.0", "", { "peerDependencies": { "@nestjs/common": "^12.1.0", "@nestjs/core": "^12.1.0", "reflect-metadata": "^0.1.13 || ^0.2.0" } }, "sha512-eNJwXh++0FiDKW2ee/Xz3EOd4on05URXeLywIfW5LgOltLqkhl2VXoUKhGiPt7R+BiSqQW8q59OEhwTtkF6RlA=="],
 
     "@nestjs/swagger": ["@nestjs/swagger@12.1.3", "", { "dependencies": { "@microsoft/tsdoc": "0.17.1", "@nestjs/mapped-types": "12.0.1", "@standard-schema/spec": "1.1.0", "es-toolkit": "1.53.2", "js-yaml": "5.5.0", "path-to-regexp": "8.4.2", "swagger-ui-dist": "5.35.0" }, "peerDependencies": { "@fastify/static": "^8.0.0 || ^9.0.0 || ^10.0.0", "@nestjs/common": "^12.0.0", "@nestjs/core": "^12.0.0", "class-transformer": "*", "class-validator": "*", "reflect-metadata": "^0.1.12 || ^0.2.0", "typescript": "^5.5.0 || ^6.0.0" }, "optionalPeers": ["@fastify/static", "class-transformer", "class-validator", "typescript"] }, "sha512-YNzjqbqT/Nta3rRpM19P3wMZm/K9bnMYlLhEA+KtcTODATMZHqMaiHamMsnqrg5MFOnvl+6y4pfraHvBVRATww=="],
@@ -957,6 +1007,8 @@
 
     "@odoo/addon-product": ["@odoo/addon-product@workspace:packages/addon-product"],
 
+    "@odoo/addon-product-expiry": ["@odoo/addon-product-expiry@workspace:packages/addon-product-expiry"],
+
     "@odoo/addon-project": ["@odoo/addon-project@workspace:packages/addon-project"],
 
     "@odoo/addon-project-account": ["@odoo/addon-project-account@workspace:packages/addon-project-account"],
@@ -975,6 +1027,12 @@
 
     "@odoo/addon-sale": ["@odoo/addon-sale@workspace:packages/addon-sale"],
 
+    "@odoo/addon-sale-crm": ["@odoo/addon-sale-crm@workspace:packages/addon-sale-crm"],
+
+    "@odoo/addon-sale-management": ["@odoo/addon-sale-management@workspace:packages/addon-sale-management"],
+
+    "@odoo/addon-sale-purchase": ["@odoo/addon-sale-purchase@workspace:packages/addon-sale-purchase"],
+
     "@odoo/addon-sale-sms": ["@odoo/addon-sale-sms@workspace:packages/addon-sale-sms"],
 
     "@odoo/addon-sale-stock": ["@odoo/addon-sale-stock@workspace:packages/addon-sale-stock"],
@@ -986,6 +1044,10 @@
     "@odoo/addon-stock": ["@odoo/addon-stock@workspace:packages/addon-stock"],
 
     "@odoo/addon-stock-account": ["@odoo/addon-stock-account@workspace:packages/addon-stock-account"],
+
+    "@odoo/addon-stock-fleet": ["@odoo/addon-stock-fleet@workspace:packages/addon-stock-fleet"],
+
+    "@odoo/addon-stock-maintenance": ["@odoo/addon-stock-maintenance@workspace:packages/addon-stock-maintenance"],
 
     "@odoo/addon-stock-sms": ["@odoo/addon-stock-sms@workspace:packages/addon-stock-sms"],
 
@@ -1987,6 +2049,8 @@
 
     "@grpc/grpc-js/@grpc/proto-loader": ["@grpc/proto-loader@0.8.1", "", { "dependencies": { "lodash.camelcase": "^4.3.0", "long": "^5.0.0", "protobufjs": "^7.5.5", "yargs": "^17.7.2" }, "bin": { "proto-loader-gen-types": "build/bin/proto-loader-gen-types.js" } }, "sha512-wtF6h+DY6M3YaDBPAmvuuA6jV8Sif9MjtOI5euKFWRgCDl5PeDpPsHR9u2l6St5ceY8AZgoNDww5+HvEsXFsGg=="],
 
+    "@nestjs/cli/@nestjs/schematics": ["@nestjs/schematics@12.0.17", "", { "dependencies": { "@angular-devkit/core": "22.2.7", "@angular-devkit/schematics": "22.2.7", "comment-json": "5.0.0", "jsonc-parser": "3.3.1", "pluralize": "8.0.0" }, "peerDependencies": { "prettier": "^3.0.0", "typescript": "^6.0.0" }, "optionalPeers": ["prettier"] }, "sha512-gvYhkBjfK9NfDneVQkEpbne+z7Tq2A4/dwpTBdfYfjxSS/gV6w8DoMx2roYv9Ig5Dr3WWW9RXXE5SXTNDV+TZw=="],
+
     "@nestjs/cli/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "@nestjs/swagger/es-toolkit": ["es-toolkit@1.53.2", "", {}, "sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g=="],
@@ -1996,6 +2060,8 @@
     "@octokit/plugin-rest-endpoint-methods/@octokit/types": ["@octokit/types@16.0.0", "", { "dependencies": { "@octokit/openapi-types": "^27.0.0" } }, "sha512-sKq+9r1Mm4efXW1FCk7hFSeJo4QKreL/tTbR0rz/qx/r1Oa2VV83LTA/H/MuCOX7uCIJmQVRKBcbmWoySjAnSg=="],
 
     "@octokit/request/content-type": ["content-type@3.1.1", "", {}, "sha512-GW4qUsfFo59d0HbUibDlWv5wPz+vAAcaTWbKIuKCf0JkC7wWkSyf8f13IpXn5JkeMlB2P8iTSSIjwXljorg2vA=="],
+
+    "@odoo/app-api/@nestjs/schematics": ["@nestjs/schematics@12.0.17", "", { "dependencies": { "@angular-devkit/core": "22.2.7", "@angular-devkit/schematics": "22.2.7", "comment-json": "5.0.0", "jsonc-parser": "3.3.1", "pluralize": "8.0.0" }, "peerDependencies": { "prettier": "^3.0.0", "typescript": "^6.0.0" }, "optionalPeers": ["prettier"] }, "sha512-gvYhkBjfK9NfDneVQkEpbne+z7Tq2A4/dwpTBdfYfjxSS/gV6w8DoMx2roYv9Ig5Dr3WWW9RXXE5SXTNDV+TZw=="],
 
     "@odoo/app-api/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 

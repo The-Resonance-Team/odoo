@@ -64,8 +64,8 @@ does not mean the ORM wiring is ported.
 | `_get_versions_by_employee_and_date` | `hr_version.py:35-62` | `getVersionsByEmployeeAndDate` | **Ported**: the active version per employee and date; the search and grouping are inputs. Faithful quirk: Odoo advances at most one version per date (a single `if`). |
 | `hr.employee.public` related fields | `hr_employee_public.py` | — | **Out of scope**: they are `related` field declarations with no behavior. |
 | `_get_break_duration_within_period` | `705-731` | `getBreakDurationWithinPeriod` | **Ported** on `Intervals` from `addon-resource` with `keepDistinct`: closed attendances with a break, intersected with the period, each break prorated by the share of its attendance inside. Evidence: `tests/test_hr_attendance_process.py:198-226` (cross-midnight split and midnight check-out). |
-| `_check_presence` | `hr_presence/models/hr_employee.py:22-66` | `computePresenceCheck` | **Ported** for the pure body: the IP list is split without trimming, an employee is IP-connected when any logged IP is in it, and the email threshold runs on the employees left; the searched rows and counts are inputs. The flag reset and `hr_presence_last_compute_date` are writes (caller). No Odoo test covers it; cases derive from the source. |
-| `_compute_presence_state` | `hr_presence/models/hr_employee.py:146-161` | `computePresenceState` | **Ported** after `super()`: the control settings, last compute date (only its day of month is compared), working-now membership, activity flags, absence and the super state are inputs. Evidence: `tests/test_hr_attendance_process.py:61-71` reads the state; `hr_presence` ships no test. |
+| `_check_presence` | `hr_presence/models/hr_employee.py:22-66` | `computePresenceCheck` | **Ported** (canonical owner, re-exported by `addon-hr-presence` since #369) for the pure body: the IP list is split without trimming, an employee is IP-connected when any logged IP is in it, and the email threshold runs on the employees left; the searched rows and counts are inputs. The flag reset and `hr_presence_last_compute_date` are writes (caller). No Odoo test covers it; cases derive from the source. |
+| `_compute_presence_state` | `hr_presence/models/hr_employee.py:146-161` | `computePresenceState` | **Ported** (canonical owner, re-exported by `addon-hr-presence` since #369) after `super()`: the control settings, last compute date (only its day of month is compared), working-now membership, activity flags, absence and the super state are inputs. Evidence: `tests/test_hr_attendance_process.py:61-71` reads the state; `hr_presence` ships no test. |
 | `_cron_auto_check_out` | `518-522` | `computeAutoCheckOutTolerance`, `computeAutoCheckOutSpecificTime` | **Ported** as the two functions it dispatches to; it has no other body. Cron registration is out of scope. |
 | `_cron_auto_check_out_tolerance` | `524-591` | `computeAutoCheckOutTolerance` | **Ported** for the pure body: open attendances, previous durations, expected hours, company tolerance, timezone lookup and `now` are inputs; the returned writes carry the clipped check-out and `auto_check_out`. `check_in_tz` (`:534-536`) is `naiveLocalDateTime`. Evidence: `tests/test_hr_attendance_process.py:423-449` (`test_auto_check_out_two_weeks_calendar`). |
 | `_cron_auto_check_out_specific_time` | `642-689` | `computeAutoCheckOutSpecificTime` | **Ported**: the first cutoff occurrence after the check-in in the employee timezone, once past, at least one second after the check-in; `float_to_time` is inlined. Evidence: `tests/test_hr_attendance_process.py:352-421` (the three specific-time tests). |
@@ -110,11 +110,20 @@ The presence methods come from `hr_presence/models/hr_employee.py`; the
 auto check-out crons and the time rule hooks from
 `hr_attendance/models/hr_attendance.py` (pinned `67611077d3ee`).
 
-**Verified** by the three test files added in this slice (35 tests):
+The presence port is canonical here (#369): `addon-hr-presence` is tier 5
+and may import this tier-3 package, so it re-exports `computePresenceCheck`,
+`computePresenceState` and their four types from its entry point instead of
+keeping a second copy. The lower-tier package owns the port because that is
+the only direction the addon tier order allows; Odoo's `hr_attendance` does
+not depend on `hr_presence`, so this is a rewrite layering decision, not an
+Odoo dependency.
+
+**Verified** by the three test files added in this slice (39 tests):
 `packages/addon-hr-attendance/tests/presence.test.ts` (IP matching without
-trimming, the email threshold on the employees left, both controls off, the
-zero threshold, and the state branches including the day-of-month-only date
-comparison and the kept super state),
+trimming, an employee without a logged IP, the inclusive email threshold on
+the employees left, both controls off, the zero threshold, and the state
+branches including the day-of-month-only date comparison, the kept super
+state, the flag override of absence and non-working employees),
 `packages/addon-hr-attendance/tests/auto-check-out.test.ts` (specific-time
 check-outs in UTC, JST and HST, old and multiday attendances, the 23.98 and
 0.0 cutoffs, not yet reached, the one-second floor and a DST day; tolerance

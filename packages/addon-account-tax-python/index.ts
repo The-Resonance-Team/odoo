@@ -15,6 +15,7 @@ export type {
   TaxFormulaInput,
 } from './lib/tax-formula';
 export {
+  checkAmountTypeCodeFormula,
   checkAndNormalizeFormula,
   evalTaxAmountFixedAmount,
   evalTaxAmountFormula,

@@ -56,6 +56,18 @@ export interface TaxFormulaInput {
   readonly formula: string | null;
 }
 
+/**
+ * `_check_amount_type_code_formula` (`account_tax.py:30-34`): only a code
+ * tax is checked; null means the tax has another amount type.
+ */
+export function checkAmountTypeCodeFormula(
+  tax: TaxFormulaInput,
+  options: { readonly fieldPredicate?: FormulaFieldPredicate } = {},
+): CheckResult | null {
+  if (tax.amountType !== 'code') return null;
+  return checkAndNormalizeFormula(tax.formula, options);
+}
+
 export type TaxFormulaDecodedInfoResult =
   | { readonly ok: true; readonly info: FormulaDecodedInfo | null }
   | { readonly ok: false; readonly error: FormulaError };

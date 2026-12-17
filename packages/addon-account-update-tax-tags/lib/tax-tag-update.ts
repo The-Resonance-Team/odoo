@@ -46,7 +46,7 @@ export interface TaxWithChildren {
 /** `UserError` of `update_amls_tax_tags`: a child tax shared by two parents is refused. */
 export class SharedChildTaxError extends Error {
   constructor() {
-    super('Update with children taxes that is child of multiple parents is not supported.');
+    super('Update with children taxes that are child of multiple parents is not supported.');
     this.name = 'SharedChildTaxError';
   }
 }

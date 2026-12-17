@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+  checkAmountTypeCodeFormula,
   checkAndNormalizeFormula,
   evalTaxesComputationPrepareProductFields,
   evalTaxesComputationPrepareProductUomFields,
@@ -69,6 +70,24 @@ describe('check_and_normalize_formula', () => {
     const result = checkAndNormalizeFormula('');
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.normalized).toBe('0.0');
+  });
+});
+
+describe('check_amount_type_code_formula', () => {
+  test('only a code tax is checked (account_tax.py:30-34)', () => {
+    expect(
+      checkAmountTypeCodeFormula({ amountType: 'percent', formula: 'product.sudo()' }),
+    ).toBeNull();
+    const result = checkAmountTypeCodeFormula(
+      { amountType: 'code', formula: 'product.volume * 2' },
+      { fieldPredicate: fieldPredicate(lookup({ volume: { relational: false } })) },
+    );
+    expect(result?.ok).toBe(true);
+  });
+
+  test('a code tax with an invalid formula returns the error', () => {
+    const result = checkAmountTypeCodeFormula({ amountType: 'code', formula: 'product()' });
+    expect(result?.ok).toBe(false);
   });
 });
 

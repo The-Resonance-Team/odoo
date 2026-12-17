@@ -51,7 +51,7 @@ describe('checkChildrenTaxesNotShared', () => {
   test('a child under two parents is refused', () => {
     expect(() =>
       checkChildrenTaxesNotShared([{ childrenIds: [1, 2] }, { childrenIds: [2, 3] }]),
-    ).toThrow('Update with children taxes that is child of multiple parents is not supported.');
+    ).toThrow('Update with children taxes that are child of multiple parents is not supported.');
   });
 
   test('disjoint children are accepted', () => {

@@ -7,4 +7,10 @@ import './session-bootstrap';
 import './generated/asset-modules';
 import './generated/asset-styles';
 import './templates-registry';
+import { rpc } from '@web/core/network/rpc';
+
+import { installRpcBridge } from './core/network/rpc-bridge';
+
+installRpcBridge({ transport: rpc, fallback: true });
+
 import '@web/main';

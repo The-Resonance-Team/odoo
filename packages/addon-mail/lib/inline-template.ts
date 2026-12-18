@@ -3,6 +3,7 @@
 // odoo-old/addons/mail/models/mail_render_mixin.py (pinned 67611077d3ee):
 //   INLINE_TEMPLATE_REGEX       rendering_tools.py:13
 //   parse_inline_template      rendering_tools.py:39-54
+//   convert_inline_template_to_qweb  rendering_tools.py:56-64
 //   render_res_ids             mail_render_mixin.py:46-58
 //   _build_expression          mail_render_mixin.py:83-103
 //   _has_unsafe_expression_template_inline_template  mail_render_mixin.py:323-329
@@ -48,6 +49,36 @@ export function parseInlineTemplate(text: string): InlineTemplateInstruction[] {
     instructions.push({ literal, expression: '', defaultValue: '' });
   }
   return instructions;
+}
+
+const MARKUP_ESCAPE_REGEX = /[&<>'"]/g;
+const MARKUP_ESCAPES: Readonly<Record<string, string>> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  "'": '&#39;',
+  '"': '&#34;',
+};
+
+/** markupsafe.escape: the five characters Markup escapes. */
+function escapeMarkup(text: string): string {
+  return text.replace(MARKUP_ESCAPE_REGEX, (char) => MARKUP_ESCAPES[char] as string);
+}
+
+/**
+ * `convert_inline_template_to_qweb` (rendering_tools.py:56-64): every
+ * placeholder becomes `<t t-out="expression">default</t>` and every literal is
+ * HTML-escaped the way markupsafe escapes the arguments of a Markup format and
+ * join. The result is Markup in Odoo; a plain string is returned here.
+ */
+export function convertInlineTemplateToQWeb(template: string | null | undefined): string {
+  return parseInlineTemplate(template ?? '')
+    .map(({ literal, expression, defaultValue }) =>
+      expression
+        ? `${escapeMarkup(literal)}<t t-out="${escapeMarkup(expression)}">${escapeMarkup(defaultValue)}</t>`
+        : escapeMarkup(literal),
+    )
+    .join('');
 }
 
 /** A record's field values, already read; relational fields are nested records. */

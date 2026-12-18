@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   applyDefaultGet,
+  applyModelDefaults,
   checkAbstractModels,
   computeHasDynamicReports,
   computeMailTemplateDefaults,
@@ -16,6 +17,7 @@ import {
 // default_get: :25-29, _get_non_abstract_models_domain: :31-35,
 // field defaults: :41, :55-60, :69-72, :86-91, :97-100,
 // _compute_has_dynamic_reports: :114-123, _compute_template_category: :147-169,
+// _onchange_model: :194-202,
 // _search_template_category: :171-192, _check_abstract_models: :210-216,
 // _get_dynamic_field_names: :245-258, _expression_is_default: :856-861.
 
@@ -50,6 +52,32 @@ describe('applyDefaultGet (mail_template.py:25-29)', () => {
   test('a falsy or absent model leaves the values untouched', () => {
     expect(applyDefaultGet({ model: '' }, modelToId)).toEqual({ model: '' });
     expect(applyDefaultGet({}, modelToId)).toEqual({});
+  });
+});
+
+describe('applyModelDefaults (mail_template.py:194-202)', () => {
+  const templateFields = new Set(['email_from', 'email_to', 'subject']);
+
+  test('model defaults override existing values and add new ones', () => {
+    expect(
+      applyModelDefaults({ email_from: 'old', subject: 'Hi' }, templateFields, {
+        email_from: 'new',
+        email_to: 'a@b.example',
+      }),
+    ).toEqual({ email_from: 'new', subject: 'Hi', email_to: 'a@b.example' });
+  });
+
+  test('no defaults leaves the values unchanged', () => {
+    const values = { subject: 'Hi' };
+    expect(applyModelDefaults(values, templateFields, null)).toEqual(values);
+    expect(applyModelDefaults(values, templateFields, {})).toEqual(values);
+    expect(applyModelDefaults(values, templateFields)).not.toBe(values);
+  });
+
+  test('a default for a field the template does not define raises KeyError', () => {
+    expect(() => applyModelDefaults({}, templateFields, { lang: 'en_US' })).toThrow(
+      'KeyError: lang',
+    );
   });
 });
 

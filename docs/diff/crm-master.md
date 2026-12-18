@@ -39,10 +39,10 @@ mean the ORM wiring is ported.
 | Odoo 20 method | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
 | `_order = "sequence, name, id"` | `25` | `compareStages` | **Ported**, verified for sequence, name, id tie-breaks and a NULL sequence sorting last (PostgreSQL ASC default). Name collation is unknown (see below). |
-| `fold` field | `34-35` | `getPipelineStages` | **Ported** as the candidate filter used by stage selection (`crm_lead.py:343` searches `('fold', '=', False)`) plus `_order`. The kanban folding UI is out of scope. |
+| `fold` field | `34-35` | `getPipelineStages` | **Ported** as the candidate filter used by stage selection (`crm_lead.py:343` searches `('fold', '=', False)`) plus the `_stage_find` order (`crm_lead.py:1003` `order='sequence, id'`, `compareStageSelection`), not the record `_order`. The kanban folding UI is out of scope. |
 | `_get_visible_stages_domain` | `39-42` | `getVisibleStagesDomain` | **Ported**: the `OR` of `team_ids in team_ids` and `team_ids = False`, as a tagged domain tree. |
 | `_auto_init` | `44-51` | none | **Out of scope**: SQL sequence reset. |
-| `_compute_team_count` | `53-55` | `computeTeamCount` | **Ported**, verified that the value is the total team count (`search_count([])`), not the stage's linked teams. The count is an input. |
+| `_compute_team_count` | `53-55` | none | **Not ported**: the compute assigns the global `crm.team` count (`search_count([])`) to every stage, independent of the stage's own teams. There is no stage-dependent decision to keep; the count is display data. |
 | `_onchange_is_won` | `57-68` | `computeIsWonWarning` | **Ported**, verified for an existing stage (warning) and a new stage (no origin, no warning). |
 | `write` | `70-85` | none | **Out of scope**: DML. It writes probability 100 on won-stage leads or recomputes probabilities. |
 
@@ -90,7 +90,7 @@ mean the ORM wiring is ported.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-crm/tests/` (46 tests across three files: `crm-stage.test.ts`, `crm-team.test.ts`, `crm-team-members.test.ts`): the
+**Verified** by `packages/addon-crm/tests/` (45 tests across the three master-data files: `crm-stage.test.ts`, `crm-team.test.ts`, `crm-team-members.test.ts`; 210 tests in the package): the
 listed pure cases of stage ordering and folding, visible-stage domain, stage
 team count and is-won warning; team capacity and show-capacity, monthly
 assigned totals, member ids and companies, company-member consistency,

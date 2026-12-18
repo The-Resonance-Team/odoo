@@ -25,6 +25,18 @@ describe('computeAssignmentMax (_compute_assignment_max, crm_team.py:53-56)', ()
     expect(computeAssignmentMax([{ assignmentMax: 30 }, { assignmentMax: 60 }])).toBe(90);
   });
 
+  test('the three-team total from the assignment test is 300', () => {
+    // Odoo case: odoo-old/addons/crm/tests/test_crm_lead_assignment.py:483.
+    // sales_team_1 (45 + 15 + 15) + sales_team_convert (30 + 60)
+    // + sales_team_3 (60 + 60 + 15).
+    const teamTotals = [
+      computeAssignmentMax([{ assignmentMax: 45 }, { assignmentMax: 15 }, { assignmentMax: 15 }]),
+      computeAssignmentMax([{ assignmentMax: 30 }, { assignmentMax: 60 }]),
+      computeAssignmentMax([{ assignmentMax: 60 }, { assignmentMax: 60 }, { assignmentMax: 15 }]),
+    ];
+    expect(teamTotals.reduce((total, teamTotal) => total + teamTotal, 0)).toBe(300);
+  });
+
   test('no members is zero capacity', () => {
     expect(computeAssignmentMax([])).toBe(0);
   });

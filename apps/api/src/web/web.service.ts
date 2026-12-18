@@ -263,7 +263,7 @@ export class WebService {
           thousands_sep: row.thousandsSeparator ?? '',
         }
       : FALLBACK_LANGUAGE_PARAMETERS;
-    return { hash: '', modules: {}, lang_parameters: parameters };
+    return { hash: '', modules: {}, multi_lang: false, lang_parameters: parameters };
   }
 
   /**
@@ -271,12 +271,11 @@ export class WebService {
    * the exact four-field shape the home action had; window actions carry the
    * views/domain/context the view controller reads.
    */
-  async loadAction(
-    actionId: number | string,
-    language = DEFAULT_LANGUAGE,
-  ): Promise<LoadedAction | null> {
+  async loadAction(actionId: number | string, language = DEFAULT_LANGUAGE): Promise<LoadedAction> {
     const action = await this.findAction(actionId);
-    if (action === null) return null;
+    // Odoo's action service fails on a missing action too; a null here would
+    // surface later as an obscure client error.
+    if (action === null) throw new NotFoundException(`No action ${String(actionId)}`);
     const name = resolveTranslatedText(action.name, language) ?? '';
     const id = Number(action.id);
     const client = action.client;

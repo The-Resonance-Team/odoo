@@ -121,6 +121,7 @@ describe('WebService.translations', () => {
     expect(await service.translations('en_US')).toEqual({
       hash: '',
       modules: {},
+      multi_lang: false,
       lang_parameters: {
         direction: 'ltr',
         date_format: '%m/%d/%Y',
@@ -208,9 +209,9 @@ describe('WebService.loadAction', () => {
     });
   });
 
-  test('an unknown action reads as null', async () => {
+  test('an unknown action is a 404', async () => {
     const service = serviceWith({ action: { findUnique: async () => null } });
-    expect(await service.loadAction(99)).toBeNull();
+    await expect(service.loadAction(99)).rejects.toThrow('No action 99');
   });
 });
 

@@ -14,6 +14,8 @@ export interface LanguageParameters {
 export interface TranslationsPayload {
   readonly hash: string;
   readonly modules: Readonly<Record<string, never>>;
+  /** False while the rewrite serves one language: Odoo then skips term merging. */
+  readonly multi_lang: boolean;
   readonly lang_parameters: LanguageParameters;
 }
 

@@ -95,12 +95,22 @@ export default defineConfig({
     target: 'es2022',
     // lightningcss rejects some of Odoo's CSS hacks; keep the CSS unminified.
     cssMinify: false,
+    rolldownOptions: {
+      output: {
+        inlineDynamicImports: true,
+      },
+    },
   },
   server: {
     port: 8069,
     proxy: {
       '/api': 'http://127.0.0.1:3000',
       '/session': 'http://127.0.0.1:3000',
+      // The boot RPC endpoints. A blanket '/web' proxy would shadow the client
+      // sources the dev server serves under /web, so only these are forwarded.
+      '/web/webclient': 'http://127.0.0.1:3000',
+      '/web/action/load': 'http://127.0.0.1:3000',
+      '/web/dataset/call_kw': 'http://127.0.0.1:3000',
     },
   },
 });

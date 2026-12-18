@@ -106,6 +106,11 @@ export default defineConfig({
     proxy: {
       '/api': 'http://127.0.0.1:3000',
       '/session': 'http://127.0.0.1:3000',
+      // The boot RPC endpoints. A blanket '/web' proxy would shadow the client
+      // sources the dev server serves under /web, so only these are forwarded.
+      '/web/webclient': 'http://127.0.0.1:3000',
+      '/web/action/load': 'http://127.0.0.1:3000',
+      '/web/dataset/call_kw': 'http://127.0.0.1:3000',
     },
   },
 });

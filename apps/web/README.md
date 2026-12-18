@@ -29,10 +29,10 @@ The vendored Odoo tree is excluded from the repo formatter and linter
 `src/core/network/api-client.ts` replaces Odoo's JSON-RPC transport. It
 parses the web client's `rpc(url, params)` calls (`/web/dataset/call_kw/...`
 and friends) into a normalized `RpcCall` and dispatches them through a route
-registry to the rewrite's REST API (`apps/api`). A call without a route
-throws `UnmappedRpcError` carrying the parsed call, so each new API endpoint
-is wired by adding one route.
-
+registry to the rewrite's REST API (`apps/api`). Unmapped model calls fall
+back to the legacy JSON-RPC route until every model operation has a route;
+`UnmappedRpcError` is raised when no fallback is installed. Each new API
+endpoint is wired by adding one route.
 ## Boot compatibility with the rewrite API
 
 The copied client expects Odoo's HTTP bootstrap endpoints, which the rewrite

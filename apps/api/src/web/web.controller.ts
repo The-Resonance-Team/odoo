@@ -52,13 +52,15 @@ export class WebController {
     return {
       hash: '',
       modules: {},
+      multi_lang: false,
       lang_parameters: {
         direction: 'ltr',
         date_format: 'MM/dd/yyyy',
         time_format: 'HH:mm:ss',
         short_time_format: 'HH:mm',
         week_start: 7,
-        grouping: ',',
+        // Odoo stores grouping as a JSON list of digit counts per group.
+        grouping: '[3,0]',
         decimal_point: '.',
         thousands_sep: ',',
       },
@@ -70,7 +72,9 @@ export class WebController {
   @Post('action/load')
   @ApiOperation({ summary: 'Load one action by id' })
   loadAction(@Body() body: { readonly action_id?: number | string }): unknown {
-    if (String(body.action_id) !== String(HOME_ACTION_ID)) return null;
+    if (String(body.action_id) !== String(HOME_ACTION_ID)) {
+      throw new NotFoundException(`No action ${String(body.action_id)}`);
+    }
     return { id: HOME_ACTION_ID, type: 'ir.actions.client', tag: 'home', name: 'Home' };
   }
 

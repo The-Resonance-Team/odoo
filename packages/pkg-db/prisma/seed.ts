@@ -12,7 +12,6 @@ import { getPrisma } from '../src';
 
 const prisma = getPrisma();
 
-const EN_US = { module: 'base', name: 'lang_en_US' };
 const USD = 'USD';
 const MAIN_COMPANY = 'My Company';
 const ADMIN_LOGIN = 'admin';
@@ -188,26 +187,30 @@ async function main(): Promise<void> {
 
   // Base groups, their implications, and the admin's membership.
   const roleIds = new Map<string, bigint>();
-  for (const role of ROLES) {
-    const id = await ensureExternal('res.groups', role.xmlid, async () => {
-      const created = await prisma.role.create({
-        data: { name: { en_US: role.label }, isShared: false, sequence: 1 },
+  await Promise.all(
+    ROLES.map(async (role) => {
+      const id = await ensureExternal('res.groups', role.xmlid, async () => {
+        const created = await prisma.role.create({
+          data: { name: { en_US: role.label }, isShared: false, sequence: 1 },
+        });
+        return created.id;
       });
-      return created.id;
-    });
-    roleIds.set(`${role.xmlid.module}.${role.xmlid.name}`, id);
-  }
-  for (const role of ROLES) {
-    const roleId = roleIds.get(`${role.xmlid.module}.${role.xmlid.name}`)!;
-    for (const implied of role.implies) {
-      const impliedRoleId = roleIds.get(implied)!;
-      await prisma.roleInheritance.upsert({
-        where: { roleId_impliedRoleId: { roleId, impliedRoleId } },
-        create: { roleId, impliedRoleId },
-        update: {},
-      });
-    }
-  }
+      roleIds.set(`${role.xmlid.module}.${role.xmlid.name}`, id);
+    }),
+  );
+  await Promise.all(
+    ROLES.flatMap((role) =>
+      role.implies.map(async (implied) => {
+        const roleId = roleIds.get(`${role.xmlid.module}.${role.xmlid.name}`)!;
+        const impliedRoleId = roleIds.get(implied)!;
+        await prisma.roleInheritance.upsert({
+          where: { roleId_impliedRoleId: { roleId, impliedRoleId } },
+          create: { roleId, impliedRoleId },
+          update: {},
+        });
+      }),
+    ),
+  );
   const systemGroupId = roleIds.get('base.group_system')!;
   await prisma.userRole.upsert({
     where: { userId_roleId: { userId: user.id, roleId: systemGroupId } },
@@ -215,9 +218,9 @@ async function main(): Promise<void> {
     update: {},
   });
 
-  console.log(
+  process.stdout.write(
     `seeded: company ${company.id} (${company.name}), user ${user.id} (${user.login}), ` +
-      `menu ${menuId}, action ${action.id}, groups ${[...roleIds.values()].join(', ')}, currency ${currency.code}`,
+      `menu ${menuId}, action ${action.id}, groups ${[...roleIds.values()].join(', ')}, currency ${currency.code}\n`,
   );
 }
 

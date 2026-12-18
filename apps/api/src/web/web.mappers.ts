@@ -1,5 +1,31 @@
 import type { OrmRecord } from './web.types';
 
+export function splitXmlid(
+  xmlid: string,
+): { readonly module: string; readonly name: string } | null {
+  const dot = xmlid.indexOf('.');
+  if (dot <= 0 || dot === xmlid.length - 1) return null;
+  return { module: xmlid.slice(0, dot), name: xmlid.slice(dot + 1) };
+}
+
+/** Odoo ids arrive as numbers, strings or bigints. */
+export function toId(value: unknown): bigint | null {
+  if (typeof value === 'bigint' && value > 0n) return value;
+  if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0) return BigInt(value);
+  if (typeof value === 'string' && /^\d+$/.test(value) && value !== '0') return BigInt(value);
+  return null;
+}
+
+/** Odoo strings fields hold Python literals; JSON works when the stored value is JSON. */
+export function parseExpression(value: string | null): unknown {
+  if (value === null || value === '') return false;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+}
+
 /** A malformed or unsupported Odoo domain term: the caller turns this into an HTTP error. */
 export class UnsupportedDomainError extends Error {
   readonly code = 'unsupported_domain';

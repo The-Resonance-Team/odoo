@@ -1,96 +1,14 @@
 import { describe, expect, test } from 'bun:test';
-import type { PrismaService } from '@odoo/pkg-db';
 
-import { calendarDate, notificationStatus, toPortId } from '../../src/mail-read/mail-read.rows';
-import { MailReadService } from '../../src/mail-read/mail-read.service';
-
-/** One recorded Prisma call: the delegate operation and its arguments. */
-interface Call {
-  readonly operation: string;
-  readonly args: unknown;
-}
-
-type Answer = (args: unknown) => unknown;
-
-/**
- * Minimal Prisma client: each delegate operation answers through the given
- * function and records its arguments. An operation without an answer throws,
- * so a test proves exactly which queries a read performs.
- */
-function fakePrisma(answers: {
-  model?: Answer;
-  messages?: Answer;
-  messageCount?: Answer;
-  followers?: Answer;
-  activities?: Answer;
-}): { service: MailReadService; calls: Call[] } {
-  const calls: Call[] = [];
-  const answer =
-    (operation: string, fn: Answer | undefined) =>
-    async (args: unknown): Promise<unknown> => {
-      calls.push({ operation, args });
-      if (fn === undefined) throw new Error(operation + ' must not be called');
-      return fn(args);
-    };
-  const client = {
-    modelMetadata: { findUnique: answer('modelMetadata.findUnique', answers.model) },
-    mailMessage: {
-      findMany: answer('mailMessage.findMany', answers.messages),
-      count: answer('mailMessage.count', answers.messageCount),
-    },
-    mailFollower: { findMany: answer('mailFollower.findMany', answers.followers) },
-    mailActivity: { findMany: answer('mailActivity.findMany', answers.activities) },
-  };
-  return { service: new MailReadService({ client } as unknown as PrismaService), calls };
-}
-
-/** The registry always resolves in these tests unless a test says otherwise. */
-const registered: Answer = () => ({ id: 1n });
-const none: Answer = () => [];
-const zero: Answer = () => 0;
-
-const NOW = new Date('2026-01-04T16:00:00Z');
-
-function messageRow(overrides: Record<string, unknown> = {}) {
-  return {
-    id: 11n,
-    subject: null,
-    body: null,
-    date: null,
-    messageType: 'comment',
-    parentId: null,
-    messageId: null,
-    authorGuestId: null,
-    emailFrom: null,
-    isInternal: null,
-    author: null,
-    subtype: null,
-    attachments: [{ attachmentId: 3n }],
-    notifications: [
-      { resPartnerId: 7n, isRead: false, notificationStatus: 'ready' },
-      { resPartnerId: null, isRead: null, notificationStatus: 'not-a-status' },
-    ],
-    ...overrides,
-  };
-}
-
-function activityRow(overrides: Record<string, unknown> = {}) {
-  return {
-    id: 21n,
-    userId: null,
-    roleId: null,
-    summary: 'Stored summary',
-    note: null,
-    dateDeadline: new Date('2026-01-05T00:00:00Z'),
-    dateDone: null,
-    active: null,
-    automated: null,
-    resName: null,
-    userTz: null,
-    activityType: null,
-    ...overrides,
-  };
-}
+import {
+  NOW,
+  activityRow,
+  fakePrisma,
+  messageRow,
+  none,
+  registered,
+  zero,
+} from './mail-read.helpers';
 
 describe('MailReadService normalization', () => {
   test('an unregistered model is not found and no mail table is read', async () => {
@@ -247,78 +165,5 @@ describe('MailReadService normalization', () => {
       delayCount: 0,
       delayLabel: '0 days',
     });
-  });
-});
-
-describe('MailReadService queries', () => {
-  const read = () =>
-    fakePrisma({
-      model: registered,
-      messages: none,
-      messageCount: zero,
-      followers: none,
-      activities: none,
-    });
-
-  test('the record registry, mail tables and page bounds shape the queries', async () => {
-    const { service, calls } = read();
-    await service.getRecordMail({
-      resModel: 'res.partner',
-      resId: 42n,
-      messageLimit: 10,
-      messageOffset: 20,
-    });
-    const byOperation = Object.fromEntries(calls.map((call) => [call.operation, call.args]));
-    expect(byOperation['modelMetadata.findUnique']).toEqual({
-      where: { technicalName: 'res.partner' },
-      select: { id: true },
-    });
-    expect(byOperation['mailMessage.findMany']).toMatchObject({
-      where: { model: 'res.partner', resId: 42n },
-      orderBy: { id: 'desc' },
-      take: 10,
-      skip: 20,
-    });
-    expect(byOperation['mailMessage.count']).toEqual({
-      where: { model: 'res.partner', resId: 42n },
-    });
-    expect(byOperation['mailFollower.findMany']).toMatchObject({
-      where: { resModel: 'res.partner', resId: 42n },
-      orderBy: { id: 'asc' },
-    });
-    expect(byOperation['mailActivity.findMany']).toMatchObject({
-      // active_test: the rewrite stores the default as NULL.
-      where: { resModel: 'res.partner', resId: 42n, OR: [{ active: true }, { active: null }] },
-      orderBy: [{ dateDeadline: 'asc' }, { id: 'asc' }],
-    });
-  });
-
-  test('archived activities are requested without the active filter', async () => {
-    const { service, calls } = read();
-    await service.getRecordMail({
-      resModel: 'res.partner',
-      resId: 42n,
-      includeArchivedActivities: true,
-    });
-    expect(calls.find((call) => call.operation === 'mailActivity.findMany')?.args).toMatchObject({
-      where: { resModel: 'res.partner', resId: 42n },
-    });
-  });
-});
-
-describe('mail-read row helpers', () => {
-  test('a stored date column reads as its calendar day', () => {
-    expect(calendarDate(new Date('2026-01-05T00:00:00Z'))).toBe('2026-01-05');
-  });
-
-  test('only the known notification selection values are kept', () => {
-    expect(notificationStatus('exception')).toBe('exception');
-    expect(notificationStatus('sent')).toBe('sent');
-    expect(notificationStatus('not-a-status')).toBeNull();
-    expect(notificationStatus(null)).toBeNull();
-  });
-
-  test('bigint ids widen for the number-typed ports', () => {
-    expect(toPortId(7n)).toBe(7);
   });
 });

@@ -111,6 +111,7 @@ export default defineConfig({
       '/web/webclient': 'http://127.0.0.1:3000',
       '/web/action/load': 'http://127.0.0.1:3000',
       '/web/dataset/call_kw': 'http://127.0.0.1:3000',
+      '/web/session': 'http://127.0.0.1:3000',
     },
   },
 });

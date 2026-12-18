@@ -162,6 +162,11 @@ async function main(): Promise<void> {
   });
 
   // Admin user with the home action and the main company.
+  // The dev password is 'admin', a @nestjs/authentication scrypt hash (the
+  // package is an app dependency, so the seed cannot hash). A password
+  // changed later is kept: the seed only fills an empty one.
+  const ADMIN_PASSWORD_HASH =
+    '$scrypt$ln=17,r=8,p=1$6z2l6IdspfdYW2lGgbbOoA$OqqBAB6cvrM3cnx/0A4BbmeiaNJyprR4gU7cDnWuHRQ';
   let user = await prisma.user.findUnique({ where: { login: ADMIN_LOGIN } });
   if (user === null) {
     const partner = await prisma.partner.create({
@@ -170,6 +175,7 @@ async function main(): Promise<void> {
     user = await prisma.user.create({
       data: {
         login: ADMIN_LOGIN,
+        password: ADMIN_PASSWORD_HASH,
         partnerId: partner.id,
         defaultCompanyId: company.id,
         actionId: action.id,
@@ -179,7 +185,11 @@ async function main(): Promise<void> {
   } else {
     user = await prisma.user.update({
       where: { id: user.id },
-      data: { defaultCompanyId: company.id, actionId: action.id },
+      data: {
+        defaultCompanyId: company.id,
+        actionId: action.id,
+        ...(user.password ? {} : { password: ADMIN_PASSWORD_HASH }),
+      },
     });
   }
   await prisma.userCompany.upsert({

@@ -10,6 +10,7 @@ const LEGACY_UPGRADE_TIER_0_TO_9 = [
   '20261129060000_res_partner_identity',
   '20261217122408_web_client_data',
   '20261218000000_web_session_password',
+  '20261218120000_session_store_credentials',
   't00_base__kernel_registry_support',
   't00_base__pg_trgm',
   't00_base__z_secret_ciphertext',

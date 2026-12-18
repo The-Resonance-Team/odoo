@@ -9,6 +9,7 @@
 // user, and Odoo's login page is server-rendered, which this SPA is not.
 import { installHttpBridge } from './core/network/http-bridge';
 import { installRpcBridge } from './core/network/rpc-bridge';
+import { sessionLanguage } from './core/session-locale';
 import { loadSession } from './session-bootstrap';
 
 await loadSession();
@@ -37,8 +38,10 @@ async function boot() {
   odoo.loadMenusPromise = rpc('/web/webclient/load_menus', {});
 
   // The API's translations response has the same (empty) hash as the request,
-  // so LocalizationPlugin skips applying its lang_parameters; apply them here.
-  const translations = await rpc('/web/webclient/translations', {});
+  // so LocalizationPlugin skips applying its lang_parameters; apply them here,
+  // for the session's language (the API reads res.lang by its lang param).
+  const lang = sessionLanguage(session);
+  const translations = await rpc('/web/webclient/translations', { lang });
   const { localization } = await import('@web/core/l10n/localization');
   const { strftimeToLuxonFormat } = await import('@web/core/l10n/dates');
   const params = translations.lang_parameters;
@@ -51,11 +54,11 @@ async function boot() {
     decimalPoint: params.decimal_point,
     direction: params.direction,
     grouping: [3, 0],
-    multiLang: false,
+    multiLang: Boolean(translations.multi_lang),
     thousandsSep: params.thousands_sep,
     weekStart: params.week_start,
-    code: 'en_US',
-    locale: 'en_US',
+    code: lang,
+    locale: lang,
   });
 
   // The API's first app opens Odoo's "home" client action, which waits on

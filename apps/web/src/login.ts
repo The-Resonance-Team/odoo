@@ -33,8 +33,20 @@ const STYLE = `
     color: #58151c; }
 `;
 
-function sameOriginPath(value: string | null | undefined): string | null {
-  return value && value.startsWith('/') && !value.startsWith('//') ? value : null;
+/**
+ * A same-origin path, or null. Parsed as a URL because browsers normalize
+ * more than a leading // to another origin: /\evil.example (a backslash) is
+ * https://evil.example/. The origin is this page's.
+ */
+export function sameOriginPath(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const origin = globalThis.location?.origin ?? 'http://same-origin.invalid';
+  try {
+    const url = new URL(value, origin);
+    return url.origin === origin ? url.pathname + url.search + url.hash : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Replaces the page with the login form; a successful login reloads into the webclient. */
@@ -87,7 +99,9 @@ export function renderLogin(options: LoginOptions = {}): void {
       error.textContent =
         cause instanceof ApiError && cause.status === 401
           ? 'Wrong login/password'
-          : 'Could not reach the server';
+          : cause instanceof ApiError && cause.status === 429
+            ? 'Too many attempts, please try again later'
+            : 'Could not reach the server';
       error.hidden = false;
     }
   });

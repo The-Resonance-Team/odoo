@@ -36,7 +36,12 @@ export const routes: readonly ApiRoute[] = [
   {
     match: { url: '/web/webclient/translations' },
     http: true,
-    request: () => ({ path: '/web/webclient/translations' }),
+    // The copied client fetches ?hash=&lang=; the API uses lang for the
+    // language parameters (it has no translated term catalog yet).
+    request: (call) => ({
+      path: '/web/webclient/translations',
+      query: typeof call.params.lang === 'string' ? { lang: call.params.lang } : undefined,
+    }),
   },
   {
     match: { url: '/web/webclient/load_menus' },

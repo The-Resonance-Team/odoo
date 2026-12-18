@@ -77,13 +77,22 @@ export async function userCompaniesOf(
 export async function currenciesOf(prisma: PrismaService): Promise<Record<string, CurrencyInfo>> {
   const rows = await prisma.client.currency.findMany({
     where: { active: true },
-    select: { id: true, code: true, symbol: true, position: true, decimalPlaces: true },
+    // Odoo's res.currency.name is a translated field; this schema stores it
+    // as Currency.fullName (the code is the fallback when it is empty).
+    select: {
+      id: true,
+      code: true,
+      fullName: true,
+      symbol: true,
+      position: true,
+      decimalPlaces: true,
+    },
   });
   return Object.fromEntries(
     rows.map((row) => [
       String(row.id),
       {
-        name: row.code,
+        name: row.fullName ?? row.code,
         symbol: row.symbol,
         position: row.position,
         digits: [69, row.decimalPlaces ?? 2] as const,

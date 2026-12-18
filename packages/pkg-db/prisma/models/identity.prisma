@@ -1,9 +1,6 @@
 model User {
   id               BigInt     @id @default(autoincrement())
   login            String     @unique
-  // @nestjs/authentication scrypt hash (a one-way hash, not ADR 0009 ciphertext).
-  // Imported Odoo passwords are not copied: users get a password reset instead.
-  password         String?
   active           Boolean?   @default(true)
   partnerId        BigInt     @map("partner_id")
   partner          Partner    @relation("UserPartner", fields: [partnerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
@@ -175,6 +172,11 @@ model User {
   stockPickingL10nArStocks StockPickingL10nArStock[]
 
   l10nEgEdiThumbDrives L10nEgEdiThumbDrive[]
+
+  // @nestjs/authentication state, rewrite-only tables (no Odoo counterpart):
+  // the password hash and the server-side sessions.
+  credential   UserCredential?
+  authSessions AuthSession[]
 
   @@index([partnerId])
   @@index([defaultCompanyId])

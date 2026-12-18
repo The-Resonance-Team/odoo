@@ -19,8 +19,15 @@ const baseClient = {
   role: aggregate,
   currency: {
     findMany: async () => [
-      { id: 1n, code: 'USD', symbol: '$', position: 'before', decimalPlaces: 2 },
-      { id: 2n, code: 'EUR', symbol: '€', position: 'after', decimalPlaces: 2 },
+      {
+        id: 1n,
+        code: 'USD',
+        fullName: 'US Dollar',
+        symbol: '$',
+        position: 'before',
+        decimalPlaces: 2,
+      },
+      { id: 2n, code: 'EUR', fullName: null, symbol: '€', position: 'after', decimalPlaces: 2 },
     ],
   },
   configurationParameter: { findMany: async () => [] },
@@ -33,6 +40,7 @@ const user: SessionUser = {
   name: 'Ada',
   partnerId: 3n,
   defaultCompanyId: 5n,
+  credentialVersion: 1,
 };
 
 /** The rows of an internal admin: base groups 10 (user) <- 11 (admin) <- 12 (system). */
@@ -127,11 +135,13 @@ describe('buildSessionInfo', () => {
       user_settings: {},
     });
     expect(info.currencies['1']).toEqual({
-      name: 'USD',
+      name: 'US Dollar',
       symbol: '$',
       position: 'before',
       digits: [69, 2],
     });
+    // No full name in the database: Odoo's name falls back to the code.
+    expect(info.currencies['2']?.name).toBe('EUR');
     expect(info.view_info.list?.icon).toBe('reorder');
     expect(info.user_companies).toBeUndefined();
     expect(info.registry_hash).toHaveLength(16);

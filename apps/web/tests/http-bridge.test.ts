@@ -43,7 +43,7 @@ describe('installHttpBridge', () => {
     }
   });
 
-  test('the translations fetch is routed with its query string dropped', async () => {
+  test('the translations fetch keeps its lang query param', async () => {
     const urls: string[] = [];
     const fetchImpl = (async (url: string) => {
       urls.push(url);
@@ -51,8 +51,8 @@ describe('installHttpBridge', () => {
     }) as unknown as FetchLike;
     const { restore, target } = bridge(fetchImpl);
     try {
-      const response = await target.fetch('/web/webclient/translations?hash=&lang=en_US');
-      expect(urls).toEqual(['http://api.test/web/webclient/translations']);
+      const response = await target.fetch('/web/webclient/translations?hash=&lang=vi_VN');
+      expect(urls).toEqual(['http://api.test/web/webclient/translations?lang=vi_VN']);
       expect(await response.json()).toEqual({ hash: '', modules: {} });
     } finally {
       restore();

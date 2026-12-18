@@ -35,4 +35,10 @@ describe('routes', () => {
     expect(calls[0]?.url).toBe('http://api.test/session');
     expect(calls[0]?.init?.method).toBe('GET');
   });
+
+  test('the translations call forwards lang to the API', async () => {
+    const { calls, client } = recordingClient();
+    await client.rpc('/web/webclient/translations', { hash: '', lang: 'vi_VN' });
+    expect(calls[0]?.url).toBe('http://api.test/web/webclient/translations?lang=vi_VN');
+  });
 });

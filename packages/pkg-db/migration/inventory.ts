@@ -14,7 +14,7 @@ const DEFAULT_MIGRATIONS_DIR = new URL('../prisma/migrations/', import.meta.url)
 const LEGACY_COUNT = 39;
 const LEGACY_CHECKSUM = 'd97b20c27f8db303fa1e8a339259f261fe264fb630f6dd87b3047dd4562c5dbe';
 const HISTORY_COUNT = 505;
-const HISTORY_CHECKSUM = 'eda19107366ca7c1d485abfa80f634afe0faa36daf41dbcefb986e8af80676e3';
+const HISTORY_CHECKSUM = 'db1122d96ef545d1df4ff1c7f0aa89a97e03fbed95f19d2009ec01d0b79c02ca';
 
 function verifyHistory(root: string, count: number, expected: string): void {
   const digest = createHash('sha256');

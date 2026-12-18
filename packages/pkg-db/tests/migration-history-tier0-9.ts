@@ -44,6 +44,7 @@ export const MIGRATIONS_TIER_0_TO_9 = [
   '20261129040000_wide_migration_keys',
   '20261129050000_res_currency_identity',
   '20261129060000_res_partner_identity',
+  '20261217122408_web_client_data',
   't00_base__kernel_registry_support',
   't00_base__pg_trgm',
   't00_base__z_secret_ciphertext',

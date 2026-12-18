@@ -204,6 +204,8 @@ model CurrencyRate {
 
   @@unique([currencyId, companyId, effectiveDate], map: "CurrencyRate_scope_date_key")
   @@index([companyId])
+  // res.currency.read/inverse_rate resolves the latest rate per currency.
+  @@index([currencyId, effectiveDate])
 }
 
 model Language {

@@ -28,11 +28,46 @@ The vendored Odoo tree is excluded from the repo formatter and linter
 
 `src/core/network/api-client.ts` replaces Odoo's JSON-RPC transport. It
 parses the web client's `rpc(url, params)` calls (`/web/dataset/call_kw/...`
-and friends) into a normalized `RpcCall` and dispatches them through a route
-registry to the rewrite's REST API (`apps/api`). Unmapped model calls fall
-back to the legacy JSON-RPC route until every model operation has a route;
-`UnmappedRpcError` is raised when no fallback is installed. Each new API
-endpoint is wired by adding one route.
+and friends) into a normalized `RpcCall` and dispatches them through the
+route registry (`src/core/network/routes.ts`) to the rewrite's REST API
+(`apps/api`). `UnmappedRpcError` is raised when no fallback is installed.
+
+### Routed calls
+
+Every call the client makes at boot and on the home menu goes to the API:
+
+| Client call | Route |
+| --- | --- |
+| `/web/session/get_session_info` | `GET /session` |
+| `/web/session/authenticate` | `POST /web/session/authenticate` |
+| `/web/session/logout` (fetch) | `POST /web/session/logout` |
+| `/web/webclient/translations` (fetch) | `GET /web/webclient/translations` |
+| `/web/webclient/load_menus` | `POST /web/webclient/load_menus` |
+| `/web/action/load` | `POST /web/action/load` |
+| `res.users.has_group` | `POST /web/dataset/call_kw` |
+| `res.lang.get_installed` | `POST /web/dataset/call_kw` |
+| `res.currency.get_all_currencies` | `POST /web/dataset/call_kw` |
+| `read`/`search_read`/`search_count`/`fields_get`/`name_search`/`get_views` on the API's allow-listed models | `POST /web/dataset/call_kw` |
+
+The allow-list is mirrored in `routes.ts` (`ROUTED_MODELS`, `ROUTED_METHODS`)
+and enforced by the API (`apps/api/src/web/web.models.ts`).
+
+### Calls still on the legacy JSON-RPC fallback
+
+`entry.js` installs the bridge with `fallback: true`, so anything without a
+route keeps using Odoo's JSON-RPC transport:
+
+- writes on any model (`create`, `write`, `unlink`, `web_save`, ...): the API
+  model surface is read-only;
+- models outside the allow-list: `res.partner`, `ir.http`
+  (`lazy_session_info`), `ir.attachment`, `ir.model`, `ir.filters`,
+  `mail.*`, `res.users.settings.*`, `product.*`, and every other model;
+- model methods the dispatcher does not serve, such as
+  `res.users.action_get`, `web_search_read`, `web_read_group` and
+  `formatted_read_group`;
+- controller paths, such as `/web/action/run`,
+  `/web/action/load_breadcrumbs`, `/web/dataset/call_button/...`,
+  `/web/breadcrumb/...`, `/web/static/...` and `/web/image/...`.
 ## Boot compatibility with the rewrite API
 
 The copied client expects Odoo's HTTP bootstrap endpoints, which the rewrite
@@ -65,9 +100,9 @@ the same minified name (Vite splits the boot's dynamic imports by default).
 - [x] The full module and template list in Odoo's asset order
       (`build/generate-assets.ts` -> `src/generated/`).
 - [x] The SCSS bundle in Odoo's order, compiled as one stylesheet.
-- [ ] Wire `rpc.js` to `ApiClient` and add the session endpoint.
-- [ ] Populate the route registry as `apps/api` exposes model operations.
-- [ ] Replace the dev session stub with the API session.
+- [x] Wire `rpc.js` to `ApiClient` and add the session endpoint.
+- [x] Populate the route registry for the boot and home-menu calls.
+- [ ] Extend the route registry to the remaining model operations.
 
 ## Deviations from the verbatim copy
 

@@ -1,0 +1,200 @@
+import { BadRequestException, NotFoundException } from '@nestjs/common';
+import type { PrismaService } from '@odoo/pkg-db';
+
+import { hasGroup } from './web.groups';
+import { fieldsGet, projectFields, validateFields } from './web.fields';
+import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
+import { allCurrencies, installedLanguages } from './web.methods';
+import { exposedModelNames, modelDescriptor } from './web.models';
+import { orderRecords, paginate } from './web.records';
+import { getViews } from './web.views';
+
+import type { ModelDescriptor } from './web.models';
+import type { CallKwBody, OrmRecord } from './web.types';
+
+/** The read methods the generic surface serves on every allow-listed model. */
+const READ_METHODS: readonly string[] = [
+  'read',
+  'search_read',
+  'search_count',
+  'fields_get',
+  'name_search',
+  'get_views',
+];
+
+/** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
+const WRITE_METHODS = new Set([
+  'create',
+  'write',
+  'unlink',
+  'web_unlink',
+  'web_save',
+  'web_save_offline',
+  'web_save_multi',
+  'action_archive',
+  'action_unarchive',
+  'copy',
+  'name_create',
+  'toggle_active',
+  'web_resequence',
+]);
+
+/** The domain argument: args[0] for search-like calls, kwargs.domain for orm_plugin. */
+function domainOf(args: readonly unknown[], kwargs: Readonly<Record<string, unknown>>): unknown {
+  const value = args[0] ?? kwargs.domain;
+  if (value !== undefined && value !== null && value !== false && !Array.isArray(value)) {
+    throw new BadRequestException('domain must be a list');
+  }
+  return value;
+}
+
+async function matchingRecords(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  domain: unknown,
+): Promise<OrmRecord[]> {
+  // Evaluate the domain once even without records, so an unsupported
+  // operator is a 400 instead of a silently empty result.
+  matchesDomain({}, domain);
+  const records = [...(await descriptor.load(prisma)).values()];
+  return records.filter((record) => matchesDomain(record, domain));
+}
+
+async function readRecords(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  idsValue: unknown,
+  fieldsValue: unknown,
+): Promise<OrmRecord[]> {
+  const ids = toIdList(idsValue);
+  validateFields(fieldsValue, descriptor.fields, descriptor.model);
+  if (ids.length === 0) return [];
+  const records = await descriptor.load(prisma, ids);
+  return ids.flatMap((id) => {
+    const record = records.get(id);
+    if (record === undefined) return [];
+    return [projectFields(record, fieldsValue, descriptor.fields, descriptor.model)];
+  });
+}
+
+async function searchRead(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  args: readonly unknown[],
+  kwargs: Readonly<Record<string, unknown>>,
+): Promise<OrmRecord[]> {
+  const fieldsValue = args[1] ?? kwargs.fields;
+  validateFields(fieldsValue, descriptor.fields, descriptor.model);
+  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs));
+  const ordered = orderRecords(records, args[4] ?? kwargs.order ?? descriptor.order);
+  const page = paginate(ordered, args[3] ?? kwargs.limit, args[2] ?? kwargs.offset);
+  return page.map((record) =>
+    projectFields(record, fieldsValue, descriptor.fields, descriptor.model),
+  );
+}
+
+async function searchCount(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  args: readonly unknown[],
+  kwargs: Readonly<Record<string, unknown>>,
+): Promise<number> {
+  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs));
+  const limit = args[1] ?? kwargs.limit;
+  return typeof limit === 'number' && limit > 0 ? Math.min(records.length, limit) : records.length;
+}
+
+async function nameSearch(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  args: readonly unknown[],
+  kwargs: Readonly<Record<string, unknown>>,
+): Promise<(number | string)[][]> {
+  const nameValue = args[0] ?? kwargs.name;
+  const name = typeof nameValue === 'string' ? nameValue : '';
+  const operatorValue = args[2] ?? kwargs.operator;
+  const operator = typeof operatorValue === 'string' ? operatorValue : 'ilike';
+  const limitValue = args[3] ?? kwargs.limit;
+  const limit = typeof limitValue === 'number' ? limitValue : 100;
+  const records = await matchingRecords(prisma, descriptor, args[1] ?? kwargs.args);
+  const matched =
+    name === ''
+      ? records
+      : records.filter((record) =>
+          matchesDomain({ name: record.name }, [['name', operator, name]]),
+        );
+  const page =
+    limit > 0
+      ? orderRecords(matched, 'name, id').slice(0, limit)
+      : orderRecords(matched, 'name, id');
+  return page.map((record) => [
+    Number(record.id),
+    typeof record.name === 'string' ? record.name : String(record.name ?? ''),
+  ]);
+}
+
+/**
+ * /web/dataset/call_kw for the allow-listed models: five generic read methods
+ * plus get_views and the model-specific reads the webclient makes at boot.
+ * Unknown models, write methods and unknown methods are 4xx, never a silent
+ * empty result.
+ */
+export async function callModel(
+  prisma: PrismaService,
+  call: CallKwBody,
+  sessionUserId?: bigint,
+): Promise<unknown> {
+  const model = typeof call.model === 'string' ? call.model : '';
+  const method = typeof call.method === 'string' ? call.method : '';
+  const descriptor = modelDescriptor(model);
+  if (descriptor === undefined) {
+    throw new NotFoundException(
+      `Model ${model || '(none)'} is not exposed by the rewrite API; exposed models: ${exposedModelNames().join(', ')}`,
+    );
+  }
+  if (WRITE_METHODS.has(method)) {
+    throw new BadRequestException(
+      `${model}.${method} writes data; the rewrite model API is read-only`,
+    );
+  }
+  const args = Array.isArray(call.args) ? call.args : [];
+  const kwargs = call.kwargs ?? {};
+  try {
+    if (model === 'res.users' && method === 'has_group') {
+      // Odoo rejects reading another user's groups: the session user wins.
+      return await hasGroup(prisma, sessionUserId ?? args[0], args[1]);
+    }
+    if (model === 'res.currency' && method === 'get_all_currencies') {
+      return await allCurrencies(prisma);
+    }
+    if (model === 'res.lang' && method === 'get_installed') {
+      return await installedLanguages(prisma);
+    }
+    switch (method) {
+      case 'fields_get':
+        return fieldsGet(
+          descriptor.fields,
+          args[0] ?? kwargs.allfields,
+          args[1] ?? kwargs.attributes,
+        );
+      case 'read':
+        return await readRecords(prisma, descriptor, args[0], args[1] ?? kwargs.fields);
+      case 'search_read':
+        return await searchRead(prisma, descriptor, args, kwargs);
+      case 'search_count':
+        return await searchCount(prisma, descriptor, args, kwargs);
+      case 'name_search':
+        return await nameSearch(prisma, descriptor, args, kwargs);
+      case 'get_views':
+        return await getViews(prisma, descriptor, args, kwargs);
+      default:
+        throw new BadRequestException(
+          `${model}.${method} is not served by the rewrite model API; read methods: ${READ_METHODS.join(', ')}`,
+        );
+    }
+  } catch (error) {
+    // An unsupported domain or field is the client's mistake, not a server error.
+    if (error instanceof UnsupportedDomainError) throw new BadRequestException(error.message);
+    throw error;
+  }
+}

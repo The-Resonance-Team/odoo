@@ -16,6 +16,8 @@ export interface SessionUser {
   readonly name: string;
   readonly partnerId: bigint;
   readonly defaultCompanyId: bigint;
+  /** UserCredential.version: the session is only valid while it matches. */
+  readonly credentialVersion: number;
 }
 
 /** One company entry of Odoo's `user_companies.allowed_companies`. */

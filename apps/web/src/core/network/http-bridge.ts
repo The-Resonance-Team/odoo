@@ -7,7 +7,7 @@
 import { ApiClient, parseRpcCall } from './api-client';
 import { routes } from './routes';
 
-import type { ApiRoute } from './api-client';
+import type { ApiRoute, RpcCall } from './api-client';
 
 export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
@@ -21,9 +21,14 @@ export interface HttpBridgeOptions {
 
 const httpRoutes = (): ApiRoute[] => routes.filter((route) => route.http === true);
 
-function pathOf(input: RequestInfo | URL, base: string): string {
+/**
+ * The Odoo call of a fetch input: its path plus its search params, which are
+ * Odoo parameters (translations carries ?lang=), never part of the route.
+ */
+function callOf(input: RequestInfo | URL, base: string): RpcCall {
   const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-  return new URL(raw, base).pathname;
+  const url = new URL(raw, base);
+  return parseRpcCall(url.pathname, Object.fromEntries(url.searchParams));
 }
 
 /**
@@ -40,9 +45,10 @@ export function installHttpBridge(options: HttpBridgeOptions = {}): () => void {
     options.client ??
     new ApiClient({ routes: httpRoutes(), fetch: original as unknown as typeof fetch });
   target.fetch = async (input, init) => {
-    const path = pathOf(input, base);
-    if (client.routeFor(parseRpcCall(path)) === undefined) return original(input, init);
-    const payload = await client.rpc<{ redirect?: string } | null>(path, {});
+    const call = callOf(input, base);
+    const route = client.routeFor(call);
+    if (route === undefined) return original(input, init);
+    const payload = await client.send<{ redirect?: string } | null>(route.request(call));
     const response = new Response(JSON.stringify(payload ?? null), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
@@ -50,7 +56,7 @@ export function installHttpBridge(options: HttpBridgeOptions = {}): () => void {
     // http_service's 'url' read method returns response.url (Odoo's post
     // answers a redirect); give it the navigation target as data.
     Object.defineProperty(response, 'url', {
-      value: typeof payload?.redirect === 'string' ? payload.redirect : path,
+      value: typeof payload?.redirect === 'string' ? payload.redirect : call.url,
     });
     return response;
   };

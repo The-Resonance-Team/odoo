@@ -1,0 +1,31 @@
+// Rewrite-only authentication state. Odoo keeps passwords on res_users and
+// sessions in files served by the session store; the rewrite splits the
+// password off the shared User row and persists sessions in PostgreSQL.
+
+/// The @nestjs/authentication password (scrypt) of a user, in its own table so
+/// a user.findMany() or a serialization of a user can never return the hash.
+/// Only the authenticate route reads it. `version` is bound into each session:
+/// bump it whenever the password changes to end that user's older sessions.
+model UserCredential {
+  userId    BigInt   @id @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  password  String
+  version   Int      @default(1)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+}
+
+/// One server-side session of @nestjs/authentication: the SHA-256 of the cookie
+/// token, never the token. Shared by every API instance through PostgreSQL.
+model AuthSession {
+  id           String    @id
+  userId       BigInt    @map("user_id")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt    DateTime  @map("created_at") @db.Timestamptz(6)
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz(6)
+  lastActiveAt DateTime  @map("last_active_at") @db.Timestamptz(6)
+  mfa          String?
+  metadata     Json?
+
+  @@index([userId])
+  @@index([expiresAt])
+}

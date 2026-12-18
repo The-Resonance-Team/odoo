@@ -19,6 +19,7 @@ export async function readSessionUser(
       partnerId: true,
       defaultCompanyId: true,
       partner: { select: { name: true } },
+      credential: { select: { version: true } },
     },
   });
   if (user === null || user.active === false) return null;
@@ -28,6 +29,7 @@ export async function readSessionUser(
     name: user.partner.name ?? user.login,
     partnerId: user.partnerId,
     defaultCompanyId: user.defaultCompanyId,
+    credentialVersion: user.credential?.version ?? 0,
   };
 }
 
@@ -53,6 +55,10 @@ export class SessionAuth extends SessionCookieProvider<SessionUser> {
     } catch {
       return null;
     }
-    return readSessionUser(this.prisma, id);
+    const user = await readSessionUser(this.prisma, id);
+    if (user === null) return null;
+    // The session is bound to the credential state it signed in with: a
+    // password change bumps UserCredential.version and ends older sessions.
+    return session.metadata?.credentialVersion === user.credentialVersion ? user : null;
   }
 }

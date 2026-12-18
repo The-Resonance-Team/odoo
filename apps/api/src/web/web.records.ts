@@ -1,5 +1,3 @@
-import { NotFoundException } from '@nestjs/common';
-
 /** Record helpers shared by the web readers: projection, ordering and paging. */
 
 import type { OrmRecord } from './web.types';
@@ -53,21 +51,4 @@ export function paginate(
   const start = typeof offset === 'number' && offset >= 0 ? offset : 0;
   const take = typeof limit === 'number' && limit > 0 ? limit : undefined;
   return take === undefined ? records.slice(start) : records.slice(start, start + take);
-}
-
-/** Project one record on the requested fields, failing loudly on unexposed ones. */
-export function project(
-  record: OrmRecord,
-  fields: readonly string[] | undefined,
-  model: string,
-): OrmRecord {
-  if (fields === undefined) return record;
-  const result: OrmRecord = { id: record.id };
-  for (const field of fields) {
-    if (!(field in record)) {
-      throw new NotFoundException(`${model}.${field} is not exposed by the rewrite API yet`);
-    }
-    result[field] = record[field];
-  }
-  return result;
 }

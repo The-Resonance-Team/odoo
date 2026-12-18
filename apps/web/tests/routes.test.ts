@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ApiClient } from '../src/core/network/api-client';
-import { routes } from '../src/core/network/routes';
+import { ApiClient, parseRpcCall, type RpcCall } from '../src/core/network/api-client';
+import { ROUTED_METHODS, ROUTED_MODELS, routes } from '../src/core/network/routes';
 
 function recordingClient() {
   const calls: { url: string; init?: RequestInit }[] = [];
@@ -11,6 +11,14 @@ function recordingClient() {
   }) as unknown as typeof fetch;
   return { calls, client: new ApiClient({ baseUrl: 'http://api.test', fetch: fetchImpl, routes }) };
 }
+
+const callKwCall = (model: string, method: string): RpcCall =>
+  parseRpcCall(`/web/dataset/call_kw/${model}/${method}`, {
+    model,
+    method,
+    args: [],
+    kwargs: {},
+  });
 
 describe('routes', () => {
   test("the authenticate call posts Odoo's db/login/password body", async () => {
@@ -40,5 +48,66 @@ describe('routes', () => {
     const { calls, client } = recordingClient();
     await client.rpc('/web/webclient/translations', { hash: '', lang: 'vi_VN' });
     expect(calls[0]?.url).toBe('http://api.test/web/webclient/translations?lang=vi_VN');
+  });
+
+  test('the menu and action bootstrap calls keep their routes', () => {
+    const { client } = recordingClient();
+    expect(client.routeFor(parseRpcCall('/web/webclient/load_menus', {}))).toBeDefined();
+    expect(client.routeFor(parseRpcCall('/web/action/load', { action_id: 1 }))).toBeDefined();
+    expect(client.routeFor(parseRpcCall('/web/webclient/translations', {}))).toBeDefined();
+  });
+
+  test('a generic model read goes to call_kw with the parsed body', async () => {
+    const { calls, client } = recordingClient();
+    await client.rpc('/web/dataset/call_kw/res.company/get_views', {
+      model: 'res.company',
+      method: 'get_views',
+      args: [],
+      kwargs: { views: [[false, 'form']] },
+    });
+    expect(calls[0]?.url).toBe('http://api.test/web/dataset/call_kw');
+    expect(calls[0]?.init?.method).toBe('POST');
+    expect(JSON.parse(String(calls[0]?.init?.body))).toEqual({
+      model: 'res.company',
+      method: 'get_views',
+      args: [],
+      kwargs: { views: [[false, 'form']] },
+    });
+  });
+
+  test('the model-specific boot reads are routed too', () => {
+    const { client } = recordingClient();
+    expect(client.routeFor(callKwCall('res.users', 'has_group'))).toBeDefined();
+    expect(client.routeFor(callKwCall('res.lang', 'get_installed'))).toBeDefined();
+    expect(client.routeFor(callKwCall('res.currency', 'get_all_currencies'))).toBeDefined();
+  });
+
+  test('every allow-listed model has a route for every generic read method', () => {
+    const { client } = recordingClient();
+    for (const model of ROUTED_MODELS) {
+      for (const method of ROUTED_METHODS) {
+        expect(client.routeFor(callKwCall(model, method))).toBeDefined();
+      }
+    }
+  });
+
+  test('a write method has no route, so it stays on the legacy transport', () => {
+    const { client } = recordingClient();
+    for (const method of ['create', 'write', 'unlink', 'web_save']) {
+      expect(client.routeFor(callKwCall('res.company', method))).toBeUndefined();
+    }
+  });
+
+  test('a model outside the allow-list has no route', () => {
+    const { client } = recordingClient();
+    expect(client.routeFor(callKwCall('res.partner', 'read'))).toBeUndefined();
+  });
+
+  test('an unlisted controller path has no route', () => {
+    const { client } = recordingClient();
+    expect(client.routeFor(parseRpcCall('/web/action/run', { action_id: 1 }))).toBeUndefined();
+    expect(
+      client.routeFor(parseRpcCall('/web/dataset/call_button/res.partner/action_save', {})),
+    ).toBeUndefined();
   });
 });

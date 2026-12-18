@@ -125,15 +125,16 @@ portal and ORM/DML are out of scope per the ticket.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-project/tests/` (113 tests across 10 files):
-the listed pure cases of task counting (including archived and template
-tasks), open/closed split, favorite search/flag/set/toggle, milestone
-deadline flags, next-milestone selection and progress, company propagation,
-allowed team members, working-time and currency fallback, company/stage
-consistency checks, onchange decisions, last-update status/color, task
-completion, update counts, ratings, collaborator counts, access instruction
-messages, feature groups, date-pair normalization, task-copy defaults, stage
-selection/archive/unarchive decisions, and tag ordering/completion/name reuse.
+**Verified** by the project-master tests in `packages/addon-project/tests/`
+(the package suite also covers later project waves): the listed pure cases
+of task counting (including archived and template tasks), open/closed split,
+favorite search/flag/set/toggle, milestone deadline flags, next-milestone
+selection and progress, company propagation, allowed team members,
+working-time and currency fallback, company/stage consistency checks,
+onchange decisions, last-update status/color, task completion, update counts,
+ratings, collaborator counts, access instruction messages, feature groups,
+date-pair normalization, task-copy defaults, stage selection/archive/unarchive
+decisions, and tag ordering/completion/name reuse.
 Expected values are transcribed from the Odoo source; the Odoo test cases
 cited in the tests are `test_project_subtasks.py:224-252`,
 `test_task_templates.py:245-250`, `test_project_base.py:28,207-260`,

@@ -5,7 +5,8 @@ Pure `mail.template` defaults, checks and value assembly live in
 functions take plain values: no ORM, no recordset, no database, no translation
 and no mail sending. Odoo references are to the pinned `odoo-old` 20.0
 checkout at commit `67611077d3ee` (`addons/mail/models/mail_template.py`,
-`mail_render_mixin.py` and `odoo/tools/rendering_tools.py`).
+`mail_render_mixin.py`, `odoo/tools/rendering_tools.py` and
+`odoo/tools/urls.py`).
 
 "Verified against source" means the listed unit tests assert the behavior
 derived from the cited source; it is not a differential claim against a running
@@ -21,6 +22,7 @@ Odoo.
 | Render request checks | `_render_template` (mail_render_mixin.py:691-753), checks (:726-738), `_render_template_get_valid_options` (:687-689) | `validateTemplateRender` | **Ported**: the engine must be inline_template, qweb or qweb_view, and option keys must be post_process or preserve_comments, with the source's messages. Evidence: `tests/mail-template-values.test.ts`, 3 tests. Gap: the source's list-of-ids check is the TypeScript parameter type. |
 | Language grouping | `_render_lang` (:755-779), `_classify_per_lang` (:781-804) | `classifyTemplatePerLang` | **Ported** for the grouping given each record's language: a preview lang takes every id, otherwise ids are grouped in input order. Evidence: `tests/mail-template-values.test.ts`, 3 tests. Gaps: resolving a record's partner language is the caller; Odoo keeps False and '' as distinct group keys, the port groups both under ''. |
 | Template field defaults | field declarations (mail_template.py:41, :55-60, :69-72, :86-91, :97-100), `default_get` (:25-29) | `computeMailTemplateDefaults`, `applyDefaultGet` | **Ported**: active, use_default_to and auto_delete default true, the layout force flags false, body_html renders with qweb and post_process; a truthy `model` is popped and resolved to `model_id` (null when unknown). Evidence: `tests/mail-template.test.ts`, 4 tests. Gaps: other defaults are empty and not modeled; compute fields stay ORM computes. |
+| Model default onchange | `_onchange_model` (:194-202) | `applyModelDefaults` in `lib/mail-template.ts` | **Ported** given the model's `_mail_template_default_values`: every default overrides the template value, and a default for a field the template does not define raises KeyError (an `Error` here). Evidence: `tests/mail-template.test.ts`, 3 tests. Gaps: the onchange trigger and the field setters are ORM; the template's field names are caller data. |
 | Has dynamic reports | `_compute_has_dynamic_reports` (:114-123) | `computeHasDynamicReports` | **Ported** given the model report counts: a model with at least one report row has dynamic reports. Evidence: `tests/mail-template.test.ts`, 2 tests. Gap: the read_group. |
 | Template category compute | `_compute_template_category` (:147-169) | `computeTemplateCategory` | **Ported** given each template's active flag, description and external ids: inactive is hidden; active with a non-export xml id is base with a description and hidden without; no xml id is custom. Evidence: `tests/mail-template.test.ts`, 1 test using the `TestSearchTemplateCategory` setup. Gap: the `_get_external_ids` lookup. |
 | Template category search | `_search_template_category` (:171-192) | `searchTemplateCategoryDomain` | **Ported** for the `in` operator as Odoo's prefix-notation domain: hidden OR base OR custom in that fixed order, and Domain.FALSE `[(0, '=', 1)]` when nothing is selected. Evidence: `tests/mail-template.test.ts`, 6 tests. Gaps: the ir.model.data subselect is a caller-supplied id list; other operators return null (NotImplemented) because the ORM's `=`, `!=` and `not in` rewriting is not modeled. |
@@ -30,6 +32,7 @@ Odoo.
 | Partner id conversion | `_generate_template_recipients` (:514-529) | `collectTemplatePartnerIds`, `convertTemplatePartnerFields` | **Ported** given existing partner ids: `partner_to`/`partner_cc` are parsed, intersected with existing partners and appended to `partner_ids`/`partner_cc_ids`. Evidence: `tests/mail-template-values.test.ts`, 4 tests. Gaps: the partner existence lookup (ORM); Odoo extends a set in arbitrary order, the port sorts; default/suggested recipients and partner find-or-create (:411-513) are ORM. |
 | Static values | `_generate_template_static_values` (:555-586) | `generateTemplateStaticValues` | **Ported**: requested auto_delete, email_layout_xmlid, mail_server_id, model and res_id per record id (`res_id or False`, null for a falsy id); existing results are copied, not mutated. Evidence: `tests/mail-template-values.test.ts`, 4 tests. Gap: `mail_server_id.id` is caller data. |
 | Render plan | `_generate_template` (:588-676) | `planTemplateRender` | **Ported** for the dispatch: generic fields, recipients, scheduled date, attachments and the static field subset. Evidence: `tests/mail-template-values.test.ts`, 2 tests. Gaps: the rendering itself; `_generate_template_scheduled_date` (:533-553) and `_process_scheduled_date` (mail_render_mixin.py:678-685) parse a date with dateutil and are not ported. |
+| Local link post-processing | `_replace_local_links` (mail_render_mixin.py:152-192), `_render_template_postprocess` (:659-676), `urljoin` (urls.py:20-81) | `replaceLocalLinks`, `postprocessTemplateRender` in `lib/mail-render-postprocess.ts` | **Ported** given a base URL per record: the four substitutions (img/v:fill/v:image src, a href, background attribute, style url) prefix single-slash local links through Odoo's urljoin (appends after the base path, normalizes duplicate slashes, refuses dot segments after percent-decoding), empty HTML is returned unchanged, and every rendered value is processed including falsy record ids. Evidence: `tests/mail-render-postprocess.test.ts`, 20 tests including all of `test_replace_local_links` (test_mail_render.py:379-405) and a strict-UTF-8 percent-escape case. Gaps: Odoo keeps the Markup wrapper of the input (plain strings here); `get_base_url()` and the web.base.url parameter are caller data; the HTML scanners are regexes like Odoo's, so malformed markup behaves the same only as far as the regexes agree. |
 
 ## Needs QWeb and is therefore not ported
 
@@ -45,11 +48,13 @@ Odoo.
   find forbidden expressions.
 - `_render_encapsulate` (mail_render_mixin.py:194-263): wraps the body in an
   email layout QWeb template.
-- `_prepend_preview` (mail_render_mixin.py:265-290): converts the inline
-  preview to QWeb markup with `convert_inline_template_to_qweb`
-  (rendering_tools.py:56-64) and the downstream render is QWeb. The pure
-  conversion alone is not ported because the preview render is out of the
-  slice.
+- `_prepend_preview` (mail_render_mixin.py:265-290): wraps the preview in a
+  hidden div and prepends it to the body; both the HTML prepend
+  (`prepend_html_content`, odoo/tools/mail.py:785-794) and the downstream
+  render are not ported. Its pure conversion `convert_inline_template_to_qweb`
+  (rendering_tools.py:56-64) is ported as `convertInlineTemplateToQWeb`
+  (markupsafe escaping included); evidence: `tests/inline-template.test.ts`,
+  4 tests.
 - `_generate_template_attachments` (mail_template.py:338-409): report
   rendering, including qweb-html and qweb-pdf reports.
 - `_check_can_be_rendered` (mail_template.py:218-243): renders every dynamic
@@ -61,16 +66,11 @@ Odoo.
   (mail_render_mixin.py:576-637) and `render_inline_template`
   (rendering_tools.py:66-77): need the safe_eval expression engine. Unknown,
   not ported; the static regex path is what is ported.
-- `_render_template_postprocess` (mail_render_mixin.py:659-676) and
-  `_replace_local_links` (:152-192): pure given a base URL, but part of the
-  rendered-HTML pipeline rather than mail_template.py, and not ported in this
-  slice.
 - `_process_scheduled_date` (mail_render_mixin.py:678-685): dateutil parsing
   and UTC normalization, not ported.
-- `_onchange_model` (mail_template.py:194-202): merges the target model's
-  `_mail_template_default_values` into the template; onchange/ORM plumbing,
-  not ported. `isExpressionDefault` covers the default comparison it shares
-  with the safety check.
+- `_render_template_qweb_regex` (mail_render_mixin.py:484-520): the regex
+  fallback of the QWeb renderer needs `html_normalize` (lxml) before it can
+  match tags, so it is not ported with the QWeb engine.
 
 ## Out of scope
 

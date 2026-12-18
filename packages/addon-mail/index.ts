@@ -59,12 +59,17 @@ export type {
 } from './lib/author';
 export { computeIsCurrentUserOrGuestAuthor, computeMessageAuthor } from './lib/author';
 
+export { extractLinkedMessageIds } from './lib/linked-messages';
+
 export type {
   EmptyMessageValues,
   MessageIdTokenValues,
   ThreadMessageInput,
 } from './lib/message-construction';
 export { computeMessageIdToken, isEmptyMessage, isThreadMessage } from './lib/message-construction';
+
+export type { BookmarkedValues, PollValues } from './lib/message-flags';
+export { computeHasPoll, computeIsBookmarked } from './lib/message-flags';
 
 export type { MessageNotification, NotificationStatus } from './lib/notification';
 export { computeHasError, computeNeedaction } from './lib/notification';
@@ -156,6 +161,7 @@ export type {
 } from './lib/inline-template';
 export {
   buildExpression,
+  convertInlineTemplateToQWeb,
   hasUnsafeInlineTemplateExpression,
   parseInlineTemplate,
   renderInlineTemplateForIds,
@@ -165,6 +171,7 @@ export {
 export type { MailTemplateDefaults } from './lib/mail-template';
 export {
   applyDefaultGet,
+  applyModelDefaults,
   checkAbstractModels,
   computeHasDynamicReports,
   computeMailTemplateDefaults,
@@ -207,3 +214,5 @@ export {
   TEMPLATE_RENDER_OPTIONS,
   validateTemplateRender,
 } from './lib/mail-template-render';
+
+export { postprocessTemplateRender, replaceLocalLinks } from './lib/mail-render-postprocess';

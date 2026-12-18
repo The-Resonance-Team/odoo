@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   buildExpression,
+  convertInlineTemplateToQWeb,
   hasUnsafeInlineTemplateExpression,
   parseInlineTemplate,
   renderInlineTemplateForIds,
@@ -133,6 +134,33 @@ describe('renderInlineTemplateForIds (mail_render_mixin.py:46-58)', () => {
 
   test('a truthy id without a record reads as an empty record', () => {
     expect(renderInlineTemplateForIds(instructions, [9n], new Map()).get(9n)).toBe('Anon');
+  });
+});
+
+describe('convertInlineTemplateToQWeb (rendering_tools.py:56-64)', () => {
+  // The preview of TestMailRender.test_prepend_preview_inline_template_to_qweb.
+  test('a placeholder becomes a t-out tag and the text is escaped', () => {
+    expect(convertInlineTemplateToQWeb('foo{{"false" if 1 > 2 else "true"}}bar')).toBe(
+      'foo<t t-out="&#34;false&#34; if 1 &gt; 2 else &#34;true&#34;"></t>bar',
+    );
+  });
+
+  test('literals are escaped like markupsafe escapes format and join arguments', () => {
+    expect(convertInlineTemplateToQWeb('<p>Hi {{ object.name }}</p>')).toBe(
+      '&lt;p&gt;Hi <t t-out="object.name"></t>&lt;/p&gt;',
+    );
+    expect(convertInlineTemplateToQWeb('<p>hi</p>')).toBe('&lt;p&gt;hi&lt;/p&gt;');
+  });
+
+  test('the default value is kept inside the tag', () => {
+    expect(convertInlineTemplateToQWeb('{{ object.contact_name ||| Default}}')).toBe(
+      '<t t-out="object.contact_name">Default</t>',
+    );
+  });
+
+  test('empty input converts to nothing', () => {
+    expect(convertInlineTemplateToQWeb('')).toBe('');
+    expect(convertInlineTemplateToQWeb(null)).toBe('');
   });
 });
 

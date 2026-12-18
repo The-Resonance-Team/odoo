@@ -3,6 +3,7 @@
 //   default_get                    :25-29
 //   field declarations             :41, :55-60, :69-72, :86-91, :97-100
 //   _compute_has_dynamic_reports   :114-123
+//   _onchange_model                :194-202
 //   _check_abstract_models         :210-216
 //   _get_dynamic_field_names       :245-258
 //   _expression_is_default         :856-861
@@ -105,6 +106,29 @@ export function checkAbstractModels(
     }
   }
   return null;
+}
+
+/**
+ * `_onchange_model` (mail_template.py:194-202): when the template targets a
+ * model that defines `_mail_template_default_values`, those values are written
+ * onto the template, overriding existing ones. Odoo writes each value through
+ * its field setter, so a default for a field the template does not define
+ * raises KeyError; the field name set is the caller's registry and an unknown
+ * field throws here. A falsy model means no defaults (the caller passes none).
+ */
+export function applyModelDefaults(
+  values: Readonly<Record<string, unknown>>,
+  templateFields: ReadonlySet<string>,
+  modelDefaults?: Readonly<Record<string, unknown>> | null,
+): Record<string, unknown> {
+  const result: Record<string, unknown> = { ...values };
+  for (const [name, value] of Object.entries(modelDefaults ?? {})) {
+    if (!templateFields.has(name)) {
+      throw new Error(`KeyError: ${name}`);
+    }
+    result[name] = value;
+  }
+  return result;
 }
 
 /**

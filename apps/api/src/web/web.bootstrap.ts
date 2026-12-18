@@ -22,7 +22,7 @@ const FALLBACK_LANGUAGE_PARAMETERS: LanguageParameters = {
   time_format: 'HH:mm:ss',
   short_time_format: 'HH:mm',
   week_start: 7,
-  grouping: ',',
+  grouping: '[3,0]',
   decimal_point: '.',
   thousands_sep: ',',
 };

@@ -134,6 +134,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Product margin](product-margin.md) | `product_margin` computes: context defaults, invoice-state filters, the per-product margin values (averages, quantities, turnover, cost, gaps, margins and rates) and the special sum aggregates |
 | [Product email template](product-email-template.md) | `product_email_template` invoice email plan: customer invoices only, one post per invoice line with a product template, sudo as superuser, and the mail layout/subtype xmlids |
 | [Product matrix](product-matrix.md) | `product_matrix` template values: combination count and the too-many-combinations warning, grid header cells, and the matrix header/rows from attribute lines |
+| [Web bootstrap](web-bootstrap.md) | Web client bootstrap endpoints: menu visibility, translations, action payloads and the ORM dispatcher |
 
 ## Related references
 

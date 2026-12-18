@@ -31,7 +31,9 @@ export async function searchReadCurrencies(
     matchesDomain(record, domain),
   );
   const fields = toFieldList(fieldsValue);
-  return paginate(orderRecords(records, kwargs.order), kwargs.limit, kwargs.offset).map((record) =>
+  // res.currency._order = 'active desc, name' (res_currency.py:56).
+  const order = kwargs.order ?? 'active desc, name';
+  return paginate(orderRecords(records, order), kwargs.limit, kwargs.offset).map((record) =>
     project(record, fields, 'res.currency'),
   );
 }
@@ -75,8 +77,8 @@ export async function currencyRecords(
         decimal_places: digits,
         digits: [69, digits],
         iso_numeric: row.isoNumeric,
-        unit_label: resolveTranslatedText(row.unitLabel),
-        subunit_label: resolveTranslatedText(row.subunitLabel),
+        currency_unit_label: resolveTranslatedText(row.unitLabel),
+        currency_subunit_label: resolveTranslatedText(row.subunitLabel),
         rate,
         inverse_rate: rate === 0 ? 1 : 1 / rate,
         rate_date: latest?.date ?? null,
@@ -111,7 +113,9 @@ export async function searchReadCompanies(
     matchesDomain(record, domain),
   );
   const fields = toFieldList(fieldsValue);
-  return paginate(orderRecords(records, kwargs.order), kwargs.limit, kwargs.offset).map((record) =>
+  // res.company._order = 'sequence, name' (res_company.py:64).
+  const order = kwargs.order ?? 'sequence, name';
+  return paginate(orderRecords(records, order), kwargs.limit, kwargs.offset).map((record) =>
     project(record, fields, 'res.company'),
   );
 }

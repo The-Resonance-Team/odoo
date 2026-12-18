@@ -76,7 +76,16 @@ async function main(): Promise<void> {
       thousandsSeparator: ',',
       active: true,
     },
-    update: { active: true },
+    update: {
+      direction: 'ltr',
+      dateFormat: '%m/%d/%Y',
+      timeFormat: '%H:%M:%S',
+      weekStart: '7',
+      grouping: '[3,0]',
+      decimalPoint: '.',
+      thousandsSeparator: ',',
+      active: true,
+    },
   });
 
   const currency = await prisma.currency.upsert({

@@ -1,5 +1,5 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
-import { Public } from '@nestjs/authentication';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { CurrentUser, Public } from '@nestjs/authentication';
 import { Can } from '@nestjs/authorization';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
@@ -7,14 +7,23 @@ import { WebService } from './web.service';
 
 import type { CallKwBody } from './web.types';
 
+/** The id of the session user as the bigint the readers take, when there is one. */
+function userIdOf(user: Record<string, unknown> | null): bigint | undefined {
+  const id = user?.id;
+  if (typeof id === 'bigint') return id;
+  if (typeof id === 'number' && Number.isSafeInteger(id)) return BigInt(id);
+  if (typeof id === 'string' && /^\d+$/.test(id)) return BigInt(id);
+  return undefined;
+}
+
 /**
  * The web client bootstrap endpoints of the rewrite: the minimum Odoo's
  * webclient needs to mount (menus, the home action, and a first ORM surface).
  *
- * They are public for now: the anonymous session has no company, currency or
- * groups yet, so the data they would be filtered by does not exist. The
- * dispatcher answers the calls the webclient makes at boot and fails loudly
- * for the rest instead of leaving the client in its connection-retry loop.
+ * They are public like Odoo's session_info: the login page needs them too and
+ * the anonymous session has no groups. The dispatcher answers the calls the
+ * webclient makes at boot and fails loudly for the rest instead of leaving the
+ * client in its connection-retry loop.
  */
 @ApiTags('web')
 @Controller('web')
@@ -25,16 +34,16 @@ export class WebController {
   @Can.Anyone()
   @Post('webclient/load_menus')
   @ApiOperation({ summary: "The web client's menu tree" })
-  loadMenus() {
-    return this.web.loadMenus();
+  loadMenus(@CurrentUser() user: Record<string, unknown> | null, @Query('lang') lang?: string) {
+    return this.web.loadMenus({ userId: userIdOf(user), language: lang });
   }
 
   @Public()
   @Can.Anyone()
   @Get('webclient/translations')
   @ApiOperation({ summary: "The web client's translations" })
-  translations() {
-    return this.web.translations();
+  translations(@Query('lang') lang?: string) {
+    return this.web.translations(lang);
   }
 
   @Public()
@@ -49,8 +58,8 @@ export class WebController {
   @Can.Anyone()
   @Post('dataset/call_kw')
   @ApiOperation({ summary: 'Odoo call_kw dispatcher' })
-  callKw(@Body() body: CallKwBody) {
-    return this.web.callKw(body);
+  callKw(@Body() body: CallKwBody, @CurrentUser() user: Record<string, unknown> | null) {
+    return this.web.callKw(body, userIdOf(user));
   }
 
   @Public()
@@ -61,7 +70,8 @@ export class WebController {
     @Param('model') model: string,
     @Param('method') method: string,
     @Body() body: Omit<CallKwBody, 'model' | 'method'>,
+    @CurrentUser() user: Record<string, unknown> | null,
   ) {
-    return this.web.callKw({ ...body, model, method });
+    return this.web.callKw({ ...body, model, method }, userIdOf(user));
   }
 }

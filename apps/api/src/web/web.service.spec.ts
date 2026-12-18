@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { serviceWith } from './web.spec-support';
 
+// Odoo 20: ir.ui.menu.load_menus (ir_ui_menu.py).
 describe('WebService.loadMenus', () => {
   test('builds the root, propagates the app id and reads external ids', async () => {
     const service = serviceWith({
@@ -96,6 +97,7 @@ describe('WebService.loadMenus', () => {
   });
 });
 
+// Odoo 20: ir.http._get_translations_for_webclient (ir_http.py).
 describe('WebService.translations', () => {
   test('reads the language parameters from res.lang', async () => {
     const service = serviceWith({
@@ -137,6 +139,7 @@ describe('WebService.translations', () => {
   });
 });
 
+// Odoo 20: actions load (ir_actions.py) as consumed by the webclient action service.
 describe('WebService.loadAction', () => {
   test('a client action keeps the home action shape', async () => {
     const service = serviceWith({

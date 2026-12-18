@@ -46,6 +46,8 @@ export interface LoadedAction {
   readonly res_model?: string;
   readonly view_mode?: string;
   readonly views?: readonly (readonly (number | false | string)[])[];
+  /** URL path of the action, used by the client for URL state. */
+  readonly path?: string;
   readonly domain?: unknown;
   readonly context?: unknown;
   readonly limit?: number;

@@ -3,6 +3,7 @@ import { NotFoundException } from '@nestjs/common';
 
 import { serviceWith } from './web.spec-support';
 
+// Odoo 20: /web/dataset/call_kw (web controllers/dataset.py).
 describe('WebService.callKw', () => {
   test('has_group follows implied groups and rejects unknown xmlids', async () => {
     const service = serviceWith({

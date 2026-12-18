@@ -12,4 +12,26 @@ export const routes: readonly ApiRoute[] = [
     match: { url: '/web/session/get_session_info' },
     request: () => ({ path: '/session' }),
   },
+  {
+    match: { url: '/web/webclient/load_menus' },
+    request: () => ({ path: '/web/webclient/load_menus', method: 'POST', body: {} }),
+  },
+  {
+    match: { url: '/web/action/load' },
+    request: (call) => ({
+      path: '/web/action/load',
+      method: 'POST',
+      body: { action_id: call.params.action_id },
+    }),
+  },
+  {
+    // Every remaining model call goes to the call_kw dispatcher, which
+    // answers the webclient's boot calls and fails loudly for the rest.
+    test: (call) => call.model !== undefined && call.method !== undefined,
+    request: (call) => ({
+      path: '/web/dataset/call_kw',
+      method: 'POST',
+      body: { model: call.model, method: call.method, args: call.args, kwargs: call.kwargs },
+    }),
+  },
 ];

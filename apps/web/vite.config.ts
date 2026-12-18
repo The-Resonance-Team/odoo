@@ -6,31 +6,57 @@ import { defineConfig, type Plugin } from 'vite';
 const root = import.meta.dirname;
 
 /**
- * The Odoo web client is an ESM tree that imports through the `@web/` prefix
- * and the vendored OWL bundle. Vite resolves both; everything else is native
- * ESM. The XML templates are registered at runtime by src/templates-registry.js.
+ * Odoo's vendored libraries are classic scripts that define globals (luxon,
+ * owl, bootstrap, ...). They cannot be imported as modules, so they are served
+ * as script tags in the asset bundle order, before the ESM entry point.
  */
-/**
- * OWL is vendored as a classic script that defines the global owl object, so
- * it cannot be imported as a module. Serve it in dev and emit it in the build
- * from the single vendored copy.
- */
-function owlClassicScript(appRoot: string): Plugin {
-  const source = (): Buffer => readFileSync(resolve(appRoot, 'vendor/owl/owl.js'));
+function classicScripts(appRoot: string): Plugin {
+  const assets = JSON.parse(
+    readFileSync(resolve(appRoot, 'src/generated/assets.json'), 'utf8'),
+  ) as { modules: string[] };
+  // odoo_module.js registers modules with the Odoo loader, which this build
+  // does not use: the ESM shim of vendor/owl/index.js replaces it.
+  const scripts = assets.modules.filter(
+    (path) =>
+      path.startsWith('vendor/') && path.endsWith('.js') && !path.endsWith('owl/odoo_module.js'),
+  );
+  const flat = (path: string): string => path.replace(/^vendor\//, '').replaceAll('/', '__');
+  const byName = new Map(scripts.map((path) => [flat(path), path]));
   return {
-    name: 'odoo-owl-classic-script',
+    name: 'odoo-classic-scripts',
+    transformIndexHtml() {
+      return scripts.map((path) => ({
+        tag: 'script',
+        attrs: { src: `/vendor-classic/${flat(path)}` },
+        injectTo: 'head' as const,
+      }));
+    },
     configureServer(server) {
-      server.middlewares.use('/vendor/owl.js', (_request, response) => {
+      server.middlewares.use('/vendor-classic', (request, response, next) => {
+        const name = (request.url ?? '').split('?')[0].replace(/^\//, '');
+        const path = byName.get(name);
+        if (!path) return next();
         response.setHeader('Content-Type', 'text/javascript');
-        response.end(source());
+        response.end(readFileSync(resolve(appRoot, path)));
       });
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'vendor/owl.js', source: source() });
+      for (const [name, path] of byName) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `vendor-classic/${name}`,
+          source: readFileSync(resolve(appRoot, path)),
+        });
+      }
     },
   };
 }
 
+/**
+ * The Odoo web client is an ESM tree that imports through the `@web/` prefix
+ * and the vendored OWL bundle. Vite resolves both; everything else is native
+ * ESM. The XML templates are registered at runtime by src/templates-registry.js.
+ */
 export default defineConfig({
   root,
   publicDir: false,
@@ -40,7 +66,7 @@ export default defineConfig({
       { find: '@odoo/owl', replacement: resolve(root, 'vendor/owl/index.js') },
     ],
   },
-  plugins: [owlClassicScript(root)],
+  plugins: [classicScripts(root)],
   css: {
     preprocessorOptions: {
       scss: {
@@ -69,12 +95,22 @@ export default defineConfig({
     target: 'es2022',
     // lightningcss rejects some of Odoo's CSS hacks; keep the CSS unminified.
     cssMinify: false,
+    rolldownOptions: {
+      output: {
+        inlineDynamicImports: true,
+      },
+    },
   },
   server: {
     port: 8069,
     proxy: {
       '/api': 'http://127.0.0.1:3000',
       '/session': 'http://127.0.0.1:3000',
+      // The boot RPC endpoints. A blanket '/web' proxy would shadow the client
+      // sources the dev server serves under /web, so only these are forwarded.
+      '/web/webclient': 'http://127.0.0.1:3000',
+      '/web/action/load': 'http://127.0.0.1:3000',
+      '/web/dataset/call_kw': 'http://127.0.0.1:3000',
     },
   },
 });

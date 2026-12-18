@@ -38,6 +38,11 @@ export interface ApiRoute {
   readonly match?: { readonly model: string; readonly method: string } | { readonly url: string };
   /** A last-resort predicate, tried after every exact match. */
   readonly test?: (call: RpcCall) => boolean;
+  /**
+   * Serves the copied client's plain fetch() calls too (http_service), not
+   * only rpc(): the logout and translations paths are fetched directly.
+   */
+  readonly http?: boolean;
   readonly request: (call: RpcCall) => ApiRequest;
 }
 

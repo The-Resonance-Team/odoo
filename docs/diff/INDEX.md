@@ -95,6 +95,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Project task behavior](project-task.md) | `project.task` core computes: project propagation and display, dependency-driven state and is-closed, personal stage, task dependencies, recurrence, elapsed working time and sub-task allocated hours |
 | [HR timesheet task](hr-timesheet-task.md) | `project.task` timesheet computes: effective, remaining, total and sub-task hours, progress and overtime, allow-timesheets and allocated-hours parsing; the shared project encode UoM |
 | [Calendar recurrence, alarms and user/partner extensions](calendar.md) | `calendar.recurrence` names, RRULE parse/serialize checks, rrule parameters and period starts; `calendar.alarm` duration/template/search/onchange; `calendar.alarm_manager` alert selection and notification formatting; `res.users` calendar sets, primary calendar values, selected partner ids and systray domain; `res.partner` meeting aggregation/display, attendee details and busy events |
+| [Web session and login/logout](web-session.md) | apps/api session_info mapping, cookie sessions, password storage, login and logout routes, the SPA login page |
 | [Approved target differences](approved-targets.md) | Deliberate target differences |
 | [Database design decisions](db-design.md) | Database architecture decisions and their status |
 | [Open points and scope](open-points.md) | Unresolved questions and compatibility goals |

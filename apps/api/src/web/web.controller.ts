@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
-import { CurrentUser, Public } from '@nestjs/authentication';
+import { Authenticate, CurrentUser, Public } from '@nestjs/authentication';
 import { Can } from '@nestjs/authorization';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
@@ -30,7 +30,9 @@ function userIdOf(user: Record<string, unknown> | null): bigint | undefined {
 export class WebController {
   constructor(private readonly web: WebService) {}
 
-  @Public()
+  // Optional authentication: the menu tree is filtered by the session user's
+  // roles when a cookie is present, and stays the anonymous tree otherwise.
+  @Authenticate({ optional: true })
   @Can.Anyone()
   @Post('webclient/load_menus')
   @ApiOperation({ summary: "The web client's menu tree" })

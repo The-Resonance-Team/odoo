@@ -13,6 +13,32 @@ export const routes: readonly ApiRoute[] = [
     request: () => ({ path: '/session' }),
   },
   {
+    match: { url: '/web/session/authenticate' },
+    request: (call) => ({
+      path: '/web/session/authenticate',
+      method: 'POST',
+      body: {
+        db: call.params.db,
+        login: call.params.login,
+        password: call.params.password,
+      },
+    }),
+  },
+  {
+    match: { url: '/web/session/logout' },
+    http: true,
+    request: (call) => ({
+      path: '/web/session/logout',
+      method: 'POST',
+      body: { redirect: call.params.redirect },
+    }),
+  },
+  {
+    match: { url: '/web/webclient/translations' },
+    http: true,
+    request: () => ({ path: '/web/webclient/translations' }),
+  },
+  {
     match: { url: '/web/webclient/load_menus' },
     request: () => ({ path: '/web/webclient/load_menus', method: 'POST', body: {} }),
   },

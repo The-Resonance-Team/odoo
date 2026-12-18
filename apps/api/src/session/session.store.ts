@@ -5,7 +5,8 @@ import { PrismaService } from '@odoo/pkg-db';
 import type { MfaState, SessionRecord, SessionStore } from '@nestjs/authentication';
 
 /** What a Json column accepts: the session metadata is plain application data. */
-type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+type JsonObject = { [key: string]: JsonValue | null };
+type JsonValue = string | number | boolean | JsonValue[] | JsonObject;
 
 /** The persisted columns of one AuthSession row; null stands for an absent field. */
 interface AuthSessionRow {
@@ -41,7 +42,7 @@ function toRow(record: SessionRecord) {
     lastActiveAt: record.lastActiveAt,
     mfa: record.mfa ?? null,
     // Omitted, not null: Prisma's Json input distinguishes SQL NULL from JSON null.
-    ...(record.metadata === undefined ? {} : { metadata: record.metadata as JsonValue }),
+    ...(record.metadata === undefined ? {} : { metadata: record.metadata as JsonObject }),
   };
 }
 

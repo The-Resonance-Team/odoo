@@ -10,20 +10,24 @@ const AT = new Date('2026-12-18T10:00:00.000Z');
 const LATER = new Date('2026-12-18T10:05:00.000Z');
 
 /** Only the authSession delegate; each method records its arguments. */
-function storeWith(authSession: Record<string, unknown> = {}) {
+function storeWith(authSession: Record<string, (args: unknown) => unknown> = {}) {
   const calls: { method: string; args: unknown }[] = [];
-  const record = (method: string, result: unknown) => async (args: unknown) => {
-    calls.push({ method, args });
-    return result;
+  const defaults: Record<string, unknown> = {
+    findUnique: null,
+    findMany: [],
+    create: {},
+    updateMany: { count: 0 },
+    deleteMany: { count: 0 },
   };
-  const delegate = {
-    findUnique: record('findUnique', null),
-    findMany: record('findMany', []),
-    create: record('create', {}),
-    updateMany: record('updateMany', { count: 0 }),
-    deleteMany: record('deleteMany', { count: 0 }),
-    ...authSession,
-  };
+  const delegate = Object.fromEntries(
+    Object.entries({ ...defaults, ...authSession }).map(([method, result]) => [
+      method,
+      async (args: unknown) => {
+        calls.push({ method, args });
+        return typeof result === 'function' ? await result(args) : result;
+      },
+    ]),
+  );
   const prisma = { client: { authSession: delegate } } as unknown as PrismaService;
   return { calls, prisma, store: new PrismaSessionStore(prisma, new AuthenticationStorage()) };
 }
@@ -123,7 +127,7 @@ describe('PrismaSessionStore', () => {
       createdAt: AT,
       expiresAt: LATER,
       lastActiveAt: AT,
-      mfa: 'verified',
+      mfa: 'verified' as const,
       metadata: { device: 'phone' },
     };
     const { calls, store } = storeWith({ findMany: async () => [row] });

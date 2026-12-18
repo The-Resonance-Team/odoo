@@ -1,26 +1,11 @@
-import { Body, Controller, Get, NotFoundException, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { Public } from '@nestjs/authentication';
 import { Can } from '@nestjs/authorization';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
-/** The action the root menu opens: the client-side home (apps) action. */
-const HOME_ACTION_ID = 1;
+import { WebService } from './web.service';
 
-/**
- * The menu tree in Odoo's `load_menus` shape: a dict keyed by menu id, where
- * `root` lists the apps and each app carries its action.
- */
-const MENUS = {
-  root: { id: 'root', name: 'Odoo', children: [1], appID: null, actionID: null, xmlid: null },
-  1: { id: 1, name: 'Apps', children: [], appID: 1, actionID: HOME_ACTION_ID, xmlid: 'menu_apps' },
-};
-
-export interface CallKwBody {
-  readonly model: string;
-  readonly method: string;
-  readonly args?: readonly unknown[];
-  readonly kwargs?: Readonly<Record<string, unknown>>;
-}
+import type { CallKwBody } from './web.types';
 
 /**
  * The web client bootstrap endpoints of the rewrite: the minimum Odoo's
@@ -34,52 +19,38 @@ export interface CallKwBody {
 @ApiTags('web')
 @Controller('web')
 export class WebController {
+  constructor(private readonly web: WebService) {}
+
   @Public()
   @Can.Anyone()
   @Post('webclient/load_menus')
   @ApiOperation({ summary: "The web client's menu tree" })
-  loadMenus(): typeof MENUS {
-    return MENUS;
+  loadMenus() {
+    return this.web.loadMenus();
   }
 
   @Public()
   @Can.Anyone()
   @Get('webclient/translations')
   @ApiOperation({ summary: "The web client's translations" })
-  translations(): unknown {
-    // English only for now: no translated terms, the en_US language
-    // parameters the date and number formatting reads.
-    return {
-      hash: '',
-      modules: {},
-      lang_parameters: {
-        direction: 'ltr',
-        date_format: 'MM/dd/yyyy',
-        time_format: 'HH:mm:ss',
-        short_time_format: 'HH:mm',
-        week_start: 7,
-        grouping: ',',
-        decimal_point: '.',
-        thousands_sep: ',',
-      },
-    };
+  translations() {
+    return this.web.translations();
   }
 
   @Public()
   @Can.Anyone()
   @Post('action/load')
   @ApiOperation({ summary: 'Load one action by id' })
-  loadAction(@Body() body: { readonly action_id?: number | string }): unknown {
-    if (String(body.action_id) !== String(HOME_ACTION_ID)) return null;
-    return { id: HOME_ACTION_ID, type: 'ir.actions.client', tag: 'home', name: 'Home' };
+  loadAction(@Body() body: { readonly action_id?: number | string }) {
+    return this.web.loadAction(body.action_id ?? '');
   }
 
   @Public()
   @Can.Anyone()
   @Post('dataset/call_kw')
   @ApiOperation({ summary: 'Odoo call_kw dispatcher' })
-  callKw(@Body() body: CallKwBody): unknown {
-    return dispatch(body);
+  callKw(@Body() body: CallKwBody) {
+    return this.web.callKw(body);
   }
 
   @Public()
@@ -90,25 +61,7 @@ export class WebController {
     @Param('model') model: string,
     @Param('method') method: string,
     @Body() body: Omit<CallKwBody, 'model' | 'method'>,
-  ): unknown {
-    return dispatch({ ...body, model, method });
-  }
-}
-
-/** Routes a model method to the rewrite service that implements it. */
-function dispatch(call: CallKwBody): unknown {
-  const key = `${call.model}.${call.method}`;
-  switch (key) {
-    // There is no group model in the rewrite yet: no group grants anything.
-    case 'res.users.has_group':
-      return false;
-    // The session has no company or currency yet.
-    case 'res.currency.read':
-    case 'res.currency.search_read':
-    case 'res.company.read':
-    case 'res.company.search_read':
-      return [];
-    default:
-      throw new NotFoundException(`${key} is not exposed by the rewrite API yet`);
+  ) {
+    return this.web.callKw({ ...body, model, method });
   }
 }

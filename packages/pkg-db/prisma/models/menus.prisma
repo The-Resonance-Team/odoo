@@ -16,6 +16,8 @@ model Menu {
 
   @@index([parentId])
   @@index([parentPath])
+  // The webclient loads every active menu in display order (ir.ui.menu.load_menus).
+  @@index([sequence, id], where: raw("active IS TRUE"), map: "ir_ui_menu__active_sequence_id_idx")
 }
 
 model MenuRole {

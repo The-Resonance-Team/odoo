@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
+import { SERVER_VERSION, SERVER_VERSION_INFO } from '../session/session.info';
+
 import { loadAction, loadMenus, translations } from './web.bootstrap';
 import { callModel } from './web.orm';
 
@@ -21,6 +23,15 @@ export class WebService {
 
   loadAction(actionId: number | string, language?: string) {
     return loadAction(this.prisma, actionId, language);
+  }
+
+  /** /web/webclient/version_info: the client pings it to know the server is up. */
+  versionInfo() {
+    return {
+      server_version: SERVER_VERSION,
+      server_version_info: SERVER_VERSION_INFO,
+      server_serie: SERVER_VERSION,
+    };
   }
 
   /**

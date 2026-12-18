@@ -48,6 +48,15 @@ export class WebController {
     return this.web.translations(lang);
   }
 
+  // The home client action and the offline plugin ping this until it answers.
+  @Public()
+  @Can.Anyone()
+  @Post('webclient/version_info')
+  @ApiOperation({ summary: 'The server version the web client pings for' })
+  versionInfo() {
+    return this.web.versionInfo();
+  }
+
   @Public()
   @Can.Anyone()
   @Post('action/load')

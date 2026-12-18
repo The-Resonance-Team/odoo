@@ -139,6 +139,18 @@ describe('WebService.translations', () => {
   });
 });
 
+// Odoo 20: /web/webclient/version_info (webclient.py), pinged by the home action.
+describe('WebService.versionInfo', () => {
+  test('reports the rewrite server version', () => {
+    const service = serviceWith({});
+    expect(service.versionInfo()).toEqual({
+      server_version: '20.0',
+      server_version_info: [20, 0, 0, 'final', 0, ''],
+      server_serie: '20.0',
+    });
+  });
+});
+
 // Odoo 20: actions load (ir_actions.py) as consumed by the webclient action service.
 describe('WebService.loadAction', () => {
   test('a client action keeps the home action shape', async () => {

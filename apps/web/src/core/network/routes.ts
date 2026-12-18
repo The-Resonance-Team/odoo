@@ -96,6 +96,11 @@ export const routes: readonly ApiRoute[] = [
     }),
   },
   {
+    // The home client action and the offline plugin ping the server with it.
+    match: { url: '/web/webclient/version_info' },
+    request: () => ({ path: '/web/webclient/version_info', method: 'POST', body: {} }),
+  },
+  {
     // Menu tree: the menu service fetches it with GET, entry.js preloads it with POST.
     match: { url: '/web/webclient/load_menus' },
     request: () => ({ path: '/web/webclient/load_menus', method: 'POST', body: {} }),

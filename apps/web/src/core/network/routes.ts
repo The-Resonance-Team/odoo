@@ -1,4 +1,51 @@
-import type { ApiRoute } from './api-client';
+import type { ApiRoute, ApiRequest, RpcCall } from './api-client';
+
+/**
+ * The models the rewrite API's generic model surface serves
+ * (apps/api/src/web/web.models.ts). A model outside this list has no route:
+ * its calls stay on the legacy JSON-RPC transport during the migration.
+ */
+export const ROUTED_MODELS: readonly string[] = [
+  'ir.actions.actions',
+  'ir.actions.act_window',
+  'ir.actions.client',
+  'ir.ui.menu',
+  'ir.ui.view',
+  'res.company',
+  'res.currency',
+  'res.groups',
+  'res.lang',
+  'res.users',
+];
+
+/** The read methods of the generic surface (apps/api/src/web/web.orm.ts). */
+export const ROUTED_METHODS: readonly string[] = [
+  'read',
+  'search_read',
+  'search_count',
+  'fields_get',
+  'name_search',
+  'get_views',
+];
+
+/** A call the API dispatcher answers: one call_kw body with the parsed call. */
+function modelCall(call: RpcCall): ApiRequest {
+  return {
+    path: '/web/dataset/call_kw',
+    method: 'POST',
+    body: { model: call.model, method: call.method, args: call.args, kwargs: call.kwargs },
+  };
+}
+
+/** The generic read surface: allow-listed model, read-only method. */
+function isModelRead(call: RpcCall): boolean {
+  return (
+    call.model !== undefined &&
+    call.method !== undefined &&
+    ROUTED_MODELS.includes(call.model) &&
+    ROUTED_METHODS.includes(call.method)
+  );
+}
 
 /**
  * The Odoo RPC calls the frontend has migrated to the rewrite's REST API.
@@ -6,13 +53,16 @@ import type { ApiRoute } from './api-client';
  * One route per call, added as `apps/api` exposes the endpoint. A call that
  * is not listed here is either served by the legacy JSON-RPC transport
  * (during the migration) or rejected by the bridge, never silently ignored.
+ * The calls left on the legacy transport are listed in README.md.
  */
 export const routes: readonly ApiRoute[] = [
   {
+    // Session bootstrap (entry.js -> loadSession): GET /session.
     match: { url: '/web/session/get_session_info' },
     request: () => ({ path: '/session' }),
   },
   {
+    // Login page: Odoo's db/login/password body.
     match: { url: '/web/session/authenticate' },
     request: (call) => ({
       path: '/web/session/authenticate',
@@ -25,6 +75,7 @@ export const routes: readonly ApiRoute[] = [
     }),
   },
   {
+    // Logout, fetched directly by http_service; the API answers the redirect target.
     match: { url: '/web/session/logout' },
     http: true,
     request: (call) => ({
@@ -34,15 +85,18 @@ export const routes: readonly ApiRoute[] = [
     }),
   },
   {
+    // Translations, fetched directly by http_service at boot.
     match: { url: '/web/webclient/translations' },
     http: true,
     request: () => ({ path: '/web/webclient/translations' }),
   },
   {
+    // Menu tree: the menu service fetches it with GET, entry.js preloads it with POST.
     match: { url: '/web/webclient/load_menus' },
     request: () => ({ path: '/web/webclient/load_menus', method: 'POST', body: {} }),
   },
   {
+    // Action service: every menu click and deep link loads its action by id.
     match: { url: '/web/action/load' },
     request: (call) => ({
       path: '/web/action/load',
@@ -51,13 +105,24 @@ export const routes: readonly ApiRoute[] = [
     }),
   },
   {
-    // Every remaining model call goes to the call_kw dispatcher, which
-    // answers the webclient's boot calls and fails loudly for the rest.
-    test: (call) => call.model !== undefined && call.method !== undefined,
-    request: (call) => ({
-      path: '/web/dataset/call_kw',
-      method: 'POST',
-      body: { model: call.model, method: call.method, args: call.args, kwargs: call.kwargs },
-    }),
+    // user.js group membership, cached per group; answered by the session user.
+    match: { model: 'res.users', method: 'has_group' },
+    request: modelCall,
+  },
+  {
+    // translation.js lists installed languages.
+    match: { model: 'res.lang', method: 'get_installed' },
+    request: modelCall,
+  },
+  {
+    // The currency plugin reloads all currencies after a currency change.
+    match: { model: 'res.currency', method: 'get_all_currencies' },
+    request: modelCall,
+  },
+  {
+    // The generic model surface: read/search_read/search_count/fields_get/
+    // name_search/get_views on the allow-listed models.
+    test: isModelRead,
+    request: modelCall,
   },
 ];

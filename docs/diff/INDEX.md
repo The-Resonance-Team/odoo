@@ -136,6 +136,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Product email template](product-email-template.md) | `product_email_template` invoice email plan: customer invoices only, one post per invoice line with a product template, sudo as superuser, and the mail layout/subtype xmlids |
 | [Product matrix](product-matrix.md) | `product_matrix` template values: combination count and the too-many-combinations warning, grid header cells, and the matrix header/rows from attribute lines |
 | [Web bootstrap](web-bootstrap.md) | Web client bootstrap endpoints: menu visibility, translations, action payloads and the ORM dispatcher |
+| [Web bus](web-bus.md) | apps/api /websocket (handshake, session authentication, subscribe, in-process dispatch) and the apps/web bus client registered as bus_service |
 
 ## Related references
 

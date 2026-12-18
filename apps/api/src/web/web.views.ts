@@ -66,24 +66,29 @@ export async function getViews(
     (args[1] ?? kwargs.options) !== null && typeof (args[1] ?? kwargs.options) === 'object'
       ? ((args[1] ?? kwargs.options) as Record<string, unknown>)
       : {};
-  const views: Record<string, unknown> = {};
-  for (const [viewId, type] of requests) {
-    const row = await prisma.client.view.findFirst({
-      where:
-        viewId === null
-          ? { modelName: descriptor.model, type, mode: 'primary', active: { not: false } }
-          : { id: viewId, active: { not: false } },
-      select: { id: true, archDb: true },
-      orderBy: viewId === null ? [{ priority: 'asc' }, { id: 'asc' }] : undefined,
-    });
-    const arch =
-      row === null ? defaultArch(descriptor, type) : (resolveTranslatedText(row.archDb) ?? '');
-    views[type] = {
-      arch,
-      id: row === null ? false : Number(row.id),
-      ...(options.toolbar ? { toolbar: {} } : {}),
-    };
-  }
+  const loaded = await Promise.all(
+    requests.map(async ([viewId, type]) => {
+      const row = await prisma.client.view.findFirst({
+        where:
+          viewId === null
+            ? { modelName: descriptor.model, type, mode: 'primary', active: { not: false } }
+            : { id: viewId, active: { not: false } },
+        select: { id: true, archDb: true },
+        orderBy: viewId === null ? [{ priority: 'asc' }, { id: 'asc' }] : undefined,
+      });
+      const arch =
+        row === null ? defaultArch(descriptor, type) : (resolveTranslatedText(row.archDb) ?? '');
+      return [
+        type,
+        {
+          arch,
+          id: row === null ? false : Number(row.id),
+          ...(options.toolbar ? { toolbar: {} } : {}),
+        },
+      ] as const;
+    }),
+  );
+  const views: Record<string, unknown> = Object.fromEntries(loaded);
   return {
     views,
     models: {

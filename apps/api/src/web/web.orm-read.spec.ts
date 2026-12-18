@@ -183,6 +183,66 @@ describe('callModel read methods', () => {
     expect(Object.keys(result.models)).toEqual(['res.company']);
   });
 
+  test('res.lang.get_installed lists the active languages as code/name pairs', async () => {
+    const prisma = prismaWith({
+      language: {
+        findMany: async () => [
+          { code: 'en_US', name: 'English (US)' },
+          { code: 'fr_FR', name: 'French' },
+        ],
+      },
+    });
+    expect(await callModel(prisma, { model: 'res.lang', method: 'get_installed' })).toEqual([
+      ['en_US', 'English (US)'],
+      ['fr_FR', 'French'],
+    ]);
+  });
+
+  test('res.currency.get_all_currencies keys the active currencies by id', async () => {
+    const prisma = prismaWith({
+      currency: {
+        findMany: async () => [
+          { id: 2n, code: 'USD', symbol: '$', position: 'before', decimalPlaces: 2 },
+        ],
+      },
+    });
+    expect(
+      await callModel(prisma, { model: 'res.currency', method: 'get_all_currencies' }),
+    ).toEqual({ 2: { name: 'USD', symbol: '$', position: 'before', digits: [69, 2] } });
+  });
+
+  test('ir.ui.view is served from the View table with the translated arch', async () => {
+    const prisma = prismaWith({
+      view: {
+        findMany: async () => [
+          {
+            id: 4n,
+            name: 'company.form',
+            modelName: 'res.company',
+            key: 'company_form',
+            priority: 16,
+            type: 'form',
+            archDb: { en_US: '<form><field name="name"/></form>' },
+            inheritId: null,
+            inherit: null,
+            mode: 'primary',
+            active: true,
+            roles: [],
+          },
+        ],
+      },
+    });
+    expect(
+      await callModel(prisma, {
+        model: 'ir.ui.view',
+        method: 'read',
+        args: [[4], ['arch', 'model', 'type']],
+      }),
+    ).toEqual([
+      { id: 4, arch: '<form><field name="name"/></form>', model: 'res.company', type: 'form' },
+    ]);
+  });
+
   test('get_views falls back to a default view when no row exists', async () => {
     const prisma = prismaWith({ view: { findFirst: async () => null } });
     const result = (await callModel(prisma, {

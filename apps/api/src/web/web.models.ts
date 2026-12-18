@@ -8,6 +8,7 @@ import { groupModel, userModel } from './web.models.user';
 import { viewModel } from './web.models.view';
 
 import type { FieldMap } from './web.fields';
+import type { OrmRecord } from './web.types';
 
 /**
  * One Odoo model the rewrite serves from its Prisma tables: the Odoo field

@@ -19,13 +19,14 @@ describe('callModel guards', () => {
     ).rejects.toThrow('res.partner is not exposed');
   });
 
-  test('a write method is a 400 even on an allow-listed model', async () => {
-    for (const method of ['create', 'write', 'unlink', 'web_save', 'web_save_multi']) {
+  test.each(['create', 'write', 'unlink', 'web_save', 'web_save_multi'])(
+    'a write method (%s) is a 400 even on an allow-listed model',
+    async (method) => {
       await expect(
         callModel(prisma, { model: 'ir.ui.menu', method, args: [[], {}] }),
       ).rejects.toBeInstanceOf(BadRequestException);
-    }
-  });
+    },
+  );
 
   test('an unknown method is a 400 naming the read methods', async () => {
     await expect(

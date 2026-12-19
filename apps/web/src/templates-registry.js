@@ -15,17 +15,30 @@ const files = import.meta.glob('../web/**/*.xml', {
 });
 
 const parser = new DOMParser();
-for (const path of assets.templates) {
-  const xml = files['../' + path];
-  if (xml === undefined) continue;
-  const document = parser.parseFromString(xml, 'text/xml');
-  for (const node of document.querySelectorAll('t[t-name]')) {
-    const name = node.getAttribute('t-name');
-    const inherit = node.getAttribute('t-inherit');
-    if (inherit) {
-      registerTemplateExtension(inherit, path, node.outerHTML);
-    } else {
-      registerTemplate(name, path, node.outerHTML);
+const registered = new Set();
+
+/**
+ * Registers the Odoo templates of the given app-relative XML paths, in order.
+ * Called at boot for the backend bundle and by asset-templates.<bundle>.js
+ * when the client loads another bundle; a file is registered once.
+ */
+export function registerTemplateFiles(paths) {
+  for (const path of paths) {
+    if (registered.has(path)) continue;
+    registered.add(path);
+    const xml = files['../' + path];
+    if (xml === undefined) continue;
+    const document = parser.parseFromString(xml, 'text/xml');
+    for (const node of document.querySelectorAll('t[t-name]')) {
+      const name = node.getAttribute('t-name');
+      const inherit = node.getAttribute('t-inherit');
+      if (inherit) {
+        registerTemplateExtension(inherit, path, node.outerHTML);
+      } else {
+        registerTemplate(name, path, node.outerHTML);
+      }
     }
   }
 }
+
+registerTemplateFiles(assets.templates);

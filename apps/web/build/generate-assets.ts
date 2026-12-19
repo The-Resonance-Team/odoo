@@ -1,16 +1,30 @@
 // Generates the ordered asset lists of the copied Odoo web client.
 //
 // Odoo builds its frontend from the asset bundles declared in each addon's
-// __manifest__.py: an ordered list of files, globs, ('include', bundle) and
-// ('remove', glob) entries. The UI depends on that order (SCSS variables,
-// patches, service registration), so the copy must replay it.
+// __manifest__.py: an ordered list of files, globs, ('include', bundle),
+// ('remove', glob) and target directives. The UI depends on that order (SCSS
+// variables, patches, service registration), so the copy must replay it.
+//
+// Every bundle of the manifest is resolved, classified and written to
+// src/generated/assets.json, with one entry file per bundle and a registry
+// mapping bundle names to them (see build/emit-assets.ts). assets.json keeps
+// web.assets_backend at the top level as well, because the Vite plugin and the
+// template registry read it from there.
 //
 // Usage: bun build/generate-assets.ts [manifest]
-// Writes src/generated/assets.json.
 
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+import { classifyBundle, normalizeAssetPath, parseAssets } from './assets';
+import { resolveBundles } from './resolve-assets';
+import { emitAssets } from './emit-assets';
+
+const BOOT_BUNDLE = 'web.assets_backend';
+
+// Odoo only ever resolves these extensions in an asset bundle
+// (odoo/tools/constants.py ASSET_EXTENSIONS).
+const ASSET_EXTENSIONS = new Set(['js', 'css', 'scss', 'sass', 'less', 'xml', 'woff', 'woff2']);
 
 const appRoot = join(import.meta.dirname, '..');
 const repoRoot = join(appRoot, '..', '..');
@@ -18,179 +32,67 @@ const manifestPath =
   process.argv[2] ?? join(repoRoot, '..', 'odoo-old', 'addons', 'web', '__manifest__.py');
 const source = readFileSync(manifestPath, 'utf8');
 
-type Entry = string | { include: string } | { remove: string };
-
-/** Parses the 'assets' dict of a Python manifest into ordered bundle entries. */
-function parseBundles(text: string): Map<string, Entry[]> {
-  const bundles = new Map<string, Entry[]>();
-  const lines = text.split('\n');
-  const start = lines.findIndex((line) => /['"]assets['"]\s*:/.test(line));
-  if (start < 0) throw new Error('no assets block in the manifest');
-  let current: Entry[] | null = null;
-  for (const raw of lines.slice(start + 1)) {
-    const line = raw.replace(/#.*$/, '').trim();
-    const bundle = line.match(/^'([^']+)'\s*:\s*\[$/);
-    if (bundle) {
-      current = [];
-      bundles.set(bundle[1], current);
-      continue;
-    }
-    if (line.startsWith(']')) {
-      current = null;
-      if (/^\},?$/.test(line)) break;
-      continue;
-    }
-    if (!current) continue;
-    const include = line.match(/^\(\s*'include'\s*,\s*'([^']+)'\s*\),?$/);
-    if (include) {
-      current.push({ include: include[1] });
-      continue;
-    }
-    const remove = line.match(/^\(\s*'remove'\s*,\s*'([^']+)'\s*\),?$/);
-    if (remove) {
-      current.push({ remove: remove[1] });
-      continue;
-    }
-    const path = line.match(/^'([^']+)',?$/);
-    if (path) current.push(path[1]);
-  }
-  return bundles;
+// The manifest path as Odoo names it (addons/web/__manifest__.py): relative
+// and stable wherever the Odoo checkout lives, so regenerating on another
+// machine gives the same assets.json.
+function sourceLabel(path: string): string {
+  const marker = `${sep}addons${sep}`;
+  const index = path.lastIndexOf(marker);
+  if (index >= 0)
+    return (
+      'addons/' +
+      path
+        .slice(index + marker.length)
+        .split(sep)
+        .join('/')
+    );
+  return relative(appRoot, path).split(sep).join('/');
 }
 
-/** Maps an Odoo asset path to the copied file, or null when not copied. */
-function toLocal(path: string): string | null {
-  if (path.startsWith('web/static/lib/')) {
-    const local = join(appRoot, 'vendor', path.slice('web/static/lib/'.length));
-    return existsSync(local) ? local : null;
-  }
-  if (path.startsWith('web/static/src/')) {
-    const local = join(appRoot, 'web', path.slice('web/static/src/'.length));
-    return existsSync(local) ? local : null;
-  }
-  return null;
-}
-
-const globToRegExp = (glob: string): RegExp => {
-  let out = '^';
-  for (let i = 0; i < glob.length; i += 1) {
-    const ch = glob[i];
-    if (ch === '*') {
-      if (glob[i + 1] === '*') {
-        // '**/' matches zero or more path segments, '**' any suffix.
-        if (glob[i + 2] === '/') {
-          out += '(?:.*/)?';
-          i += 2;
-        } else {
-          out += '.*';
-          i += 1;
-        }
-      } else out += '[^/]*';
-    } else if (ch === '?') out += '[^/]';
-    else out += ch.replace(/[.+^$()[\]{}|\\]/g, '\\$&');
-  }
-  return new RegExp(out + '$');
-};
-
-/** Expands one entry into local files, in order. */
-function expand(entry: string, files: string[]): string[] {
-  if (!/[*?]/.test(entry)) {
-    const local = toLocal(entry);
-    return local ? [local] : [];
-  }
-  const regexp = globToRegExp(entry);
-  return files.filter((file) => regexp.test(file));
-}
-
-const bundles = parseBundles(source);
-// Every copied file, expressed as an Odoo asset path.
-const allFiles: string[] = [];
+// Every copied file, expressed as the Odoo asset path it came from, sorted so
+// glob expansion is deterministic (Python's glob returns sorted paths).
+const files: string[] = [];
 for (const sub of ['web', 'vendor']) {
   const base = join(appRoot, sub);
   const prefix = sub === 'web' ? 'web/static/src/' : 'web/static/lib/';
-  const glob = new Bun.Glob('**/*');
-  for (const match of glob.scanSync({ cwd: base })) allFiles.push(prefix + match);
-}
-
-function resolve(name: string, seen: Set<string> = new Set()): string[] {
-  if (seen.has(name)) return [];
-  seen.add(name);
-  const entries = bundles.get(name);
-  if (!entries) return [];
-  const out: string[] = [];
-  for (const entry of entries) {
-    if (typeof entry === 'string') {
-      out.push(...expand(entry, allFiles));
-    } else if ('include' in entry) {
-      out.push(...resolve(entry.include, seen));
-    } else {
-      const regexp = globToRegExp(entry.remove);
-      for (let i = out.length - 1; i >= 0; i -= 1) if (regexp.test(out[i])) out.splice(i, 1);
-    }
+  for (const match of new Bun.Glob('**/*').scanSync({ cwd: base })) {
+    const path = prefix + normalizeAssetPath(match);
+    if (ASSET_EXTENSIONS.has(path.split('.').pop() ?? '')) files.push(path);
   }
-  // Odoo's asset bundler keeps one copy of a file however many globs match it.
-  return [...new Set(out)];
+}
+files.sort();
+
+const manifestBundles = parseAssets(source);
+const resolved = resolveBundles(manifestBundles, files);
+const bundles = new Map(
+  [...resolved].map(([name, paths]) => [name, classifyBundle(paths)] as const),
+);
+
+// A bundle is loadable as a whole unless it is a private fragment (Odoo
+// prefixes those with an underscore: web._assets_core) or a test bundle.
+// Fragments are never compiled alone; they are replayed through the bundles
+// that include them.
+function isLoadable(name: string): boolean {
+  const parts = name.split('.');
+  return (
+    !parts.some((part) => part.startsWith('_')) && !parts.some((part) => part.includes('test'))
+  );
 }
 
-function classify(files: string[]) {
-  const result = {
-    modules: [] as string[],
-    templates: [] as string[],
-    styles: [] as string[],
-    assets: [] as string[],
-  };
-  for (const file of files) {
-    const local = relative(appRoot, toLocal(file) ?? file)
-      .split('\\')
-      .join('/');
-    if (file.endsWith('.js')) result.modules.push(local);
-    else if (file.endsWith('.xml')) result.templates.push(local);
-    else if (file.endsWith('.scss') || file.endsWith('.css')) result.styles.push(local);
-    else result.assets.push(local);
-  }
-  return result;
+const summary = emitAssets({
+  appRoot,
+  source: sourceLabel(manifestPath),
+  bootBundle: BOOT_BUNDLE,
+  bundles,
+  entryBundles: new Set([...bundles.keys()].filter(isLoadable)),
+});
+
+for (const [bundle, kinds] of summary) {
+  const counts = bundles.get(bundle);
+  if (!counts) continue;
+  process.stdout.write(
+    `${bundle}: ${counts.modules.length} modules, ${counts.templates.length} templates, ` +
+      `${counts.styles.length} styles, ${counts.assets.length} assets ` +
+      `(registry ${counts.hash}; entries ${kinds.join(', ') || 'none'})\n`,
+  );
 }
-
-const backend = classify(resolve('web.assets_backend'));
-const output = {
-  // Relative to the app so regenerating on another machine gives the same file.
-  source: relative(appRoot, manifestPath).split('\\').join('/'),
-  bundle: 'web.assets_backend',
-  ...backend,
-};
-const serialized = JSON.stringify(output, null, 2) + '\n';
-writeFileSync(join(appRoot, 'src', 'generated', 'assets.json'), serialized);
-
-// The derived entry files are generated here too, so the committed copies
-// always match assets.json.
-const header = '// Generated by build/generate-assets.ts from web.assets_backend - do not edit.\n';
-// The vendored classic scripts are injected as script tags by the Vite
-// plugin from assets.json, so only the ESM sources are imported here.
-const esmModules = backend.modules.filter((path) => path.startsWith('web/'));
-const scss = backend.styles.filter((path) => path.endsWith('.scss'));
-const css = backend.styles.filter((path) => path.endsWith('.css'));
-writeFileSync(
-  join(appRoot, 'src', 'generated', 'asset-modules.js'),
-  header + esmModules.map((path) => `import '../../${path}';\n`).join(''),
-);
-writeFileSync(
-  join(appRoot, 'src', 'generated', 'asset-styles.js'),
-  header +
-    css.map((path) => `import '../../${path}';\n`).join('') +
-    "import './asset-styles.scss';\n",
-);
-writeFileSync(
-  join(appRoot, 'src', 'generated', 'asset-styles.scss'),
-  '// Generated by build/generate-assets.ts - do not edit.\n' +
-    scss.map((path) => `@import '../../${path.replace(/\.scss$/, '')}';\n`).join(''),
-);
-// The web client caches menus, translations and RPC results per registry
-// hash; tying it to the asset list means a deployment with new assets starts
-// from an empty cache instead of replaying stale ones.
-const registryHash = createHash('sha1').update(serialized).digest('hex').slice(0, 16);
-writeFileSync(
-  join(appRoot, 'src', 'generated', 'registry-hash.ts'),
-  `// Generated by build/generate-assets.ts - do not edit.\nexport const REGISTRY_HASH = '${registryHash}';\n`,
-);
-process.stdout.write(
-  `web.assets_backend: ${backend.modules.length} modules, ${backend.templates.length} templates, ${backend.styles.length} styles, ${backend.assets.length} assets (registry ${registryHash})\n`,
-);

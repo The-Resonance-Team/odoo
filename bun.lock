@@ -203,6 +203,10 @@
         "@types/node": "^26.6.12",
       },
     },
+    "packages/addon-base-automation": {
+      "name": "@odoo/addon-base-automation",
+      "version": "0.0.0",
+    },
     "packages/addon-base-import": {
       "name": "@odoo/addon-base-import",
       "version": "0.0.0",
@@ -226,6 +230,14 @@
         "@types/node": "^26.6.12",
       },
     },
+    "packages/addon-contacts": {
+      "name": "@odoo/addon-contacts",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@types/bun": "^1.3.3",
+        "@types/node": "^26.6.12",
+      },
+    },
     "packages/addon-crm": {
       "name": "@odoo/addon-crm",
       "version": "0.0.0",
@@ -236,6 +248,17 @@
         "@types/bun": "^1.3.3",
         "@types/node": "^26.6.12",
       },
+    },
+    "packages/addon-crm-sale-project": {
+      "name": "@odoo/addon-crm-sale-project",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-crm": "workspace:*",
+      },
+    },
+    "packages/addon-data-recycle": {
+      "name": "@odoo/addon-data-recycle",
+      "version": "0.0.0",
     },
     "packages/addon-delivery": {
       "name": "@odoo/addon-delivery",
@@ -269,6 +292,18 @@
         "@types/node": "^26.6.12",
       },
     },
+    "packages/addon-event-product": {
+      "name": "@odoo/addon-event-product",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-event": "workspace:*",
+        "@odoo/pkg-tax": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.3.3",
+        "@types/node": "^26.6.12",
+      },
+    },
     "packages/addon-event-sale": {
       "name": "@odoo/addon-event-sale",
       "version": "0.0.0",
@@ -284,6 +319,17 @@
     "packages/addon-fleet": {
       "name": "@odoo/addon-fleet",
       "version": "0.0.0",
+      "devDependencies": {
+        "@types/bun": "^1.3.3",
+        "@types/node": "^26.6.12",
+      },
+    },
+    "packages/addon-fleet-maintenance": {
+      "name": "@odoo/addon-fleet-maintenance",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-maintenance": "workspace:*",
+      },
       "devDependencies": {
         "@types/bun": "^1.3.3",
         "@types/node": "^26.6.12",
@@ -1094,13 +1140,21 @@
 
     "@odoo/addon-base-address-extended": ["@odoo/addon-base-address-extended@workspace:packages/addon-base-address-extended"],
 
+    "@odoo/addon-base-automation": ["@odoo/addon-base-automation@workspace:packages/addon-base-automation"],
+
     "@odoo/addon-base-import": ["@odoo/addon-base-import@workspace:packages/addon-base-import"],
 
     "@odoo/addon-bus": ["@odoo/addon-bus@workspace:packages/addon-bus"],
 
     "@odoo/addon-calendar": ["@odoo/addon-calendar@workspace:packages/addon-calendar"],
 
+    "@odoo/addon-contacts": ["@odoo/addon-contacts@workspace:packages/addon-contacts"],
+
     "@odoo/addon-crm": ["@odoo/addon-crm@workspace:packages/addon-crm"],
+
+    "@odoo/addon-crm-sale-project": ["@odoo/addon-crm-sale-project@workspace:packages/addon-crm-sale-project"],
+
+    "@odoo/addon-data-recycle": ["@odoo/addon-data-recycle@workspace:packages/addon-data-recycle"],
 
     "@odoo/addon-delivery": ["@odoo/addon-delivery@workspace:packages/addon-delivery"],
 
@@ -1108,9 +1162,13 @@
 
     "@odoo/addon-event": ["@odoo/addon-event@workspace:packages/addon-event"],
 
+    "@odoo/addon-event-product": ["@odoo/addon-event-product@workspace:packages/addon-event-product"],
+
     "@odoo/addon-event-sale": ["@odoo/addon-event-sale@workspace:packages/addon-event-sale"],
 
     "@odoo/addon-fleet": ["@odoo/addon-fleet@workspace:packages/addon-fleet"],
+
+    "@odoo/addon-fleet-maintenance": ["@odoo/addon-fleet-maintenance@workspace:packages/addon-fleet-maintenance"],
 
     "@odoo/addon-gamification": ["@odoo/addon-gamification@workspace:packages/addon-gamification"],
 

@@ -24,8 +24,8 @@ if (!session.authenticated) {
 
 async function boot() {
   await import('@web/owl2/owl3_compatibility_layer');
-  await import('./generated/asset-modules');
-  await import('./generated/asset-styles');
+  await import('./generated/asset-modules.web.assets_backend');
+  await import('./generated/asset-styles.web.assets_backend');
   await import('./templates-registry');
 
   const { rpc } = await import('@web/core/network/rpc');
@@ -35,6 +35,15 @@ async function boot() {
   // The bus service (websocket notifications) registers in the services
   // registry; it connects lazily when something first uses it.
   await import('./core/bus/bus-service');
+
+  // The client loads lazy bundles by name through assets.loadBundle (Odoo
+  // fetches /web/bundle/<name>); serve the generated local entries instead.
+  const [{ assets }, { installAssetBridge }, { ASSET_BUNDLES }] = await Promise.all([
+    import('@web/core/assets'),
+    import('./core/asset-loader'),
+    import('./generated/asset-bundles'),
+  ]);
+  installAssetBridge({ target: assets, bundles: ASSET_BUNDLES });
 
   // The copied menu service fetches /web/webclient/load_menus with GET, while
   // the API exposes it as POST: preload it through the route registry so the

@@ -24,6 +24,44 @@ glue tests, and `bun check` typechecks the glue.
 The vendored Odoo tree is excluded from the repo formatter and linter
 (`.oxfmtrc.json`, `.oxlintrc.json`) because it is copied, not authored here.
 
+### Asset bundles
+
+`build/generate-assets.ts` replays the `assets` dict of the web addon's
+`__manifest__.py` (the Odoo checkout's `addons/web/__manifest__.py`, passed
+as the optional first argument). Every bundle of the manifest is resolved in
+manifest order with Odoo's semantics (`odoo/addons/base/models/ir_asset.py`):
+
+- globs, `('include', bundle)`, `('remove', glob)` and the target directives
+  (`after`, `before`, `replace`), with first-copy-wins dedupe: a removed file
+  can be appended again later;
+- only files copied into this app are replayed: the Odoo path
+  `web/static/src/...` maps to `web/...` and `web/static/lib/...` to
+  `vendor/...`, and only Odoo's asset extensions are considered;
+- `src/generated/assets.json` keeps one classified list per bundle
+  (modules, templates, styles, assets) with a per-bundle registry hash.
+  `web.assets_backend` is also kept at the top level because the Vite plugin
+  and the template registry read it there;
+- one entry file per loadable bundle is written: `asset-modules.<bundle>.js`
+  (the ESM sources), `asset-classic.<bundle>.js` (the vendored classic
+  scripts, loaded as `?url` script tags), `asset-styles.<bundle>.js` plus its
+  `.scss` aggregate, and `asset-templates.<bundle>.js`. `asset-bundles.js`
+  maps every bundle name to its entries and hash;
+- private fragments (`web._assets_*`) and test bundles are listed in
+  `assets.json` but get no entry files: Odoo only ever compiles them as part
+  of the bundle that includes them.
+
+The output is reproducible: the copied-file scan is sorted, paths are
+relative, bundles keep the manifest order and every list is deduplicated.
+
+At runtime `src/core/asset-loader.ts` replaces `assets.loadBundle`
+(`@web/core/assets`). The client still decides which bundle it needs (a graph
+view asks for `web.assets_backend_lazy`, the calendar for
+`web.fullcalendar_lib`, ...), but the bridge imports the local entries in
+Odoo's order instead of fetching `/web/bundle/<name>` from a server; classic
+scripts load first, as script tags. The frontend and public bundles are
+registered the same way, so code navigating to those pages can load them, and
+a bundle the manifest does not define keeps Odoo's HTTP loader.
+
 ## The new API client
 
 `src/core/network/api-client.ts` replaces Odoo's JSON-RPC transport. It
@@ -99,6 +137,8 @@ the same minified name (Vite splits the boot's dynamic imports by default).
 - [x] API client transport, RPC parsing, route registry and tests.
 - [x] The full module and template list in Odoo's asset order
       (`build/generate-assets.ts` -> `src/generated/`).
+- [x] Every manifest bundle resolved (includes, removes, target directives,
+      globs), with per-bundle entry files served to the client's asset loader.
 - [x] The SCSS bundle in Odoo's order, compiled as one stylesheet.
 - [x] Wire `rpc.js` to `ApiClient` and add the session endpoint.
 - [x] Populate the route registry for the boot and home-menu calls.

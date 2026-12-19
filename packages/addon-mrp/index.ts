@@ -15,6 +15,14 @@ export type { WorkorderState, WorkorderStateInput } from './lib/mrp-workorder-st
 export { computeWorkorderState } from './lib/mrp-workorder-state';
 
 export type {
+  IsProducedInput,
+  QtyReadyBlocker,
+  QtyReadyInput,
+  QtyToProduceInput,
+} from './lib/mrp-workorder-qty';
+export { computeIsProduced, computeQtyReady, computeQtyToProduce } from './lib/mrp-workorder-qty';
+
+export type {
   DurationExpectedInput,
   DurationInput,
   DurationResult,

@@ -64,7 +64,7 @@ not mean the ORM wiring is ported.
 | --- | --- | --- | --- |
 | `_compute_driver_employee_id` | `14-33` | `selectDriverEmployee` | **Ported**: same matching as the vehicle compute, with the vehicle's company. Odoo cases: `test_driver_employee_multi_company`, `test_driver_employee_other_company`. |
 | `_compute_attachment_number` | `35-41` | `computeAttachmentNumber` | **Ported**: the ir.attachment `_read_group` rows are an input; a record without a row counts 0. |
-| `create` / `_update_vehicle_driver` | `51-74` | `planVehicleDriverFromAssignation` | **Ported** as a plan: a vehicle without driver gets the assignation driver when today is in the period, and `plan_to_change_vehicle` is cleared; the `skip_driver_history` context is an input. Odoo case: `test_assignation_log_create_sets_vehicle_driver`. |
+| `create` / `_update_vehicle_driver` | `51-74` | `planVehicleDriverFromAssignation` | **Ported** as a plan: a vehicle without driver gets the assignation driver when today is in the period, and `plan_to_change_vehicle` is cleared; the `skip_driver_history` context is an input. The loop replays Odoo's sequential vehicle state, so a later assignation for a vehicle assigned earlier in the same batch is skipped. Odoo case: `test_assignation_log_create_sets_vehicle_driver`. |
 | `_check_date_overlap` (domain) | `76-97` | `assignationOverlaps` | **Ported** as the overlap predicate with SQL three-valued logic (NULL comparisons do not match), including the base domain `vehicle_id = rec.vehicle_id AND id != rec.id`. Odoo case: `test_assignation_overlap_validation`. |
 | `_check_date_overlap` (message) | `99-106` | `formatAssignationOverlapMessage` | **Ported**: the ValidationError message with the vehicle, overlapping driver and period; an open end is "Ongoing". The search and raise are the caller's. |
 | `action_get_attachment_view` | `43-49` | none | **Out of scope**: window action and views. |
@@ -104,7 +104,7 @@ not mean the ORM wiring is ported.
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-hr-fleet/tests/` (48 tests across six files):
+**Verified** by `packages/addon-hr-fleet/tests/` (50 tests across six files):
 license plate join and search domains (negative operators, `in` with a
 falsy value, Python False equality), car counts, work-contact car check and
 sync plan; driver employee selection (company preference, partner fallback,
@@ -132,10 +132,6 @@ views, data files and DML.
 The `addon-fleet` integration is deferred: `packages/addon-fleet` exists
 (tier 3), but `addon-hr-fleet` does not import it yet, so how the HR package
 will consume its vehicle types is tracked and not decided.
-`planVehicleDriverFromAssignation` also differs on multi-record batches:
-Odoo writes each vehicle's driver as it loops, so a second assignation for
-the same still-driverless vehicle in one batch is skipped by Odoo (the
-vehicle now has a driver) but planned by the port from its input snapshot.
 
 Evidence: `odoo-old/addons/hr_fleet/models/{hr_employee,hr_employee_departure,
 fleet_vehicle,fleet_vehicle_assignation_log,fleet_vehicle_log_contract,

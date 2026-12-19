@@ -68,7 +68,10 @@ export interface AssignationDriverInput {
  * _update_vehicle_driver (:60-74): a new assignation log assigns its driver to
  * the vehicle only when the vehicle exists, has no driver yet, and today is
  * inside the assignation period (an open start or end bound does not
- * exclude). It also clears `plan_to_change_vehicle`.
+ * exclude). It also clears `plan_to_change_vehicle`. Odoo loops over the
+ * created records and writes each vehicle as it goes, so a second
+ * assignation for the same vehicle in one batch sees the driver written by
+ * the first; the port replays that sequential state from the input snapshot.
  */
 export function planVehicleDriverFromAssignation(
   input: AssignationDriverInput,
@@ -76,16 +79,20 @@ export function planVehicleDriverFromAssignation(
   if (input.skipDriverHistory) {
     return [];
   }
+  const currentDriverByVehicle = new Map<bigint, bigint | null>();
   const assignments: VehicleDriverAssignment[] = [];
   for (const assignation of input.assignations) {
+    if (assignation.vehicleId === null) {
+      continue;
+    }
+    // vehicle.driver_id, re-read after each write of the loop.
+    let currentDriver = currentDriverByVehicle.get(assignation.vehicleId);
+    if (currentDriver === undefined) {
+      currentDriver = assignation.vehicleDriverId;
+    }
     const started = assignation.dateStart !== null && assignation.dateStart > input.today;
     const ended = assignation.dateEnd !== null && assignation.dateEnd < input.today;
-    if (
-      assignation.vehicleId === null ||
-      assignation.vehicleDriverId !== null ||
-      started ||
-      ended
-    ) {
+    if (currentDriver !== null || started || ended) {
       continue;
     }
     assignments.push({
@@ -94,6 +101,7 @@ export function planVehicleDriverFromAssignation(
       driverId: assignation.driverId,
       planToChangeVehicle: false,
     });
+    currentDriverByVehicle.set(assignation.vehicleId, assignation.driverId);
   }
   return assignments;
 }

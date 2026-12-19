@@ -98,6 +98,34 @@ describe('planVehicleDriverFromAssignation (_update_vehicle_driver, :60-74)', ()
     ).toHaveLength(1);
   });
 
+  test('a second assignation for the same vehicle in one batch is skipped', () => {
+    // Odoo writes the vehicle driver inside the loop, so the next record of
+    // the same vehicle already sees a driver.
+    expect(
+      planVehicleDriverFromAssignation({
+        skipDriverHistory: false,
+        assignations: [
+          { ...base, assignationLogId: 1n, driverId: 9n },
+          { ...base, assignationLogId: 2n, driverId: 10n },
+        ],
+        today,
+      }),
+    ).toEqual([{ assignationLogId: 1n, vehicleId: 1n, driverId: 9n, planToChangeVehicle: false }]);
+  });
+
+  test('a first assignation that does not assign leaves the vehicle free', () => {
+    expect(
+      planVehicleDriverFromAssignation({
+        skipDriverHistory: false,
+        assignations: [
+          { ...base, assignationLogId: 1n, driverId: 9n, dateStart: '2026-01-17' },
+          { ...base, assignationLogId: 2n, driverId: 10n },
+        ],
+        today,
+      }),
+    ).toEqual([{ assignationLogId: 2n, vehicleId: 1n, driverId: 10n, planToChangeVehicle: false }]);
+  });
+
   test('no vehicle or the skip context does nothing', () => {
     expect(
       planVehicleDriverFromAssignation({

@@ -23,10 +23,10 @@ export interface ModuleVersionPlan {
 export function importedModuleNames(modules: Iterable<ModuleStateRef>): string[] {
   const seen = new Set<string>();
   const names: string[] = [];
-  for (const module of modules) {
-    if (module.imported && module.state === 'installed' && !seen.has(module.name)) {
-      seen.add(module.name);
-      names.push(module.name);
+  for (const record of modules) {
+    if (record.imported && record.state === 'installed' && !seen.has(record.name)) {
+      seen.add(record.name);
+      names.push(record.name);
     }
   }
   return names;
@@ -76,11 +76,11 @@ export function modulesToDeleteOnUninstall(
 export function installedVersionPlan(modules: Iterable<VersionModuleRef>): ModuleVersionPlan {
   const updates: { id: number; version: string }[] = [];
   const remainingIds: number[] = [];
-  for (const module of modules) {
-    if (module.imported && module.latestVersion) {
-      updates.push({ id: module.id, version: module.latestVersion });
+  for (const record of modules) {
+    if (record.imported && record.latestVersion) {
+      updates.push({ id: record.id, version: record.latestVersion });
     } else {
-      remainingIds.push(module.id);
+      remainingIds.push(record.id);
     }
   }
   return { updates, remainingIds };

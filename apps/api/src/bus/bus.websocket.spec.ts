@@ -29,12 +29,18 @@ function opened(socket: WebSocket): Promise<void> {
   });
 }
 
-async function waitFor(predicate: () => boolean, timeoutMs = 2000): Promise<void> {
+function waitFor(predicate: () => boolean, timeoutMs = 2000): Promise<void> {
   const start = Date.now();
-  while (!predicate()) {
-    if (Date.now() - start > timeoutMs) throw new Error('timed out waiting for the websocket');
-    await new Promise((resolve) => setTimeout(resolve, 10));
-  }
+  return new Promise((resolve, reject) => {
+    const tick = (): void => {
+      if (predicate()) return resolve();
+      if (Date.now() - start > timeoutMs) {
+        return reject(new Error('timed out waiting for the websocket'));
+      }
+      setTimeout(tick, 10);
+    };
+    tick();
+  });
 }
 
 describe('bus over websocket', () => {

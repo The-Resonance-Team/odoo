@@ -5,13 +5,7 @@ import { Intervals } from '@odoo/addon-resource';
 import {
   combineWallDateAndTime,
   computeUnusualDays,
-  formatFullcalendarBusinessHours,
-  getAttendeePeriod,
-  getUnusualDays,
   getWorkingDaysForAllAttendees,
-  getWorkingHoursForAllAttendees,
-  intervalToBusinessHours,
-  intervalsToBusinessDays,
 } from '../index';
 
 // Odoo 20 source: odoo-old/addons/hr_calendar/models/res_partner.py (pinned
@@ -31,9 +25,6 @@ const at = (date: string, hour = 0, minute = 0, second = 0, ms = 0): Date =>
 
 const intervals = (...pairs: [Date, Date][]): Intervals<Date, unknown> =>
   new Intervals<Date, unknown>(pairs.map(([start, stop]) => [start, stop, null] as const));
-
-const PERIOD_START = at('2023-12-04');
-const PERIOD_STOP = at('2023-12-08', 23, 59, 59);
 
 describe('getWorkingDaysForAllAttendees (:118-135)', () => {
   test('the local days of the common schedule', () => {

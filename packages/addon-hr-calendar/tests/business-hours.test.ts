@@ -4,11 +4,9 @@ import { Intervals } from '@odoo/addon-resource';
 
 import {
   combineWallDateAndTime,
-  computeUnusualDays,
   formatFullcalendarBusinessHours,
   getAttendeePeriod,
   getUnusualDays,
-  getWorkingDaysForAllAttendees,
   getWorkingHoursForAllAttendees,
   intervalToBusinessHours,
   intervalsToBusinessDays,

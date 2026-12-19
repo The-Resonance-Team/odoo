@@ -9,7 +9,6 @@ import {
   planRecurrenceWrite,
   RECURRENCE_GOOGLE_SYNCED_FIELDS,
   shouldRecreateRecurrence,
-  shouldSyncRecurrence,
   transformRruleForGoogle,
 } from '../index';
 

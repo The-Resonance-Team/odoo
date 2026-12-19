@@ -50,7 +50,9 @@ export function parseGmailOauthState(raw: string | null | undefined): GmailOauth
 
 /** hmac.compare_digest for ASCII strings (odoo/tools/misc.py:1641). */
 function constantTimeEquals(left: string, right: string): boolean {
-  if (/[^\x00-\x7f]/.test(left) || /[^\x00-\x7f]/.test(right)) {
+  const isAscii = (value: string): boolean =>
+    [...value].every((char) => (char.codePointAt(0) as number) <= 0x7f);
+  if (!isAscii(left) || !isAscii(right)) {
     throw new TypeError('comparing strings with non-ASCII characters is not supported');
   }
   const length = Math.max(left.length, right.length);

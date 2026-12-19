@@ -2,7 +2,6 @@
 // Source: odoo-old/addons/google_gmail/models/google_gmail_mixin.py:42-136.
 
 import {
-  DATABASE_UUID_PARAM,
   DEFAULT_GMAIL_IAP_ENDPOINT,
   GMAIL_AUTHORIZE_ENDPOINT,
   GMAIL_CONFIRM_PATH,

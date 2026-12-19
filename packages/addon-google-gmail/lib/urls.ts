@@ -151,7 +151,13 @@ export function urlJoin(base: string, extra: string): string {
   let path = baseParts.path;
   if (extraPath) {
     // Python lstrip('/\\\x00-\x20'): slashes, backslashes, controls and space.
-    extraPath = extraPath.replace(/^[/\\\u0000-\u0020]+/, '');
+    let start = 0;
+    while (start < extraPath.length) {
+      const char = extraPath[start] as string;
+      if (char !== '/' && char !== '\\' && extraPath.charCodeAt(start) > 0x20) break;
+      start += 1;
+    }
+    extraPath = extraPath.slice(start);
     path = `${path}/${extraPath}`;
   }
   path = path.replace(/\/+/g, '/');

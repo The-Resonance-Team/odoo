@@ -32,6 +32,10 @@ async function boot() {
   installRpcBridge({ transport: rpc, fallback: true });
   installHttpBridge();
 
+  // The bus service (websocket notifications) registers in the services
+  // registry; it connects lazily when something first uses it.
+  await import('./core/bus/bus-service');
+
   // The copied menu service fetches /web/webclient/load_menus with GET, while
   // the API exposes it as POST: preload it through the route registry so the
   // service reuses this promise (odoo.loadMenusPromise) instead of its request.

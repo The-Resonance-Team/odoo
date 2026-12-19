@@ -46,12 +46,15 @@ Status is per method, not general parity. "Ported" means the pure body is in
 | `mrp.workcenter.productivity.loss._convert_to_duration` | `mrp_workcenter.py:498-511` | `DurationOptions.workingHours` | **Partially ported**: the elapsed-minutes branch and the 2-digit Python round are ported; the resource-calendar working-hours branch is a caller seam because the calendar is not ported. |
 | `odoo.tools.intervals.Intervals` normalization | `odoo/tools/intervals.py:11-60` | internal `mergeIntervals` | **Ported semantics** for the totals: empty spans dropped, boundaries sorted (start before stop), overlapping and adjacent spans united. |
 | `odoo.tools.date_utils.sum_intervals` | `odoo/tools/date_utils.py:450-455` | `getActualDuration` | **Ported** as the merged-span sum in hours. |
-| `mrp.routing.workcenter._compute_time_cycle` | `mrp_routing.py:76-121` | none (`operationTimeCycle` input) | **Gap**: the historical-workorder average and the operation cycle/total fields are not ported. `computeDurationExpected` takes the resolved `operation_id.time_cycle` as an input. |
+| `mrp.routing.workcenter._compute_time_cycle` | `mrp_routing.py:76-121` | `computeTimeCycle`, `computeOperationTotals` | **Partially ported** (see [MRP master data](mrp-master.md)): the manual/computed time cycle, history averaging, capacity normalization, cycle count, total duration and show flag. The workorder search/limit and context/product resolution are inputs; `computeDurationExpected` takes the resolved `operation_id.time_cycle` as an input. |
 | `mrp.workorder.set_state` | `178-201` | none | **Out of scope**: state actions. |
 | `mrp.workorder.write`, `create`, `unlink` | `302-316, 490-588` | none | **Out of scope**: ORM/DML, sequencing, planning date propagation. |
 | `mrp.workorder.button_start`, `button_finish`, `end_previous`, `end_all`, `button_pending`, `button_unblock`, `action_cancel`, `_action_reset_to_progress`, `_action_reset_to_draft`, `action_mark_as_done` | `709-825, 1017-1024` | none | **Out of scope**: state and time-tracking actions/writes. |
 | `mrp.workorder._set_duration` | `345-405` | none | **Out of scope**: employee/session handling and time-tracking writes. |
-| `mrp.workorder._compute_qty_ready`, `_compute_qty_remaining`, `_compute_qty_to_produce`, `_compute_is_produced`, `_compute_qty_producing`, `_set_qty_producing`, `_update_qty_producing` | `209-217, 220-239, 319-322, 889-894, 984-987, 1127-1132` | none | **Out of scope**: quantity computes; their results are inputs of the state and duration ports. |
+| `_compute_qty_ready` | `220-239` | `computeQtyReady` | **Ported**, verified for done/cancel (0), no blockers and only-cancelled blockers (remaining), the cap by each non-cancelled blocker's produced plus carried quantity, the smallest blocker, ignored cancelled blockers and a negative result. |
+| `_compute_is_produced` | `319-322` | `computeIsProduced` | **Ported**, verified for a missing production unit (false), at-least-production quantities and the Product Unit compare precision. |
+| `_compute_qty_to_produce` | `1127-1132` | `computeQtyToProduce` | **Ported**, verified for cancel (0), the carried quantity removed and the zero floor. |
+| `mrp.workorder._compute_qty_remaining`, `_compute_qty_producing`, `_set_qty_producing`, `_update_qty_producing` | `209-217, 889-894, 984-987` | none | **Out of scope**: remaining-quantity rounding needs the unit's own rounding, and the producing quantity is a production write. |
 | `mrp.workorder._compute_dates`, `_set_dates`, `_calculate_date_finished`, `_calculate_duration_expected`, `_onchange_operation_id`, `_onchange_date_start`, `_onchange_date_finished`, `_compute_is_planned`, `_search_is_planned`, `_compute_production_date` | `204-206, 241-270, 435-450, 453-455, 457-488` | none | **Out of scope**: planning dates, onchanges and calendar-based duration. |
 | `mrp.workorder._action_confirm`, `_action_plan`, `action_replan`, `web_resequence`, `action_plan`, `action_unplan` | `590-682, 827-886, 1026-1037` | none | **Out of scope**: planning and scheduling. |
 | `mrp.workorder._compute_cost`, `_cal_cost`, `_compute_expected_operation_cost`, `_compute_current_operation_cost`, `_set_cost_mode` | `341-343, 695-707, 1043-1047, 1155-1162` | none | **Out of scope**: cost computes and cost mode. |
@@ -62,12 +65,13 @@ Status is per method, not general parity. "Ported" means the pure body is in
 
 ## Verified versus unknown
 
-**Verified** by `packages/addon-mrp/tests/` (53 tests, 74 expects across four
+**Verified** by `packages/addon-mrp/tests/` (59 tests, 81 expects across four
 files): capacity selection and conversion; expected duration from cycle time,
 capacity, efficiency, ratio and alternative workcenter; the state decision; the
-duration, per-unit duration, deviation, remaining time and progress; and the
-time-tracking totals (interval merge, loss-type grouping, now fallbacks,
-calendar seam and 2-digit Python rounding). Expected values are transcribed from
+ready, produced and to-produce quantities; the duration, per-unit duration,
+deviation, remaining time and progress; and the time-tracking totals (interval
+merge, loss-type grouping, now fallbacks, calendar seam and 2-digit Python
+rounding). Expected values are transcribed from
 the Odoo source; the capacity, cycle and state cases also follow the cited Odoo
 tests. No differential run against a live Odoo is included in this slice.
 

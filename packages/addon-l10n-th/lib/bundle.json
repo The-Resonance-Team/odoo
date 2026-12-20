@@ -1,0 +1,5531 @@
+{
+  "provenance": {
+    "module": "l10n_th",
+    "template": "th",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.tax-th.csv",
+      "data/template/account.tax.group-th.csv",
+      "data/template/account.fiscal.position-th.csv",
+      "data/template/account.account-th.csv"
+    ],
+    "reportXml": "data/account_tax_report_data.xml (counted only; structure hand-encoded)"
+  },
+  "counts": {
+    "accountRows": 145,
+    "taxGroups": 9,
+    "fiscalPositions": 5,
+    "taxes": 48,
+    "percentTaxes": 48,
+    "groupTaxes": 0,
+    "repartitionLines": 194,
+    "tagNames": 128,
+    "fiscalPositionLinks": 74,
+    "reportColumns": 1,
+    "reportLines": 16,
+    "reportExpressions": 18
+  },
+  "reportCounts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 16,
+    "expressions": 18
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_th_account_111100",
+      "code": "111100",
+      "name": {
+        "en_US": "Cash on Hand",
+        "th_TH": "เงินสดในมือ"
+      },
+      "description": {
+        "en_US": "Physical cash in safe or tills. Reconcile with daily cash counts.",
+        "th_TH": "เงินสดที่มีอยู่จริงในตู้เซฟหรือลิ้นชักเก็บเงิน ตรวจสอบยอดกับรายงานการนับเงินสดประจำวัน"
+      },
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_111200",
+      "code": "111200",
+      "name": {
+        "en_US": "Bank Deposits",
+        "th_TH": "เงินฝากธนาคาร"
+      },
+      "description": {
+        "en_US": "Funds in savings/current accounts. Reconcile with monthly bank statements.",
+        "th_TH": "เงินฝากในบัญชีออมทรัพย์หรือกระแสรายวัน ตรวจสอบยอดกับ Bank Statement ประจำเดือน"
+      },
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_111201",
+      "code": "111201",
+      "name": {
+        "en_US": "Bank Suspense Account",
+        "th_TH": "บัญชีพักรอตรวจสอบ (ธนาคาร)"
+      },
+      "description": {
+        "en_US": "Temporary holding account for imported bank transactions pending reconciliation.",
+        "th_TH": "บัญชีพักสำหรับรายการบัญชีธนาคารที่นำเข้ามาแล้วแต่รอการกระทบยอด"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_111202",
+      "code": "111202",
+      "name": {
+        "en_US": "Liquidity Transfer",
+        "th_TH": "บัญชีพักโอนเงินระหว่างกัน"
+      },
+      "description": {
+        "en_US": "Interim clearing account for internal fund transfers between bank or cash journals.",
+        "th_TH": "บัญชีพักสำหรับการโอนเงินภายในระหว่างสมุดเงินสดหรือสมุดธนาคาร"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_111300",
+      "code": "111300",
+      "name": {
+        "en_US": "Cash Equivalents",
+        "th_TH": "รายการเทียบเท่าเงินสด"
+      },
+      "description": {
+        "en_US": "Highly liquid short-term investments convertible to known cash amounts.",
+        "th_TH": "เงินลงทุนระยะสั้นที่มีสภาพคล่องสูง สามารถเปลี่ยนเป็นเงินสดได้ในจำนวนที่ทราบได้แน่นอน"
+      },
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_112100",
+      "code": "112100",
+      "name": {
+        "en_US": "Trade Receivables",
+        "th_TH": "ลูกหนี้การค้า"
+      },
+      "description": {
+        "en_US": "Amounts owed by customers for goods sold or services rendered on credit.",
+        "th_TH": "ยอดเงินที่ลูกค้าค้างชำระจากการขายสินค้าหรือให้บริการแบบเชื่อ (เครดิต)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_112101",
+      "code": "112101",
+      "name": {
+        "en_US": "Trade Receivables (POS)",
+        "th_TH": "ลูกหนี้การค้า (POS)"
+      },
+      "description": {
+        "en_US": "Amounts owed by POS customers for goods sold or services rendered on credit.",
+        "th_TH": "ยอดเงินที่ลูกค้าหน้าร้าน (POS) ค้างชำระจากการขายสินค้าหรือบริการ"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_112190",
+      "code": "112190",
+      "name": {
+        "en_US": "Allowance for Doubtful Accounts",
+        "th_TH": "ค่าเผื่อหนี้สงสัยจะสูญ"
+      },
+      "description": {
+        "en_US": "Estimated portion of receivables unlikely to be collected (Contra Asset).",
+        "th_TH": "ประมาณการยอดลูกหนี้ที่คาดว่าจะเก็บเงินไม่ได้ (บัญชีปรับมูลค่าสินทรัพย์)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_112200",
+      "code": "112200",
+      "name": {
+        "en_US": "Other Receivables",
+        "th_TH": "ลูกหนี้อื่น"
+      },
+      "description": {
+        "en_US": "Non-trade receivables such as loans to employees or insurance claims.",
+        "th_TH": "ลูกหนี้ที่ไม่ใช่การค้า เช่น เงินให้กู้ยืมแก่พนักงาน หรือเงินชดเชยประกันภัย"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_113100",
+      "code": "113100",
+      "name": {
+        "en_US": "Goods for resale",
+        "th_TH": "สินค้าสำเร็จรูป / สินค้าเพื่อขาย"
+      },
+      "description": {
+        "en_US": "Finished goods purchased specifically for resale to customers.",
+        "th_TH": "สินค้าสำเร็จรูปที่ซื้อมาเพื่อขายต่อให้แก่ลูกค้าโดยเฉพาะ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_113200",
+      "code": "113200",
+      "name": {
+        "en_US": "Raw materials",
+        "th_TH": "วัตถุดิบ"
+      },
+      "description": {
+        "en_US": "Basic materials kept on hand for use in the production process.",
+        "th_TH": "วัสดุพื้นฐานที่เก็บไว้เพื่อใช้ในกระบวนการผลิต"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_113300",
+      "code": "113300",
+      "name": {
+        "en_US": "Consumables",
+        "th_TH": "วัสดุสิ้นเปลือง"
+      },
+      "description": {
+        "en_US": "Supplies used in operations (e.g., packaging) that are not direct product costs.",
+        "th_TH": "วัสดุที่ใช้ในการดำเนินงาน (เช่น บรรจุภัณฑ์) ที่ไม่ใช่ต้นทุนสินค้าโดยตรง"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_113400",
+      "code": "113400",
+      "name": {
+        "en_US": "Work in Process",
+        "th_TH": "งานระหว่างทำ"
+      },
+      "description": {
+        "en_US": "Goods currently in production but not yet completed.",
+        "th_TH": "สินค้าที่อยู่ระหว่างกระบวนการผลิตแต่ยังผลิตไม่เสร็จสมบูรณ์"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_113900",
+      "code": "113900",
+      "name": {
+        "en_US": "Allowance for Inventory Decline",
+        "th_TH": "ค่าเผื่อมูลค่าสินค้าลดลง"
+      },
+      "description": {
+        "en_US": "Provision to reduce inventory value if market price drops below cost.",
+        "th_TH": "การตั้งสำรองเพื่อลดมูลค่าสินค้าคงเหลือ หากราคาตลาดต่ำกว่าราคาทุน"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_114100",
+      "code": "114100",
+      "name": {
+        "en_US": "Undue Input VAT",
+        "th_TH": "ภาษีซื้อยังไม่ถึงกำหนด"
+      },
+      "description": {
+        "en_US": "Suspense VAT: Input tax from service bills received but not yet paid. Move to 'Input VAT' upon payment.",
+        "th_TH": "ภาษีซื้อจากค่าบริการที่ได้รับใบแจ้งหนี้แล้วแต่ยังไม่ได้ชำระเงิน (จะย้ายไป \"ภาษีซื้อ\" เมื่อจ่ายเงิน)"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_114200",
+      "code": "114200",
+      "name": {
+        "en_US": "Input VAT",
+        "th_TH": "ภาษีซื้อ"
+      },
+      "description": {
+        "en_US": "Tax paid on purchases. Balance is transferred to VAT Payable/Receivable at month-end.",
+        "th_TH": "ภาษีที่จ่ายจากการซื้อสินค้า/บริการ ยอดนี้จะนำไปหักลบกับภาษีขายหรือขอคืนภาษีได้"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_114300",
+      "code": "114300",
+      "name": {
+        "en_US": "WHT Creditable",
+        "th_TH": "ภาษีเงินได้ถูกหัก ณ ที่จ่าย (สินทรัพย์)"
+      },
+      "description": {
+        "en_US": "Prepaid Tax: Income tax deducted by customers when paying you. Claimable against year-end CIT.",
+        "th_TH": "ภาษีที่ถูกลูกค้าหักไว้เมื่อรับชำระเงิน สามารถนำไปเครดิตภาษีเงินได้นิติบุคคลสิ้นปี"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_114400",
+      "code": "114400",
+      "name": {
+        "en_US": "VAT Receivable",
+        "th_TH": "ลูกหนี้กรมสรรพากร (ขอคืน VAT)"
+      },
+      "description": {
+        "en_US": "Net tax refund due from the Revenue Dept (if Input VAT > Output VAT).",
+        "th_TH": "ยอดขอคืนภาษีสุทธิจากกรมสรรพากร (กรณีภาษีซื้อมากกว่าภาษีขาย)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_114401",
+      "code": "114401",
+      "name": {
+        "en_US": "WHT Receivable",
+        "th_TH": "ภาษีหัก ณ ที่จ่ายรอเครดิต/ขอคืน"
+      },
+      "description": {
+        "en_US": "Tax Closing Account: Consolidated WHT tax credits transferred from daily accounts. To be claimed against annual Corporate Income Tax (P.N.D. 50).",
+        "th_TH": "บัญชีรวบรวมเครดิตภาษีหัก ณ ที่จ่ายรายวัน เพื่อนำไปเครดิตภาษีเงินได้ประจำปี (ภ.ง.ด. 50)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_114500",
+      "code": "114500",
+      "name": {
+        "en_US": "Prepaid CIT (PND 51)",
+        "th_TH": "ภาษีเงินได้นิติบุคคลจ่ายล่วงหน้า (ภ.ง.ด. 51)"
+      },
+      "description": {
+        "en_US": "Prepaid Tax: Corporate Income Tax paid mid-year (Form PND 51). Creditable against annual tax.",
+        "th_TH": "ภาษีเงินได้นิติบุคคลครึ่งปีที่ชำระแล้ว (ภ.ง.ด. 51) ใช้เครดิตภาษีประจำปีได้"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_115100",
+      "code": "115100",
+      "name": {
+        "en_US": "Temporary Investments",
+        "th_TH": "เงินลงทุนชั่วคราว"
+      },
+      "description": {
+        "en_US": "Investments held for trading or short-term gains (e.g., stocks, bonds).",
+        "th_TH": "เงินลงทุนที่ถือไว้เพื่อค้าหรือหากำไรระยะสั้น (เช่น หุ้น, พันธบัตร)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_115200",
+      "code": "115200",
+      "name": {
+        "en_US": "Biological Assets (Current)",
+        "th_TH": "สินทรัพย์ชีวภาพ (หมุนเวียน)"
+      },
+      "description": {
+        "en_US": "Living animals or plants held for sale or harvest within one accounting period.",
+        "th_TH": "สัตว์หรือพืชที่มีชีวิตที่ถือไว้เพื่อขายหรือเก็บเกี่ยวภายในรอบบัญชีเดียว"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_121100",
+      "code": "121100",
+      "name": {
+        "en_US": "Investments in Associates",
+        "th_TH": "เงินลงทุนในบริษัทร่วม"
+      },
+      "description": {
+        "en_US": "Long-term equity investments where the company has significant influence (20-50%).",
+        "th_TH": "เงินลงทุนระยะยาวในหุ้นทุนที่บริษัทมีอิทธิพลอย่างมีนัยสำคัญ (ถือหุ้น 20-50%)"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_122100",
+      "code": "122100",
+      "name": {
+        "en_US": "Investment Property",
+        "th_TH": "อสังหาริมทรัพย์เพื่อการลงทุน"
+      },
+      "description": {
+        "en_US": "Land or buildings held specifically to earn rentals or for capital appreciation.",
+        "th_TH": "ที่ดินหรืออาคารที่ถือครองเพื่อหาประโยชน์จากค่าเช่า หรือหวังผลกำไรจากการเพิ่มขึ้นของราคา"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123100",
+      "code": "123100",
+      "name": {
+        "en_US": "Land",
+        "th_TH": "ที่ดิน"
+      },
+      "description": {
+        "en_US": "Land owned for operations. Not depreciated.",
+        "th_TH": "ที่ดินที่ใช้ในการดำเนินงาน (ไม่มีการคิดค่าเสื่อมราคา)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123150",
+      "code": "123150",
+      "name": {
+        "en_US": "Land Improvements",
+        "th_TH": "ส่วนปรับปรุงที่ดิน"
+      },
+      "description": {
+        "en_US": "Cost of paving, fencing, or drainage systems.",
+        "th_TH": "ต้นทุนการปรับปรุงพื้นที่ เช่น การลาดยาง ทำรั้ว หรือระบบระบายน้ำ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123151",
+      "code": "123151",
+      "name": {
+        "en_US": "Accum. Depr. - Land Improvements",
+        "th_TH": "ค่าเสื่อมราคาสะสม - ส่วนปรับปรุงที่ดิน"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for land improvements.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับส่วนปรับปรุงที่ดิน"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123200",
+      "code": "123200",
+      "name": {
+        "en_US": "Buildings (Structure)",
+        "th_TH": "อาคาร (โครงสร้าง)"
+      },
+      "description": {
+        "en_US": "Cost of main building structures owned by the company.",
+        "th_TH": "ราคาทุนของโครงสร้างตัวอาคารหลักที่บริษัทเป็นเจ้าของ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123201",
+      "code": "123201",
+      "name": {
+        "en_US": "Accum. Depr. - Buildings",
+        "th_TH": "ค่าเสื่อมราคาสะสม - อาคาร"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for buildings.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับอาคาร"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123210",
+      "code": "123210",
+      "name": {
+        "en_US": "Building Installations",
+        "th_TH": "งานระบบประกอบอาคาร"
+      },
+      "description": {
+        "en_US": "Integrated systems like HVAC, solar panels, or elevators with shorter lives.",
+        "th_TH": "ระบบที่ติดตั้งในอาคาร เช่น HVAC, แผงโซลาร์เซลล์ หรือลิฟต์ (อายุการใช้งานสั้นกว่าตัวอาคาร)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123211",
+      "code": "123211",
+      "name": {
+        "en_US": "Accum. Depr. - Installations",
+        "th_TH": "ค่าเสื่อมราคาสะสม - งานระบบ"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for building installations.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับงานระบบประกอบอาคาร"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123220",
+      "code": "123220",
+      "name": {
+        "en_US": "Construction in Progress",
+        "th_TH": "งานระหว่างก่อสร้าง"
+      },
+      "description": {
+        "en_US": "Costs accumulated for assets currently being built. Not depreciated until ready for use.",
+        "th_TH": "ต้นทุนสะสมสำหรับสินทรัพย์ที่กำลังก่อสร้าง (ยังไม่คิดค่าเสื่อมจนกว่าจะพร้อมใช้งาน)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123230",
+      "code": "123230",
+      "name": {
+        "en_US": "Machinery & Tools",
+        "th_TH": "เครื่องจักรและเครื่องมือ"
+      },
+      "description": {
+        "en_US": "Machinery and equipment used in production or service delivery.",
+        "th_TH": "เครื่องจักรและอุปกรณ์ที่ใช้ในการผลิตหรือให้บริการ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123231",
+      "code": "123231",
+      "name": {
+        "en_US": "Accum. Depr. - Machinery",
+        "th_TH": "ค่าเสื่อมราคาสะสม - เครื่องจักร"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for machinery.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับเครื่องจักร"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123240",
+      "code": "123240",
+      "name": {
+        "en_US": "Major Spare Parts (Stand-by)",
+        "th_TH": "อะไหล่หลัก (สำรองไว้ใช้งาน)"
+      },
+      "description": {
+        "en_US": "High-value spares expected to be used for >1 year (TFRS NPAEs).",
+        "th_TH": "อะไหล่มูลค่าสูงที่คาดว่าจะใช้งานเกิน 1 ปี (ตามมาตรฐาน TFRS for NPAEs)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123241",
+      "code": "123241",
+      "name": {
+        "en_US": "Accum. Depr. - Major Spares",
+        "th_TH": "ค่าเสื่อมราคาสะสม - อะไหล่หลัก"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for major spare parts.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับอะไหล่หลัก"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123250",
+      "code": "123250",
+      "name": {
+        "en_US": "Vehicles",
+        "th_TH": "ยานพาหนะ"
+      },
+      "description": {
+        "en_US": "Cost of company cars, trucks, or motorcycles.",
+        "th_TH": "ราคาทุนของรถยนต์ รถบรรทุก หรือรถจักรยานยนต์ของบริษัท"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123251",
+      "code": "123251",
+      "name": {
+        "en_US": "Accum. Depr. - Vehicles",
+        "th_TH": "ค่าเสื่อมราคาสะสม - ยานพาหนะ"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for vehicles.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับยานพาหนะ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123260",
+      "code": "123260",
+      "name": {
+        "en_US": "Vehicle Accessories",
+        "th_TH": "อุปกรณ์ตกแต่งยานพาหนะ"
+      },
+      "description": {
+        "en_US": "Modifications or add-ons to vehicles.",
+        "th_TH": "การดัดแปลงหรืออุปกรณ์เสริมที่ติดตั้งเพิ่มในยานพาหนะ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123261",
+      "code": "123261",
+      "name": {
+        "en_US": "Accum. Depr. - Vehicle Acc.",
+        "th_TH": "ค่าเสื่อมราคาสะสม - อุปกรณ์รถยนต์"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for vehicle accessories.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับอุปกรณ์ตกแต่งยานพาหนะ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123270",
+      "code": "123270",
+      "name": {
+        "en_US": "Furniture & Fixtures",
+        "th_TH": "เครื่องตกแต่งและติดตั้ง"
+      },
+      "description": {
+        "en_US": "Office furniture, desks, chairs, and fixtures.",
+        "th_TH": "เฟอร์นิเจอร์สำนักงาน โต๊ะ เก้าอี้ และเครื่องตกแต่งต่างๆ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123271",
+      "code": "123271",
+      "name": {
+        "en_US": "Accum. Depr. - Furniture",
+        "th_TH": "ค่าเสื่อมราคาสะสม - เครื่องตกแต่ง"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for furniture.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับเครื่องตกแต่งและติดตั้ง"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123280",
+      "code": "123280",
+      "name": {
+        "en_US": "Technology & Computers",
+        "th_TH": "คอมพิวเตอร์และอุปกรณ์ไอที"
+      },
+      "description": {
+        "en_US": "Laptops, servers, and IT hardware.",
+        "th_TH": "แล็ปท็อป เซิร์ฟเวอร์ และฮาร์ดแวร์ไอทีต่างๆ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123281",
+      "code": "123281",
+      "name": {
+        "en_US": "Accum. Depr. - Technology",
+        "th_TH": "ค่าเสื่อมราคาสะสม - คอมพิวเตอร์"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for technology.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับคอมพิวเตอร์และอุปกรณ์ไอที"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123290",
+      "code": "123290",
+      "name": {
+        "en_US": "Other Fixed Assets",
+        "th_TH": "สินทรัพย์ถาวรอื่น"
+      },
+      "description": {
+        "en_US": "Miscellaneous fixed assets not categorized above.",
+        "th_TH": "สินทรัพย์ถาวรเบ็ดเตล็ดที่ไม่ได้จัดเข้าหมวดหมู่ข้างต้น"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_123291",
+      "code": "123291",
+      "name": {
+        "en_US": "Accum. Depr. - Other Assets",
+        "th_TH": "ค่าเสื่อมราคาสะสม - สินทรัพย์อื่น"
+      },
+      "description": {
+        "en_US": "Accumulated depreciation for other assets.",
+        "th_TH": "ค่าเสื่อมราคาสะสมสำหรับสินทรัพย์ถาวรอื่น"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_124100",
+      "code": "124100",
+      "name": {
+        "en_US": "Computer Software",
+        "th_TH": "โปรแกรมคอมพิวเตอร์ (ซอฟต์แวร์)"
+      },
+      "description": {
+        "en_US": "Intangible assets for purchased software licenses.",
+        "th_TH": "สินทรัพย์ไม่มีตัวตนสำหรับค่าลิขสิทธิ์ซอฟต์แวร์ที่ซื้อมา"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_124101",
+      "code": "124101",
+      "name": {
+        "en_US": "Accum. Amortization - Software",
+        "th_TH": "ค่าตัดจำหน่ายสะสม - ซอฟต์แวร์"
+      },
+      "description": {
+        "en_US": "Accumulated amortization for software.",
+        "th_TH": "ค่าตัดจำหน่ายสะสมสำหรับซอฟต์แวร์"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_124200",
+      "code": "124200",
+      "name": {
+        "en_US": "Goodwill",
+        "th_TH": "ค่าความนิยม"
+      },
+      "description": {
+        "en_US": "Excess payment over net assets acquired in a business combination.",
+        "th_TH": "ส่วนเกินของเงินที่จ่ายซื้อกิจการที่สูงกว่ามูลค่าสินทรัพย์สุทธิที่ได้มา"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_124201",
+      "code": "124201",
+      "name": {
+        "en_US": "Accum. Amortization - Goodwill",
+        "th_TH": "ค่าตัดจำหน่ายสะสม - ค่าความนิยม"
+      },
+      "description": {
+        "en_US": "Accumulated amortization for goodwill.",
+        "th_TH": "ค่าตัดจำหน่ายสะสมสำหรับค่าความนิยม"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_211100",
+      "code": "211100",
+      "name": {
+        "en_US": "Bank Overdrafts",
+        "th_TH": "เงินเบิกเกินบัญชีธนาคาร (O/D)"
+      },
+      "description": {
+        "en_US": "Negative bank balance repayable on demand.",
+        "th_TH": "ยอดคงเหลือติดลบในธนาคารที่ต้องชำระคืนเมื่อทวงถาม"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_211200",
+      "code": "211200",
+      "name": {
+        "en_US": "Short-term Loans",
+        "th_TH": "เงินกู้ยืมระยะสั้น"
+      },
+      "description": {
+        "en_US": "Bank loans or borrowings due within one year.",
+        "th_TH": "เงินกู้ยืมธนาคารหรือหนี้สินที่มีกำหนดชำระคืนภายใน 1 ปี"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_212100",
+      "code": "212100",
+      "name": {
+        "en_US": "Trade Payables",
+        "th_TH": "เจ้าหนี้การค้า"
+      },
+      "description": {
+        "en_US": "Amounts owed to suppliers for goods or services purchased on credit.",
+        "th_TH": "ยอดเงินที่ค้างชำระซัพพลายเออร์สำหรับสินค้าหรือบริการที่ซื้อเชื่อ (เครดิต)"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_212200",
+      "code": "212200",
+      "name": {
+        "en_US": "Other Payables",
+        "th_TH": "เจ้าหนี้อื่น"
+      },
+      "description": {
+        "en_US": "Non-trade obligations (e.g., payables to directors).",
+        "th_TH": "หนี้สินที่ไม่ใช่การค้า (เช่น เงินค้างจ่ายกรรมการ)"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_212300",
+      "code": "212300",
+      "name": {
+        "en_US": "Accrued Expenses",
+        "th_TH": "ค่าใช้จ่ายค้างจ่าย"
+      },
+      "description": {
+        "en_US": "Estimated liabilities for services received but not yet billed.",
+        "th_TH": "หนี้สินประมาณการสำหรับบริการที่ได้รับแล้วแต่ยังไม่ได้วางบิล"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_212400",
+      "code": "212400",
+      "name": {
+        "en_US": "Advances from Customers",
+        "th_TH": "เงินรับล่วงหน้าจากลูกค้า"
+      },
+      "description": {
+        "en_US": "Deposit/Downpayment received from customers. Reconcile against the final Customer Invoice.",
+        "th_TH": "เงินมัดจำหรือเงินดาวน์ที่ได้รับจากลูกค้า (กระทบยอดเมื่อออกใบแจ้งหนี้จริง)"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213100",
+      "code": "213100",
+      "name": {
+        "en_US": "Undue Output VAT",
+        "th_TH": "ภาษีขายยังไม่ถึงกำหนด"
+      },
+      "description": {
+        "en_US": "Suspense VAT: Output tax on service invoices issued but not yet paid.",
+        "th_TH": "ภาษีพัก: ภาษีขายจากการวางบิลค่าบริการที่ยังไม่ได้รับชำระเงิน"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213200",
+      "code": "213200",
+      "name": {
+        "en_US": "Output VAT",
+        "th_TH": "ภาษีขาย"
+      },
+      "description": {
+        "en_US": "Net VAT liability (Output VAT - Input VAT) to be remitted to Revenue Dept (PP.30).",
+        "th_TH": "ภาระภาษีมูลค่าเพิ่มสุทธิ (ภาษีขาย - ภาษีซื้อ) ที่ต้องนำส่งกรมสรรพากร (ภ.พ. 30)"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213300",
+      "code": "213300",
+      "name": {
+        "en_US": "Tax Withheld - PND 1",
+        "th_TH": "ภาษีหัก ณ ที่จ่าย - ภ.ง.ด. 1"
+      },
+      "description": {
+        "en_US": "Tax deducted from Employee Salaries. Remit monthly via form PND 1.",
+        "th_TH": "ภาษีที่หักจากเงินเดือนพนักงาน นำส่งรายเดือนด้วยแบบ ภ.ง.ด. 1"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213301",
+      "code": "213301",
+      "name": {
+        "en_US": "Tax Withheld - PND 2",
+        "th_TH": "ภาษีหัก ณ ที่จ่าย - ภ.ง.ด. 2"
+      },
+      "description": {
+        "en_US": "Tax deducted from Individual Payees for dividends, royalties, or interest. Remit monthly via form PND2.",
+        "th_TH": "ภาษีที่หักจากเงินปันผล ค่าลิขสิทธิ์ หรือดอกเบี้ย นำส่งรายเดือนด้วยแบบ ภ.ง.ด. 2"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213302",
+      "code": "213302",
+      "name": {
+        "en_US": "Tax Withheld - PND 3",
+        "th_TH": "ภาษีหัก ณ ที่จ่าย - ภ.ง.ด. 3"
+      },
+      "description": {
+        "en_US": "Tax deducted from Individual Suppliers. Remit monthly via form PND 3.",
+        "th_TH": "ภาษีที่หักจากบุคคลธรรมดา นำส่งรายเดือนด้วยแบบ ภ.ง.ด. 3"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213303",
+      "code": "213303",
+      "name": {
+        "en_US": "Tax Withheld - PND 53",
+        "th_TH": "ภาษีหัก ณ ที่จ่าย - ภ.ง.ด. 53"
+      },
+      "description": {
+        "en_US": "Tax deducted from Juristic (Company) Suppliers. Remit monthly via form PND 53.",
+        "th_TH": "ภาษีที่หักจากนิติบุคคล นำส่งรายเดือนด้วยแบบ ภ.ง.ด. 53"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213304",
+      "code": "213304",
+      "name": {
+        "en_US": "Tax Withheld - PND 54",
+        "th_TH": "ภาษีหัก ณ ที่จ่าย - ภ.ง.ด. 54"
+      },
+      "description": {
+        "en_US": "Tax deducted from payments sent Overseas. Remit via form PND 54.",
+        "th_TH": "ภาษีที่หักจากการจ่ายเงินไปต่างประเทศ นำส่งด้วยแบบ ภ.ง.ด. 54"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213400",
+      "code": "213400",
+      "name": {
+        "en_US": "VAT Payable",
+        "th_TH": "ภาษีมูลค่าเพิ่มค้างจ่าย"
+      },
+      "description": {
+        "en_US": "VAT Payable: Tax collected from sales. To be remitted to Revenue Dept (PP.30).",
+        "th_TH": "ภาษีมูลค่าเพิ่มที่เก็บจากการขาย เตรียมนำส่งกรมสรรพากร (ภ.พ. 30)"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213500",
+      "code": "213500",
+      "name": {
+        "en_US": "WHT Payable",
+        "th_TH": "ภาษีหัก ณ ที่จ่ายค้างจ่าย"
+      },
+      "description": {
+        "en_US": "Net WHT liability moved here from PND specific accounts at month-end for lump-sum payment to Revenue Dept.",
+        "th_TH": "ยอดรวมภาษีหัก ณ ที่จ่ายที่โอนมาจากบัญชีย่อย เพื่อเตรียมจ่ายสรรพากร"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_213600",
+      "code": "213600",
+      "name": {
+        "en_US": "Corporate Income Tax Payable",
+        "th_TH": "ภาษีเงินได้นิติบุคคลค้างจ่าย"
+      },
+      "description": {
+        "en_US": "Accrued corporate income tax liability for the year.",
+        "th_TH": "ภาระภาษีเงินได้นิติบุคคลค้างจ่ายสำหรับปี"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_216100",
+      "code": "216100",
+      "name": {
+        "en_US": "Provisions for Employee Benefits",
+        "th_TH": "ประมาณการหนี้สินผลประโยชน์พนักงาน"
+      },
+      "description": {
+        "en_US": "Short-term liabilities for employee benefits like severance.",
+        "th_TH": "หนี้สินระยะสั้นสำหรับผลประโยชน์พนักงาน เช่น ค่าชดเชย"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_221100",
+      "code": "221100",
+      "name": {
+        "en_US": "Long-Term Loans",
+        "th_TH": "เงินกู้ยืมระยะยาว"
+      },
+      "description": {
+        "en_US": "Bank loans or borrowings due after more than one year.",
+        "th_TH": "เงินกู้ยืมธนาคารที่มีกำหนดชำระคืนเกินกว่า 1 ปี"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_222100",
+      "code": "222100",
+      "name": {
+        "en_US": "Employee Benefit Obligations",
+        "th_TH": "ภาระผูกพันผลประโยชน์พนักงาน"
+      },
+      "description": {
+        "en_US": "Long-term post-employment benefit obligations.",
+        "th_TH": "ภาระผูกพันผลประโยชน์พนักงานหลังออกจากงาน (ระยะยาว)"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_223100",
+      "code": "223100",
+      "name": {
+        "en_US": "Deferred Income (Gov Grants)",
+        "th_TH": "รายได้รับล่วงหน้า (เงินอุดหนุนรัฐ)"
+      },
+      "description": {
+        "en_US": "Grant income received but not yet recognized as revenue.",
+        "th_TH": "รายได้จากเงินอุดหนุนที่ได้รับแล้ว แต่ยังไม่ได้รับรู้เป็นรายได้"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_311100",
+      "code": "311100",
+      "name": {
+        "en_US": "Share Capital",
+        "th_TH": "ทุนจดทะเบียน / ทุนเรือนหุ้น"
+      },
+      "description": {
+        "en_US": "Par value of shares issued and paid-up.",
+        "th_TH": "มูลค่าพาร์ของหุ้นที่ออกและชำระแล้ว"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_321100",
+      "code": "321100",
+      "name": {
+        "en_US": "Legal Reserve",
+        "th_TH": "สำรองตามกฎหมาย"
+      },
+      "description": {
+        "en_US": "Profits set aside by law (10% of capital), cannot be distributed.",
+        "th_TH": "กำไรที่กันไว้ตามกฎหมาย (10% ของทุน) ไม่สามารถนำมาปันผลได้"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_321200",
+      "code": "321200",
+      "name": {
+        "en_US": "Retained Earnings",
+        "th_TH": "กำไรสะสม"
+      },
+      "description": {
+        "en_US": "Accumulated profits available for dividend distribution.",
+        "th_TH": "กำไรสะสมที่สามารถนำมาจ่ายเงินปันผลได้"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_411100",
+      "code": "411100",
+      "name": {
+        "en_US": "Sales Revenue",
+        "th_TH": "รายได้จากการขาย"
+      },
+      "description": {
+        "en_US": "Revenue from sale of goods (recognized upon delivery/transfer of risk).",
+        "th_TH": "รายได้จากการขายสินค้า (รับรู้รายได้เมื่อส่งมอบ/โอนความเสี่ยง)"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_411200",
+      "code": "411200",
+      "name": {
+        "en_US": "Service Revenue",
+        "th_TH": "รายได้ค่าบริการ"
+      },
+      "description": {
+        "en_US": "Revenue from services (recognized by stage of completion).",
+        "th_TH": "รายได้จากการให้บริการ (รับรู้รายได้ตามขั้นความสำเร็จของงาน)"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_411300",
+      "code": "411300",
+      "name": {
+        "en_US": "Sales Returns and Allowances",
+        "th_TH": "รับคืนสินค้าและส่วนลดจ่าย"
+      },
+      "description": {
+        "en_US": "Contra-revenue account for customer refunds or credits.",
+        "th_TH": "บัญชีปรับลดรายได้จากการคืนเงินหรือรับคืนสินค้าจากลูกค้า"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_411400",
+      "code": "411400",
+      "name": {
+        "en_US": "Sales Discounts",
+        "th_TH": "ส่วนลดจ่าย (ส่วนลดเงินสด)"
+      },
+      "description": {
+        "en_US": "Contra-revenue account for discounts given.",
+        "th_TH": "บัญชีปรับลดรายได้จากส่วนลดที่ให้ลูกค้า"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_421100",
+      "code": "421100",
+      "name": {
+        "en_US": "Interest Income",
+        "th_TH": "ดอกเบี้ยรับ"
+      },
+      "description": {
+        "en_US": "Income earned from bank deposits or loans provided.",
+        "th_TH": "รายได้ดอกเบี้ยจากเงินฝากธนาคารหรือเงินให้กู้ยืม"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_421200",
+      "code": "421200",
+      "name": {
+        "en_US": "Dividend Income",
+        "th_TH": "เงินปันผลรับ"
+      },
+      "description": {
+        "en_US": "Income received from share investments.",
+        "th_TH": "รายได้เงินปันผลจากการลงทุนในหุ้น"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_421300",
+      "code": "421300",
+      "name": {
+        "en_US": "Gain on Exchange Rate",
+        "th_TH": "กำไรจากอัตราแลกเปลี่ยน"
+      },
+      "description": {
+        "en_US": "Profit from currency fluctuations on foreign transactions.",
+        "th_TH": "กำไรจากความผันผวนของค่าเงินในธุรกรรมต่างประเทศ"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_421400",
+      "code": "421400",
+      "name": {
+        "en_US": "Government Grant Income",
+        "th_TH": "รายได้เงินอุดหนุนจากรัฐบาล"
+      },
+      "description": {
+        "en_US": "Income recognized from government subsidies/grants.",
+        "th_TH": "รายได้ที่รับรู้จากเงินอุดหนุนของรัฐบาล"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_421500",
+      "code": "421500",
+      "name": {
+        "en_US": "Purchase Discounts",
+        "th_TH": "ส่วนลดรับ"
+      },
+      "description": {
+        "en_US": "Early Pay Gain: Discounts received from suppliers for early payment.",
+        "th_TH": "กำไรจากการจ่ายชำระเงินเร็ว: ส่วนลดที่ได้รับจากซัพพลายเออร์"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_421600",
+      "code": "421600",
+      "name": {
+        "en_US": "Cash Difference Income",
+        "th_TH": "รายได้จากเงินสดเกินบัญชี"
+      },
+      "description": {
+        "en_US": "Cash Diff Income: Cash overages found during reconciliation.",
+        "th_TH": "รายได้จากเงินสดเกินที่พบระหว่างการกระทบยอด"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511100",
+      "code": "511100",
+      "name": {
+        "en_US": "Cost of Goods Sold",
+        "th_TH": "ต้นทุนขาย"
+      },
+      "description": {
+        "en_US": "Direct cost of inventory sold during the period.",
+        "th_TH": "ต้นทุนทางตรงของสินค้าที่ขายไปในระหว่างงวด"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511200",
+      "code": "511200",
+      "name": {
+        "en_US": "Cost of Services",
+        "th_TH": "ต้นทุนบริการ"
+      },
+      "description": {
+        "en_US": "Direct costs incurred to provide services (e.g., labor, materials).",
+        "th_TH": "ต้นทุนทางตรงที่เกิดขึ้นเพื่อให้บริการ (เช่น ค่าแรง, ค่าวัสดุ)"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511300",
+      "code": "511300",
+      "name": {
+        "en_US": "Inventory Write-down",
+        "th_TH": "ขาดทุนจากการลดมูลค่าสินค้า"
+      },
+      "description": {
+        "en_US": "Loss from reducing inventory value to Net Realizable Value.",
+        "th_TH": "ผลขาดทุนจากการปรับลดมูลค่าสินค้าคงเหลือให้เท่ากับมูลค่าสุทธิที่จะได้รับ"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511400",
+      "code": "511400",
+      "name": {
+        "en_US": "Import fees",
+        "th_TH": "อากรและค่าธรรมเนียมนำเข้"
+      },
+      "description": {
+        "en_US": "Customs duties, freight, and clearance costs for imported goods.",
+        "th_TH": "อากรขาเข้า ค่าระวาง และค่าดำเนินพิธีการศุลกากรสำหรับสินค้านำเข้า"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511500",
+      "code": "511500",
+      "name": {
+        "en_US": "Raw materials Used",
+        "th_TH": "วัตถุดิบใช้ไป"
+      },
+      "description": {
+        "en_US": "Cost of raw materials consumed in the production process.",
+        "th_TH": "ต้นทุนวัตถุดิบที่ใช้ไปในกระบวนการผลิต"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511600",
+      "code": "511600",
+      "name": {
+        "en_US": "General subcontracting",
+        "th_TH": "ค่าจ้างทำของ / ค่าจ้างเหมารายย่อย"
+      },
+      "description": {
+        "en_US": "Fees paid to subcontractors for direct project work.",
+        "th_TH": "ค่าธรรมเนียมที่จ่ายให้ผู้รับเหมาช่วงสำหรับงานโครงการโดยตรง"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_511700",
+      "code": "511700",
+      "name": {
+        "en_US": "Freight & Transportation",
+        "th_TH": "ค่าขนส่งขาเข้า"
+      },
+      "description": {
+        "en_US": "Direct cost for transporting raw materials or goods to the warehouse (Freight In).",
+        "th_TH": "ต้นทุนทางตรงในการขนส่งวัตถุดิบหรือสินค้าเข้ามายังคลังสินค้า"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_611100",
+      "code": "611100",
+      "name": {
+        "en_US": "Employees compensation",
+        "th_TH": "เงินเดือนและค่าตอบแทนพนักงาน"
+      },
+      "description": {
+        "en_US": "Salaries, wages, overtime, and bonuses for staff.",
+        "th_TH": "เงินเดือน ค่าจ้าง ค่าล่วงเวลา และโบนัสสำหรับพนักงาน"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_611200",
+      "code": "611200",
+      "name": {
+        "en_US": "Commissions & Brokerage Fees",
+        "th_TH": "ค่านายหน้าและค่าคอมมิชชั่น"
+      },
+      "description": {
+        "en_US": "Fees paid to agents, brokers, or intermediaries for facilitating sales or business deals.",
+        "th_TH": "ค่าธรรมเนียมที่จ่ายให้ตัวแทน นายหน้า หรือคนกลางในการขาย"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_611300",
+      "code": "611300",
+      "name": {
+        "en_US": "Social Security",
+        "th_TH": "เงินสมทบประกันสังคม"
+      },
+      "description": {
+        "en_US": "Employer's contribution to the Social Security Fund.",
+        "th_TH": "เงินสมทบกองทุนประกันสังคมส่วนของนายจ้าง"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_611400",
+      "code": "611400",
+      "name": {
+        "en_US": "Other personnel costs",
+        "th_TH": "ค่าใช้จ่ายเกี่ยวกับพนักงานอื่น"
+      },
+      "description": {
+        "en_US": "Staff benefits, vouchers, and other non-salary costs.",
+        "th_TH": "สวัสดิการพนักงาน คูปอง และค่าใช้จ่ายพนักงานอื่นๆ ที่ไม่ใช่เงินเดือน"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_611500",
+      "code": "611500",
+      "name": {
+        "en_US": "Training and documentation",
+        "th_TH": "ค่าอบรมและสัมมนา"
+      },
+      "description": {
+        "en_US": "Expenses for staff training courses and educational materials.",
+        "th_TH": "ค่าใช้จ่ายสำหรับหลักสูตรฝึกอบรมพนักงานและเอกสารประกอบ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_611600",
+      "code": "611600",
+      "name": {
+        "en_US": "Royalties & License Fees",
+        "th_TH": "ค่าสิทธิและค่าใบอนุญาต"
+      },
+      "description": {
+        "en_US": "Payments for the use of intellectual property, copyrights, franchises, patents, or specialized licensing rights.",
+        "th_TH": "การจ่ายเงินเพื่อใช้ทรัพย์สินทางปัญญา ลิขสิทธิ์ แฟรนไชส์ หรือสิทธิบัตร"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612100",
+      "code": "612100",
+      "name": {
+        "en_US": "Land Improvements (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - ส่วนปรับปรุงที่ดิน"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for land improvements.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับส่วนปรับปรุงที่ดิน"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612200",
+      "code": "612200",
+      "name": {
+        "en_US": "Buildings (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - อาคาร"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for building structures.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับอาคาร"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612300",
+      "code": "612300",
+      "name": {
+        "en_US": "Building Installations (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - งานระบบ"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for building systems.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับงานระบบอาคาร"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612400",
+      "code": "612400",
+      "name": {
+        "en_US": "Machinery & Tools (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - เครื่องจักร"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for machinery and tools.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับเครื่องจักรและเครื่องมือ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612500",
+      "code": "612500",
+      "name": {
+        "en_US": "Major Spare Parts (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - อะไหล่หลัก"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for capitalized spare parts.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับอะไหล่หลัก (Capitalized)"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612600",
+      "code": "612600",
+      "name": {
+        "en_US": "Vehicles (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - ยานพาหนะ"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for vehicles.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับยานพาหนะ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612650",
+      "code": "612650",
+      "name": {
+        "en_US": "Vehicle Accessories (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - อุปกรณ์รถยนต์"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for vehicle add-ons.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับอุปกรณ์ตกแต่งรถยนต์"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612700",
+      "code": "612700",
+      "name": {
+        "en_US": "Furniture & Fixtures (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - เครื่องตกแต่ง"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for furniture.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับเฟอร์นิเจอร์"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612800",
+      "code": "612800",
+      "name": {
+        "en_US": "Technology & Computers (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - คอมพิวเตอร์"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for IT equipment.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับอุปกรณ์ไอที"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612900",
+      "code": "612900",
+      "name": {
+        "en_US": "Other Fixed Assets (Depr)",
+        "th_TH": "ค่าเสื่อมราคา - สินทรัพย์อื่น"
+      },
+      "description": {
+        "en_US": "Periodic depreciation charge for miscellaneous assets.",
+        "th_TH": "ค่าใช้จ่ายค่าเสื่อมราคาตามงวดบัญชีสำหรับสินทรัพย์เบ็ดเตล็ด"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612950",
+      "code": "612950",
+      "name": {
+        "en_US": "Computer Software (Amt)",
+        "th_TH": "ค่าตัดจำหน่าย - ซอฟต์แวร์"
+      },
+      "description": {
+        "en_US": "Amortization expense for intangible software assets.",
+        "th_TH": "ค่าใช้จ่ายค่าตัดจำหน่ายสำหรับสินทรัพย์ไม่มีตัวตน (ซอฟต์แวร์)"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_612960",
+      "code": "612960",
+      "name": {
+        "en_US": "Goodwill (Amt)",
+        "th_TH": "ค่าตัดจำหน่าย - ค่าความนิยม"
+      },
+      "description": {
+        "en_US": "Amortization expense for goodwill.",
+        "th_TH": "ค่าใช้จ่ายค่าตัดจำหน่ายสำหรับค่าความนิยม"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_613100",
+      "code": "613100",
+      "name": {
+        "en_US": "Office Rent",
+        "th_TH": "ค่าเช่าสำนักงาน"
+      },
+      "description": {
+        "en_US": "Monthly rental fees for office space (Operating Lease).",
+        "th_TH": "ค่าเช่ารายเดือนสำหรับพื้นที่สำนักงาน (สัญญาเช่าดำเนินงาน)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_613200",
+      "code": "613200",
+      "name": {
+        "en_US": "Vehicle rent",
+        "th_TH": "ค่าเช่ายานพาหนะ"
+      },
+      "description": {
+        "en_US": "Rental fees for cars or transport vehicles.",
+        "th_TH": "ค่าเช่ารถยนต์หรือยานพาหนะขนส่ง"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_613300",
+      "code": "613300",
+      "name": {
+        "en_US": "Freight & Postage Expenses",
+        "th_TH": "ค่าไปรษณีย์และค่าขนส่ง (สนง.)"
+      },
+      "description": {
+        "en_US": "Administrative expenses for courier services, document delivery, and postage.",
+        "th_TH": "ค่าใช้จ่ายสำนักงานสำหรับบริการรับส่งเอกสารและพัสดุภัณฑ์"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_614100",
+      "code": "614100",
+      "name": {
+        "en_US": "Office Maintenance services",
+        "th_TH": "ค่าบริการดูแลรักษาสำนักงาน"
+      },
+      "description": {
+        "en_US": "Costs for office cleaning, repairs, and general upkeep.",
+        "th_TH": "ค่าใช้จ่ายทำความสะอาด ซ่อมแซม และดูแลรักษาสำนักงานทั่วไป"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_614200",
+      "code": "614200",
+      "name": {
+        "en_US": "Vehicle maintenance",
+        "th_TH": "ค่าซ่อมบำรุงยานพาหนะ"
+      },
+      "description": {
+        "en_US": "Routine repair and maintenance costs for vehicles.",
+        "th_TH": "ค่าซ่อมแซมและบำรุงรักษายานพาหนะตามปกติ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_614300",
+      "code": "614300",
+      "name": {
+        "en_US": "Studies & works",
+        "th_TH": "ค่าที่ปรึกษาและวิจัย"
+      },
+      "description": {
+        "en_US": "Professional fees for research, studies, or external consultations.",
+        "th_TH": "ค่าวิชาชีพสำหรับการวิจัย การศึกษา หรือที่ปรึกษาภายนอก"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615100",
+      "code": "615100",
+      "name": {
+        "en_US": "Accounting Fees",
+        "th_TH": "ค่าทำบัญชี / ค่าสอบบัญชี"
+      },
+      "description": {
+        "en_US": "Fees paid to external audit or bookkeeping firms.",
+        "th_TH": "ค่าธรรมเนียมที่จ่ายให้สำนักงานบัญชีหรือผู้สอบบัญชีภายนอก"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615200",
+      "code": "615200",
+      "name": {
+        "en_US": "Legal expenses",
+        "th_TH": "ค่าทนายความและกฎหมาย"
+      },
+      "description": {
+        "en_US": "Fees paid to lawyers or legal advisors.",
+        "th_TH": "ค่าธรรมเนียมที่จ่ายให้ทนายความหรือที่ปรึกษากฎหมาย"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615300",
+      "code": "615300",
+      "name": {
+        "en_US": "Administration fees",
+        "th_TH": "ค่าธรรมเนียมการบริหาร"
+      },
+      "description": {
+        "en_US": "General administrative service fees.",
+        "th_TH": "ค่าธรรมเนียมการบริหารจัดการทั่วไป"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615400",
+      "code": "615400",
+      "name": {
+        "en_US": "Membership fees",
+        "th_TH": "ค่าสมาชิก"
+      },
+      "description": {
+        "en_US": "Subscriptions to professional clubs or associations.",
+        "th_TH": "ค่าบำรุงสมาชิกสโมสรหรือสมาคมวิชาชีพต่างๆ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615500",
+      "code": "615500",
+      "name": {
+        "en_US": "Software Subscription",
+        "th_TH": "ค่าเช่าใช้ซอฟต์แวร์ (Subscription)"
+      },
+      "description": {
+        "en_US": "Recurring fees for SaaS/Cloud software (not capitalized).",
+        "th_TH": "ค่าธรรมเนียมรายงวดสำหรับซอฟต์แวร์ SaaS/Cloud (ไม่บันทึกเป็นสินทรัพย์)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615801",
+      "code": "615801",
+      "name": {
+        "en_US": "Fire Insurance",
+        "th_TH": "ค่าเบี้ยประกันอัคคีภัย"
+      },
+      "description": {
+        "en_US": "Insurance premiums for property protection against fire/theft.",
+        "th_TH": "เบี้ยประกันสำหรับคุ้มครองทรัพย์สินจากไฟไหม้/โจรกรรม"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615802",
+      "code": "615802",
+      "name": {
+        "en_US": "Professional Insurance",
+        "th_TH": "ค่าเบี้ยประกันภัยวิชาชีพ"
+      },
+      "description": {
+        "en_US": "Insurance premiums for business liability coverage.",
+        "th_TH": "เบี้ยประกันภัยสำหรับความรับผิดทางธุรกิจ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615803",
+      "code": "615803",
+      "name": {
+        "en_US": "Legal protection Insurance",
+        "th_TH": "ประกันภัยคุ้มครองทางกฎหมาย"
+      },
+      "description": {
+        "en_US": "Insurance coverage for legal costs.",
+        "th_TH": "ความคุ้มครองประกันภัยสำหรับค่าใช้จ่ายทางกฎหมาย"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_615804",
+      "code": "615804",
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "th_TH": "ประกันภัยความรับผิดทางวิชาชีพ"
+      },
+      "description": {
+        "en_US": "Insurance for errors and omissions.",
+        "th_TH": "ประกันภัยสำหรับความผิดพลาดและการละเลยในการปฏิบัติงาน"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_617100",
+      "code": "617100",
+      "name": {
+        "en_US": "Advertising",
+        "th_TH": "ค่าโฆษณา"
+      },
+      "description": {
+        "en_US": "Costs for marketing campaigns and advertising.",
+        "th_TH": "ค่าใช้จ่ายสำหรับแคมเปญการตลาดและการโฆษณา"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_617200",
+      "code": "617200",
+      "name": {
+        "en_US": "Business gift",
+        "th_TH": "ของขวัญธุรกิจ / ของสมนาคุณ"
+      },
+      "description": {
+        "en_US": "Gifts for clients or partners (Check tax deductibility limits).",
+        "th_TH": "ของขวัญสำหรับลูกค้าหรือคู่ค้า (ตรวจสอบเงื่อนไขภาษีเกี่ยวกับมูลค่า)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618100",
+      "code": "618100",
+      "name": {
+        "en_US": "Consumables",
+        "th_TH": "วัสดุสิ้นเปลืองใช้ไป"
+      },
+      "description": {
+        "en_US": "Low-value items used immediately (expensed upon purchase).",
+        "th_TH": "รายการมูลค่าต่ำที่ใช้หมดไปทันที (บันทึกเป็นค่าใช้จ่ายเมื่อซื้อ)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618200",
+      "code": "618200",
+      "name": {
+        "en_US": "Office supplies",
+        "th_TH": "วัสดุสำนักงาน"
+      },
+      "description": {
+        "en_US": "Stationery, paper, ink, and general office supplies.",
+        "th_TH": "เครื่องเขียน กระดาษ หมึกพิมพ์ และอุปกรณ์สำนักงานทั่วไป"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618300",
+      "code": "618300",
+      "name": {
+        "en_US": "Office services",
+        "th_TH": "ค่าบริการสำนักงาน"
+      },
+      "description": {
+        "en_US": "Utilities, internet, and other general office services.",
+        "th_TH": "ค่าสาธารณูปโภค อินเทอร์เน็ต และบริการทั่วไปในสำนักงาน"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618400",
+      "code": "618400",
+      "name": {
+        "en_US": "Water, electricity, gas",
+        "th_TH": "ค่าน้ำ ค่าไฟ แก๊ส"
+      },
+      "description": {
+        "en_US": "Utility bills for business premises.",
+        "th_TH": "บิลค่าสาธารณูปโภคสำหรับสถานที่ประกอบธุรกิจ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618500",
+      "code": "618500",
+      "name": {
+        "en_US": "Phone & Internet",
+        "th_TH": "ค่าโทรศัพท์และอินเทอร์เน็ต"
+      },
+      "description": {
+        "en_US": "Communication and internet service costs.",
+        "th_TH": "ค่าใช้จ่ายด้านการสื่อสารและบริการอินเทอร์เน็ต"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618600",
+      "code": "618600",
+      "name": {
+        "en_US": "Fuel",
+        "th_TH": "ค่าน้ำมันเชื้อเพลิง"
+      },
+      "description": {
+        "en_US": "Fuel costs for company vehicles.",
+        "th_TH": "ค่าน้ำมันสำหรับยานพาหนะของบริษัท"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_618700",
+      "code": "618700",
+      "name": {
+        "en_US": "Property tax",
+        "th_TH": "ภาษีที่ดินและสิ่งปลูกสร้าง"
+      },
+      "description": {
+        "en_US": "Annual taxes paid on land and building ownership.",
+        "th_TH": "ภาษีรายปีที่จ่ายจากการเป็นเจ้าของที่ดินและอาคาร"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619101",
+      "code": "619101",
+      "name": {
+        "en_US": "Flights",
+        "th_TH": "ค่าตั๋วเครื่องบิน"
+      },
+      "description": {
+        "en_US": "Air travel costs for business purposes.",
+        "th_TH": "ค่าเดินทางโดยเครื่องบินเพื่อวัตถุประสงค์ทางธุรกิจ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619102",
+      "code": "619102",
+      "name": {
+        "en_US": "Hotels",
+        "th_TH": "ค่าที่พักแรม"
+      },
+      "description": {
+        "en_US": "Accommodation costs during business travel.",
+        "th_TH": "ค่าที่พักระหว่างการเดินทางไปติดต่อธุรกิจ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619103",
+      "code": "619103",
+      "name": {
+        "en_US": "Public Transportation",
+        "th_TH": "ค่าพาหนะเดินทาง"
+      },
+      "description": {
+        "en_US": "Taxi, train, or bus fares for business travel.",
+        "th_TH": "ค่าแท็กซี่ รถไฟ หรือรถโดยสารสำหรับการเดินทางไปติดต่อธุรกิจ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619104",
+      "code": "619104",
+      "name": {
+        "en_US": "Other travel costs",
+        "th_TH": "ค่าเดินทางอื่นๆ"
+      },
+      "description": {
+        "en_US": "Miscellaneous travel expenses (per diems, etc.).",
+        "th_TH": "ค่าใช้จ่ายการเดินทางเบ็ดเตล็ด (เบี้ยเลี้ยง ฯลฯ)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619200",
+      "code": "619200",
+      "name": {
+        "en_US": "Bar & Restaurant",
+        "th_TH": "ค่ารับรอง (อาหารและเครื่องดื่ม)"
+      },
+      "description": {
+        "en_US": "Business meals and entertainment expenses.",
+        "th_TH": "ค่าอาหารและการบันเทิงเพื่อธุรกิจ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619300",
+      "code": "619300",
+      "name": {
+        "en_US": "Food: Reception & delivery",
+        "th_TH": "ค่าอาหารรับรองและจัดเลี้ยง"
+      },
+      "description": {
+        "en_US": "Catering costs for office events or receptions.",
+        "th_TH": "ค่าจัดเลี้ยงสำหรับกิจกรรมในสำนักงานหรือการต้อนรับ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_619900",
+      "code": "619900",
+      "name": {
+        "en_US": "Donations",
+        "th_TH": "เงินบริจาค"
+      },
+      "description": {
+        "en_US": "Charitable donation.",
+        "th_TH": "การบริจาคเพื่อการกุศล"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_621100",
+      "code": "621100",
+      "name": {
+        "en_US": "Interest Expense",
+        "th_TH": "ดอกเบี้ยจ่าย"
+      },
+      "description": {
+        "en_US": "Cost of borrowing funds (Finance costs).",
+        "th_TH": "ต้นทุนจากการกู้ยืมเงิน (ต้นทุนทางการเงิน)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_621200",
+      "code": "621200",
+      "name": {
+        "en_US": "Loss on Exchange Rate",
+        "th_TH": "ขาดทุนจากอัตราแลกเปลี่ยน"
+      },
+      "description": {
+        "en_US": "Realized/unrealized losses from currency fluctuations.",
+        "th_TH": "ผลขาดทุนที่เกิดขึ้นจริง/ยังไม่เกิดขึ้นจริงจากความผันผวนของค่าเงิน"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_622100",
+      "code": "622100",
+      "name": {
+        "en_US": "Bank fees",
+        "th_TH": "ค่าธรรมเนียมธนาคาร"
+      },
+      "description": {
+        "en_US": "Bank charges, transaction fees, and transfer costs.",
+        "th_TH": "ค่าธรรมเนียมธนาคาร ค่าทำธุรกรรม และค่าโอนเงิน"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_622200",
+      "code": "622200",
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "th_TH": "ขาดทุนจากเงินสดขาดบัญชี"
+      },
+      "description": {
+        "en_US": "Cash Diff Expense: Cash shortages found during reconciliation or rounding.",
+        "th_TH": "ค่าใช้จ่ายจากเงินสดขาดบัญชีที่พบระหว่างการกระทบยอดหรือปัดเศษ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_631100",
+      "code": "631100",
+      "name": {
+        "en_US": "Corporate Income Tax",
+        "th_TH": "ภาษีเงินได้นิติบุคคล (ค่าใช้จ่าย)"
+      },
+      "description": {
+        "en_US": "Annual tax expense on net profit.",
+        "th_TH": "ค่าใช้จ่ายภาษีประจำปีคำนวณจากกำไรสุทธิ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "l10n_th_account_999999",
+      "code": "999999",
+      "name": {
+        "en_US": "Current Year Earnings",
+        "th_TH": "กำไร(ขาดทุน) สุทธิประจำปี"
+      },
+      "description": {
+        "en_US": "Automated account for current year profit/loss accumulation.",
+        "th_TH": "บัญชีอัตโนมัติสำหรับสะสมกำไรหรือขาดทุนในปีปัจจุบัน"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_1",
+      "name": {
+        "en_US": "WHT 1%",
+        "th_TH": "หัก ณ ที่จ่าย 1%"
+      },
+      "countryCode": "TH",
+      "sequence": 4
+    },
+    {
+      "xmlid": "tax_group_2",
+      "name": {
+        "en_US": "WHT 2%",
+        "th_TH": "หัก ณ ที่จ่าย 2%"
+      },
+      "countryCode": "TH",
+      "sequence": 5
+    },
+    {
+      "xmlid": "tax_group_3",
+      "name": {
+        "en_US": "WHT 3%",
+        "th_TH": "หัก ณ ที่จ่าย 3%"
+      },
+      "countryCode": "TH",
+      "sequence": 6
+    },
+    {
+      "xmlid": "tax_group_5",
+      "name": {
+        "en_US": "WHT 5%",
+        "th_TH": "หัก ณ ที่จ่าย 5%"
+      },
+      "countryCode": "TH",
+      "sequence": 7
+    },
+    {
+      "xmlid": "tax_group_vat_7",
+      "name": {
+        "en_US": "VAT 7%",
+        "th_TH": "ภาษีมูลค่าเพิ่ม 7%"
+      },
+      "countryCode": "TH",
+      "sequence": 1
+    },
+    {
+      "xmlid": "tax_group_vat_0",
+      "name": {
+        "en_US": "VAT 0%",
+        "th_TH": "ภาษีมูลค่าเพิ่ม 0%"
+      },
+      "countryCode": "TH",
+      "sequence": 2
+    },
+    {
+      "xmlid": "tax_group_exempt",
+      "name": {
+        "en_US": "Exempt",
+        "th_TH": "ยกเว้นภาษี"
+      },
+      "countryCode": "TH",
+      "sequence": 3
+    },
+    {
+      "xmlid": "tax_group_10",
+      "name": {
+        "en_US": "WHT 10%",
+        "th_TH": "หัก ณ ที่จ่าย 10%"
+      },
+      "countryCode": "TH",
+      "sequence": 8
+    },
+    {
+      "xmlid": "tax_group_15",
+      "name": {
+        "en_US": "WHT 15%",
+        "th_TH": "หัก ณ ที่จ่าย 15%"
+      },
+      "countryCode": "TH",
+      "sequence": 9
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_th_fiscal_position_template_1",
+      "sequence": 1,
+      "name": {
+        "en_US": "Domestic Company",
+        "th_TH": "นิติบุคคลในประเทศ"
+      },
+      "autoApply": true,
+      "vatRequired": true,
+      "countryCode": "TH"
+    },
+    {
+      "xmlid": "l10n_th_fiscal_position_template_2",
+      "sequence": 2,
+      "name": {
+        "en_US": "Domestic Individual",
+        "th_TH": "บุคคลธรรมดาในประเทศ"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": "TH"
+    },
+    {
+      "xmlid": "l10n_th_fiscal_position_template_3",
+      "sequence": 3,
+      "name": {
+        "en_US": "Foreign Entity",
+        "th_TH": "นิติบุคคลต่างประเทศ"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": null
+    },
+    {
+      "xmlid": "l10n_th_fiscal_position_template_4",
+      "sequence": 4,
+      "name": {
+        "en_US": "Foreign Individual",
+        "th_TH": "บุคคลธรรมดาต่างประเทศ"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": null
+    },
+    {
+      "xmlid": "l10n_th_fiscal_position_template_5",
+      "sequence": 5,
+      "name": {
+        "en_US": "Government Entity",
+        "th_TH": "หน่วยงานราชการ / รัฐวิสาหกิจ"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": "TH"
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "tax_input_vat",
+      "name": {
+        "en_US": "7%"
+      },
+      "description": {
+        "en_US": "Input VAT 7%",
+        "th_TH": "ภาษีซื้อ 7%"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "amount": "7",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_7",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 1,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_purchase_deductible"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_input"],
+          "accountXmlid": "l10n_th_account_114200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_purchase_deductible"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_input"],
+          "accountXmlid": "l10n_th_account_114200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_output_vat",
+      "name": {
+        "en_US": "7%"
+      },
+      "description": {
+        "en_US": "Output VAT 7%",
+        "th_TH": "ภาษีขาย 7%"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "amount": "7",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_7",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 2,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_input_vat_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "Input VAT 0%",
+        "th_TH": "ภาษีซื้อ 0%"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_0",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_3",
+        "l10n_th_fiscal_position_template_4"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 5,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_output_vat_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "Output VAT 0%",
+        "th_TH": "ภาษีขาย 0%"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_0",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_3",
+        "l10n_th_fiscal_position_template_4"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 6,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale", "PP30_sale_zero"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale", "PP30_sale_zero"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_input_vat_exempted",
+      "name": {
+        "en_US": "EXEMPT"
+      },
+      "description": {
+        "en_US": "Input VAT Exempt",
+        "th_TH": "ภาษีซื้อยกเว้น"
+      },
+      "invoiceLabel": {
+        "en_US": "EXEMPT",
+        "th_TH": "ยกเว้น"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_exempt",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 7,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_output_vat_exempted",
+      "name": {
+        "en_US": "EXEMPT"
+      },
+      "description": {
+        "en_US": "Output VAT Exempt",
+        "th_TH": "ภาษีขายยกเว้น"
+      },
+      "invoiceLabel": {
+        "en_US": "EXEMPT",
+        "th_TH": "ยกเว้น"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_exempt",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 8,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale", "PP30_sale_exempt"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale", "PP30_sale_exempt"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_1",
+      "name": {
+        "en_US": "1% WH C TRAN"
+      },
+      "description": {
+        "en_US": "WHT 1% (P.N.D. 53) Transport/Logistics",
+        "th_TH": "หัก ณ ที่จ่าย 1% (ภ.ง.ด. 53) ค่าขนส่ง"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_1"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 13,
+      "incomeTaxType": "transportation",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_2",
+      "name": {
+        "en_US": "2% WH C ADVT"
+      },
+      "description": {
+        "en_US": "WHT 2% (P.N.D. 53) Advertising",
+        "th_TH": "หัก ณ ที่จ่าย 2% (ภ.ง.ด. 53) ค่าโฆษณา"
+      },
+      "invoiceLabel": {},
+      "amount": "-2",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_2",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_2"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 14,
+      "incomeTaxType": "advertising",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_3",
+      "name": {
+        "en_US": "3% WH C SERV"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 53) Services",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 53) ค่าบริการ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_3"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 11,
+      "incomeTaxType": "service",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_hire",
+      "name": {
+        "en_US": "3% WH C HIRE"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 53) Hire of Work",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 53) จ้างทำของ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_hire"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 11,
+      "incomeTaxType": "hire_of_work",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_5",
+      "name": {
+        "en_US": "5% WH C RENT"
+      },
+      "description": {
+        "en_US": "WHT 5% (P.N.D. 53) Rentals",
+        "th_TH": "หัก ณ ที่จ่าย 5% (ภ.ง.ด. 53) ค่าเช่า"
+      },
+      "invoiceLabel": {},
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_5",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_5"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 12,
+      "incomeTaxType": "rentals",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_1",
+      "name": {
+        "en_US": "1% WH I TRAN"
+      },
+      "description": {
+        "en_US": "WHT 1% (P.N.D. 3) Transportation (Logistics)",
+        "th_TH": "หัก ณ ที่จ่าย 1% (ภ.ง.ด. 3) ค่าขนส่ง"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_1"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 28,
+      "incomeTaxType": "transportation",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_2",
+      "name": {
+        "en_US": "2% WH I ADVT"
+      },
+      "description": {
+        "en_US": "WHT 2% (P.N.D. 3) Advertising Fees",
+        "th_TH": "หัก ณ ที่จ่าย 2% (ภ.ง.ด. 3) ค่าโฆษณา"
+      },
+      "invoiceLabel": {},
+      "amount": "-2",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_2",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_2"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 24,
+      "incomeTaxType": "advertising",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_3",
+      "name": {
+        "en_US": "3% WH I SERV"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 3) Services",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 3) ค่าบริการ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_3"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 22,
+      "incomeTaxType": "service",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_hire",
+      "name": {
+        "en_US": "3% WH I HIRE"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 3) Hire of Work",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 3) จ้างทำของ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_hire"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 22,
+      "incomeTaxType": "hire_of_work",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_5",
+      "name": {
+        "en_US": "5% WH I RENT"
+      },
+      "description": {
+        "en_US": "WHT 5% (P.N.D. 3) Rentals",
+        "th_TH": "หัก ณ ที่จ่าย 5% (ภ.ง.ด. 3) ค่าเช่า"
+      },
+      "invoiceLabel": {},
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_5",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_5"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 23,
+      "incomeTaxType": "rentals",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_income_1",
+      "name": {
+        "en_US": "1% WH TRAN"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Transportation",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าขนส่ง"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 38,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_income_2",
+      "name": {
+        "en_US": "2% WH ADVT"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Advertising",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าโฆษณา"
+      },
+      "invoiceLabel": {},
+      "amount": "-2",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_2",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 39,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_income_3",
+      "name": {
+        "en_US": "3% WH SERV"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Services / Hire of Work",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าบริการ/จ้างทำของ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 36,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_income_5",
+      "name": {
+        "en_US": "5% WH RENT"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Rentals",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าเช่า"
+      },
+      "invoiceLabel": {},
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_5",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 37,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_input_vat_service",
+      "name": {
+        "en_US": "7% S"
+      },
+      "description": {
+        "en_US": "Input VAT 7% (Services)",
+        "th_TH": "ภาษีซื้อ 7% (บริการ)"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "amount": "7",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_7",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_payment",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": "l10n_th_account_114100",
+      "sequence": 3,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_purchase_deductible"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_input"],
+          "accountXmlid": "l10n_th_account_114200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_purchase_deductible"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_input"],
+          "accountXmlid": "l10n_th_account_114200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_output_vat_service",
+      "name": {
+        "en_US": "7% S"
+      },
+      "description": {
+        "en_US": "Output VAT 7% (Services)",
+        "th_TH": "ภาษีขาย 7% (บริการ)"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "amount": "7",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_7",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_payment",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": "l10n_th_account_213100",
+      "sequence": 4,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_input_vat_nd",
+      "name": {
+        "en_US": "7% ND"
+      },
+      "description": {
+        "en_US": "Undeductible Input VAT",
+        "th_TH": "ภาษีซื้อไม่ขอคืน"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "amount": "7",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_7",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_2",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": "tax_included",
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 9,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_input_vat_rc",
+      "name": {
+        "en_US": "7% RC"
+      },
+      "description": {
+        "en_US": "VAT 7% (P.P. 36) Reverse Charge",
+        "th_TH": "ภาษีมูลค่าเพิ่ม 7% (ภ.พ. 36) นำส่งแทน"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "amount": "7",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_7",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_3",
+        "l10n_th_fiscal_position_template_4"
+      ],
+      "originalTaxXmlids": ["tax_input_vat_service"],
+      "isWithholdingTax": false,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 10,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale_rev", "PP30_purchase_deductible"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_input"],
+          "accountXmlid": "l10n_th_account_114200"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PP30_sale_rev", "PP30_purchase_deductible"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_input"],
+          "accountXmlid": "l10n_th_account_114200"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["PP30_tax_output"],
+          "accountXmlid": "l10n_th_account_213200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_prof",
+      "name": {
+        "en_US": "3% WH C PROF"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 53) Professional",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 53) ค่าวิชาชีพอิสระ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_prof"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 15,
+      "incomeTaxType": "prof_fees",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_cont",
+      "name": {
+        "en_US": "3% WH C CONT"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 53) Contract",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 53) ค่ารับเหมา"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_cont"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 16,
+      "incomeTaxType": "contract",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_comm",
+      "name": {
+        "en_US": "3% WH C COMM"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 53) Service Commission / Brokerage",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 53) ค่านายหน้า"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 17,
+      "incomeTaxType": "commission",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_insr",
+      "name": {
+        "en_US": "1% WH C INSR"
+      },
+      "description": {
+        "en_US": "WHT 1% (P.N.D. 53) Non-Life Insurance",
+        "th_TH": "หัก ณ ที่จ่าย 1% (ภ.ง.ด. 53) ค่าเบี้ยประกันวินาศภัย"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 18,
+      "incomeTaxType": "insurance",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_int",
+      "name": {
+        "en_US": "1% WH C INT"
+      },
+      "description": {
+        "en_US": "WHT 1% (P.N.D. 53) Interest",
+        "th_TH": "หัก ณ ที่จ่าย 1% (ภ.ง.ด. 53) ดอกเบี้ย"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 19,
+      "incomeTaxType": "interest",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_roy",
+      "name": {
+        "en_US": "3% WH C ROY"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 53) Royalties",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 53) ค่าสิทธิ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": ["tax_wht_pers_roy"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 20,
+      "incomeTaxType": "royalties",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_div",
+      "name": {
+        "en_US": "10% WH C DIV"
+      },
+      "description": {
+        "en_US": "WHT 10% (P.N.D. 53) Dividends",
+        "th_TH": "หัก ณ ที่จ่าย 10% (ภ.ง.ด. 53) เงินปันผล"
+      },
+      "invoiceLabel": {},
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_10",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 21,
+      "incomeTaxType": "dividend",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_prof",
+      "name": {
+        "en_US": "3% WH I PROF"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 3) Professional Fees (Doctors, Lawyers, Engineers)",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 3) ค่าวิชาชีพอิสระ (แพทย์, ทนาย, วิศวกร)"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_prof"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 25,
+      "incomeTaxType": "prof_fees",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_cont",
+      "name": {
+        "en_US": "3% WH I CONT"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 3) Contract",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 3) ค่ารับเหมา"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_cont"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 26,
+      "incomeTaxType": "contract",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_comm",
+      "name": {
+        "en_US": "3% WH I COMM"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 1) Commission / Brokerage",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 1) ค่านายหน้า"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 27,
+      "incomeTaxType": "commission",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_roy",
+      "name": {
+        "en_US": "3% WH I ROY"
+      },
+      "description": {
+        "en_US": "WHT 3% (P.N.D. 2) Royalties",
+        "th_TH": "หัก ณ ที่จ่าย 3% (ภ.ง.ด. 2) ค่าสิทธิ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": ["tax_wht_co_roy"],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 29,
+      "incomeTaxType": "royalties",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213301"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213301"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_pub",
+      "name": {
+        "en_US": "5% WH I PUB"
+      },
+      "description": {
+        "en_US": "WHT 5% (P.N.D. 3) Public Actor",
+        "th_TH": "หัก ณ ที่จ่าย 5% (ภ.ง.ด. 3) นักแสดงสาธารณะ"
+      },
+      "invoiceLabel": {},
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_5",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 30,
+      "incomeTaxType": "public_actor",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_pers_prize",
+      "name": {
+        "en_US": "5% WH I PRIZE"
+      },
+      "description": {
+        "en_US": "WHT 5% (P.N.D. 3) Prize",
+        "th_TH": "หัก ณ ที่จ่าย 5% (ภ.ง.ด. 3) รางวัล / เงินรางวัลจากการประกวด"
+      },
+      "invoiceLabel": {},
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_5",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_2"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 31,
+      "incomeTaxType": "prize",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND3"],
+          "accountXmlid": "l10n_th_account_213302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_for",
+      "name": {
+        "en_US": "15% WH C Foreign"
+      },
+      "description": {
+        "en_US": "WHT 15% (P.N.D. 54) Foreign Remittance",
+        "th_TH": "หัก ณ ที่จ่าย 15% (ภ.ง.ด. 54) ส่งเงินไปต่างประเทศ"
+      },
+      "invoiceLabel": {},
+      "amount": "-15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_15",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_3"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 32,
+      "incomeTaxType": "na",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213304"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213304"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_for_dta",
+      "name": {
+        "en_US": "10% WH C Foreign DTA"
+      },
+      "description": {
+        "en_US": "WHT 10% (P.N.D. 54) Foreign Remittance DTA",
+        "th_TH": "หัก ณ ที่จ่าย 10% (ภ.ง.ด. 54) ส่งเงินไปต่างประเทศ (อนุสัญญาภาษีซ้อน)"
+      },
+      "invoiceLabel": {},
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_10",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_3"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 33,
+      "incomeTaxType": "na",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213304"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_213304"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_co_oth",
+      "name": {
+        "en_US": "1% WH C Prop"
+      },
+      "description": {
+        "en_US": "WHT 1% (P.N.D. 53) Property",
+        "th_TH": "หัก ณ ที่จ่าย 1% (ภ.ง.ด. 53) ค่าเช่าทรัพย์สิน"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_1"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 34,
+      "incomeTaxType": "na",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_wht_assoc",
+      "name": {
+        "en_US": "10% WH Assoc"
+      },
+      "description": {
+        "en_US": "WHT 10% (P.N.D. 53) Associations/Foundations",
+        "th_TH": "หัก ณ ที่จ่าย 10% (ภ.ง.ด. 53) สมาคม/มูลนิธิ"
+      },
+      "invoiceLabel": {},
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_10",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 35,
+      "incomeTaxType": "service",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["Income PND53"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["PND53"],
+          "accountXmlid": "l10n_th_account_213303"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_prof",
+      "name": {
+        "en_US": "3% WH PROF"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Professional Fees",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าวิชาชีพอิสระ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 40,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_comm",
+      "name": {
+        "en_US": "3% WH COMM"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Commission / Brokerage",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่านายหน้า"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 41,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_insr",
+      "name": {
+        "en_US": "1% WH INSR"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Non-Life Insurance",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าเบี้ยประกันวินาศภัย"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": true,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 42,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_int",
+      "name": {
+        "en_US": "1% WH INT"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Interest",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ดอกเบี้ย"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 43,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_roy",
+      "name": {
+        "en_US": "3% WH ROY"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Royalties",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - ค่าสิทธิ"
+      },
+      "invoiceLabel": {},
+      "amount": "-3",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_3",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 44,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_div",
+      "name": {
+        "en_US": "10% WH DIV"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Dividends",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - เงินปันผล"
+      },
+      "invoiceLabel": {},
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_10",
+      "fiscalPositionXmlids": [
+        "l10n_th_fiscal_position_template_1",
+        "l10n_th_fiscal_position_template_5"
+      ],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": "service",
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 45,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_cred_wht_gov",
+      "name": {
+        "en_US": "1% WH Gov"
+      },
+      "description": {
+        "en_US": "WHT Creditable - Government agency/State Enterprise",
+        "th_TH": "ภาษีถูกหัก ณ ที่จ่าย - หน่วยงานรัฐ/รัฐวิสาหกิจ"
+      },
+      "invoiceLabel": {},
+      "amount": "-1",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_1",
+      "fiscalPositionXmlids": ["l10n_th_fiscal_position_template_5"],
+      "originalTaxXmlids": [],
+      "isWithholdingTax": true,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "isBaseAffected": true,
+      "taxExigibility": "on_invoice",
+      "priceIncludeOverride": null,
+      "cashBasisTransitionAccountXmlid": null,
+      "sequence": 46,
+      "incomeTaxType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "l10n_th_account_114300"
+        }
+      ]
+    }
+  ]
+}

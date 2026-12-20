@@ -1,0 +1,685 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report",
+    "es_419": "Reporte de Impuestos"
+  },
+  "countryRef": "base.uy",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_base_impb",
+      "code": "",
+      "name": {
+        "en_US": "Taxable income",
+        "es_419": "Ingreso Imponible"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "BASE_IMPONIBLE_COMPRAS.balance + BASE_IMPONIBLE_VENTAS.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_cmprs",
+      "code": "BASE_IMPONIBLE_COMPRAS",
+      "name": {
+        "en_US": "Tax Base Purchases",
+        "es_419": "Compras de base imponible"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "UYTAX_010101.balance + UYTAX_020101.balance + UYTAX_030101.balance + UYTAX_040101.balance + UYTAX_050101.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_cmprs_22",
+      "code": "UYTAX_010101",
+      "name": {
+        "en_US": "Base Purchases 22%",
+        "es_419": "Base 22% Compras"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_cmprs",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_cmprs_22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Base Purchases 22%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Purchases 22%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_cmprs_10",
+      "code": "UYTAX_020101",
+      "name": {
+        "en_US": "Base Purchases 10%",
+        "es_419": "Base 10% Compras"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_cmprs",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_cmprs_10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Base Purchases 10%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Purchases 10%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_cmprs_0",
+      "code": "UYTAX_030101",
+      "name": {
+        "en_US": "Base Purchases 0%",
+        "es_419": "Base 0% Compras"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_cmprs",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_cmprs_0_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Base Purchases 0%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Purchases 0%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_impb_cmprs",
+      "code": "UYTAX_040101",
+      "name": {
+        "en_US": "Tax Base Purchases",
+        "es_419": "Compras de base imponible"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_cmprs",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_impb_cmprs_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Tax Base Purchases",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Tax Base Purchases"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_cmprs_reduced",
+      "code": "UYTAX_050101",
+      "name": {
+        "en_US": "Base Purchases Reduced VAT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_cmprs",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_cmprs_reduced_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Base Purchases Reduced VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Purchases Reduced VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_vnts",
+      "code": "BASE_IMPONIBLE_VENTAS",
+      "name": {
+        "en_US": "Taxable Sales Base",
+        "es_419": "Base imponible de ventas"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "UYTAX_010201.balance + UYTAX_020201.balance + UYTAX_030201.balance + UYTAX_040201.balance + UYTAX_050201.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_vnts_22",
+      "code": "UYTAX_010201",
+      "name": {
+        "en_US": "Base Sales 22%",
+        "es_419": "Base 22% Ventas"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_vnts",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_vnts_22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Base Sales 22%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Sales 22%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_vnts_10",
+      "code": "UYTAX_020201",
+      "name": {
+        "en_US": "Base Sales 10%",
+        "es_419": "Base 10% Ventas"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_vnts",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_vnts_10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Base Sales 10%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Sales 10%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_vnts_0",
+      "code": "UYTAX_030201",
+      "name": {
+        "en_US": "Base Sales 0%",
+        "es_419": "Base 0% Ventas"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_vnts",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_vnts_0_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Base Sales 0%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Sales 0%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_impb_vnts",
+      "code": "UYTAX_040201",
+      "name": {
+        "en_US": "Taxable Sales Base",
+        "es_419": "Base imponible de ventas"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_vnts",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_impb_vnts_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Taxable Sales Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Taxable Sales Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_base_impb_vnts_reduced",
+      "code": "UYTAX_050201",
+      "name": {
+        "en_US": "Base Sales Reduced VAT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_base_impb_vnts",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_base_impb_vnts_reduced_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Base Sales Reduced VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Base Sales Reduced VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sldo_iva",
+      "code": "",
+      "name": {
+        "en_US": "VAT balance",
+        "es_419": "Balance IVA"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "IVA_COMPRAS__PAGADO.balance + UYTAX_040102.balance - IVA_VENTAS__PERCIBIDO.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_iva_cmprs_pagdo",
+      "code": "IVA_COMPRAS__PAGADO",
+      "name": {
+        "en_US": "VAT Purchases - paid",
+        "es_419": "IVA Compras - pagado"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_sldo_iva",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "UYTAX_010102.balance + UYTAX_020102.balance + COMPRAS_EXENTO_IVA.balance + UYTAX_030102.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_iva_cmprs_22",
+      "code": "UYTAX_010102",
+      "name": {
+        "en_US": "VAT Purchases 22%",
+        "es_419": "IVA Compras 22%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_cmprs_pagdo",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_iva_cmprs_22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "VAT Purchases 22%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT Purchases 22%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_iva_cmprs_10",
+      "code": "UYTAX_020102",
+      "name": {
+        "en_US": "VAT Purchases 10%",
+        "es_419": "IVA Compras 10%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_cmprs_pagdo",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_iva_cmprs_10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "VAT Purchases 10%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT Purchases 10%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_cmprs_exnto_iva",
+      "code": "COMPRAS_EXENTO_IVA",
+      "name": {
+        "en_US": "Purchases Exempt from VAT",
+        "es_419": "Compras IVA Exentas"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_cmprs_pagdo",
+      "sequence": 200,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_cmprs_exnto_iva_formula",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_cmprs_iva_reduced",
+      "code": "UYTAX_030102",
+      "name": {
+        "en_US": "Purchases Reduced VAT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_cmprs_pagdo",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_cmprs_iva_formula_reduced",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Purchases Reduced VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Purchases Reduced VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_cmprs_pagdo",
+      "code": "UYTAX_040102",
+      "name": {
+        "en_US": "VAT Purchases - paid",
+        "es_419": "IVA Compras - pagado"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_sldo_iva",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_cmprs_pagdo_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "VAT Purchases - paid",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT Purchases - paid"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_iva_vnts_prcbdo",
+      "code": "IVA_VENTAS__PERCIBIDO",
+      "name": {
+        "en_US": "VAT Sales - received",
+        "es_419": "IVA Venas - recibido"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_sldo_iva",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "UYTAX_010202.balance + UYTAX_020202.balance + VENTAS_EXENTO_IVA.balance + UYTAX_030202.balance + UYTAX_040202.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_iva_vnts_22",
+      "code": "UYTAX_010202",
+      "name": {
+        "en_US": "Sales VAT 22%",
+        "es_419": "IVA Ventas 22%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_vnts_prcbdo",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_iva_vnts_22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Sales VAT 22%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Sales VAT 22%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_iva_vnts_10",
+      "code": "UYTAX_020202",
+      "name": {
+        "en_US": "Sales VAT 10%",
+        "es_419": "IVA Ventas 10%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_vnts_prcbdo",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_iva_vnts_10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Sales VAT 10%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Sales VAT 10%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_vnts_iva",
+      "code": "VENTAS_EXENTO_IVA",
+      "name": {
+        "en_US": "Sales VAT exempt",
+        "es_419": "Ventas exentas de IVA"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_vnts_prcbdo",
+      "sequence": 260,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_vnts_iva_formula",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_vnts_iva_reduced",
+      "code": "UYTAX_030202",
+      "name": {
+        "en_US": "Sales Reduced VAT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_vnts_prcbdo",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_vnts_iva_formula_reduced",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Sales Reduced VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Sales Reduced VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_vnts_prcbdo",
+      "code": "UYTAX_040202",
+      "name": {
+        "en_US": "VAT Sales - received",
+        "es_419": "IVA Venas - recibido"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_iva_vnts_prcbdo",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_vnts_prcbdo_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-VAT Sales - received",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT Sales - received"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2021 @@
+{
+  "counts": {
+    "reports": 1,
+    "columns": 2,
+    "lines": 63,
+    "expressions": 72,
+    "taxTagsExpressions": 61,
+    "aggregationExpressions": 11,
+    "referencedLineCodes": 34,
+    "taxTagNames": 61
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "de": "Steuerbericht"
+    },
+    "countryRef": "base.at",
+    "rootReportRef": "account.generic_tax_report",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "tax_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Base",
+          "de": "Bemessungsgrundlage"
+        },
+        "expressionLabel": "base"
+      },
+      {
+        "xmlid": "tax_report_vat",
+        "sequence": 30,
+        "name": {
+          "en_US": "VAT",
+          "de": "Umsatzsteuer"
+        },
+        "expressionLabel": "vat"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_line_l10n_at_non_tva_sale_report_title",
+        "code": null,
+        "name": {
+          "en_US": "3. Breakdown for the recapitulative statement (ZM)",
+          "de": "3. Aufschlüsselung für die Zusammenfassende Meldung (ZM)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 5,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_ZM_IGL.base + AT_ZM_IGL3.base + AT_ZM_DL.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_3_zm_igl",
+        "code": "AT_ZM_IGL",
+        "name": {
+          "en_US": "Intra-Community supplies",
+          "de": "Innergemeinschaftliche Lieferungen"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_non_tva_sale_report_title",
+        "sequence": 10,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_3_zm_igl_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-AT_ZM_IGL",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["AT_ZM_IGL"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_3_zm_igl3",
+        "code": "AT_ZM_IGL3",
+        "name": {
+          "en_US": "Intra-Community supplies (triangular transactions)",
+          "de": "Innergemeinschaftliche Lieferungen (Dreiecksgeschäfte)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_non_tva_sale_report_title",
+        "sequence": 20,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_3_zm_igl3_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "AT_ZM_IGL3",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["AT_ZM_IGL3"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_3_zm_dl",
+        "code": "AT_ZM_DL",
+        "name": {
+          "en_US": "Cross-border services (other services)",
+          "de": "Grenzüberschreitende Dienstleistungen (Sonstige Leistungen)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_non_tva_sale_report_title",
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_3_zm_dl_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-AT_ZM_DL",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["AT_ZM_DL"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "code": "AT_0004",
+        "name": {
+          "en_US": "4. VAT Computation (U1/U30)",
+          "de": "4. Berechnung der Umsatzsteuer (U1/U30)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_total",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_022.vat + AT_124.vat + AT_029.vat + AT_006.vat + AT_037.vat + AT_052.vat + AT_007.vat + AT_056.vat + AT_057.vat + AT_048.vat + AT_044.vat + AT_032.vat + AT_072.vat + AT_125.vat + AT_073.vat + AT_008.vat + AT_088.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "AT_022",
+                "AT_124",
+                "AT_029",
+                "AT_006",
+                "AT_037",
+                "AT_052",
+                "AT_007",
+                "AT_056",
+                "AT_057",
+                "AT_048",
+                "AT_044",
+                "AT_032",
+                "AT_072",
+                "AT_125",
+                "AT_073",
+                "AT_008",
+                "AT_088"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_1",
+        "code": "AT_000",
+        "name": {
+          "en_US": "4.1 Total amount of the taxable base for deliveries and other services [000]",
+          "de": "4.1 Gesamtbetrag der Bemessungsgrundlage für Lieferungen und sonstige Leistungen [000]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_1_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 000",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 000"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_2",
+        "code": "AT_001",
+        "name": {
+          "en_US": "4.2 Plus own consumption (Section 1(1)(2), Section 3(2) and Section 3a(1a)) [001]",
+          "de": "4.2 zuzüglich Eigenverbrauch (§ 1 Abs. 1 Z 2, § 3 Abs. 2 und § 3a Abs. 1a) [001]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_2_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 001",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 001"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_3",
+        "code": "AT_021",
+        "name": {
+          "en_US": "4.3 Minus revenue for which the tax liability is the beneficiary according to Section 19(1) [021]",
+          "de": "4.3 abzüglich Umsätze, für die die Steuerschuld gemäß § 19 Abs. 1 (Leistungsempfänger) [021]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_3_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 021",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 021"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_4",
+        "code": null,
+        "name": {
+          "en_US": "4.4 Total",
+          "de": "4.4 Summe"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_000.base + AT_001.base - AT_021.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_sale_01_report_title",
+        "code": null,
+        "name": {
+          "en_US": "Tax-exempt WITH input tax deduction according to",
+          "de": "Davon steuerfrei MIT Vorsteuerabzug gemäß"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_011.base + AT_012.base + AT_015.base + AT_017.base + AT_018.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_5",
+        "code": "AT_011",
+        "name": {
+          "en_US": "4.5 Section 6(1)(1) in conjunction with Section 7 (export deliveries) [011]",
+          "de": "4.5 § 6 Abs. 1 Z 1 iVm § 7 (Ausfuhrlieferungen) [011]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_01_report_title",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_5_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 011",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 011"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_6",
+        "code": "AT_012",
+        "name": {
+          "en_US": "4.6 Section 6(1)(1) in conjunction with Section 8 (contract processing) [012]",
+          "de": "4.6 § 6 Abs. 1 Z 1 iVm § 8 (Lohnveredelungen) [012]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_01_report_title",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_6_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 012",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 012"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_7",
+        "code": "AT_015",
+        "name": {
+          "en_US": "4.7 Section 6(1)(2)-(6) and Section 23(5) (seafaring, aviation, ...) [015]",
+          "de": "4.7 § 6 Abs. 1 Z 2 bis 6 sowie § 23 Abs. 5 (Seeschifffahrt, Luftfahrt, ...) [015]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_01_report_title",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_7_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 015",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 015"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_8",
+        "code": "AT_017",
+        "name": {
+          "en_US": "4.8 Article 6(1) (Intra-Community deliveries excluding deliveries of vehicles to be specified separately below) [017]",
+          "de": "4.8 Art. 6 Abs. 1 (innergemeinschaftliche Lieferungen ohne die nachstehend gesondert anzuführenden Fahrzeuglieferungen) [017]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_01_report_title",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_8_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 017",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 017"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_9",
+        "code": "AT_018",
+        "name": {
+          "en_US": "4.9 Article 6(1), if deliveries of new vehicles were made to customers without a VAT number or by vehicle suppliers pursuant to article. 2 [018]",
+          "de": "4.9 Art. 6 Abs. 1, sofern Lieferungen neuer Fahrzeuge an Abnehmer ohne UID-Nummer bzw. durch Fahrzeuglieferer gemäß Art. 2 erfolgten. [018]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_01_report_title",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_9_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 018",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 018"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_sale_02_report_title",
+        "code": null,
+        "name": {
+          "en_US": "Tax-exempt WITHOUT input tax deduction according to",
+          "de": "Davon steuerfrei OHNE Vorsteuerabzug gemäß"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_019.base + AT_016.base + AT_020.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_10",
+        "code": "AT_019",
+        "name": {
+          "en_US": "4.10 Section 6(1)(9)(a) (land sales) [019]",
+          "de": "4.10 § 6 Abs. 1 Z 9 lit. a (Grundstücksumsätze) [019]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_02_report_title",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_10_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 019",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 019"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_11",
+        "code": "AT_016",
+        "name": {
+          "en_US": "4.11 Section 6(1)(27) (small business) [016]",
+          "de": "4.11 § 6 Abs. 1 Z 27 (Kleinunternehmer) [016]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_02_report_title",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_11_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 016",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 016"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_12",
+        "code": "AT_020",
+        "name": {
+          "en_US": "4.12 Section 6(1)(...) (other tax-exempt transactions without deduction of input tax) [020]",
+          "de": "4.12 § 6 Abs. 1 Z .. (übrige steuerfreie Umsätze ohne Vorsteuerabzug) [020]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_02_report_title",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_12_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 020",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 020"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_13",
+        "code": null,
+        "name": {
+          "en_US": "4.13 Total amount of taxable deliveries, other services and own consumption (including taxable advance payments)",
+          "de": "4.13 Gesamtbetrag der steuerpflichtigen Lieferungen, sonstigen Leistungen und Eigenverbrauch (einschließlich steuerpflichtiger Anzahlungen)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_000.base + AT_001.base - AT_021.base - AT_011.base - AT_012.base - AT_015.base - AT_017.base - AT_018.base - AT_019.base - AT_016.base - AT_020.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "code": null,
+        "name": {
+          "en_US": "Of which taxable with"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_at_base_title_4_14_19",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "AT_022.base + AT_124.base + AT_029.base + AT_006.base + AT_037.base + AT_052.base + AT_007.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_022", "AT_124", "AT_029", "AT_006", "AT_037", "AT_052", "AT_007"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_at_tax_title_4_14_19",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_022.vat + AT_124.vat + AT_029.vat + AT_006.vat + AT_037.vat + AT_052.vat + AT_007.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_022", "AT_124", "AT_029", "AT_006", "AT_037", "AT_052", "AT_007"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_14",
+        "code": "AT_022",
+        "name": {
+          "en_US": "4.14 20% Standard rate [022]",
+          "de": "4.14 20% Normalsteuersatz [022]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_14_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 022 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 022 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_14_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 022 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 022 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_15_0",
+        "code": "AT_124",
+        "name": {
+          "en_US": "4.15.0 4.9% Reduced rate [124]",
+          "de": "4.15.0 4,9% ermäßigter Steuersatz [124]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_15_0_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 124 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 124 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_15_0_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 124 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 124 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_15",
+        "code": "AT_029",
+        "name": {
+          "en_US": "4.15 10% Reduced rate [029]",
+          "de": "4.15 10% ermäßigter Steuersatz [029]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_15_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 029 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 029 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_15_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 029 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 029 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_16",
+        "code": "AT_006",
+        "name": {
+          "en_US": "4.16 13% Reduced rate [006]",
+          "de": "4.16 13% ermäßigter Steuersatz [006]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_16_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 006 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 006 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_16_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 006 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 006 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_17",
+        "code": "AT_037",
+        "name": {
+          "en_US": "4.17 19% for Jungholz and Mittelberg [037]",
+          "de": "4.17 19% für Jungholz und Mittelberg [037]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 250,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_17_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "AT_037.sale + AT_037.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_037"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_17_base_tag_sale",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-KZ 037 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 037 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_17_base_tag_purchase",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "KZ 037 Bemessungsgrundlage RC",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 037 Bemessungsgrundlage RC"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_17_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 037 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 037 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_18",
+        "code": "AT_052",
+        "name": {
+          "en_US": "4.18 10% Additional tax for flat-rate agricultural and forestry holdings [052]",
+          "de": "4.18 10% Zusatzsteuer für pauschalierte land- und forstwirtschaftliche Betriebe [052]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_18_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 052 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 052 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_18_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 052 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 052 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_19",
+        "code": "AT_007",
+        "name": {
+          "en_US": "4.19 7% Additional tax for flat-rate agricultural and forestry holdings [007]",
+          "de": "4.19 7% Zusatzsteuer für pauschalierte land- und forstwirtschaftliche Betriebe [007]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_line_4_14_19_title",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_19_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 007 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 007 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_19_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 007 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 007 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_20",
+        "code": "AT_056",
+        "name": {
+          "en_US": "4.20 Tax liability pursuant to Section 11(12,14), Section 16(2) and pursuant to Art. 7(4) [056]",
+          "de": "4.20 Steuerschuld gemäß § 11 Abs. 12 und 14, § 16 Abs. 2 sowie gemäß Art. 7 Abs. 4 [056]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_20_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 056",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 056"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_21",
+        "code": "AT_057",
+        "name": {
+          "en_US": "4.21 Tax liability pursuant to Section 19(1) second sentence, Section 19(1c,1e) and pursuant to Art. 25(5) [057]",
+          "de": "4.21 Steuerschuld gemäß § 19 Abs. 1 zweiter Satz, § 19 Abs. 1c, 1e sowie gemäß Art. 25 Abs. 5 [057]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_21_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 057",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 057"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_22",
+        "code": "AT_048",
+        "name": {
+          "en_US": "4.22 Tax liability according to Section 19(1a) (construction services) [048]",
+          "de": "4.22 Steuerschuld gemäß § 19 Abs. 1a (Bauleistungen) [048]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_22_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 048",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 048"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_23",
+        "code": "AT_044",
+        "name": {
+          "en_US": "4.23 Tax liability under Section 19(1b) (security property, ...) [044]",
+          "de": "4.23 Steuerschuld gemäß § 19 Abs. 1b (Sicherungseigentum, ...) [044]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_23_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 044",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 044"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_24",
+        "code": "AT_032",
+        "name": {
+          "en_US": "4.24 Tax liability under Section 19(1d) (scrap and waste materials) [032]",
+          "de": "4.24 Steuerschuld gemäß § 19 Abs. 1d (Schrott und Abfallstoffe) [032]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_24_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 032",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 032"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_sale_03_report_title",
+        "code": null,
+        "name": {
+          "en_US": "Intra-Community acquisition",
+          "de": "Innergemeinschaftliche Erwerb"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_070.base + AT_071.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_25",
+        "code": "AT_070",
+        "name": {
+          "en_US": "4.25 Total amount of taxable amounts for intra-Community acquisitions [070]",
+          "de": "4.25 Gesamtbetrag der Bemessungsgrundlagen für innergemeinschaftliche Erwerbe [070]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_03_report_title",
+        "sequence": 340,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_25_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 070",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 070"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_26",
+        "code": "AT_071",
+        "name": {
+          "en_US": "4.26 Tax-exempt under Art. 6(2) [071]",
+          "de": "4.26 Davon steuerfrei gemäß Art. 6 Abs. 2 [071]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_03_report_title",
+        "sequence": 350,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_26_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 071",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 071"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_27",
+        "code": null,
+        "name": {
+          "en_US": "4.27 Total amount of taxable intra-Community acquisitions",
+          "de": "4.27 Gesamtbetrag der steuerpflichtigen innergemeinschaftlichen Erwerbe"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_03_report_title",
+        "sequence": 360,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_27_total",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "AT_070.base - AT_071.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_070", "AT_071"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_sale_04_report_title",
+        "code": null,
+        "name": {
+          "en_US": "Of which taxable with"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 370,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_at_base_title_4_28_31",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "AT_072.base + AT_125.base + AT_073.base + AT_008.base + AT_088.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_072", "AT_125", "AT_073", "AT_008", "AT_088"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_at_tax_title_4_28_31",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_072.vat + AT_125.vat + AT_073.vat + AT_008.vat + AT_088.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_072", "AT_125", "AT_073", "AT_008", "AT_088"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_28",
+        "code": "AT_072",
+        "name": {
+          "en_US": "4.28 20% Standard rate [072]",
+          "de": "4.28 20% Normalsteuersatz [072]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_04_report_title",
+        "sequence": 380,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_28_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 072 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 072 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_28_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 072 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 072 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_29_0",
+        "code": "AT_125",
+        "name": {
+          "en_US": "4.29.0 4.9% Reduced rate [125]",
+          "de": "4.29.0 4,9% ermäßigter Steuersatz [125]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_04_report_title",
+        "sequence": 390,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_29_0_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-KZ 125 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 125 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_29_0_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 125 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 125 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_29",
+        "code": "AT_073",
+        "name": {
+          "en_US": "4.29 10% Reduced rate [073]",
+          "de": "4.29 10% ermäßigter Steuersatz [073]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_04_report_title",
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_29_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 073 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 073 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_29_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 073 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 073 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_30",
+        "code": "AT_008",
+        "name": {
+          "en_US": "4.30 13% Reduced rate [008]",
+          "de": "4.30 13% ermäßigter Steuersatz [008]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_04_report_title",
+        "sequence": 410,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_30_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 008 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 008 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_30_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 008 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 008 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_31",
+        "code": "AT_088",
+        "name": {
+          "en_US": "4.31 19% for Jungholz and Mittelberg [088]",
+          "de": "4.31 19% für Jungholz und Mittelberg [088]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_04_report_title",
+        "sequence": 420,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_31_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 088 Bemessungsgrundlage",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 088 Bemessungsgrundlage"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_31_tax_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 088 Umsatzsteuer",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 088 Umsatzsteuer"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_sale_05_report_title",
+        "code": null,
+        "name": {
+          "en_US": "Non-taxable acquisitions",
+          "de": "Nicht zu versteuernde Erwerbe"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_report_title",
+        "sequence": 430,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "AT_076.base + AT_077.base",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_32",
+        "code": "AT_076",
+        "name": {
+          "en_US": "4.32 Acquisitions pursuant to Art. 3(8), second sentence, that have been taxed in the Member State of destination [076]",
+          "de": "4.32 Erwerbe gemäß Art. 3 Abs. 8 zweiter Satz, die im Mitgliedstaat des Bestimmungslandes besteuert worden sind [076]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_05_report_title",
+        "sequence": 440,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_32_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 076",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 076"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_4_33",
+        "code": "AT_077",
+        "name": {
+          "en_US": "4.33 Acquisitions under Art. 3(8), second sentence, deemed to be taxed domestically under Art. 25(2) [077]",
+          "de": "4.33 Erwerbe gemäß Art. 3 Abs. 8 zweiter Satz, die gemäß Art. 25 Abs. 2 im Inland als besteuert gelten [077]"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_l10n_at_tva_sale_05_report_title",
+        "sequence": 450,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_4_33_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "KZ 077",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 077"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "code": "AT_0005",
+        "name": {
+          "en_US": "5. Deductible input tax computation",
+          "de": "5. Berechnung der abziehbaren Vorsteuer"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 460,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_purchase_report_total",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_060.vat + AT_061.vat + AT_083.vat + AT_065.vat + AT_066.vat + AT_082.vat + AT_087.vat + AT_089.vat + AT_064.vat + AT_062.vat + AT_063.vat + AT_067.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "AT_060",
+                "AT_061",
+                "AT_083",
+                "AT_065",
+                "AT_066",
+                "AT_082",
+                "AT_087",
+                "AT_089",
+                "AT_064",
+                "AT_062",
+                "AT_063",
+                "AT_067"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_1",
+        "code": "AT_060",
+        "name": {
+          "en_US": "5.1 Total amount of input taxes (excluding amounts to be shown separately below) [060]",
+          "de": "5.1 Gesamtbetrag der Vorsteuern (ohne die nachstehend gesondert anzuführenden Beträge) [060]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 470,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_1_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 060",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 060"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_2",
+        "code": "AT_061",
+        "name": {
+          "en_US": "5.2 Input tax relating to import turnover tax paid (Section 12(1)(2)(a)) [061]",
+          "de": "5.2 Vorsteuern betreffend die entrichtete Einfuhrumsatzsteuer (§ 12 Abs. 1 Z 2 lit. a) [061]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 480,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_2_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 061",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 061"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_3",
+        "code": "AT_083",
+        "name": {
+          "en_US": "5.3 Input tax concerning the import turnover tax owed and entered in the tax account (Section 12(1)(2)(b)) [083]",
+          "de": "5.3 Vorsteuern betreffend die geschuldete, auf dem Abgabenkonto verbuchte Einfuhrumsatzsteuer (§ 12 Abs. 1 Z 2 lit. b) [083]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 490,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_3_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 083",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 083"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_4",
+        "code": "AT_065",
+        "name": {
+          "en_US": "5.4 Input taxes from intra-Community acquisition [065]",
+          "de": "5.4 Vorsteuern aus dem innergemeinschaftlichen Erwerb [065]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 500,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_4_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 065",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 065"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_5",
+        "code": "AT_066",
+        "name": {
+          "en_US": "5.5 Input taxes concerning the tax liability pursuant to Section 19(1) second sentence, Section 19(1c,1e) and pursuant to Art. 25(5) [066]",
+          "de": "5.5 Vorsteuern betreffend die Steuerschuld gemäß § 19 Abs. 1 zweiter Satz, § 19 Abs. 1c, 1e sowie gemäß Art. 25 Abs. 5 [066]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 510,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_5_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 066",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 066"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_6",
+        "code": "AT_082",
+        "name": {
+          "en_US": "5.6 Input taxes relating to tax liability pursuant to Section 19(1a) (construction services) [082]",
+          "de": "5.6 Vorsteuern betreffend die Steuerschuld gemäß § 19 Abs. 1a (Bauleistungen) [082]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 520,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_6_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 082",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 082"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_7",
+        "code": "AT_087",
+        "name": {
+          "en_US": "5.7 Input taxes relating to tax liability under Section 19(1b) (security property, ...) [087]",
+          "de": "5.7 Vorsteuern betreffend die Steuerschuld gemäß § 19 Abs. 1b (Sicherungseigentum, ...) [087]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 530,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_7_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 087",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 087"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_8",
+        "code": "AT_089",
+        "name": {
+          "en_US": "5.8 Input taxes relating to tax liability under Section 19(1d) (scrap and waste materials) [089]",
+          "de": "5.8 Vorsteuern betreffend die Steuerschuld gemäß § 19 Abs. 1d (Schrott und Abfallstoffe) [089]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 540,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_8_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 089",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 089"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_9",
+        "code": "AT_064",
+        "name": {
+          "en_US": "5.9 Input taxes for intra-Community deliveries of new vehicles by vehicle suppliers under Art. 2 [064]",
+          "de": "5.9 Vorsteuern für innergemeinschaftliche Lieferungen neuer Fahrzeuge von Fahrzeuglieferern gemäß Art. 2 [064]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 550,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_9_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 064",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 064"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_10",
+        "code": "AT_062",
+        "name": {
+          "en_US": "5.10 Not deductible under Section 12(3) in conjunction with Subsections 4 and 5 [062]",
+          "de": "5.10 Davon nicht abzugsfähig gemäß § 12 Abs. 3 iVm Abs. 4 und 5 [062]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 560,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_10_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 062",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 062"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_11",
+        "code": "AT_063",
+        "name": {
+          "en_US": "5.11 Correction pursuant to Section 12(10,11) [063]",
+          "de": "5.11 Berichtigung gemäß § 12 Abs. 10 und 11 [063]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 570,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_11_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 063",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 063"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_12",
+        "code": "AT_067",
+        "name": {
+          "en_US": "5.12 Correction pursuant to Section 16 [067]",
+          "de": "5.12 Berichtigung gemäß § 16 [067]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 580,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_12_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 067",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 067"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_5_13",
+        "code": null,
+        "name": {
+          "en_US": "5.13 Total amount of deductible input tax",
+          "de": "5.13 Gesamtbetrag der abziehbaren Vorsteuer"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_purchase_report_title",
+        "sequence": 590,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_5_13_total",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_0005.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_0005"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_final_report_title",
+        "code": null,
+        "name": {
+          "en_US": "6. Other corrections",
+          "de": "6. Sonstige Berichtigungen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 600,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_final_report_total",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_090.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_090"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_6",
+        "code": "AT_090",
+        "name": {
+          "en_US": "Other corrections [090]",
+          "de": "Sonstige Berichtigungen [090]"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_l10n_at_tva_final_report_title",
+        "sequence": 610,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_6_tag",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "KZ 090",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KZ 090"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_l10n_at_tva_line_7",
+        "code": null,
+        "name": {
+          "en_US": "7. Prepayment/debit (-) or credit/surplus (+) [095]",
+          "de": "7. Zahllast (-) bzw. Gutschrift/Überschuss (+) [095]"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 620,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_l10n_at_tva_line_7_total",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "AT_0004.vat + AT_0005.vat + AT_090.vat",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["AT_0004", "AT_0005", "AT_090"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

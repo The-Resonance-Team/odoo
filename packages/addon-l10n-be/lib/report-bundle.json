@@ -1,0 +1,1509 @@
+{
+  "provenance": {
+    "module": "l10n_be",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 41,
+    "expressions": 58,
+    "taxTagsExpressions": 30,
+    "aggregationExpressions": 22,
+    "externalExpressions": 6,
+    "distinctTagReferences": 30,
+    "distinctLineCodeReferences": 20
+  },
+  "report": {
+    "xmlid": "tax_report_vat",
+    "name": {
+      "en_US": "VAT Return",
+      "fr": "Déclaration de TVA",
+      "nl": "Btw-aangifte",
+      "de": "MwSt.-Erklärung"
+    },
+    "countryRef": "base.be",
+    "rootReportRef": "account.generic_tax_report",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "tax_report_vat_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance",
+          "fr": "Solde",
+          "nl": "Saldo",
+          "de": "Saldo"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_title_operations",
+        "code": null,
+        "name": {
+          "en_US": "Operations",
+          "fr": "Opérations",
+          "nl": "Handelingen",
+          "de": "Umsätze"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_title_operations_sortie",
+        "code": null,
+        "name": {
+          "en_US": "II Outgoing",
+          "fr": "II A la sortie",
+          "nl": "II Uitgaand",
+          "de": "II Ausgänge"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_title_operations",
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_00",
+        "code": "c00",
+        "name": {
+          "en_US": "00 - Operations subject to a special regulation",
+          "fr": "00 - Opérations soumises à un régime particulier",
+          "nl": "00 - Handelingen onderworpen aan een bijzondere regeling",
+          "de": "00 - Umsätze, die einer Sonderregelung unterliegen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_00_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-00",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["00"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_01",
+        "code": "c01",
+        "name": {
+          "en_US": "01 - Operations subject to 6% VAT",
+          "fr": "01 - Opérations soumises à la TVA de 6%",
+          "nl": "01 - Handelingen onderworpen aan 6% btw",
+          "de": "01 - Umsätze, die einer MwSt. von 6 % unterliegen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_01_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-01",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["01"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_02",
+        "code": "c02",
+        "name": {
+          "en_US": "02 - Operations subject to 12% VAT",
+          "fr": "02 - Opérations soumises à la TVA de 12%",
+          "nl": "02 - Handelingen onderworpen aan 12% btw",
+          "de": "02 - Umsätze, die einer MwSt. von 12 % unterliegen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_02_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-02",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["02"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_03",
+        "code": "c03",
+        "name": {
+          "en_US": "03 - Operations subject to 21% VAT",
+          "fr": "03 - Opérations soumises à la TVA de 21%",
+          "nl": "03 - Handelingen onderworpen aan 21% btw",
+          "de": "03 - Umsätze, die einer MwSt. von 21 % unterliegen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_03_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-03",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["03"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_44",
+        "code": "c44",
+        "name": {
+          "en_US": "44 - Intra-Community services",
+          "fr": "44 - Services intracommunautaires",
+          "nl": "44 - Intracommunautaire diensten",
+          "de": "44 - Innergemeinschaftliche Dienstleistungen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_44_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-44",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["44"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_45",
+        "code": "c45",
+        "name": {
+          "en_US": "45 - Operations subject to VAT due by the co-contractor",
+          "fr": "45 - Opérations pour lesquelles la TVA est due par le cocontractant",
+          "nl": "45 - Handelingen waarvoor de btw verschuldigd is door de medecontractant",
+          "de": "45 - Umsätze, die der MwSt. unterliegen und die vom Vertragspartner zu zahlen sind"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_45_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-45",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["45"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_operations_sortie_46",
+        "code": "c46",
+        "name": {
+          "en_US": "46 - Exempted intra-Community deliveries and ABC sales",
+          "fr": "46 - Livraisons intracommunautaires exemptées et ventes ABC",
+          "nl": "46 - Vrijgestelde intracommunautaire leveringen en ABC-verkopen",
+          "de": "46 - Steuerfreie innergemeinschaftliche Lieferungen und ABC-Geschäfte"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 110,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c46L.balance + c46T.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c46L", "c46T"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_46L",
+        "code": "c46L",
+        "name": {
+          "en_US": "46L - Exempted intra-Community deliveries",
+          "fr": "46L - Livraisons intracommunautaires exemptées",
+          "nl": "46L - Vrijgestelde intracommunautaire leveringen",
+          "de": "46L - Steuerfreie innergemeinschaftliche Lieferungen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie_46",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_46L_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-46L",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["46L"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_46T",
+        "code": "c46T",
+        "name": {
+          "en_US": "46T - ABC sales",
+          "fr": "46T - Ventes ABC",
+          "nl": "46T - ABC-verkopen",
+          "de": "46T - ABC-Geschäfte"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie_46",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_46T_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-46T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["46T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_47",
+        "code": "c47",
+        "name": {
+          "en_US": "47 - Other exempted operations and operations carried out abroad",
+          "fr": "47 - Autres opérations exemptées et opérations effectuées à l'étranger",
+          "nl": "47 - Andere vrijgestelde handelingen en andere handelingen verricht in het buitenland",
+          "de": "47 - Andere steuerfreie Umsätze und andere im Ausland bewirkte Umsätze"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_47_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-47",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["47"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_operations_sortie_48",
+        "code": "c48",
+        "name": {
+          "en_US": "48 - Credit notes for operations in grids [44] and [46]",
+          "fr": "48 - Notes de crédit relatives aux opérations inscrites en grilles [44] et [46]",
+          "nl": "48 - Creditnota's met betrekking tot de handelingen ingeschreven in de roosters [44] en [46]",
+          "de": "48 - Gutschriften, die sich auf Umsätze in den Rastern [44] und [46] beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 150,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c48s44.balance + c48s46L.balance + c48s46T.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c48s44", "c48s46L", "c48s46T"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_48s44",
+        "code": "c48s44",
+        "name": {
+          "en_US": "48s44 - Credit notes for operations in grid [44]",
+          "fr": "48s44 - Notes de crédit relatives aux opérations inscrites en grille [44]",
+          "nl": "48s44 - Creditnota's met betrekking tot de handelingen ingeschreven in rooster [44]",
+          "de": "48s44 - Gutschriften, die sich auf Umsätze in Raster [44] beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie_48",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_48s44_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "48s44",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["48s44"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_48s46L",
+        "code": "c48s46L",
+        "name": {
+          "en_US": "48s46L - Credit notes for operations in grid [46L]",
+          "fr": "48s46L - Notes de crédit relatives aux opérations inscrites en grille [46L]",
+          "nl": "48s46L - Creditnota's met betrekking tot de handelingen ingeschreven in rooster [46L]",
+          "de": "48s46L - Gutschriften, die sich auf Umsätze in Raster [46L] beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie_48",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_48s46L_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "48s46L",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["48s46L"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_48s46T",
+        "code": "c48s46T",
+        "name": {
+          "en_US": "48s46T - Credit notes for operations in grid [46T]",
+          "fr": "48s46T - Notes de crédit relatives aux opérations inscrites en grille [46T]",
+          "nl": "48s46T - Creditnota's met betrekking tot de handelingen ingeschreven in rooster [46T]",
+          "de": "48s46T - Gutschriften, die sich auf Umsätze in Raster [46T] beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie_48",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_48s46T_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "48s46T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["48s46T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_49",
+        "code": "c49",
+        "name": {
+          "en_US": "49 - Credit notes for other operations in part II",
+          "fr": "49 - Notes de crédit relatives aux autres opérations de la partie II",
+          "nl": "49 - Creditnota's met betrekking tot de andere handelingen van deel II",
+          "de": "49 - Gutschriften, die sich auf die übrigen Umsätze aus Rahmen II beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_sortie",
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_49_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "49",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["49"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_operations_entree",
+        "code": null,
+        "name": {
+          "en_US": "III Incoming",
+          "fr": "III A l'entrée",
+          "nl": "III Inkomend",
+          "de": "III Eingänge"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_title_operations",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_81",
+        "code": "c81",
+        "name": {
+          "en_US": "81 - Trade goods, raw materials and consumables",
+          "fr": "81 - Marchandises, matières premières et matières auxiliaires",
+          "nl": "81 - Handelsgoederen, grond- en hulpstoffen",
+          "de": "81 - Handelsgüter, Roh- und Hilfsstoffe"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_81_tag",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "81",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["81"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_81_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_81_balance_unbound",
+            "label": "balance_unbound",
+            "engine": "aggregation",
+            "formula": "c81._applied_carryover_balance + c81.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c81", "c81"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_81_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "c81.balance_unbound",
+            "subformula": "if_below(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c81"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_81_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c81.balance_unbound",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c81"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_82",
+        "code": "c82",
+        "name": {
+          "en_US": "82 - Services and miscellaneous goods",
+          "fr": "82 - Services et biens divers",
+          "nl": "82 - Diensten en diverse goederen",
+          "de": "82 - Leistungen und verschiedene Güter"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 220,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_82_tag",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "82",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["82"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_82_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_82_balance_unbound",
+            "label": "balance_unbound",
+            "engine": "aggregation",
+            "formula": "c82._applied_carryover_balance + c82.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c82", "c82"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_82_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "c82.balance_unbound",
+            "subformula": "if_below(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c82"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_82_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c82.balance_unbound",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c82"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_83",
+        "code": "c83",
+        "name": {
+          "en_US": "83 - Investment goods",
+          "fr": "83 - Biens d'investissement",
+          "nl": "83 - Bedrijfsmiddelen",
+          "de": "83 - Investitionsgüter"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 230,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_83_tag",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "83",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["83"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_83_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_83_balance_unbound",
+            "label": "balance_unbound",
+            "engine": "aggregation",
+            "formula": "c83._applied_carryover_balance + c83.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c83", "c83"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_83_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "c83.balance_unbound",
+            "subformula": "if_below(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c83"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_83_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c83.balance_unbound",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c83"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_84",
+        "code": "c84",
+        "name": {
+          "en_US": "84 - Credit notes for operations in grids [86] and [88]",
+          "fr": "84 - Notes de crédits reçues relatives aux opérations inscrites en grilles [86] et [88]",
+          "nl": "84 - Creditnota's met betrekking tot de handelingen ingeschreven in de roosters [86] en [88]",
+          "de": "84 - Gutschriften, die sich auf Umsätze in Raster [86] und [88] beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_84_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-84",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["84"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_85",
+        "code": "c85",
+        "name": {
+          "en_US": "85 - Credit notes received relating to other operations in part III",
+          "fr": "85 - Notes de crédits reçues relatives aux autres opérations de la partie III",
+          "nl": "85 - Creditnota's met betrekking tot de andere handelingen van deel III",
+          "de": "85 - Gutschriften, die sich auf die übrigen Umsätze aus Rahmen III beziehen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_85_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-85",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["85"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_86",
+        "code": "c86",
+        "name": {
+          "en_US": "86 - Intra-Community acquisitions and ABC sales",
+          "fr": "86 - Acquisitions intracommunautaires et ventes ABC",
+          "nl": "86 - Intracommunautaire verwervingen en ABC-verkopen",
+          "de": "86 - Innergemeinschaftliche Erwerbe und ABC-Geschäfte"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 260,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_86_tag",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "86",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["86"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_86_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_86_balance_unbound",
+            "label": "balance_unbound",
+            "engine": "aggregation",
+            "formula": "c86._applied_carryover_balance + c86.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c86", "c86"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_86_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "c86.balance_unbound",
+            "subformula": "if_below(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c86"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_86_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c86.balance_unbound",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c86"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_87",
+        "code": "c87",
+        "name": {
+          "en_US": "87 - Other operations subject to VAT",
+          "fr": "87 - Autres opérations soumises à la TVA",
+          "nl": "87 - Andere handelingen waarvoor de btw verschuldigd is",
+          "de": "87 - Sonstige Umsätze, die der MwSt. unterliegen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 270,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_87_tag",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "87",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["87"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_87_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_87_balance_unbound",
+            "label": "balance_unbound",
+            "engine": "aggregation",
+            "formula": "c87._applied_carryover_balance + c87.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c87", "c87"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_87_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "c87.balance_unbound",
+            "subformula": "if_below(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c87"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_87_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c87.balance_unbound",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c87"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_88",
+        "code": "c88",
+        "name": {
+          "en_US": "88 - Intra-Community services with reverse charge",
+          "fr": "88 - Services intracommunautaires avec report de perception",
+          "nl": "88 -  Intracommunautaire diensten met verlegging van heffing",
+          "de": "88 - Innergemeinschaftliche Leistungen mit Umkehrung der Steuerschuldnerschaft"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_operations_entree",
+        "sequence": 280,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_88_tag",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "88",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["88"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_88_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_88_balance_unbound",
+            "label": "balance_unbound",
+            "engine": "aggregation",
+            "formula": "c88._applied_carryover_balance + c88.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c88", "c88"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_88_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "c88.balance_unbound",
+            "subformula": "if_below(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c88"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_88_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "c88.balance_unbound",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c88"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_taxes",
+        "code": null,
+        "name": {
+          "en_US": "Taxes",
+          "fr": "Taxes",
+          "nl": "Belastingen",
+          "de": "Steuern"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_title_taxes_dues",
+        "code": null,
+        "name": {
+          "en_US": "IV Due",
+          "fr": "IV Dues",
+          "nl": "IV Verschuldigd",
+          "de": "IV Geschuldet"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_title_taxes",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_54",
+        "code": "c54",
+        "name": {
+          "en_US": "54 - VAT on operations in grids [01], [02] and [03]",
+          "fr": "54 - TVA relative aux opérations déclarées en grilles [01], [02] et [03]",
+          "nl": "54 - Btw op de handelingen aangegeven in de roosters [01], [02] en [03]",
+          "de": "54 - MwSt. auf Umsätze in den Rastern [01], [02] und [03]"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_dues",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_54_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-54",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["54"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_55",
+        "code": "c55",
+        "name": {
+          "en_US": "55 - VAT on operations in grids [86] and [88]",
+          "fr": "55 - TVA relative aux opérations déclarées en grilles [86] et [88]",
+          "nl": "55 - Btw op de handelingen aangegeven in de roosters [86] en [88]",
+          "de": "55 - MwSt. auf Umsätze in den Rastern [86] und [88]"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_dues",
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_55_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-55",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["55"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_56",
+        "code": "c56",
+        "name": {
+          "en_US": "56 - VAT on operations in grid [87], with the exception of imports with reverse charge",
+          "fr": "56 - TVA relative aux opérations déclarées en grille [87], à l'exception des importations avec report de perception",
+          "nl": "56 - Btw op de handelingen aangegeven in rooster [87], met uitzondering van invoeren met verlegging van heffing",
+          "de": "56 - MwSt. auf Umsätze in Raster [87], ausschließlich der Einfuhren mit Umkehrung der Steuerschuldnerschaft"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_dues",
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_56_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-56",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["56"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_57",
+        "code": "c57",
+        "name": {
+          "en_US": "57 - VAT on import with reverse charge",
+          "fr": "57 - TVA relative aux importations avec report de perception",
+          "nl": "57 - Btw op invoeren met verlegging van heffing",
+          "de": "57 - MwSt. auf Einfuhren mit Umkehrung der Steuerschuldnerschaft"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_dues",
+        "sequence": 340,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_57_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-57",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["57"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_61",
+        "code": "c61",
+        "name": {
+          "en_US": "61 - Various VAT regularizations in favor of the State",
+          "fr": "61 - Diverses régularisations TVA en faveur de l'Etat",
+          "nl": "61 - Diverse btw-regularisaties in het voordeel van de Staat",
+          "de": "61 - Verschiedene MwSt.-Regelungen zugunsten des Staates"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_dues",
+        "sequence": 350,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_61_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-61",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["61"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_63",
+        "code": "c63",
+        "name": {
+          "en_US": "63 - VAT to be paid back on credit notes received",
+          "fr": "63 - TVA à reverser mentionnée sur les notes de crédit reçues",
+          "nl": "63 - Terug te storten btw vermeld op ontvangen creditnota's",
+          "de": "63 - Zurückzuzahlende MwSt., die auf erhaltenen Gutschriften angegeben ist"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_dues",
+        "sequence": 360,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_63_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-63",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["63"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_taxes_deductibles",
+        "code": null,
+        "name": {
+          "en_US": "V Deductible",
+          "fr": "V Déductibles",
+          "nl": "V Aftrekbaar",
+          "de": "V Abzugsfähig"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_title_taxes",
+        "sequence": 370,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_59",
+        "code": "c59",
+        "name": {
+          "en_US": "59 - Deductible VAT",
+          "fr": "59 - TVA déductible",
+          "nl": "59 - Aftrekbare btw",
+          "de": "59 - Abzugsfähige MwSt."
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_deductibles",
+        "sequence": 380,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_59_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "59",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["59"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_62",
+        "code": "c62",
+        "name": {
+          "en_US": "62 - Various VAT regularizations in favor of the declarant",
+          "fr": "62 - Diverses régularisations TVA en faveur du déclarant",
+          "nl": "62 - Diverse btw-regularisaties in het voordeel van de aangever",
+          "de": "62 - Verschiedene MwSt.-Regelungen zugunsten des Anmeldepflichtigen"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_deductibles",
+        "sequence": 390,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_62_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "62",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["62"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_64",
+        "code": "c64",
+        "name": {
+          "en_US": "64 - VAT to be recovered on credit notes issued",
+          "fr": "64 - TVA à récupérer mentionnée sur les notes de crédit délivrées",
+          "nl": "64 - Te recupereren btw vermeld op uitgereikte creditnota's",
+          "de": "64 - Zurückzuerhaltende MwSt., die auf ausgestellten Gutschriften angegeben ist"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_deductibles",
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_64_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "64",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["64"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_taxes_soldes",
+        "code": null,
+        "name": {
+          "en_US": "VI Balance",
+          "fr": "Solde VI",
+          "nl": "VI Saldo",
+          "de": "VI Saldo"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_title_taxes",
+        "sequence": 410,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_71",
+        "code": null,
+        "name": {
+          "en_US": "71 - Taxes due to the State",
+          "fr": "71 - Taxe due à l'Etat",
+          "nl": "71 - Aan de Staat verschuldigde belasting",
+          "de": "71 - Dem Staat geschuldete Steuer"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_soldes",
+        "sequence": 420,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_71_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "(c54.balance + c55.balance + c56.balance + c57.balance + c61.balance + c63.balance) - (c59.balance + c62.balance + c64.balance)",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c54", "c55", "c56", "c57", "c61", "c63", "c59", "c62", "c64"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_72",
+        "code": null,
+        "name": {
+          "en_US": "72 - Amount owed by the State",
+          "fr": "72 - Sommes dues par l'Etat",
+          "nl": "72 - Sommen verschuldigd door de Staat",
+          "de": "72 - Vom Staat geschuldeter Betrag"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "tax_report_title_taxes_soldes",
+        "sequence": 430,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_72_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "(c59.balance + c62.balance + c64.balance) - (c54.balance + c55.balance + c56.balance + c57.balance + c61.balance + c63.balance)",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c59", "c62", "c64", "c54", "c55", "c56", "c57", "c61", "c63"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

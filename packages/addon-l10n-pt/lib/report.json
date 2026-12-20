@@ -1,0 +1,1047 @@
+{
+  "xmlid": "tax_report_pt",
+  "name": {
+    "en_US": "Tax Report",
+    "pt_PT": "Declaração Periódica de IVA"
+  },
+  "rootReportXmlid": "account.generic_tax_report",
+  "countryXmlid": "base.pt",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "name": {
+        "en_US": "Balance",
+        "pt_PT": "Balanço"
+      },
+      "expressionLabel": "balance"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "trp_base",
+      "name": {
+        "en_US": "Base",
+        "pt_PT": "Base tributável"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "aggregationFormula": null,
+      "expressions": [],
+      "children": [
+        {
+          "xmlid": "trp_base_section_1",
+          "name": {
+            "en_US": "1 - Transmissions of goods and services on which you paid tax",
+            "pt_PT": "1 - Transmissões de bens e prestações de serviço em que liquidou imposto"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_base_1",
+              "name": {
+                "en_US": "[1] Reduced rate",
+                "pt_PT": "[1] Taxa reduzida"
+              },
+              "code": "trp_base_1",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_1_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_base_1",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_5",
+              "name": {
+                "en_US": "[5] Intermediate rate",
+                "pt_PT": "[5] Taxa intermédia"
+              },
+              "code": "trp_base_5",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_5_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_base_5",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_3",
+              "name": {
+                "en_US": "[3] Normal rate",
+                "pt_PT": "[3] Taxa normal"
+              },
+              "code": "trp_base_3",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_3_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_base_3",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_7",
+              "name": {
+                "en_US": "[7] Exempt or non-taxed - Intra-community transfers of goods and supplies of services mentioned in the recapitulative statements",
+                "pt_PT": "[7] Isentas ou não tributadas - Transmissões intracomunitárias de bens e prestações de serviços mencionadas nas declarações recapitulativas"
+              },
+              "code": "trp_base_7",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_7_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_base_7",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_8",
+              "name": {
+                "en_US": "[8] Exempt or non-taxed - Entitled to deduction",
+                "pt_PT": "[8] Isentas ou não tributadas - Que conferem direito à dedução"
+              },
+              "code": "trp_base_8",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_8_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_base_8",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_9",
+              "name": {
+                "en_US": "[9] Exempt or non-taxed - Not entitled to deduction",
+                "pt_PT": "[9] Isentas ou não tributadas - Que não conferem direito à dedução"
+              },
+              "code": "trp_base_9",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_9_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_base_9",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_base_10",
+          "name": {
+            "en_US": "2 - [10] Intra-community acquisitions of goods and assimilated operations",
+            "pt_PT": "2 - [10] Acquisições intracomunitátiras de bens et operações assimiladas"
+          },
+          "code": "trp_base_10",
+          "hierarchyLevel": null,
+          "aggregationFormula": "trp_base_12.balance + trp_base_14.balance + trp_base_15.balance",
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_base_12",
+              "name": {
+                "en_US": "[12] Whose tax was assessed by the declarant",
+                "pt_PT": "[12] Cujo imposto foi liquidado pelo declarante"
+              },
+              "code": "trp_base_12",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_12_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_base_12",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_14",
+              "name": {
+                "en_US": "[14] Covered by the articles 15.° of the CIVA or the RITI",
+                "pt_PT": "[14] Abrangidas pelos artigos 15.° do CIVA ou do RITI"
+              },
+              "code": "trp_base_14",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_14_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_base_14",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_base_15",
+              "name": {
+                "en_US": "[15] Covered by the n.°s 3, 4 e 5 of the article 22.° of the RITI",
+                "pt_PT": "[15] Abrangidas pelos n.°s 3, 4 e 5 do artigo 22.° do RITI"
+              },
+              "code": "trp_base_15",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_base_15_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_base_15",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_base_16",
+          "name": {
+            "en_US": "3 - [16] Services rendered by taxable persons from other Member States, for which the tax was paid by the declarant",
+            "pt_PT": "3 - [16] Prestações de serviços efetuadas por sujeitos passivos de outrus Estados Membros, cujo imposto foi liquidado pelo declarante"
+          },
+          "code": "trp_base_16",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_base_16_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_base_16",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_base_18",
+          "name": {
+            "en_US": "4 - [18] Imports of goods for which the tax was assessed by the declarant (No. 8 of Article 27 of CIVA)",
+            "pt_PT": "4 - [18] Importações de bens cujo imposto foi liquidado pelo declarante (n°8 do artigo 27.° do CIVA)"
+          },
+          "code": "trp_base_18",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_base_18_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_base_18",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_base_total_90",
+          "name": {
+            "en_US": "[90] BASE TOTAL",
+            "pt_PT": "[90] TOTAL DA BASE TRIBUTÁVEL"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": "trp_base_1.balance + trp_base_5.balance + trp_base_3.balance + trp_base_7.balance + trp_base_8.balance + trp_base_9.balance + trp_base_10.balance + trp_base_16.balance + trp_base_18.balance",
+          "expressions": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "xmlid": "trp_tax_favor_company",
+      "name": {
+        "en_US": "Tax in favor of the taxable entity",
+        "pt_PT": "Imposto a favor do sujeito passivo"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "aggregationFormula": null,
+      "expressions": [],
+      "children": [
+        {
+          "xmlid": "trp_tax_favor_company5",
+          "name": {
+            "en_US": "5 - Tax deductible",
+            "pt_PT": "5 - Imposto dedutível"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_tax_favor_company_20",
+              "name": {
+                "en_US": "[20] Non-current assets (fixed assets)",
+                "pt_PT": "[20] Ativos não correntes (imobilizado)"
+              },
+              "code": "trp_tax_favor_company_20",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_company_20_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_company_20",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_company_21",
+              "name": {
+                "en_US": "[21] Inventories at reduced rate",
+                "pt_PT": "[21] Inventários à taxa reduzida"
+              },
+              "code": "trp_tax_favor_company_21",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_company_21_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_company_21",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_company_23",
+              "name": {
+                "en_US": "[23] Inventories at the intermediate rate",
+                "pt_PT": "[23] Inventários à taxa intermédia"
+              },
+              "code": "trp_tax_favor_company_23",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_company_23_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_company_23",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_company_22",
+              "name": {
+                "en_US": "[22] Inventories at the normal rate",
+                "pt_PT": "[22] Inventários à taxa normal"
+              },
+              "code": "trp_tax_favor_company_22",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_company_22_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_company_22",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_company_24",
+              "name": {
+                "en_US": "[24] Other goods and services",
+                "pt_PT": "[24] Outros bens e serviços"
+              },
+              "code": "trp_tax_favor_company_24",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_company_24_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_company_24",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_tax_favor_company_40",
+          "name": {
+            "en_US": "6 - [40] Monthly, quarterly and yearly regularizations",
+            "pt_PT": "6 - [40] Regularizações mensais, trimestrais e anuais"
+          },
+          "code": "trp_tax_favor_company_40",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_company_40_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_company_40",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_company_61",
+          "name": {
+            "en_US": "7 - [61] Excess to carry forward from the previous period (Field 96 dof previous declaration - n.°4 of article 22.°)",
+            "pt_PT": "7 - [61] Excesso a reportar do período anterior (Campo 96 da declaração anterior - n.°4 do artigo 22.°)"
+          },
+          "code": "trp_tax_favor_company_61",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_company_61_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_company_61",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_company_65",
+          "name": {
+            "en_US": "8 - [65] Attachment - (see Table 03)",
+            "pt_PT": "8 - [65] Anexo - (ver Quadro 03)"
+          },
+          "code": "trp_tax_favor_company_65",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_company_65_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_company_65",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_company_67",
+          "name": {
+            "en_US": "9 - [67] Attachment - (see Table 03)",
+            "pt_PT": "9 - [67] Anexo - (ver Quadro 03)"
+          },
+          "code": "trp_tax_favor_company_67",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_company_67_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_company_67",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_company_total_91",
+          "name": {
+            "en_US": "[91] TOTAL TAX IN FAVOR OF THE TAXABLE ENTITY",
+            "pt_PT": "[91] TOTAL DO IMPOSTO A FAVOR DO SUJEITO PASSIVO"
+          },
+          "code": "trp_tax_favor_company_total_91",
+          "hierarchyLevel": null,
+          "aggregationFormula": "trp_tax_favor_company_20.balance + trp_tax_favor_company_21.balance + trp_tax_favor_company_23.balance + trp_tax_favor_company_22.balance + trp_tax_favor_company_24.balance + trp_tax_favor_company_40.balance + trp_tax_favor_company_61.balance + trp_tax_favor_company_65.balance + trp_tax_favor_company_67.balance",
+          "expressions": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "xmlid": "trp_tax_favor_state",
+      "name": {
+        "en_US": "Tax in favor of the State",
+        "pt_PT": "Imposto a favor do Estado"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "aggregationFormula": null,
+      "expressions": [],
+      "children": [
+        {
+          "xmlid": "trp_tax_favor_state_1",
+          "name": {
+            "en_US": "1 - Transmissions of goods and services on which you paid tax",
+            "pt_PT": "1 - Transmissões de bens e prestações de serviço em que liquidou imposto"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_tax_favor_state_2",
+              "name": {
+                "en_US": "[2] Reduced rate",
+                "pt_PT": "[2] Taxa reduzida"
+              },
+              "code": "trp_tax_favor_state_2",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_2_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_tax_favor_state_2",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_6",
+              "name": {
+                "en_US": "[6] Intermediate rate",
+                "pt_PT": "[6] Taxa intermédia"
+              },
+              "code": "trp_tax_favor_state_6",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_6_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_tax_favor_state_6",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_4",
+              "name": {
+                "en_US": "[4] Normal rate",
+                "pt_PT": "[4] Taxa normal"
+              },
+              "code": "trp_tax_favor_state_4",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_4_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_tax_favor_state_4",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_tax_favor_state_11",
+          "name": {
+            "en_US": "2 - [11] Intra-community acquisitions of goods and assimilated operations",
+            "pt_PT": "2 - [11] Acquisições intracomunitátiras de bens et operações assimiladas"
+          },
+          "code": "trp_tax_favor_state_11",
+          "hierarchyLevel": null,
+          "aggregationFormula": "trp_tax_favor_state_13.balance",
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_tax_favor_state_13",
+              "name": {
+                "en_US": "[13] Whose tax was assessed by the declarant",
+                "pt_PT": "[13] Cujo imposto foi liquidado pelo declarante"
+              },
+              "code": "trp_tax_favor_state_13",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_13_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "-trp_tax_favor_state_13",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_tax_favor_state_17",
+          "name": {
+            "en_US": "3 - [17] Services rendered by taxable persons from other Member States, for which the tax was paid by the declarant",
+            "pt_PT": "3 - [17] Prestações de serviços efetuadas por sujeitos passivos de outrus Estados Membros, cujo imposto foi liquidado pelo declarante"
+          },
+          "code": "trp_tax_favor_state_17",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_17_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-trp_tax_favor_state_17",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_19",
+          "name": {
+            "en_US": "4 - [19] Imports of goods on which tax has been assessed by the declarant (n°8 of article 27.° of the CIVA)",
+            "pt_PT": "4 - [19] Importações de bens cujo imposto foi liquidado pelo declarante (n°8 do artigo 27.° do CIVA)"
+          },
+          "code": "trp_tax_favor_state_19",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_19_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_state_19",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_41",
+          "name": {
+            "en_US": "6 - [41] Monthly, quarterly and yearly regularizations",
+            "pt_PT": "6 - [41] Regularizações mensais, trimestrais e anuais"
+          },
+          "code": "trp_tax_favor_state_41",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_41_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_state_41",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_66",
+          "name": {
+            "en_US": "8 - [66] Attachment - (see Table 03)",
+            "pt_PT": "8 - [66] Anexo - (ver Quadro 03)"
+          },
+          "code": "trp_tax_favor_state_66",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_66_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_state_66",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_68",
+          "name": {
+            "en_US": "9 - [68] Attachment - (see Table 03)",
+            "pt_PT": "9 - [68] Anexo - (ver Quadro 03)"
+          },
+          "code": "trp_tax_favor_state_68",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_68_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_state_68",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_total_92",
+          "name": {
+            "en_US": "[92] TOTAL TAX TO THE STATE",
+            "pt_PT": "[92] TOTAL DO IMPOSTO A FAVOR DO ESTADO"
+          },
+          "code": "trp_tax_favor_state_total_92",
+          "hierarchyLevel": null,
+          "aggregationFormula": "trp_tax_favor_state_2.balance + trp_tax_favor_state_6.balance + trp_tax_favor_state_4.balance + trp_tax_favor_state_11.balance + trp_tax_favor_state_17.balance + trp_tax_favor_state_19.balance + trp_tax_favor_state_41.balance + trp_tax_favor_state_66.balance + trp_tax_favor_state_68.balance",
+          "expressions": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "xmlid": "trp_totais",
+      "name": {
+        "en_US": "Totals",
+        "pt_PT": "Totais"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "aggregationFormula": null,
+      "expressions": [],
+      "children": [
+        {
+          "xmlid": "trp_tax_favor_state_total_93",
+          "name": {
+            "en_US": "[93] Tax to be paid to the State",
+            "pt_PT": "[93] Imposto a entragar ao Estado"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_total_93_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "trp_tax_favor_state_total_92.balance - trp_tax_favor_company_total_91.balance",
+              "subformula": "if_above(EUR(0))"
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_total_94",
+          "name": {
+            "en_US": "[94] Credit to be recovered",
+            "pt_PT": "[94] Crédito a recuperar"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_total_94_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "trp_tax_favor_company_total_91.balance - trp_tax_favor_state_total_92.balance",
+              "subformula": "if_above(EUR(0))"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "xmlid": "trp_quadro_06A",
+      "name": {
+        "en_US": "Table 06A",
+        "pt_PT": "Quadro 06A"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "aggregationFormula": null,
+      "expressions": [],
+      "children": [
+        {
+          "xmlid": "trp_quadro_06A_A",
+          "name": {
+            "en_US": "A - Operations located in Portugal where, as the acquirer, you have paid the VAT due",
+            "pt_PT": "A - Operações localizadas em Portugal em que, na qualidade de adquirente, liquidou o IVA devido"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_tax_favor_state_97",
+              "name": {
+                "en_US": "[97] Made by entities resident in EU countries (does not include the operations mentioned in field 16)",
+                "pt_PT": "[97] Efetuadas por entidades residentes em países comunitários (não inclui as operações mencionadas no campo 16)"
+              },
+              "code": "trp_tax_favor_state_97",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_97_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_97",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_98",
+              "name": {
+                "en_US": "[98] Made by entities resident in third countries or territories",
+                "pt_PT": "[98] Efetuadas por entidades residentes em países ou territórios terceiros"
+              },
+              "code": "trp_tax_favor_state_98",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_98_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_98",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_quadro_06A_B",
+          "name": {
+            "en_US": "B - Transactions in which you assessed the VAT due by applying the reverse charge rule",
+            "pt_PT": "B - Operações em que liquidou o IVA devido por aplicação da regra de inversão do sujeito passivo"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "trp_tax_favor_state_99",
+              "name": {
+                "en_US": "[99] Gold (Decree-Law 362/99)",
+                "pt_PT": "[99] Ouro (Decreto-Lei 362/99)"
+              },
+              "code": "trp_tax_favor_state_99",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_99_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_99",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_100",
+              "name": {
+                "en_US": "[100] Property acquisition with waiver of the exemption (Decree-Law 21/2007)",
+                "pt_PT": "[100] Aquiosoção de imóveis com renúncia à isenção (Decreto-Lei 21/2007)"
+              },
+              "code": "trp_tax_favor_state_100",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_100_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_100",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_101",
+              "name": {
+                "en_US": "[101] Metal [Subparagraph i) of n.°1 of the article 2.° of the CIVA]",
+                "pt_PT": "[101] Sucatas [Alínea i) do n.°1 do artigo 2.° do CIVA]"
+              },
+              "code": "trp_tax_favor_state_101",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_101_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_101",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_102",
+              "name": {
+                "en_US": "[102] Construction services[Subparagraph j) of n.°1 of the article 2.° of the CIVA]",
+                "pt_PT": "[102] Serviços de construção civil [Alínea j) do n.°1 do artigo 2.° do CIVA]"
+              },
+              "code": "trp_tax_favor_state_102",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_102_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_102",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_105",
+              "name": {
+                "en_US": "[105] Greenhouse gas emissions [Subparagraph l) of n.°1 of the article 2.° of the CIVA]",
+                "pt_PT": "[105] Emissão de gases com efeito de estufa [Alínea l) do n.°1 do artigo 2.° do CIVA]"
+              },
+              "code": "trp_tax_favor_state_105",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_105_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_105",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "trp_tax_favor_state_107",
+              "name": {
+                "en_US": "[107] Acquisition of cork and other forestry products [Subparagraph m) of n.°1 of the article 2.° of the CIVA",
+                "pt_PT": "[107] Aquisição de cortiça e outros produtos de origem silvícola [Alínea m) do n.°1 do artigo 2.° do CIVA]"
+              },
+              "code": "trp_tax_favor_state_107",
+              "hierarchyLevel": null,
+              "aggregationFormula": null,
+              "expressions": [
+                {
+                  "xmlid": "trp_tax_favor_state_107_tag",
+                  "label": "balance",
+                  "engine": "tax_tags",
+                  "formula": "trp_tax_favor_state_107",
+                  "subformula": null
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "trp_tax_favor_state_103",
+          "name": {
+            "en_US": "C - [103] Operations referred to in subparagraphs f) and g) of N.°3 of the article 3.°E subparagraph a) and b) of N.°2 of the article 4.° of the CIVA",
+            "pt_PT": "C - [103] Operações referidas nas alíneas f) et g) do N.°3 do artigo 3.°E alíneas a) e b) do N.°2 do artigo 4.° do CIVA"
+          },
+          "code": "trp_tax_favor_state_103",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_103_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_state_103",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_104",
+          "name": {
+            "en_US": "D - [104] Operations referred to in subparagraphs a), b) and c) of the article 42.° of the CIVA",
+            "pt_PT": "D - [104] Operações referidas nas alíneas a), b) e c) do artigo 42.° do CIVA"
+          },
+          "code": "trp_tax_favor_state_104",
+          "hierarchyLevel": null,
+          "aggregationFormula": null,
+          "expressions": [
+            {
+              "xmlid": "trp_tax_favor_state_104_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "trp_tax_favor_state_104",
+              "subformula": null
+            }
+          ],
+          "children": []
+        },
+        {
+          "xmlid": "trp_tax_favor_state_total_106",
+          "name": {
+            "en_US": "[106] Sum of the table 06A",
+            "pt_PT": "[106] Soma do quadro 06A"
+          },
+          "code": null,
+          "hierarchyLevel": null,
+          "aggregationFormula": "trp_tax_favor_state_97.balance + trp_tax_favor_state_98.balance + trp_tax_favor_state_99.balance + trp_tax_favor_state_100.balance + trp_tax_favor_state_101.balance + trp_tax_favor_state_102.balance + trp_tax_favor_state_105.balance + trp_tax_favor_state_107.balance + trp_tax_favor_state_103.balance + trp_tax_favor_state_104.balance",
+          "expressions": [],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

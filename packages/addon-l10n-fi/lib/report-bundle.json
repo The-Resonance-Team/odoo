@@ -1,0 +1,723 @@
+{
+  "provenance": {
+    "module": "l10n_fi",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_line.xml"
+  },
+  "counts": {
+    "columns": 1,
+    "lines": 23,
+    "rootLines": 16,
+    "expressions": 25,
+    "explicitExpressions": 21,
+    "shortcutExpressions": 4,
+    "taxTagReferences": 20,
+    "lineCodeReferences": 13
+  },
+  "report": {
+    "xmlid": "vat_report",
+    "name": {
+      "en_US": "VAT Report",
+      "fi_FI": "ALV-raportti"
+    },
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.fi",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "vat_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance",
+          "fi_FI": "Saldo"
+        },
+        "expressionLabel": "balance"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_sales_title",
+        "code": "domestic_sales",
+        "name": {
+          "en_US": "Tax on domestic sales by tax rates",
+          "fi_FI": "Vero kotimaan myynneistä verokannoittain"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "sale_25_5_and_24.balance + sale_14_and_13_5.balance + sale_10.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sale_25_5_and_24", "sale_14_and_13_5", "sale_10"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_25_5_and_24",
+        "code": "sale_25_5_and_24",
+        "name": {
+          "en_US": "25.5% tax + 24% tax",
+          "fi_FI": "25.5 %:n vero + 24 %:n vero"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_sales_title",
+        "sequence": 40,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "sale_25_5.balance + sale_24.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sale_25_5", "sale_24"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_25_5",
+        "code": "sale_25_5",
+        "name": {
+          "en_US": "25.5% tax",
+          "fi_FI": "25.5 %:n vero"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_sales_25_5_and_24",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sales_25_5_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_320",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_320"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_24",
+        "code": "sale_24",
+        "name": {
+          "en_US": "24% tax",
+          "fi_FI": "24 %:n vero"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_sales_25_5_and_24",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sales_24_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_301",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_301"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_14_and_13_5",
+        "code": "sale_14_and_13_5",
+        "name": {
+          "en_US": "14% tax + 13.5% tax",
+          "fi_FI": "14 %:n vero + 13.5 %:n vero"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_sales_title",
+        "sequence": 70,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "sale_14.balance + sale_13_5.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sale_14", "sale_13_5"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_14",
+        "code": "sale_14",
+        "name": {
+          "en_US": "14% tax",
+          "fi_FI": "14 %:n vero"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_sales_14_and_13_5",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sales_14_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_302",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_302"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_13_5",
+        "code": "sale_13_5",
+        "name": {
+          "en_US": "13.5% tax",
+          "fi_FI": "13.5 %:n vero"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_sales_14_and_13_5",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sales_13_5_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_321",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_321"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_sales_10",
+        "code": "sale_10",
+        "name": {
+          "en_US": "10% tax",
+          "fi_FI": "10 %:n vero"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_sales_title",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sales_10_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_303",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_303"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_purchase_goods_eu",
+        "code": "goods_eu",
+        "name": {
+          "en_US": "Tax on purchases of goods from other EU countries",
+          "fi_FI": "Vero tavaraostoista muista EU-maista"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_purchase_goods_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_305",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_305"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_purchase_service_eu",
+        "code": "service_eu",
+        "name": {
+          "en_US": "Tax on service purchases from other EU countries",
+          "fi_FI": "Vero palveluostoista muista EU-maista"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_purchase_service_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_tax_306",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_tax_306"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_import_goods_no_eu",
+        "code": "goods_no_eu",
+        "name": {
+          "en_US": "Tax on goods imported from outside the EU",
+          "fi_FI": "Vero tavaroiden maahantuonneista EU:n ulkopuolelta"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_import_goods_no_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_340",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_340"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_purchase_construct_service",
+        "code": "construct",
+        "name": {
+          "en_US": "Tax on purchases of construction services and scrap metal (inverted tax liability)",
+          "fi_FI": "Vero rakentamispalvelun ja metalliromun ostoista (käännetty verovelvollisuus)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_purchase_construct_service_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_318",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_318"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_deductible",
+        "code": "deductible",
+        "name": {
+          "en_US": "Deductible tax for the tax season",
+          "fi_FI": "Verokauden vähennettävä vero"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_deductible_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_307",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_307"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "vat_report_relief",
+        "code": "vat_relief",
+        "name": {
+          "en_US": "The amount of lower limit relief",
+          "fi_FI": "Alarajahuojennuksen määrä"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "vat_report_relief_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_vat_relief",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_vat_relief"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_payable",
+        "code": "payable_refundable_tax",
+        "name": {
+          "en_US": "Payable tax / Refundable tax (-)",
+          "fi_FI": "Maksettava vero / Palautukseen oikeuttava vero (-)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 170,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "sale_25_5_and_24.balance + sale_14_and_13_5.balance + sale_10.balance + goods_eu.balance + service_eu.balance + goods_no_eu.balance + construct.balance - deductible.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "sale_25_5_and_24",
+                "sale_14_and_13_5",
+                "sale_10",
+                "goods_eu",
+                "service_eu",
+                "goods_no_eu",
+                "construct",
+                "deductible"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_turnover_0_vat",
+        "code": "sales_O_vat_rate",
+        "name": {
+          "en_US": "0-Turnover subject to zero tax rate",
+          "fi_FI": "0-verokannan alainen liikevaihto"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_turnover_0_vat_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_304",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_304"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_sales_goods_eu",
+        "code": "base_goods_eu",
+        "name": {
+          "en_US": "Sales of goods to other EU countries",
+          "fi_FI": "Tavaroiden myynnit muihin EU-maihin"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_triangular_eu_tax_tag",
+            "label": "triangular_tax",
+            "engine": "tax_tags",
+            "formula": "fi_triangular",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_triangular"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_base_sales_goods_eu_tax_tag",
+            "label": "goods_tax",
+            "engine": "tax_tags",
+            "formula": "-fi_311",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_311"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_base_sales_goods_eu_tag",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "base_goods_eu.goods_tax + base_goods_eu.triangular_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["base_goods_eu"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_sales_service_eu",
+        "code": "base_services_eu",
+        "name": {
+          "en_US": "Sales of services to other EU countries",
+          "fi_FI": "Palvelujen myynnit muihin EU-maihin"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_sales_service_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_312",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_312"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_purchase_goods_eu",
+        "code": "purchases_base_goods_eu",
+        "name": {
+          "en_US": "Purchases of goods from other EU countries",
+          "fi_FI": "Tavaraostot muista EU-maista"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_purchase_goods_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_base_purchase_goods_eu",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_base_purchase_goods_eu"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_purchase_service_eu",
+        "code": "purchases_base_services_eu",
+        "name": {
+          "en_US": "Service purchases from other EU countries",
+          "fi_FI": "Palveluostot muista EU-maista"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_purchase_service_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_base_306",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_base_306"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_import_goods_no_eu",
+        "code": "base_goods_no_eu",
+        "name": {
+          "en_US": "Imports of goods from outside the EU",
+          "fi_FI": "Tavaroiden maahantuonnit EU:n ulkopuolelta"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_import_goods_no_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_base_340",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_base_340"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_sales_construct_service",
+        "code": "base_construct",
+        "name": {
+          "en_US": "Sales of construction services and scrap metal (inverted tax liability)",
+          "fi_FI": "Rakentamispalvelun ja metalliromun myynnit (käännetty verovelvollisuus)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_sales_construct_service_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-fi_319",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_319"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_purchase_construct_service",
+        "code": "base_purchase_construct",
+        "name": {
+          "en_US": "Purchases of construction services and scrap metal (inverted tax liability)",
+          "fi_FI": "Rakentamispalvelun ja metalliromun ostot (käännetty verovelvollisuus)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_purchase_construct_service_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "fi_base_318",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["fi_base_318"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1617 @@
+{
+  "provenance": {
+    "module": "l10n_gt",
+    "template": "gt",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-gt.csv",
+      "data/template/account.depreciation.model-gt.csv",
+      "data/template/account.tax-gt.csv",
+      "data/template/account.tax.group-gt.csv"
+    ],
+    "reportXml": null
+  },
+  "counts": {
+    "accountRows": 89,
+    "taxGroups": 3,
+    "depreciationModels": 5,
+    "taxes": 4,
+    "percentTaxes": 4,
+    "groupTaxes": 0,
+    "repartitionLines": 16,
+    "tagNames": 0,
+    "fiscalPositionLinks": 0,
+    "originalTaxLinks": 0,
+    "accountTaxLinks": 47,
+    "accountDepreciationLinks": 8
+  },
+  "accounts": [
+    {
+      "xmlid": "cta110201",
+      "name": {
+        "en_US": "General Accounts Receivable",
+        "es": "Cuentas por Cobrar Generales"
+      },
+      "code": "1.1.02.01",
+      "description": null,
+      "accountType": "asset_receivable",
+      "taxXmlids": [],
+      "reconcile": true,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110202",
+      "name": {
+        "en_US": "Accounts Receivable Affiliated Companies",
+        "es": "Cuentas por Cobrar Empresas Afilidas"
+      },
+      "code": "1.1.02.02",
+      "description": null,
+      "accountType": "asset_receivable",
+      "taxXmlids": [],
+      "reconcile": true,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110203",
+      "name": {
+        "en_US": "Loans to Personnel",
+        "es": "Prestamos al Personal"
+      },
+      "code": "1.1.02.03",
+      "description": null,
+      "accountType": "asset_receivable",
+      "taxXmlids": [],
+      "reconcile": true,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110204",
+      "name": {
+        "en_US": "Other Accounts Receivable",
+        "es": "Otras Cuentas por Cobrar"
+      },
+      "code": "1.1.02.04",
+      "description": null,
+      "accountType": "asset_receivable",
+      "taxXmlids": [],
+      "reconcile": true,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110205",
+      "name": {
+        "en_US": "General Accounts Receivable (PoS)",
+        "es": "Cuentas por Cobrar Generales (PoS)"
+      },
+      "code": "1.1.02.05",
+      "description": null,
+      "accountType": "asset_receivable",
+      "taxXmlids": [],
+      "reconcile": true,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110301",
+      "name": {
+        "en_US": "Unpaid VAT",
+        "es": "IVA por Cobrar"
+      },
+      "code": "1.1.03.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110302",
+      "name": {
+        "en_US": "VAT withholdings received",
+        "es": "Retenciones de IVA recibidas"
+      },
+      "code": "1.1.03.02",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta110303",
+      "name": {
+        "en_US": "Unpaid Fuel Tax",
+        "es": "Impuesto al petróleo por cobrar"
+      },
+      "code": "1.3.03.03",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta120101",
+      "name": {
+        "en_US": "Property, Plant and Equipment",
+        "es": "Propiedad, Planta y Equipo"
+      },
+      "code": "1.2.01.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta120102",
+      "name": {
+        "en_US": "Technology",
+        "es": "Equipos tecnológicos y de computación"
+      },
+      "code": "1.2.01.02",
+      "description": {
+        "en_US": "Technological products or services bought for your business",
+        "es": "Productos o servicios tecnológicos adquiridos para tu negocio"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "cta120103",
+      "name": {
+        "en_US": "Land",
+        "es": "Terrenos"
+      },
+      "code": "1.2.01.03",
+      "description": {
+        "en_US": "Purchases of lands without buildings",
+        "es": "Compra de terrenos sin construcciones"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta120104",
+      "name": {
+        "en_US": "Construction",
+        "es": "Edificaciones"
+      },
+      "code": "1.2.01.04",
+      "description": {
+        "en_US": "Construction of buildings and costs associated to buildings",
+        "es": "Construcción de edificios y costos asociados a edificaciones"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "cta120105",
+      "name": {
+        "en_US": "Installations",
+        "es": "Instalaciones"
+      },
+      "code": "1.2.01.05",
+      "description": {
+        "en_US": "Purchases of installations related to buildings, like solar panels or heater",
+        "es": "Compra de instalaciones relacionadas con edificios, como paneles solares o sistemas de calefacción"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "cta120106",
+      "name": {
+        "en_US": "Machines & tools",
+        "es": "Maquinaria y herramientas"
+      },
+      "code": "1.2.01.06",
+      "description": {
+        "en_US": "Machinery and tools directly related to your business",
+        "es": "Maquinaria y herramientas directamente relacionadas con tu actividad"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "cta120107",
+      "name": {
+        "en_US": "Other property",
+        "es": "Otros bienes"
+      },
+      "code": "1.2.01.07",
+      "description": {
+        "en_US": "Other type of property, like plants, machinery or various equipment",
+        "es": "Otros tipos de bienes, como maquinaria, plantas o equipo diverso"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "cta120108",
+      "name": {
+        "en_US": "Furniture & material",
+        "es": "Mobiliario y equipo"
+      },
+      "code": "1.2.01.08",
+      "description": {
+        "en_US": "Large expenses related to workplaces",
+        "es": "Gastos importantes relacionados con los espacios de trabajo"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "cta120109",
+      "name": {
+        "en_US": "Vehicle",
+        "es": "Vehículo"
+      },
+      "code": "1.2.01.09",
+      "description": {
+        "en_US": "Purchase of a car, including second hand or after-lease contract",
+        "es": "Compra de un vehículo, incluyendo usados o adquiridos al finalizar un contrato de arrendamiento"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "cta120110",
+      "name": {
+        "en_US": "Vehicle accessories",
+        "es": "Accesorios de vehículo"
+      },
+      "code": "1.2.01.10",
+      "description": {
+        "en_US": "All accessories purchases related to your professional vehicle",
+        "es": "Compras de accesorios relacionados con tu vehículo de trabajo"
+      },
+      "accountType": "asset_fixed",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "cta120201",
+      "name": {
+        "en_US": "Accumulated Depreciation",
+        "es": "Depreciaciones Acumuladas"
+      },
+      "code": "1.2.02.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta130101",
+      "name": {
+        "en_US": "Unamortized Expenses",
+        "es": "Gastos por Amortizar"
+      },
+      "code": "1.3.01.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta130201",
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "es": "Gastos Anticipados"
+      },
+      "code": "1.3.02.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta130501",
+      "name": {
+        "en_US": "Organizational Expenses",
+        "es": "Gastos de Organización"
+      },
+      "code": "1.3.03.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta130601",
+      "name": {
+        "en_US": "Other Assets",
+        "es": "Otros Activos"
+      },
+      "code": "1.3.04.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta140101",
+      "name": {
+        "en_US": "Merchandise",
+        "es": "Mercaderías"
+      },
+      "code": "1.4.01.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta140201",
+      "name": {
+        "en_US": "Work in Progress",
+        "es": "Productos en Proceso"
+      },
+      "code": "1.4.02.01",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta140202",
+      "name": {
+        "en_US": "WIP Overhead",
+        "es": "Gastos Indirectos de Producción"
+      },
+      "code": "1.4.02.02",
+      "description": null,
+      "accountType": "asset_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta210101",
+      "name": {
+        "en_US": "Accounts and notes payable",
+        "es": "Cuentas y Documentos por Pagar"
+      },
+      "code": "2.1.01.01",
+      "description": null,
+      "accountType": "liability_payable",
+      "taxXmlids": [],
+      "reconcile": true,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta210201",
+      "name": {
+        "en_US": "VAT Payable",
+        "es": "IVA por Pagar"
+      },
+      "code": "2.1.02.01",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta210202",
+      "name": {
+        "en_US": "VAT Withheld on Purchases",
+        "es": "IVA retenido en las compras"
+      },
+      "code": "2.1.02.02",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta210203",
+      "name": {
+        "en_US": "ISR Payable Withheld at Source",
+        "es": "ISR por Pagar Retenido en la Fuente"
+      },
+      "code": "2.1.02.03",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta210301",
+      "name": {
+        "en_US": "Taxes",
+        "es": "Impuestos"
+      },
+      "code": "2.1.03.01",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta210302",
+      "name": {
+        "en_US": "Petroleo Tax Payable",
+        "es": "Impuesto al petróleo a pagar"
+      },
+      "code": "2.1.03.02",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta220101",
+      "name": {
+        "en_US": "Provision for severance indemnities",
+        "es": "Provisión para Indemnizaciones"
+      },
+      "code": "2.2.01.01",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta230101",
+      "name": {
+        "en_US": "Advance payments",
+        "es": "Anticipos"
+      },
+      "code": "2.3.01.01",
+      "description": null,
+      "accountType": "liability_current",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta310101",
+      "name": {
+        "en_US": "Authorized, Subscribed and Paid-in Capital",
+        "es": "Capital Autorizado, Suscríto y Pagado"
+      },
+      "code": "3.1.01.01",
+      "description": null,
+      "accountType": "equity",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta310102",
+      "name": {
+        "en_US": "Reservations",
+        "es": "Reservas"
+      },
+      "code": "3.1.01.02",
+      "description": null,
+      "accountType": "equity",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta310103",
+      "name": {
+        "en_US": "Profit and loss",
+        "es": "Perdidas y Ganancias"
+      },
+      "code": "3.1.01.03",
+      "description": null,
+      "accountType": "equity",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta410101",
+      "name": {
+        "en_US": "Sales",
+        "es": "Ventas"
+      },
+      "code": "4.1.01.01",
+      "description": null,
+      "accountType": "income",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta410102",
+      "name": {
+        "en_US": "Sales Discounts",
+        "es": "Descuentos Sobre Ventas"
+      },
+      "code": "4.1.01.02",
+      "description": null,
+      "accountType": "income",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta410103",
+      "name": {
+        "en_US": "Earn an account",
+        "es": "Ganar cuenta"
+      },
+      "code": "4.1.01.03",
+      "description": null,
+      "accountType": "income_other",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta420101",
+      "name": {
+        "en_US": "Other Income",
+        "es": "Otros Ingresos"
+      },
+      "code": "4.2.01.01",
+      "description": null,
+      "accountType": "income",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta420102",
+      "name": {
+        "en_US": "Purchase Discounts",
+        "es": "Descuentos Sobre Compras"
+      },
+      "code": "4.2.01.02",
+      "description": null,
+      "accountType": "income",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta510101",
+      "name": {
+        "en_US": "Cost of sales",
+        "es": "Costos de Ventas"
+      },
+      "code": "5.1.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta510102",
+      "name": {
+        "en_US": "Raw materials",
+        "es": "Materia prima"
+      },
+      "code": "5.1.01.02",
+      "description": {
+        "en_US": "All goods purchased as raw materials used by your activity",
+        "es": "Bienes adquiridos como materia prima utilizada en tu actividad"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta510103",
+      "name": {
+        "en_US": "Consumables",
+        "es": "Materiales y suministros"
+      },
+      "code": "5.1.01.03",
+      "description": {
+        "en_US": "Consumables bought and used in the context of your activity",
+        "es": "Consumibles adquiridos y utilizados en el desarrollo de tu actividad"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta510104",
+      "name": {
+        "en_US": "Goods for resale",
+        "es": "Mercaderías para reventa"
+      },
+      "code": "5.1.01.04",
+      "description": {
+        "en_US": "Goods you buy to resale later, as part of your activity",
+        "es": "Bienes que compras para revender como parte de tu actividad"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta610101",
+      "name": {
+        "en_US": "Expense of sales",
+        "es": "Gastos de Ventas"
+      },
+      "code": "6.1.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620101",
+      "name": {
+        "en_US": "Administrative Expenses",
+        "es": "Gastos de Administración"
+      },
+      "code": "6.2.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620102",
+      "name": {
+        "en_US": "Studies & works",
+        "es": "Estudios y trabajos profesionales"
+      },
+      "code": "6.2.01.02",
+      "description": {
+        "en_US": "Compensation and fees paid to other parties",
+        "es": "Honorarios y compensaciones pagados a terceros"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620103",
+      "name": {
+        "en_US": "General subcontracting",
+        "es": "Subcontratación general"
+      },
+      "code": "6.2.01.03",
+      "description": {
+        "en_US": "Compensation and fees with other partners that act as subcontractors or consultants for your activity",
+        "es": "Honorarios y compensaciones pagados a socios que actúan como subcontratistas o consultores en tu actividad"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620104",
+      "name": {
+        "en_US": "Office Rent",
+        "es": "Alquiler de oficina"
+      },
+      "code": "6.2.01.04",
+      "description": {
+        "en_US": "Rental fees related to your workplace",
+        "es": "Pagos de alquiler relacionados con tu lugar de trabajo"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620105",
+      "name": {
+        "en_US": "Vehicle rent",
+        "es": "Alquiler de vehículos"
+      },
+      "code": "6.2.01.05",
+      "description": {
+        "en_US": "Rental of cars, including shared services, but excluding leasing",
+        "es": "Alquiler de vehículos, incluyendo servicios compartidos, pero excluyendo arrendamiento financiero (leasing)"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620106",
+      "name": {
+        "en_US": "Office Maintenance services",
+        "es": "Servicios de mantenimiento"
+      },
+      "code": "6.2.01.06",
+      "description": {
+        "en_US": "Services related to the maintenance of your workplace, like repair or cleaning fees",
+        "es": "Servicios relacionados con el mantenimiento de tu lugar de trabajo, como reparación o limpieza"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620107",
+      "name": {
+        "en_US": "Vehicle maintenance",
+        "es": "Mantenimiento de vehículos"
+      },
+      "code": "6.2.01.07",
+      "description": {
+        "en_US": "Expenses made for the repair and maintenance of a vehicle",
+        "es": "Gastos realizados para la reparación y mantenimiento de un vehículo"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620108",
+      "name": {
+        "en_US": "Office supplies",
+        "es": "Suministros de oficina"
+      },
+      "code": "6.2.01.08",
+      "description": {
+        "en_US": "Various supplies bought for your workplace or office, like pencils, paper etc",
+        "es": "Suministros diversos comprados para tu oficina o lugar de trabajo, como lápices, papel, etc."
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620109",
+      "name": {
+        "en_US": "Office services",
+        "es": "Servicios de oficina"
+      },
+      "code": "6.2.01.09",
+      "description": {
+        "en_US": "All expenses made for your office or workplace that are not material goods",
+        "es": "Gastos realizados para tu oficina o lugar de trabajo que no corresponden a bienes materiales"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620110",
+      "name": {
+        "en_US": "Water, electricity, gas",
+        "es": "Servicios básicos"
+      },
+      "code": "6.2.01.10",
+      "description": {
+        "en_US": "Bills from your water and energy suppliers",
+        "es": "Facturas de tus proveedores de agua y energía"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620111",
+      "name": {
+        "en_US": "Fuel",
+        "es": "Combustible"
+      },
+      "code": "6.2.01.11",
+      "description": {
+        "en_US": "All fuel expenses for a car",
+        "es": "Todos los gastos de combustible para un vehículo"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620112",
+      "name": {
+        "en_US": "Accounting",
+        "es": "Servicios contables"
+      },
+      "code": "6.2.01.12",
+      "description": {
+        "en_US": "Bills from your accountant or accounting firm",
+        "es": "Facturas de tu contador o firma contable"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620113",
+      "name": {
+        "en_US": "Legal expenses",
+        "es": "Servicios legales"
+      },
+      "code": "6.2.01.13",
+      "description": {
+        "en_US": "Bills from lawyers, fees paid to the justice system",
+        "es": "Facturas de abogados y pagos realizados al sistema judicial"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620114",
+      "name": {
+        "en_US": "Software",
+        "es": "Software y servicios informáticos"
+      },
+      "code": "6.2.01.14",
+      "description": {
+        "en_US": "Licenses or computer services (like repairs or upgrades)",
+        "es": "Licencias o servicios informáticos (como reparaciones o actualizaciones)"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620115",
+      "name": {
+        "en_US": "Administration fees",
+        "es": "Servicios administrativos"
+      },
+      "code": "6.2.01.15",
+      "description": {
+        "en_US": "Services incurred for the administration of your business (excluding supplies)",
+        "es": "Servicios incurridos para la administración de tu negocio (excluye suministros)"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620116",
+      "name": {
+        "en_US": "Membership fees",
+        "es": "Membresías profesionales"
+      },
+      "code": "6.2.01.16",
+      "description": {
+        "en_US": "Subscriptions to clubs and associations related to your business",
+        "es": "Suscripciones a clubes y asociaciones relacionadas con tu actividad"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620117",
+      "name": {
+        "en_US": "Fire insurance",
+        "es": "Seguro contra incendios"
+      },
+      "code": "6.2.01.17",
+      "description": {
+        "en_US": "Fees related to insurance to protect your property (building and content) against fire or other natural catastrophies",
+        "es": "Pagos de seguros para proteger tus bienes (edificios y contenido) contra incendios u otras catástrofes naturales"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620118",
+      "name": {
+        "en_US": "Professional insurance",
+        "es": "Seguro profesional"
+      },
+      "code": "6.2.01.18",
+      "description": {
+        "en_US": "All fees related to insurance taken in the context of your business",
+        "es": "Pagos de seguros contratados en el contexto de tu actividad empresarial"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620119",
+      "name": {
+        "en_US": "Legal protection insurance",
+        "es": "Seguro de protección legal"
+      },
+      "code": "6.2.01.19",
+      "description": {
+        "en_US": "Insurance against legal costs incurred in the context of your activity",
+        "es": "Seguro contra costos legales incurridos en tu actividad"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620120",
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "es": "Seguro de responsabilidad civil"
+      },
+      "code": "6.2.01.20",
+      "description": {
+        "en_US": "Insurance for damage caused to third parties",
+        "es": "Seguro por daños causados a terceros"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620121",
+      "name": {
+        "en_US": "Phone & internet",
+        "es": "Telefonía e internet"
+      },
+      "code": "6.2.01.21",
+      "description": {
+        "en_US": "Internet or phone bills incurred",
+        "es": "Facturas de servicios de internet o telefonía"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620122",
+      "name": {
+        "en_US": "Flights",
+        "es": "Pasajes aéreos"
+      },
+      "code": "6.2.01.22",
+      "description": {
+        "en_US": "All expenses related to travel by plane",
+        "es": "Todos los gastos relacionados con viajes en avión"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620123",
+      "name": {
+        "en_US": "Hotels",
+        "es": "Hospedaje"
+      },
+      "code": "6.2.01.23",
+      "description": {
+        "en_US": "Hotel or B&B bills incurred during business trips",
+        "es": "Facturas de hotel o alojamiento durante viajes de trabajo"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620124",
+      "name": {
+        "en_US": "Public Transportation",
+        "es": "Transporte público"
+      },
+      "code": "6.2.01.24",
+      "description": {
+        "en_US": "Travel expenses done using public transportation (metro, bus, tramways, ...)",
+        "es": "Gastos de viaje realizados mediante transporte público (metro, bus, tranvía, etc.)"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620125",
+      "name": {
+        "en_US": "Other travel costs",
+        "es": "Otros gastos de viaje"
+      },
+      "code": "6.2.01.25",
+      "description": {
+        "en_US": "Expenses incurred during business trips (Excluding Flights, Hotels, Daily expenses, public transportation)",
+        "es": "Gastos incurridos durante viajes de trabajo (excluye vuelos, hoteles, gastos diarios y transporte público)"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620126",
+      "name": {
+        "en_US": "Advertising",
+        "es": "Publicidad"
+      },
+      "code": "6.2.01.26",
+      "description": {
+        "en_US": "Publicity fees for your activity, including promotional material",
+        "es": "Gastos de publicidad para tu actividad, incluyendo material promocional"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620127",
+      "name": {
+        "en_US": "Business gift",
+        "es": "Regalos corporativos"
+      },
+      "code": "6.2.01.27",
+      "description": {
+        "en_US": "Business gifts to clients over 400GTQ",
+        "es": "Regalos corporativos a clientes con valor superior a 400GTQ"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620128",
+      "name": {
+        "en_US": "Employees compensation",
+        "es": "Compensación a empleados"
+      },
+      "code": "6.2.01.28",
+      "description": {
+        "en_US": "Compensation costs for employees and manual workers employed by the company",
+        "es": "Costos de compensación para empleados y trabajadores contratados por la empresa"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620129",
+      "name": {
+        "en_US": "Other personel costs",
+        "es": "Otros costos de personal"
+      },
+      "code": "6.2.01.29",
+      "description": {
+        "en_US": "Company's personel costs excluding compensations, contributions and vouchers",
+        "es": "Costos de personal de la empresa, excluyendo compensaciones, aportes y vales"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620130",
+      "name": {
+        "en_US": "Bar & Restaurant",
+        "es": "Restaurantes y bares"
+      },
+      "code": "6.2.01.30",
+      "description": {
+        "en_US": "Expenses incurred when eating or drinking at bars or restaurants",
+        "es": "Gastos incurridos en consumo de alimentos o bebidas en bares o restaurantes"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620131",
+      "name": {
+        "en_US": "Food: Reception & delivery",
+        "es": "Alimentación y delivery"
+      },
+      "code": "6.2.01.31",
+      "description": {
+        "en_US": "Food or drinks incurred outside of bars or restaurants, like receptions, canteen and food delivery, etc",
+        "es": "Gastos de alimentos o bebidas fuera de bares o restaurantes, como recepciones, comedor o servicios de entrega"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620132",
+      "name": {
+        "en_US": "Training and documentation",
+        "es": "Capacitación y documentación"
+      },
+      "code": "6.2.01.32",
+      "description": {
+        "en_US": "Training fees not including food and drinks",
+        "es": "Gastos de capacitación que no incluyen alimentos ni bebidas"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620133",
+      "name": {
+        "en_US": "Social Security",
+        "es": "Seguridad social"
+      },
+      "code": "6.2.01.33",
+      "description": {
+        "en_US": "All fees related to pension plans and social security contributions",
+        "es": "Pagos relacionados con planes de pensión y contribuciones a la seguridad social"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620134",
+      "name": {
+        "en_US": "Property tax",
+        "es": "Impuesto inmobiliario"
+      },
+      "code": "6.2.01.34",
+      "description": {
+        "en_US": "Local taxes that have to paid due to the ownership of property",
+        "es": "Impuestos locales que deben pagarse por la propiedad de bienes inmuebles"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620135",
+      "name": {
+        "en_US": "Import fees",
+        "es": "Derechos de importación"
+      },
+      "code": "6.2.01.35",
+      "description": {
+        "en_US": "Customs fees incurred while importing goods",
+        "es": "Gastos de aduana incurridos al importar bienes"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620136",
+      "name": {
+        "en_US": "Bank fees",
+        "es": "Gastos bancarios"
+      },
+      "code": "6.2.01.36",
+      "description": {
+        "en_US": "Nasty charges and interests from your bank",
+        "es": "Cargos e intereses bancarios no deseados del banco"
+      },
+      "accountType": "expense",
+      "taxXmlids": ["impuestos_plantilla_iva_por_cobrar"],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta620201",
+      "name": {
+        "en_US": "Other Operating Expenses",
+        "es": "Otros Gastos de Operación"
+      },
+      "code": "6.2.02.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta630101",
+      "name": {
+        "en_US": "Non-Deductible Expenses",
+        "es": "Gastos no Deducibles"
+      },
+      "code": "6.3.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta640101",
+      "name": {
+        "en_US": "Stock Variation",
+        "es": "Variación de Existencias"
+      },
+      "code": "6.4.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta680101",
+      "name": {
+        "en_US": "Depreciation Expenses",
+        "es": "Gastos de Depreciación"
+      },
+      "code": "6.8.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta710101",
+      "name": {
+        "en_US": "Other Financial Expenses",
+        "es": "Otros Gastos Financieros"
+      },
+      "code": "7.1.01.01",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "cta710102",
+      "name": {
+        "en_US": "Interests",
+        "es": "Intereses"
+      },
+      "code": "7.1.01.02",
+      "description": null,
+      "accountType": "expense",
+      "taxXmlids": [],
+      "reconcile": false,
+      "depreciationModelXmlid": null
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_3_year_linear",
+      "method": "linear",
+      "methodNumber": 3,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_20_year_linear",
+      "method": "linear",
+      "methodNumber": 20,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_iva_12",
+      "name": {
+        "en_US": "VAT 12%",
+        "es": "IVA 12%"
+      },
+      "countryCode": "GT"
+    },
+    {
+      "xmlid": "tax_group_iva_withhold_12",
+      "name": {
+        "en_US": "VAT 12% Withholding",
+        "es": "Retención del IVA del 12%"
+      },
+      "countryCode": "GT"
+    },
+    {
+      "xmlid": "tax_group_isr_withhold_5",
+      "name": {
+        "en_US": "ISR 5% Withholding",
+        "es": "Retención del ISR del 5%"
+      },
+      "countryCode": "GT"
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "impuestos_plantilla_iva_por_cobrar",
+      "name": {
+        "en_US": "12%"
+      },
+      "description": {
+        "en_US": "Unpaid VAT",
+        "es": "IVA por Cobrar"
+      },
+      "invoiceLabel": {
+        "en_US": "Unpaid VAT",
+        "es": "IVA por Cobrar"
+      },
+      "amount": "12.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_12",
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta110301"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta110301"
+        }
+      ]
+    },
+    {
+      "xmlid": "impuestos_plantilla_iva_por_pagar",
+      "name": {
+        "en_US": "12%"
+      },
+      "description": {
+        "en_US": "VAT Payable",
+        "es": "IVA por Pagar"
+      },
+      "invoiceLabel": {
+        "en_US": "VAT Payable",
+        "es": "IVA por Pagar"
+      },
+      "amount": "12.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_iva_12",
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta210201"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta210201"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_vat_withhold",
+      "name": {
+        "en_US": "VAT Withholding 12%"
+      },
+      "description": {
+        "en_US": "12% Withholding",
+        "es": "Retención del 12%"
+      },
+      "invoiceLabel": {
+        "en_US": "12% Withholding",
+        "es": "Retención del 12%"
+      },
+      "amount": "-12.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_withhold_12",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta210202"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta210202"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_isr_withhold",
+      "name": {
+        "en_US": "ISR Withholding 5%"
+      },
+      "description": {
+        "en_US": "5% Withholding ISR",
+        "es": "Retención del 5% ISR"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Withholding ISR",
+        "es": "Retención del 5% ISR"
+      },
+      "amount": "-5.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr_withhold_5",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta210203"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "cta210203"
+        }
+      ]
+    }
+  ]
+}

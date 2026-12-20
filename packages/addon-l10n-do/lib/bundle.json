@@ -1,0 +1,7067 @@
+{
+  "provenance": {
+    "module": "l10n_do",
+    "template": "do",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-do.csv",
+      "data/template/account.tax-do.csv",
+      "data/template/account.tax.group-do.csv",
+      "data/template/account.fiscal.position-do.csv"
+    ]
+  },
+  "counts": {
+    "accountRows": 377,
+    "taxGroups": 15,
+    "fiscalPositions": 11,
+    "fiscalPositionAccountLinks": 3,
+    "taxes": 46,
+    "percentTaxes": 39,
+    "groupTaxes": 7,
+    "repartitionLines": 156,
+    "tagNames": 54,
+    "fiscalPositionLinks": 20,
+    "childTaxLinks": 17,
+    "originalTaxLinks": 17,
+    "isrTypedTaxes": 8
+  },
+  "accounts": [
+    {
+      "xmlid": "account_group_1",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1",
+      "name": {
+        "en_US": "Assets",
+        "es": "Activos"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_11",
+      "parentXmlid": "account_group_1",
+      "active": false,
+      "code": "11",
+      "name": {
+        "en_US": "Current Assets",
+        "es": "Activos Corrientes"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1101",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1101",
+      "name": {
+        "en_US": "Cash and Cash Equivalents",
+        "es": "Efectivo y Equivalentes de Efectivo"
+      },
+      "accountType": "asset_cash",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_110103",
+      "parentXmlid": "account_group_1101",
+      "active": false,
+      "code": "110103",
+      "name": {
+        "en_US": "Temporary Investments Less than 90 days",
+        "es": "Inversiones Temporales Plazo Menor 90 días"
+      },
+      "accountType": "asset_cash",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1102",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1102",
+      "name": {
+        "en_US": "Short-Term Investments in Securities",
+        "es": "Inversiones en Valores a Corto Plazo"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1103",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1103",
+      "name": {
+        "en_US": "Accounts and notes receivable",
+        "es": "Cuentas y Documentos por Cobrar"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_110301",
+      "parentXmlid": "account_group_1103",
+      "active": false,
+      "code": "110301",
+      "name": {
+        "en_US": "Notes Receivable",
+        "es": "Documentos por Cobrar"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_110302",
+      "parentXmlid": "account_group_1103",
+      "active": false,
+      "code": "110302",
+      "name": {
+        "en_US": "Accounts Receivable",
+        "es": "Cuentas por Cobrar"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1104",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1104",
+      "name": {
+        "en_US": "Allowance for doubtful accounts",
+        "es": "Provisión para Cuentas Incobrables"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1105",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1105",
+      "name": {
+        "en_US": "Inventories",
+        "es": "Inventarios"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1106",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1106",
+      "name": {
+        "en_US": "Accumulated Impairment of Inventory Value",
+        "es": "Deterioro Acumulado de Valor de Inventarios"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1107",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1107",
+      "name": {
+        "en_US": "Inventory obsolescence estimate",
+        "es": "Estimación por Obsolencia de Inventario"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1108",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1108",
+      "name": {
+        "en_US": "Advanced Taxes",
+        "es": "Impuestos Adelantados"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_110801",
+      "parentXmlid": "account_group_1108",
+      "active": false,
+      "code": "110801",
+      "name": {
+        "en_US": "ITBIS Advance on Purchases",
+        "es": "ITBIS Adelantado en Compras"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_110803",
+      "parentXmlid": "account_group_1108",
+      "active": false,
+      "code": "110803",
+      "name": {
+        "en_US": "Other Taxes and Balances",
+        "es": "Otros Impuestos y Saldos"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1109",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1109",
+      "name": {
+        "en_US": "Temporary Investments",
+        "es": "Inversiones Temporales"
+      },
+      "accountType": "asset_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1110",
+      "parentXmlid": "account_group_11",
+      "active": false,
+      "code": "1110",
+      "name": {
+        "en_US": "Advance Payments",
+        "es": "Pagos Anticipados"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_12",
+      "parentXmlid": "account_group_1",
+      "active": false,
+      "code": "12",
+      "name": {
+        "en_US": "Fixed Assets",
+        "es": "Activo Fijos"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1201",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1201",
+      "name": {
+        "en_US": "Property, Plant and Equipment",
+        "es": "Propiedades, Planta y Equipo"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_120101",
+      "parentXmlid": "account_group_1201",
+      "active": false,
+      "code": "120101",
+      "name": {
+        "en_US": "Real Estate (CAT 1)",
+        "es": "Bienes Inmuebles (CAT 1)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_120102",
+      "parentXmlid": "account_group_1201",
+      "active": false,
+      "code": "120102",
+      "name": {
+        "en_US": "Personal Property (CAT 2)",
+        "es": "Bienes Muebles (CAT 2)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_120103",
+      "parentXmlid": "account_group_1201",
+      "active": false,
+      "code": "120103",
+      "name": {
+        "en_US": "Personal Property (CAT 3)",
+        "es": "Bienes Muebles (CAT 3)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1202",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1202",
+      "name": {
+        "en_US": "Accumulated Depreciation of Property, Plant and Equipment",
+        "es": "Depreciación Acumulada de Propiedades, Planta y Equipo"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1204",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1204",
+      "name": {
+        "en_US": "Intangible Assets",
+        "es": "Activos Intangibles"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1205",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1205",
+      "name": {
+        "en_US": "Leased Assets",
+        "es": "Bienes en Arrendamiento"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1206",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1206",
+      "name": {
+        "en_US": "Accumulated Depreciation of Leased Assets",
+        "es": "Depreciación Acumulada de Bienes en Arrendamiento"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1207",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1207",
+      "name": {
+        "en_US": "Accumulated Impairment Loss on Leased Assets",
+        "es": "Deterioro de Valor Acumulado de Bienes en Arrendamiento"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1208",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1208",
+      "name": {
+        "en_US": "Permanent Investments",
+        "es": "Inversiones Permanentes"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1209",
+      "parentXmlid": "account_group_12",
+      "active": false,
+      "code": "1209",
+      "name": {
+        "en_US": "Deferred Assets",
+        "es": "Activos Diferidos"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_13",
+      "parentXmlid": "account_group_1",
+      "active": false,
+      "code": "13",
+      "name": {
+        "en_US": "Construction Costs",
+        "es": "Costos de Construcción"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_1301",
+      "parentXmlid": "account_group_13",
+      "active": false,
+      "code": "1301",
+      "name": {
+        "en_US": "Construction in Progress",
+        "es": "Construcción en Proceso"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_130101",
+      "parentXmlid": "account_group_1301",
+      "active": false,
+      "code": "130101",
+      "name": {
+        "en_US": "In-Process Construction Costs",
+        "es": "Costos de Costrucción en Proceso"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2",
+      "parentXmlid": null,
+      "active": false,
+      "code": "2",
+      "name": {
+        "en_US": "Liabilities",
+        "es": "Pasivos"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_21",
+      "parentXmlid": "account_group_2",
+      "active": false,
+      "code": "21",
+      "name": {
+        "en_US": "Current Liabilities",
+        "es": "Pasivo Corriente"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2101",
+      "parentXmlid": "account_group_21",
+      "active": false,
+      "code": "2101",
+      "name": {
+        "en_US": "Short-term accounts payable and notes payable",
+        "es": "Cuentas y Documentos por Pagar a Corto Plazo"
+      },
+      "accountType": "liability_payable",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2102",
+      "parentXmlid": "account_group_21",
+      "active": false,
+      "code": "2102",
+      "name": {
+        "en_US": "Short-Term Benefits Payable",
+        "es": "Beneficios por Pagar a Corto Plazo"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2103",
+      "parentXmlid": "account_group_21",
+      "active": false,
+      "code": "2103",
+      "name": {
+        "en_US": "Taxes and Withholdings",
+        "es": "Impuestos y Retenciones"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_210301",
+      "parentXmlid": "account_group_2103",
+      "active": false,
+      "code": "210301",
+      "name": {
+        "en_US": "ITBIS Payable",
+        "es": "ITBIS por Pagar"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_210302",
+      "parentXmlid": "account_group_2103",
+      "active": false,
+      "code": "210302",
+      "name": {
+        "en_US": "ITBIS Withheld",
+        "es": "ITBIS Retenido"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_210303",
+      "parentXmlid": "account_group_2103",
+      "active": false,
+      "code": "210303",
+      "name": {
+        "en_US": "ISR withheld",
+        "es": "ISR Retenido"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_210304",
+      "parentXmlid": "account_group_2103",
+      "active": false,
+      "code": "210304",
+      "name": {
+        "en_US": "Payroll withholdings",
+        "es": "Retenciones en Nómina"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_210305",
+      "parentXmlid": "account_group_2103",
+      "active": false,
+      "code": "210305",
+      "name": {
+        "en_US": "Other Taxes or Withholdings",
+        "es": "Otros Impuestos o Retenciones"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2104",
+      "parentXmlid": "account_group_21",
+      "active": false,
+      "code": "2104",
+      "name": {
+        "en_US": "Short-Term Provisions",
+        "es": "Provisiones a Corto Plazo"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2105",
+      "parentXmlid": "account_group_21",
+      "active": false,
+      "code": "2105",
+      "name": {
+        "en_US": "Credit Cards",
+        "es": "Tarjetas de Crédito"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_22",
+      "parentXmlid": "account_group_2",
+      "active": false,
+      "code": "22",
+      "name": {
+        "en_US": "Non-Current Liabilities",
+        "es": "Pasivo No Corriente"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2201",
+      "parentXmlid": "account_group_22",
+      "active": false,
+      "code": "2201",
+      "name": {
+        "en_US": "Long-term accounts payable and notes payable",
+        "es": "Cuentas y Documentos por Pagar a Largo Plazo"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2202",
+      "parentXmlid": "account_group_22",
+      "active": false,
+      "code": "2202",
+      "name": {
+        "en_US": "Provision for Labor Obligations",
+        "es": "Provisión para Obligaciones Laborales"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2203",
+      "parentXmlid": "account_group_22",
+      "active": false,
+      "code": "2203",
+      "name": {
+        "en_US": "Customer Advances and Unidentified Payments",
+        "es": "Anticipos de Clientes y Pagos no Identificados"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_2204",
+      "parentXmlid": "account_group_22",
+      "active": false,
+      "code": "2204",
+      "name": {
+        "en_US": "Long-Term Provisions",
+        "es": "Provisiones a Largo Plazo"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3",
+      "parentXmlid": null,
+      "active": false,
+      "code": "3",
+      "name": {
+        "en_US": "Capital"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_31",
+      "parentXmlid": "account_group_3",
+      "active": false,
+      "code": "31",
+      "name": {
+        "en_US": "Stockholders' equity",
+        "es": "Capital Contable"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3101",
+      "parentXmlid": "account_group_31",
+      "active": false,
+      "code": "3101",
+      "name": {
+        "en_US": "Capital Stock",
+        "es": "Capital Social"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3102",
+      "parentXmlid": "account_group_31",
+      "active": false,
+      "code": "3102",
+      "name": {
+        "en_US": "Asset revaluation surplus",
+        "es": "Superávit por Revaluación de Activos"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_32",
+      "parentXmlid": "account_group_3",
+      "active": false,
+      "code": "32",
+      "name": {
+        "en_US": "Restricted Utilities",
+        "es": "Utilidades Restringidas"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3201",
+      "parentXmlid": "account_group_32",
+      "active": false,
+      "code": "3201",
+      "name": {
+        "en_US": "Legal Reserve",
+        "es": "Reserva Legal"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_33",
+      "parentXmlid": "account_group_3",
+      "active": false,
+      "code": "33",
+      "name": {
+        "en_US": "Results",
+        "es": "Resultados"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3301",
+      "parentXmlid": "account_group_33",
+      "active": false,
+      "code": "3301",
+      "name": {
+        "en_US": "Accumulated Results",
+        "es": "Resultados Acumulados"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3302",
+      "parentXmlid": "account_group_33",
+      "active": false,
+      "code": "3302",
+      "name": {
+        "en_US": "Results for the year",
+        "es": "Resultados del Ejercicio"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_3304",
+      "parentXmlid": "account_group_33",
+      "active": false,
+      "code": "3304",
+      "name": {
+        "en_US": "Other Equity Reserves",
+        "es": "Otras Reservas de Patrimonio"
+      },
+      "accountType": "equity",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4",
+      "parentXmlid": null,
+      "active": false,
+      "code": "4",
+      "name": {
+        "en_US": "Revenues and Earnings",
+        "es": "Ingresos y Ganancias"
+      },
+      "accountType": "income_other",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_41",
+      "parentXmlid": "account_group_4",
+      "active": false,
+      "code": "41",
+      "name": {
+        "en_US": "Operating Revenues",
+        "es": "Ingresos por Operaciones"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4101",
+      "parentXmlid": "account_group_41",
+      "active": false,
+      "code": "4101",
+      "name": {
+        "en_US": "Sales of Goods",
+        "es": "Ventas de Bienes"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4102",
+      "parentXmlid": "account_group_41",
+      "active": false,
+      "code": "4102",
+      "name": {
+        "en_US": "Sales of Services",
+        "es": "Ventas de Servicios"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4103",
+      "parentXmlid": "account_group_41",
+      "active": false,
+      "code": "4103",
+      "name": {
+        "en_US": "Returns",
+        "es": "Devoluciones"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4104",
+      "parentXmlid": "account_group_41",
+      "active": false,
+      "code": "4104",
+      "name": {
+        "en_US": "Discounts",
+        "es": "Descuentos"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_42",
+      "parentXmlid": "account_group_4",
+      "active": false,
+      "code": "42",
+      "name": {
+        "en_US": "Non-Operating Income",
+        "es": "Ingresos No Operacionales"
+      },
+      "accountType": "income_other",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4201",
+      "parentXmlid": "account_group_42",
+      "active": false,
+      "code": "4201",
+      "name": {
+        "en_US": "Interest Earned",
+        "es": "Intereses Ganados"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4202",
+      "parentXmlid": "account_group_42",
+      "active": false,
+      "code": "4202",
+      "name": {
+        "en_US": "Sales of Assets",
+        "es": "Ventas de Activos"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4203",
+      "parentXmlid": "account_group_42",
+      "active": false,
+      "code": "4203",
+      "name": {
+        "en_US": "Dividends Earned",
+        "es": "Dividendos Ganados"
+      },
+      "accountType": "income",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_4204",
+      "parentXmlid": "account_group_42",
+      "active": false,
+      "code": "4204",
+      "name": {
+        "en_US": "Extraordinary Income",
+        "es": "Ingresos Extraordinarios"
+      },
+      "accountType": "income_other",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_5",
+      "parentXmlid": null,
+      "active": false,
+      "code": "5",
+      "name": {
+        "en_US": "Costs, Expenses and Losses",
+        "es": "Costos, Gastos y Pérdidas"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_51",
+      "parentXmlid": "account_group_5",
+      "active": false,
+      "code": "51",
+      "name": {
+        "en_US": "Operating Costs",
+        "es": "Costos de Operación"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_5101",
+      "parentXmlid": "account_group_51",
+      "active": false,
+      "code": "5101",
+      "name": {
+        "en_US": "Cost of sales",
+        "es": "Costos de Ventas"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_5102",
+      "parentXmlid": "account_group_51",
+      "active": false,
+      "code": "5102",
+      "name": {
+        "en_US": "Production Costs",
+        "es": "Costos de Producción"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6",
+      "parentXmlid": null,
+      "active": false,
+      "code": "6",
+      "name": {
+        "en_US": "Expenses and Losses",
+        "es": "Gastos y Pérdidas"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_61",
+      "parentXmlid": "account_group_6",
+      "active": false,
+      "code": "61",
+      "name": {
+        "en_US": "Operating Expenses",
+        "es": "Gastos de Operación"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6101",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6101",
+      "name": {
+        "en_US": "Personnel Expenses",
+        "es": "Gastos de Personal"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_610101",
+      "parentXmlid": "account_group_6101",
+      "active": false,
+      "code": "610101",
+      "name": {
+        "en_US": "Social Security Contributions",
+        "es": "Aportes a la Seguridad Social"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_610102",
+      "parentXmlid": "account_group_6101",
+      "active": false,
+      "code": "610102",
+      "name": {
+        "en_US": "Other Employer's Liabilities",
+        "es": "Otras Cargas Patronales"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6102",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6102",
+      "name": {
+        "en_US": "Administrative Expenses",
+        "es": "Gastos de Administración"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6103",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6103",
+      "name": {
+        "en_US": "Expenses for Labor, Supplies and Services",
+        "es": "Gastos por Trabajo, Suministros y Servicios"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_610301",
+      "parentXmlid": "account_group_6103",
+      "active": false,
+      "code": "610301",
+      "name": {
+        "en_US": "Expenses Fees for Professional Services (Individual)",
+        "es": "Gastos Honorarios por Servicios Profesionales (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_610302",
+      "parentXmlid": "account_group_6103",
+      "active": false,
+      "code": "610302",
+      "name": {
+        "en_US": "Fees for professional services (Legal)",
+        "es": "Gastos Honorarios por Servicios Profesionales (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_610303",
+      "parentXmlid": "account_group_6103",
+      "active": false,
+      "code": "610303",
+      "name": {
+        "en_US": "Fees for professional services (Legal)",
+        "es": "Gastos Honorarios por Servicios Profesionales (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6104",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6104",
+      "name": {
+        "en_US": "Depreciation expense",
+        "es": "Gastos por Depreciación"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6105",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6105",
+      "name": {
+        "en_US": "Expenses for repairs",
+        "es": "Gastos por Reparaciones"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6106",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6106",
+      "name": {
+        "en_US": "Representation Expenses",
+        "es": "Gastos de Representación"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6107",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6107",
+      "name": {
+        "en_US": "Financial Expenses",
+        "es": "Gastos Financieros"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_6108",
+      "parentXmlid": "account_group_61",
+      "active": false,
+      "code": "6108",
+      "name": {
+        "en_US": "Extraordinary Expenses",
+        "es": "Gastos Extraordinarios"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_7",
+      "parentXmlid": null,
+      "active": false,
+      "code": "7",
+      "name": {
+        "en_US": "Income Statement Clearing Accounts",
+        "es": "Cuentas Liquidadoras de Resultados"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_71",
+      "parentXmlid": "account_group_7",
+      "active": false,
+      "code": "71",
+      "name": {
+        "en_US": "Settlement Account",
+        "es": "Cuenta Liquidadora"
+      },
+      "accountType": "expense",
+      "reconcile": null
+    },
+    {
+      "xmlid": "account_group_7101",
+      "parentXmlid": "account_group_71",
+      "active": false,
+      "code": "7101",
+      "name": {
+        "en_US": "Profit and loss",
+        "es": "Pérdidas y Ganancias"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": null
+    },
+    {
+      "xmlid": "l10n_do_11010301",
+      "parentXmlid": "account_group_110103",
+      "active": true,
+      "code": "11010301",
+      "name": {
+        "en_US": "Short-term deposits in RD",
+        "es": "Depósitos a corto plazo en RD"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11010302",
+      "parentXmlid": "account_group_110103",
+      "active": true,
+      "code": "11010302",
+      "name": {
+        "en_US": "Short-term deposits in USD",
+        "es": "Depósitos a corto plazo en USD"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11020100",
+      "parentXmlid": "account_group_1102",
+      "active": true,
+      "code": "11020100",
+      "name": {
+        "en_US": "Bonds and Temporary Shares",
+        "es": "Bonos y Acciones Temporales"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11020200",
+      "parentXmlid": "account_group_1102",
+      "active": true,
+      "code": "11020200",
+      "name": {
+        "en_US": "Stock market operations",
+        "es": "Operaciones en Bolsa"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11020300",
+      "parentXmlid": "account_group_1102",
+      "active": true,
+      "code": "11020300",
+      "name": {
+        "en_US": "Other marketable securities",
+        "es": "Otros Valores Negociables"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11030101",
+      "parentXmlid": "account_group_110301",
+      "active": true,
+      "code": "11030101",
+      "name": {
+        "en_US": "Returned Checks Receivable",
+        "es": "Cheques Devueltos por Cobrar"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030102",
+      "parentXmlid": "account_group_110301",
+      "active": true,
+      "code": "11030102",
+      "name": {
+        "en_US": "Interest receivable",
+        "es": "Intereses por Cobrar"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030201",
+      "parentXmlid": "account_group_110302",
+      "active": true,
+      "code": "11030201",
+      "name": {
+        "en_US": "Accounts Receivable from Customers",
+        "es": "Cuentas por Cobrar a Clientes"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030202",
+      "parentXmlid": "account_group_110302",
+      "active": true,
+      "code": "11030202",
+      "name": {
+        "en_US": "Accounts Receivable from Officers and Employees",
+        "es": "Cuentas por Cobrar a Funcionarios y Empleados"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030203",
+      "parentXmlid": "account_group_110302",
+      "active": true,
+      "code": "11030203",
+      "name": {
+        "en_US": "Accounts Receivable from Affiliates",
+        "es": "Cuentas por Cobrar a Afiliadas"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030204",
+      "parentXmlid": "account_group_110302",
+      "active": true,
+      "code": "11030204",
+      "name": {
+        "en_US": "Accounts Receivable from Shareholders",
+        "es": "Cuentas por Cobrar a Accionistas"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030205",
+      "parentXmlid": "account_group_110302",
+      "active": true,
+      "code": "11030205",
+      "name": {
+        "en_US": "Other Accounts Receivable",
+        "es": "Otras Cuentas por Cobrar"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11030210",
+      "parentXmlid": "account_group_110302",
+      "active": true,
+      "code": "11030210",
+      "name": {
+        "en_US": "Trade Accounts Receivable (PoS)",
+        "es": "Cuentas por Cobrar a Clientes (PoS)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11040100",
+      "parentXmlid": "account_group_1104",
+      "active": true,
+      "code": "11040100",
+      "name": {
+        "en_US": "Allowance for doubtful accounts receivable from customers",
+        "es": "Provisiones de Incobrables a Clientes"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11040200",
+      "parentXmlid": "account_group_1104",
+      "active": true,
+      "code": "11040200",
+      "name": {
+        "en_US": "Provisions for Uncollectible Provisions to Officers and Employees",
+        "es": "Provisiones de Incobrables a Funcionarios y Empleados"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11040300",
+      "parentXmlid": "account_group_1104",
+      "active": true,
+      "code": "11040300",
+      "name": {
+        "en_US": "Allowance for Uncollectible Provisions to Affiliates",
+        "es": "Provisiones de Incobrables a Afiliadas"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11040400",
+      "parentXmlid": "account_group_1104",
+      "active": true,
+      "code": "11040400",
+      "name": {
+        "en_US": "Provisions for Uncollectible Provisions to Shareholders",
+        "es": "Provisiones de Incobrables a Accionistas"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11040500",
+      "parentXmlid": "account_group_1104",
+      "active": true,
+      "code": "11040500",
+      "name": {
+        "en_US": "Provisions for Other Uncollectible Accounts",
+        "es": "Provisiones de Otras Cuentas Incobrables"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11050100",
+      "parentXmlid": "account_group_1105",
+      "active": true,
+      "code": "11050100",
+      "name": {
+        "en_US": "Inventory of merchandise or finished products",
+        "es": "Inventario de Mercancías o Productos Terminados"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11050200",
+      "parentXmlid": "account_group_1105",
+      "active": true,
+      "code": "11050200",
+      "name": {
+        "en_US": "Raw Materials Inventory",
+        "es": "Inventario de Materia Prima"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11050300",
+      "parentXmlid": "account_group_1105",
+      "active": true,
+      "code": "11050300",
+      "name": {
+        "en_US": "Inventory in Transit",
+        "es": "Inventario en Tránsito"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11050400",
+      "parentXmlid": "account_group_1105",
+      "active": true,
+      "code": "11050400",
+      "name": {
+        "en_US": "Materials and Supplies Inventory",
+        "es": "Inventario de Materiales y Suministros"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11050500",
+      "parentXmlid": "account_group_1105",
+      "active": true,
+      "code": "11050500",
+      "name": {
+        "en_US": "Fuel Inventory",
+        "es": "Inventario de Combustibles"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11050600",
+      "parentXmlid": "account_group_1105",
+      "active": true,
+      "code": "11050600",
+      "name": {
+        "en_US": "Goods Shipped Not Invoiced",
+        "es": "Bienes Enviados No Facturados"
+      },
+      "accountType": "asset_current",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_11060100",
+      "parentXmlid": "account_group_1106",
+      "active": true,
+      "code": "11060100",
+      "name": {
+        "en_US": "Impairment Accum. of Inventory in Warehouse",
+        "es": "Deterioro Acum. de Inventario en Almacen"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11060200",
+      "parentXmlid": "account_group_1106",
+      "active": true,
+      "code": "11060200",
+      "name": {
+        "en_US": "Accumulated Impairment of Materials and Supplies",
+        "es": "Deterioro Acum. de Materiales y Suministros"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11060300",
+      "parentXmlid": "account_group_1106",
+      "active": true,
+      "code": "11060300",
+      "name": {
+        "en_US": "Impairment of Fuel Accum.",
+        "es": "Deterioro Acum. de Combustibles"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11070100",
+      "parentXmlid": "account_group_1107",
+      "active": true,
+      "code": "11070100",
+      "name": {
+        "en_US": "Warehouse Inventory Obsolescence",
+        "es": "Obsolescencia de Inventario en Almacen"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11070200",
+      "parentXmlid": "account_group_1107",
+      "active": true,
+      "code": "11070200",
+      "name": {
+        "en_US": "Obsolescence of Materials and Supplies",
+        "es": "Obsolescencia de Materiales y Suministros"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11070300",
+      "parentXmlid": "account_group_1107",
+      "active": true,
+      "code": "11070300",
+      "name": {
+        "en_US": "Fuel Obsolescence",
+        "es": "Obsolescencia de Combustibles"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080101",
+      "parentXmlid": "account_group_110801",
+      "active": true,
+      "code": "11080101",
+      "name": {
+        "en_US": "ITBIS Paid on Purchases of Local Good",
+        "es": "ITBIS Pagado en Compras de Bienes Locales"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080102",
+      "parentXmlid": "account_group_110801",
+      "active": true,
+      "code": "11080102",
+      "name": {
+        "en_US": "ITBIS Paid on Deductible Service Purchases",
+        "es": "ITBIS Pagado en Compras de Servicios Deducibles"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080103",
+      "parentXmlid": "account_group_110801",
+      "active": true,
+      "code": "11080103",
+      "name": {
+        "en_US": "ITBIS Paid on Imports",
+        "es": "ITBIS Pagado en Importaciones"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080104",
+      "parentXmlid": "account_group_110801",
+      "active": true,
+      "code": "11080104",
+      "name": {
+        "en_US": "ITBIS on Purchases of Goods or Services Subject to Proportionality",
+        "es": "ITBIS en Compras de Bienes o Servicios Sujetos a Proporcionalidad"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080105",
+      "parentXmlid": "account_group_110801",
+      "active": true,
+      "code": "11080105",
+      "name": {
+        "en_US": "ITBIS on Imports Subject to Proportionalit",
+        "es": "ITBIS en Importaciones Sujeto a Proporcionalidad"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080106",
+      "parentXmlid": "account_group_110801",
+      "active": true,
+      "code": "11080106",
+      "name": {
+        "en_US": "ITBIS Paid on Imports Subject to Proportionality",
+        "es": "ITBIS Pagado en Importaciones Sujeto a Proporcionalidad"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080301",
+      "parentXmlid": "account_group_110803",
+      "active": true,
+      "code": "11080301",
+      "name": {
+        "en_US": "ITBIS Withheld on Sales (N08-04 and N02-05)",
+        "es": "ITBIS Retenido por Ventas (N08-04 y N02-05)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080302",
+      "parentXmlid": "account_group_110803",
+      "active": true,
+      "code": "11080302",
+      "name": {
+        "en_US": "ITBIS Retained by State Entities (5%)",
+        "es": "ITBIS Retenido por Entidades del Estado (5%)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11080303",
+      "parentXmlid": "account_group_110803",
+      "active": true,
+      "code": "11080303",
+      "name": {
+        "en_US": "Balance in Favor Previous",
+        "es": "Saldo a Favor Anterior"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11090100",
+      "parentXmlid": "account_group_1109",
+      "active": true,
+      "code": "11090100",
+      "name": {
+        "en_US": "Temporary Actions",
+        "es": "Acciones Temporales"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11090200",
+      "parentXmlid": "account_group_1109",
+      "active": true,
+      "code": "11090200",
+      "name": {
+        "en_US": "Temporary Time Deposits",
+        "es": "Depósitos a Plazo Temporales"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11090300",
+      "parentXmlid": "account_group_1109",
+      "active": true,
+      "code": "11090300",
+      "name": {
+        "en_US": "Temporary Bonds",
+        "es": "Bonos Temporales"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11090400",
+      "parentXmlid": "account_group_1109",
+      "active": true,
+      "code": "11090400",
+      "name": {
+        "en_US": "Bonds and Deposits",
+        "es": "Fianzas y Depósitos"
+      },
+      "accountType": "asset_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11100100",
+      "parentXmlid": "account_group_1110",
+      "active": true,
+      "code": "11100100",
+      "name": {
+        "en_US": "Advance to Suppliers",
+        "es": "Avance a Proveedores"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11100200",
+      "parentXmlid": "account_group_1110",
+      "active": true,
+      "code": "11100200",
+      "name": {
+        "en_US": "Prepaid rents",
+        "es": "Alquileres pagados por Anticipado"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11100300",
+      "parentXmlid": "account_group_1110",
+      "active": true,
+      "code": "11100300",
+      "name": {
+        "en_US": "Advances for Insurance",
+        "es": "Anticipos para Seguros"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11100400",
+      "parentXmlid": "account_group_1110",
+      "active": true,
+      "code": "11100400",
+      "name": {
+        "en_US": "Advances for income tax",
+        "es": "Anticipos para ISR"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11100500",
+      "parentXmlid": "account_group_1110",
+      "active": true,
+      "code": "11100500",
+      "name": {
+        "en_US": "Advances for Expenses",
+        "es": "Anticipos para Gastos"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_11100600",
+      "parentXmlid": "account_group_1110",
+      "active": true,
+      "code": "11100600",
+      "name": {
+        "en_US": "Advances for 1% Assets",
+        "es": "Anticipos para 1% Activos"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010101",
+      "parentXmlid": "account_group_120101",
+      "active": true,
+      "code": "12010101",
+      "name": {
+        "en_US": "Land",
+        "es": "Terrenos"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010102",
+      "parentXmlid": "account_group_120101",
+      "active": true,
+      "code": "12010102",
+      "name": {
+        "en_US": "Buildings",
+        "es": "Edificaciones"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010103",
+      "parentXmlid": "account_group_120101",
+      "active": true,
+      "code": "12010103",
+      "name": {
+        "en_US": "Building Improvements",
+        "es": "Mejoras en Edificaciones"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010104",
+      "parentXmlid": "account_group_120101",
+      "active": true,
+      "code": "12010104",
+      "name": {
+        "en_US": "Improvements to Leased Premises and Buildings",
+        "es": "Mejoras en Edificaciones y Locales Arrendados"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010201",
+      "parentXmlid": "account_group_120102",
+      "active": true,
+      "code": "12010201",
+      "name": {
+        "en_US": "Light Transportation Equipment",
+        "es": "Equipos de Transporte Liviano"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010202",
+      "parentXmlid": "account_group_120102",
+      "active": true,
+      "code": "12010202",
+      "name": {
+        "en_US": "Office Furniture and Equipment",
+        "es": "Mobiliarios y Equipos de Oficina"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010301",
+      "parentXmlid": "account_group_120103",
+      "active": true,
+      "code": "12010301",
+      "name": {
+        "en_US": "Machinery",
+        "es": "Maquinarias"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010302",
+      "parentXmlid": "account_group_120103",
+      "active": true,
+      "code": "12010302",
+      "name": {
+        "en_US": "Tools",
+        "es": "Herramientas"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010303",
+      "parentXmlid": "account_group_120103",
+      "active": true,
+      "code": "12010303",
+      "name": {
+        "en_US": "Facilities",
+        "es": "Instalaciones"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010304",
+      "parentXmlid": "account_group_120103",
+      "active": true,
+      "code": "12010304",
+      "name": {
+        "en_US": "Camera and Security Systems",
+        "es": "Sistemas de Cámara y Seguridad"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12010305",
+      "parentXmlid": "account_group_120103",
+      "active": true,
+      "code": "12010305",
+      "name": {
+        "en_US": "Miscellaneous or other assets",
+        "es": "Misceláneos u otros activos"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12020100",
+      "parentXmlid": "account_group_1202",
+      "active": true,
+      "code": "12020100",
+      "name": {
+        "en_US": "Accumulated Depreciation of Buildings",
+        "es": "Depreciación Acum. de Edificios"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12020200",
+      "parentXmlid": "account_group_1202",
+      "active": true,
+      "code": "12020200",
+      "name": {
+        "en_US": "Accumulated Depreciation of Transportation Equipment",
+        "es": "Depreciación Acum. de Equipos de Transporte"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12020300",
+      "parentXmlid": "account_group_1202",
+      "active": true,
+      "code": "12020300",
+      "name": {
+        "en_US": "Accumulated Depreciation of Furniture and Equipment",
+        "es": "Depreciación Acum. de Mobiliarios y Equipos"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12020400",
+      "parentXmlid": "account_group_1202",
+      "active": true,
+      "code": "12020400",
+      "name": {
+        "en_US": "Accumulated Depreciation of Machinery",
+        "es": "Depreciación Acum. de Maquinarias"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12020500",
+      "parentXmlid": "account_group_1202",
+      "active": true,
+      "code": "12020500",
+      "name": {
+        "en_US": "Accumulated depreciation of tools",
+        "es": "Depreciación Acum. de Herramientas"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12020600",
+      "parentXmlid": "account_group_1202",
+      "active": true,
+      "code": "12020600",
+      "name": {
+        "en_US": "Accumulated Depreciation of Facilities",
+        "es": "Depreciación Acum. de Instalaciones"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12040100",
+      "parentXmlid": "account_group_1204",
+      "active": true,
+      "code": "12040100",
+      "name": {
+        "en_US": "Trademarks and Patents",
+        "es": "Marcas y Patentes"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12040200",
+      "parentXmlid": "account_group_1204",
+      "active": true,
+      "code": "12040200",
+      "name": {
+        "en_US": "Licenses and Software",
+        "es": "Licencias y Programas Informáticos"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12050100",
+      "parentXmlid": "account_group_1205",
+      "active": true,
+      "code": "12050100",
+      "name": {
+        "en_US": "Leased Buildings and Premises",
+        "es": "Edificaciones y Locales Arrendados"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12050200",
+      "parentXmlid": "account_group_1205",
+      "active": true,
+      "code": "12050200",
+      "name": {
+        "en_US": "Leased Machinery and Equipment",
+        "es": "Maquinarias y Equipos Arrendados"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12050300",
+      "parentXmlid": "account_group_1205",
+      "active": true,
+      "code": "12050300",
+      "name": {
+        "en_US": "Leased Facilities",
+        "es": "Instalaciones Arrendadas"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12060100",
+      "parentXmlid": "account_group_1206",
+      "active": true,
+      "code": "12060100",
+      "name": {
+        "en_US": "Accumulated Depreciation Buildings and Leased Premises",
+        "es": "Depreciación Acum. Edificaciones y Locales Arrendados"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12060200",
+      "parentXmlid": "account_group_1206",
+      "active": true,
+      "code": "12060200",
+      "name": {
+        "en_US": "Accumulated Depreciation Leased Machinery and Equipment",
+        "es": "Depreciación Acum. Maquinarias y Equipos Arrendados"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12060300",
+      "parentXmlid": "account_group_1206",
+      "active": true,
+      "code": "12060300",
+      "name": {
+        "en_US": "Accumulated Depreciation Leased Facilities",
+        "es": "Depreciación Acum. Instalaciones Arrendadas"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12070100",
+      "parentXmlid": "account_group_1207",
+      "active": true,
+      "code": "12070100",
+      "name": {
+        "en_US": "Accumulated Impairment Leased Buildings and Premises",
+        "es": "Deterioro Valor Acum. Edificios y Locales Arrendados"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12070200",
+      "parentXmlid": "account_group_1207",
+      "active": true,
+      "code": "12070200",
+      "name": {
+        "en_US": "Accumulated Impairment Leased Machinery and Equipment",
+        "es": "Deterioro Valor Acum. Maquinaria y Equipo Arrendado"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12070300",
+      "parentXmlid": "account_group_1207",
+      "active": true,
+      "code": "12070300",
+      "name": {
+        "en_US": "Accumulated Impairment Leased Facilities",
+        "es": "Deterioro Valor Acum. Instalaciones Arrendadas"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12080100",
+      "parentXmlid": "account_group_1208",
+      "active": true,
+      "code": "12080100",
+      "name": {
+        "en_US": "Shares in other companies",
+        "es": "Acciones en otras sociedades"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12090100",
+      "parentXmlid": "account_group_1209",
+      "active": true,
+      "code": "12090100",
+      "name": {
+        "en_US": "Deductible temporary differences",
+        "es": "Diferencias temporales deducibles"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12090200",
+      "parentXmlid": "account_group_1209",
+      "active": true,
+      "code": "12090200",
+      "name": {
+        "en_US": "Deferred Organizational Expenses",
+        "es": "Gastos Organizacionales Diferidos"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_12090300",
+      "parentXmlid": "account_group_1209",
+      "active": true,
+      "code": "12090300",
+      "name": {
+        "en_US": "Deductible ISR",
+        "es": "ISR Deducible"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_13010100",
+      "parentXmlid": "account_group_130101",
+      "active": true,
+      "code": "13010100",
+      "name": {
+        "en_US": "Construction in Progress Costs",
+        "es": "Costos de Construcción en Proceso"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21010100",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010100",
+      "name": {
+        "en_US": "Bank loans payable",
+        "es": "Préstamos Bancarios por Pagar"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010200",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010200",
+      "name": {
+        "en_US": "Accounts Payable to Local Suppliers",
+        "es": "Cuentas por pagar a proveedores locales"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010300",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010300",
+      "name": {
+        "en_US": "Accounts Payable to Foreign Suppliers",
+        "es": "Cuentas por Pagar a Proveedores del Exterior"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010400",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010400",
+      "name": {
+        "en_US": "Accounts Payable to Affiliates",
+        "es": "Cuentas por Pagar a Afiliadas"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010500",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010500",
+      "name": {
+        "en_US": "Accounts Payable to Shareholders",
+        "es": "Cuentas por Pagar a Accionistas"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010600",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010600",
+      "name": {
+        "en_US": "Payrolls Payable",
+        "es": "Nóminas por Pagar"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010700",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010700",
+      "name": {
+        "en_US": "Interest payable",
+        "es": "Intereses por Pagar"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21010800",
+      "parentXmlid": "account_group_2101",
+      "active": true,
+      "code": "21010800",
+      "name": {
+        "en_US": "Other accounts payable",
+        "es": "Otras Cuentas por Pagar"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21020100",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020100",
+      "name": {
+        "en_US": "Dividends Payable",
+        "es": "Dividendos por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020200",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020200",
+      "name": {
+        "en_US": "Commissions Payable",
+        "es": "Comisiones por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020300",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020300",
+      "name": {
+        "en_US": "Vacation Payable",
+        "es": "Vacaciones por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020400",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020400",
+      "name": {
+        "en_US": "Bonuses Payable",
+        "es": "Bonificaciones por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020500",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020500",
+      "name": {
+        "en_US": "Easter Royalty Payable",
+        "es": "Regalía Pascual por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020600",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020600",
+      "name": {
+        "en_US": "Paid Medical Insurance",
+        "es": "Seguro Médico por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020700",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020700",
+      "name": {
+        "en_US": "Family Health Insurance (FHIS) Payable",
+        "es": "Seguro Familiar de Salud (SFS) por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020800",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020800",
+      "name": {
+        "en_US": "Pension Fund (AFP) Contribution Payable",
+        "es": "Aporte a Fondo de Pensiones (AFP) por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21020900",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21020900",
+      "name": {
+        "en_US": "Labor Risk Insurance (SRL) Payable",
+        "es": "Seguro de Riesgo Laboral (SRL) por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21021000",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21021000",
+      "name": {
+        "en_US": "INFOTEP Payable",
+        "es": "INFOTEP por Pagar"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21021100",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21021100",
+      "name": {
+        "en_US": "Social Security Treasury (TSS) Payable",
+        "es": "Tesorería de la Seguridad Social (TSS) por Pagar"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21021200",
+      "parentXmlid": "account_group_2102",
+      "active": true,
+      "code": "21021200",
+      "name": {
+        "en_US": "Unbilled Goods Received",
+        "es": "Bienes Recibidos no Facturados"
+      },
+      "accountType": "liability_current",
+      "reconcile": true
+    },
+    {
+      "xmlid": "l10n_do_21030101",
+      "parentXmlid": "account_group_210301",
+      "active": true,
+      "code": "21030101",
+      "name": {
+        "en_US": "ITBIS on Sale of Services",
+        "es": "ITBIS por Venta Servicios"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030102",
+      "parentXmlid": "account_group_210301",
+      "active": true,
+      "code": "21030102",
+      "name": {
+        "en_US": "ITBIS on Sale of Goods",
+        "es": "ITBIS por Venta Bienes"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030103",
+      "parentXmlid": "account_group_210301",
+      "active": true,
+      "code": "21030103",
+      "name": {
+        "en_US": "ITBIS for sale of services on behalf of 3th Parties",
+        "es": "ITBIS por Venta Servicios en Nombre de Terceros"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030201",
+      "parentXmlid": "account_group_210302",
+      "active": true,
+      "code": "21030201",
+      "name": {
+        "en_US": "ITBIS Withheld from Legal Entity (N02-05)",
+        "es": "ITBIS Retenido a Persona Jurídica (N02-05)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030202",
+      "parentXmlid": "account_group_210302",
+      "active": true,
+      "code": "21030202",
+      "name": {
+        "en_US": "ITBIS Withheld from Individuals (R293-11)",
+        "es": "ITBIS Retenido a Persona Física (R293-11)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030203",
+      "parentXmlid": "account_group_210302",
+      "active": true,
+      "code": "21030203",
+      "name": {
+        "en_US": "ITBIS Withheld from Non-Profit Entities (N01-11)",
+        "es": "ITBIS Retenido a Entidades No Lucrativas (N01-11)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030204",
+      "parentXmlid": "account_group_210302",
+      "active": true,
+      "code": "21030204",
+      "name": {
+        "en_US": "ITBIS Withheld for Professional Services (N02-05)",
+        "es": "ITBIS Retenido por Servicios Profesionales (N02-05)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030205",
+      "parentXmlid": "account_group_210302",
+      "active": true,
+      "code": "21030205",
+      "name": {
+        "en_US": "ITBIS Withheld from Unregistered Suppliers (N05-19)",
+        "es": "ITBIS Retenido a Proveedores no Registrados (N05-19)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030301",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030301",
+      "name": {
+        "en_US": "Income tax withheld for professional fees of individuals",
+        "es": "ISR Retenido por Honorarios Profesionales de Personas Físicas"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030302",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030302",
+      "name": {
+        "en_US": "ISR withheld on rent paid to individuals",
+        "es": "ISR Retenido por Alquileres Pagados a Personas Físicas"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030303",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030303",
+      "name": {
+        "en_US": "Income tax withheld on dividends paid",
+        "es": "ISR Retenido por Dividendos Pagados"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030304",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030304",
+      "name": {
+        "en_US": "ISR Withheld on Interest Paid Abroad",
+        "es": "ISR Retenido por Intereses Pagados al Exterior"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030305",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030305",
+      "name": {
+        "en_US": "ISR withheld on interest paid",
+        "es": "ISR Retenido por Intereses Pagados"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030306",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030306",
+      "name": {
+        "en_US": "ISR withheld on transfers of securities and properties",
+        "es": "ISR Retenido por Transferencias de Títulos y Propiedades"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030307",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030307",
+      "name": {
+        "en_US": "ISR Withheld on Remittances Abroad (L253-12)",
+        "es": "ISR Retenido por Remesas al Exterior (L253-12)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030308",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030308",
+      "name": {
+        "en_US": "Other Withholdings (N07-07)",
+        "es": "Otras Retenciones (N07-07)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030309",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030309",
+      "name": {
+        "en_US": "Other Withholdings",
+        "es": "Otras Retenciones"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030310",
+      "parentXmlid": "account_group_210303",
+      "active": true,
+      "code": "21030310",
+      "name": {
+        "en_US": "ISR Withheld on Foreign Royalties and Technology Services (L30-26)",
+        "es": "ISR Retenido por Regalías y Servicios Tecnológicos del Exterior (L30-26)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030401",
+      "parentXmlid": "account_group_210304",
+      "active": true,
+      "code": "21030401",
+      "name": {
+        "en_US": "Income Tax Withholding (IR3 ISR)",
+        "es": "Retención de Impuesto al Salario (ISR del IR3)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030402",
+      "parentXmlid": "account_group_210304",
+      "active": true,
+      "code": "21030402",
+      "name": {
+        "en_US": "Family Health Insurance (FHI) Withholding",
+        "es": "Retención de Seguro Familiar de Salud (SFS)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030403",
+      "parentXmlid": "account_group_210304",
+      "active": true,
+      "code": "21030403",
+      "name": {
+        "en_US": "Pension Fund Retention (AFP)",
+        "es": "Retención de Fondo de Pensiones (AFP)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030404",
+      "parentXmlid": "account_group_210304",
+      "active": true,
+      "code": "21030404",
+      "name": {
+        "en_US": "INFOTEP retention (0.5%)",
+        "es": "Retención de INFOTEP (0.5%)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030501",
+      "parentXmlid": "account_group_210305",
+      "active": true,
+      "code": "21030501",
+      "name": {
+        "en_US": "ISR payable",
+        "es": "ISR por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030502",
+      "parentXmlid": "account_group_210305",
+      "active": true,
+      "code": "21030502",
+      "name": {
+        "en_US": "Advances ISR payable",
+        "es": "Anticipos ISR por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030503",
+      "parentXmlid": "account_group_210305",
+      "active": true,
+      "code": "21030503",
+      "name": {
+        "en_US": "Statutory Propina Payable (L16-92)",
+        "es": "Propina Legal por Pagar (L16-92)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21030504",
+      "parentXmlid": "account_group_210305",
+      "active": true,
+      "code": "21030504",
+      "name": {
+        "en_US": "Other Taxes Payable",
+        "es": "Otros Impuestos por Pagar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21040100",
+      "parentXmlid": "account_group_2104",
+      "active": true,
+      "code": "21040100",
+      "name": {
+        "en_US": "Provisions for Rent Payments",
+        "es": "Provisiones Pago Alquileres"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21040200",
+      "parentXmlid": "account_group_2104",
+      "active": true,
+      "code": "21040200",
+      "name": {
+        "en_US": "Provisions Finance Lease",
+        "es": "Provisiones Arrendamiento Financiero"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21040300",
+      "parentXmlid": "account_group_2104",
+      "active": true,
+      "code": "21040300",
+      "name": {
+        "en_US": "Provisions Fixed Expenses",
+        "es": "Provisiones Gastos Fijos"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21050100",
+      "parentXmlid": "account_group_2105",
+      "active": true,
+      "code": "21050100",
+      "name": {
+        "en_US": "Business Credit Card",
+        "es": "Tarjeta de Crédito Empresarial"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_21050200",
+      "parentXmlid": "account_group_2105",
+      "active": true,
+      "code": "21050200",
+      "name": {
+        "en_US": "Credit Card Premium",
+        "es": "Prima de Tarjetas de Crédito"
+      },
+      "accountType": "liability_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22010100",
+      "parentXmlid": "account_group_2201",
+      "active": true,
+      "code": "22010100",
+      "name": {
+        "en_US": "Long-Term Bank Loans",
+        "es": "Préstamos Bancarios Largo Plazo"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22010200",
+      "parentXmlid": "account_group_2201",
+      "active": true,
+      "code": "22010200",
+      "name": {
+        "en_US": "LP Mortgage Loans",
+        "es": "Préstamos Hipotecarios LP"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22012300",
+      "parentXmlid": "account_group_2201",
+      "active": true,
+      "code": "22012300",
+      "name": {
+        "en_US": "Shareholder / Individual Loans",
+        "es": "Préstamos Accionistas / Particulares"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22020100",
+      "parentXmlid": "account_group_2202",
+      "active": true,
+      "code": "22020100",
+      "name": {
+        "en_US": "Provisions Employee Benefits LP",
+        "es": "Provisiones Beneficios de Empleados LP"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22020200",
+      "parentXmlid": "account_group_2202",
+      "active": true,
+      "code": "22020200",
+      "name": {
+        "en_US": "Provisions for employee benefits",
+        "es": "Provisiones Prestaciones Laborales"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22020300",
+      "parentXmlid": "account_group_2202",
+      "active": true,
+      "code": "22020300",
+      "name": {
+        "en_US": "Provisions Indemnifications",
+        "es": "Provisiones Indemnizaciones"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22030100",
+      "parentXmlid": "account_group_2203",
+      "active": true,
+      "code": "22030100",
+      "name": {
+        "en_US": "Customer Advances or Guarantees",
+        "es": "Anticipos o Garantías de Clientes"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22030200",
+      "parentXmlid": "account_group_2203",
+      "active": true,
+      "code": "22030200",
+      "name": {
+        "en_US": "Deposits to be identified",
+        "es": "Depósitos por Identificar"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22030300",
+      "parentXmlid": "account_group_2203",
+      "active": true,
+      "code": "22030300",
+      "name": {
+        "en_US": "Deferred Revenue",
+        "es": "Ingresos Diferidos"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_22040100",
+      "parentXmlid": "account_group_2204",
+      "active": true,
+      "code": "22040100",
+      "name": {
+        "en_US": "Provisions Finance Lease LP",
+        "es": "Provisiones Arrendamiento Financiero LP"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31010100",
+      "parentXmlid": "account_group_3101",
+      "active": true,
+      "code": "31010100",
+      "name": {
+        "en_US": "Authorized Capital Stock",
+        "es": "Capital Social Autorizado"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31010200",
+      "parentXmlid": "account_group_3101",
+      "active": true,
+      "code": "31010200",
+      "name": {
+        "en_US": "Capital Stock in Unissued Shares",
+        "es": "Capital Social en Acciones no Emitidas"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31010300",
+      "parentXmlid": "account_group_3101",
+      "active": true,
+      "code": "31010300",
+      "name": {
+        "en_US": "Paid-in capital stock",
+        "es": "Capital Social Pagado"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31010400",
+      "parentXmlid": "account_group_3101",
+      "active": true,
+      "code": "31010400",
+      "name": {
+        "en_US": "Unpaid Capital Stock",
+        "es": "Capital Social No Pagado"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31010500",
+      "parentXmlid": "account_group_3101",
+      "active": true,
+      "code": "31010500",
+      "name": {
+        "en_US": "Shares or Treasury Stock",
+        "es": "Acciones o Participaciones en Tesorería"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31020100",
+      "parentXmlid": "account_group_3102",
+      "active": true,
+      "code": "31020100",
+      "name": {
+        "en_US": "Land revaluation surplus",
+        "es": "Superávit por Revaluación de Terrenos"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31020200",
+      "parentXmlid": "account_group_3102",
+      "active": true,
+      "code": "31020200",
+      "name": {
+        "en_US": "Surplus from Revaluation of Buildings",
+        "es": "Superávit por Revaluación de Edificaciones"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31020300",
+      "parentXmlid": "account_group_3102",
+      "active": true,
+      "code": "31020300",
+      "name": {
+        "en_US": "Facilities Revaluation Surplus",
+        "es": "Superávit por Revaluación de Instalaciones"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_31020400",
+      "parentXmlid": "account_group_3102",
+      "active": true,
+      "code": "31020400",
+      "name": {
+        "en_US": "Surplus from revaluation of furniture and equipment",
+        "es": "Superávit por Revaluación de Mobiliario y Equipo"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_32010100",
+      "parentXmlid": "account_group_3201",
+      "active": true,
+      "code": "32010100",
+      "name": {
+        "en_US": "Legal Reserve",
+        "es": "Reserva Legal"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_33010100",
+      "parentXmlid": "account_group_3301",
+      "active": true,
+      "code": "33010100",
+      "name": {
+        "en_US": "Utilidades de Ejercicios Anteriores",
+        "es": "Utilidades de Ejercicios Anteriores"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_33010200",
+      "parentXmlid": "account_group_3301",
+      "active": true,
+      "code": "33010200",
+      "name": {
+        "en_US": "Prior Years' Losses",
+        "es": "Pérdidas de Ejercicios Anteriores"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_33020100",
+      "parentXmlid": "account_group_3302",
+      "active": true,
+      "code": "33020100",
+      "name": {
+        "en_US": "Profit for the year",
+        "es": "Utilidad del Ejercicio"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_33020200",
+      "parentXmlid": "account_group_3302",
+      "active": true,
+      "code": "33020200",
+      "name": {
+        "en_US": "Loss for the year",
+        "es": "Pérdidas del Ejercicio"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_33040100",
+      "parentXmlid": "account_group_3304",
+      "active": true,
+      "code": "33040100",
+      "name": {
+        "en_US": "Surplus in Reserve",
+        "es": "Superávit en Reserva"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_33040200",
+      "parentXmlid": "account_group_3304",
+      "active": true,
+      "code": "33040200",
+      "name": {
+        "en_US": "Deficit in Reserve",
+        "es": "Déficit en Reserva"
+      },
+      "accountType": "equity",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41010100",
+      "parentXmlid": "account_group_4101",
+      "active": true,
+      "code": "41010100",
+      "name": {
+        "en_US": "Sales of Goods",
+        "es": "Ventas de Bienes"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41010200",
+      "parentXmlid": "account_group_4101",
+      "active": true,
+      "code": "41010200",
+      "name": {
+        "en_US": "Sales from Exports of Goods",
+        "es": "Ventas por Exportaciones de Bienes"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41020100",
+      "parentXmlid": "account_group_4102",
+      "active": true,
+      "code": "41020100",
+      "name": {
+        "en_US": "Sales of Services",
+        "es": "Ventas de Servicios"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41020200",
+      "parentXmlid": "account_group_4102",
+      "active": true,
+      "code": "41020200",
+      "name": {
+        "en_US": "Sales from Services Exports",
+        "es": "Ventas por Exportaciones de Servicios"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41030100",
+      "parentXmlid": "account_group_4103",
+      "active": true,
+      "code": "41030100",
+      "name": {
+        "en_US": "Return of Goods",
+        "es": "Devoluciones de Bienes"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41030200",
+      "parentXmlid": "account_group_4103",
+      "active": true,
+      "code": "41030200",
+      "name": {
+        "en_US": "Returns for Services",
+        "es": "Devoluciones por Servicios"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_41040100",
+      "parentXmlid": "account_group_4104",
+      "active": true,
+      "code": "41040100",
+      "name": {
+        "en_US": "Sales discounts (per NC)",
+        "es": "Descuentos por Ventas (por NC)"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42010100",
+      "parentXmlid": "account_group_4201",
+      "active": true,
+      "code": "42010100",
+      "name": {
+        "en_US": "Interest on Certificates",
+        "es": "Intereses sobre Certificados"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42010200",
+      "parentXmlid": "account_group_4201",
+      "active": true,
+      "code": "42010200",
+      "name": {
+        "en_US": "Interest on Bank Accounts",
+        "es": "Intereses por Cuentas Bancarias"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42010300",
+      "parentXmlid": "account_group_4201",
+      "active": true,
+      "code": "42010300",
+      "name": {
+        "en_US": "Interest on financing",
+        "es": "Intereses por Financiamientos"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42020100",
+      "parentXmlid": "account_group_4202",
+      "active": true,
+      "code": "42020100",
+      "name": {
+        "en_US": "Revenues from Sales of Depreciable Assets (CAT II and III)",
+        "es": "Ingresos por Ventas de Activos Depreciables (CAT II y III)"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42030100",
+      "parentXmlid": "account_group_4203",
+      "active": true,
+      "code": "42030100",
+      "name": {
+        "en_US": "Dividend Income Earned",
+        "es": "Ingresos por Dividendos Ganados"
+      },
+      "accountType": "income",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42040100",
+      "parentXmlid": "account_group_4204",
+      "active": true,
+      "code": "42040100",
+      "name": {
+        "en_US": "Income from Exchange Differences",
+        "es": "Ingresos por Diferencia Cambiaria"
+      },
+      "accountType": "income_other",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42040200",
+      "parentXmlid": "account_group_4204",
+      "active": true,
+      "code": "42040200",
+      "name": {
+        "en_US": "Collection of uncollectible accounts",
+        "es": "Cobro de Cuentas Incobrables"
+      },
+      "accountType": "income_other",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42040300",
+      "parentXmlid": "account_group_4204",
+      "active": true,
+      "code": "42040300",
+      "name": {
+        "en_US": "Surplus Cash Revenues",
+        "es": "Ingresos por Sobrante en Caja"
+      },
+      "accountType": "income_other",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_42040400",
+      "parentXmlid": "account_group_4204",
+      "active": true,
+      "code": "42040400",
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "es": "Ganancia por descuento"
+      },
+      "accountType": "income_other",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51010100",
+      "parentXmlid": "account_group_5101",
+      "active": true,
+      "code": "51010100",
+      "name": {
+        "en_US": "Cost of Goods",
+        "es": "Costos de Bienes"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51010200",
+      "parentXmlid": "account_group_5101",
+      "active": true,
+      "code": "51010200",
+      "name": {
+        "en_US": "Cost of Services",
+        "es": "Costos de Servicios"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51010300",
+      "parentXmlid": "account_group_5101",
+      "active": true,
+      "code": "51010300",
+      "name": {
+        "en_US": "Price Difference",
+        "es": "Diferencia en Precio"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51010500",
+      "parentXmlid": "account_group_5101",
+      "active": true,
+      "code": "51010500",
+      "name": {
+        "en_US": "ITBIS carried at Cost",
+        "es": "ITBIS llevado al Costo"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51020100",
+      "parentXmlid": "account_group_5102",
+      "active": true,
+      "code": "51020100",
+      "name": {
+        "en_US": "Raw material costs",
+        "es": "Costos de Materia Prima"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51020200",
+      "parentXmlid": "account_group_5102",
+      "active": true,
+      "code": "51020200",
+      "name": {
+        "en_US": "Labor Costs",
+        "es": "Costos de Mano de Obra"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51020300",
+      "parentXmlid": "account_group_5102",
+      "active": true,
+      "code": "51020300",
+      "name": {
+        "en_US": "Indirect Costs",
+        "es": "Costos Indirectos"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_51020400",
+      "parentXmlid": "account_group_5102",
+      "active": true,
+      "code": "51020400",
+      "name": {
+        "en_US": "Import Costs",
+        "es": "Costos de Importación"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010100",
+      "parentXmlid": "account_group_610101",
+      "active": true,
+      "code": "61010100",
+      "name": {
+        "en_US": "Wages and Salaries",
+        "es": "Sueldos y Salarios"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010102",
+      "parentXmlid": "account_group_610101",
+      "active": true,
+      "code": "61010102",
+      "name": {
+        "en_US": "Contribution to the Pension Fund Administrators (AFP)",
+        "es": "Contribución a la Administradora de Fondos de Pensiones (AFP)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010103",
+      "parentXmlid": "account_group_610101",
+      "active": true,
+      "code": "61010103",
+      "name": {
+        "en_US": "Contribution to Occupational Risk Insurance (SRL)",
+        "es": "Contribución al Seguro Riesgo Laboral (SRL)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010104",
+      "parentXmlid": "account_group_610101",
+      "active": true,
+      "code": "61010104",
+      "name": {
+        "en_US": "Contribution to the Family Health Insurance (FHIS)",
+        "es": "Contribución al Seguro Familiar de Salud (SFS)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010200",
+      "parentXmlid": "account_group_610102",
+      "active": true,
+      "code": "61010200",
+      "name": {
+        "en_US": "Easter Royalty",
+        "es": "Regalía Pascual"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010201",
+      "parentXmlid": "account_group_610102",
+      "active": true,
+      "code": "61010201",
+      "name": {
+        "en_US": "Contribution to the Health Risk Management System (ARS)",
+        "es": "Contribución a la Administradora de Riesgos de Salud (ARS)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010202",
+      "parentXmlid": "account_group_610102",
+      "active": true,
+      "code": "61010202",
+      "name": {
+        "en_US": "Contribution to Staff Insurance",
+        "es": "Contribución a Seguros del Personal"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010203",
+      "parentXmlid": "account_group_610102",
+      "active": true,
+      "code": "61010203",
+      "name": {
+        "en_US": "Contribution to Supplemental Health Plans",
+        "es": "Contribución a Planes Complementarios de Salud"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010204",
+      "parentXmlid": "account_group_610102",
+      "active": true,
+      "code": "61010204",
+      "name": {
+        "en_US": "Life Insurance Contribution",
+        "es": "Contribución Seguros de Vida"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010205",
+      "parentXmlid": "account_group_610102",
+      "active": true,
+      "code": "61010205",
+      "name": {
+        "en_US": "Contribution to INFOTEP",
+        "es": "Contribución al INFOTEP"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010300",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010300",
+      "name": {
+        "en_US": "Supplementary Remuneration",
+        "es": "Retribuciones Complementarias"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010400",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010400",
+      "name": {
+        "en_US": "Vacation Bonus",
+        "es": "Bono Vacacional"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010500",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010500",
+      "name": {
+        "en_US": "Performance Bonus",
+        "es": "Bono por Desempeño"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010600",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010600",
+      "name": {
+        "en_US": "Employee Commissions",
+        "es": "Comisiones a Empleados"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010700",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010700",
+      "name": {
+        "en_US": "Indemnifications",
+        "es": "Indemnizaciones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010800",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010800",
+      "name": {
+        "en_US": "Bonuses and Gratuities",
+        "es": "Bonificaciones y Gratificaciones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61010900",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61010900",
+      "name": {
+        "en_US": "Meals or Per Diems to Personnel",
+        "es": "Comidas o Dietas al Personal"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61011000",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61011000",
+      "name": {
+        "en_US": "Courses and Training",
+        "es": "Cursos y Entrenamientos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61011100",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61011100",
+      "name": {
+        "en_US": "Labor Benefits (Notice and Severance Pay)",
+        "es": "Prestaciones Laborales (Preaviso y Cesantia)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61011200",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61011200",
+      "name": {
+        "en_US": "Incentives",
+        "es": "Incentivos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61011300",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61011300",
+      "name": {
+        "en_US": "Overtime",
+        "es": "Horas Extras"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61011400",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61011400",
+      "name": {
+        "en_US": "Uniforms",
+        "es": "Uniformes"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61011500",
+      "parentXmlid": "account_group_6101",
+      "active": true,
+      "code": "61011500",
+      "name": {
+        "en_US": "Other Personnel Expenses",
+        "es": "Otros Gastos de Personal"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020100",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020100",
+      "name": {
+        "en_US": "Electric Power",
+        "es": "Energía Eléctrica"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020200",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020200",
+      "name": {
+        "en_US": "Communications",
+        "es": "Comunicaciones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020300",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020300",
+      "name": {
+        "en_US": "Office Supplies (Stationery and supplies)",
+        "es": "Suministros de Oficina (Papelería y útiles)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020400",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020400",
+      "name": {
+        "en_US": "Cleaning and Cleaning Supplies",
+        "es": "Útiles de Aseo y Limpieza"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020500",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020500",
+      "name": {
+        "en_US": "Water and Garbage",
+        "es": "Agua y Basura"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020600",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020600",
+      "name": {
+        "en_US": "Building and Premises Insurance",
+        "es": "Seguro de Edificio y Locales"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020700",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020700",
+      "name": {
+        "en_US": "Fuels and Lubricants",
+        "es": "Combustibles y Lubricantes"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020800",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020800",
+      "name": {
+        "en_US": "Rentals / Leases",
+        "es": "Alquileres / Arrendamientos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61020900",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61020900",
+      "name": {
+        "en_US": "Franchises",
+        "es": "Franquicias"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61021000",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61021000",
+      "name": {
+        "en_US": "Events",
+        "es": "Eventos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61021100",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61021100",
+      "name": {
+        "en_US": "Insurance",
+        "es": "Seguros"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61021200",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61021200",
+      "name": {
+        "en_US": "Messaging Services",
+        "es": "Servicios de Mensajería"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61021300",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61021300",
+      "name": {
+        "en_US": "Freight and Cargo",
+        "es": "Flete y Carga"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61021400",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61021400",
+      "name": {
+        "en_US": "Fees and Subscriptions",
+        "es": "Cuotas y Suscripciones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61021500",
+      "parentXmlid": "account_group_6102",
+      "active": true,
+      "code": "61021500",
+      "name": {
+        "en_US": "Hotel Accommodations",
+        "es": "Alojamiento en Hoteles"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030101",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030101",
+      "name": {
+        "en_US": "Legal (Individual)",
+        "es": "Legales (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030102",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030102",
+      "name": {
+        "en_US": "Accounting and Auditing (Individual)",
+        "es": "Contabilidad y Auditoría (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030103",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030103",
+      "name": {
+        "en_US": "Technology (Individual)",
+        "es": "Tecnología (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030104",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030104",
+      "name": {
+        "en_US": "Plant Maintenance (Individual)",
+        "es": "Mantenimientos de Planta (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030105",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030105",
+      "name": {
+        "en_US": "Premises Maintenance (Personal)",
+        "es": "Mantenimientos de Local (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030106",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030106",
+      "name": {
+        "en_US": "Furniture and Equipment Maintenance (Personal)",
+        "es": "Mantenimientos Mobiliarios y Equipos (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030107",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030107",
+      "name": {
+        "en_US": "Counseling (Individual)",
+        "es": "Asesorías (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030108",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030108",
+      "name": {
+        "en_US": "Fumigation (Individal)",
+        "es": "Fumigaciones (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030109",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030109",
+      "name": {
+        "en_US": "Copies and Scans (Individual)",
+        "es": "Copias y Escaneos (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030110",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030110",
+      "name": {
+        "en_US": "Surveillance Services (Individual)",
+        "es": "Servicios de Vigilancia (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030111",
+      "parentXmlid": "account_group_610301",
+      "active": true,
+      "code": "61030111",
+      "name": {
+        "en_US": "Other Professional Services (Individual)",
+        "es": "Otros Servicios Profesionales (P. Física)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030201",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030201",
+      "name": {
+        "en_US": "Legal (Legal)",
+        "es": "Legales (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030202",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030202",
+      "name": {
+        "en_US": "Accounting and Auditing (Legal)",
+        "es": "Contabilidad y Auditoría (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030203",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030203",
+      "name": {
+        "en_US": "Technology (Legal)",
+        "es": "Tecnología (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030204",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030204",
+      "name": {
+        "en_US": "Plant Maintenance (Legal)",
+        "es": "Mantenimiento de Planta (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030205",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030205",
+      "name": {
+        "en_US": "Maintenance of Premises (Legal",
+        "es": "Mantenimiento del Local (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030206",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030206",
+      "name": {
+        "en_US": "Furniture and Equipment Maintenance (Legal)",
+        "es": "Mantenimiento Mobiliario y Equipos (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030207",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030207",
+      "name": {
+        "en_US": "Counseling (Legal)",
+        "es": "Asesorías (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030208",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030208",
+      "name": {
+        "en_US": "Fumigation (Legal)",
+        "es": "Fumigaciones (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030209",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030209",
+      "name": {
+        "en_US": "Copies and Scans (Legal)",
+        "es": "Copias y Escaneos (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030210",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030210",
+      "name": {
+        "en_US": "Surveillance Services (Legal)",
+        "es": "Servicios de Vigilancia (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030211",
+      "parentXmlid": "account_group_610302",
+      "active": true,
+      "code": "61030211",
+      "name": {
+        "en_US": "Other Professional Services (Legal)",
+        "es": "Otros Servicios Profesionales  (P. Jurídica)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030301",
+      "parentXmlid": "account_group_610303",
+      "active": true,
+      "code": "61030301",
+      "name": {
+        "en_US": "Foreign Service Fees - Related",
+        "es": "Honorarios por Servicios del Exterior - Relacionadas"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61030302",
+      "parentXmlid": "account_group_610303",
+      "active": true,
+      "code": "61030302",
+      "name": {
+        "en_US": "Foreign Services Fees - Third Parties",
+        "es": "Honorarios por Servicios del Exterior - Terceros"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61040100",
+      "parentXmlid": "account_group_6104",
+      "active": true,
+      "code": "61040100",
+      "name": {
+        "en_US": "Building Depreciation Expense",
+        "es": "Gastos por Depreciación de Edificios"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61040200",
+      "parentXmlid": "account_group_6104",
+      "active": true,
+      "code": "61040200",
+      "name": {
+        "en_US": "Transportation Equipment Depreciation Expense",
+        "es": "Gastos por Depreciación de Equipo de Transporte"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61040300",
+      "parentXmlid": "account_group_6104",
+      "active": true,
+      "code": "61040300",
+      "name": {
+        "en_US": "Depreciation and amortization expense",
+        "es": "Gastos por Depreciación de Mobiliario y Equipos"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61040400",
+      "parentXmlid": "account_group_6104",
+      "active": true,
+      "code": "61040400",
+      "name": {
+        "en_US": "Machinery Depreciation Expense",
+        "es": "Gastos por Depreciación de Maquinaria"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61040500",
+      "parentXmlid": "account_group_6104",
+      "active": true,
+      "code": "61040500",
+      "name": {
+        "en_US": "Tools Depreciation Expense",
+        "es": "Gastos por Depreciación de Herramientas"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61040600",
+      "parentXmlid": "account_group_6104",
+      "active": true,
+      "code": "61040600",
+      "name": {
+        "en_US": "Depreciation and amortization expense",
+        "es": "Gastos por Depreciación de Mobiliario y Equipos"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61050100",
+      "parentXmlid": "account_group_6105",
+      "active": true,
+      "code": "61050100",
+      "name": {
+        "en_US": "Building Repair Expenses",
+        "es": "Gastos por Reparación de Edificios"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61050200",
+      "parentXmlid": "account_group_6105",
+      "active": true,
+      "code": "61050200",
+      "name": {
+        "en_US": "Transportation Equipment Repair Expenses",
+        "es": "Gastos por Reparación de Equipo de Transporte"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61050300",
+      "parentXmlid": "account_group_6105",
+      "active": true,
+      "code": "61050300",
+      "name": {
+        "en_US": "Furniture and Equipment Repair Expenses",
+        "es": "Gastos por Reparación de Mobiliario y Equipos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61050400",
+      "parentXmlid": "account_group_6105",
+      "active": true,
+      "code": "61050400",
+      "name": {
+        "en_US": "Machinery Repair Expenses",
+        "es": "Gastos por Reparación de Maquinaria"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61050500",
+      "parentXmlid": "account_group_6105",
+      "active": true,
+      "code": "61050500",
+      "name": {
+        "en_US": "Tool Repair Expenses",
+        "es": "Gastos por Reparación de Herramientas"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61050600",
+      "parentXmlid": "account_group_6105",
+      "active": true,
+      "code": "61050600",
+      "name": {
+        "en_US": "Expenses for Repair of Facilities",
+        "es": "Gastos por Reparación de Instalaciones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060100",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060100",
+      "name": {
+        "en_US": "Public Relations",
+        "es": "Relaciones Públicas"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060200",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060200",
+      "name": {
+        "en_US": "Advertising",
+        "es": "Publicidad"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060300",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060300",
+      "name": {
+        "en_US": "Travel and Representation Expenses",
+        "es": "Gastos de Viajes y Representación"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060400",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060400",
+      "name": {
+        "en_US": "Donations",
+        "es": "Donaciones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060500",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060500",
+      "name": {
+        "en_US": "Donations to ProIndustria (Law 392-07)",
+        "es": "Donaciones a ProIndustria (Ley 392-07)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060600",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060600",
+      "name": {
+        "en_US": "Promotions",
+        "es": "Promociones"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61060700",
+      "parentXmlid": "account_group_6106",
+      "active": true,
+      "code": "61060700",
+      "name": {
+        "en_US": "Restaurant Expenses",
+        "es": "Gastos en Restaurantes"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070100",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070100",
+      "name": {
+        "en_US": "Financial Loan Expenses",
+        "es": "Gastos por préstamos financieros"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070200",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070200",
+      "name": {
+        "en_US": "Withholding for Checks or Wire Transfers (0.15%)",
+        "es": "Retención por Cheques o Transferencias Electrónicas (0.15%)"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070300",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070300",
+      "name": {
+        "en_US": "Bank Interest",
+        "es": "Intereses Bancarios"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070400",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070400",
+      "name": {
+        "en_US": "Banking Commissions",
+        "es": "Comisiones Bancarias"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070500",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070500",
+      "name": {
+        "en_US": "Credit Card Fees",
+        "es": "Comisiones de Tarjeta de Crédito"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070600",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070600",
+      "name": {
+        "en_US": "Bank Charges",
+        "es": "Cargos Bancarios"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070700",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070700",
+      "name": {
+        "en_US": "Bank Loan Insurance",
+        "es": "Seguro sobre Préstamos Bancarios"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070800",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070800",
+      "name": {
+        "en_US": "Foreign exchange losses",
+        "es": "Pérdidas por Diferencia Cambiaria"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61070900",
+      "parentXmlid": "account_group_6107",
+      "active": true,
+      "code": "61070900",
+      "name": {
+        "en_US": "Other Financial Expenses",
+        "es": "Otro Gastos Financieros"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080100",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080100",
+      "name": {
+        "en_US": "Cash Shortage Losses",
+        "es": "Pérdidas por Faltante en Caja"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080200",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080200",
+      "name": {
+        "en_US": "Losses on Sales of Fixed Assets",
+        "es": "Pérdidas por Ventas de Activos Fijos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080300",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080300",
+      "name": {
+        "en_US": "Losses on uncollectible accounts",
+        "es": "Pérdidas por Cuentas Incobrables"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080500",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080500",
+      "name": {
+        "en_US": "Asset Taxes",
+        "es": "Impuestos a los Activos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080600",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080600",
+      "name": {
+        "en_US": "Penalty Expenses/DGII Charges",
+        "es": "Gastos por Penalidades/Recargos de DGII"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080700",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080700",
+      "name": {
+        "en_US": "TSS Penalty Charges/Penalty Expenses",
+        "es": "Gastos por Penalidades/Recargos de TSS"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080800",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080800",
+      "name": {
+        "en_US": "Expenses without Vouchers",
+        "es": "Gastos sin Comprobantes"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61080900",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61080900",
+      "name": {
+        "en_US": "Non-Deductible Expenses",
+        "es": "Gastos No Deducibles"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_61081000",
+      "parentXmlid": "account_group_6108",
+      "active": true,
+      "code": "61081000",
+      "name": {
+        "en_US": "Cash Discount Loss",
+        "es": "Pérdida por descuento"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_71010100",
+      "parentXmlid": "account_group_7101",
+      "active": true,
+      "code": "71010100",
+      "name": {
+        "en_US": "Profit or Loss",
+        "es": "Ganancias o Pérdidas"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_71020100",
+      "parentXmlid": "account_group_71",
+      "active": true,
+      "code": "71020100",
+      "name": {
+        "en_US": "Tax Expenses",
+        "es": "Gastos por Impuestos"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    },
+    {
+      "xmlid": "l10n_do_71020200",
+      "parentXmlid": "account_group_71",
+      "active": true,
+      "code": "71020200",
+      "name": {
+        "en_US": "Income tax expense",
+        "es": "Gastos por ISR"
+      },
+      "accountType": "expense",
+      "reconcile": false
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_isr",
+      "name": {
+        "en_US": "ISR"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_ret",
+      "name": {
+        "en_US": "Withholdings",
+        "es": "Retenciones"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_other_tax",
+      "name": {
+        "en_US": "Other Taxes",
+        "es": "Otros Impuestos"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_isc",
+      "name": {
+        "en_US": "ISC"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_0",
+      "name": {
+        "en_US": "Exempt",
+        "es": "Exento"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_tip",
+      "name": {
+        "en_US": "Propina"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_18",
+      "name": {
+        "en_US": "ITBIS 18%",
+        "es": "ITBIS 18%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_16",
+      "name": {
+        "en_US": "ITBIS 16%",
+        "es": "ITBIS 16%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_tax_0",
+      "name": {
+        "en_US": "ITBIS 0%",
+        "es": "ITBIS 0%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_00015",
+      "name": {
+        "en_US": "ITBIS 0.0015%",
+        "es": "ITBIS 0.0015%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_isr_retencion_2",
+      "name": {
+        "en_US": "ISR -2%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_isr_retencion_10",
+      "name": {
+        "en_US": "ISR -10%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_isr_retencion_27",
+      "name": {
+        "en_US": "ISR -27%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_retencion_30",
+      "name": {
+        "en_US": "ITBIS -30%",
+        "es": "ITBIS -30%"
+      },
+      "countryCode": "DO"
+    },
+    {
+      "xmlid": "tax_group_itbis_retencion_100",
+      "name": {
+        "en_US": "ITBIS -100%",
+        "es": "ITBIS -100%"
+      },
+      "countryCode": "DO"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_do_domestic_fiscal_position",
+      "name": {
+        "en_US": "DO Domestic",
+        "es": "P. Física de Servicios"
+      },
+      "countryCode": "DO",
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_person_services_15",
+      "name": {
+        "en_US": "P. Physical Services (15%)",
+        "es": "P. Física de Servicios (15%)"
+      },
+      "countryCode": null,
+      "accountLinks": [
+        {
+          "sourceXmlid": "l10n_do_61021500",
+          "destinationXmlid": "l10n_do_61030111"
+        }
+      ]
+    },
+    {
+      "xmlid": "position_service_moral",
+      "name": {
+        "en_US": "P. Legal Services",
+        "es": "P. Jurídica de Servicios"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_security_moral",
+      "name": {
+        "en_US": "P. Legal Surveillance",
+        "es": "P. Jurídica de Vigilancia"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_exterior",
+      "name": {
+        "en_US": "Outside Services",
+        "es": "Servicios del Exterior"
+      },
+      "countryCode": null,
+      "accountLinks": [
+        {
+          "sourceXmlid": "l10n_do_21010200",
+          "destinationXmlid": "l10n_do_21010300"
+        }
+      ]
+    },
+    {
+      "xmlid": "position_exterior_royalties_technology",
+      "name": {
+        "en_US": "Foreign Royalties/Rights, Software Licenses, Online Ads, and Data Use/Storage",
+        "es": "Regalías/Derechos, Licencias de Software, Publicidad en Línea y Uso/Almacenamiento de Datos del Exterior"
+      },
+      "countryCode": null,
+      "accountLinks": [
+        {
+          "sourceXmlid": "l10n_do_21010200",
+          "destinationXmlid": "l10n_do_21010300"
+        }
+      ]
+    },
+    {
+      "xmlid": "position_gov",
+      "name": {
+        "en_US": "Governmental",
+        "es": "Gubernamental"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_nonprofit",
+      "name": {
+        "en_US": "Non-Profit Services",
+        "es": "No Lucrativa de Servicios"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_especial",
+      "name": {
+        "en_US": "Special Regimes",
+        "es": "Regímenes Especiales"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_restaurant",
+      "name": {
+        "en_US": "Restaurants",
+        "es": "Restaurantes"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    },
+    {
+      "xmlid": "position_restaurant_takeout",
+      "name": {
+        "en_US": "To Take Away",
+        "es": "Para Llevar"
+      },
+      "countryCode": null,
+      "accountLinks": []
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "tax_0_sale",
+      "sequence": 4,
+      "name": {
+        "en_US": "ITBIS Exempt"
+      },
+      "description": {
+        "en_US": "ITBIS Exempt Sales",
+        "es": "Exento ITBIS Ventas"
+      },
+      "invoiceLabel": {
+        "en_US": "ITBIS Exempt Sales"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_itbis_0",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_especial"],
+      "originalTaxXmlids": ["tax_18_sale"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["base.untaxed.sales.services"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["base.untaxed.sales.services"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_0_purch",
+      "sequence": 10,
+      "name": {
+        "en_US": "ITBIS Exempt"
+      },
+      "description": {
+        "en_US": "ITBIS Exempt Purchases",
+        "es": "Exento ITBIS Compras"
+      },
+      "invoiceLabel": {
+        "en_US": "ITBIS Exempt Purchases"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_0",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_sale",
+      "sequence": 1,
+      "name": {
+        "en_US": "18% ITBIS"
+      },
+      "description": {
+        "en_US": "18% ITBIS Sales",
+        "es": "18% ITBIS Ventas"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS Sales"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_do_domestic_fiscal_position", "position_restaurant_takeout"],
+      "originalTaxXmlids": ["tax_group_restaurant_sale"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["base.18%"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.18%"],
+          "accountXmlid": "l10n_do_21030102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["base.18%"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.18%"],
+          "accountXmlid": "l10n_do_21030102"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_tip_sale",
+      "sequence": 3,
+      "name": {
+        "en_US": "10% Propina"
+      },
+      "description": {
+        "en_US": "10% Propina Legal",
+        "es": "10% Propina Legal"
+      },
+      "invoiceLabel": {
+        "en_US": "10% Propina Legal"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_tip",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_especial"],
+      "originalTaxXmlids": ["tax_group_restaurant_sale"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030503"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030503"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_purch",
+      "sequence": 11,
+      "name": {
+        "en_US": "18% ITBIS"
+      },
+      "description": {
+        "en_US": "18% ITBIS Purchases",
+        "es": "18% ITBIS Compras"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS Purchases"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_do_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.purchase"],
+          "accountXmlid": "l10n_do_11080101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.purchase"],
+          "accountXmlid": "l10n_do_11080101"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_16_purch",
+      "sequence": 13,
+      "name": {
+        "en_US": "16% ITBIS"
+      },
+      "description": {
+        "en_US": "16% ITBIS Purchases",
+        "es": "16% ITBIS Compras"
+      },
+      "invoiceLabel": {
+        "en_US": "16% ITBIS Purchases"
+      },
+      "amount": "16.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_16",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.purchase"],
+          "accountXmlid": "l10n_do_11080101"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.purchase"],
+          "accountXmlid": "l10n_do_11080101"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_tip_purch",
+      "sequence": 19,
+      "name": {
+        "en_US": "10% Propina"
+      },
+      "description": {
+        "en_US": "10% Propina"
+      },
+      "invoiceLabel": {
+        "en_US": "10% Propina"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_tip",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61080900"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61080900"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_purch_serv",
+      "sequence": 20,
+      "name": {
+        "en_US": "18% ITBIS Serv."
+      },
+      "description": {
+        "en_US": "18% ITBIS Purchases - Services",
+        "es": "18% ITBIS Compras - Servicios"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS Purchases - Services"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_do_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.service"],
+          "accountXmlid": "l10n_do_11080102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.service"],
+          "accountXmlid": "l10n_do_11080102"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_importation",
+      "sequence": 20,
+      "name": {
+        "en_US": "18% ITBIS Imp."
+      },
+      "description": {
+        "en_US": "18% ITBIS - Imports",
+        "es": "18% ITBIS - Importaciones"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS - Imports"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.imports"],
+          "accountXmlid": "l10n_do_11080103"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.paid.imports"],
+          "accountXmlid": "l10n_do_11080103"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_of_10",
+      "sequence": 20,
+      "name": {
+        "en_US": "18% of 10%"
+      },
+      "description": {
+        "en_US": "18% ITBIS on 10% of the Total Amount",
+        "es": "18% ITBIS sobre el 10% del Monto Total"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS on 10% of the Total Amount"
+      },
+      "amount": "1.8",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030102"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_0015_bank",
+      "sequence": 30,
+      "name": {
+        "en_US": "0.15% Trans."
+      },
+      "description": {
+        "en_US": "0.15% Bank Transfer",
+        "es": "0.15% Transferencia Bancaria"
+      },
+      "invoiceLabel": {
+        "en_US": "0.15% Bank Transfer"
+      },
+      "amount": "0.0015",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_other_tax",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61070200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61070200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_10_telco",
+      "sequence": 30,
+      "name": {
+        "en_US": "10% ISC"
+      },
+      "description": {
+        "en_US": "10% ISC Telecommunications",
+        "es": "10% ISC Telecomunicaciones"
+      },
+      "invoiceLabel": {
+        "en_US": "10% ISC Telecommunications"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isc",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61020200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61020200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_2_telco",
+      "sequence": 30,
+      "name": {
+        "en_US": "2% CDT"
+      },
+      "description": {
+        "en_US": "2% CDT Telecommunications",
+        "es": "2% CDT Telecomunicaciones"
+      },
+      "invoiceLabel": {
+        "en_US": "2% CDT Telecommunications"
+      },
+      "amount": "2.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_other_tax",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61020200"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_61020200"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_group_telco",
+      "sequence": 30,
+      "name": {
+        "en_US": "Telecom"
+      },
+      "description": {
+        "en_US": "Telecommunications Taxes",
+        "es": "Impuestos a las Telecomunicaciones"
+      },
+      "invoiceLabel": {
+        "en_US": "Telecommunications Taxes"
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_other_tax",
+      "childrenTaxXmlids": ["tax_18_purch", "tax_10_telco", "tax_2_telco"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "ret_100_tax_security",
+      "sequence": 40,
+      "name": {
+        "en_US": "-100% ITBIS (N07-09)"
+      },
+      "description": {
+        "en_US": "Withholding 100% ITBIS Security Services (N07-09)",
+        "es": "Retención 100% ITBIS Servicios de Seguridad (N07-09)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 100% ITBIS Security Services (N07-09)"
+      },
+      "amount": "-18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_security_moral"],
+      "originalTaxXmlids": ["tax_18_purch"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_100_tax_nonprofit",
+      "sequence": 41,
+      "name": {
+        "en_US": "-100% ITBIS (N01-11)"
+      },
+      "description": {
+        "en_US": "Withholding 100% ITBIS Non-profit Services (N01-11)",
+        "es": "Retención 100% ITBIS Servicios No Lucrativas (N01-11)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 100% ITBIS Non-profit Services (N01-11)"
+      },
+      "amount": "-18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_nonprofit"],
+      "originalTaxXmlids": ["tax_18_purch"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030203"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030203"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_100_tax_person",
+      "sequence": 42,
+      "name": {
+        "en_US": "-100% ITBIS (R293-11)"
+      },
+      "description": {
+        "en_US": "Withholding 100% ITBIS Services to Individuals (R293-11)",
+        "es": "Retención 100% ITBIS Servicios a Físicas (R293-11)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 100% ITBIS Services to Individuals (R293-11)"
+      },
+      "amount": "-18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030202"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030202"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_30_tax_moral",
+      "sequence": 43,
+      "name": {
+        "en_US": "-30% ITBIS Leg. (N02-05)"
+      },
+      "description": {
+        "en_US": "Withholding 30% ITBIS Services to Legal Entities (N02-05)",
+        "es": "Retención 30% ITBIS Servicios a Jurídicas (N02-05)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 30% ITBIS Services to Legal Entities (N02-05)"
+      },
+      "amount": "-5.4",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030201"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030201"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_30_tax_freelance",
+      "sequence": 43,
+      "name": {
+        "en_US": "-30% ITBIS Prof. (N02-05)"
+      },
+      "description": {
+        "en_US": "Withholding 30% ITBIS Professional Services (N02-05)",
+        "es": "Retención 30% ITBIS Servicios Profesionales (N02-05)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 30% ITBIS Professional Services (N02-05)"
+      },
+      "amount": "-5.4",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": false,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_100_tax_nonformal",
+      "sequence": 44,
+      "name": {
+        "en_US": "-100% ITBIS (N05-19)"
+      },
+      "description": {
+        "en_US": "Withholding 100% ITBIS to Unregistered Suppliers (N05-19)",
+        "es": "Retención 100% ITBIS a Proveedores no Registrados (N05-19)"
+      },
+      "invoiceLabel": {
+        "en_US": "-100% ITBIS (N05-19)"
+      },
+      "amount": "-18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030205"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.39"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["A.50"],
+          "accountXmlid": "l10n_do_21030205"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_15_income_person",
+      "sequence": 40,
+      "name": {
+        "en_US": "-15% ISR Fee"
+      },
+      "description": {
+        "en_US": "Withholding 15% Income Tax Fees to Individuals",
+        "es": "Retención 15% ISR Honorarios a Físicas"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 15% Income Tax Fees to Individuals"
+      },
+      "amount": "-15.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": "2",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030301"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030301"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_15_income_rent",
+      "sequence": 50,
+      "name": {
+        "en_US": "-15% ISR Rent."
+      },
+      "description": {
+        "en_US": "Withholding 15% Income Tax Rentals to Individuals",
+        "es": "Retención 15% ISR Alquileres a Físicas"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 15% Income Tax Rentals to Individuals"
+      },
+      "amount": "-15.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": "1",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030302"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_10_income_dividend",
+      "sequence": 51,
+      "name": {
+        "en_US": "-10% ISR (L253-12)"
+      },
+      "description": {
+        "en_US": "Withholding 10% Income Tax on Dividends (L253-12)",
+        "es": "Retención 10% ISR por Dividendos (L253-12)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 10% Income Tax on Dividends (L253-12)"
+      },
+      "amount": "-10.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": "3",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030303"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030303"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_3_income_person",
+      "sequence": 52,
+      "name": {
+        "en_US": "-3% ISR (N07-07)"
+      },
+      "description": {
+        "en_US": "Withholding 3% Income Tax under General Rule 07-2007 (L30-26)",
+        "es": "Retención 3% ISR conforme a la Norma 07-2007 (L30-26)"
+      },
+      "invoiceLabel": {
+        "en_US": "-3% ISR (N07-07)"
+      },
+      "amount": "-3.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": "2",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030308"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030308"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_2_income_transfer",
+      "sequence": 53,
+      "name": {
+        "en_US": "-2% ISR Transfer"
+      },
+      "description": {
+        "en_US": "Withholding 2% Income Tax on Transfers of Securities and Properties",
+        "es": "Retención 2% ISR por Transferencias de Títulos y Propiedades"
+      },
+      "invoiceLabel": {
+        "en_US": "-2% ISR Transfer"
+      },
+      "amount": "-2.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": "2",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030306"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030306"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_3_income_article_70",
+      "sequence": 54,
+      "name": {
+        "en_US": "-3% ISR (Art. 70)"
+      },
+      "description": {
+        "en_US": "Withholding 3% Income Tax on Other Income (Decree 139-98, Art. 70 a and b; L30-26)",
+        "es": "Retención 3% ISR por Otras Rentas (Decreto 139-98, Art. 70 literales a y b; L30-26)"
+      },
+      "invoiceLabel": {
+        "en_US": "-3% ISR (Art. 70)"
+      },
+      "amount": "-3.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": "4",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030309"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030309"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_27_income_remittance",
+      "sequence": 49,
+      "name": {
+        "en_US": "-27% ISR (L253-12)"
+      },
+      "description": {
+        "en_US": "Withholding 27% Income Tax on Remittances Abroad (L253-12)",
+        "es": "Retención 27% ISR por Remesas al Exterior (L253-12)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding 27% Income Tax on Remittances Abroad (L253-12)"
+      },
+      "amount": "-27.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_exterior"],
+      "originalTaxXmlids": ["tax_18_purch", "tax_18_purch_serv"],
+      "isrType": "3",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030307"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030307"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_15_income_foreign_royalties_technology",
+      "sequence": 49,
+      "name": {
+        "en_US": "-15% ISR (L30-26)"
+      },
+      "description": {
+        "en_US": "Withholding 15% Income Tax on Foreign Royalties or Rights, Software Licenses, Online Advertising, and Data Use or Storage (L30-26)",
+        "es": "Retención 15% ISR por Regalías o Derechos, Licencias de Software, Publicidad en Línea y Uso o Almacenamiento de Datos en el Exterior (L30-26)"
+      },
+      "invoiceLabel": {
+        "en_US": "-15% ISR (L30-26)"
+      },
+      "amount": "-15.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_exterior_royalties_technology"],
+      "originalTaxXmlids": ["tax_18_purch", "tax_18_purch_serv"],
+      "isrType": "3",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030310"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.isr.purchase"],
+          "accountXmlid": "l10n_do_21030310"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_5_income_gov",
+      "sequence": 50,
+      "name": {
+        "en_US": "-5% ISR Gov."
+      },
+      "description": {
+        "en_US": "-5% ISR Gov.",
+        "es": "Retención 5% ISR Gubernamentales"
+      },
+      "invoiceLabel": {
+        "en_US": "-5% ISR Gov."
+      },
+      "amount": "-5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": ["position_gov"],
+      "originalTaxXmlids": ["tax_18_sale"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_11080302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_11080302"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_group_nonformal_100",
+      "sequence": 60,
+      "name": {
+        "en_US": "100%"
+      },
+      "description": {
+        "en_US": "Withholding from Unregistered Suppliers of Goods (100%)",
+        "es": "Retención a Proveedores no Registrados de Bienes (100%)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding from Unregistered Suppliers of Goods (100%)"
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": ["tax_18_purch", "ret_100_tax_nonformal"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_group_person_construction_3",
+      "sequence": 61,
+      "name": {
+        "en_US": "3% Mat."
+      },
+      "description": {
+        "en_US": "Withholding to Individuals for Services with Materials (3%)",
+        "es": "Retención a Físicas por Servicios con Materiales (3%)"
+      },
+      "invoiceLabel": {
+        "en_US": "3% Mat."
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": ["tax_18_purch", "ret_100_tax_person", "ret_3_income_person"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_group_person_services_15",
+      "sequence": 58,
+      "name": {
+        "en_US": "15% Serv."
+      },
+      "description": {
+        "en_US": "Withholding to Individuals for Person Services",
+        "es": "Retención a Físicas por Honorarios por Servicios (15%)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding to Individuals for Person Services"
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": ["tax_18_purch", "ret_100_tax_person", "ret_15_income_person"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_person_services_15"],
+      "originalTaxXmlids": ["tax_18_purch", "tax_18_purch_serv"],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_group_moral_services",
+      "sequence": 58,
+      "name": {
+        "en_US": "30% Serv. Leg."
+      },
+      "description": {
+        "en_US": "Withholding to Legal Entities for Professional Services (30%)\"",
+        "es": "Retención a Jurídicas por Servicios Profesionales (30%)"
+      },
+      "invoiceLabel": {
+        "en_US": "Withholding to Legal Entities for Professional Services (30%)"
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": ["tax_18_purch", "ret_30_tax_moral"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_service_moral"],
+      "originalTaxXmlids": ["tax_18_purch"],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_group_restaurant_sale",
+      "sequence": 64,
+      "name": {
+        "en_US": "Restaurant"
+      },
+      "description": {
+        "en_US": "Restaurant Sales",
+        "es": "Ventas del Restaurante"
+      },
+      "invoiceLabel": {
+        "en_US": "Restaurant Sales"
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": ["tax_18_sale", "tax_tip_sale"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_do_domestic_fiscal_position", "position_restaurant"],
+      "originalTaxXmlids": ["tax_18_sale"],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_group_restaurant_purch",
+      "sequence": 65,
+      "name": {
+        "en_US": "Restaurant"
+      },
+      "description": {
+        "en_US": "Restaurant Purchases",
+        "es": "Compras a Restaurantes"
+      },
+      "invoiceLabel": {
+        "en_US": "Restaurant Purchases"
+      },
+      "amount": "18.0",
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": ["tax_18_purch", "tax_tip_purch"],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["position_restaurant"],
+      "originalTaxXmlids": ["tax_18_purch"],
+      "isrType": null,
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_18_10_total_mount",
+      "sequence": null,
+      "name": {
+        "en_US": "18% of 10%"
+      },
+      "description": {
+        "en_US": "18% ITBIS on 10% of the Total Amount",
+        "es": "18% ITBIS sobre el 10% del Monto Total"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS on 10% of the Total Amount"
+      },
+      "amount": "1.8",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_11080102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_11080102"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_property_cost",
+      "sequence": null,
+      "name": {
+        "en_US": "18% Cost Good"
+      },
+      "description": {
+        "en_US": "18% ITBIS carried at Cost Goods",
+        "es": "18% ITBIS llevado al Costo Bienes"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS carried at Cost Goods"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.cost.purchase"],
+          "accountXmlid": "l10n_do_51010500"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.cost.purchase"],
+          "accountXmlid": "l10n_do_51010500"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_18_serv_cost",
+      "sequence": null,
+      "name": {
+        "en_US": "18% Cost Serv."
+      },
+      "description": {
+        "en_US": "18% ITBIS carried at Cost Services",
+        "es": "18% ITBIS llevado al Costo Servicios"
+      },
+      "invoiceLabel": {
+        "en_US": "18% ITBIS carried at Cost Services"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_itbis_18",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.cost.purchase"],
+          "accountXmlid": "l10n_do_51010500"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.cost.purchase"],
+          "accountXmlid": "l10n_do_51010500"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_16_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "16% ITBIS"
+      },
+      "description": {
+        "en_US": "16% ITBIS Sales",
+        "es": "16% ITBIS Ventas"
+      },
+      "invoiceLabel": {
+        "en_US": "16% ITBIS Sales"
+      },
+      "amount": "16",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_itbis_16",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_do_domestic_fiscal_position", "position_restaurant_takeout"],
+      "originalTaxXmlids": ["tax_group_restaurant_sale"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["base.16%"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["tax.16%"],
+          "accountXmlid": "l10n_do_21030102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["base.16%"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["tax.16%"],
+          "accountXmlid": "l10n_do_21030102"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_0_sale_itbis",
+      "sequence": null,
+      "name": {
+        "en_US": "0% ITBIS"
+      },
+      "description": {
+        "en_US": "0% ITBIS Sales",
+        "es": "0% ITBIS Ventas"
+      },
+      "invoiceLabel": {
+        "en_US": "0% ITBIS Sales"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_itbis_tax_0",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_do_domestic_fiscal_position", "position_restaurant_takeout"],
+      "originalTaxXmlids": ["tax_group_restaurant_sale"],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030102"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030102"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_100_tax_person_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "-100% ITBIS (R293-11)"
+      },
+      "description": {
+        "en_US": "-100% ITBIS (R293-11)",
+        "es": "Retención 100% ITBIS Servicios a Físicas (R293-11)"
+      },
+      "invoiceLabel": {
+        "en_US": "-100% ITBIS (R293-11)"
+      },
+      "amount": "-18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030202"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030202"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_30_tax_moral_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "-30% ITBIS Leg. (N02-05)"
+      },
+      "description": {
+        "en_US": "-30% ITBIS Leg. (N02-05)",
+        "es": "Retención 30% ITBIS Servicios a Jurídicas (N02-05)"
+      },
+      "invoiceLabel": {
+        "en_US": "-30% ITBIS Leg. (N02-05)"
+      },
+      "amount": "-5.4",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_30_tax_freelance_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "-30% ITBIS Prof. (N02-05)"
+      },
+      "description": {
+        "en_US": "-30% ITBIS Prof. (N02-05)",
+        "es": "Retención 30% ITBIS Servicios Profesionales (N02-05)"
+      },
+      "invoiceLabel": {
+        "en_US": "-30% ITBIS Prof. (N02-05)"
+      },
+      "amount": "-5.4",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030201"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_75_tax_nonformal_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "-75% ITBIS (N08-10)"
+      },
+      "description": {
+        "en_US": "-75% ITBIS (N08-10)",
+        "es": "Retención 75% ITBIS Bienes a Informales (N08-10)"
+      },
+      "invoiceLabel": {
+        "en_US": "-75% ITBIS (N08-10)"
+      },
+      "amount": "-13.5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_ret",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030205"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030205"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_10_income_person_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "-10% ISR Fee"
+      },
+      "description": {
+        "en_US": "-10% ISR Fee",
+        "es": "Retención 10% ISR Honorarios a Físicas"
+      },
+      "invoiceLabel": {
+        "en_US": "-10% ISR Fee"
+      },
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030301"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030301"
+        }
+      ]
+    },
+    {
+      "xmlid": "ret_10_income_rent_sale",
+      "sequence": null,
+      "name": {
+        "en_US": "-10% ISR Rent."
+      },
+      "description": {
+        "en_US": "-10% ISR Rent.",
+        "es": "Retención 10% ISR Alquileres a Físicas"
+      },
+      "invoiceLabel": {
+        "en_US": "-10% ISR Rent."
+      },
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_isr",
+      "childrenTaxXmlids": [],
+      "active": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "isrType": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030302"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_do_21030302"
+        }
+      ]
+    }
+  ]
+}

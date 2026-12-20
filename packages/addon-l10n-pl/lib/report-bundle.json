@@ -1,0 +1,1439 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report",
+    "pl_PL": "Raporty Podatkowe"
+  },
+  "countryRef": "base.pl",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "searchBar": false,
+  "loadMoreLimit": 500,
+  "defaultOpeningDateFilter": "previous_return_period",
+  "filterDateRange": true,
+  "filterUnfoldAll": false,
+  "filterGrowthComparison": true,
+  "filterPeriodComparison": true,
+  "filterJournals": false,
+  "filterPartner": false,
+  "filterShowDraft": true,
+  "filterUnreconciled": false,
+  "filterMultiCompany": "tax_units",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "pl_PL": "Saldo"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_razem_c",
+      "code": null,
+      "name": {
+        "en_US": "Base - Total C",
+        "pl_PL": "Podstawa - Razem C"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "PLTAXC_01_10.balance + PLTAXC_02_11.balance + PLTAXC_03_13.balance + PLTAXC_04_15.balance + PLTAXC_05_17.balance + PLTAXC_06_19.balance + PLTAXC_07_21.balance + PLTAXC_08_22.balance + PLTAXC_09_23.balance + PLTAXC_10_25.balance + PLTAXC_11_27.balance + PLTAXC_12_31.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_kraj_zwolnione",
+      "code": "PLTAXC_01_10",
+      "name": {
+        "en_US": "Base - Supply of goods/services, domestic, exempt",
+        "pl_PL": "Podstawa - Dostawa towarów/usług, kraj, zwolnione"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_kraj_zwolnione_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_poza_kraj",
+      "code": "PLTAXC_02_11",
+      "name": {
+        "en_US": "Base - Supply of goods/services, out of the country",
+        "pl_PL": "Podstawa - Dostawa towarów/usług, poza kraj"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "PLTAXC_02_11.sale + PLTAXC_02_11.purchase",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_poza_kraj_tag",
+          "label": "sale",
+          "engine": "tax_tags",
+          "formula": "-K_11",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_11"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_poza_kraj_tag_rc",
+          "label": "purchase",
+          "engine": "tax_tags",
+          "formula": "K_11rc",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_11rc"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_uslugi_art_100_1_4",
+      "code": "PLTAXC_02a_12",
+      "name": {
+        "en_US": "Base - Services included in art. 100.1.4",
+        "pl_PL": "Podstawa - W tym usługi art 100.1.4"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_poza_kraj",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_uslugi_art_100_1_4_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_12",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_12"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_triangular_buyer_2nd_payer",
+      "code": "PLTAXC_02a_12_Triangular",
+      "name": {
+        "en_US": "Triangular transaction 2. VAT payer",
+        "pl_PL": "Transakcja trójstronna 2. płatnik VAT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_poza_kraj",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_triangular_buyer_2nd_payer_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Triangular Purchase",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Triangular Purchase"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_uslugi_kraj_0",
+      "code": "PLTAXC_03_13",
+      "name": {
+        "en_US": "Base - Supply of goods/services, domestic, 0%",
+        "pl_PL": "Podstawa - Dostawa towarów/usług, kraj, 0%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_uslugi_kraj_0_tag",
+          "label": "tag",
+          "engine": "tax_tags",
+          "formula": "-K_13",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_13"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_uslugi_kraj_0_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "PLTAXC_03_13.tag + PLTAXC_03_14.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["PLTAXC_03_13", "PLTAXC_03_14"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_towary_art_129",
+      "code": "PLTAXC_03_14",
+      "name": {
+        "en_US": "Base - Goods under art. 129",
+        "pl_PL": "Podstawa - W tym towary art 129"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_uslugi_kraj_0",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_towary_art_129_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_14",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_14"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_kraj_5",
+      "code": "PLTAXC_04_15",
+      "name": {
+        "en_US": "Base - Supply of goods/services, domestic, 5%",
+        "pl_PL": "Podstawa - Dostawa towarów/usług, kraj, 5%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_kraj_5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_15",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_15"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_kraj_8",
+      "code": "PLTAXC_05_17",
+      "name": {
+        "en_US": "Base - Supply of goods/services, domestic, 8%",
+        "pl_PL": "Podstawa - Dostawa towarów/usług, kraj, 8%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_kraj_8_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_17",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_17"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_kraj_23",
+      "code": "PLTAXC_06_19",
+      "name": {
+        "en_US": "Base - Supply of goods/services, domestic, 23%",
+        "pl_PL": "Podstawa - Dostawa towarów/usług, kraj, 23%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_kraj_23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_19",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_19"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_dostawa_towarow",
+      "code": "PLTAXC_07_21",
+      "name": {
+        "en_US": "Base - Intra-Community supply of goods",
+        "pl_PL": "Podstawa - Wew-wspól dostawa towarów"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_dostawa_towarow_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_21",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_21"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_intracom_procedure_i_42",
+      "code": "PLTAXC_07_21_I42",
+      "name": {
+        "en_US": "- under customs procedure 42",
+        "pl_PL": "- w ramach procedury celnej 42"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_dostawa_towarow",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_intracom_procedure_i_42_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-I_42",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I_42"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_intracom_procedure_i_63",
+      "code": "PLTAXC_07_21_I63",
+      "name": {
+        "en_US": "- under customs procedure 63",
+        "pl_PL": "- w ramach procedury celnej 63"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_dostawa_towarow",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_intracom_procedure_i_63_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-I_63",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I_63"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_eksport_towarow",
+      "code": "PLTAXC_08_22",
+      "name": {
+        "en_US": "Base - Export of goods",
+        "pl_PL": "Podstawa - Eksport towarów"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_eksport_towarow_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_22",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_22"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_nabycie_towarow",
+      "code": "PLTAXC_09_23",
+      "name": {
+        "en_US": "Base - Intra-Community acquisition of goods",
+        "pl_PL": "Podstawa - Wewn-wspól. nabycie towarów"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_nabycie_towarow_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_23",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_23"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_triangular_2nd_payer",
+      "code": "PLTAXC_09_23_Triangular",
+      "name": {
+        "en_US": "Triangular transaction 2. VAT payer",
+        "pl_PL": "Transakcja trójstronna 2. płatnik VAT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_nabycie_towarow",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_triangular_2nd_payer_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Triangular Sale",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Triangular Sale"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_art_33a",
+      "code": "PLTAXC_10_25",
+      "name": {
+        "en_US": "Base - Import of goods under art. 33a",
+        "pl_PL": "Podstawa - Import towarów art. 33a"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_art_33a_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_25",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_25"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_import_uslug",
+      "code": "PLTAXC_11_27",
+      "name": {
+        "en_US": "Base - Importation of services",
+        "pl_PL": "Podstawa - Import usług"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_import_uslug_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_27",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_27"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_art_28b",
+      "code": "PLTAXC_11a_29",
+      "name": {
+        "en_US": "Base - Acquisition under art. 28b",
+        "pl_PL": "Podstawa - W tym nabycie wg art 28b"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_import_uslug",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_art_28b_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_29",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_29"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatnik_nabywca",
+      "code": "PLTAXC_12_31",
+      "name": {
+        "en_US": "Base - Supply of goods, taxable person acquiring",
+        "pl_PL": "Podstawa - Dostawa towarów, podatnik nabywca"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_c",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "PLTAXC_12_31.sale + PLTAXC_12_31.purchase",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatnik_nabywca_tag",
+          "label": "sale",
+          "engine": "tax_tags",
+          "formula": "-K_31",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_31"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_podatnik_nabywca_tag_rc",
+          "label": "purchase",
+          "engine": "tax_tags",
+          "formula": "K_31rc",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_31rc"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_razem_d",
+      "code": null,
+      "name": {
+        "en_US": "Base - Total D",
+        "pl_PL": "Podstawa - Razem D"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "PLTAXD_02_40.balance + PLTAXD_02_42.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_uslug_s_trwale",
+      "code": "PLTAXD_02_40",
+      "name": {
+        "en_US": "Basis - Acquisition of goods and services, fixed assets",
+        "pl_PL": "Podstawa - Nabycie towarów i usług ś.trwałe"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_d",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_uslug_s_trwale_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_40",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_40"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_uslug_pozostalych",
+      "code": "PLTAXD_02_42",
+      "name": {
+        "en_US": "Base - Purchase of other goods and services",
+        "pl_PL": "Podstawa - Nabycie towarów i usług pozostałych"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_razem_d",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_uslug_pozostalych_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_42",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_42"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_do_przeniesienia",
+      "code": "PLTAX",
+      "name": {
+        "en_US": "Tax - To be carried over",
+        "pl_PL": "Podatek - Do przeniesienia"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_do_przeniesienia_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "PLTAXD.balance + PLTAX_49.balance + PLTAX_50.balance - PLTAXC.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["PLTAXD", "PLTAX_49", "PLTAX_50", "PLTAXC"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_do_przeniesienia_carryover",
+          "label": "_carryover_balance",
+          "engine": "aggregation",
+          "formula": "PLTAX.balance",
+          "subformula": "if_above(EUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": "PLTAXC_39._applied_carryover_balance",
+          "references": {
+            "tags": [],
+            "lineCodes": ["PLTAX"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_razem_c",
+      "code": "PLTAXC",
+      "name": {
+        "en_US": "Tax - Total C",
+        "pl_PL": "Podatek - Razem C"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_do_przeniesienia",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "PLTAXC_04_16.balance + PLTAXC_05_18.balance + PLTAXC_06_20.balance + PLTAXC_09_24.formula + PLTAXC_10_26.balance + PLTAXC_11_28.balance + PLTAXC_12_32.balance + PLTAXC_12_33.balance + PLTAXC_01_34.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_kraj_5",
+      "code": "PLTAXC_04_16",
+      "name": {
+        "en_US": "Tax - Supply of goods/services, domestic, 5%",
+        "pl_PL": "Podatek - Dostawa towarów/usług, kraj, 5%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_kraj_5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_16",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_16"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_kraj_8",
+      "code": "PLTAXC_05_18",
+      "name": {
+        "en_US": "Tax - Supply of goods/services, domestic, 8%",
+        "pl_PL": "Podatek - Dostawa towarów/usług, kraj, 8%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_kraj_8_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_kraj_23",
+      "code": "PLTAXC_06_20",
+      "name": {
+        "en_US": "Tax - Supply of goods/services, domestic, 23%",
+        "pl_PL": "Podatek - Dostawa towarów/usług, kraj, 23%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_kraj_23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_20",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_20"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_nabycie_towarow",
+      "code": "PLTAXC_09_24",
+      "name": {
+        "en_US": "Tax - Intra-Community acquisition of goods",
+        "pl_PL": "Podatek - Wewn. wspól. nabycie towarów"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 310,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_nabycie_towarow_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_24",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_24"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_podatek_nabycie_towarow_formula",
+          "label": "formula",
+          "engine": "aggregation",
+          "formula": "PLTAXC_09_24.balance + PLTAXC_10_35.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["PLTAXC_09_24", "PLTAXC_10_35"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_transp_termin",
+      "code": "PLTAXC_10_35",
+      "name": {
+        "en_US": "Tax - Inter-Community acquisition of means of transport",
+        "pl_PL": "Podatek - Wewn. wspól. nabycie środk. transp. termin"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_nabycie_towarow",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_transp_termin_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_35",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_35"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_art_33a",
+      "code": "PLTAXC_10_26",
+      "name": {
+        "en_US": "Tax - Importation of goods under art. 33a",
+        "pl_PL": "Podatek - Import towarów art. 33a"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 330,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_art_33a_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_26",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_26"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_import_uslug",
+      "code": "PLTAXC_11_28",
+      "name": {
+        "en_US": "Tax - Importation of services",
+        "pl_PL": "Podatek - Import usług"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_import_uslug_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_28",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_28"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_art_28b",
+      "code": "PLTAXC_11a_30",
+      "name": {
+        "en_US": "Tax - Acquisition under art. 28b",
+        "pl_PL": "Podatek - W tym nabycie wg art 28b"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_import_uslug",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_art_28b_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_30",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_30"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_podatnik_nabywca",
+      "code": "PLTAXC_12_32",
+      "name": {
+        "en_US": "Tax - Supply of goods, taxable person acquiring",
+        "pl_PL": "Podatek - Dostawa towarów, podatnik nabywca"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 360,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_podatnik_nabywca_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-K_32",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_32"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_art_14_5",
+      "code": "PLTAXC_12_33",
+      "name": {
+        "en_US": "Tax - From physical inventory under art. 14.5",
+        "pl_PL": "Podatek - Ze spisu z natury art 14.5"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 370,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_art_14_5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_33",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_33"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_kasy_rejestrujace",
+      "code": "PLTAXC_01_34",
+      "name": {
+        "en_US": "Tax - Expenditure on cash registers",
+        "pl_PL": "Podatek - Wydatek na kasy rejestrujące"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_kasy_rejestrujace_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_34",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_34"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_wewnątrzwspólnotowe_103_5a",
+      "code": "PLTAXC_01_36",
+      "name": {
+        "en_US": "Tax - Intra-Community acquisition of goods under art. 103 sec. 5a",
+        "pl_PL": "Podatek - Wewn. wspól. nabycie towarów art. 103 ust. 5a"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_c",
+      "sequence": 390,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_wewnątrzwspólnotowe_103_5a_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_36",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_36"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_razem_d",
+      "code": "PLTAXD",
+      "name": {
+        "en_US": "Tax - Total D",
+        "pl_PL": "Podatek - Razem D"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_do_przeniesienia",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "PLTAXC_39.balance + PLTAXD_02_41.balance + PLTAXD_02_43.balance + PLTAXD_02_44.balance + PLTAXD_02_45.balance + PLTAXD_02_46.balance + PLTAXD_02_47.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_deklaracji",
+      "code": "PLTAXC_39",
+      "name": {
+        "en_US": "Tax - Surplus from previous declaration",
+        "pl_PL": "Podatek - Nadwyżka z poprzedniej deklaracji"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 410,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_deklaracji_applied_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_podatek_deklaracji_tag",
+          "label": "tag",
+          "engine": "tax_tags",
+          "formula": "K_39",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_39"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_podatek_deklaracji_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "PLTAXC_39.tag + PLTAXC_39._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["PLTAXC_39"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_s_trwale",
+      "code": "PLTAXD_02_41",
+      "name": {
+        "en_US": "Tax - Acquisition of goods and services, fixed assets",
+        "pl_PL": "Podatek - Nabycie towarów i usług ś.trwałe"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 420,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_s_trwale_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_41",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_41"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_uslug_pozostalych",
+      "code": "PLTAXD_02_43",
+      "name": {
+        "en_US": "Tax - Purchase of other goods and services",
+        "pl_PL": "Podatek - Nabycie towarów i usług pozostałych"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 430,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_uslug_pozostalych_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_43",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_43"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_s_trwalych",
+      "code": "PLTAXD_02_44",
+      "name": {
+        "en_US": "Tax - Adjustment of input tax on acquisition of fixed assets",
+        "pl_PL": "Podatek - Korekta naliczonego od nabycia ś.trwałych"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 440,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_s_trwalych_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_44",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_44"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_pozostalych_nabyc",
+      "code": "PLTAXD_02_45",
+      "name": {
+        "en_US": "Tax - Adjustment of input tax on other acquisitions",
+        "pl_PL": "Podatek - Korekta naliczonego od pozostałych nabyć"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 450,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_pozostalych_nabyc_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_45",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_45"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_korekta_art89b1",
+      "code": "PLTAXD_02_46",
+      "name": {
+        "en_US": "Tax - Input tax adjustments under art. 89b sec 1",
+        "pl_PL": "Podatek - Korekty podatku naliczonego art. 89b ust. 1"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_korekta_art89b1_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_46",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_46"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_korekta_art89b4",
+      "code": "PLTAXD_02_47",
+      "name": {
+        "en_US": "Tax - Input tax adjustments under art. 89b sec 4",
+        "pl_PL": "Podatek - Korekty podatku naliczonego art. 89b ust. 4"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_podatek_razem_d",
+      "sequence": 470,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_korekta_art89b4_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "K_47",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["K_47"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_podatek_okresie",
+      "code": "PLTAX_49",
+      "name": {
+        "en_US": "Tax - Expenditure on cash registers to be reimbursed in the period",
+        "pl_PL": "Podatek - Wydatek na kasy do zwrotu w tym okresie"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_do_przeniesienia",
+      "sequence": 480,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_podatek_okresie_tag",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_zaniechaniem_poboru",
+      "code": "PLTAX_50",
+      "name": {
+        "en_US": "Tax - Subject to non-collection",
+        "pl_PL": "Podatek - Objęty zaniechaniem poboru"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_do_przeniesienia",
+      "sequence": 490,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_zaniechaniem_poboru_tag",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

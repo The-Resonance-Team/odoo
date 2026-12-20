@@ -1,0 +1,694 @@
+{
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "nl": "Belastingrapport",
+      "de": "Steuerbericht"
+    },
+    "rootReportXmlid": "account.generic_tax_report",
+    "countryCode": "NL",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "integerRounding": "DOWN",
+    "sequence": 0,
+    "columns": [
+      {
+        "xmlid": "tax_report_base",
+        "name": {
+          "en_US": "Base",
+          "nl": "Grondslag",
+          "de": "Bemessungsgrundlage"
+        },
+        "expressionLabel": "base",
+        "sequence": 10
+      },
+      {
+        "xmlid": "tax_report_tax",
+        "name": {
+          "en_US": "Tax",
+          "nl": "Omzetbelasting",
+          "de": "Umsatzsteuer"
+        },
+        "expressionLabel": "tax",
+        "sequence": 20
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_rub_1",
+        "code": "NL_VAT_1",
+        "name": {
+          "en_US": "Section 1: Domestic performance",
+          "nl": "Rubriek 1: Prestaties binnenland",
+          "de": "Abschnitt 1: Inländische Leistung"
+        },
+        "hierarchyLevel": 0,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sec1_base_agg",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "NL_VAT_1a.base + NL_VAT_1b.base + NL_VAT_1c.base + NL_VAT_1d.base + NL_VAT_1e.base",
+            "order": 0
+          },
+          {
+            "xmlid": "tax_report_sec1_tax_agg",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "NL_VAT_1a.tax + NL_VAT_1b.tax + NL_VAT_1c.tax + NL_VAT_1d.tax + NL_VAT_1e.tax",
+            "order": 1
+          }
+        ],
+        "children": [
+          {
+            "xmlid": "tax_report_rub_1a",
+            "code": "NL_VAT_1a",
+            "name": {
+              "en_US": "1a. Supplies/services taxed at high rate (turnover)",
+              "nl": "1a. Leveringen/diensten belast met hoog tarief (omzet)",
+              "de": "1a. Hoch besteuerte Lieferungen/Dienstleistungen (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 40,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_1a_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-1a (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_1a_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-1a (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_1b",
+            "code": "NL_VAT_1b",
+            "name": {
+              "en_US": "1b. Supplies/services taxed at low rate (turnover)",
+              "nl": "1b. Leveringen/diensten belast met laag tarief (omzet)",
+              "de": "1b. Niedrig besteuerte Lieferungen/Dienstleistungen (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 70,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_1b_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-1b (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_1b_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-1b (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_1c",
+            "code": "NL_VAT_1c",
+            "name": {
+              "en_US": "1c. Supplies/services taxed at other rates except 0% (turnover)",
+              "nl": "1c. Leveringen/diensten belast met overige tarieven behalve 0% (omzet)",
+              "de": "1c. Lieferungen/Dienstleistungen, die mit anderen Sätzen als 0 % besteuert werden (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 100,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_1c_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-1c (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_1c_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-1c (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_1d",
+            "code": "NL_VAT_1d",
+            "name": {
+              "en_US": "1d. Private use (turnover)",
+              "nl": "1d. Privégebruik (omzet)",
+              "de": "1d. Private Nutzung (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 130,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_1d_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-1d (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_1d_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-1d (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_1e",
+            "code": "NL_VAT_1e",
+            "name": {
+              "en_US": "1e. Supplies/services taxed at 0% or not taxed with you (turnover)",
+              "nl": "1e. Leveringen/diensten belast met 0% of niet bij u belast (omzet)",
+              "de": "1e. Lieferungen/Dienstleistungen, die bei Ihnen mit 0 % oder gar nicht besteuert werden (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 160,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_1e_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-1e (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_1e_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "1e (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_rub_2",
+        "code": "NL_VAT_2",
+        "name": {
+          "en_US": "Section 2: Domestic reverse charge arrangements (turnover)",
+          "nl": "Rubriek 2: Verleggingsregelingen binnenland (omzet)",
+          "de": "Abschnitt 2: Inländische Umkehrung der Steuerschuldnerschaft (Umsatz)"
+        },
+        "hierarchyLevel": 0,
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sec2_base_agg",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "NL_VAT_2a.base",
+            "order": 0
+          },
+          {
+            "xmlid": "tax_report_sec2_tax_agg",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "NL_VAT_2a.tax",
+            "order": 1
+          }
+        ],
+        "children": [
+          {
+            "xmlid": "tax_report_rub_2a",
+            "code": "NL_VAT_2a",
+            "name": {
+              "en_US": "2a. Supplies/services where the collection of turnover tax has been transferred to you (turnover)",
+              "nl": "2a. Leveringen/diensten waarbij de heffing van omzetbelasting naar u is verlegd (omzet)",
+              "de": "2a. Lieferungen/Dienstleistungen, bei denen die Umsatzsteuer an Sie abgeführt wurde (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 220,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_2a_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "2a (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_2a_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-2a (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_rub_3",
+        "code": "NL_VAT_3",
+        "name": {
+          "en_US": "Section 3: Performance to or from abroad (turnover)",
+          "nl": "Rubriek 3: Prestaties naar of in het buitenland (omzet)",
+          "de": "Abschnitt 3: Leistungen ins oder aus dem Ausland (Umsatz)"
+        },
+        "hierarchyLevel": 0,
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sec3_base_agg",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "NL_VAT_3a.base + NL_VAT_3b.base + NL_VAT_3c.base",
+            "order": 0
+          }
+        ],
+        "children": [
+          {
+            "xmlid": "tax_report_rub_3a",
+            "code": "NL_VAT_3a",
+            "name": {
+              "en_US": "3a. Deliveries to countries outside the EU (exports) (turnover)",
+              "nl": "3a. Leveringen naar landen buiten de EU (uitvoer) (omzet)",
+              "de": "3a. Lieferungen in Länder außerhalb der EU (Exporte) (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 280,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_3a_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-3a (omzet)",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_3b",
+            "code": "NL_VAT_3b",
+            "name": {
+              "en_US": "3b. Deliveries to/services in countries within the EU and A-B-C supply chain transactions (turnover)",
+              "nl": "3b. Leveringen naar/diensten in landen binnen de EU en ABC-leveringen (omzet)",
+              "de": "3b. Lieferungen/Dienstleistungen in Ländern innerhalb der EU und ABC-Lieferungen (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 300,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_sec3b_base_agg",
+                "label": "base",
+                "engine": "aggregation",
+                "formula": "NL_VAT_3bg.base + NL_VAT_3bt.base + NL_VAT_3bs.base",
+                "order": 0
+              }
+            ],
+            "children": [
+              {
+                "xmlid": "tax_report_rub_3bg",
+                "code": "NL_VAT_3bg",
+                "name": {
+                  "en_US": "3bg. Deliveries of products to countries within the EU (turnover).",
+                  "nl": "3bg. Leveringen van producten naar landen binnen de EU (omzet)",
+                  "de": "3bg. Lieferungen von Produkten in Länder innerhalb der EU (Umsatz)"
+                },
+                "hierarchyLevel": 5,
+                "sequence": 310,
+                "foldability": "always_unfolded",
+                "expressions": [
+                  {
+                    "xmlid": "tax_report_rub_3bg_tag",
+                    "label": "base",
+                    "engine": "tax_tags",
+                    "formula": "-3bg (omzet)",
+                    "order": 0
+                  }
+                ],
+                "children": []
+              },
+              {
+                "xmlid": "tax_report_rub_3bt",
+                "code": "NL_VAT_3bt",
+                "name": {
+                  "en_US": "3bt. A-B-C supply chain transactions within the EU (turnover)",
+                  "nl": "3bt. ABC-leveringen binnen de EU (omzet)",
+                  "de": "3bt. ABC-Lieferungen innerhalb der EU (Umsatz)"
+                },
+                "hierarchyLevel": 5,
+                "sequence": 330,
+                "foldability": "always_unfolded",
+                "expressions": [
+                  {
+                    "xmlid": "tax_report_rub_3bt_tag",
+                    "label": "base",
+                    "engine": "tax_tags",
+                    "formula": "-3bt (omzet)",
+                    "order": 0
+                  }
+                ],
+                "children": []
+              },
+              {
+                "xmlid": "tax_report_rub_3bs",
+                "code": "NL_VAT_3bs",
+                "name": {
+                  "en_US": "3bs. Services in countries within the EU (revenue)",
+                  "nl": "3bs. Diensten in landen binnen de EU (omzet)",
+                  "de": "3bs. Dienstleistungen in Ländern innerhalb der EU (Umsatz)"
+                },
+                "hierarchyLevel": 5,
+                "sequence": 350,
+                "foldability": "always_unfolded",
+                "expressions": [
+                  {
+                    "xmlid": "tax_report_rub_3bs_tag",
+                    "label": "base",
+                    "engine": "tax_tags",
+                    "formula": "-3bs (omzet)",
+                    "order": 0
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "xmlid": "tax_report_rub_3c",
+            "code": "NL_VAT_3c",
+            "name": {
+              "en_US": "3c. Installation/remote sales within the EU (turnover)",
+              "nl": "3c. Installatie/afstandsverkopen binnen de EU (omzet)",
+              "de": "3c. Installation/Fernabsatz innerhalb der EU (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 380,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_3c_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "-3c (omzet)",
+                "order": 0
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_rub_4",
+        "code": "NL_VAT_4",
+        "name": {
+          "en_US": "Section 4: Services provided to you from abroad (turnover)",
+          "nl": "Rubriek 4: Prestaties vanuit het buitenland aan u verricht (omzet)",
+          "de": "Abschnitt 4: Ihnen aus dem Ausland erbrachte Dienstleistungen (Umsatz)"
+        },
+        "hierarchyLevel": 0,
+        "sequence": 410,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_sec4_base_agg",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "NL_VAT_4a.base + NL_VAT_4b.base",
+            "order": 0
+          },
+          {
+            "xmlid": "tax_report_sec4_tax_agg",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "NL_VAT_4a.tax + NL_VAT_4b.tax",
+            "order": 1
+          }
+        ],
+        "children": [
+          {
+            "xmlid": "tax_report_rub_4a",
+            "code": "NL_VAT_4a",
+            "name": {
+              "en_US": "4a. Supplies/services from countries outside the EU (imports) (turnover)",
+              "nl": "4a. Leveringen/diensten uit landen buiten de EU (invoer) (omzet)",
+              "de": "4a. Lieferungen/Dienstleistungen aus Ländern außerhalb der EU (Importe) (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 420,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_4a_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "4a (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_4a_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-4a (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_4b",
+            "code": "NL_VAT_4b",
+            "name": {
+              "en_US": "4b. Supplies/services from countries within the EU (turnover)",
+              "nl": "4b. Leveringen/diensten uit landen binnen de EU (omzet)",
+              "de": "4b. Lieferungen/Dienstleistungen aus Ländern innerhalb der EU (Umsatz)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 450,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_4b_tag",
+                "label": "base",
+                "engine": "tax_tags",
+                "formula": "4b (omzet)",
+                "order": 0
+              },
+              {
+                "xmlid": "tax_report_rub_btw_4b_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "-4b (BTW)",
+                "order": 1
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_rub_btw_5",
+        "code": "NL_VAT_5",
+        "name": {
+          "en_US": "Section 5: Input tax, small business scheme and total (VAT)",
+          "nl": "Rubriek 5: Voorbelasting, kleineondernemersregeling en totaal (btw)",
+          "de": "Abschnitt 5: Vorsteuer, Kleinunternehmerregelung und Gesamtbetrag (MwSt.)"
+        },
+        "hierarchyLevel": 0,
+        "sequence": 500,
+        "foldability": "always_unfolded",
+        "expressions": [],
+        "children": [
+          {
+            "xmlid": "tax_report_rub_btw_5a",
+            "code": "NL_VAT_5a",
+            "name": {
+              "en_US": "5a. Sales tax payable (headings 1a to 4b) (VAT)",
+              "nl": "5a. Verschuldigde omzetbelasting (rubrieken 1a t/m 4b) (btw)",
+              "de": "5a. Zu zahlende Umsatzsteuer (Rubriken 1a bis 4b) (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 510,
+            "foldability": "never_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5a_agg",
+                "label": "tax",
+                "engine": "aggregation",
+                "formula": "NL_VAT_1.tax + NL_VAT_2.tax + NL_VAT_4.tax",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_btw_5b",
+            "code": "NL_VAT_5b",
+            "name": {
+              "en_US": "5b. Input tax (VAT)",
+              "nl": "5b. Voorbelasting (btw)",
+              "de": "5b. Vorsteuer (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 530,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5b_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "5b (BTW)",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_btw_5c",
+            "code": "NL_VAT_5c",
+            "name": {
+              "en_US": "5c. Subtotal (heading 5a minus 5b) (VAT)",
+              "nl": "5c. Subtotaal (rubriek 5a min 5b) (btw)",
+              "de": "5c. Zwischensumme (Rubrik 5a minus 5b) (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 550,
+            "foldability": "never_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5c_agg",
+                "label": "tax",
+                "engine": "aggregation",
+                "formula": "NL_VAT_5a.tax - NL_VAT_5b.tax",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_btw_5d",
+            "code": "NL_VAT_5d",
+            "name": {
+              "en_US": "5d. Reduction according to the small business scheme (VAT)",
+              "nl": "5d. Vermindering volgens de kleineondernemersregeling (btw)",
+              "de": "5d. Ermäßigung nach der Kleinunternehmerregelung (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 570,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5d_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "5d (BTW)",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_btw_5e",
+            "code": "NL_VAT_5e",
+            "name": {
+              "en_US": "5e. Estimate previous return(s) (VAT)",
+              "nl": "5e. Schatting vorige aangifte(n) (btw)",
+              "de": "5e. Schätzung der früheren Steuererklärung(en) (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 590,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5e_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "5e (BTW)",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_btw_5f",
+            "code": "NL_VAT_5f",
+            "name": {
+              "en_US": "5f. Estimate this return (VAT)",
+              "nl": "5f. Schatting deze aangifte (btw)",
+              "de": "5f. Schätzung dieser Erklärung (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 610,
+            "foldability": "always_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5f_tag",
+                "label": "tax",
+                "engine": "tax_tags",
+                "formula": "5f (BTW)",
+                "order": 0
+              }
+            ],
+            "children": []
+          },
+          {
+            "xmlid": "tax_report_rub_btw_5g",
+            "code": "NL_VAT_5g",
+            "name": {
+              "en_US": "5g. Total payable/reclaimable (VAT)",
+              "nl": "5g. Totaal te betalen/terug te vragen (btw)",
+              "de": "5g. Zu zahlender/rückforderbarer Gesamtbetrag (MwSt.)"
+            },
+            "hierarchyLevel": 3,
+            "sequence": 630,
+            "foldability": "never_unfolded",
+            "expressions": [
+              {
+                "xmlid": "tax_report_rub_btw_5g_agg",
+                "label": "tax",
+                "engine": "aggregation",
+                "formula": "NL_VAT_5c.tax - NL_VAT_5d.tax - NL_VAT_5e.tax - NL_VAT_5f.tax",
+                "order": 0
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "columns": 2,
+    "lines": 26,
+    "expressions": 36,
+    "taxTagExpressions": 25,
+    "aggregationExpressions": 11
+  }
+}

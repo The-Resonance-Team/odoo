@@ -1,0 +1,956 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Skatterapport"
+  },
+  "countryRef": "base.se",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance"
+      },
+      "expressionLabel": "balance"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_title_sales",
+      "code": "se_a",
+      "name": {
+        "en_US": "Block A – Momspliktig försäljning eller uttag exklusive moms"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_05.balance + se_06.balance + se_07.balance + se_08.balance",
+      "aggregationLineCodes": ["se_05", "se_06", "se_07", "se_08"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_05",
+      "code": "se_05",
+      "name": {
+        "en_US": "Fält 05 – Momspliktig försäljning som inte ingår i fält 06, 07 eller 08"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_sales",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_05_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_05",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_05"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_06",
+      "code": "se_06",
+      "name": {
+        "en_US": "Fält 06 – Momspliktiga uttag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_sales",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_06_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_06",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_06"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_07",
+      "code": "se_07",
+      "name": {
+        "en_US": "Fält 07 – Beskattningsunderlag vid vinstmarginalbeskattning"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_sales",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_07_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_07",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_07"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_08",
+      "code": "se_08",
+      "name": {
+        "en_US": "Fält 08 – Hyresinkomster vid frivillig skattskyldighet"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_sales",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_08_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_08",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_08"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_output_vat_sales",
+      "code": "se_b",
+      "name": {
+        "en_US": "Block B – Utgående moms på försäljning eller uttag i fält 05–08"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_10.balance + se_11.balance + se_12.balance",
+      "aggregationLineCodes": ["se_10", "se_11", "se_12"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_10",
+      "code": "se_10",
+      "name": {
+        "en_US": "Fält 10 – Utgående moms 25 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_sales",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_10"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_11",
+      "code": "se_11",
+      "name": {
+        "en_US": "Fält 11 – Utgående moms 12 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_sales",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_11",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_11"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_12",
+      "code": "se_12",
+      "name": {
+        "en_US": "Fält 12 – Utgående moms 6 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_sales",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_12_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_12",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_12"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_purchases",
+      "code": "se_c",
+      "name": {
+        "en_US": "Block C – Momspliktiga inköp vid omvänd skattskyldighet"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_20.balance + se_21.balance + se_22.balance + se_23.balance + se_24.balance",
+      "aggregationLineCodes": ["se_20", "se_21", "se_22", "se_23", "se_24"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_20",
+      "code": "se_20",
+      "name": {
+        "en_US": "Fält 20 – Inköp av varor från annat EU-land"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_purchases",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_20_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_20",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_20"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_21",
+      "code": "se_21",
+      "name": {
+        "en_US": "Fält 21 – Inköp av tjänster från ett annat EU-land, enligt huvudregeln"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_purchases",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_21_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_21",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_21"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_22",
+      "code": "se_22",
+      "name": {
+        "en_US": "Fält 22 – Inköp av tjänster från länder utanför EU"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_purchases",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_22",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_22"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_23",
+      "code": "se_23",
+      "name": {
+        "en_US": "Fält 23 – Inköp av varor i Sverige"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_purchases",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_23",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_23"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_24",
+      "code": "se_24",
+      "name": {
+        "en_US": "Fält 24 – Övriga inköp av tjänster"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_purchases",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_24_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_24",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_24"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_output_vat_purchases",
+      "code": "se_d",
+      "name": {
+        "en_US": "Block D – Utgående moms på inköp i fält 20–24"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_30.balance + se_31.balance + se_32.balance",
+      "aggregationLineCodes": ["se_30", "se_31", "se_32"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_30",
+      "code": "se_30",
+      "name": {
+        "en_US": "Fält 30 – Utgående moms 25 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_purchases",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_30_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_30",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_30"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_31",
+      "code": "se_31",
+      "name": {
+        "en_US": "Fält 31 – Utgående moms 12 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_purchases",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_31_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_31",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_31"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_32",
+      "code": "se_32",
+      "name": {
+        "en_US": "Fält 32 – Utgående moms 6 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_purchases",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_32_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_32",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_32"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_imports",
+      "code": "se_h",
+      "name": {
+        "en_US": "Block H - moms vid import"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_50.balance",
+      "aggregationLineCodes": ["se_50"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_50",
+      "code": "se_50",
+      "name": {
+        "en_US": "Fält 50 - Beskattningsunderlag vid import"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_imports",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_50_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_50",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_50"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_output_vat_imports",
+      "code": "se_i",
+      "name": {
+        "en_US": "Block I - Utgående moms på import i fält 50"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_60.balance + se_61.balance + se_62.balance",
+      "aggregationLineCodes": ["se_60", "se_61", "se_62"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_60",
+      "code": "se_60",
+      "name": {
+        "en_US": "Fält 60 – Utgående moms 25 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_imports",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_60_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_60",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_60"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_61",
+      "code": "se_61",
+      "name": {
+        "en_US": "Fält 61 – Utgående moms 12 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_imports",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_61_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_61",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_61"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_62",
+      "code": "se_62",
+      "name": {
+        "en_US": "Fält 62 – Utgående moms 6 %"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_output_vat_imports",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_62_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_62",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_62"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_exempt_sales",
+      "code": "se_e",
+      "name": {
+        "en_US": "Block E – Försäljning m.m. som är undantagen från moms"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_35.balance + se_36.balance + se_37.balance + se_38.balance + se_39.balance + se_40.balance + se_41.balance + se_42.balance",
+      "aggregationLineCodes": [
+        "se_35",
+        "se_36",
+        "se_37",
+        "se_38",
+        "se_39",
+        "se_40",
+        "se_41",
+        "se_42"
+      ],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_35",
+      "code": "se_35",
+      "name": {
+        "en_US": "Fält 35 – Försäljning av varor till ett annat EU-land"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_35",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_35"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_36",
+      "code": "se_36",
+      "name": {
+        "en_US": "Fält 36 – Försäljning av varor utanför EU"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_36_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_36",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_36"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_37",
+      "code": "se_37",
+      "name": {
+        "en_US": "Fält 37 – Mellanmans inköp av varor vid trepartshandel"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 310,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_37_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_37",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_37"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_38",
+      "code": "se_38",
+      "name": {
+        "en_US": "Fält 38 – Mellanmans försäljning av varor vid trepartshandel"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_38_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_38",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_38"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_39",
+      "code": "se_39",
+      "name": {
+        "en_US": "Fält 39 – Försäljning av tjänster till en beskattningsbar person (näringsidkare) i ett annat EU-land, enligt huvudregeln "
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 330,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_39_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_39",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_39"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_40",
+      "code": "se_40",
+      "name": {
+        "en_US": "Fält 40 – Övrig försäljning av tjänster omsatta utanför Sverige"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_40_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_40",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_40"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_41",
+      "code": "se_41",
+      "name": {
+        "en_US": "Fält 41 – Försäljning när köparen är skattskyldig i Sverige"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_41_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_41",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_41"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_42",
+      "code": "se_42",
+      "name": {
+        "en_US": "Fält 42 – Övrig försäljning m.m."
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_exempt_sales",
+      "sequence": 360,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_42_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-se_42",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_42"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_input_vat",
+      "code": "se_f",
+      "name": {
+        "en_US": "Block F – Ingående moms"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 370,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_48.balance",
+      "aggregationLineCodes": ["se_48"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_48",
+      "code": "se_48",
+      "name": {
+        "en_US": "Fält 48 – Ingående moms att dra av"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_input_vat",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_48_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "se_48",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["se_48"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_vat_debt_credit",
+      "code": "se_g",
+      "name": {
+        "en_US": "Block G – Moms att betala eller få tillbaka"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 390,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "se_b.balance+se_i.balance+se_d.balance-se_f.balance",
+      "aggregationLineCodes": ["se_b", "se_i", "se_d", "se_f"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_49",
+      "code": "se_49",
+      "name": {
+        "en_US": "Fält 49 – Moms att betala eller få tillbaka"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_title_vat_debt_credit",
+      "sequence": 400,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "se_b.balance+se_i.balance+se_d.balance-se_f.balance",
+      "aggregationLineCodes": ["se_b", "se_i", "se_d", "se_f"],
+      "expressions": []
+    }
+  ]
+}

@@ -1,0 +1,2570 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "VAT Report D300",
+    "ro_RO": "VAT Raport D300"
+  },
+  "countryRef": "base.ro",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "ro_RO": "Echilibru"
+      },
+      "expressionLabel": "balance"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_ro_baza_intracom_eu",
+      "code": "tax_ro_baza_intracom_eu",
+      "name": {
+        "en_US": "TAX BASE TRADE WITHIN AND OUTSIDE THE EU",
+        "ro_RO": "BAZĂ DE IMPOZITARE INTERNE/EXTERNE ÎN ȘI ÎN AFARA UE"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_intracom_eu_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_rd1.balance + tax_ro_baza_rd2.balance + tax_ro_baza_rd3.balance + tax_ro_baza_rd4.balance + tax_ro_baza_rd5.balance + tax_ro_baza_rd6.balance + tax_ro_baza_rd7.balance + tax_ro_baza_rd8.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_baza_rd1",
+              "tax_ro_baza_rd2",
+              "tax_ro_baza_rd3",
+              "tax_ro_baza_rd4",
+              "tax_ro_baza_rd5",
+              "tax_ro_baza_rd6",
+              "tax_ro_baza_rd7",
+              "tax_ro_baza_rd8"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_baza_rd1",
+        "account_tax_report_ro_baza_rd2",
+        "account_tax_report_ro_baza_rd3",
+        "account_tax_report_ro_baza_rd4",
+        "account_tax_report_ro_baza_rd5",
+        "account_tax_report_ro_baza_rd6",
+        "account_tax_report_ro_baza_rd7",
+        "account_tax_report_ro_baza_rd8"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd1",
+      "code": "tax_ro_baza_rd1",
+      "name": {
+        "en_US": "1 - TAX BASE - Intra-Community supplies of goods, exempt under Article 294(2)(a) and (d) of the Tax Code",
+        "ro_RO": "1 - BAZĂ FISCALĂ - Furnizori într-o comunitate de produse, excluzi din Art. 294(2)(a) și (d) al Codului Fiscal"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd1_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-01 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["01 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd2",
+      "code": "tax_ro_baza_rd2",
+      "name": {
+        "en_US": "2 - TAX BASE - Regularisation of intra-Community supplies exempted under Article 294(2)(a) and (d) of the Tax Code",
+        "ro_RO": "2 - BAZĂ FISCALĂ - Regularizarea furnizărilor într-o comunitatea care este in Romania, conform Art. 294(2)(a) și (d) din Codul de taxare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "02 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["02 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd3",
+      "code": "tax_ro_baza_rd3",
+      "name": {
+        "en_US": "3 - TAX BASE - Supplies of goods/services for which the place of supply is outside Romania, as well as intracom. supplies of goods, shield. under Art. 294 (2) (b) and (c) of the CF, of which:",
+        "ro_RO": "3 - BAZĂ FISCALĂ - Livrări de bunuri/servicii pentru care locul prestării este în afara României, precum și livrări intracomunitare de bunuri, scut. conform art. 294 (2) (b) și (c) din CF, din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd3_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-03 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["03 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd31"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd31",
+      "code": "tax_ro_baza_rd31",
+      "name": {
+        "en_US": "3.1 - TAX BASE - Intra-Community supplies of services not exempt in the Member State where the tax is due",
+        "ro_RO": "3.1 - BAZĂ FISCALĂ - Livrări intracomunitare de servicii neexcluse în statul membru în care taxa este deplasată"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd3",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd31_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "03_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["03_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd4",
+      "code": "tax_ro_baza_rd4",
+      "name": {
+        "en_US": "4 - TAX BASE - Adjustments for intra-Community supplies of services which are not exempt in the Member State where the tax is due",
+        "ro_RO": "4 - BAZĂ FISCALĂ - Ajustări pentru achizițiile intracomunitare de servicii care nu sunt excluse în țara membru unde se aplică taxa"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd4_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "04 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["04 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd5",
+      "code": "tax_ro_baza_rd5",
+      "name": {
+        "en_US": "5 - TAX BASE - Intra-Community acquisitions of goods for which the purchaser is liable for VAT (reverse charge), of which:",
+        "ro_RO": "5- BAZĂ FISCALĂ - Achiziții intracomunitare de bunuri pentru care cumpărătorul este răspunzător de TVA (taxare inversă), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "05 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["05 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd51"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd51",
+      "code": "tax_ro_baza_rd51",
+      "name": {
+        "en_US": "5.1 - TAX BASE - Intracom. purchases for which the purchaser is liable for VAT (IT) and the supplier is registered for VAT in the Member State from which the intracom. supply took place.",
+        "ro_RO": "5.1 - BAZĂ FISCALĂ - Achiziții intracomunitare pentru care cumpărătorul este răspunzător de TVA (IT) și furnizorul este înregistrat pentru TVA în țara membru din care a avut loc achiziția intracomunitară."
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd5",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd51_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "05_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["05_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd6",
+      "code": "tax_ro_baza_rd6",
+      "name": {
+        "en_US": "6 - TAX BASE - Adjustments for intra-Community acquisitions of goods for which the purchaser is liable for VAT (reverse charge)",
+        "ro_RO": "6 - BAZĂ DE IMPOZITARE - Ajustări pentru achiziții intracomunitare de bunuri pentru care cumpărătorul este răspunzător de TVA (taxare inversă)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd6_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "06 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["06 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd7",
+      "code": "tax_ro_baza_rd7",
+      "name": {
+        "en_US": "7 - TAX BASE - Purchases of goods other than those under items 5 and 6 and purchases of services for which the recipient in Romania is liable to pay VAT (reverse charge) of which:",
+        "ro_RO": "7 - BAZĂ FISCALĂ - Achiziții de bunuri care nu aparțin pozițiilor 5 și 6 și achiziții de servicii pentru care destinatarul în România este răspunzător de plată TVA (taxare inversă), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd7_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "07 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["07 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd71"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd71",
+      "code": "tax_ro_baza_rd71",
+      "name": {
+        "en_US": "7.1 - TAX BASE - Intra-Community purchases of services for which the recipient is liable for VAT (reverse charge)",
+        "ro_RO": "7.1 - BAZĂ FISCALĂ - Achiziții intracomunitare de servicii pentru care destinatarul este răspunzător de TVA (taxare inversă)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd7",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd71_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "07_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["07_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd8",
+      "code": "tax_ro_baza_rd8",
+      "name": {
+        "en_US": "8 - TAX BASE - Adjustments for intra-Community purchases of services for which the beneficiary is liable for VAT (reverse charge)",
+        "ro_RO": "8 - BAZĂ FISCALĂ - Ajustări pentru achizițiile intracomunitare de servicii pentru care beneficiarul este răspunzător de TVA (taxare inversă)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd8_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "08 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["08 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_intracom_eu",
+      "code": "tax_ro_tva_intracom_eu",
+      "name": {
+        "en_US": "VAT INTRA AND EXTRA EU TRADE",
+        "ro_RO": "TVA COMERȚ INTRA ȘI EXTRA UE"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_intracom_eu_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_rd5.balance + tax_ro_tva_rd6.balance + tax_ro_tva_rd7.balance + tax_ro_tva_rd8.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_tva_rd5", "tax_ro_tva_rd6", "tax_ro_tva_rd7", "tax_ro_tva_rd8"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_tva_rd5",
+        "account_tax_report_ro_tva_rd6",
+        "account_tax_report_ro_tva_rd7",
+        "account_tax_report_ro_tva_rd8"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd5",
+      "code": "tax_ro_tva_rd5",
+      "name": {
+        "en_US": "5 - VAT - Intra-Community acquisitions of goods for which the purchaser is liable to pay VAT (reverse charge), of which:",
+        "ro_RO": "5 - TVA - Achiziții intracomunitare de bunuri pentru care cumpărătorul este răspunzător de plată TVA (taxare inversă), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-05 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["05 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_tva_rd51"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd51",
+      "code": "tax_ro_tva_rd51",
+      "name": {
+        "en_US": "5.1 - VAT - Intra-Community acquisitions for which the purchaser is liable for VAT (IT) and the supplier is registered for VAT in the Member State from which the intra-Community supply took place",
+        "ro_RO": "5.1 - TVA - Achiziții intracomunitare pentru care cumpărătorul este răspunzător de TVA (IT) și furnizorul este înregistrat pentru TVA în țara membru din care a avut loc achiziția intracomunitară."
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd5",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd51_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-05_1 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["05_1 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd6",
+      "code": "tax_ro_tva_rd6",
+      "name": {
+        "en_US": "6 - VAT - Adjustments for intra-Community acquisitions of goods for which the purchaser is liable for VAT (reverse charge)",
+        "ro_RO": "6 - TVA - Ajustări pentru achizițiile intracomunitare de bunuri pentru care cumpărătorul este răspunzător de TVA (taxare inversă)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd6_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "06 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["06 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd7",
+      "code": "tax_ro_tva_rd7",
+      "name": {
+        "en_US": "7 - VAT - Purchases of goods other than those under items 5 and 6 and purchases of services for which the recipient in Romania is liable to pay VAT (reverse charge) of which:",
+        "ro_RO": "7 - TVA - Achiziții de bunuri care nu aparțin pozițiilor 5 și 6 și achiziții de servicii pentru care destinatarul în România este răspunzător de plată TVA (taxare inversă), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd7_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-07 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["07 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_tva_rd71"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd71",
+      "code": "tax_ro_tva_rd71",
+      "name": {
+        "en_US": "7.1 - VAT - Intra-Community purchases of services for which the recipient is liable to pay VAT (reverse charge)",
+        "ro_RO": "7.1 - TVA - Achiziții intracomunitare de servicii pentru care destinatarul este răspunzător de TVA (taxare inversă)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd7",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd71_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-07_1 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["07_1 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd8",
+      "code": "tax_ro_tva_rd8",
+      "name": {
+        "en_US": "8 - VAT - Adjustments relating to purchases of intra-Community services for which the beneficiary is liable to pay VAT (reverse charge)",
+        "ro_RO": "8 - TVA - Ajustări legate de achizițiile intracomunitare de servicii pentru care beneficiarul este răspunzător de plată TVA (taxare inversă)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd8_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "08 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["08 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_livrari",
+      "code": "tax_ro_baza_livrari",
+      "name": {
+        "en_US": "TAX BASE ON DOMESTIC SUPPLIES OF GOODS/SERVICES AND EXPORTS",
+        "ro_RO": "BAZĂ DE IMPOZITARE PE FURNIZĂRI DE MĂRFURI, SERVICII ȘI EXPORTE"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_livrari_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_rd9.balance + tax_ro_baza_rd10.balance + tax_ro_baza_rd11.balance + tax_ro_baza_rd12.balance + tax_ro_baza_rd13.balance + tax_ro_baza_rd14.balance + tax_ro_baza_rd15.balance + tax_ro_baza_rd16.balance + tax_ro_baza_rd17.balance + tax_ro_baza_rd18.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_baza_rd9",
+              "tax_ro_baza_rd10",
+              "tax_ro_baza_rd11",
+              "tax_ro_baza_rd12",
+              "tax_ro_baza_rd13",
+              "tax_ro_baza_rd14",
+              "tax_ro_baza_rd15",
+              "tax_ro_baza_rd16",
+              "tax_ro_baza_rd17",
+              "tax_ro_baza_rd18"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_baza_rd9",
+        "account_tax_report_ro_baza_rd10",
+        "account_tax_report_ro_baza_rd11",
+        "account_tax_report_ro_baza_rd12",
+        "account_tax_report_ro_baza_rd13",
+        "account_tax_report_ro_baza_rd14",
+        "account_tax_report_ro_baza_rd15",
+        "account_tax_report_ro_baza_rd16",
+        "account_tax_report_ro_baza_rd17",
+        "account_tax_report_ro_baza_rd18"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd9",
+      "code": "tax_ro_baza_rd9",
+      "name": {
+        "en_US": "9 - TAX BASE - Supplies of goods and services taxable at 21% rate",
+        "ro_RO": "9 - BAZĂ FISCALĂ - Livrări de bunuri şi prestări de servicii taxabile cu cota 21%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd9_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-09 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["09 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd10",
+      "code": "tax_ro_baza_rd10",
+      "name": {
+        "en_US": "10 - TAX BASE - Supplies of goods and services taxable at 11% rate",
+        "ro_RO": "10 - BAZĂ FISCALĂ - Livrări de bunuri şi prestări de servicii taxabile cu cota 11%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-10 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["10 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd11",
+      "code": "tax_ro_baza_rd11",
+      "name": {
+        "en_US": "11 - TAX BASE - Supplies of goods and services taxable at 9% rate, according to article 3 of law No. 141/2025",
+        "ro_RO": "11 - BAZĂ FISCALĂ - Livrări de bunuri şi prestări de servicii taxabile cu cota 9% conform art.III din Legea nr.141/ 2025"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-11 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["11 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd12",
+      "code": "tax_ro_baza_rd12",
+      "name": {
+        "en_US": "12 - TAX BASE - Purchases of goods and services subject to simplification measures for which the beneficiary is liable to pay VAT (reverse charge) , of which:",
+        "ro_RO": "12 - BAZĂ FISCALĂ - Achiziţii de bunuri şi servicii supuse măsurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversă) , din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd12_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_rd121.balance + tax_ro_baza_rd122.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_baza_rd121", "tax_ro_baza_rd122"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd121", "account_tax_report_ro_baza_rd122"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd121",
+      "code": "tax_ro_baza_rd121",
+      "name": {
+        "en_US": "12.1 - TAX BASE - Purchases of goods and services, taxable at 21% rate",
+        "ro_RO": "12.1 - BAZĂ FISCALĂ - Achizitii de bunuri si servicii, taxabile cu cota 21%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd12",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd121_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "12_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd122",
+      "code": "tax_ro_baza_rd122",
+      "name": {
+        "en_US": "12.2 - TAX BASE - Purchases of goods, taxable at 11% rate",
+        "ro_RO": "12.2 - BAZĂ FISCALĂ - Achizitii de bunuri, taxabile cu cota 11%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd12",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd122_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "12_2 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12_2 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd13",
+      "code": "tax_ro_baza_rd13",
+      "name": {
+        "en_US": "13 - TAX BASE - Supplies of goods and services subject to simplification measures (reverse charge)",
+        "ro_RO": "13 - BAZĂ FISCALĂ - Furnizarea de bunuri și servicii care fac obiectul măsurilor de simplificare (taxare inversă)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd13_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-13 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["13 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd14",
+      "code": "tax_ro_baza_rd14",
+      "name": {
+        "en_US": "14 - TAX BASE - Exempt supplies of goods and services with the right to deduct, other than those under headings 1-3",
+        "ro_RO": "14 - BAZĂ FISCALĂ - Livrări de bunuri și servicii scutite cu dreptul la deducere, altele decât cele de la rubricile 1-3"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd14_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-14 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["14 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd15",
+      "code": "tax_ro_baza_rd15",
+      "name": {
+        "en_US": "15 - TAX BASE - Supplies of goods and services exempt without deduction",
+        "ro_RO": "15 - BAZĂ FISCALĂ - Furnizarea de bunuri și servicii scutite fără deducere"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 310,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-15 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["15 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd16",
+      "code": "tax_ro_baza_rd16",
+      "name": {
+        "en_US": "16 - TAX BASE - Regularisations collected tax",
+        "ro_RO": "16 - BAZĂ FISCALĂ - Taxă colectată de regularizare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd16_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "16 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["16 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd17",
+      "code": "tax_ro_baza_rd17",
+      "name": {
+        "en_US": "17 - TAX BASE - Intra-Community supply of services under Article 278(8) of the Tax Code for which the place of supply is in Romania",
+        "ro_RO": "17 - BAZĂ FISCALĂ - Furnizarea de servicii într-o comunitatea care este in Romania, conform Art. 278(8) din Codul de taxare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 330,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd17_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "17 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["17 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd18",
+      "code": "tax_ro_baza_rd18",
+      "name": {
+        "en_US": "18 - TAX BASE - Adjustments for intra-Community supplies of services under Article 278(8) of the Tax Code for which the place of supply is in Romania",
+        "ro_RO": "18 - BAZĂ FISCALĂ - Ajustări pentru furnizarea de servicii într-o comunitatea care este in Romania, conform Art. 278(8) din Codul de taxare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_livrari",
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd18_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "18 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["18 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_livrari",
+      "code": "tax_ro_tva_livrari",
+      "name": {
+        "en_US": "VAT ON DOMESTIC SUPPLIES OF GOODS/SERVICES AND EXPORTS",
+        "ro_RO": "TVA LA LIVRARILE INTERNE DE BUNURI/SERVICII ȘI EXPORTURI"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_livrari_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_rd9.balance + tax_ro_tva_rd10.balance + tax_ro_tva_rd11.balance + tax_ro_tva_rd12.balance + tax_ro_tva_rd16.balance + tax_ro_tva_rd17.balance + tax_ro_tva_rd18.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_tva_rd9",
+              "tax_ro_tva_rd10",
+              "tax_ro_tva_rd11",
+              "tax_ro_tva_rd12",
+              "tax_ro_tva_rd16",
+              "tax_ro_tva_rd17",
+              "tax_ro_tva_rd18"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_tva_rd9",
+        "account_tax_report_ro_tva_rd10",
+        "account_tax_report_ro_tva_rd11",
+        "account_tax_report_ro_tva_rd12",
+        "account_tax_report_ro_tva_rd16",
+        "account_tax_report_ro_tva_rd17",
+        "account_tax_report_ro_tva_rd18"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd9",
+      "code": "tax_ro_tva_rd9",
+      "name": {
+        "en_US": "9 - VAT - Supplies of goods and services taxable at 21% rate",
+        "ro_RO": "9 - TVA - Livrări de bunuri şi prestări de servicii taxabile cu cota 21%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 360,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd9_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-09 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["09 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd10",
+      "code": "tax_ro_tva_rd10",
+      "name": {
+        "en_US": "10 - VAT - Supplies of goods and services taxable at 11% rate",
+        "ro_RO": "10 - TVA - Livrări de bunuri şi prestări de servicii taxabile cu cota 11%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 370,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd10_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-10 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["10 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd11",
+      "code": "tax_ro_tva_rd11",
+      "name": {
+        "en_US": "11 - VAT - Supplies of taxable goods at 9% rate, according to article 3 of law No. 141/2025",
+        "ro_RO": "11 - TVA - Livrări de bunuri şi prestări de servicii taxabile cu cota 9% conform art.III din Legea nr.141/ 2025"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-11 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["11 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd12",
+      "code": "tax_ro_tva_rd12",
+      "name": {
+        "en_US": "12 - VAT - Purchases of goods and services subject to simplification measures for which the beneficiary is liable to pay VAT (reverse charge) , of which:",
+        "ro_RO": "12 - TVA - Achiziţii de bunuri şi servicii supuse măsurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversă) , din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 390,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd12_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_rd121.balance + tax_ro_tva_rd122.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_tva_rd121", "tax_ro_tva_rd122"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_tva_rd121", "account_tax_report_ro_tva_rd122"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd121",
+      "code": "tax_ro_tva_rd121",
+      "name": {
+        "en_US": "12.1 - VAT - Purchases of goods and services, taxable at 21% rate",
+        "ro_RO": "12.1 - TVA - Achizitii de bunuri si servicii, taxabile cu cota 21%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd12",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd121_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-12_1 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12_1 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd122",
+      "code": "tax_ro_tva_rd122",
+      "name": {
+        "en_US": "12.2 - VAT - Purchases of goods, taxable at 11% rate",
+        "ro_RO": "12.2 - TVA - Achizitii de bunuri, taxabile cu cota 11%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd12",
+      "sequence": 410,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd122_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-12_2 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12_2 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd16",
+      "code": "tax_ro_tva_rd16",
+      "name": {
+        "en_US": "16 - VAT - Regularisations collected tax",
+        "ro_RO": "16 - TVA - Taxă colectată de regularizare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 420,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd16_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "16 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["16 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd17",
+      "code": "tax_ro_tva_rd17",
+      "name": {
+        "en_US": "17 - VAT - Intra-Community supply of services under Article 278(8) of the Tax Code for which the place of supply is in Romania",
+        "ro_RO": "17 - TVA - Furnizarea de servicii într-o comunitatea care este in Romania, conform Art. 278(8) din Codul de taxare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 430,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd17_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "17 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["17 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd18",
+      "code": "tax_ro_tva_rd18",
+      "name": {
+        "en_US": "18 - VAT - Adjustments for intra-Community supplies of services under Article 278(8) of the Tax Code for which the place of supply is in Romania",
+        "ro_RO": "18 - TVA - Ajustări pentru furnizarea de servicii într-o comunitatea care este in Romania, conform Art. 278(8) din Codul de taxare"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_livrari",
+      "sequence": 440,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd18_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "18 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["18 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_col",
+      "code": "total_tax_ro_baza_col",
+      "name": {
+        "en_US": "Tax Base Total Fee COLLECTED",
+        "ro_RO": "BAZA DE IMPOZITARE TOTALA COLECTATĂ"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 450,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_col_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_intracom_eu.balance + tax_ro_baza_livrari.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_baza_intracom_eu", "tax_ro_baza_livrari"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_col",
+      "code": "total_tax_ro_tva_col",
+      "name": {
+        "en_US": "VAT Total Tax COLLECTED",
+        "ro_RO": "TVA Total Tax COLECTAT"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 460,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_col_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_intracom_eu.balance + tax_ro_tva_livrari.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_tva_intracom_eu", "tax_ro_tva_livrari"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_intracom_eu_achiz",
+      "code": "tax_ro_baza_intracom_eu_a",
+      "name": {
+        "en_US": "TAX BASIS OF INTRA-COMMUNITY ACQUISITIONS OF GOODS AND OTHER TAXABLE ACQUISITIONS OF GOODS AND SERVICES IN ROMANIA",
+        "ro_RO": "BAZELE FISCALE A ACHIZIȚIILOR INTRACOMUNITARE DE BUNURI ȘI A ALTE ACHIZIȚII IMPOZABLE DE BUNURI ȘI SERVICII ÎN ROMÂNIA"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 470,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_intracom_eu_achiz_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_rd20.balance + tax_ro_baza_rd21.balance + tax_ro_baza_rd22.balance + tax_ro_baza_rd23.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_baza_rd20",
+              "tax_ro_baza_rd21",
+              "tax_ro_baza_rd22",
+              "tax_ro_baza_rd23"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_baza_rd20",
+        "account_tax_report_ro_baza_rd21",
+        "account_tax_report_ro_baza_rd22",
+        "account_tax_report_ro_baza_rd23"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd20",
+      "code": "tax_ro_baza_rd20",
+      "name": {
+        "en_US": "20 - TAX BASE - Intra-Community acquisitions of goods for which the purchaser is liable to pay VAT (reverse charge) (row 18=row 5), of which:",
+        "ro_RO": "20 - BAZĂ FISCALĂ - Achiziții intracomunitare de bunuri pentru care cumpărătorul este obligat să plătească TVA (taxare inversă) (rândul 18 = rândul 5), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu_achiz",
+      "sequence": 480,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd20_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "20 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["20 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd201"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd201",
+      "code": "tax_ro_baza_rd201",
+      "name": {
+        "en_US": "20.1 - TAX BASE - Intracom. purchases for which the purchaser is liable for VAT (IT) and the supplier is registered for VAT in the Member State from which the supply took place (row 18.1=row 5.1)",
+        "ro_RO": "20.1 - BAZĂ FISCALĂ - Achiziții intracomunitare pentru care cumpărătorul este răspunzător de TVA (IT) și furnizorul este înregistrat pentru TVA în statul membru din care a avut loc livrarea (rândul 18.1=rândul 5.1)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd20",
+      "sequence": 490,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd201_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "20_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["20_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd21",
+      "code": "tax_ro_baza_rd21",
+      "name": {
+        "en_US": "21 - TAX BASE - Adjustments for intra-Community acquisitions of goods for which the purchaser is liable for VAT (reverse charge) (row 19=row 6)",
+        "ro_RO": "21 - BAZĂ FISCALĂ - Ajustări pentru achizițiile intracomunitare de bunuri pentru care cumpărătorul este obligat la TVA (taxare inversă) (rândul 19=rândul 6)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu_achiz",
+      "sequence": 500,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd21_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "21 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["21 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd22",
+      "code": "tax_ro_baza_rd22",
+      "name": {
+        "en_US": "22 - TAX BASE - Purchases of goods, other than those under headings 18 and 19, and purchases of services for which the recipient in Romania is liable to pay VAT (reverse charge) (heading 20 = heading 7), of which:",
+        "ro_RO": "22 - BAZĂ FISCALĂ - Achizițiile de bunuri, altele decât cele de la rubricile 18 și 19, și achizițiile de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversă) (rubrica 20 = rubrica 7), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu_achiz",
+      "sequence": 510,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "22 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["22 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd221"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd221",
+      "code": "tax_ro_baza_rd221",
+      "name": {
+        "en_US": "22.1 - TAX BASE - Intra-Community purchases of services for which the recipient is liable for VAT (reverse charge) (row 20.1=row 7.1)",
+        "ro_RO": "22.1 - BAZĂ FISCALĂ - Achizițiile intracomunitare de servicii pentru care beneficiarul este obligat la TVA (taxare inversă) (rândul 20.1=rândul 7.1)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd22",
+      "sequence": 520,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd221_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "22_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["22_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd23",
+      "code": "tax_ro_baza_rd23",
+      "name": {
+        "en_US": "23 - TAX BASE - Adjustments for intra-Community purchases of services for which the beneficiary in Romania is liable to pay VAT (reverse charge) (row 21=row 8)",
+        "ro_RO": "23 - BAZĂ FISCALĂ - Ajustări pentru achizițiile intracomunitare de servicii pentru care beneficiarul in România este obligat la plata TVA (taxare inversă) (rândul 21=rândul 8)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_intracom_eu_achiz",
+      "sequence": 530,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "23 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["23 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_intracom_eu_achiz",
+      "code": "tax_ro_tva_intracom_eu_a",
+      "name": {
+        "en_US": "VAT ON INTRA-COMMUNITY ACQUISITIONS OF GOODS AND OTHER TAXABLE ACQUISITIONS OF GOODS AND SERVICES IN ROMANIA",
+        "ro_RO": "TVA LA CUMPĂRĂRILE INTERNE DE BUNURI/SERVICII ȘI IMPORTURI, CUMPĂRĂRI INTRACOMUNITARE SCURTATE SAU NEIMPOZABILE"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 540,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_intracom_eu_achiz_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_rd20.balance + tax_ro_tva_rd21.balance + tax_ro_tva_rd22.balance + tax_ro_tva_rd23.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_tva_rd20",
+              "tax_ro_tva_rd21",
+              "tax_ro_tva_rd22",
+              "tax_ro_tva_rd23"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_tva_rd20",
+        "account_tax_report_ro_tva_rd21",
+        "account_tax_report_ro_tva_rd22",
+        "account_tax_report_ro_tva_rd23"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd20",
+      "code": "tax_ro_tva_rd20",
+      "name": {
+        "en_US": "20 - VAT - Intra-Community acquisitions of goods for which the purchaser is liable to pay VAT (reverse charge) (row 18=row 5), of which:",
+        "ro_RO": "20 - TVA - Achiziții intracomunitare de bunuri pentru care cumpărătorul este obligat să plătească TVA (taxare inversă) (rândul 18 = rândul 5), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu_achiz",
+      "sequence": 550,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd20_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "20 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["20 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_tva_rd201"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd201",
+      "code": "tax_ro_tva_rd201",
+      "name": {
+        "en_US": "20.1 - VAT - Intracom. purchases for which the purchaser is liable for VAT (IT) and the supplier is registered for VAT in the Member State from which the supply took place (row 18.1=row 5.1)",
+        "ro_RO": "20.1 - TVA - Achiziții intracomunitare pentru care cumpărătorul este răspunzător de TVA (IT) și furnizorul este înregistrat pentru TVA în statul membru din care a avut loc livrarea (rândul 18.1=rândul 5.1)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd20",
+      "sequence": 560,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd201_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "20_1 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["20_1 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd21",
+      "code": "tax_ro_tva_rd21",
+      "name": {
+        "en_US": "21 - VAT - Adjustments for intra-Community acquisitions of goods for which the purchaser is liable for VAT (reverse charge) (row 19=row 6)",
+        "ro_RO": "21 - TVA - Ajustări pentru achizițiile intracomunitare de bunuri pentru care cumpărătorul este obligat la TVA (taxare inversă) (rândul 19=rândul 6)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu_achiz",
+      "sequence": 570,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd21_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "21 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["21 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd22",
+      "code": "tax_ro_tva_rd22",
+      "name": {
+        "en_US": "22 - VAT - Purchases of goods, other than those under headings 18 and 19, and purchases of services for which the recipient in Romania is liable to pay VAT (reverse charge) (heading 20 = heading 7), of which:",
+        "ro_RO": "22 - TVA - Achizițiile de bunuri, altele decât cele de la rubricile 18 și 19, și achizițiile de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversă) (rubrica 20 = rubrica 7), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu_achiz",
+      "sequence": 580,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "22 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["22 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_tva_rd221"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd221",
+      "code": "tax_ro_tva_rd221",
+      "name": {
+        "en_US": "22.1 - VAT - Intra-Community purchases of services for which the recipient is liable for VAT (reverse charge) (row 20.1=row 7.1)",
+        "ro_RO": "22.1 - TVA - Achizițiile intracomunitare de servicii pentru care beneficiarul este obligat la TVA (taxare inversă) (rândul 20.1=rândul 7.1)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd22",
+      "sequence": 590,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd221_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "22_1 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["22_1 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd23",
+      "code": "tax_ro_tva_rd23",
+      "name": {
+        "en_US": "23 - VAT - Adjustments for intra-Community purchases of services for which the beneficiary in Romania is liable to pay VAT (reverse charge) (row 21=row 8)",
+        "ro_RO": "23 - TVA - Ajustări pentru achizițiile intracomunitare de servicii pentru care beneficiarul in România este obligat la plata TVA (taxare inversă) (rândul 21=rândul 8)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_intracom_eu_achiz",
+      "sequence": 600,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "23 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["23 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_achiz",
+      "code": "tax_ro_baza_achiz",
+      "name": {
+        "en_US": "TAX BASE ON DOMESTIC PURCHASES OF GOODS/SERVICES AND IMPORTS, EXEMPT OR NON-TAXABLE INTRA-COMMUNITY PURCHASES",
+        "ro_RO": "BAZĂ DE IMPOZITARE PE CUMPĂRĂRI INTERNE DE MĂRFURI, SERVICII ȘI IMPORTURI, CUMPĂRĂRI INTRACOMUNITARE SCURTATE SAU NEIMPOZABILE"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 610,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_achiz_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_rd24.balance + tax_ro_baza_rd25.balance + tax_ro_baza_rd27.balance + tax_ro_baza_rd30.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_baza_rd24",
+              "tax_ro_baza_rd25",
+              "tax_ro_baza_rd27",
+              "tax_ro_baza_rd30"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_baza_rd24",
+        "account_tax_report_ro_baza_rd25",
+        "account_tax_report_ro_baza_rd27",
+        "account_tax_report_ro_baza_rd30"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd24",
+      "code": "tax_ro_baza_rd24",
+      "name": {
+        "en_US": "24 - TAX BASE - Purchases of goods and services taxable at 21%, other than those under heading 27",
+        "ro_RO": "24 - BAZĂ FISCALĂ - Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât cele de la rd.27"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_achiz",
+      "sequence": 620,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd24_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "24 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["24 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd25",
+      "code": "tax_ro_baza_rd25",
+      "name": {
+        "en_US": "25 - TAX BASE - Purchases of goods and services taxable at 11% rate",
+        "ro_RO": "25 - BAZĂ FISCALĂ - Achiziţii de bunuri şi servicii taxabile cu cota de 11%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_achiz",
+      "sequence": 630,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd25_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "25 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["25 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd27",
+      "code": "tax_ro_baza_rd27",
+      "name": {
+        "en_US": "26 - TAX BASE - Purchases of goods and services subject to simplification measures for which the beneficiary is liable to pay VAT (reverse charge), of which",
+        "ro_RO": "26 - BAZĂ FISCALĂ - Achiziţii de bunuri şi servicii supuse măsurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversă ), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_achiz",
+      "sequence": 640,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd27_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_rd271.balance + tax_ro_baza_rd272.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_baza_rd271", "tax_ro_baza_rd272"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd271", "account_tax_report_ro_baza_rd272"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd271",
+      "code": "tax_ro_baza_rd271",
+      "name": {
+        "en_US": "26.1 - TAX BASE - Purchases of goods, taxable at 21%",
+        "ro_RO": "26.1 - BAZĂ FISCALĂ - Achiziţii de bunuri si servicii, taxabile cu cota 21%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd27",
+      "sequence": 650,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd271_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "26_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["26_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd272",
+      "code": "tax_ro_baza_rd272",
+      "name": {
+        "en_US": "26.2 - TAX BASE - Purchases of goods, taxable at 11%",
+        "ro_RO": "26.2 - BAZĂ FISCALĂ - Achiziţii de bunuri, taxabile cu cota 11%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd27",
+      "sequence": 660,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd272_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "26_2 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["26_2 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd30",
+      "code": "tax_ro_baza_rd30",
+      "name": {
+        "en_US": "29 - TAX BASE - Purchases of tax-exempt or non-taxable goods and services, of which:",
+        "ro_RO": "29 - BAZĂ FISCALĂ -Achiziţii de bunuri şi servicii scutite de taxă  sau neimpozabile, din care :"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_baza_achiz",
+      "sequence": 670,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd30_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "29 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["29 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_baza_rd301"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd301",
+      "code": "tax_ro_baza_rd301",
+      "name": {
+        "en_US": "29.1 - TAX BASE - Tax-exempt intra-Community purchases of services (not completed under the simplified method)",
+        "ro_RO": "29.1 - BAZĂ FISCALĂ - Achiziţii de servicii intracomunitare scutite de taxă"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_baza_rd30",
+      "sequence": 680,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd301_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "29_1 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["29_1 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_achiz",
+      "code": "tax_ro_tva_achiz",
+      "name": {
+        "en_US": "VAT ON DOMESTIC PURCHASES OF GOODS/SERVICES AND IMPORTS, EXEMPT OR NON-TAXABLE INTRA-COMMUNITY PURCHASES",
+        "ro_RO": "TVA LA ACHIZIȚIILE INTERNE DE BUNURI/SERVICII ȘI IMPORTURI, CUMPĂRĂRI INTRACOMUNITARE SCURTATE SAU NEIMPOZABILE"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 690,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_achiz_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_rd24.balance + tax_ro_tva_rd25.balance + tax_ro_tva_rd27.balance + tax_ro_tva_rd28.balance + tax_ro_tva_rd29.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_tva_rd24",
+              "tax_ro_tva_rd25",
+              "tax_ro_tva_rd27",
+              "tax_ro_tva_rd28",
+              "tax_ro_tva_rd29"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": [
+        "account_tax_report_ro_tva_rd24",
+        "account_tax_report_ro_tva_rd25",
+        "account_tax_report_ro_tva_rd27",
+        "account_tax_report_ro_tva_rd28",
+        "account_tax_report_ro_tva_rd29"
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd24",
+      "code": "tax_ro_tva_rd24",
+      "name": {
+        "en_US": "24 - VAT - Purchases of goods and services taxable at 21%, other than those under heading 27",
+        "ro_RO": "24 - TVA - Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât cele de la rd.27"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_achiz",
+      "sequence": 700,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd24_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "24 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["24 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd25",
+      "code": "tax_ro_tva_rd25",
+      "name": {
+        "en_US": "25 - VAT - Purchases of goods and services taxable at 11%",
+        "ro_RO": "25 - TVA - Achiziţii de bunuri şi servicii taxabile cu cota de 11%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_achiz",
+      "sequence": 710,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd25_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "25 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["25 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd27",
+      "code": "tax_ro_tva_rd27",
+      "name": {
+        "en_US": "26 - VAT - Purchases of goods and services subject to simplification measures for which the beneficiary is liable to pay VAT (reverse charge), of which",
+        "ro_RO": "26 - TVA - Achiziţii de bunuri şi servicii supuse măsurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversă ), din care:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_achiz",
+      "sequence": 720,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd27_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_rd271.balance + tax_ro_tva_rd272.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_tva_rd271", "tax_ro_tva_rd272"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": ["account_tax_report_ro_tva_rd271", "account_tax_report_ro_tva_rd272"]
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd271",
+      "code": "tax_ro_tva_rd271",
+      "name": {
+        "en_US": "26.1 - VAT - Purchases of goods, taxable at 21%",
+        "ro_RO": "26.1 - TVA - Achiziţii de bunuri si servicii, taxabile cu cota 21%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd27",
+      "sequence": 730,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd271_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "26_1 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["26_1 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd272",
+      "code": "tax_ro_tva_rd272",
+      "name": {
+        "en_US": "26.2 - VAT - Purchases of goods, taxable at 11%",
+        "ro_RO": "26.2 - TVA - Achiziţii de bunuri, taxabile cu cota 11%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_ro_tva_rd27",
+      "sequence": 740,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd272_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "26_2 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["26_2 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd28",
+      "code": "tax_ro_tva_rd28",
+      "name": {
+        "en_US": "27 - VAT - Flat-rate compensation for purchases of agricultural products and services from suppliers applying the special scheme for farmers",
+        "ro_RO": "27 - TVA - Compensația în cotă forfetară pentru achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_achiz",
+      "sequence": 750,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd28_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "27 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["27 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd29",
+      "code": "tax_ro_tva_rd29",
+      "name": {
+        "en_US": "28 - VAT - Flat-rate compensation adjustments",
+        "ro_RO": "28 - TVA - Regularizări privind  compensația în cotă forfetară"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_ro_tva_achiz",
+      "sequence": 760,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd29_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "28 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["28 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_total_rd31",
+      "code": "tax_ro_baza_total_rd31",
+      "name": {
+        "en_US": "30 - TAX BASE - TOTAL DEDUCTIBLE TAX (amount from row 20 to row 28, except row 20.1, 22.1, 26.1, 26.2)",
+        "ro_RO": "30 - BAZĂ FISCALĂ - TOTAL TAXĂ DEDUCTIBILĂ (sumă de la rd.20  până la rd.28, cu excepţia celor de la rd. 20.1, 22.1, 26.1, 26.2 )"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 770,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_total_rd31_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_baza_intracom_eu_a.balance + tax_ro_baza_achiz.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_baza_intracom_eu_a", "tax_ro_baza_achiz"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_total_rd31",
+      "code": "tax_ro_tva_total_rd31",
+      "name": {
+        "en_US": "30 - VAT - TOTAL DEDUCTIBLE TAX (amount from row 20 to row 28, except row 20.1, 22.1, 26.1, 26.2)",
+        "ro_RO": "30 - TVA - TOTAL TAXĂ DEDUCTIBILĂ (sumă de la rd.20  până la rd.28, cu excepţia celor de la rd. 20.1, 22.1, 26.1, 26.2 )"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 780,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_total_rd31_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_intracom_eu_a.balance + tax_ro_tva_achiz.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_tva_intracom_eu_a", "tax_ro_tva_achiz"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd32",
+      "code": "tax_ro_tva_rd32",
+      "name": {
+        "en_US": "31 - VAT - SUB-TOTAL TAX DEDUCTED PURSUANT TO ARTICLE 297 AND ARTICLE 298 OR ARTICLE 300 AND ARTICLE 298",
+        "ro_RO": "31 - TVA - SUB-TOTAL TAXĂ DEDUSĂ CONFORM ART. 297 ŞI ART. 298  SAU ART. 300 ŞI ART. 298 DIN CODUL FISCAL ȘI COMPENSAȚIE ÎN COTĂ FORFETARĂ"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 790,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd32_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_intracom_eu_a.balance + tax_ro_tva_achiz.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tax_ro_tva_intracom_eu_a", "tax_ro_tva_achiz"],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd33",
+      "code": "tax_ro_tva_rd33",
+      "name": {
+        "en_US": "32 - VAT - VAT actually refunded to foreign purchasers, including commission to authorised establishments",
+        "ro_RO": "32 - TVA - TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 800,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd33_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "32 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["32 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_baza_rd34",
+      "code": "tax_ro_baza_rd34",
+      "name": {
+        "en_US": "33 - TAX BASE - Deducted tax adjustments",
+        "ro_RO": "33 - BAZĂ FISCALĂ - Regularizări taxă dedusă"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 810,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_baza_rd34_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "33 - TAX BASE",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["33 - TAX BASE"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd34",
+      "code": "tax_ro_tva_rd34",
+      "name": {
+        "en_US": "33 - VAT - Deducted tax adjustments",
+        "ro_RO": "33 - TVA - Regularizări taxă dedusă"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 820,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd34_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "33 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["33 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd35",
+      "code": "tax_ro_tva_rd35",
+      "name": {
+        "en_US": "34 - VAT - Pro-rata adjustments / adjustments for capital goods",
+        "ro_RO": "34 - TVA - Ajustări conform pro-rata / ajustări de taxă"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 830,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "34 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["34 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd36",
+      "code": "tax_ro_tva_rd36",
+      "name": {
+        "en_US": "35 - VAT - TOTAL TAX DEDUCTED (row 31 + row 32 + row 33 + row 34)",
+        "ro_RO": "35 - TVA - TOTAL TAXĂ DEDUSĂ (rd.31+rd.32+rd.33+rd.34)"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 840,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd36_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "tax_ro_tva_intracom_eu_a.balance + tax_ro_tva_achiz.balance + tax_ro_tva_rd33.balance + tax_ro_tva_rd34.balance + tax_ro_tva_rd35.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "tax_ro_tva_intracom_eu_a",
+              "tax_ro_tva_achiz",
+              "tax_ro_tva_rd33",
+              "tax_ro_tva_rd34",
+              "tax_ro_tva_rd35"
+            ],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd40",
+      "code": "tax_ro_tva_rd40",
+      "name": {
+        "en_US": "39 - VAT - VAT differences to be paid established by the tax inspection authorities by means of a communicated decision and not paid by the date of submission of the VAT return",
+        "ro_RO": "39 - TVA - Diferenţe de TVA de plată stabilite de organele fiscale prin decizie comunicată  şi neachitate până la data depunerii decontului de TVA"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 850,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd40_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "39 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["39 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    },
+    {
+      "xmlid": "account_tax_report_ro_tva_rd43",
+      "code": "tax_ro_tva_rd43",
+      "name": {
+        "en_US": "42 - VAT - Negative VAT differences established by the tax inspection authorities by decision communicated by the date of submission of the VAT return",
+        "ro_RO": "42 - TVA - Diferenţe negative de TVA stabilite de organele de inspecţie fiscală prin decizie comunicată până la data depunerii decontului de TVA"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 860,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_ro_tva_rd43_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "42 - VAT",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["42 - VAT"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ],
+      "childXmlids": []
+    }
+  ]
+}

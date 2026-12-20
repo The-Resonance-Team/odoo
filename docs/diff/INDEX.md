@@ -220,3 +220,12 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Poland localization](l10n-pl.md) | Chart/tax bundle, chart-template defaults, VAT tax report structure, taxable supply date decisions, bank-verification payment checks, API response parsing and merge plan, GTU codes, tax office display name |
 | [Spain localization](l10n-es.md) | Partner identification (NIF/IDOtro priority, freelancer VAT, is_company), invoice-type classification, VAT regime codes and applicability, chart-template defaults and the Canary tax/fiscal-position switch |
 | [Switzerland localization](l10n-ch.md) | Swiss QR-bill payload and checks, QRR/SCOR references, invoice and wizard decisions, chart-template defaults and the VAT report structure |
+| [Austria localization](l10n-at.md) | Austrian chart/tax bundle, U1/U30 report structure, chart template defaults, liquidity and utility-bank tag plans, 3.2 tag migration decision |
+| [Belgium localization](l10n-be.md) | Belgian chart data and template defaults, OGM-VCS structured communication, selections, the VAT-disabled toggle and the VAT Return report structure |
+| [Denmark localization](l10n-dk.md) | Danish chart/tax/report data, chart defaults, Nemhandel endpoint/mode/send/response decisions and OIOUBL export helpers |
+| [Finland localization](l10n-fi.md) | Finnish payment references, chart/tax bundle, VAT report structure and chart-template defaults |
+| [Mexico localization](l10n-mx.md) | Chart, tax, tag and asset bundle, chart-template defaults and parent mapping, balance-tag and credit-note account rules, SAT tax selections and the DIOT report structure |
+| [Norway localization](l10n-no.md) | Chart template defaults, account/tax/group data, tax report structure, KID references, organisation/VAT checks, partner country deduction and Norway UBL export rules |
+| [Portugal localization](l10n-pt.md) | Chart, tax, group and fiscal-position bundle data, chart-template defaults, the PT price-included rounding policy and the VAT report structure |
+| [Romania localization](l10n-ro.md) | Chart-template defaults, account/tax/group/fiscal-position bundle, D300 report structure, NRC partner field, fiscal-position mapping and 1.1 migration targets |
+| [Sweden localization](l10n-se.md) | OCR payment references (Luhn, OCR2/3/4, vendor OCR checks), organization number from VAT, chart/tax data bundle, Skatterapport structure and chart-template defaults |

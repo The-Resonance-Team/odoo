@@ -1,0 +1,1270 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report",
+    "nb_NO": "Skattemelding"
+  },
+  "countryRef": "base.no",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "nb_NO": "Balansere"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_line_sales_goods_services_homeland",
+      "code": null,
+      "name": {
+        "en_US": "Sales of goods and services in Norway",
+        "nb_NO": "Salg av varer og tjenester i Norge"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_3",
+      "code": "BASE_3",
+      "name": {
+        "en_US": "3 Sales and withdrawals of goods and services (high rate 25%) - base",
+        "nb_NO": "3 Salg og uttak av varer og tjenester (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_3_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-3 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["3 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_3_tax",
+      "code": "TAX_3",
+      "name": {
+        "en_US": "3 Sales and withdrawals of goods and services (high rate 25%) - tax",
+        "nb_NO": "3 Salg og uttak av varer og tjenester (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_3_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-3 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["3 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_31",
+      "code": "BASE_31",
+      "name": {
+        "en_US": "31 Sales and withdrawals of goods and services (medium rate 15%) - base",
+        "nb_NO": "31 Salg og uttak av varer og tjenester (middels sats 15%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_31_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-31 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["31 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_31_tax",
+      "code": "TAX_31",
+      "name": {
+        "en_US": "31 Sales and withdrawals of goods and services (medium rate 15%) - tax",
+        "nb_NO": "31 Salg og uttak av varer og tjenester (middels sats 15%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_31_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-31 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["31 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_33",
+      "code": "BASE_33",
+      "name": {
+        "en_US": "33 Sales and withdrawals of goods and services (low rate 12%) - base",
+        "nb_NO": "33 Salg og uttak av varer og tjenester (lav sats 12%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_33_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-33 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["33 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_33_tax",
+      "code": "TAX_33",
+      "name": {
+        "en_US": "33 Sales and withdrawals of goods and services (low rate 12%) - tax",
+        "nb_NO": "33 Salg og uttak av varer og tjenester (lav sats 12%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_33_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-33 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["33 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_5",
+      "code": "BASE_5",
+      "name": {
+        "en_US": "5 Sales and purchases of goods and services exempt from VAT (0%)",
+        "nb_NO": "5 Salg og uttak av varer og tjenester som er fritatt for merverdiavgift (0%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-5 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["5 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_6",
+      "code": "BASE_6",
+      "name": {
+        "en_US": "6 Sales of goods and services exempt from the VAT Act (0%)",
+        "nb_NO": "6 Salg av varer og tjenester som er unntatt merverdiavgiftsloven (0%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_homeland",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_6_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-6 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["6 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_sales_goods_services_abroad",
+      "code": null,
+      "name": {
+        "en_US": "Sales of goods and services abroad",
+        "nb_NO": "Salg av varer og tjenester til utlandet"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_52",
+      "code": "BASE_52",
+      "name": {
+        "en_US": "52 Sales of goods and services abroad exempt from VAT (0%)",
+        "nb_NO": "52 Salg av varer og tjenester til utlandet som er fritatt for merverdiavgift (0%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sales_goods_services_abroad",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_52_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-52 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["52 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_purchases_goods_services_homeland",
+      "code": null,
+      "name": {
+        "en_US": "Purchases of goods and services in Norway",
+        "nb_NO": "Kjøp av varer og tjenester i Norge"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_1",
+      "code": "TAX_1",
+      "name": {
+        "en_US": "1 Purchases of goods and services with right of deduction (high rate 25%)",
+        "nb_NO": "1 Kjøp av varer og tjenester med fradragsrett (høy sats 25%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_services_homeland",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_1_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "1 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["1 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_11",
+      "code": "TAX_11",
+      "name": {
+        "en_US": "11 Purchases of goods and services with right of deduction (medium rate 15%)",
+        "nb_NO": "11 Kjøp av varer og tjenester med fradragsrett (middels sats 15%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_services_homeland",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "11 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["11 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_13",
+      "code": "TAX_13",
+      "name": {
+        "en_US": "13 Purchases of goods and services with right of deduction (low rate 12%)",
+        "nb_NO": "13 Kjøp av varer og tjenester med fradragsrett (lav sats 12%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_services_homeland",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_13_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "13 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["13 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_purchases_goods_abroad",
+      "code": null,
+      "name": {
+        "en_US": "Purchases of goods from abroad (imports)",
+        "nb_NO": "Kjøp av varer fra utlandet (import)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_14",
+      "code": "TAX_14",
+      "name": {
+        "en_US": "14 Deduction on purchases of goods from abroad (VAT paid on importation, high rate 25%)",
+        "nb_NO": "14 Fradrag på kjøp av varer fra utlandet (merverdiavgift betalt ved innførsel, høy sats 25%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_14_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "14 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["14 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_15",
+      "code": "TAX_15",
+      "name": {
+        "en_US": "15 Deduction on purchases of goods from abroad (VAT paid on importation, medium rate 15%)",
+        "nb_NO": "15 Fradrag på kjøp av varer fra utlandet (merverdiavgift betalt ved innførsel, middels sats 15%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "15 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["15 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_81",
+      "code": "BASE_81",
+      "name": {
+        "en_US": "81 Purchase of goods from abroad with right of deduction (high rate 25%) - base",
+        "nb_NO": "81 Kjøp av varer fra utlandet med fradragsrett (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_81_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "81 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["81 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_81_tax",
+      "code": "TAX_81",
+      "name": {
+        "en_US": "81 Purchase of goods from abroad with right of deduction (high rate 25%) - tax",
+        "nb_NO": "81 Kjøp av varer fra utlandet med fradragsrett (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_81_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "81 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["81 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_82",
+      "code": "BASE_82",
+      "name": {
+        "en_US": "82 Purchase of goods from abroad without right of deduction (high rate 25%) - base",
+        "nb_NO": "82 Kjøp av varer fra utlandet uten fradragsrett (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_82_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "82 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["82 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_82_tax",
+      "code": "TAX_82",
+      "name": {
+        "en_US": "82 Purchase of goods from abroad without right of deduction (high rate 25%) - tax",
+        "nb_NO": "82 Kjøp av varer fra utlandet uten fradragsrett (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_82_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "82 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["82 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_83",
+      "code": "BASE_83",
+      "name": {
+        "en_US": "83 Purchase of goods from abroad with right of deduction (medium rate 15%) - base",
+        "nb_NO": "83 Kjøp av varer fra utlandet med fradragsrett (middels sats 15%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_83_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "83 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["83 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_83_tax",
+      "code": "TAX_83",
+      "name": {
+        "en_US": "83 Purchase of goods from abroad with right of deduction (medium rate 15%) - tax",
+        "nb_NO": "83 Kjøp av varer fra utlandet med fradragsrett (middels sats 15%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_83_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "83 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["83 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_84",
+      "code": "BASE_84",
+      "name": {
+        "en_US": "84 Purchases of goods from abroad that are not deductible (medium rate 15%) - base",
+        "nb_NO": "84 Kjøp av varer fra utlandet som er uten fradragsrett (middels sats 15%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_84_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "84 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["84 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_84_tax",
+      "code": "TAX_84",
+      "name": {
+        "en_US": "84 Purchases of goods from abroad that are not deductible (medium rate 15%) - tax",
+        "nb_NO": "84 Kjøp av varer fra utlandet som er uten fradragsrett (middels sats 15%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_84_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "84 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["84 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_85",
+      "code": "BASE_85",
+      "name": {
+        "en_US": "85 Purchases of goods from abroad on which VAT is not charged (zero rate 0%)",
+        "nb_NO": "85 Kjøp av varer fra utlandet som det ikke skal beregnes merverdiavgift på (nullsats 0%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_goods_abroad",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_85_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "85 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["85 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_purchases_services_abroad",
+      "code": null,
+      "name": {
+        "en_US": "Purchases of services from abroad (imports)",
+        "nb_NO": "Kjøp av tjenester fra utlandet (import)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_86",
+      "code": "BASE_86",
+      "name": {
+        "en_US": "86 Purchase of services from abroad with right of deduction (high rate 25%) - base",
+        "nb_NO": "86 Kjøp av tjenester fra utlandet med fradragsrett (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 310,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_86_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "86 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["86 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_86_tax",
+      "code": "TAX_86",
+      "name": {
+        "en_US": "86 Purchase of services from abroad with right of deduction (high rate 25%) - tax",
+        "nb_NO": "86 Kjøp av tjenester fra utlandet med fradragsrett (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_86_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "86 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["86 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_87",
+      "code": "BASE_87",
+      "name": {
+        "en_US": "87 Purchase of services from abroad without deductibility (high rate 25%) - base",
+        "nb_NO": "87 Kjøp av tjenester fra utlandet uten fradragsrett (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 330,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_87_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "87 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["87 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_87_tax",
+      "code": "TAX_87",
+      "name": {
+        "en_US": "87 Purchase of services from abroad without deductibility (high rate 25%) - tax",
+        "nb_NO": "87 Kjøp av tjenester fra utlandet uten fradragsrett (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_87_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "87 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["87 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_88",
+      "code": "BASE_88",
+      "name": {
+        "en_US": "88 Purchase of services from abroad with right of deduction (low rate 12%) - base",
+        "nb_NO": "88 Kjøp av tjenester fra utlandet med fradragsrett (lav sats 12%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_88_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "88 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["88 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_88_tax",
+      "code": "TAX_88",
+      "name": {
+        "en_US": "88 Purchase of services from abroad with right of deduction (low rate 12%) - tax",
+        "nb_NO": "88 Kjøp av tjenester fra utlandet med fradragsrett (lav sats 12%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 360,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_88_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "88 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["88 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_89",
+      "code": "BASE_89",
+      "name": {
+        "en_US": "89 Purchase of services from abroad without deductibility (low rate 12%) - base",
+        "nb_NO": "89 Kjøp av tjenester fra utlandet uten fradragsrett (lav sats 12%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 370,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_89_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "89 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["89 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_89_tax",
+      "code": "TAX_89",
+      "name": {
+        "en_US": "89 Purchase of services from abroad without deductibility (low rate 12%) - tax",
+        "nb_NO": "89 Kjøp av tjenester fra utlandet uten fradragsrett (lav sats 12%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_purchases_services_abroad",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_89_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "89 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["89 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_fish_etc",
+      "code": null,
+      "name": {
+        "en_US": "Fish, etc.",
+        "nb_NO": "Fisk mv."
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 390,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_12",
+      "code": "TAX_12",
+      "name": {
+        "en_US": "12 Purchase of fish and other marine wildlife resources (11.11%)",
+        "nb_NO": "12 Kjøp av fisk og andre marine viltlevende ressurser (11,11%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_fish_etc",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_12_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "12 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_32",
+      "code": "BASE_32",
+      "name": {
+        "en_US": "32 Sale of fish and other marine wildlife resources (11.11%) - base",
+        "nb_NO": "32 Salg av fisk og andre marine viltlevende ressurser (11,11%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_fish_etc",
+      "sequence": 410,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_32_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-32 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["32 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_32_tax",
+      "code": "TAX_32",
+      "name": {
+        "en_US": "32 Sale of fish and other marine wildlife resources (11.11%) - tax",
+        "nb_NO": "32 Salg av fisk og andre marine viltlevende ressurser (11,11%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_fish_etc",
+      "sequence": 420,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_32_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-32 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["32 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_emission_and_gold",
+      "code": null,
+      "name": {
+        "en_US": "Carbon credits and gold"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 430,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_code_51",
+      "code": "BASE_51",
+      "name": {
+        "en_US": "51 Sale of carbon credits and gold to traders (0%)",
+        "nb_NO": "51 Salg av klimakvoter og gull til næringsdrivende (0%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_emission_and_gold",
+      "sequence": 440,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_51_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-51 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["51 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_91",
+      "code": "BASE_91",
+      "name": {
+        "en_US": "91 Purchase of carbon credits and gold with deductibility (high rate 25%) - base",
+        "nb_NO": "91 Kjøp av klimakvoter og gull med fradragsrett (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_emission_and_gold",
+      "sequence": 450,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_91_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "91 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["91 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_91_tax",
+      "code": "TAX_91",
+      "name": {
+        "en_US": "91 Purchase of carbon credits and gold with deductibility (high rate 25%) - tax",
+        "nb_NO": "91 Kjøp av klimakvoter og gull med fradragsrett (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_emission_and_gold",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_91_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "91 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["91 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_92",
+      "code": "BASE_92",
+      "name": {
+        "en_US": "92 Purchase of carbon credits and gold without deductibility (high rate 25%) - base",
+        "nb_NO": "92 Kjøp av klimakvoter og gull uten fradragsrett (høy sats 25%) - grunnlag"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_emission_and_gold",
+      "sequence": 470,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_92_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "92 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["92 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_code_92_tax",
+      "code": "TAX_92",
+      "name": {
+        "en_US": "92 Purchase of carbon credits and gold without deductibility (high rate 25%) - tax",
+        "nb_NO": "92 Kjøp av klimakvoter og gull uten fradragsrett (høy sats 25%) - avgift"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_emission_and_gold",
+      "sequence": 480,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_code_92_tax_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "92 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["92 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_sum",
+      "code": null,
+      "name": {
+        "en_US": "Sum",
+        "nb_NO": "Sum"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 490,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_to_be_paid",
+      "code": "SUM",
+      "name": {
+        "en_US": "Tax to pay",
+        "nb_NO": "Avgift å betale"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "tax_report_line_sum",
+      "sequence": 500,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_to_be_paid_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "TAX_3.balance+TAX_31.balance+TAX_32.balance+TAX_33.balance+TAX_81.balance+TAX_82.balance+TAX_83.balance+TAX_84.balance+TAX_86.balance+TAX_87.balance+TAX_88.balance+TAX_89.balance+TAX_91.balance+TAX_92.balance-TAX_1.balance-TAX_11.balance-TAX_12.balance-TAX_13.balance-TAX_14.balance-TAX_15.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "TAX_3",
+              "TAX_31",
+              "TAX_32",
+              "TAX_33",
+              "TAX_81",
+              "TAX_82",
+              "TAX_83",
+              "TAX_84",
+              "TAX_86",
+              "TAX_87",
+              "TAX_88",
+              "TAX_89",
+              "TAX_91",
+              "TAX_92",
+              "TAX_1",
+              "TAX_11",
+              "TAX_12",
+              "TAX_13",
+              "TAX_14",
+              "TAX_15"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

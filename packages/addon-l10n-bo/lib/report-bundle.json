@@ -1,0 +1,3148 @@
+{
+  "provenance": {
+    "module": "l10n_bo",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "columns": 2,
+    "lines": 83,
+    "expressions": 144,
+    "taxTagsExpressions": 20,
+    "aggregationExpressions": 106,
+    "externalExpressions": 18,
+    "otherEngineExpressions": 0,
+    "auditableFalse": 70,
+    "subformulas": 38,
+    "linesWithChildren": 13,
+    "rootLines": 4,
+    "linesWithExpressions": 70,
+    "referencedTags": 20,
+    "referencedLineCodes": 59
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "es_419": "Informe Fiscal"
+    },
+    "countryRef": "base.bo",
+    "rootReportRef": "account.generic_tax_report",
+    "availabilityCondition": "country",
+    "allowForeignVat": true,
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "l10n_bo_tax_report_code",
+        "sequence": 20,
+        "name": {
+          "en_US": "Code",
+          "es_419": "Código"
+        },
+        "expressionLabel": "code",
+        "figureType": "string"
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_balance",
+        "sequence": 30,
+        "name": {
+          "en_US": "Balance",
+          "es_419": "Saldo"
+        },
+        "expressionLabel": "balance",
+        "figureType": "integer"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "l10n_bo_tax_report_iva",
+        "code": "l10n_bo_tax_report_iva",
+        "name": {
+          "en_US": "Value Added Tax (IVA) - Form 200 v.5",
+          "es_419": "Impuesto al Valor Agregado (IVA) - Formulario 200 v.5"
+        },
+        "parentXmlid": null,
+        "sequence": 40,
+        "hierarchyLevel": 0,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_debit",
+        "code": "l10n_bo_tax_report_iva_debit",
+        "name": {
+          "en_US": "Determination of the Fiscal Debit",
+          "es_419": "Determinación del Débito Fiscal"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva",
+        "sequence": 50,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_13",
+        "code": "l10n_bo_tax_report_iva_13",
+        "name": {
+          "en_US": "Sales of taxed goods and/or services in the domestic market, excepting sales taxed at Zero Rate",
+          "es_419": "Ventas de bienes y/o servicios gravados en el mercado interno, excepto ventas gravadas con Tasa Cero"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 60,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_13_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "13",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_13_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IVA 13",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 13"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_14",
+        "code": "l10n_bo_tax_report_iva_14",
+        "name": {
+          "en_US": "Export of goods and exempt operations",
+          "es_419": "Exportación de bienes y operaciones exentas"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 70,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_14_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "14",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_14_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IVA 14",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 14"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_15",
+        "code": "l10n_bo_tax_report_iva_15",
+        "name": {
+          "en_US": "Sales taxed at Zero Rate",
+          "es_419": "Ventas gravadas a Tasa Cero"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 80,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_15_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "15",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_15_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IVA 15",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 15"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_505",
+        "code": "l10n_bo_tax_report_iva_505",
+        "name": {
+          "en_US": "Untaxed sales and operations not subject to IVA",
+          "es_419": "Ventas no gravadas y operaciones que no son objeto del IVA"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 90,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_505_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "505",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_505_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IVA 505",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 505"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_16",
+        "code": "l10n_bo_tax_report_iva_16",
+        "name": {
+          "en_US": "Value attributed to retired goods and/or services and private consumption",
+          "es_419": "Valor atribuido a bienes y/o servicios retirados y consumos particulares"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 100,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_16_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "16",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_16_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 16",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 16"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_17",
+        "code": "l10n_bo_tax_report_iva_17",
+        "name": {
+          "en_US": "Returns and rescinders performed during the period",
+          "es_419": "Devoluciones y rescisiones efectuadas en el período"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 110,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_17_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "17",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_17_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 17",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 17"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_18",
+        "code": "l10n_bo_tax_report_iva_18",
+        "name": {
+          "en_US": "Discounts, bonuses and rebates obtained during the period",
+          "es_419": "Descuentos, bonificaciones y rebajas obtenidas en el período"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 120,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_18_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "18",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_18_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 18",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 18"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_39",
+        "code": "l10n_bo_tax_report_iva_39",
+        "name": {
+          "en_US": "Tax Payable corresponding to: (C13+C16+C17+C18) * 13%",
+          "es_419": "Débito Fiscal correspondiente a: (C13+C16+C17+C18) * 13%"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 130,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_39_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "39",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_39_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.13 * (l10n_bo_tax_report_iva_13.balance + l10n_bo_tax_report_iva_16.balance + l10n_bo_tax_report_iva_17.balance + l10n_bo_tax_report_iva_18.balance)",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_13",
+                "l10n_bo_tax_report_iva_16",
+                "l10n_bo_tax_report_iva_17",
+                "l10n_bo_tax_report_iva_18"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_55",
+        "code": "l10n_bo_tax_report_iva_debit_donations",
+        "name": {
+          "en_US": "Adjusted Tax Payable based on refunds",
+          "es_419": "Débito Fiscal Actualizado correspondiente a Reintegros"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 140,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_55_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "55",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_55_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 55",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 55"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_19",
+        "code": "l10n_bo_tax_report_iva_19",
+        "name": {
+          "en_US": "Adjusted Tax Payable based on Reconciliations",
+          "es_419": "Débito Fiscal Actualizado correspondiente a Conciliaciones"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 150,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_19_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "19",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_19_tax_amount_balance",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "IVA 19",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 19"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_19_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_19.tax_amount - l10n_bo_tax_report_iva_39.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_19", "l10n_bo_tax_report_iva_39"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_1002",
+        "code": "l10n_bo_tax_report_iva_1002",
+        "name": {
+          "en_US": "Total Tax Payable of the period (C39+C55+C19)",
+          "es_419": "Total Débito Fiscal del período (C39+C55+C19)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_debit",
+        "sequence": 160,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1002_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1002",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1002_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_39.balance + l10n_bo_tax_report_iva_debit_donations.balance + l10n_bo_tax_report_iva_19.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_39",
+                "l10n_bo_tax_report_iva_debit_donations",
+                "l10n_bo_tax_report_iva_19"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_credit",
+        "code": "l10n_bo_tax_report_iva_credit",
+        "name": {
+          "en_US": "Determination of the Tax Credit",
+          "es_419": "Determinación del Crédito Fiscal"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva",
+        "sequence": 170,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_11",
+        "code": "l10n_bo_tax_report_iva_11",
+        "name": {
+          "en_US": "Total purchases corresponding to taxed and/or non-taxed activities",
+          "es_419": "Total Compras correspondientes a actividades gravadas y/o no gravadas"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 180,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_11_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "11",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_11_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 11",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 11"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_26",
+        "code": "l10n_bo_tax_report_iva_26",
+        "name": {
+          "en_US": "Purchases corresponding to taxed activities",
+          "es_419": "Compras directamente vinculadas a actividades gravadas"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 190,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_26_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "26",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_26_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 26",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 26"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_31",
+        "code": "l10n_bo_tax_report_iva_31",
+        "name": {
+          "en_US": "Purchases for which it is not possible to discriminate between taxed and non-taxed activities",
+          "es_419": "Compras en las que no es posible discriminar su vinculación con actividades gravadas y no gravadas"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 200,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_31_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "31",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_31_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 31",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 31"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_27",
+        "code": "l10n_bo_tax_report_iva_27",
+        "name": {
+          "en_US": "Returns and rescinders received during the period",
+          "es_419": "Devoluciones y rescisiones recibidas en el período"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 210,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_27_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "27",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_27_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 27",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 27"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_28",
+        "code": "l10n_bo_tax_report_iva_28",
+        "name": {
+          "en_US": "Discounts, bonuses and rebates granted during the period",
+          "es_419": "Descuentos, bonificaciones y rebajas otorgadas en el período"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 220,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_28_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "28",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_28_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA 28",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 28"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_114",
+        "code": "l10n_bo_tax_report_iva_114",
+        "name": {
+          "en_US": "Tax Credit: (C26+C27+C28) * 13%",
+          "es_419": "Crédito Fiscal correspondiente a: (C26+C27+C28) * 13%"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 230,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_114_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "114",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_114_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.13 * (l10n_bo_tax_report_iva_26.balance + l10n_bo_tax_report_iva_27.balance + l10n_bo_tax_report_iva_28.balance)",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_26",
+                "l10n_bo_tax_report_iva_27",
+                "l10n_bo_tax_report_iva_28"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_30",
+        "code": "l10n_bo_tax_report_iva_30",
+        "name": {
+          "en_US": "Adjusted Tax Credit based on Reconciliations",
+          "es_419": "Crédito Fiscal Actualizado correspondiente a Conciliaciones"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 240,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_30_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "30",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_30_tax_amount_balance",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "IVA 30",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IVA 30"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_30_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_30.tax_amount - l10n_bo_tax_report_iva_114.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_30", "l10n_bo_tax_report_iva_114"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_1003",
+        "code": "l10n_bo_tax_report_iva_1003",
+        "name": {
+          "en_US": "Proportional tax credit corresponding to taxed activities C31*(C13+C14)/(C13+C14+C15+C505) * 13%",
+          "es_419": "Crédito Fiscal proporcional correspondiente a la actividad gravada C31*(C13+C14)/(C13+C14+C15+C505) * 13%"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 250,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1003_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1003",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1003_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.13 * l10n_bo_tax_report_iva_31.balance * (l10n_bo_tax_report_iva_13.balance + l10n_bo_tax_report_iva_14.balance) / (l10n_bo_tax_report_iva_13.balance + l10n_bo_tax_report_iva_14.balance + l10n_bo_tax_report_iva_15.balance + l10n_bo_tax_report_iva_505.balance)",
+            "subformula": "ignore_zero_division",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_31",
+                "l10n_bo_tax_report_iva_13",
+                "l10n_bo_tax_report_iva_14",
+                "l10n_bo_tax_report_iva_15",
+                "l10n_bo_tax_report_iva_505"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_1004",
+        "code": "l10n_bo_tax_report_iva_1004",
+        "name": {
+          "en_US": "Total Fiscal Credit for the period (C114+C30+C1003)",
+          "es_419": "Total Crédito Fiscal del período (C114+C30+C1003)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_credit",
+        "sequence": 260,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1004_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1004",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1004_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_114.balance + l10n_bo_tax_report_iva_30.balance + l10n_bo_tax_report_iva_1003.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_114",
+                "l10n_bo_tax_report_iva_30",
+                "l10n_bo_tax_report_iva_1003"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_difference",
+        "code": "l10n_bo_tax_report_iva_difference",
+        "name": {
+          "en_US": "Determination of the difference",
+          "es_419": "Determinación de la Diferencia"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva",
+        "sequence": 270,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_693",
+        "code": "l10n_bo_tax_report_iva_693",
+        "name": {
+          "en_US": "Difference in favor of the Taxpayer (C1004-C1002; If >0)",
+          "es_419": "Diferencia a favor del Contribuyente (C1004-C1002; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 280,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_693_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "693",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_693_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_1004.balance - l10n_bo_tax_report_iva_1002.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_1004", "l10n_bo_tax_report_iva_1002"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_909",
+        "code": "l10n_bo_tax_report_iva_909",
+        "name": {
+          "en_US": "Difference in favor of the Tax Authority or determined Tax Amount (C1002-C1004; If >0)",
+          "es_419": "Diferencia a favor del Fisco o Impuesto Determinado (C1002-C1004; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 290,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_909_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "909",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_909_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_1002.balance - l10n_bo_tax_report_iva_1004.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_1002", "l10n_bo_tax_report_iva_1004"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_635",
+        "code": "l10n_bo_tax_report_iva_635",
+        "name": {
+          "en_US": "Tax Credit balance to offset for the previous period (C592 of the Form for the previous period)",
+          "es_419": "Saldo de Crédito Fiscal del período anterior a compensar (C592 del Formulario del período anterior)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 300,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_635_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "635",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_635_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_648",
+        "code": "l10n_bo_tax_report_iva_648",
+        "name": {
+          "en_US": "Value Adjustment on the Tax Credit balance for the previous period",
+          "es_419": "Actualización de valor sobre el saldo de Crédito Fiscal del período anterior"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 310,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_648_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "648",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_648_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_1001",
+        "code": "l10n_bo_tax_report_iva_1001",
+        "name": {
+          "en_US": "Tax Balance Determined in favor of the Tax Authority (C909-C635-C648; If >0)",
+          "es_419": "Saldo de Impuesto Determinado a favor del Fisco (C909-C635-C648; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 320,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1001_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1001",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_1001_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_909.balance - l10n_bo_tax_report_iva_635.balance - l10n_bo_tax_report_iva_648.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_909",
+                "l10n_bo_tax_report_iva_635",
+                "l10n_bo_tax_report_iva_648"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_621",
+        "code": "l10n_bo_tax_report_iva_621",
+        "name": {
+          "en_US": "Payment to account of 50% of paid employer contributions",
+          "es_419": "Pago a cuenta del 50% de contribuciones patronales pagadas del periodo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 330,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_621_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "621",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_621_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_629",
+        "code": "l10n_bo_tax_report_iva_629",
+        "name": {
+          "en_US": "Balance in favour of the Tax Authority after offsetting payments on account for employer's contributions (C1001 -C621; If > 0) ((C621 - C1001; If > 0) = 0)",
+          "es_419": "Saldo a favor del Fisco despues de compensar pagos a cuenta por contribuciones patronales (C1001 -C621; Si > 0)((C621 - C1001; Si > 0) = 0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 340,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_629_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "629",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_629_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_1001.balance - l10n_bo_tax_report_iva_621.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_1001", "l10n_bo_tax_report_iva_621"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_622",
+        "code": "l10n_bo_tax_report_iva_622",
+        "name": {
+          "en_US": "Payments to Account already made in Declarations and/or Payment Tickets corresponding to the declared period",
+          "es_419": "Pagos a Cuenta realizados en DD.JJ. y/o Boletas de Pago correspondientes al período que se declara"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 350,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_622_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "622",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_622_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_640",
+        "code": "l10n_bo_tax_report_iva_640",
+        "name": {
+          "en_US": "Balance of Payments on Account to offset from the previous period (C747 of the Form for the previous period)",
+          "es_419": "Saldo de Pagos a Cuenta del período anterior a compensar (C747 del Formulario del período anterior)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 360,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_640_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "640",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_640_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_643",
+        "code": "l10n_bo_tax_report_iva_643",
+        "name": {
+          "en_US": "Balance for Payments on Account in favor of the Taxpayer (C640+C622-C629; If >0)",
+          "es_419": "Saldo por Pagos a Cuenta a favor del Contribuyente (C640+C622-C629; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 370,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_643_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "643",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_643_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_640.balance + l10n_bo_tax_report_iva_622.balance - l10n_bo_tax_report_iva_629.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_640",
+                "l10n_bo_tax_report_iva_622",
+                "l10n_bo_tax_report_iva_629"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_468",
+        "code": "l10n_bo_tax_report_iva_468",
+        "name": {
+          "en_US": "Balance in favor of the Tax Authority after offsetting payments on account (C629-C622-C640; If >0)",
+          "es_419": "Saldo a favor del fisco despues de compensar pagos a cuenta (C629-C622-C640; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 380,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_468_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "468",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_468_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_629.balance - l10n_bo_tax_report_iva_622.balance - l10n_bo_tax_report_iva_640.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_629",
+                "l10n_bo_tax_report_iva_622",
+                "l10n_bo_tax_report_iva_640"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_465",
+        "code": "l10n_bo_tax_report_iva_465",
+        "name": {
+          "en_US": "5% payment for purchases to SIETE-RG taxpayers",
+          "es_419": "Pago a cuenta del 5% por compras a contribuyentes del SIETE- RG"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 390,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_465_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "465",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_465_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_466",
+        "code": "l10n_bo_tax_report_iva_466",
+        "name": {
+          "en_US": "Balance of Payments on Account for 5% of purchases to SIETE-RG taxpayers (C469 of the previous period)",
+          "es_419": "Saldo de Pagos a cuenta 5% por compras a contribuyentes del SIETE- RG (C469 del periodo anterior)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 400,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_466_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "466",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_466_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_467",
+        "code": "l10n_bo_tax_report_iva_467",
+        "name": {
+          "en_US": "Balance in favor after offsetting 5% of payments on account for purchases from SIETE-RG taxpayers (C465+C466-C468; If >0)",
+          "es_419": "Saldo a favor despues de compensar pagos a cuenta 5% por compras a contribuyentes SIETE- RG (C465+C466-C468; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 410,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_467_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "467",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_467_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_465.balance + l10n_bo_tax_report_iva_466.balance - l10n_bo_tax_report_iva_468.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_465",
+                "l10n_bo_tax_report_iva_466",
+                "l10n_bo_tax_report_iva_468"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_996",
+        "code": "l10n_bo_tax_report_iva_996",
+        "name": {
+          "en_US": "Balance in favor of the Tax Authority (C468-C465-C466; If >0)",
+          "es_419": "Saldo a favor del Fisco (C468-C465-C466; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_difference",
+        "sequence": 420,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_996_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "996",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_996_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_468.balance - l10n_bo_tax_report_iva_465.balance - l10n_bo_tax_report_iva_466.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_468",
+                "l10n_bo_tax_report_iva_465",
+                "l10n_bo_tax_report_iva_466"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_payable",
+        "code": "l10n_bo_tax_report_iva_payable",
+        "name": {
+          "en_US": "Determination of Tax Payable",
+          "es_419": "Determinación de la Deuda Tributaria"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva",
+        "sequence": 430,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_924",
+        "code": "l10n_bo_tax_report_iva_924",
+        "name": {
+          "en_US": "Unpaid Tax (C996)",
+          "es_419": "Tributo Omitido (C996)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_payable",
+        "sequence": 440,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_924_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "924",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_924_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_996.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_996"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_925",
+        "code": "l10n_bo_tax_report_iva_925",
+        "name": {
+          "en_US": "Value Adjustment on Unpaid Tax",
+          "es_419": "Actualización de valor sobre Tributo Omitido"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_payable",
+        "sequence": 450,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_925_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "925",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_925_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_938",
+        "code": "l10n_bo_tax_report_iva_938",
+        "name": {
+          "en_US": "Interest on Adjusted Unpaid Tax",
+          "es_419": "Intereses sobre Tributo Omitido Actualizado"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_payable",
+        "sequence": 460,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_938_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "938",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_938_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_954",
+        "code": "l10n_bo_tax_report_iva_954",
+        "name": {
+          "en_US": "Fine for Non-Compliance to Formal Duty (IDF) for overdue declaration",
+          "es_419": "Multa por Incumplimiento al Deber Formal (IDF) por presentación fuera de plazo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_payable",
+        "sequence": 470,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_954_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "954",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_954_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_967",
+        "code": "l10n_bo_tax_report_iva_967",
+        "name": {
+          "en_US": "Fine levied by the IDF for late declaration of a correction in the Tax Amount",
+          "es_419": "Multa por IDF por Incremento del Impuesto Determinado en DD.JJ. Rectificatoria presentada fuera de plazo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_payable",
+        "sequence": 480,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_967_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "967",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_967_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_955",
+        "code": "l10n_bo_tax_report_iva_955",
+        "name": {
+          "en_US": "Total Tax Payable (C924+C925+C938+C954+C967)",
+          "es_419": "Total Deuda Tributaria (C924+C925+C938+C954+C967)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_payable",
+        "sequence": 490,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_955_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "955",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_955_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_924.balance + l10n_bo_tax_report_iva_925.balance + l10n_bo_tax_report_iva_938.balance + l10n_bo_tax_report_iva_954.balance + l10n_bo_tax_report_iva_967.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_924",
+                "l10n_bo_tax_report_iva_925",
+                "l10n_bo_tax_report_iva_938",
+                "l10n_bo_tax_report_iva_954",
+                "l10n_bo_tax_report_iva_967"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_balance",
+        "code": "l10n_bo_tax_report_iva_balance",
+        "name": {
+          "en_US": "Definitive balance",
+          "es_419": "Saldo Definitivo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva",
+        "sequence": 500,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_592",
+        "code": "l10n_bo_tax_report_iva_592",
+        "name": {
+          "en_US": "Final Tax Credit Balance in favor of the Taxpayer for the next period (C693+C635+C648-C909; If >0)",
+          "es_419": "Saldo definitivo de Crédito Fiscal a favor del Contribuyente para el siguiente período (C693+C635+C648-C909; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_balance",
+        "sequence": 510,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_592_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "592",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_592_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_693.balance + l10n_bo_tax_report_iva_635.balance + l10n_bo_tax_report_iva_648.balance - l10n_bo_tax_report_iva_909.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_iva_693",
+                "l10n_bo_tax_report_iva_635",
+                "l10n_bo_tax_report_iva_648",
+                "l10n_bo_tax_report_iva_909"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_469",
+        "code": "l10n_bo_tax_report_iva_469",
+        "name": {
+          "en_US": "Final Balance for Payments on Account in favor of the taxpayer of the 5% for purchases to SIETE-RG contributors for the next period (C467; Yes )",
+          "es_419": "Saldo definitivo por Pagos a Cuenta a favor del contribuyente del 5% por compras a contribuyentes del SIETE-RG para el siguiente periodo (C467; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_balance",
+        "sequence": 520,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_469_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "469",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_469_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_467.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_467"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_747",
+        "code": "l10n_bo_tax_report_iva_747",
+        "name": {
+          "en_US": "Final Balance for Payments on Account in favor of the Taxpayer for the next period (C643-C955; If>0)",
+          "es_419": "Saldo definitivo por Pagos a Cuenta a favor del Contribuyente para el siguiente período (C643-C955; Si>0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_balance",
+        "sequence": 530,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_747_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "747",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_747_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_643.balance - l10n_bo_tax_report_iva_955.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_643", "l10n_bo_tax_report_iva_955"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_iva_646",
+        "code": "l10n_bo_tax_report_iva_646",
+        "name": {
+          "en_US": "Final balance in favour of the Tax Authority (C996 or (C955-C643) as appropriate; If >0)",
+          "es_419": "Saldo definitivo a favor del Fisco (C996 ó (C955-C643) según corresponda; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_iva_balance",
+        "sequence": 540,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_iva_646_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "646",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_iva_646_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_iva_955.balance - l10n_bo_tax_report_iva_643.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_iva_955", "l10n_bo_tax_report_iva_643"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it",
+        "code": "l10n_bo_tax_report_it",
+        "name": {
+          "en_US": "Transaction Tax (IT) - Form 400 v.5",
+          "es_419": "Impuesto a las Transacciones (IT) - Formulario 400 v.5"
+        },
+        "parentXmlid": null,
+        "sequence": 550,
+        "hierarchyLevel": 0,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_base",
+        "code": "l10n_bo_tax_report_it_base",
+        "name": {
+          "en_US": "Determination of the Base Amount and the Tax Amount",
+          "es_419": "Determinación de la Base Imponible e Impuesto"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it",
+        "sequence": 560,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_13",
+        "code": "l10n_bo_tax_report_it_13",
+        "name": {
+          "en_US": "Total gross income earned and/or received in kind (including exempt income)",
+          "es_419": "Total ingresos brutos devengados y/o percibidos en especie (incluye ingresos exentos)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_base",
+        "sequence": 570,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_13_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "13",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_13_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_32.balance + l10n_bo_tax_report_it_24.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_32", "l10n_bo_tax_report_it_24"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_32",
+        "code": "l10n_bo_tax_report_it_32",
+        "name": {
+          "en_US": "Exempt income",
+          "es_419": "Ingresos exentos"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_base",
+        "sequence": 580,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_32_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "32",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_32_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IT 32",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IT 32"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_24",
+        "code": "l10n_bo_tax_report_it_24",
+        "name": {
+          "en_US": "Taxable base (C13 - C32)",
+          "es_419": "Base imponible (C13 - C32)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_base",
+        "sequence": 590,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_24_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "24",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_24_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IT 24",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["IT 24"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_909",
+        "code": "l10n_bo_tax_report_it_909",
+        "name": {
+          "en_US": "Determined tax (C24 * 3%)",
+          "es_419": "Impuesto Determinado (C24 * 3%)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_base",
+        "sequence": 600,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_909_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "909",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_909_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_24.balance * 0.03",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_24"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_balance",
+        "code": "l10n_bo_tax_report_it_balance",
+        "name": {
+          "en_US": "Determination of the Balance",
+          "es_419": "Determinación del Saldo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it",
+        "sequence": 610,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_664",
+        "code": "l10n_bo_tax_report_it_664",
+        "name": {
+          "en_US": "Paid IUE to offset (1st Instance or “Balance of IUE to offset” of Form 400, C619 of the previous period)",
+          "es_419": "IUE pagado a compensar (1ra. Instancia o “Saldo IUE a compensar” del Formulario 400, C619 del período anterior)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_balance",
+        "sequence": 620,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_664_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "664",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_664_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_1001",
+        "code": "l10n_bo_tax_report_it_1001",
+        "name": {
+          "en_US": "Tax Balance Determined in favor of the Tax Authority (C909 - C664; If >0)",
+          "es_419": "Saldo de Impuesto Determinado a favor del Fisco (C909 - C664; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_balance",
+        "sequence": 630,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_1001_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1001",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_1001_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_909.balance - l10n_bo_tax_report_it_664.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_909", "l10n_bo_tax_report_it_664"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_622",
+        "code": "l10n_bo_tax_report_it_622",
+        "name": {
+          "en_US": "Payments to Account already made in Declarations and/or Payment Tickets corresponding to the declared period",
+          "es_419": "Pagos a Cuenta realizados en DD.JJ. y/o Boletas de Pago correspondientes al período que se declara"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_balance",
+        "sequence": 640,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_622_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "622",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_622_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_640",
+        "code": "l10n_bo_tax_report_it_640",
+        "name": {
+          "en_US": "Balance of Payments on Account to offset from the previous period (C747 of Form 400 of the previous period)",
+          "es_419": "Saldo de Pagos a Cuenta del periodo anterior a compensar (C747 del Formulario 400 del período anterior)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_balance",
+        "sequence": 650,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_640_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "640",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_640_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_643",
+        "code": "l10n_bo_tax_report_it_643",
+        "name": {
+          "en_US": "Balance for Payments on Account in favor of the Taxpayer (C622+C640-C1001; If >0)",
+          "es_419": "Saldo por Pagos a Cuenta a favor del Contribuyente (C622+C640-C1001; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_balance",
+        "sequence": 660,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_643_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "643",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_643_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_622.balance + l10n_bo_tax_report_it_640.balance - l10n_bo_tax_report_it_1001.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_it_622",
+                "l10n_bo_tax_report_it_640",
+                "l10n_bo_tax_report_it_1001"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_996",
+        "code": "l10n_bo_tax_report_it_996",
+        "name": {
+          "en_US": "Balance in favor of the Tax Authority (C1001-C622-C640; If >0)",
+          "es_419": "Saldo a favor del Fisco (C1001-C622-C640; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_balance",
+        "sequence": 670,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_996_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "996",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_996_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_1001.balance - l10n_bo_tax_report_it_622.balance - l10n_bo_tax_report_it_640.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_it_1001",
+                "l10n_bo_tax_report_it_622",
+                "l10n_bo_tax_report_it_640"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_payable",
+        "code": "l10n_bo_tax_report_it_payable",
+        "name": {
+          "en_US": "Determination of Tax Payable",
+          "es_419": "Determinación de la Deuda Tributaria"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it",
+        "sequence": 680,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_924",
+        "code": "l10n_bo_tax_report_it_924",
+        "name": {
+          "en_US": "Unpaid Tax (C996)",
+          "es_419": "Tributo Omitido (C996)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_payable",
+        "sequence": 690,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_924_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "924",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_924_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_996.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_996"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_925",
+        "code": "l10n_bo_tax_report_it_925",
+        "name": {
+          "en_US": "Value Adjustment on Unpaid Tax",
+          "es_419": "Actualización de valor sobre Tributo Omitido"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_payable",
+        "sequence": 700,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_925_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "925",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_925_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_938",
+        "code": "l10n_bo_tax_report_it_938",
+        "name": {
+          "en_US": "Interest on Adjusted Unpaid Tax",
+          "es_419": "Intereses sobre Tributo Omitido Actualizado"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_payable",
+        "sequence": 710,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_938_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "938",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_938_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_954",
+        "code": "l10n_bo_tax_report_it_954",
+        "name": {
+          "en_US": "Fine for Non-Compliance to Formal Duty (IDF) for overdue declaration",
+          "es_419": "Multa por Incumplimiento al Deber Formal (IDF) por presentación fuera de plazo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_payable",
+        "sequence": 720,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_954_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "954",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_954_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_967",
+        "code": "l10n_bo_tax_report_it_967",
+        "name": {
+          "en_US": "Fine levied by the IDF for late declaration of a correction in the Tax Amount",
+          "es_419": "Multa por IDF por Incremento del Impuesto Determinado en DD.JJ. Rectificatoria presentada fuera de plazo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_payable",
+        "sequence": 730,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_967_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "967",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_967_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_955",
+        "code": "l10n_bo_tax_report_it_955",
+        "name": {
+          "en_US": "Total Tax Payable (C924+C925+C938+C954+C967)",
+          "es_419": "Total Deuda Tributaria (C924+C925+C938+C954+C967)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_payable",
+        "sequence": 740,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_955_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "955",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_955_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_924.balance + l10n_bo_tax_report_it_925.balance + l10n_bo_tax_report_it_938.balance + l10n_bo_tax_report_it_954.balance + l10n_bo_tax_report_it_967.balance",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_bo_tax_report_it_924",
+                "l10n_bo_tax_report_it_925",
+                "l10n_bo_tax_report_it_938",
+                "l10n_bo_tax_report_it_954",
+                "l10n_bo_tax_report_it_967"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_final_balance",
+        "code": "l10n_bo_tax_report_it_final_balance",
+        "name": {
+          "en_US": "Definitive balance",
+          "es_419": "Saldo Definitivo"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it",
+        "sequence": 750,
+        "hierarchyLevel": null,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_619",
+        "code": "l10n_bo_tax_report_it_619",
+        "name": {
+          "en_US": "Final balance of IUE to offset for the next period (C664-C909; If >0)",
+          "es_419": "Saldo definitivo de IUE a compensar para el siguiente período (C664-C909; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_final_balance",
+        "sequence": 760,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_619_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "619",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_619_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_664.balance - l10n_bo_tax_report_it_909.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_664", "l10n_bo_tax_report_it_909"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_747",
+        "code": "l10n_bo_tax_report_it_747",
+        "name": {
+          "en_US": "Final Balance for Payments on Account in favor of the Taxpayer for the next period (C643-C955; If >0)",
+          "es_419": "Saldo definitivo por Pagos a Cuenta a favor del Contribuyente para el siguiente período (C643-C955; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_final_balance",
+        "sequence": 770,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_747_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "747",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_747_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_643.balance - l10n_bo_tax_report_it_955.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_643", "l10n_bo_tax_report_it_955"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_it_646",
+        "code": "l10n_bo_tax_report_it_646",
+        "name": {
+          "en_US": "Final balance in favour of the Tax Authority (C996 or (C955-C643) as appropriate; If >0)",
+          "es_419": "Saldo definitivo a favor del Fisco (C996 ó (C955-C643) según corresponda; Si >0)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_it_final_balance",
+        "sequence": 780,
+        "hierarchyLevel": null,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_it_646_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "646",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_it_646_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_it_955.balance - l10n_bo_tax_report_it_643.balance",
+            "subformula": "if_above(BOB(0))",
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_it_955", "l10n_bo_tax_report_it_643"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_it",
+        "code": "l10n_bo_tax_report_whh_it",
+        "name": {
+          "en_US": "IT Withholdings - Form 410",
+          "es_419": "Retenciones IT - Formulario 410"
+        },
+        "parentXmlid": null,
+        "sequence": 790,
+        "hierarchyLevel": 0,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_it_13",
+        "code": "l10n_bo_tax_report_whh_it_13",
+        "name": {
+          "en_US": "Retained tax",
+          "es_419": "Impuesto Retenido"
+        },
+        "parentXmlid": "l10n_bo_tax_report_whh_it",
+        "sequence": 800,
+        "hierarchyLevel": 5,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_whh_it_13_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "13",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_it_13_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Ret IT 13",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["Ret IT 13"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_iue",
+        "code": "l10n_bo_tax_report_whh_iue",
+        "name": {
+          "en_US": "IUE Withholdings - Form 570",
+          "es_419": "Retenciones IUE - Formulario 570"
+        },
+        "parentXmlid": null,
+        "sequence": 810,
+        "hierarchyLevel": 0,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_iue_13",
+        "code": "l10n_bo_tax_report_whh_iue_13",
+        "name": {
+          "en_US": "Amount Paid for Services",
+          "es_419": "Impuesto Cancelado por Servicios"
+        },
+        "parentXmlid": "l10n_bo_tax_report_whh_iue",
+        "sequence": 820,
+        "hierarchyLevel": 5,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_13_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "13",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_13_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "Ret IUE 13",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["Ret IUE 13"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_13_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_whh_iue_13.base / 0.845",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_whh_iue_13"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_iue_26",
+        "code": "l10n_bo_tax_report_whh_iue_26",
+        "name": {
+          "en_US": "Amount Paid for Acquisitions",
+          "es_419": "Importe Cancelado por Adquisiciones"
+        },
+        "parentXmlid": "l10n_bo_tax_report_whh_iue",
+        "sequence": 830,
+        "hierarchyLevel": 5,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_26_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "26",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_26_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "Ret IUE 26",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": ["Ret IUE 26"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_26_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_whh_iue_26.base / 0.92",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_whh_iue_26"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_iue_1001",
+        "code": "l10n_bo_tax_report_whh_iue_1001",
+        "name": {
+          "en_US": "Amount Subject to Tax (C13 * 0.5)",
+          "es_419": "Importe Sujeto a Impuesto (C13 * 0.5)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_whh_iue",
+        "sequence": 840,
+        "hierarchyLevel": 5,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_1001_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1001",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_1001_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_whh_iue_13.balance * 0.5",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_whh_iue_13"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_iue_1002",
+        "code": "l10n_bo_tax_report_whh_iue_1002",
+        "name": {
+          "en_US": "Amount Subject to Tax (C26 * 0.2)",
+          "es_419": "Importe Sujeto a Impuesto (C26 * 0.2)"
+        },
+        "parentXmlid": "l10n_bo_tax_report_whh_iue",
+        "sequence": 850,
+        "hierarchyLevel": 5,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_1002_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "1002",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_1002_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_bo_tax_report_whh_iue_26.balance * 0.5",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_whh_iue_26"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_bo_tax_report_whh_iue_909",
+        "code": "l10n_bo_tax_report_whh_iue_909",
+        "name": {
+          "en_US": "Determined tax (0.25 * (C1001 + C1002))",
+          "es_419": "Impuesto Determinado (0.25 * (C1001 + C1002))"
+        },
+        "parentXmlid": "l10n_bo_tax_report_whh_iue",
+        "sequence": 860,
+        "hierarchyLevel": 5,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_909_code",
+            "label": "code",
+            "engine": "aggregation",
+            "formula": "909",
+            "subformula": null,
+            "auditable": false,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_bo_tax_report_whh_iue_909_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.25 * (l10n_bo_tax_report_whh_iue_1001.balance + l10n_bo_tax_report_whh_iue_1002.balance)",
+            "subformula": null,
+            "auditable": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_bo_tax_report_whh_iue_1001", "l10n_bo_tax_report_whh_iue_1002"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

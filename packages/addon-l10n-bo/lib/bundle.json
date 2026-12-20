@@ -1,0 +1,3209 @@
+{
+  "provenance": {
+    "module": "l10n_bo",
+    "template": "bo",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-bo.csv",
+      "data/template/account.tax.group-bo.csv",
+      "data/template/account.tax-bo.csv",
+      "data/template/account.fiscal.position-bo.csv",
+      "models/template_bo.py"
+    ]
+  },
+  "counts": {
+    "accountRows": 127,
+    "taxGroups": 9,
+    "fiscalPositions": 3,
+    "taxes": 27,
+    "percentTaxes": 17,
+    "divisionTaxes": 7,
+    "groupTaxes": 3,
+    "repartitionLines": 96,
+    "taxAccountRefs": 32,
+    "uniqueTaxAccounts": 7,
+    "tagNames": 19,
+    "childrenLinks": 10,
+    "fiscalPositionLinks": 0,
+    "originalTaxLinks": 0,
+    "priceIncludedTaxes": 2,
+    "priceExcludedTaxes": 5,
+    "isBaseAffectedExplicit": 2,
+    "includeBaseAmountTaxes": 7
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_bo_1112",
+      "name": {
+        "en_US": "Petty Cash",
+        "es": "Fondo fijo"
+      },
+      "code": "1112",
+      "accountType": "asset_cash",
+      "tagXmlids": [],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1114",
+      "name": {
+        "en_US": "Temporary Investments",
+        "es": "Inversiones Temporales"
+      },
+      "code": "1114",
+      "accountType": "asset_cash",
+      "tagXmlids": [],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1121",
+      "name": {
+        "en_US": "Commercial Accounts Receivable",
+        "es": "Cuentas por Cobrar Comerciales"
+      },
+      "code": "1121",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_11211",
+      "name": {
+        "en_US": "Commercial Accounts Receivable - PoS",
+        "es": "Cuentas por Cobrar Comerciales - PoS"
+      },
+      "code": "11211",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1122",
+      "name": {
+        "en_US": "Other Accounts Receivable",
+        "es": "Otras Cuentas por Cobrar"
+      },
+      "code": "1122",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1123",
+      "name": {
+        "en_US": "Accounts Receivable from Related Companies",
+        "es": "Cuentas por Cobrar a Empresas Relacionadas"
+      },
+      "code": "1123",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1124",
+      "name": {
+        "en_US": "Advances to Suppliers",
+        "es": "Anticipo a Proveedores"
+      },
+      "code": "1124",
+      "accountType": "asset_prepayments",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1125",
+      "name": {
+        "en_US": "Provision for Bad Accounts",
+        "es": "Provisión para Cuentas Incobrables"
+      },
+      "code": "1125",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1131",
+      "name": {
+        "en_US": "Inventory - Finished Products",
+        "es": "Inventarios de Productos Terminados"
+      },
+      "code": "1131",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1132",
+      "name": {
+        "en_US": "Inventory - Work in Process",
+        "es": "Inventarios de Productos en Proceso"
+      },
+      "code": "1132",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1133",
+      "name": {
+        "en_US": "Inventory - Raw Materials",
+        "es": "Inventarios de Materia Prima"
+      },
+      "code": "1133",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_11341",
+      "name": {
+        "en_US": "Stock Interim (Received)",
+        "es": "Inventario en Tránsito Entrante"
+      },
+      "code": "11341",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_11342",
+      "name": {
+        "en_US": "Stock Interim (Delivered)",
+        "es": "Inventario en Tránsito Saliente"
+      },
+      "code": "11342",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1135",
+      "name": {
+        "en_US": "Inventory - Provision for Obsolescence",
+        "es": "Inventario - Provisión para Obsolescencias"
+      },
+      "code": "1135",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1141",
+      "name": {
+        "en_US": "IVA Tax Credit",
+        "es": "Crédito Fiscal IVA"
+      },
+      "code": "1141",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1142",
+      "name": {
+        "en_US": "Taxes to Recover",
+        "es": "Impuestos por Recuperar"
+      },
+      "code": "1142",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": true,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1143",
+      "name": {
+        "en_US": "Advance Payments",
+        "es": "Pagos Anticipados"
+      },
+      "code": "1143",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1144",
+      "name": {
+        "en_US": "Other Current Assets",
+        "es": "Otros Activos Corrientes"
+      },
+      "code": "1144",
+      "accountType": "asset_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1211",
+      "name": {
+        "en_US": "Commercial Accounts Receivable - Long Term",
+        "es": "Cuentas por Cobrar Comerciales - Largo Plazo"
+      },
+      "code": "1211",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1212",
+      "name": {
+        "en_US": "Other Accounts Receivable - Long Term",
+        "es": "Otras Cuentas por Cobrar - Largo Plazo"
+      },
+      "code": "1212",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1213",
+      "name": {
+        "en_US": "Long-Term Accounts Receivable from Related and/or Linked Companies",
+        "es": "Cuentas por Cobrar Empresas Relacionadas y/o Vinculadas Largo Plazo"
+      },
+      "code": "1213",
+      "accountType": "asset_receivable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1221",
+      "name": {
+        "en_US": "Inventory - Spare Parts",
+        "es": "Inventarios de Repuestos"
+      },
+      "code": "1221",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1222",
+      "name": {
+        "en_US": "Other Inventory",
+        "es": "Otros Inventarios"
+      },
+      "code": "1222",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1231",
+      "name": {
+        "en_US": "Land",
+        "es": "Terrenos"
+      },
+      "code": "1231",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1232",
+      "name": {
+        "en_US": "Buildings",
+        "es": "Edificios"
+      },
+      "code": "1232",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12321",
+      "name": {
+        "en_US": "Accumulated Depreciation Buildings",
+        "es": "Depreciación Acumulada Edificios"
+      },
+      "code": "12321",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1233",
+      "name": {
+        "en_US": "Machinery",
+        "es": "Maquinaria"
+      },
+      "code": "1233",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12331",
+      "name": {
+        "en_US": "Accumulated Depreciation Machinery",
+        "es": "Depreciación Acumulada Maquinaria"
+      },
+      "code": "12331",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1234",
+      "name": {
+        "en_US": "Vehicles",
+        "es": "Vehículos"
+      },
+      "code": "1234",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12341",
+      "name": {
+        "en_US": "Accumulated Depreciation Vehicles",
+        "es": "Depreciación Acumulada Vehículos"
+      },
+      "code": "12341",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1235",
+      "name": {
+        "en_US": "Furniture and Fixtures",
+        "es": "Muebles y Enseres"
+      },
+      "code": "1235",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12351",
+      "name": {
+        "en_US": "Accumulated Depreciation Furniture and Fixtures",
+        "es": "Depreciación Acumulada Muebles y Enseres"
+      },
+      "code": "12351",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1236",
+      "name": {
+        "en_US": "Computer Equipment",
+        "es": "Equipos de Computación"
+      },
+      "code": "1236",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12361",
+      "name": {
+        "en_US": "Accumulated Depreciation Computer Equipment",
+        "es": "Depreciación Acumulada Equipos de Computación"
+      },
+      "code": "12361",
+      "accountType": "asset_fixed",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_124",
+      "name": {
+        "en_US": "Investment Properties",
+        "es": "Propriedades de Inversión"
+      },
+      "code": "124",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1251",
+      "name": {
+        "en_US": "Patents and Trademarks",
+        "es": "Patentes y Marcas"
+      },
+      "code": "1251",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12511",
+      "name": {
+        "en_US": "Accumulated Amortization Patents and Trademarks",
+        "es": "Amortización Acumulada Patentes y Marcas"
+      },
+      "code": "12511",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_1252",
+      "name": {
+        "en_US": "Rights of Use",
+        "es": "Derechos de Llave"
+      },
+      "code": "1252",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_12521",
+      "name": {
+        "en_US": "Accumulated Amortization Rights of Use",
+        "es": "Amortización Acumulada Derechos de Llave"
+      },
+      "code": "12521",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_126",
+      "name": {
+        "en_US": "Permanent Investments",
+        "es": "Inversiones Permanentes"
+      },
+      "code": "126",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_127",
+      "name": {
+        "en_US": "Other Non-Current Assets",
+        "es": "Otros Activos No Corrientes"
+      },
+      "code": "127",
+      "accountType": "asset_non_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2111",
+      "name": {
+        "en_US": "Bank loans",
+        "es": "Préstamos Bancarios"
+      },
+      "code": "2111",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2112",
+      "name": {
+        "en_US": "Other Financial Liabilities",
+        "es": "Otros Pasivos Financieros"
+      },
+      "code": "2112",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2113",
+      "name": {
+        "en_US": "Interest Payable",
+        "es": "Intereses por Pagar"
+      },
+      "code": "2113",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2121",
+      "name": {
+        "en_US": "Commercial Accounts Payable",
+        "es": "Cuentas por Pagar Comerciales"
+      },
+      "code": "2121",
+      "accountType": "liability_payable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2122",
+      "name": {
+        "en_US": "Notes Payable Short Term",
+        "es": "Documentos por Pagar Corto Plazo"
+      },
+      "code": "2122",
+      "accountType": "liability_payable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2123",
+      "name": {
+        "en_US": "Accounts Payable to Related Companies",
+        "es": "Cuentas por Pagar a Empresas Relacionadas"
+      },
+      "code": "2123",
+      "accountType": "liability_payable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2131",
+      "name": {
+        "en_US": "Short-term Contributions and Withholdings",
+        "es": "Aportes y Retenciones a Corto Plazo"
+      },
+      "code": "2131",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2132",
+      "name": {
+        "en_US": "Wages Payable",
+        "es": "Sueldos por Pagar"
+      },
+      "code": "2132",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2133",
+      "name": {
+        "en_US": "Social Benefits Payable",
+        "es": "Beneficios Sociales por Pagar"
+      },
+      "code": "2133",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2134",
+      "name": {
+        "en_US": "Social Charges",
+        "es": "Cargos Sociales"
+      },
+      "code": "2134",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2135",
+      "name": {
+        "en_US": "IVA Tax Debit",
+        "es": "Débito Fiscal IVA"
+      },
+      "code": "2135",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2136",
+      "name": {
+        "en_US": "Transaction Tax Payable",
+        "es": "Impuesto a las Transacciones por Pagar"
+      },
+      "code": "2136",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2137",
+      "name": {
+        "en_US": "IT Withholdings Payable",
+        "es": "Retenciones IT por Pagar"
+      },
+      "code": "2137",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2138",
+      "name": {
+        "en_US": "IUE Withholdings Payable",
+        "es": "Retenciones IUE por Pagar"
+      },
+      "code": "2138",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2139",
+      "name": {
+        "en_US": "Other Tax Payable",
+        "es": "Otros Impuestos por Pagar"
+      },
+      "code": "2139",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_21399",
+      "name": {
+        "en_US": "Taxes to Pay",
+        "es": "Impuestos por Pagar"
+      },
+      "code": "21399",
+      "accountType": "liability_payable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": true,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_214",
+      "name": {
+        "en_US": "Provisions",
+        "es": "Provisiones"
+      },
+      "code": "214",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_215",
+      "name": {
+        "en_US": "Deferred Income",
+        "es": "Ingresos Diferidos"
+      },
+      "code": "215",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_216",
+      "name": {
+        "en_US": "Other Current Liabilities",
+        "es": "Otros Pasivos Corrientes"
+      },
+      "code": "216",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2211",
+      "name": {
+        "en_US": "Bank loans - Long Term",
+        "es": "Préstamos Bancarios a Largo Plazo"
+      },
+      "code": "2211",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2212",
+      "name": {
+        "en_US": "Other Long-Term Financial Liabilities",
+        "es": "Otros Pasivos Financieros a Largo Plazo"
+      },
+      "code": "2212",
+      "accountType": "liability_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2221",
+      "name": {
+        "en_US": "Notes Payable Long Term",
+        "es": "Documentos por Pagar a Largo Plazo"
+      },
+      "code": "2221",
+      "accountType": "liability_payable",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_2222",
+      "name": {
+        "en_US": "Long-term Accounts Payable to Related Companies",
+        "es": "Cuentas por Pagar a Empresas Relacionadas a Largo Plazo"
+      },
+      "code": "2222",
+      "accountType": "liability_non_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_223",
+      "name": {
+        "en_US": "Provision for Social Benefits (Personnel Compensation)",
+        "es": "Provisión para Beneficios Sociales (Indemnizaciones al Personal)"
+      },
+      "code": "223",
+      "accountType": "liability_non_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_224",
+      "name": {
+        "en_US": "Other Non-Current Liabilities",
+        "es": "Otros Pasivos No Corrientes"
+      },
+      "code": "224",
+      "accountType": "liability_non_current",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_3101",
+      "name": {
+        "en_US": "Paid Share Capital",
+        "es": "Capital Social Pagado"
+      },
+      "code": "3101",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_3102",
+      "name": {
+        "en_US": "Contributions to Capitalize",
+        "es": "Aportes por Capitalizar"
+      },
+      "code": "3102",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_3103",
+      "name": {
+        "en_US": "Capital Adjustment",
+        "es": "Ajuste de Capital"
+      },
+      "code": "3103",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_3201",
+      "name": {
+        "en_US": "Legal Reserve",
+        "es": "Reserva Legal"
+      },
+      "code": "3201",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_3202",
+      "name": {
+        "en_US": "Other Reserves",
+        "es": "Otras Reservas"
+      },
+      "code": "3202",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_3203",
+      "name": {
+        "en_US": "Adjustment of Equity Reserves",
+        "es": "Ajuste de Reservas Patrimoniales"
+      },
+      "code": "3203",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_331",
+      "name": {
+        "en_US": "Retained Earnings",
+        "es": "Resultados Acumulados"
+      },
+      "code": "331",
+      "accountType": "equity",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_332",
+      "name": {
+        "en_US": "Current Year Earnings",
+        "es": "Resultados de la Gestión"
+      },
+      "code": "332",
+      "accountType": "equity_unaffected",
+      "tagXmlids": ["account.account_tag_financing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4101",
+      "name": {
+        "en_US": "Sales",
+        "es": "Ventas"
+      },
+      "code": "4101",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4102",
+      "name": {
+        "en_US": "Returns, Rebates and Discounts of Goods and/or Services",
+        "es": "Devoluciones, Rebajas y Descuetos de Bienes y/o Servicios"
+      },
+      "code": "4102",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4201",
+      "name": {
+        "en_US": "Interest on Bank Deposits",
+        "es": "Intereses Sobre Depósitos Bancarios"
+      },
+      "code": "4201",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4202",
+      "name": {
+        "en_US": "Interest on Temporary Investments",
+        "es": "Intereses de Inversiones Temporales"
+      },
+      "code": "4202",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4203",
+      "name": {
+        "en_US": "Other Financial Income",
+        "es": "Otros Ingresos Financieros"
+      },
+      "code": "4203",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_investing"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4301",
+      "name": {
+        "en_US": "Adjustment for Inflation and Property Ownership",
+        "es": "Ajuste por Inflación y Tenencie de Bienes"
+      },
+      "code": "4301",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4302",
+      "name": {
+        "en_US": "Income from Sale of Securities",
+        "es": "Ingresos por Venta de Valores"
+      },
+      "code": "4302",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4303",
+      "name": {
+        "en_US": "Exchange Gain",
+        "es": "Ganancia Cambiaria"
+      },
+      "code": "4303",
+      "accountType": "income",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_4304",
+      "name": {
+        "en_US": "Other Income",
+        "es": "Otros Ingresos"
+      },
+      "code": "4304",
+      "accountType": "income_other",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5101",
+      "name": {
+        "en_US": "Product Costs",
+        "es": "Costos de Productos"
+      },
+      "code": "5101",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5102",
+      "name": {
+        "en_US": "Freight and Transportation of Products",
+        "es": "Fletes y Transportes de Productos"
+      },
+      "code": "5102",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5103",
+      "name": {
+        "en_US": "Returns on Purchases",
+        "es": "Devolución en Compras"
+      },
+      "code": "5103",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5104",
+      "name": {
+        "en_US": "Discounts on Purchases",
+        "es": "Descuentos Sobre Compras"
+      },
+      "code": "5104",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5105",
+      "name": {
+        "en_US": "Cost of Damaged Products",
+        "es": "Costo de Productos Dañados"
+      },
+      "code": "5105",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5106",
+      "name": {
+        "en_US": "Inventory Variation",
+        "es": "Variación de Inventarios"
+      },
+      "code": "5106",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5201",
+      "name": {
+        "en_US": "Costs of Sale - Wages and Salaries",
+        "es": "Gastos de Comercialización - Sueldos y Salarios"
+      },
+      "code": "5201",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5202",
+      "name": {
+        "en_US": "Costs of Sale - Social Benefits",
+        "es": "Gastos de Comercialización - Beneficios Sociales"
+      },
+      "code": "5202",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5203",
+      "name": {
+        "en_US": "Costs of Sale - Sales Commissions",
+        "es": "Gastos de Comercialización - Comisiones Sobre Ventas"
+      },
+      "code": "5203",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5204",
+      "name": {
+        "en_US": "Costs of Sale - Per diems",
+        "es": "Gastos de Comercialización - Víaticos"
+      },
+      "code": "5204",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5205",
+      "name": {
+        "en_US": "Costs of Sale - Tickets",
+        "es": "Gastos de Comercialización - Pasajes"
+      },
+      "code": "5205",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5206",
+      "name": {
+        "en_US": "Costs of Sale - Advertising",
+        "es": "Gastos de Comercialización - Publicidad"
+      },
+      "code": "5206",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5207",
+      "name": {
+        "en_US": "Costs of Sale - Depreciation of Fixed Assets",
+        "es": "Gastos de Comercialización - Depreciación de Bienes de Uso"
+      },
+      "code": "5207",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5208",
+      "name": {
+        "en_US": "Costs of Sale - Loss on Bad Accounts",
+        "es": "Gastos de Comercialización - Pérdida en Cuentas Incobrabres"
+      },
+      "code": "5208",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5209",
+      "name": {
+        "en_US": "Other Costs of Sale",
+        "es": "Otros Gastos de Comercialización"
+      },
+      "code": "5209",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_52091",
+      "name": {
+        "en_US": "Transaction Tax",
+        "es": "Impuesto a las Transacciones"
+      },
+      "code": "52091",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_52092",
+      "name": {
+        "en_US": "IT Withholdings",
+        "es": "Retenciones IT"
+      },
+      "code": "52092",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_52093",
+      "name": {
+        "en_US": "IUE Withholdings",
+        "es": "Retenciones IUE"
+      },
+      "code": "52093",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53001",
+      "name": {
+        "en_US": "Administration Expenses - Wages and Salaries",
+        "es": "Gastos de Administración - Sueldos y Salarios"
+      },
+      "code": "53001",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53002",
+      "name": {
+        "en_US": "Administration Expenses - Social Benefits",
+        "es": "Gastos de Administración - Beneficios Sociales"
+      },
+      "code": "53002",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53003",
+      "name": {
+        "en_US": "Administrative Expenses - Provision for Christmas Bonuses",
+        "es": "Gastos de Administración - Provisión Aguinaldos"
+      },
+      "code": "53003",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53004",
+      "name": {
+        "en_US": "Administration Expenses - Provision for Compensations",
+        "es": "Gastos de Administración - Provisión Indemnizaciones"
+      },
+      "code": "53004",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53005",
+      "name": {
+        "en_US": "Administration Expenses - Per diem",
+        "es": "Gastos de Administración - Víaticos"
+      },
+      "code": "53005",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53006",
+      "name": {
+        "en_US": "Administration Expenses - Tickets",
+        "es": "Gastos de Administración - Pasajes"
+      },
+      "code": "53006",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53007",
+      "name": {
+        "en_US": "Administration Expenses - Basic Services",
+        "es": "Gastos de Administración - Servicios Básicos"
+      },
+      "code": "53007",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53008",
+      "name": {
+        "en_US": "Administration Expenses - Materials and Supplies",
+        "es": "Gastos de Administración - Materiales y Suministros"
+      },
+      "code": "53008",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53009",
+      "name": {
+        "en_US": "Administration Expenses - Freight and Transportation",
+        "es": "Gastos de Administración - Fletes y Transporte"
+      },
+      "code": "53009",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53010",
+      "name": {
+        "en_US": "Administration Expenses - Maintenance and Repair",
+        "es": "Gastos de Administración - Mantenimento y Reparación"
+      },
+      "code": "53010",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53011",
+      "name": {
+        "en_US": "Administration Expenses - Depreciation of Fixed Assets",
+        "es": "Gastos de Administración - Depreciación de Bienes de Uso"
+      },
+      "code": "53011",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53012",
+      "name": {
+        "en_US": "Administration Expenses - Rentals",
+        "es": "Gastos de Administración - Alquileres"
+      },
+      "code": "53012",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53013",
+      "name": {
+        "en_US": "Administration Expenses - Insurance",
+        "es": "Gastos de Administración - Seguros"
+      },
+      "code": "53013",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53014",
+      "name": {
+        "en_US": "Administration Expenses - Security Service",
+        "es": "Gastos de Administración - Servicio de Seguridad"
+      },
+      "code": "53014",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53015",
+      "name": {
+        "en_US": "Administration Expenses - General Expenses",
+        "es": "Gastos de Administración - Gastos Generales"
+      },
+      "code": "53015",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_53016",
+      "name": {
+        "en_US": "Other Administrative Expenses",
+        "es": "Otros Gastos de Administración"
+      },
+      "code": "53016",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5401",
+      "name": {
+        "en_US": "Interest on Bank Loans",
+        "es": "Intereses Sobre Préstamos Bancarios"
+      },
+      "code": "5401",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5402",
+      "name": {
+        "en_US": "Interest on Other Financial Obligations",
+        "es": "Intereses Sobre Otras Obligaciones Financieras"
+      },
+      "code": "5402",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5403",
+      "name": {
+        "en_US": "Other Interests",
+        "es": "Otros Intereses"
+      },
+      "code": "5403",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5404",
+      "name": {
+        "en_US": "Bank Fees",
+        "es": "Comisiones Bancarias"
+      },
+      "code": "5404",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5405",
+      "name": {
+        "en_US": "Other Financial Expenses",
+        "es": "Otros Gastos Financieros"
+      },
+      "code": "5405",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_550",
+      "name": {
+        "en_US": "Other Operational Expenses",
+        "es": "Otros Gastos de Operación"
+      },
+      "code": "550",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5601",
+      "name": {
+        "en_US": "Adjustment for Inflation and Property Ownership",
+        "es": "Ajuste por Inflación y Tenencie de Bienes"
+      },
+      "code": "5601",
+      "accountType": "expense_depreciation",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5602",
+      "name": {
+        "en_US": "Exchange Loss",
+        "es": "Pérdida Cambiaria"
+      },
+      "code": "5602",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_5603",
+      "name": {
+        "en_US": "Other Expenses",
+        "es": "Otros Gastos"
+      },
+      "code": "5603",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "l10n_bo_570",
+      "name": {
+        "en_US": "Corporate Income Tax",
+        "es": "Impuesto Sobre las Utilidades de las Empresas"
+      },
+      "code": "570",
+      "accountType": "expense",
+      "tagXmlids": ["account.account_tag_operating"],
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_iva_13",
+      "name": {
+        "en_US": "IVA 13%"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_iva_0",
+      "name": {
+        "en_US": "IVA 0%"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_iva_mixed",
+      "name": {
+        "en_US": "IVA Mixed",
+        "es": "IVA Mixto"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_iva_0_exempt",
+      "name": {
+        "en_US": "0% IVA Exempt",
+        "es": "0% Exento de IVA"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_iva_0_untaxed",
+      "name": {
+        "en_US": "0% Not Subject to IVA",
+        "es": "0% No Sujeto al IVA"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_it_3",
+      "name": {
+        "en_US": "IT 3%"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_it_0",
+      "name": {
+        "en_US": "0% Not Subject to IT",
+        "es": "0% No Sujeto al IT"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_whh_services",
+      "name": {
+        "en_US": "Withholdings for services",
+        "es": "Retenciones por servicios"
+      },
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "tax_group_whh_goods",
+      "name": {
+        "en_US": "Withholdings for goods",
+        "es": "Retenciones por bienes"
+      },
+      "countryCode": "BO"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_bo_domestic",
+      "sequence": 10,
+      "name": {
+        "en_US": "Domestic",
+        "es": "Nacional"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "l10n_bo_domestic_consumer",
+      "sequence": 20,
+      "name": {
+        "en_US": "Domestic (Consumer)",
+        "es": "Nacional (Consumidores)"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": "BO"
+    },
+    {
+      "xmlid": "l10n_bo_international",
+      "sequence": 30,
+      "name": {
+        "en_US": "International",
+        "es": "Internacional"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "l10n_bo_iva_13_sale",
+      "name": {
+        "en_US": "13%"
+      },
+      "description": {
+        "en_US": "IVA 13%"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_iva_13",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 13", "IVA 19"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27", "IVA 30"],
+          "accountXmlid": "l10n_bo_2135"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_13_discount_sale",
+      "name": {
+        "en_US": "13% D"
+      },
+      "description": {
+        "en_US": "IVA 13% - for Discounts",
+        "es": "IVA 13% - por Descuentos"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_iva_13",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 28"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 28", "IVA 30"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27", "IVA 19"],
+          "accountXmlid": "l10n_bo_2135"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_0_sale",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "IVA 0% - Zero Rate",
+        "es": "IVA 0% - Tasa Cero"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_iva_0",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 15"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_0_exempt_sale",
+      "name": {
+        "en_US": "0% EXEMPT"
+      },
+      "description": {
+        "en_US": "0% IVA Exempt",
+        "es": "0% Exento de IVA"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_iva_0_exempt",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_0_untaxed_sale",
+      "name": {
+        "en_US": "0% N"
+      },
+      "description": {
+        "en_US": "0% Not Subject to IVA",
+        "es": "0% No Sujeto al IVA"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_iva_0_untaxed",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 505"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 27"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_it_3_sale_tax",
+      "name": {
+        "en_US": "3% IT"
+      },
+      "description": {
+        "en_US": "IT 3% (tax line)",
+        "es": "IT 3% (tasa)"
+      },
+      "invoiceLabel": null,
+      "amount": "3.0",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_it_3",
+      "isBaseAffected": true,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IT 24"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_2136"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IT 24"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_2136"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_it_3_sale_expense",
+      "name": {
+        "en_US": "3% WH IT"
+      },
+      "description": {
+        "en_US": "IT 3% (expense line)",
+        "es": "IT 3% (gasto)"
+      },
+      "invoiceLabel": null,
+      "amount": "-3.0",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_it_3",
+      "isBaseAffected": true,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52091"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52091"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_it_3_sale",
+      "name": {
+        "en_US": "3% IT"
+      },
+      "description": {
+        "en_US": "IT 3%"
+      },
+      "invoiceLabel": null,
+      "amount": null,
+      "amountType": "group",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_it_3",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": ["l10n_bo_it_3_sale_tax", "l10n_bo_it_3_sale_expense"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "l10n_bo_it_0_sale",
+      "name": {
+        "en_US": "0% N IT"
+      },
+      "description": {
+        "en_US": "0% Not Subject to IT",
+        "es": "0% No Sujeto al IT"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_it_0",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IT 32"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IT 32"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_13_purchase",
+      "name": {
+        "en_US": "13%"
+      },
+      "description": {
+        "en_US": "IVA 13%"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_13",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 26"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 26", "IVA 30"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17", "IVA 19"],
+          "accountXmlid": "l10n_bo_2135"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_13_discount_purchase",
+      "name": {
+        "en_US": "13% Disc"
+      },
+      "description": {
+        "en_US": "IVA 13% - for Discounts",
+        "es": "IVA 13% - por Descuentos"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_13",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 28"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 28", "IVA 19"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17", "IVA 30"],
+          "accountXmlid": "l10n_bo_2135"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_13_purchase_personal",
+      "name": {
+        "en_US": "13% P C"
+      },
+      "description": {
+        "en_US": "IVA 13% - for Private Consumption",
+        "es": "IVA 13% - por Consumos Particulares"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_13",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 26", "IVA 16"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 26", "IVA 16", "IVA 30", "IVA 19"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_13_purchase_donations",
+      "name": {
+        "en_US": "13% D"
+      },
+      "description": {
+        "en_US": "IVA 13% - for Donations",
+        "es": "IVA 13% - por Donaciones"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_13",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 26"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 26", "IVA 30", "IVA 19", "IVA 55"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_0_purchase",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "IVA 0% - Zero Rate",
+        "es": "IVA 0% - Tasa Cero"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_0",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_mixed_purchase",
+      "name": {
+        "en_US": "13% M T U"
+      },
+      "description": {
+        "en_US": "IVA - Mixed Taxed and Untaxed",
+        "es": "IVA - Mixto Gravado y no Gravado"
+      },
+      "invoiceLabel": null,
+      "amount": "13.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_mixed",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 31"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11", "IVA 31", "IVA 30"],
+          "accountXmlid": "l10n_bo_2135"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17", "IVA 19"],
+          "accountXmlid": "l10n_bo_2135"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_0_exempt_purchase",
+      "name": {
+        "en_US": "0% EXEMPT"
+      },
+      "description": {
+        "en_US": "0% IVA Exempt",
+        "es": "0% Exento de IVA"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_0_exempt",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_iva_0_untaxed_purchase",
+      "name": {
+        "en_US": "0% N"
+      },
+      "description": {
+        "en_US": "0% Not Subject to IVA",
+        "es": "0% No Sujeto al IVA"
+      },
+      "invoiceLabel": null,
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_iva_0_untaxed",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["IVA 17"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_services_it_tax",
+      "name": {
+        "en_US": "3,5503% WHH IT S T"
+      },
+      "description": {
+        "en_US": "3% Whh. IT services gross-up (tax)",
+        "es": "3% Ret. IT servicios gross-up (tasa)"
+      },
+      "invoiceLabel": null,
+      "amount": "3.5503",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_services",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IT 13"],
+          "accountXmlid": "l10n_bo_2137"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IT 13"],
+          "accountXmlid": "l10n_bo_2137"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_services_it_expense",
+      "name": {
+        "en_US": "3,5503% WHH IT S"
+      },
+      "description": {
+        "en_US": "3% Whh. IT services gross-up (expense)",
+        "es": "3% Ret. IT servicios gross-up (gasto)"
+      },
+      "invoiceLabel": null,
+      "amount": "-3.5503",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_services",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52092"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52092"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_services_iue_tax",
+      "name": {
+        "en_US": "14,7929% WHH IUE S"
+      },
+      "description": {
+        "en_US": "12.5% Whh. IUE services gross-up (tax)",
+        "es": "12.5% Ret. IUE servicios gross-up (tasa)"
+      },
+      "invoiceLabel": null,
+      "amount": "14.7929",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_services",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IUE 13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_2138"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IUE 13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_2138"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_services_iue_expense",
+      "name": {
+        "en_US": "14,7929% WH WHH IUE S"
+      },
+      "description": {
+        "en_US": "12.5% Whh. IUE services gross-up (expense)",
+        "es": "12.5% Ret. IUE servicios gross-up (gasto)"
+      },
+      "invoiceLabel": null,
+      "amount": "-14.7929",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_services",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52093"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52093"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_services_purchase",
+      "name": {
+        "en_US": "15.5% Whh. IT+IUE S"
+      },
+      "description": {
+        "en_US": "15.5% Whh. IT+IUE services gross-up",
+        "es": "15.5% Ret. IT+IUE servicios gross-up"
+      },
+      "invoiceLabel": null,
+      "amount": null,
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_whh_services",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [
+        "l10n_bo_whh_services_it_tax",
+        "l10n_bo_whh_services_it_expense",
+        "l10n_bo_whh_services_iue_tax",
+        "l10n_bo_whh_services_iue_expense"
+      ],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "l10n_bo_whh_goods_it_tax",
+      "name": {
+        "en_US": "3,2609%% WHH IT G"
+      },
+      "description": {
+        "en_US": "3% Whh. IT goods gross-up (tax)",
+        "es": "3% Ret. IT bienes gross-up (tasa)"
+      },
+      "invoiceLabel": null,
+      "amount": "3.2609",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_goods",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IT 13"],
+          "accountXmlid": "l10n_bo_2137"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IT 13"],
+          "accountXmlid": "l10n_bo_2137"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_goods_it_expense",
+      "name": {
+        "en_US": "3% WH WHH IT G"
+      },
+      "description": {
+        "en_US": "3% Whh. IT goods gross-up (expense)",
+        "es": "3% Ret. IT bienes gross-up (gasto)"
+      },
+      "invoiceLabel": null,
+      "amount": "-3.2609",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_goods",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52092"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52092"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_goods_iue_tax",
+      "name": {
+        "en_US": "5,4348% WHH IUE G"
+      },
+      "description": {
+        "en_US": "5% Whh. IUE goods gross-up (tax)",
+        "es": "5% Ret. IUE bienes gross-up (tasa)"
+      },
+      "invoiceLabel": null,
+      "amount": "5.4348",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_goods",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IUE 26"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_2138"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["Ret IUE 26"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_2138"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_goods_iue_expense",
+      "name": {
+        "en_US": "5,4348% WH WHH IUE G"
+      },
+      "description": {
+        "en_US": "5% Whh. IUE goods gross-up (expense)",
+        "es": "5% Ret. IUE bienes gross-up (gasto)"
+      },
+      "invoiceLabel": null,
+      "amount": "-5.4348",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "tax_group_whh_goods",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52093"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "l10n_bo_52093"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bo_whh_goods_purchase",
+      "name": {
+        "en_US": "8% WHH IT+IUE G"
+      },
+      "description": {
+        "en_US": "8% Whh. IT+IUE goods gross-up",
+        "es": "8% Ret. IT+IUE bienes gross-up"
+      },
+      "invoiceLabel": null,
+      "amount": null,
+      "amountType": "group",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_whh_goods",
+      "isBaseAffected": null,
+      "childrenTaxXmlids": [
+        "l10n_bo_whh_goods_it_tax",
+        "l10n_bo_whh_goods_it_expense",
+        "l10n_bo_whh_goods_iue_tax",
+        "l10n_bo_whh_goods_iue_expense"
+      ],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    }
+  ],
+  "tagNames": [
+    "IVA 13",
+    "IVA 19",
+    "IVA 27",
+    "IVA 30",
+    "IVA 28",
+    "IVA 15",
+    "IVA 14",
+    "IVA 505",
+    "IT 24",
+    "IT 32",
+    "IVA 11",
+    "IVA 26",
+    "IVA 17",
+    "IVA 16",
+    "IVA 55",
+    "IVA 31",
+    "Ret IT 13",
+    "Ret IUE 13",
+    "Ret IUE 26"
+  ]
+}

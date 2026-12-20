@@ -1,0 +1,1400 @@
+{
+  "xmlid": "account_tax_report_cd",
+  "name": {
+    "en_US": "VAT Report",
+    "fr": "Déclaration TVA"
+  },
+  "countryRef": "base.cd",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "autoSequence": false,
+  "sequence": 0,
+  "columns": [
+    {
+      "xmlid": "account_tax_report_cd_balance",
+      "sequence": 0,
+      "name": {
+        "en_US": "Balance",
+        "fr": "Solde"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_cd_sales",
+      "code": "CD_SALES",
+      "name": {
+        "en_US": "II. Operations carried out",
+        "fr": "II. Opérations réalisées"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable",
+      "code": "CD_TAXABLE",
+      "name": {
+        "en_US": "a) Taxable Turnover",
+        "fr": "a) Chiffre d'affaires imposable"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_sales",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_GOODS_BASE.balance + CD_SERVICES_BASE.balance + CD_GOODS_SELF_BASE.balance + CD_SERVICES_SELF_BASE.balance + CD_PM.balance + CD_EXPORT.balance + CD_EXEMPT.balance + CD_NON_IMPOSABLE.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "CD_GOODS_BASE",
+              "CD_SERVICES_BASE",
+              "CD_GOODS_SELF_BASE",
+              "CD_SERVICES_SELF_BASE",
+              "CD_PM",
+              "CD_EXPORT",
+              "CD_EXEMPT",
+              "CD_NON_IMPOSABLE"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_goods",
+      "code": "CD_GOODS_BASE",
+      "name": {
+        "en_US": "1. Goods delivery",
+        "fr": "1. Livraisons de biens"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_goods_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_GOODS_BASE.sale + CD_GOODS_BASE.purchase",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_GOODS_BASE"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_goods_balance_sale",
+          "label": "sale",
+          "engine": "tax_tags",
+          "formula": "-CD_1a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_1a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_goods_balance_purchase",
+          "label": "purchase",
+          "engine": "tax_tags",
+          "formula": "CD_1a_rc",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_1a_rc"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_services",
+      "code": "CD_SERVICES_BASE",
+      "name": {
+        "en_US": "2. Services",
+        "fr": "2. Prestations de services"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_services_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_2a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_2a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_goods_self",
+      "code": "CD_GOODS_SELF_BASE",
+      "name": {
+        "en_US": "3. Goods self-delivery",
+        "fr": "3. Livraisons de biens à soi-même"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_goods_self_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_3a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_3a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_services_self",
+      "code": "CD_SERVICES_SELF_BASE",
+      "name": {
+        "en_US": "4. Services self-delivery",
+        "fr": "4. Prestations de services à soi-même"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_services_self_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_4a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_4a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_public_market",
+      "code": "CD_PM",
+      "name": {
+        "en_US": "5. Public Markets with external financing",
+        "fr": "5. Opérations afférentes aux marchés publics à financement extérieur"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_public_market_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_5a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_5a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_export",
+      "code": "CD_EXPORT",
+      "name": {
+        "en_US": "6. Export",
+        "fr": "6. Exportations et opérations assimilées"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_export_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_6a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_6a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_exempt",
+      "code": "CD_EXEMPT",
+      "name": {
+        "en_US": "7. Exempted operations",
+        "fr": "7. Opérations exonérées"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_exempt_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_7a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_7a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_taxable_non_imposable",
+      "code": "CD_NON_IMPOSABLE",
+      "name": {
+        "en_US": "8. Non imposable operations",
+        "fr": "8. Opérations non imposables"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_taxable",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_taxable_non_imposable_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_8a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_8a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_tax",
+      "code": "CD_TAX",
+      "name": {
+        "en_US": "b) Tax collected",
+        "fr": "b) TVA collectée"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_sales",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_tax_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_GOODS_TAX.balance + CD_SERVICES_TAX.balance + CD_GOODS_SELF_TAX.balance + CD_SERVICES_SELF_TAX.balance + CD_PM_TAX.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "CD_GOODS_TAX",
+              "CD_SERVICES_TAX",
+              "CD_GOODS_SELF_TAX",
+              "CD_SERVICES_SELF_TAX",
+              "CD_PM_TAX"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_tax_goods",
+      "code": "CD_GOODS_TAX",
+      "name": {
+        "en_US": "1. Goods delivery",
+        "fr": "1. Livraisons de biens"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_tax",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_tax_goods_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_1b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_1b"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_tax_services",
+      "code": "CD_SERVICES_TAX",
+      "name": {
+        "en_US": "2. Services",
+        "fr": "2. Prestations de services"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_tax",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_tax_services_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_2b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_2b"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_tax_goods_self",
+      "code": "CD_GOODS_SELF_TAX",
+      "name": {
+        "en_US": "3. Goods self-delivery",
+        "fr": "3. Livraisons de biens à soi-même"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_tax",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_tax_goods_self_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_3b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_3b"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_tax_services_self",
+      "code": "CD_SERVICES_SELF_TAX",
+      "name": {
+        "en_US": "4. Services self-delivery",
+        "fr": "4. Prestations de services à soi-même"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_tax",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_tax_services_self_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_4b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_4b"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_sales_tax_public_market",
+      "code": "CD_PM_TAX",
+      "name": {
+        "en_US": "5. Public Markets with external financing",
+        "fr": "5. Opérations afférentes aux marchés publics à financement extérieur"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_sales_tax",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_sales_tax_public_market_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-CD_5b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_5b"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_importation_services",
+      "code": "CD_IMP_SERVICE",
+      "name": {
+        "en_US": "III. Services received from providers not established in DRC",
+        "fr": "III. Prestations reçues des prestataires non établis en RDC"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_importation_services_base",
+      "code": "CD_IMP_SERVICE_BASE",
+      "name": {
+        "en_US": "c) Invoice amounts",
+        "fr": "c) Montant des factures"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_importation_services",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_importation_services_base_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_10c",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_10c"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_importation_services_tax",
+      "code": "CD_IMP_SERVICE_TAX",
+      "name": {
+        "en_US": "d) Tax collected",
+        "fr": "d) TVA collectée"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_importation_services",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_importation_services_tax_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_10d",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_10d"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible",
+      "code": "CD_DEDUCTIBLE",
+      "name": {
+        "en_US": "IV. Deductible tax on",
+        "fr": "IV. Déductions/Taxe déductible sur"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_assets",
+      "code": "CD_ASSETS",
+      "name": {
+        "en_US": "11. Assets",
+        "fr": "11. Immobilisations"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_assets_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_IMPORTATIONS_ASSETS.balance + CD_LOCAL_ASSETS.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_IMPORTATIONS_ASSETS", "CD_LOCAL_ASSETS"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_importations_assets",
+      "code": "CD_IMPORTATIONS_ASSETS",
+      "name": {
+        "en_US": "e) Importations",
+        "fr": "e) Importations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_assets",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_importations_assets_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_11e",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_11e"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_local_assets",
+      "code": "CD_LOCAL_ASSETS",
+      "name": {
+        "en_US": "f) local",
+        "fr": "f) Local"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_assets",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_local_assets_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_11f",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_11f"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_goods",
+      "code": "CD_GOODS",
+      "name": {
+        "en_US": "12. Goods",
+        "fr": "12. Biens"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_goods_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_IMPORTATIONS_GOODS.balance + CD_LOCAL_GOODS.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_IMPORTATIONS_GOODS", "CD_LOCAL_GOODS"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_importations_goods",
+      "code": "CD_IMPORTATIONS_GOODS",
+      "name": {
+        "en_US": "e) Importations",
+        "fr": "e) Importations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_goods",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_importations_goods_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_12e",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_12e"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_local_goods",
+      "code": "CD_LOCAL_GOODS",
+      "name": {
+        "en_US": "f) local",
+        "fr": "f) Local"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_goods",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_local_goods_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_12f",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_12f"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_raw_materials",
+      "code": "CD_RAW",
+      "name": {
+        "en_US": "13. Raw materials",
+        "fr": "13. Matières premières"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_raw_materials_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_IMPORTATIONS_RAW.balance + CD_LOCAL_RAW.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_IMPORTATIONS_RAW", "CD_LOCAL_RAW"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_importations_raw_materials",
+      "code": "CD_IMPORTATIONS_RAW",
+      "name": {
+        "en_US": "e) Importations",
+        "fr": "e) Importations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_raw_materials",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_importations_raw_materials_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_13e",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_13e"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_local_raw_materials",
+      "code": "CD_LOCAL_RAW",
+      "name": {
+        "en_US": "f) local",
+        "fr": "f) Local"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_raw_materials",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_local_raw_materials_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_13f",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_13f"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_other",
+      "code": "CD_OTHER",
+      "name": {
+        "en_US": "14. Other goods and services",
+        "fr": "14. Autres biens et services"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_other_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_IMPORTATIONS_OTHER.balance + CD_LOCAL_OTHER.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_IMPORTATIONS_OTHER", "CD_LOCAL_OTHER"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_importations_other",
+      "code": "CD_IMPORTATIONS_OTHER",
+      "name": {
+        "en_US": "e) Importations",
+        "fr": "e) Importations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_other",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_importations_other_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_14e",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_14e"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_local_other",
+      "code": "CD_LOCAL_OTHER",
+      "name": {
+        "en_US": "f) local",
+        "fr": "f) Local"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_cd_deductible_other",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_local_other_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "CD_14f",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["CD_14f"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_total_deductible",
+      "code": "CD_TOTAL_DEDUCTIBLE",
+      "name": {
+        "en_US": "15. Total deductible VAT",
+        "fr": "15. Total TVA déductible"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_total_deductible_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_ASSETS.balance + CD_GOODS.balance + CD_RAW.balance + CD_OTHER.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_ASSETS", "CD_GOODS", "CD_RAW", "CD_OTHER"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_report",
+      "code": "CD_REPORT_CREDIT",
+      "name": {
+        "en_US": "16. Report of last month's credit",
+        "fr": "16. Report de crédit du mois précédent"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_report_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_REPORT_CREDIT._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_REPORT_CREDIT"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_report_balance_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_deductible_deductible_amount",
+      "code": "CD_DEDUCTIBLE_AMOUNT",
+      "name": {
+        "en_US": "17. Deductible VAT amount",
+        "fr": "17. Montant de la TVA déductible"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_deductible",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_deductible_deductible_amount_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_TOTAL_DEDUCTIBLE.balance + CD_REPORT_CREDIT.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_TOTAL_DEDUCTIBLE", "CD_REPORT_CREDIT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_regularisations",
+      "code": "CD_REGU",
+      "name": {
+        "en_US": "V. Regularisations",
+        "fr": "V. Régularisations"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_regularisations_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_REPAYMENTS.balance + CD_ADD_DEDUCTION.balance + CD_RECOVERY.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_REPAYMENTS", "CD_ADD_DEDUCTION", "CD_RECOVERY"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_regularisations_repayments",
+      "code": "CD_REPAYMENTS",
+      "name": {
+        "en_US": "18. VAT Repayments",
+        "fr": "18. Reversement de TVA"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_regularisations",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_regularisations_repayments_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_regularisations_add_deduction",
+      "code": "CD_ADD_DEDUCTION",
+      "name": {
+        "en_US": "19. Additional Deductions",
+        "fr": "19. Complément de déductions"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_regularisations",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_regularisations_add_deduction_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_mining",
+      "code": "CD_MINING",
+      "name": {
+        "en_US": "20. VAT deducted at source by mining companies",
+        "fr": "20. TVA retenue à la source par les entreprises minières"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_regularisations",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_mining_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_regularisations_recovery_pm",
+      "code": "CD_RECOVERY",
+      "name": {
+        "en_US": "21. Recovery of deductible vat credit on externally financed public contracts",
+        "fr": "21. Récupération de la TVA déductible sur marchés publics à financement extérieur"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_regularisations",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_regularisations_recovery_pm_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_tax_calculation",
+      "code": "CD_TAX_CALC",
+      "name": {
+        "en_US": "VI. Tax calculation",
+        "fr": "VI. Calcul de l'impôt"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_tax_calculation_to_pay",
+      "code": "CD_NET_TO_PAY",
+      "name": {
+        "en_US": "22. Net VAT to pay (b9+d10+18+20-17-19-20-b5)",
+        "fr": "22. TVA nette à verser (b9+d10+18+20-17-19-20-b5)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_tax_calculation_to_pay_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_TAX.balance + CD_IMP_SERVICE_TAX.balance + CD_REPAYMENTS.balance + CD_RECOVERY.balance - CD_DEDUCTIBLE_AMOUNT.balance - CD_ADD_DEDUCTION.balance - CD_MINING.balance - CD_PM_TAX.balance",
+          "subformula": "if_above(CDF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "CD_TAX",
+              "CD_IMP_SERVICE_TAX",
+              "CD_REPAYMENTS",
+              "CD_RECOVERY",
+              "CD_DEDUCTIBLE_AMOUNT",
+              "CD_ADD_DEDUCTION",
+              "CD_MINING",
+              "CD_PM_TAX"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_calculation_credit",
+      "code": "CD_CREDIT",
+      "name": {
+        "en_US": "23. VAT Credit (17+19+20+b5-b9-d10-18-20)",
+        "fr": "23. Crédit de TVA (17+19+20+b5-b9-d10-18-20)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_credit_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_DEDUCTIBLE_AMOUNT.balance + CD_ADD_DEDUCTION.balance + CD_MINING.balance + CD_PM_TAX.balance - CD_TAX.balance - CD_IMP_SERVICE_TAX.balance - CD_REPAYMENTS.balance - CD_RECOVERY.balance",
+          "subformula": "if_above(CDF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "CD_DEDUCTIBLE_AMOUNT",
+              "CD_ADD_DEDUCTION",
+              "CD_MINING",
+              "CD_PM_TAX",
+              "CD_TAX",
+              "CD_IMP_SERVICE_TAX",
+              "CD_REPAYMENTS",
+              "CD_RECOVERY"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_calculation_repayment_asked",
+      "code": "CD_REPAYMENT_ASKED",
+      "name": {
+        "en_US": "24. Repayment of VAT credit asked",
+        "fr": "24. Remboursement de crédit de TVA demandé"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_repayment_asked_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_calculation_credit_reportable",
+      "code": "CD_CREDIT_REPORTABLE",
+      "name": {
+        "en_US": "25. VAT Credit reportable (23 - 24)",
+        "fr": "25. Crédit de TVA reportable (23 - 24)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_credit_reportable_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_CREDIT.balance - CD_REPAYMENT_ASKED.balance",
+          "subformula": "if_above(CDF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_CREDIT", "CD_REPAYMENT_ASKED"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_credit_reportable_carryover",
+          "label": "_carryover_balance",
+          "engine": "aggregation",
+          "formula": "CD_CREDIT_REPORTABLE.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "CD_REPORT_CREDIT._applied_carryover_balance",
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_CREDIT_REPORTABLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_calculation_pm",
+      "code": "CD_CALCULATION_PM",
+      "name": {
+        "en_US": "26. VAT on Public Markets with external financing (b5)",
+        "fr": "26. TVA sur marchés publics à financement extérieur (b5)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_pm_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_PM_TAX.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_PM_TAX"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_calculation_vat_third_party",
+      "code": "CD_THIRD_PARTY",
+      "name": {
+        "en_US": "27. VAT on behalf of third parties",
+        "fr": "27. TVA pour compte des tiers"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_vat_third_party_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_cd_calculation_to_pay",
+      "code": "CD_TO_PAY",
+      "name": {
+        "en_US": "28. Amount to pay (22 + 26 + 27)",
+        "fr": "28. Montant à payer (22 + 26 + 27)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_cd_tax_calculation",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_cd_calculation_to_pay_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "CD_NET_TO_PAY.balance + CD_CALCULATION_PM.balance + CD_THIRD_PARTY.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CD_NET_TO_PAY", "CD_CALCULATION_PM", "CD_THIRD_PARTY"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

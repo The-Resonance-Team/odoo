@@ -1,0 +1,1511 @@
+{
+  "provenance": {
+    "module": "l10n_ca",
+    "odooCommit": "67611077d3ee",
+    "source": "data/tax_report.xml",
+    "autoSequence": true
+  },
+  "counts": {
+    "reports": 5,
+    "columns": 6,
+    "lines": 67,
+    "expressions": 64,
+    "taxTagExpressions": 39,
+    "aggregationExpressions": 23,
+    "externalExpressions": 2,
+    "aggregationFormulaLines": 16,
+    "taxTagNames": 39
+  },
+  "reports": [
+    {
+      "xmlid": "l10n_ca_tr_gsthst",
+      "name": {
+        "en_US": "GST/HST Report",
+        "fr": "Rapport de TPS/TVH"
+      },
+      "rootReportXmlid": "account.generic_tax_report",
+      "countryCode": "CA",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 10,
+      "columns": [
+        {
+          "xmlid": "l10n_ca_tr_gsthst_balance",
+          "name": {
+            "en_US": "Balance"
+          },
+          "expressionLabel": "balance",
+          "sequence": 20
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ca_tr_gsthst_90",
+          "code": "Ca90",
+          "name": {
+            "en_US": "90 - Taxable sales including zero-rated supplies (other than zero‑rated exports) made in Canada"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 30,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_90_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-Ca90",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_91",
+          "code": "Ca91",
+          "name": {
+            "en_US": "91 - Exempt supplies and zero-rated exports"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 40,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_91_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-Ca91",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_101",
+          "code": "Ca101",
+          "name": {
+            "en_US": "101 - Sales and other revenues",
+            "fr": "101 - Ventes et autres recettes"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca90.balance + Ca91.balance",
+          "sequence": 50,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_103",
+          "code": "Ca103",
+          "name": {
+            "en_US": "103 - GST and HST amounts collected or that became collectible",
+            "fr": "103 - TPS et TVH percues ou qui sont devenues percevables"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 60,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_103_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-Ca103",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_104",
+          "code": "Ca104",
+          "name": {
+            "en_US": "104 - Adjustments to be added to the net tax for the reporting period (for example, the GST/HST obtained from the recovery of a bad debt).",
+            "fr": "104 - Redressements à ajouter à la taxe nette pour la pour la période de déclaration (par exemple, la TPS/TVH obtenue suite au recouvrement d'une créance irrécouvrable"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 70,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_104_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca104",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_105",
+          "code": "Ca105",
+          "name": {
+            "en_US": "105 - GST/HST and adjustments (103 + 104)",
+            "fr": "105 - Total de la TPS/TVH et des redressements pour la période"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca103.balance + Ca104.balance",
+          "sequence": 80,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_106",
+          "code": "Ca106",
+          "name": {
+            "en_US": "106 - GST/HST you paid or that is payable by you on qualifying expenses (input tax credits – ITCs) for the current period and any eligible unclaimed ITCs from a previous period",
+            "fr": "106 - TPS/TVH payée ou payable sur les dépenses admissibles (crédits de taxes sur les intrants  CTIs) pour la période courante et les CTI admissibles non demandés lors d'une période précédente"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 90,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_106_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca106",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_107",
+          "code": "Ca107",
+          "name": {
+            "en_US": "107 - Adjustments to be deducted when determining the net tax for the reporting period (for example, the GST/HST included in a bad debt)",
+            "fr": "107 - Redressements à déduire de la taxe nette pour la période de déclaration (par exemple, la TPS/TVH comprise dans une créance irrécouvrable)"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 100,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_107_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca107",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_108",
+          "code": "Ca108",
+          "name": {
+            "en_US": "108 - ITCs and adjustments",
+            "fr": "108 - RTIs et redressements"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca106.balance + Ca107.balance",
+          "sequence": 110,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_109",
+          "code": "Ca109",
+          "name": {
+            "en_US": "109 - Net tax",
+            "fr": "109 - Taxe nette"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca105.balance - Ca108.balance",
+          "sequence": 120,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_110",
+          "code": "Ca110",
+          "name": {
+            "en_US": "110 - Instalment and other annual filer payments",
+            "fr": "110 - Acomptes provisionnels annuels et autres montants"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 130,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_110_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca110",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_111",
+          "code": "Ca111",
+          "name": {
+            "en_US": "111 - GST/HST rebates claimable",
+            "fr": "111 - TPS/TVH Remboursements"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 140,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_111_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca111",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_112",
+          "code": "Ca112",
+          "name": {
+            "en_US": "112 - Total other credits (if applicable)",
+            "fr": "112 - Total des autres crédits"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca110.balance + Ca111.balance",
+          "sequence": 150,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_113A",
+          "code": "Ca113A",
+          "name": {
+            "en_US": "113A - Balance after credits",
+            "fr": "113A - Solde"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca109.balance - Ca112.balance",
+          "sequence": 160,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_205",
+          "code": "Ca205",
+          "name": {
+            "en_US": "205 - GST/HST due on purchases of real property or purchases of emission allowances",
+            "fr": "205 - TPS/TVH due sur les achats d'immeubles ou sur les achats d'unité d'émission"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 170,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_205_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca205",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_405",
+          "code": "Ca405",
+          "name": {
+            "en_US": "405 - GST/HST to be self-assessed",
+            "fr": "405 - TPS/TVH établi par autocotisation"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 180,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_405_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Ca405",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_113B",
+          "code": "Ca113B",
+          "name": {
+            "en_US": "113B - Total other debits (if applicable)",
+            "fr": "113B - Total des autres débits"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca205.balance + Ca405.balance",
+          "sequence": 190,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_113C",
+          "code": "Ca113C",
+          "name": {
+            "en_US": "113C - Balance after debits",
+            "fr": "113C - Solde"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "Ca113A.balance - Ca113B.balance",
+          "sequence": 200,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_114",
+          "code": "Ca114",
+          "name": {
+            "en_US": "114 - Refund Claimable",
+            "fr": "114 - Remboursement demandé"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 210,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_114_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "-Ca113C.balance",
+              "subformula": "if_above(CAD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_gsthst_115",
+          "code": "Ca115",
+          "name": {
+            "en_US": "115 - Amount to pay",
+            "fr": "115 - Paiement"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 220,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_gsthst_115_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "Ca113C.balance",
+              "subformula": "if_above(CAD(0))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ca_tr_pst_bc",
+      "name": {
+        "en_US": "British-Columbia PST Report",
+        "fr": "Rapport de TVP Colombie-Britannique"
+      },
+      "rootReportXmlid": "account.generic_tax_report",
+      "countryCode": "CA",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 230,
+      "columns": [
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_balance",
+          "name": {
+            "en_US": "Balance"
+          },
+          "expressionLabel": "balance",
+          "sequence": 240
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_a",
+          "code": "CaBcA",
+          "name": {
+            "en_US": "A - Sales and Leases (excluding GST/PST)",
+            "fr": "A - Ventes et locations (à l'exclusion de la TPS/TVH)"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 250,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CaBcA",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_B",
+          "code": "CaBcB",
+          "name": {
+            "en_US": "B - PST Collectable on Sales and Leases",
+            "fr": "B - TVP Recouvrable sur les ventes et les locations"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 260,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CaBcB",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_c",
+          "code": "CaBcC",
+          "name": {
+            "en_US": "C - Commission"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 270,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_c_under_22",
+              "label": "under_22",
+              "engine": "aggregation",
+              "formula": "CaBcB.balance - 22",
+              "subformula": "if_below(CAD(0))"
+            },
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_c_under_333",
+              "label": "under_333",
+              "engine": "aggregation",
+              "formula": "(CaBcB.balance - 333.33) * 0.066",
+              "subformula": "if_above(CAD(0))"
+            },
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_c_over_3000",
+              "label": "over_3000",
+              "engine": "aggregation",
+              "formula": "-(CaBcB.balance - 3000) * 0.066",
+              "subformula": "if_below(CAD(0))"
+            },
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_c_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "22 + CaBcC.under_22 + CaBcC.under_333 + CaBcC.over_3000",
+              "subformula": "if_above(CAD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_d",
+          "code": "CaBcD",
+          "name": {
+            "en_US": "D - Net PST Due on Sales and Leases",
+            "fr": "D - TVP nette due sur les ventes et les locations"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "CaBcB.balance - CaBcC.balance",
+          "sequence": 280,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_e",
+          "code": "CaBcE",
+          "name": {
+            "en_US": "E - Purchase and Lease Price of Taxable Goods, Software and Services from which no PST was paid",
+            "fr": "E - Prix d'achat et de location de biens, logiciels et services taxables pour lesquels aucune TVP n'a été payée."
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 290,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_g_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaBcE",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_f",
+          "code": "CaBcF",
+          "name": {
+            "en_US": "F - PST Due on Purchases and Leases",
+            "fr": "F - TVP due sur les achats et les locations"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 300,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_f_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaBcF",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_g",
+          "code": "CaBcG",
+          "name": {
+            "en_US": "G - PST Payable Before Adjustments",
+            "fr": "G - TVP à payer avant redressements"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "CaBcD.balance + CaBcF.balance",
+          "sequence": 310,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_h",
+          "code": "CaBcH",
+          "name": {
+            "en_US": "H - PST on Bad Debt Write-Off",
+            "fr": "H - TVP sur la radiation de créances irrécouvrables"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 320,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_h_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaBcH",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_i",
+          "code": "CaBcI",
+          "name": {
+            "en_US": "I - PST on Amounts Refunded or Credited to Customers",
+            "fr": "I - TVP sur les montants remboursés ou crédités aux clients"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 330,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_bc_i_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaBcI",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_j",
+          "code": "CaBcJ",
+          "name": {
+            "en_US": "J - Total Adjustments",
+            "fr": "J - Redressements"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "CaBcH.balance + CaBcI.balance",
+          "sequence": 340,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_bc_k",
+          "code": "CaBcK",
+          "name": {
+            "en_US": "K - Total Amount Due",
+            "fr": "K - Montant total dû"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "CaBcG.balance - CaBcJ.balance",
+          "sequence": 350,
+          "expressions": []
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ca_tr_pst_mb",
+      "name": {
+        "en_US": "Manitoba PST Report",
+        "fr": "Rapport de TVP Manitoba"
+      },
+      "rootReportXmlid": "account.generic_tax_report",
+      "countryCode": "CA",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 360,
+      "columns": [
+        {
+          "xmlid": "l10n_ca_tr_pst_mb_balance",
+          "name": {
+            "en_US": "Balance"
+          },
+          "expressionLabel": "balance",
+          "sequence": 370
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ca_tr_pst_mb_1",
+          "code": "CaMb1",
+          "name": {
+            "en_US": "1 - Tax collectable on sales",
+            "fr": "1 - Taxe percevable sur les ventes"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 380,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_mb_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CaMb1",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_mb_3",
+          "code": "CaMb3",
+          "name": {
+            "en_US": "3 - Tax Owing on Purchases",
+            "fr": "3 - Taxe sur les achats frappés d'une taxe"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 390,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_mb_3_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaMb3",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_mb_35",
+          "code": "CaMb35",
+          "name": {
+            "en_US": "Outstanding Balance Including Interest",
+            "fr": "Solde à payer incluant les intérêts"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 400,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_mb_35_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_mb_4",
+          "code": "CaMb4",
+          "name": {
+            "en_US": "4 - Total Amount Due",
+            "fr": "4 - Montant total dû"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": "CaMb1.balance + CaMb3.balance + CaMb35.balance",
+          "sequence": 410,
+          "expressions": []
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ca_tr_qst",
+      "name": {
+        "en_US": "Quebec Tax Report",
+        "fr": "Rapport de Taxes Québec"
+      },
+      "rootReportXmlid": "account.generic_tax_report",
+      "countryCode": "CA",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 420,
+      "columns": [
+        {
+          "xmlid": "l10n_ca_tr_pst_qst_gsthst",
+          "name": {
+            "en_US": "GST/HST",
+            "fr": "TPS/TVH"
+          },
+          "expressionLabel": "gsthst",
+          "sequence": 430
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_qst_qst",
+          "name": {
+            "en_US": "QST",
+            "fr": "TVQ"
+          },
+          "expressionLabel": "qst",
+          "sequence": 440
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ca_tr_qst_101",
+          "code": "CaQc101",
+          "name": {
+            "en_US": "101 - Total supplies",
+            "fr": "101 - Total des fournitures"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 450,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_101_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "-CaQc101",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_103_203",
+          "code": "CaQc103203",
+          "name": {
+            "en_US": "103 - 203 - Tax amounts collectible",
+            "fr": "103 - 204 - Taxe exigible"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 460,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_103_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "-CaQc103",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_203_tag",
+              "label": "qst",
+              "engine": "tax_tags",
+              "formula": "-CaQc203",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_104_204",
+          "code": "CaQc104204",
+          "name": {
+            "en_US": "104 - 204 - Tax amounts adjustments",
+            "fr": "104 - 204 - Redressements de taxe"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 470,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_104_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "CaQc104",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_204_tag",
+              "label": "qst",
+              "engine": "tax_tags",
+              "formula": "CaQc204",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_105_205",
+          "code": "CaQc105205",
+          "name": {
+            "en_US": "105 - 205 - Tax amounts collectible and adjustments",
+            "fr": "105 - 205 - Total de la taxe exigible et des redressements"
+          },
+          "hierarchyLevel": 4,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 480,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_105_aggr",
+              "label": "gsthst",
+              "engine": "aggregation",
+              "formula": "CaQc103203.gsthst + CaQc104204.gsthst",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_205_aggr",
+              "label": "qst",
+              "engine": "aggregation",
+              "formula": "CaQc103203.qst + CaQc104204.qst",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_106_206",
+          "code": "CaQc106206",
+          "name": {
+            "en_US": "106 - 206 - ITCs/ITRs",
+            "fr": "106 - 206 - CTI/RTI"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 490,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_106_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "CaQc106",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_206_tag",
+              "label": "qst",
+              "engine": "tax_tags",
+              "formula": "CaQc206",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_107_207",
+          "code": "CaQc107207",
+          "name": {
+            "en_US": "107 - 207 - ITCs/ITRs amounts adjustments",
+            "fr": "107 - 207 - Redressements de CTI/RTI et autres redressements"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 500,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_107_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "CaQc107",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_207_tag",
+              "label": "qst",
+              "engine": "tax_tags",
+              "formula": "CaQc207",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_108_208",
+          "code": "CaQc108208",
+          "name": {
+            "en_US": "108 - 208 - ITCs/ITRs and adjustments",
+            "fr": "108 - 208 - Total des redressements de CTI/RTI et autres redressements"
+          },
+          "hierarchyLevel": 4,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 510,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_108_aggr",
+              "label": "gsthst",
+              "engine": "aggregation",
+              "formula": "CaQc106206.gsthst + CaQc107207.gsthst",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_208_aggr",
+              "label": "qst",
+              "engine": "aggregation",
+              "formula": "CaQc106206.qst + CaQc107207.qst",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_109_209",
+          "code": "CaQc109209",
+          "name": {
+            "en_US": "109 - 209 - Net tax amounts",
+            "fr": "109 - 209 - Taxe nette"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 520,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_109_aggr",
+              "label": "gsthst",
+              "engine": "aggregation",
+              "formula": "CaQc105205.gsthst - CaQc108208.gsthst",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_209_aggr",
+              "label": "qst",
+              "engine": "aggregation",
+              "formula": "CaQc105205.qst - CaQc108208.qst",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_111_211",
+          "code": "CaQc111211",
+          "name": {
+            "en_US": "111 - 211 - Tax public service bodies' rebate",
+            "fr": "111 - 211 - Remboursements de taxe à l'intention des Organismes de Service Public"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 530,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_111_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "CaQc111",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_211_tag",
+              "label": "qst",
+              "engine": "tax_tags",
+              "formula": "CaQc211",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_113_213",
+          "code": "CaQc113213",
+          "name": {
+            "en_US": "113 - 213 - Tax payable or refund claimed",
+            "fr": "113 - 213 - Taxe à verser ou remboursement demandé"
+          },
+          "hierarchyLevel": 2,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 540,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_113_aggr",
+              "label": "gsthst",
+              "engine": "aggregation",
+              "formula": "CaQc109209.gsthst - CaQc111211.gsthst",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_213_aggr",
+              "label": "qst",
+              "engine": "aggregation",
+              "formula": "CaQc109209.qst - CaQc111211.qst",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_114_214",
+          "code": "CaQc114214",
+          "name": {
+            "en_US": "114 - 214 - Tax payable on taxable immovables or taxable carbon emission allowances",
+            "fr": "114 -214 - Taxe à payer à l'égard d'un immeuble taxable ou d'unités d'émission taxables"
+          },
+          "hierarchyLevel": 2,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 550,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_114_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "CaQc114",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_214_tag",
+              "label": "qst",
+              "engine": "tax_tags",
+              "formula": "CaQc214",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_115",
+          "code": "CaQc115",
+          "name": {
+            "en_US": "115 - Tax payable on imported taxable supplies",
+            "fr": "115 - Taxe à verser à l'égard de fournitures taxables importées"
+          },
+          "hierarchyLevel": 2,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 560,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_115_tag",
+              "label": "gsthst",
+              "engine": "tax_tags",
+              "formula": "CaQc115",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_qst_116_216",
+          "code": "CaQc116216",
+          "name": {
+            "en_US": "116 - 216 - Tax payable or refund claimed",
+            "fr": "116 - 216 - Taxe à verser ou remboursement demandé"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 570,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_qst_116_aggr",
+              "label": "gsthst",
+              "engine": "aggregation",
+              "formula": "CaQc113213.gsthst + CaQc114214.gsthst + CaQc115.gsthst",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_ca_tr_qst_216_aggr",
+              "label": "qst",
+              "engine": "aggregation",
+              "formula": "CaQc113213.qst + CaQc114214.qst",
+              "subformula": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ca_tr_pst_sk",
+      "name": {
+        "en_US": "Saskatchewan PST Report",
+        "fr": "Rapport de TVP Saskatchewan"
+      },
+      "rootReportXmlid": "account.generic_tax_report",
+      "countryCode": "CA",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 580,
+      "columns": [
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_balance",
+          "name": {
+            "en_US": "Balance"
+          },
+          "expressionLabel": "balance",
+          "sequence": 590
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_total_sales",
+          "code": "CaSkTotalSales",
+          "name": {
+            "en_US": "Total Sales Before Taxes"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 600,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_total_sales_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CaSk8Base",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_step_1",
+          "code": "CaSkStep1",
+          "name": {
+            "en_US": "Step 1"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 610,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_1",
+          "code": "CaSk1",
+          "name": {
+            "en_US": "1 - Credits Carried Forward from Previous Period",
+            "fr": "1 - Crédits reportés de la période précédente"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": null,
+          "sequence": 620,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_1_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2;if_above(CAD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_2",
+          "code": "CaSk2",
+          "name": {
+            "en_US": "2 - Tax paid on Purchased for Resale",
+            "fr": "2 - Taxe payée sur les achats pour la revente"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": null,
+          "sequence": 630,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaSk2",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_3",
+          "code": "CaSk3",
+          "name": {
+            "en_US": "3 - Tax Refunded to Customers",
+            "fr": "3 - Taxe remboursée aux clients"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": null,
+          "sequence": 640,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_3_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaSk3",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_4",
+          "code": "CaSk4",
+          "name": {
+            "en_US": "4 - Tax Written Off on Bad Debts",
+            "fr": "4 - Imputation de taxe sur les créances irrécouvrables"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": null,
+          "sequence": 650,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_4_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaSk4",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_5",
+          "code": "CaSk5",
+          "name": {
+            "en_US": "5 - Other",
+            "fr": "5 - Autres"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": null,
+          "sequence": 660,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_5_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaSk5",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_6",
+          "code": "CaSk6",
+          "name": {
+            "en_US": "6 - Tax Credits Recorded for this Period",
+            "fr": "6 - Crédits de taxe enregistrés pour cette période"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": "CaSk2.balance + CaSk3.balance + CaSk4.balance + CaSk5.balance",
+          "sequence": 670,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_7",
+          "code": "CaSk7",
+          "name": {
+            "en_US": "7 - Tax Credits",
+            "fr": "7 - Crédits de taxe"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_1",
+          "aggregationFormula": "CaSk1.balance + CaSk6.balance",
+          "sequence": 680,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_step_2",
+          "code": "CaSkStep2",
+          "name": {
+            "en_US": "Step 2"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 690,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_8",
+          "code": "CaSk8",
+          "name": {
+            "en_US": "8 - Tax Collected on Sales in this Period",
+            "fr": "8 - Taxe perçue sur les ventes de cette période"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_2",
+          "aggregationFormula": null,
+          "sequence": 700,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_8_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CaSk8",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_9",
+          "code": "CaSk9",
+          "name": {
+            "en_US": "9 - Portion of Credits Applied",
+            "fr": "9 - Portion des crédits appliqués"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_2",
+          "aggregationFormula": null,
+          "sequence": 710,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_9_overflow",
+              "label": "overflow",
+              "engine": "aggregation",
+              "formula": "CaSk8.balance - CaSk7.balance",
+              "subformula": "if_below(CAD(0))"
+            },
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_9_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CaSk7.balance + CaSk9.overflow",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_10",
+          "code": "CaSk10",
+          "name": {
+            "en_US": "10 - Net Tax Collected",
+            "fr": "10 - Taxe nette perçue"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_2",
+          "aggregationFormula": null,
+          "sequence": 720,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_10_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CaSk8.balance - CaSk9.balance",
+              "subformula": "if_above(CAD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_11",
+          "code": "CaSk11",
+          "name": {
+            "en_US": "11 - Remaining Tax Credits",
+            "fr": "11 - Crédits de taxe restants"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_2",
+          "aggregationFormula": "CaSk7.balance - CaSk9.balance",
+          "sequence": 730,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_step_3",
+          "code": "CaSkStep3",
+          "name": {
+            "en_US": "Step 3"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "aggregationFormula": null,
+          "sequence": 740,
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_12",
+          "code": "CaSk12",
+          "name": {
+            "en_US": "12 - Consumption Tax",
+            "fr": "12 - Taxe à la consommation"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_3",
+          "aggregationFormula": null,
+          "sequence": 750,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_12_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CaSk12",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_13",
+          "code": "CaSk13",
+          "name": {
+            "en_US": "13 - Portion of Credits Applied",
+            "fr": "13 - Portion des crédits appliqués"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_3",
+          "aggregationFormula": null,
+          "sequence": 760,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_13_overflow",
+              "label": "overflow",
+              "engine": "aggregation",
+              "formula": "CaSk12.balance - CaSk11.balance",
+              "subformula": "if_below(CAD(0))"
+            },
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_13_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CaSk11.balance + CaSk13.overflow",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_14",
+          "code": "CaSk14",
+          "name": {
+            "en_US": "14 - Net Consumption Tax",
+            "fr": "14 - Taxe nette à la consommation"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_3",
+          "aggregationFormula": null,
+          "sequence": 770,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_14_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CaSk12.balance - CaSk13.balance",
+              "subformula": "if_above(CAD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ca_tr_pst_sk_15",
+          "code": "CaSk15",
+          "name": {
+            "en_US": "15 - Remaining Tax Credits",
+            "fr": "15 - Crédits de taxe restants"
+          },
+          "hierarchyLevel": null,
+          "parentXmlid": "l10n_ca_tr_pst_sk_step_3",
+          "aggregationFormula": null,
+          "sequence": 780,
+          "expressions": [
+            {
+              "xmlid": "l10n_ca_tr_pst_sk_15_aggr",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CaSk11.balance - CaSk13.balance",
+              "subformula": "if_above(CAD(0))"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

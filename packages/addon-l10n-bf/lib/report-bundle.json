@@ -1,0 +1,1074 @@
+{
+  "xmlid": "account_tax_report_bf",
+  "name": {
+    "en_US": "VAT Report",
+    "fr_FR": "Déclaration TVA"
+  },
+  "countryRef": "base.bf",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "account_tax_report_bf_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "fr_FR": "Solde"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_bf_turnover",
+      "code": "BF_TURNOVER",
+      "name": {
+        "en_US": "III. Global Turnover Without VAT",
+        "fr_FR": "III. Chiffre D'Affaires Global Hors TVA"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable",
+      "code": "BF_TAXABLE",
+      "name": {
+        "en_US": "C1. Taxable operations",
+        "fr_FR": "C.1 Opérations taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_turnover",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_day",
+      "code": "BF_DAY",
+      "name": {
+        "en_US": "a. Day-to-day operations",
+        "fr_FR": "a. Opérations courantes"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_day_sales",
+      "code": "BF_DAY_SALES",
+      "name": {
+        "en_US": "01 Sales, services, building works",
+        "fr_FR": "01 Ventes, prestations de services, travaux immobiliers"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_day",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_day_sales_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_01",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_01"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_day_self",
+      "code": "BF_SELF",
+      "name": {
+        "en_US": "02 Self Delivery (SD)",
+        "fr_FR": "02 Livraisons à soi-même (LASM)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_day",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_day_self_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_02",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_02"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_day_assets",
+      "code": "BF_ASSETS",
+      "name": {
+        "en_US": "03 Sale of fixed assets",
+        "fr_FR": "03 Cessions d’immobilisations"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_day",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_day_assets_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_03",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_03"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_day_sales_10",
+      "code": "BF_DAY_SALES_10",
+      "name": {
+        "en_US": "04 Taxable operations at a rate of 10%",
+        "fr_FR": "04 Opérations taxables au taux de 10%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_day",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_day_sales_10_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_04",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_04"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_day_sales_other",
+      "code": "BF_DAY_SALES_OTHER",
+      "name": {
+        "en_US": "05 Other taxable operations",
+        "fr_FR": "05 Autres opérations taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_day",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_day_sales_other_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_05",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_05"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_contract",
+      "code": "BF_CONTRACT",
+      "name": {
+        "en_US": "b. Contracts, order letters, other public and private contracts",
+        "fr_FR": "b. Marchés, lettres de commande, autres contrats publics et privés"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_contract_sales",
+      "code": "BF_CONTRACT_SALES",
+      "name": {
+        "en_US": "06 Sales",
+        "fr_FR": "06 Ventes"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_contract",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_contract_sales_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_06",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_06"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_contract_services",
+      "code": "BF_CONTRACT_SERVICES",
+      "name": {
+        "en_US": "07 Services",
+        "fr_FR": "07 Prestations de services"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_contract",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_contract_services_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_07",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_07"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_contract_immo",
+      "code": "BF_CONTRACT_WORKS",
+      "name": {
+        "en_US": "08 Building works, public works",
+        "fr_FR": "08 Travaux immobiliers, travaux publics"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_contract",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_contract_immo_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_08",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_08"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_contract_sales_10",
+      "code": "BF_CONTRACT_SALES_10",
+      "name": {
+        "en_US": "09 Taxable operations at a rate of 10%",
+        "fr_FR": "09 Opération taxable au taux de 10%"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_contract",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_contract_sales_10_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_09",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_09"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_contract_sales_other",
+      "code": "BF_CONTRACT_SALES_OTHER",
+      "name": {
+        "en_US": "10 Other taxable operations",
+        "fr_FR": "10 Autres opérations taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_contract",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_contract_sales_other_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_non_taxable",
+      "code": "BF_NON_TAXABLE",
+      "name": {
+        "en_US": "C2. Non-taxable operations",
+        "fr_FR": "C2 Opérations non taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_turnover",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_non_taxable_export",
+      "code": "BF_EXPORT",
+      "name": {
+        "en_US": "11 Exports",
+        "fr_FR": "11 Exportations"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_non_taxable",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_non_taxable_export_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_11",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_11"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_non_taxable_foreign",
+      "code": "BF_FOREIGN",
+      "name": {
+        "en_US": "12 Other foreign trade transactions, tax-suspended sales",
+        "fr_FR": "12 Autres opérations relevant du commerce extérieur, ventes en suspension de taxe"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_non_taxable",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_non_taxable_foreign_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_12",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_12"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_non_taxable_other",
+      "code": "BF_NON_TAXABLE_OTHER",
+      "name": {
+        "en_US": "13 Other non-taxable operations",
+        "fr_FR": "13 Autres opérations non taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_non_taxable",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_non_taxable_other_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_13",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_13"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_total_operations",
+      "code": "BF_TOTAL_OPERATIONS",
+      "name": {
+        "en_US": "14 Total amount of operations",
+        "fr_FR": "14 Montant total des opérations"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_turnover",
+      "sequence": 210,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_total_operations_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BF_DAY_SALES.balance + BF_SELF.balance + BF_ASSETS.balance + BF_DAY_SALES_10.balance + BF_DAY_SALES_OTHER.balance + BF_CONTRACT_SALES.balance + BF_CONTRACT_SERVICES.balance + BF_CONTRACT_WORKS.balance + BF_CONTRACT_SALES_10.balance + BF_CONTRACT_SALES_OTHER.balance + BF_EXPORT.balance + BF_FOREIGN.balance + BF_NON_TAXABLE_OTHER.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "BF_DAY_SALES",
+              "BF_SELF",
+              "BF_ASSETS",
+              "BF_DAY_SALES_10",
+              "BF_DAY_SALES_OTHER",
+              "BF_CONTRACT_SALES",
+              "BF_CONTRACT_SERVICES",
+              "BF_CONTRACT_WORKS",
+              "BF_CONTRACT_SALES_10",
+              "BF_CONTRACT_SALES_OTHER",
+              "BF_EXPORT",
+              "BF_FOREIGN",
+              "BF_NON_TAXABLE_OTHER"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_gross",
+      "code": "BF_GROSS",
+      "name": {
+        "en_US": "IV. Gross VAT",
+        "fr_FR": "IV. TVA Brute"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_18",
+      "code": "BF_TAXABLE_18",
+      "name": {
+        "en_US": "15 At normal rate (18%)",
+        "fr_FR": "15 Soumises au taux normal (18%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_gross",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_18_base",
+      "code": "BF_TAXABLE_18_BASE",
+      "name": {
+        "en_US": "Base tax excluded",
+        "fr_FR": "Base hors taxe"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_18",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_18_base_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_15_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_15_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_18_tax",
+      "code": "BF_TAXABLE_18_TAX",
+      "name": {
+        "en_US": "Gross VAT amount",
+        "fr_FR": "Montant TVA brute"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_18",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_18_tax_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_15_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_15_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_10",
+      "code": "BF_TAXABLE_10",
+      "name": {
+        "en_US": "16 At reduced rate (10%)",
+        "fr_FR": "16 Soumises au taux reduit (10%)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_gross",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_10_base",
+      "code": "BF_TAXABLE_10_BASE",
+      "name": {
+        "en_US": "Base tax excluded",
+        "fr_FR": "Base hors taxe"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_10",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_10_base_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_16_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_16_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_taxable_10_tax",
+      "code": "BF_TAXABLE_10_TAX",
+      "name": {
+        "en_US": "Gross VAT amount",
+        "fr_FR": "Montant TVA brute"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_taxable_10",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_taxable_10_tax_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BF_16_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_16_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_tax_omitted",
+      "code": "BF_TAX_OMITTED",
+      "name": {
+        "en_US": "17 Previously omitted gross VAT to be repaid",
+        "fr_FR": "17 TVA brute antérieurement omise à reverser"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_gross",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_tax_omitted_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_17",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_17"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_tax_deducted",
+      "code": "BF_TAX_DEDUCTED",
+      "name": {
+        "en_US": "18 VAT previously deducted to be repaid",
+        "fr_FR": "18 TVA antérieurement déduite à reverser"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_gross",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_tax_deducted_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_gross_total",
+      "code": "BF_GROSS_TOTAL",
+      "name": {
+        "en_US": "19 Total gross VAT amount",
+        "fr_FR": "19 Montant total de la TVA Brute"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_gross",
+      "sequence": 310,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_gross_total_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BF_TAXABLE_18_TAX.balance + BF_TAXABLE_10_TAX.balance + BF_TAX_OMITTED.balance + BF_TAX_DEDUCTED.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "BF_TAXABLE_18_TAX",
+              "BF_TAXABLE_10_TAX",
+              "BF_TAX_OMITTED",
+              "BF_TAX_DEDUCTED"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_net",
+      "code": "BF_NET",
+      "name": {
+        "en_US": "V. Net VAT",
+        "fr_FR": "V. TVA nette"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_deductible",
+      "code": "BF_DEDUCTIBLE",
+      "name": {
+        "en_US": "20 Deductible VAT for the period",
+        "fr_FR": "20 TVA déductible de la période"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 330,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_deductible_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_20",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_20"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_credit_reported",
+      "code": "BF_CREDIT_REPORTED",
+      "name": {
+        "en_US": "21 VAT credit from previous period",
+        "fr_FR": "21 Crédit TVA de la période précédente"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 340,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_credit_reported_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BF_CREDIT_REPORTED._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BF_CREDIT_REPORTED"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_bf_credit_reported_balance_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_credit_asked",
+      "code": "BF_CREDIT_ASKED",
+      "name": {
+        "en_US": "22 VAT credit claimed for reimbursement",
+        "fr_FR": "22 Crédit TVA demandé en remboursement"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 350,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_credit_asked_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_credit_not_asked",
+      "code": "BF_CREDIT_NOT_ASKED",
+      "name": {
+        "en_US": "23 VAT credit not claimed for reimbursement",
+        "fr_FR": "23 Crédit TVA dont le remboursement n'a pas été demandé"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 360,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_credit_not_asked_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_irrecoverable",
+      "code": "BF_IRRECOVERABLE",
+      "name": {
+        "en_US": "24 VAT on unpaid sales or services (definitively irrecoverable debts)",
+        "fr_FR": "24 TVA sur ventes ou services demeurant impayés (créances définitivement irrécouvrables)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 370,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_irrecoverable_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "BF_24",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_cancelled",
+      "code": "BF_CANCELLED",
+      "name": {
+        "en_US": "25 VAT paid on terminated or cancelled sales or services",
+        "fr_FR": "25 TVA acquittée sur ventes ou services résiliés ou annulés"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_cancelled_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_25",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_25"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_other_deduction",
+      "code": "BF_OTHER_DEDUCTION",
+      "name": {
+        "en_US": "26 Other deductions available to the company",
+        "fr_FR": "26 Autres déductions auxquelles peut prétendre l’entreprise"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 390,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_other_deduction_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_26",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_26"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_unpaid_credit_carried",
+      "code": "BF_UNPAID_CREDIT",
+      "name": {
+        "en_US": "27 Unpaid VAT credit carried forward",
+        "fr_FR": "27 Crédit TVA non remboursé reportable"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bf_net",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_unpaid_credit_carried_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BF_27",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BF_27"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_net_vat_to_pay",
+      "code": "BF_NET_TO_PAY",
+      "name": {
+        "en_US": "Net VAT amount to pay [19 – (20+21-22+25+26+27)]",
+        "fr_FR": "Montant de la TVA nette à payer [19 – (20+21-22+25+26+27)]"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 410,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_net_vat_to_pay_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BF_GROSS_TOTAL.balance - (BF_DEDUCTIBLE.balance + BF_CREDIT_REPORTED.balance - BF_CREDIT_ASKED.balance + BF_CANCELLED.balance + BF_OTHER_DEDUCTION.balance + BF_UNPAID_CREDIT.balance)",
+          "subformula": "if_above(XOF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "BF_GROSS_TOTAL",
+              "BF_DEDUCTIBLE",
+              "BF_CREDIT_REPORTED",
+              "BF_CREDIT_ASKED",
+              "BF_CANCELLED",
+              "BF_OTHER_DEDUCTION",
+              "BF_UNPAID_CREDIT"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bf_credit_to_report",
+      "code": "BF_CREDIT_TO_REPORT",
+      "name": {
+        "en_US": "Credit VAT to report [(20+21-22+25+26+27) - 19]",
+        "fr_FR": "Montant du crédit de TVA à reporter [(20+21-22+25+26+27) - 19]"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 420,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bf_credit_to_report_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BF_DEDUCTIBLE.balance + BF_CREDIT_REPORTED.balance - BF_CREDIT_ASKED.balance + BF_CANCELLED.balance + BF_UNPAID_CREDIT.balance + BF_OTHER_DEDUCTION.balance - BF_GROSS_TOTAL.balance",
+          "subformula": "if_above(XOF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "BF_DEDUCTIBLE",
+              "BF_CREDIT_REPORTED",
+              "BF_CREDIT_ASKED",
+              "BF_CANCELLED",
+              "BF_UNPAID_CREDIT",
+              "BF_OTHER_DEDUCTION",
+              "BF_GROSS_TOTAL"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_bf_credit_to_report_carryover",
+          "label": "_carryover_balance",
+          "engine": "aggregation",
+          "formula": "BF_CREDIT_TO_REPORT.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "BF_CREDIT_REPORTED._applied_carryover_balance",
+          "references": {
+            "tags": [],
+            "lineCodes": ["BF_CREDIT_TO_REPORT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -248,3 +248,11 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Costa Rica localization](l10n-cr.md) | Chart template defaults, account/tax/tax-group bundle data, account xmlid convention, tax account closure and country helper |
 | [Honduras localization](l10n-hn.md) | Chart template defaults, account/tax/tax-group data, account-code padding and family match, price-include, tax-group and tax-closing decisions, account closure |
 | [Panama localization](l10n-pa.md) | Chart, tax-group, tax, fiscal-position, document-type and depreciation definitions; chart template defaults; country address data; partner identifier metadata, corregimiento domain/onchanges and address fields; company documents decision; city/corregimiento constraint rules |
+| [Bahrain localization](l10n-bh.md) | Chart of accounts, tax groups, taxes with repartition lines, fiscal positions, chart-template defaults, GCC invoice-title decision, fiscal-position matching and the full/simplified VAT return structures |
+| [Bangladesh localization](l10n-bd.md) | Chart-template defaults, account/tax/group data, parent-prefix mapping and demo withholding tax |
+| [Benin localization](l10n-bj.md) | SYSCOHADA/SYSCEBNL chart template defaults, tax groups, taxes with repartition lines, fiscal positions and the VAT report structure |
+| [Bulgaria localization](l10n-bg.md) | BG chart/tax bundle, tax report structure and formula references, chart-template defaults, fiscal-position binding and taxable-supply-date decisions |
+| [Burkina Faso localization](l10n-bf.md) | SYSCOHADA/SYSCEBNL chart template defaults, tax groups, taxes with repartition lines, fiscal positions and the VAT report structure |
+| [Canada localization](l10n-ca.md) | Chart-template defaults and province tax selection, fiscal-position sequencing, PST/QST display decisions, the chart/tax bundle and the GST/HST and provincial tax report structures, Canadian business-number validation |
+| [Congo localization](l10n-cg.md) | SYSCOHADA/SYSCEBNL chart-template defaults, CG tax/tax-group/fiscal-position data and the VAT report structure |
+| [DR Congo localization](l10n-cd.md) | SYSCOHADA/SYSCEBNL chart-template defaults, CD tax/tax-group/fiscal-position data and the VAT report structure |

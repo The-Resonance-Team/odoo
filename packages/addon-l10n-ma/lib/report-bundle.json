@@ -1,0 +1,4621 @@
+{
+  "provenance": {
+    "module": "l10n_ma",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 4,
+    "lines": 115,
+    "expressions": 198,
+    "taxTagsExpressions": 121,
+    "aggregationExpressions": 61,
+    "externalExpressions": 16,
+    "taxTagReferences": 121,
+    "lineCodeReferences": 105
+  },
+  "report": {
+    "xmlid": "tax_report_vat",
+    "name": {
+      "en_US": "VAT Report",
+      "fr": "Déclaration TVA"
+    },
+    "countryRef": "base.ma",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "loadMoreLimit": 500,
+    "searchBar": false,
+    "columns": [
+      {
+        "xmlid": "tax_report_column_base",
+        "sequence": 20,
+        "name": {
+          "en_US": "Base",
+          "fr": "Base"
+        },
+        "expressionLabel": "base",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "tax_report_column_base_tax",
+        "sequence": 30,
+        "name": {
+          "en_US": "Base Tax",
+          "fr": "Taxe s/ Base"
+        },
+        "expressionLabel": "base_tax",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "tax_report_column_pro",
+        "sequence": 40,
+        "name": {
+          "en_US": "Prorata (%)",
+          "fr": "Prorata (%)"
+        },
+        "expressionLabel": "pro",
+        "figureType": "percentage"
+      },
+      {
+        "xmlid": "tax_report_column_tax",
+        "sequence": 50,
+        "name": {
+          "en_US": "Tax Due/Ded.",
+          "fr": "Taxe Due/Déd."
+        },
+        "expressionLabel": "tax",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_part_a",
+        "code": "",
+        "name": {
+          "en_US": "A - Breakdown of total revenues",
+          "fr": "A - Ventilation du chiffre d'affaires total"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_10",
+        "code": "l10n_ma_vat_10",
+        "name": {
+          "en_US": "10 - Amount of the revenues realized, including non-taxable operations (excl. VAT)",
+          "fr": "10 - Montant du chiffre d'affaires réalisé, y compris les opérations non imposables (HT)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_a",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_10_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_20.base + l10n_ma_vat_30.base + l10n_ma_vat_40.base + l10n_ma_vat_50.base + l10n_ma_vat_b.base_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_20",
+                "l10n_ma_vat_30",
+                "l10n_ma_vat_40",
+                "l10n_ma_vat_50",
+                "l10n_ma_vat_b"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_20",
+        "code": "l10n_ma_vat_20",
+        "name": {
+          "en_US": "20 - Operations outside the scope of VAT",
+          "fr": "20 - Opérations situées hors champ d'application de la TVA"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_10",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_20_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-20",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["20"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_30",
+        "code": "l10n_ma_vat_30",
+        "name": {
+          "en_US": "30 - Exempt operations without right of deduction (Article 91 of the CGI)",
+          "fr": "30 - Opérations exonérées sans droit à déduction (Article 91 du CGI)"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_10",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_30_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-30",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["30"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_40",
+        "code": "l10n_ma_vat_40",
+        "name": {
+          "en_US": "40 - Exempt operations with right of deduction (Article 92 of the CGI)",
+          "fr": "40 - Opérations exonérées avec droit à déduction (Article 92 du CGI)"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_10",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_40_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-40",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["40"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_50",
+        "code": "l10n_ma_vat_50",
+        "name": {
+          "en_US": "50 - Operations carried out under suspension of VAT (Article 94 of the CGI)",
+          "fr": "50 - Opérations réalisées en suspension de la TVA (Article 94 du CGI)"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_10",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_50_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-50",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["50"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_55",
+        "code": "l10n_ma_vat_55",
+        "name": {
+          "en_US": "55 - Taxable operations made by mobile payment (Article 247 ter of the CGI)",
+          "fr": "55 - Opérations taxables réalisées par paiement mobile (Article 247 ter du CGI)"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_10",
+        "sequence": 120,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_55_base",
+            "label": "base",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_56",
+        "code": "l10n_ma_vat_56",
+        "name": {
+          "en_US": "56 - Exempt, out-of-scope or suspended operations by mobile payment",
+          "fr": "56 - Opérations exonérées, hors champ ou en suspension de la TVA réalisées par paiement mobile"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_10",
+        "sequence": 130,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_56_base",
+            "label": "base",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_60",
+        "code": "l10n_ma_vat_60",
+        "name": {
+          "en_US": "60 - Taxable revenues to be allocated (difference line 10 - (20 + 30 + 40 + 50)) (excl. VAT)",
+          "fr": "60 - Chiffre d'affaires imposable à répartir (différence ligne 10 - (20 + 30 + 40 + 50)) (HT)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_a",
+        "sequence": 140,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_60_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_10.base - l10n_ma_vat_20.base - l10n_ma_vat_30.base - l10n_ma_vat_40.base - l10n_ma_vat_50.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_10",
+                "l10n_ma_vat_20",
+                "l10n_ma_vat_30",
+                "l10n_ma_vat_40",
+                "l10n_ma_vat_50"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b",
+        "code": "l10n_ma_vat_b",
+        "name": {
+          "en_US": "B - Breakdown of taxable revenues",
+          "fr": "B - Ventilation du chiffre d'affaires imposable"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b_20.base_sum + l10n_ma_vat_b_14.base_sum + l10n_ma_vat_b_10.base_sum + l10n_ma_vat_b_7.base_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_b_20",
+                "l10n_ma_vat_b_14",
+                "l10n_ma_vat_b_10",
+                "l10n_ma_vat_b_7"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b_20.tax_sum + l10n_ma_vat_b_14.tax_sum + l10n_ma_vat_b_10.tax_sum + l10n_ma_vat_b_7.tax_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_b_20",
+                "l10n_ma_vat_b_14",
+                "l10n_ma_vat_b_10",
+                "l10n_ma_vat_b_7"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b_20",
+        "code": "l10n_ma_vat_b_20",
+        "name": {
+          "en_US": "Standard rate of 20% with right to deduct",
+          "fr": "Taux normal de 20% avec droit à déduction"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_20_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_80.base + l10n_ma_vat_81.base + l10n_ma_vat_82.base + l10n_ma_vat_83.base + l10n_ma_vat_87.base + l10n_ma_vat_93.base + l10n_ma_vat_94.base + l10n_ma_vat_95.base + l10n_ma_vat_102.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_80",
+                "l10n_ma_vat_81",
+                "l10n_ma_vat_82",
+                "l10n_ma_vat_83",
+                "l10n_ma_vat_87",
+                "l10n_ma_vat_93",
+                "l10n_ma_vat_94",
+                "l10n_ma_vat_95",
+                "l10n_ma_vat_102"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_20_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_80.tax + l10n_ma_vat_81.tax + l10n_ma_vat_82.tax + l10n_ma_vat_83.tax + l10n_ma_vat_87.tax + l10n_ma_vat_93.tax + l10n_ma_vat_94.tax + l10n_ma_vat_95.tax + l10n_ma_vat_102.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_80",
+                "l10n_ma_vat_81",
+                "l10n_ma_vat_82",
+                "l10n_ma_vat_83",
+                "l10n_ma_vat_87",
+                "l10n_ma_vat_93",
+                "l10n_ma_vat_94",
+                "l10n_ma_vat_95",
+                "l10n_ma_vat_102"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_80",
+        "code": "l10n_ma_vat_80",
+        "name": {
+          "en_US": "80 - Production and distribution operations",
+          "fr": "80 - Opérations de production et de distribution"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_80_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-80B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["80B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_80_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-80T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["80T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_81",
+        "code": "l10n_ma_vat_81",
+        "name": {
+          "en_US": "81 - Services",
+          "fr": "81 - Prestations de services"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_81_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-81B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["81B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_81_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-81T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["81T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_82",
+        "code": "l10n_ma_vat_82",
+        "name": {
+          "en_US": "82 - Liberal professions referred to in article 89-I-12°-(b) of the CGI",
+          "fr": "82 - Professions libérales visées à l'article 89-I-12°-(b) du CGI"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_82_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-82B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["82B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_82_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-82T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["82T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_83",
+        "code": "l10n_ma_vat_83",
+        "name": {
+          "en_US": "83 - Leasing operations",
+          "fr": "83 - Opérations de crédit-bail"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_83_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-83B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["83B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_83_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-83T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["83T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_87",
+        "code": "l10n_ma_vat_87",
+        "name": {
+          "en_US": "87 - Operations of real estate works companies",
+          "fr": "87 - Opérations d’entreprises de travaux immobiliers"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_87_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-87B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["87B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_87_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-87T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["87T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_93",
+        "code": "l10n_ma_vat_93",
+        "name": {
+          "en_US": "93 - Sales and delivery of used movable property",
+          "fr": "93 - Opérations de vente et de livraison de biens meubles d'occasion"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_93_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-93B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["93B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_93_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-93T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["93T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_94",
+        "code": "l10n_ma_vat_94",
+        "name": {
+          "en_US": "94 - Self-supply of constructions",
+          "fr": "94 - Opérations de livraison à soi-même de constructions"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_94_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-94B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["94B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_94_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-94T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["94T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_95",
+        "code": "l10n_ma_vat_95",
+        "name": {
+          "en_US": "95 - Margin regime referred to in articles 125 bis and 125 quater of the CGI",
+          "fr": "95 - Régime de marge visé aux articles 125 bis et 125 quater du CGI"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_95_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-95B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["95B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_95_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-95T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["95T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_102",
+        "code": "l10n_ma_vat_102",
+        "name": {
+          "en_US": "102 - Other",
+          "fr": "102 - Autres"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_20",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_102_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-102B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["102B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_102_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-102T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["102T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b_14",
+        "code": "l10n_ma_vat_b_14",
+        "name": {
+          "en_US": "Reduced rate of 14%",
+          "fr": "Taux réduit de 14%"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_14_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b_14_d.base_sum + l10n_ma_vat_b_14_nd.base_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_b_14_d", "l10n_ma_vat_b_14_nd"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_14_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b_14_d.tax_sum + l10n_ma_vat_b_14_nd.tax_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_b_14_d", "l10n_ma_vat_b_14_nd"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b_14_d",
+        "code": "l10n_ma_vat_b_14_d",
+        "name": {
+          "en_US": "With right to deduct",
+          "fr": "Avec droit à déduction"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b_14",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_14_d_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_84.base + l10n_ma_vat_88.base + l10n_ma_vat_90.base + l10n_ma_vat_104.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_84",
+                "l10n_ma_vat_88",
+                "l10n_ma_vat_90",
+                "l10n_ma_vat_104"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_14_d_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_84.tax + l10n_ma_vat_88.tax + l10n_ma_vat_90.tax + l10n_ma_vat_104.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_84",
+                "l10n_ma_vat_88",
+                "l10n_ma_vat_90",
+                "l10n_ma_vat_104"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_84",
+        "code": "l10n_ma_vat_84",
+        "name": {
+          "en_US": "84 - Butter, excluding home-made butter referred to in Article 91 (I-A. 2°)",
+          "fr": "84 - Beurre, à l'exclusion du beurre de fabrication artisanale visé à l'article 91 (I-A. 2°)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_14_d",
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_84_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-84B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["84B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_84_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-84T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["84T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_88",
+        "code": "l10n_ma_vat_88",
+        "name": {
+          "en_US": "88 - Passenger and freight transport operations, excluding rail transport",
+          "fr": "88 - Opérations de transport de voyageurs et de marchandises, à l'exclusion du transport ferroviaire"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_14_d",
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_88_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-88B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["88B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_88_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-88T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["88T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_90",
+        "code": "l10n_ma_vat_90",
+        "name": {
+          "en_US": "90 - Electrical energy",
+          "fr": "90 - Energie électrique"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_14_d",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_90_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-90B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["90B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_90_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-90T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["90T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_104",
+        "code": "l10n_ma_vat_104",
+        "name": {
+          "en_US": "104 - Other",
+          "fr": "104 - Autres"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_14_d",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_104_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-104B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["104B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_104_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-104T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["104T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b_14_nd",
+        "code": "l10n_ma_vat_b_14_nd",
+        "name": {
+          "en_US": "Without right to deduct",
+          "fr": "Sans droit à déduction"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b_14",
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_14_nd_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_91.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_91"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_14_nd_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_91.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_91"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_91",
+        "code": "l10n_ma_vat_91",
+        "name": {
+          "en_US": "91 - Services rendered by any soliciting agent or insurance broker in respect of contracts brought by him to an insurance company",
+          "fr": "91 - Prestations de services rendues par tout agent démarcheur ou courtier d'assurances à raison des contrats apportés par lui à une entreprise d'assurances"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_14_nd",
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_91_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-91B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["91B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_91_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-91T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["91T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b_10",
+        "code": "l10n_ma_vat_b_10",
+        "name": {
+          "en_US": "Reduced rate of 10% with right to deduct",
+          "fr": "Taux réduit de 10% avec droit à déduction"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 340,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_10_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_76.base + l10n_ma_vat_77.base + l10n_ma_vat_78.base + l10n_ma_vat_79.base + l10n_ma_vat_85.base + l10n_ma_vat_86.base + l10n_ma_vat_89.base + l10n_ma_vat_92.base + l10n_ma_vat_96.base + l10n_ma_vat_97.base + l10n_ma_vat_98.base + l10n_ma_vat_99.base + l10n_ma_vat_100.base + l10n_ma_vat_101.base + l10n_ma_vat_103.base + l10n_ma_vat_105.base + l10n_ma_vat_108.base + l10n_ma_vat_109.base + l10n_ma_vat_112.base + l10n_ma_vat_118.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_76",
+                "l10n_ma_vat_77",
+                "l10n_ma_vat_78",
+                "l10n_ma_vat_79",
+                "l10n_ma_vat_85",
+                "l10n_ma_vat_86",
+                "l10n_ma_vat_89",
+                "l10n_ma_vat_92",
+                "l10n_ma_vat_96",
+                "l10n_ma_vat_97",
+                "l10n_ma_vat_98",
+                "l10n_ma_vat_99",
+                "l10n_ma_vat_100",
+                "l10n_ma_vat_101",
+                "l10n_ma_vat_103",
+                "l10n_ma_vat_105",
+                "l10n_ma_vat_108",
+                "l10n_ma_vat_109",
+                "l10n_ma_vat_112",
+                "l10n_ma_vat_118"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_10_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_76.tax + l10n_ma_vat_77.tax + l10n_ma_vat_78.tax + l10n_ma_vat_79.tax + l10n_ma_vat_85.tax + l10n_ma_vat_86.tax + l10n_ma_vat_89.tax + l10n_ma_vat_92.tax + l10n_ma_vat_96.tax + l10n_ma_vat_97.tax + l10n_ma_vat_98.tax + l10n_ma_vat_99.tax + l10n_ma_vat_100.tax + l10n_ma_vat_101.tax + l10n_ma_vat_103.tax + l10n_ma_vat_105.tax + l10n_ma_vat_108.tax + l10n_ma_vat_109.tax + l10n_ma_vat_112.tax + l10n_ma_vat_118.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_76",
+                "l10n_ma_vat_77",
+                "l10n_ma_vat_78",
+                "l10n_ma_vat_79",
+                "l10n_ma_vat_85",
+                "l10n_ma_vat_86",
+                "l10n_ma_vat_89",
+                "l10n_ma_vat_92",
+                "l10n_ma_vat_96",
+                "l10n_ma_vat_97",
+                "l10n_ma_vat_98",
+                "l10n_ma_vat_99",
+                "l10n_ma_vat_100",
+                "l10n_ma_vat_101",
+                "l10n_ma_vat_103",
+                "l10n_ma_vat_105",
+                "l10n_ma_vat_108",
+                "l10n_ma_vat_109",
+                "l10n_ma_vat_112",
+                "l10n_ma_vat_118"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_76",
+        "code": "l10n_ma_vat_76",
+        "name": {
+          "en_US": "76 - Photovoltaic panels",
+          "fr": "76 - Panneaux photovoltaïques"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 350,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_76_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-76B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["76B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_76_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-76T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["76T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_77",
+        "code": "l10n_ma_vat_77",
+        "name": {
+          "en_US": "77 - Solar water heaters",
+          "fr": "77 - Chauffe-eaux solaires"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 360,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_77_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-77B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["77B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_77_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-77T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["77T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_78",
+        "code": "l10n_ma_vat_78",
+        "name": {
+          "en_US": "78 - Feed for livestock and farmyard animals as well as oil cakes used in their manufacture, excluding other simple feed",
+          "fr": "78 - Aliments destinés à l'alimentation du bétail et des animaux de basse-cour ainsi que les tourteaux servant à leur fabrication à l'exclusion des autres aliments simples"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 370,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_78_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-78B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["78B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_78_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-78T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["78T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_79",
+        "code": "l10n_ma_vat_79",
+        "name": {
+          "en_US": "79 - Equipment for exclusive agricultural use",
+          "fr": "79 - Équipements à usage exclusivement agricole"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 380,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_79_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-79B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["79B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_79_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-79T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["79T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_85",
+        "code": "l10n_ma_vat_85",
+        "name": {
+          "en_US": "85 - Wood in logs, debarked or simply squared, cork in its natural state, firewood in bundles or sawn to short lengths and charcoal",
+          "fr": "85 - Bois en grumes, écorcés ou simplement équarris, le liège à l'état naturel, les bois de feu en fagots ou sciés à petite longueur et le charbon de bois"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 390,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_85_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-85B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["85B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_85_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-85T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["85T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_86",
+        "code": "l10n_ma_vat_86",
+        "name": {
+          "en_US": "86 - Fishing gear and nets for professional marine fishermen",
+          "fr": "86 - Engins et filets de pêche destinés aux professionnels de la pêche maritime"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_86_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-86B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["86B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_86_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-86T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["86T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_89",
+        "code": "l10n_ma_vat_89",
+        "name": {
+          "en_US": "89 - Accommodation and catering operations as well as services provided by cafés",
+          "fr": "89 - Opérations d'hébergement et de restauration ainsi que les prestations fournies par les cafés"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 410,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_89_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-89B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["89B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_89_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-89T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["89T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_92",
+        "code": "l10n_ma_vat_92",
+        "name": {
+          "en_US": "92 - Rental operations of buildings used as hotels",
+          "fr": "92 - Opérations de location d'immeubles à usage d'hôtels"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 420,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_92_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-92B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["92B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_92_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-92T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["92T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_96",
+        "code": "l10n_ma_vat_96",
+        "name": {
+          "en_US": "96 - Cooking salt (rock or sea salt)",
+          "fr": "96 - Sel de cuisine (gemme ou marin)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 430,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_96_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-96B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["96B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_96_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-96T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["96T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_97",
+        "code": "l10n_ma_vat_97",
+        "name": {
+          "en_US": "97 - Milled rice and pasta",
+          "fr": "97 - Riz usiné et les pâtes alimentaires"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 440,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_97_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-97B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["97B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_97_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-97T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["97T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_98",
+        "code": "l10n_ma_vat_98",
+        "name": {
+          "en_US": "98 - Food fluid oils excluding palm oil",
+          "fr": "98 - Huiles fluides alimentaires à l'exclusion de l'huile de palme"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 450,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_98_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-98B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["98B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_98_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-98T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["98T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_99",
+        "code": "l10n_ma_vat_99",
+        "name": {
+          "en_US": "99 - Securities transactions",
+          "fr": "99 - Transactions relatives aux valeurs mobilières"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 460,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_99_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-99B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["99B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_99_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-99T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["99T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_100",
+        "code": "l10n_ma_vat_100",
+        "name": {
+          "en_US": "100 - Banking and credit transactions and exchange commissions",
+          "fr": "100 - Opérations de banque et de crédit et les commissions de change"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 470,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_100_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-100B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["100B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_100_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-100T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["100T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_101",
+        "code": "l10n_ma_vat_101",
+        "name": {
+          "en_US": "101 - Transactions involving shares and units shares",
+          "fr": "101 - Transactions portant sur les actions et les parts sociales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 480,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_101_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-101B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["101B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_101_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-101T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["101T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_103",
+        "code": "l10n_ma_vat_103",
+        "name": {
+          "en_US": "103 - Operations of sale and delivery of works and objects of art",
+          "fr": "103 - Opérations de vente et de livraison des œuvres et objets d'art"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 490,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_103_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-103B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["103B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_103_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-103T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["103T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_105",
+        "code": "l10n_ma_vat_105",
+        "name": {
+          "en_US": "105 - Operations of lawyers, interpreters, notaries, adouls, bailiffs and veterinarians",
+          "fr": "105 - Opérations des avocats, interprètes, notaires, adoul, huissiers de justice et vétérinaires"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 500,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_105_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-105B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["105B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_105_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-105T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["105T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_108",
+        "code": "l10n_ma_vat_108",
+        "name": {
+          "en_US": "108 - Petroleum gas and other gaseous hydrocarbons",
+          "fr": "108 - Gaz de pétrole et les autres hydrocarbures gazeux"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 510,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_108_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-108B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["108B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_108_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-108T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["108T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_109",
+        "code": "l10n_ma_vat_109",
+        "name": {
+          "en_US": "109 - Petroleum or shale oils, crude or refined",
+          "fr": "109 - Huiles de pétrole ou de schistes, brutes ou raffinées"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 520,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_109_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-109B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["109B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_109_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-109T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["109T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_112",
+        "code": "l10n_ma_vat_112",
+        "name": {
+          "en_US": "112 - Ticket sales operations for museums, cinema and theater",
+          "fr": "112 - Opérations de vente des billets d'entrée aux musées, cinéma et théâtre"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 530,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_112_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-112B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["112B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_112_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-112T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["112T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_118",
+        "code": "l10n_ma_vat_118",
+        "name": {
+          "en_US": "118 - Other",
+          "fr": "118 - Autres"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_10",
+        "sequence": 540,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_118_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-118B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["118B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_118_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-118T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["118T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_b_7",
+        "code": "l10n_ma_vat_b_7",
+        "name": {
+          "en_US": "Reduced rate of 7% with right to deduct",
+          "fr": "Taux réduit de 7% avec droit à déduction"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 550,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_b_7_base_sum",
+            "label": "base_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_106.base + l10n_ma_vat_107.base + l10n_ma_vat_110.base + l10n_ma_vat_111.base + l10n_ma_vat_113.base + l10n_ma_vat_114.base + l10n_ma_vat_115.base + l10n_ma_vat_116.base + l10n_ma_vat_117.base + l10n_ma_vat_119.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_106",
+                "l10n_ma_vat_107",
+                "l10n_ma_vat_110",
+                "l10n_ma_vat_111",
+                "l10n_ma_vat_113",
+                "l10n_ma_vat_114",
+                "l10n_ma_vat_115",
+                "l10n_ma_vat_116",
+                "l10n_ma_vat_117",
+                "l10n_ma_vat_119"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_part_b_7_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_106.tax + l10n_ma_vat_107.tax + l10n_ma_vat_110.tax + l10n_ma_vat_111.tax + l10n_ma_vat_113.tax + l10n_ma_vat_114.tax + l10n_ma_vat_115.tax + l10n_ma_vat_116.tax + l10n_ma_vat_117.tax + l10n_ma_vat_119.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_106",
+                "l10n_ma_vat_107",
+                "l10n_ma_vat_110",
+                "l10n_ma_vat_111",
+                "l10n_ma_vat_113",
+                "l10n_ma_vat_114",
+                "l10n_ma_vat_115",
+                "l10n_ma_vat_116",
+                "l10n_ma_vat_117",
+                "l10n_ma_vat_119"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_106",
+        "code": "l10n_ma_vat_106",
+        "name": {
+          "en_US": "106 - Water delivered to the public distribution networks and sanitation services",
+          "fr": "106 - Eau livrée aux réseaux de distribution publique et les prestations d'assainissement"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 560,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_106_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-106B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["106B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_106_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-106T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["106T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_107",
+        "code": "l10n_ma_vat_107",
+        "name": {
+          "en_US": "107 - Rental of water and electricity meters",
+          "fr": "107 - Location de compteurs d'eau et d'électricité"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 570,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_107_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-107B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["107B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_107_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-107T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["107T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_110",
+        "code": "l10n_ma_vat_110",
+        "name": {
+          "en_US": "110 - Pharmaceutical products, raw materials and products used in their composition as well as non-returnable packaging of these products and materials",
+          "fr": "110 - Produits pharmaceutiques, matières premières et produits entrant dans leurs compositions ainsi que les emballages non récupérables de ces produits et matières"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 580,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_110_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-110B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["110B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_110_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-110T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["110T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_111",
+        "code": "l10n_ma_vat_111",
+        "name": {
+          "en_US": "111 - School supplies, products and materials in their composition",
+          "fr": "111 - Fournitures scolaires, produits et matières entrant dans leur composition"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 590,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_111_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-111B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["111B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_111_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-111T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["111T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_113",
+        "code": "l10n_ma_vat_113",
+        "name": {
+          "en_US": "113 - Refined or agglomerated sugar",
+          "fr": "113 - Sucre raffiné ou aggloméré"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 600,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_113_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-113B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["113B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_113_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-113T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["113T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_114",
+        "code": "l10n_ma_vat_114",
+        "name": {
+          "en_US": "114 - Canned sardines",
+          "fr": "114 - Conserves de sardines"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 610,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_114_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-114B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["114B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_114_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-114T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["114T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_115",
+        "code": "l10n_ma_vat_115",
+        "name": {
+          "en_US": "115 - Milk powder",
+          "fr": "115 - Lait en poudre"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 620,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_115_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-115B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["115B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_115_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-115T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["115T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_116",
+        "code": "l10n_ma_vat_116",
+        "name": {
+          "en_US": "116 - Household soap",
+          "fr": "116 - Savon de ménage"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 630,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_116_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-116B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["116B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_116_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-116T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["116T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_117",
+        "code": "l10n_ma_vat_117",
+        "name": {
+          "en_US": "117 - Economy car and products and materials used in its in its manufacture",
+          "fr": "117 - Voiture économique et produits et matières entrant dans sa fabrication"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 640,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_117_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-117B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["117B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_117_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-117T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["117T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_119",
+        "code": "l10n_ma_vat_119",
+        "name": {
+          "en_US": "119 - Other",
+          "fr": "119 - Autres"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_b_7",
+        "sequence": 650,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_119_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-119B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["119B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_119_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-119T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["119T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_120",
+        "code": "l10n_ma_vat_120",
+        "name": {
+          "en_US": "120 - Reversal of VAT in different ways (cessation, regularization, ...)",
+          "fr": "120 - Reversement de la TVA à différents titres (cessation, régularisation, ...)"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 660,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_120_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_121",
+        "code": "l10n_ma_vat_121",
+        "name": {
+          "en_US": "121 - Withholding tax on the amount of commissions allocated by insurance companies to their brokers",
+          "fr": "121 - Retenue à la source sur le montant des commissions allouées par les sociétés d'assurance à leurs courtiers"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 670,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_121_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_122",
+        "code": "l10n_ma_vat_122",
+        "name": {
+          "en_US": "122 - Withholding tax on interest paid by credit institutions",
+          "fr": "122 - Retenue à la source sur les intérêts servis par les établissements de crédit"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 680,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_122_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_123",
+        "code": "l10n_ma_vat_123",
+        "name": {
+          "en_US": "123 - Withholding tax on proceeds from securitization transactions",
+          "fr": "123 - Retenue à la source sur les produits résultant des opérations de titrisation"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 690,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_123_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_124",
+        "code": "l10n_ma_vat_124",
+        "name": {
+          "en_US": "124 - Withholding tax on transactions carried out by non-residents for the benefit of Moroccan customers excluded from the scope of application of VAT",
+          "fr": "124 - Retenue à la source sur les opérations effectuées par les non résidentes au profit des clients marocains exclus du champ d'application de la TVA"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_b",
+        "sequence": 700,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_124_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_c",
+        "code": "",
+        "name": {
+          "en_US": "C - Operations carried out with non-resident taxpayers (Article 115 of the CGI)",
+          "fr": "C - Opérations réalisées avec des contribuables non-résidents (Article 115 du CGI)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 710,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_129",
+        "code": "l10n_ma_vat_129",
+        "name": {
+          "en_US": "129 - Operations with non-resident taxpayers",
+          "fr": "129 - Opérations réalisées avec des contribuables non résidents"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_c",
+        "sequence": 720,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_129_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_129.sale + l10n_ma_vat_129.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_129"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_129_base_sale",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-129B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["129B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_129_base_purchase",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "129Brc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["129Brc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_129_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-129T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["129T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_130",
+        "code": "l10n_ma_vat_130",
+        "name": {
+          "en_US": "130 - Total VAT Payable",
+          "fr": "130 - Total de la TVA exigible"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 730,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_130_tax_criterium",
+            "label": "tax_criterium",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b.tax_sum - l10n_ma_vat_190.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_b", "l10n_ma_vat_190"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_130_tax_extra",
+            "label": "tax_extra",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_121.tax + l10n_ma_vat_122.tax + l10n_ma_vat_123.tax + l10n_ma_vat_124.tax + l10n_ma_vat_129.tax",
+            "subformula": "if_other_expr_above(l10n_ma_vat_130.tax_criterium, EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_121",
+                "l10n_ma_vat_122",
+                "l10n_ma_vat_123",
+                "l10n_ma_vat_124",
+                "l10n_ma_vat_129",
+                "l10n_ma_vat_130"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_130_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b.tax_sum + l10n_ma_vat_130.tax_extra",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_b", "l10n_ma_vat_130"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_d",
+        "code": "l10n_ma_vat_d",
+        "name": {
+          "en_US": "D - Breakdown of deductions",
+          "fr": "D - Ventilation des déductions"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 740,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_d_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_d_1.tax_sum + l10n_ma_vat_d_2.tax_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_d_1", "l10n_ma_vat_d_2"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_ma_vat_d_prorata",
+        "code": "l10n_ma_vat_d_prorata",
+        "name": {
+          "en_US": "Percentage of prorated deductions (ADC110)",
+          "fr": "Pourcentage de déductions proratisées (ADC110)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_d",
+        "sequence": 750,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_ma_vat_d_prorata_pro_default",
+            "label": "_default_pro",
+            "engine": "aggregation",
+            "formula": "100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_ma_vat_d_prorata_pro",
+            "label": "pro",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=0",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_d_1",
+        "code": "l10n_ma_vat_d_1",
+        "name": {
+          "en_US": "1 - NON-FIXED ASSETS PURCHASES",
+          "fr": "1 - ACHATS NON IMMOBILISÉS"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_d",
+        "sequence": 760,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_d_1_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_d_1_1.tax_sum + l10n_ma_vat_d_1_2.tax_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_d_1_1", "l10n_ma_vat_d_1_2"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_d_1_1",
+        "code": "l10n_ma_vat_d_1_1",
+        "name": {
+          "en_US": "Services",
+          "fr": "Prestations de services"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_d_1",
+        "sequence": 770,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_d_1_1_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_140.tax + l10n_ma_vat_141.tax + l10n_ma_vat_142.tax + l10n_ma_vat_143.tax + l10n_ma_vat_144.tax + l10n_ma_vat_153.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_140",
+                "l10n_ma_vat_141",
+                "l10n_ma_vat_142",
+                "l10n_ma_vat_143",
+                "l10n_ma_vat_144",
+                "l10n_ma_vat_153"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_140",
+        "code": "l10n_ma_vat_140",
+        "name": {
+          "en_US": "140 - Services (20%)",
+          "fr": "140 - Prestations de services (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_1",
+        "sequence": 780,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_140_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "140T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["140T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_140_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_140.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_140", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_141",
+        "code": "l10n_ma_vat_141",
+        "name": {
+          "en_US": "141 - Transportation (14%)",
+          "fr": "141 - Transport (14%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_1",
+        "sequence": 790,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_141_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "141T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["141T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_141_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_141.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_141", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_142",
+        "code": "l10n_ma_vat_142",
+        "name": {
+          "en_US": "142 - Banking operation (10%)",
+          "fr": "142 - Opération de banque (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_1",
+        "sequence": 800,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_142_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "142T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["142T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_142_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_142.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_142", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_143",
+        "code": "l10n_ma_vat_143",
+        "name": {
+          "en_US": "143 - Hotels for travelers, and all real estate for tourism purposes (10%)",
+          "fr": "143 - Hôtels de voyageurs, et ensemble immobilier à destination touristique (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_1",
+        "sequence": 810,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_143_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "143T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["143T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_143_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_143.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_143", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_144",
+        "code": "l10n_ma_vat_144",
+        "name": {
+          "en_US": "144 - Operations performed by lawyers, interpreters, notaries, adouls, bailiffs and veterinarians (10%)",
+          "fr": "144 - Opérations réalisées par les avocats, interprètes, notaires, adoul, huissiers de justice et vétérinaires (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_1",
+        "sequence": 820,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_144_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "144T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["144T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_144_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_144.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_144", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_153",
+        "code": "l10n_ma_vat_153",
+        "name": {
+          "en_US": "153 - Other services (10%)",
+          "fr": "153 - Autres prestations de services (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_1",
+        "sequence": 830,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_153_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "153T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["153T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_153_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_153.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_153", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_d_1_2",
+        "code": "l10n_ma_vat_d_1_2",
+        "name": {
+          "en_US": "Other non-fixed assets purchases",
+          "fr": "Autres achats non immobilisés"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_d_1",
+        "sequence": 840,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_d_1_2_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_145.tax + l10n_ma_vat_146.tax + l10n_ma_vat_147.tax + l10n_ma_vat_148.tax + l10n_ma_vat_149.tax + l10n_ma_vat_150.tax + l10n_ma_vat_151.tax + l10n_ma_vat_152.tax + l10n_ma_vat_155.tax + l10n_ma_vat_156.tax + l10n_ma_vat_158.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_145",
+                "l10n_ma_vat_146",
+                "l10n_ma_vat_147",
+                "l10n_ma_vat_148",
+                "l10n_ma_vat_149",
+                "l10n_ma_vat_150",
+                "l10n_ma_vat_151",
+                "l10n_ma_vat_152",
+                "l10n_ma_vat_155",
+                "l10n_ma_vat_156",
+                "l10n_ma_vat_158"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_145",
+        "code": "l10n_ma_vat_145",
+        "name": {
+          "en_US": "145 - Import purchases (20%)",
+          "fr": "145 - Achats à l'importation (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 850,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_145_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "145T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["145T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_145_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_145.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_145", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_146",
+        "code": "l10n_ma_vat_146",
+        "name": {
+          "en_US": "146 - Domestic purchases (20%)",
+          "fr": "146 - Achats à l'intérieur (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 860,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_146_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "146T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["146T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_146_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_146.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_146", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_147",
+        "code": "l10n_ma_vat_147",
+        "name": {
+          "en_US": "147 - Import purchases (14%)",
+          "fr": "147 - Achats à l'importation (14%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 870,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_147_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "147T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["147T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_147_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_147.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_147", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_148",
+        "code": "l10n_ma_vat_148",
+        "name": {
+          "en_US": "148 - Domestic purchases (14%)",
+          "fr": "148 - Achats à l'intérieur (14%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 880,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_148_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "148T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["148T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_148_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_148.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_148", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_149",
+        "code": "l10n_ma_vat_149",
+        "name": {
+          "en_US": "149 - Import purchases (10%)",
+          "fr": "149 - Achats à l'importation (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 890,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_149_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "149T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["149T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_149_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_149.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_149", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_150",
+        "code": "l10n_ma_vat_150",
+        "name": {
+          "en_US": "150 - Domestic purchases (10%)",
+          "fr": "150 - Achats à l'intérieur (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 900,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_150_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "150T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["150T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_150_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_150.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_150", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_151",
+        "code": "l10n_ma_vat_151",
+        "name": {
+          "en_US": "151 - Import purchases (7%)",
+          "fr": "151 - Achats à l'importation (7%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 910,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_151_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "151T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["151T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_151_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_151.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_151", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_152",
+        "code": "l10n_ma_vat_152",
+        "name": {
+          "en_US": "152 - Domestic purchases (7%)",
+          "fr": "152 - Achats à l'intérieur (7%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 920,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_152_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "152T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["152T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_152_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_152.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_152", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_155",
+        "code": "l10n_ma_vat_155",
+        "name": {
+          "en_US": "155 - Contract work (20%)",
+          "fr": "155 - Travaux à façon (20%)"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 930,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_155_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "155T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["155T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_155_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_155.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_155", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_156",
+        "code": "l10n_ma_vat_156",
+        "name": {
+          "en_US": "156 - Subcontracting (real estate work) (20%)",
+          "fr": "156 - Sous-traitance (travaux immobiliers) (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 940,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_156_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "156T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["156T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_156_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_156.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_156", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_158",
+        "code": "l10n_ma_vat_158",
+        "name": {
+          "en_US": "158 - Undisclosed VAT (Article 125 ter of the CGI)",
+          "fr": "158 - TVA non apparente (Article 125 ter du CGI)"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "tax_report_part_d_1_2",
+        "sequence": 950,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_158_base_tax",
+            "label": "base_tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_158_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_158.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_158", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_d_2",
+        "code": "l10n_ma_vat_d_2",
+        "name": {
+          "en_US": "2 - FIXED ASSETS",
+          "fr": "2 - IMMOBILISATIONS"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "tax_report_part_d",
+        "sequence": 960,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_part_d_2_tax_sum",
+            "label": "tax_sum",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_162.tax + l10n_ma_vat_163.tax + l10n_ma_vat_164.tax + l10n_ma_vat_165.tax + l10n_ma_vat_166.tax + l10n_ma_vat_167.tax + l10n_ma_vat_168.tax + l10n_ma_vat_160.tax + l10n_ma_vat_169.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_162",
+                "l10n_ma_vat_163",
+                "l10n_ma_vat_164",
+                "l10n_ma_vat_165",
+                "l10n_ma_vat_166",
+                "l10n_ma_vat_167",
+                "l10n_ma_vat_168",
+                "l10n_ma_vat_160",
+                "l10n_ma_vat_169"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_162",
+        "code": "l10n_ma_vat_162",
+        "name": {
+          "en_US": "162 - Import purchases (20%)",
+          "fr": "162 - Achats à l'importation (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 970,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_162_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "162T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["162T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_162_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_162.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_162", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_163",
+        "code": "l10n_ma_vat_163",
+        "name": {
+          "en_US": "163 - Domestic purchases (20%)",
+          "fr": "163 - Achats à l'intérieur (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 980,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_163_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "163T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["163T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_163_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_163.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_163", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_164",
+        "code": "l10n_ma_vat_164",
+        "name": {
+          "en_US": "164 - Self-supply other than constructions (20%)",
+          "fr": "164 - Livraisons à soi-même autre que les constructions (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 990,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_164_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "164T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["164T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_164_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_164.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_164", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_165",
+        "code": "l10n_ma_vat_165",
+        "name": {
+          "en_US": "165 - Facilities and installations (20%)",
+          "fr": "165 - Installations et poses (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 1000,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_165_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "165T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["165T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_165_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_165.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_165", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_166",
+        "code": "l10n_ma_vat_166",
+        "name": {
+          "en_US": "166 - Constructions (20%)",
+          "fr": "166 - Constructions (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 1010,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_166_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "166T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["166T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_166_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_166.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_166", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_167",
+        "code": "l10n_ma_vat_167",
+        "name": {
+          "en_US": "167 - Self-supply of constructions (20%)",
+          "fr": "167 - Livraison à soi-même de constructions (20%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 1020,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_167_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "167T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["167T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_167_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_167.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_167", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_168",
+        "code": "l10n_ma_vat_168",
+        "name": {
+          "en_US": "168 - Other fixed assets (14%)",
+          "fr": "168 - Autres immobilisations (14%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 1030,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_168_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "168T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["168T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_168_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_168.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_168", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_160",
+        "code": "l10n_ma_vat_160",
+        "name": {
+          "en_US": "160 - Other fixed assets (10%)",
+          "fr": "160 - Autres immobilisations (10%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 1040,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_160_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "160T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["160T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_160_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_160.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_160", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_169",
+        "code": "l10n_ma_vat_169",
+        "name": {
+          "en_US": "169 - Other fixed assets (7%)",
+          "fr": "169 - Autres immobilisations (7%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_d_2",
+        "sequence": 1050,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_169_base_tax",
+            "label": "base_tax",
+            "engine": "tax_tags",
+            "formula": "169T",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["169T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_169_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_169.base_tax * l10n_ma_vat_d_prorata.pro / 100",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_169", "l10n_ma_vat_d_prorata"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_182",
+        "code": "l10n_ma_vat_182",
+        "name": {
+          "en_US": "182 - Total deductions (lines 140 to 169)",
+          "fr": "182 - Total des déductions (lignes 140 à 169)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 1060,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_182_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_d_1.tax_sum + l10n_ma_vat_d_2.tax_sum",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_d_1", "l10n_ma_vat_d_2"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_ded",
+        "code": "",
+        "name": {
+          "en_US": "Deduction adjustments",
+          "fr": "Ajustements des déductions"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 1070,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_170",
+        "code": "l10n_ma_vat_170",
+        "name": {
+          "en_US": "170 - Credit from previous period",
+          "fr": "170 - Crédit de la période précédente"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_ded",
+        "sequence": 1080,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_170_applied_carryover",
+            "label": "_applied_carryover_tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_170_initial_carryover",
+            "label": "initial_carryover",
+            "engine": "tax_tags",
+            "formula": "170T",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["170T"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_170_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_170._applied_carryover_tax + l10n_ma_vat_170.initial_carryover",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_170"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_180",
+        "code": "l10n_ma_vat_180",
+        "name": {
+          "en_US": "180 - Additional deduction of the pro-rata regularization",
+          "fr": "180 - Déduction complémentaire de la régularisation du prorata"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_ded",
+        "sequence": 1090,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_180_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_181",
+        "code": "l10n_ma_vat_181",
+        "name": {
+          "en_US": "181 - Cumulative tax credit fraction",
+          "fr": "181 - Fraction du crédit de taxe cumulé"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_ded",
+        "sequence": 1100,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_181_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_185",
+        "code": "l10n_ma_vat_185",
+        "name": {
+          "en_US": "185 - Amount of cancelled credit, remaining chargeable, not reimbursed for investment property",
+          "fr": "185 - Montant du crédit annulé, demeurant imputable, n'ayant pas donné lieu au remboursement au titre des biens d'investissement"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_ded",
+        "sequence": 1110,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_185_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_186",
+        "code": "l10n_ma_vat_186",
+        "name": {
+          "en_US": "186 - Amount claimed as reimbursement for investment property (Article 103 bis of the CGI)",
+          "fr": "186 - Montant demandé en remboursement au titre des biens d'investissement (Article 103 bis du CGI)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_ded",
+        "sequence": 1120,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_186_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_187",
+        "code": "l10n_ma_vat_187",
+        "name": {
+          "en_US": "187 - Amount of reimbursement authorized (Article 103 of the CGI)",
+          "fr": "187 - Montant du remboursement ordonnancé (Article 103 du CGI)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_ded",
+        "sequence": 1130,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_187_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_190",
+        "code": "l10n_ma_vat_190",
+        "name": {
+          "en_US": "190 - Total deductible VAT ((182 to 185) - (186 and 187))",
+          "fr": "190 - Total de la TVA déductible ((182 à 185) - (186 et 187))"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 1140,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_190_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_182.tax + l10n_ma_vat_170.tax + l10n_ma_vat_180.tax + l10n_ma_vat_181.tax + l10n_ma_vat_185.tax - l10n_ma_vat_186.tax - l10n_ma_vat_187.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_182",
+                "l10n_ma_vat_170",
+                "l10n_ma_vat_180",
+                "l10n_ma_vat_181",
+                "l10n_ma_vat_185",
+                "l10n_ma_vat_186",
+                "l10n_ma_vat_187"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_part_results",
+        "code": "",
+        "name": {
+          "en_US": "VAT Results",
+          "fr": "Résultats de la TVA"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 1150,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_200",
+        "code": "l10n_ma_vat_200",
+        "name": {
+          "en_US": "200 - Payable VAT (130 - 190)",
+          "fr": "200 - TVA due (130 - 190)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_results",
+        "sequence": 1160,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_200_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_130.tax - l10n_ma_vat_190.tax",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_130", "l10n_ma_vat_190"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_201",
+        "code": "l10n_ma_vat_201",
+        "name": {
+          "en_US": "201 - Credit (190 - 130)",
+          "fr": "201 - Crédit (190 - 130)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_results",
+        "sequence": 1170,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_201_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_190.tax - l10n_ma_vat_130.tax",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_190", "l10n_ma_vat_130"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_202",
+        "code": "l10n_ma_vat_202",
+        "name": {
+          "en_US": "202 - 15% reduction of the credit for the period ((182 + 180) - 130) x 15%",
+          "fr": "202 - Réduction de 15% du crédit de la période ((182 + 180) - 130) x 15%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_results",
+        "sequence": 1180,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_202_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_203",
+        "code": "l10n_ma_vat_203",
+        "name": {
+          "en_US": "203 - Credit to be carried forward (201 - 202)",
+          "fr": "203 - Crédit à reporter (201 - 202)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_results",
+        "sequence": 1190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_203_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_201.tax - l10n_ma_vat_202.tax",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_201", "l10n_ma_vat_202"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_203_carryover",
+            "label": "_carryover_tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_203.tax",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": "l10n_ma_vat_170._applied_carryover_tax",
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_203"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_204",
+        "code": "l10n_ma_vat_204",
+        "name": {
+          "en_US": "204 - Credit with payment including VAT due under articles 115, 116 and 117 of the CGI",
+          "fr": "204 - Crédit accompagné de paiement y compris la TVA due dans le cadre des articles 115, 116 et 117 du CGI"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_part_results",
+        "sequence": 1200,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_204_tax_criterium",
+            "label": "tax_criterium",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_b.tax_sum - l10n_ma_vat_190.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_ma_vat_b", "l10n_ma_vat_190"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_204_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "l10n_ma_vat_121.tax + l10n_ma_vat_122.tax + l10n_ma_vat_123.tax + l10n_ma_vat_124.tax + l10n_ma_vat_129.tax",
+            "subformula": "if_other_expr_below(l10n_ma_vat_204.tax_criterium, EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_ma_vat_121",
+                "l10n_ma_vat_122",
+                "l10n_ma_vat_123",
+                "l10n_ma_vat_124",
+                "l10n_ma_vat_129",
+                "l10n_ma_vat_204"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

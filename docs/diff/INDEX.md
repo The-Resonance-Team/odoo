@@ -265,3 +265,11 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Gabon localization](l10n-ga.md) | SYSCOHADA (companies) and SYSCEBNL (associations) chart-template defaults, the GA/GA_SYSCEBNL tax, tax-group and fiscal-position definitions, and the VAT report structure |
 | [Georgia localization](l10n-ge.md) | Georgian chart-template defaults, the chart/tax/fiscal-position bundle and the VAT Report structure |
 | [Ivory Coast localization](l10n-ci.md) | CI chart tax data, chart-template defaults and the VAT report structure |
+| [Croatia localization](l10n-hr.md) | `l10n_hr` chart-template defaults, the RRIF account/tax/group/fiscal-position bundle, the tax-account closure and the PDV tax-report structure |
+| [Kenya localization](l10n-ke.md) | Chart template defaults and chart data bundle, KRA item-code catalog and domains, tax item-code onchange, OSCU flag, withholding-certificate visibility and the VAT/WH report structures |
+| [Korea localization](l10n-kr.md) | KR chart/tax/tag bundle, chart-template defaults, proof-of-issuance decisions, address layout and the two VAT report structures |
+| [Kuwait localization](l10n-kw.md) | KW chart bundle (169 account rows) and chart-template defaults (`code_digits` 6, 20 company account fields), account-code normalization |
+| [Latvia localization](l10n-lv.md) | Latvian chart template defaults and code padding, the account/tax-group/tax/fiscal-position/tag bundle, and the PVN VAT report structure |
+| [Lithuania localization](l10n-lt.md) | Lithuanian chart/tax/tag bundle, chart-template defaults, liquidity and utility-bank tag decisions and the FR0600 VAT declaration report structure |
+| [Luxembourg localization](l10n-lu.md) | LU chart/tax/tag/fiscal-position bundle, chart-template and reconcile defaults, account code padding, and the tax report structure |
+| [Morocco localization](l10n-ma.md) | Chart/tax data, chart-template defaults, VAT report structure and the ICE header/portal helpers |

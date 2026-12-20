@@ -1,0 +1,750 @@
+{
+  "provenance": {
+    "module": "l10n_ke",
+    "odooCommit": "67611077d3ee",
+    "sources": ["data/account_tax_report_data.xml", "data/account_wh_tax_report_data.xml"]
+  },
+  "counts": {
+    "vatColumns": 2,
+    "vatLines": 26,
+    "vatExpressions": 38,
+    "withholdingColumns": 1,
+    "withholdingLines": 6,
+    "withholdingExpressions": 4
+  },
+  "vat": {
+    "xmlid": "tax_report_ke",
+    "name": "Tax Report",
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.ke",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "tax_report_base_column",
+        "name": "Base",
+        "expressionLabel": "base"
+      },
+      {
+        "xmlid": "tax_report_tax_column",
+        "name": "VAT",
+        "expressionLabel": "tax"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_line_general_rate_sales",
+        "code": "box_1",
+        "name": "1. Taxable Sales (General Rate 16%)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_general_rate_sales_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-16% Sales Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_general_rate_sales_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-16% Sales Tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_other_rate_sales",
+        "code": "box_2",
+        "name": "2. Taxable Sales (Other Rate 8%)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_other_rate_sales_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-8% Sales Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_other_rate_sales_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-8% Sales Tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_zero_rated_sales",
+        "code": "box_3",
+        "name": "3. Sales (Zero Rated 0%)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_zero_rated_sales_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-Zero Rated Sales Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_exempt_sales",
+        "code": "box_4",
+        "name": "4. Sales (Exempt)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_exempt_sales_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-Exempt Sales Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_sales",
+        "code": "box_5",
+        "name": "5. Total Sales",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_sales_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "box_1.base + box_2.base + box_3.base + box_4.base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_total_sales_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_1.tax + box_2.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_output_vat",
+        "code": "box_6",
+        "name": "6. Total Output VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_output_vat_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "box_1.base + box_2.base + box_3.base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_output_vat_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_1.tax + box_2.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_general_rate_purchases",
+        "code": "box_7",
+        "name": "7. Taxable Purchases (General Rate 16%)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_general_rate_purchases_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "16% Purchases Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_general_rate_purchases_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "16% Purchases Tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_other_rate_purchases",
+        "code": "box_8",
+        "name": "8. Taxable Purchases (Other Rate 8%)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_other_rate_purchases_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "8% purchases Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_other_rate_purchases_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "8% Purchases Tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_zero_rated_purchases",
+        "code": "box_9",
+        "name": "9. Purchases (Zero Rated 0%)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_zero_rated_purchases_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "Zero Rated Purchases Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_exempt_purchases",
+        "code": "box_10",
+        "name": "10. Purchases (Exempt)",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_exempt_purchases_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "Exempt Purchases Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_purchases",
+        "code": "box_11",
+        "name": "11. Total Purchases",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_purchases_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "box_7.base + box_8.base + box_9.base + box_10.base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_total_purchases_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_7.tax + box_8.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_input_vat",
+        "code": "box_12",
+        "name": "12. Total Input VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_input_vat_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "box_7.base + box_8.base + box_9.base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_input_vat_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_7.tax + box_8.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_vat_claimable_on_imported_services",
+        "code": "box_13",
+        "name": "13. VAT Claimable on Services Imported into Kenya",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_claimable_on_imported_services_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "Import Base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_vat_claimable_on_imported_services_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "Import Tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_input_vat_attributable_to_exempt_supplies",
+        "code": "box_14",
+        "name": "14. Input VAT attributable to Only Exempt Supplies",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_input_vat_attributable_to_exempt_supplies_tax_tag",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_input_vat_attributable_to_taxable_and_exempt_supplies",
+        "code": "box_15",
+        "name": "15. Input VAT attributable to Taxable and Exempt Supplies",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_input_vat_attributable_to_taxable_and_exempt_supplies_tax_tag",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_non_deductible_input_vat",
+        "code": "box_16",
+        "name": "16. Non-Deductible Input VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_non_deductible_input_vat_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_15.tax - (((box_1.tax + box_2.tax + box_3.base) / box_5.base) * box_15.tax)",
+            "subformula": "ignore_zero_division",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_deductible_input_vat",
+        "code": "box_17",
+        "name": "17. Deductible Input VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_deductible_input_vat_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_12.tax + box_13.tax - box_14.tax - box_16.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_vat_payable_or_credit_due_for_period",
+        "code": "box_18",
+        "name": "18. VAT Payable/Credit Due for the period",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_payable_or_credit_due_for_period_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_6.tax - box_17.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_credit_brought_forward_from_previous_month",
+        "code": "box_19",
+        "name": "19. Credit Brought Forward from previous month",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_credit_brought_forward_from_previous_month_applied_carryover",
+            "label": "_applied_carryover_tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_credit_brought_forward_from_previous_month_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "-box_19._applied_carryover_tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_withholding_vat_credit",
+        "code": "box_20",
+        "name": "20. Total Withholding VAT Credit",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_withholding_vat_credit_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "WH base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_total_withholding_vat_credit_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "WH Sales",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_refund_claim_lodged",
+        "code": "box_21",
+        "name": "21. Refund Claim Lodged",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_refund_claim_lodged_tax_tag",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_vat_payable",
+        "code": "box_22",
+        "name": "22. Total VAT Payable",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_vat_payable_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_18.tax - box_19.tax - box_20.tax + box_21.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_vat_paid",
+        "code": "box_23",
+        "name": "23. Total VAT Paid",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_paid_tax_tag",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_credit_adjustment_inventory_approval_order",
+        "code": "box_24",
+        "name": "24. Total Credit Adjustment/Inventory Approval Order",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_credit_adjustment_inventory_approval_order_tax_tag",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_debit_adjustment_voucher",
+        "code": "box_25",
+        "name": "25. Total Debit Adjustment Voucher",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_debit_adjustment_voucher_tax_tag",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_net_vat_payable_or_credit_carried_forward",
+        "code": "box_26",
+        "name": "26. Net VAT Payable/Credit Carried Forward",
+        "hierarchyLevel": null,
+        "parentXmlid": null,
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "tax_report_net_vat_payable_or_credit_carried_forward_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "box_22.tax - box_23.tax - box_24.tax + box_25.tax",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          },
+          {
+            "xmlid": "tax_report_net_vat_payable_or_credit_carried_forward_carryover",
+            "label": "_carryover_tax",
+            "engine": "aggregation",
+            "formula": "box_26.tax",
+            "subformula": "if_below(RON(0))",
+            "dateScope": null,
+            "carryoverTarget": "box_19._applied_carryover_tax"
+          }
+        ]
+      }
+    ]
+  },
+  "withholding": {
+    "xmlid": "wh_tax_report_ke",
+    "name": "WH Report",
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.ke",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "wh_tax_report_base_column",
+        "name": "Balance",
+        "expressionLabel": "balance"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "wh_tax_report_ke_to_be_paid_selected_month",
+        "code": null,
+        "name": "To be paid before the 20th of the selected month",
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "aggregationFormula": "-ke_total_wh_vat_selected_month.balance",
+        "expressions": []
+      },
+      {
+        "xmlid": "wh_tax_report_ke_total_purchases_selected_month",
+        "code": "ke_total_purchases_selected_month",
+        "name": "Total purchases subject to WH VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": "wh_tax_report_ke_to_be_paid_selected_month",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "wh_tax_report_ke_to_be_paid_selected_month_expr",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "WH base",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "wh_tax_report_ke_total_wh_vat_selected_month",
+        "code": "ke_total_wh_vat_selected_month",
+        "name": "Total WH VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": "wh_tax_report_ke_to_be_paid_selected_month",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "wh_tax_report_total_wh_vat_selected_month_expr",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "WH 2%",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "wh_tax_report_ke_to_be_paid_next_month",
+        "code": null,
+        "name": "To be paid before the 20th of the next month",
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "aggregationFormula": "-ke_total_wh_vat_next_month.balance",
+        "expressions": []
+      },
+      {
+        "xmlid": "wh_tax_report_ke_total_purchases_next_month",
+        "code": "ke_total_purchases_next_month",
+        "name": "Total purchases subject to WH VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": "wh_tax_report_ke_to_be_paid_next_month",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "wh_tax_report_ke_to_be_paid_next_month_expr",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "WH base",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      },
+      {
+        "xmlid": "wh_tax_report_ke_total_wh_vat_next_month",
+        "code": "ke_total_wh_vat_next_month",
+        "name": "Total WH VAT",
+        "hierarchyLevel": null,
+        "parentXmlid": "wh_tax_report_ke_to_be_paid_next_month",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "wh_tax_report_total_wh_vat_next_month_expr",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "WH 2%",
+            "subformula": null,
+            "dateScope": null,
+            "carryoverTarget": null
+          }
+        ]
+      }
+    ]
+  }
+}

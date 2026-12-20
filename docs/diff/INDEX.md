@@ -256,3 +256,12 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Canada localization](l10n-ca.md) | Chart-template defaults and province tax selection, fiscal-position sequencing, PST/QST display decisions, the chart/tax bundle and the GST/HST and provincial tax report structures, Canadian business-number validation |
 | [Congo localization](l10n-cg.md) | SYSCOHADA/SYSCEBNL chart-template defaults, CG tax/tax-group/fiscal-position data and the VAT report structure |
 | [DR Congo localization](l10n-cd.md) | SYSCOHADA/SYSCEBNL chart-template defaults, CD tax/tax-group/fiscal-position data and the VAT report structure |
+| [Algeria localization](l10n-dz.md) | Chart-template defaults and account-code padding, the Algerian chart/tax bundle counts, and the tax report structure |
+| [Cameroon localization](l10n-cm.md) | SYSCOHADA (companies) and SYSCEBNL (associations) chart-template defaults, tax groups, taxes, fiscal positions and the VAT report structure |
+| [Colombia localization](l10n-co.md) | DIAN partner identification and code table, additional identifier metadata, portal whitelist, and the CO account/tax/group/depreciation bundle with chart-template defaults |
+| [Equatorial Guinea localization](l10n-gq.md) | gq/gq_syscebnl chart template defaults, CSV tax bundles (groups, taxes, repartition lines, fiscal positions) and the VAT report structure |
+| [Estonia localization](l10n-ee.md) | EE chart/tax/fiscal-position bundle, chart-template defaults, KMD report structure and KMD arithmetic, KMD INF codes |
+| [Ethiopia localization](l10n-et.md) | Ethiopian chart-template defaults, the chart/tax bundle and the Tax Report structure |
+| [Gabon localization](l10n-ga.md) | SYSCOHADA (companies) and SYSCEBNL (associations) chart-template defaults, the GA/GA_SYSCEBNL tax, tax-group and fiscal-position definitions, and the VAT report structure |
+| [Georgia localization](l10n-ge.md) | Georgian chart-template defaults, the chart/tax/fiscal-position bundle and the VAT Report structure |
+| [Ivory Coast localization](l10n-ci.md) | CI chart tax data, chart-template defaults and the VAT report structure |

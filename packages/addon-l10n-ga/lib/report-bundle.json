@@ -1,0 +1,2197 @@
+{
+  "xmlid": "account_tax_report_ga",
+  "name": {
+    "en_US": "VAT Report",
+    "fr_FR": "Déclaration TVA"
+  },
+  "countryRef": "base.ga",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 0,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "account_tax_report_ga_base",
+      "sequence": 0,
+      "name": {
+        "en_US": "Base",
+        "fr_FR": "Base"
+      },
+      "expressionLabel": "base",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "account_tax_report_ga_tax",
+      "sequence": 0,
+      "name": {
+        "en_US": "Tax",
+        "fr_FR": "Taxe"
+      },
+      "expressionLabel": "tax",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_ga_vat",
+      "code": "GA_VAT",
+      "name": {
+        "en_US": "I. Value added tax",
+        "fr_FR": "I. Taxe sur la Valeur Ajoutée"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 10,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales",
+      "code": "GA_SALES",
+      "name": {
+        "en_US": "1- Realized sales",
+        "fr_FR": "1- Chiffre d'affaires réalisé"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_vat",
+      "sequence": 20,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_non_impo",
+      "code": "GA_NON_IMPO",
+      "name": {
+        "en_US": "1. Non-imposable operations",
+        "fr_FR": "1. Opérations non imposables"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_sales",
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_non_impo_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_non_impo",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_non_impo"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_export",
+      "code": "GA_EXPORT",
+      "name": {
+        "en_US": "2. Exports",
+        "fr_FR": "2. Exportations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_sales",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_exports_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_export",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_export"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable",
+      "code": "GA_TAXABLE",
+      "name": {
+        "en_US": "3. Taxable operations",
+        "fr_FR": "3. Opérations imposables"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_sales",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_18.base + GA_TAXABLE_10.base + GA_TAXABLE_5.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_18", "GA_TAXABLE_10", "GA_TAXABLE_5"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_18.tax + GA_TAXABLE_10.tax + GA_TAXABLE_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_18", "GA_TAXABLE_10", "GA_TAXABLE_5"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_18",
+      "code": "GA_TAXABLE_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_taxable",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_18_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_base_3_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_3_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_tax_3_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_3_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_10",
+      "code": "GA_TAXABLE_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_taxable",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_10_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_base_3_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_3_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_tax_3_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_3_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_5",
+      "code": "GA_TAXABLE_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_taxable",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_5_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_base_3_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_3_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_tax_3_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_3_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable",
+      "code": "GA_ADDITIONAL_TAXABLE",
+      "name": {
+        "en_US": "5. Additional taxable operations",
+        "fr_FR": "5. Autres opérations imposables"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_sales",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_ADDITIONAL_TAXABLE_18.base + GA_ADDITIONAL_TAXABLE_10.base + GA_ADDITIONAL_TAXABLE_5.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "GA_ADDITIONAL_TAXABLE_18",
+              "GA_ADDITIONAL_TAXABLE_10",
+              "GA_ADDITIONAL_TAXABLE_5"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_ADDITIONAL_TAXABLE_18.tax + GA_ADDITIONAL_TAXABLE_10.tax + GA_ADDITIONAL_TAXABLE_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "GA_ADDITIONAL_TAXABLE_18",
+              "GA_ADDITIONAL_TAXABLE_10",
+              "GA_ADDITIONAL_TAXABLE_5"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_18",
+      "code": "GA_ADDITIONAL_TAXABLE_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable",
+      "sequence": 110,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_18_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_STATE_18.base + GA_TAXABLE_OTHER_18.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_STATE_18", "GA_TAXABLE_OTHER_18"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_18_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_STATE_18.tax + GA_TAXABLE_OTHER_18.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_STATE_18", "GA_TAXABLE_OTHER_18"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_10",
+      "code": "GA_ADDITIONAL_TAXABLE_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable",
+      "sequence": 120,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_10_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_STATE_10.base + GA_TAXABLE_OTHER_10.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_STATE_10", "GA_TAXABLE_OTHER_10"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_10_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_STATE_10.tax + GA_TAXABLE_OTHER_10.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_STATE_10", "GA_TAXABLE_OTHER_10"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_5",
+      "code": "GA_ADDITIONAL_TAXABLE_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable",
+      "sequence": 130,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_5_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_STATE_5.base + GA_TAXABLE_OTHER_5.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_STATE_5", "GA_TAXABLE_OTHER_5"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_5_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_STATE_5.tax + GA_TAXABLE_OTHER_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_STATE_5", "GA_TAXABLE_OTHER_5"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_state",
+      "code": "GA_TAXABLE_STATE",
+      "name": {
+        "en_US": "5a. Taxable operations with the State",
+        "fr_FR": "5a. Opérations imposables avec l'Etat"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_state_18",
+      "code": "GA_TAXABLE_STATE_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_sales_taxable_state",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_state_18_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "GA_base_5a_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_5a_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_state_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_tax_5a_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_5a_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_state_10",
+      "code": "GA_TAXABLE_STATE_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_sales_taxable_state",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_state_10_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "GA_base_5a_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_5a_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_state_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_tax_5a_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_5a_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_taxable_state_5",
+      "code": "GA_TAXABLE_STATE_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_sales_taxable_state",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_state_5_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "GA_base_5a_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_5a_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_taxable_state_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_tax_5a_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_5a_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other",
+      "code": "GA_TAXABLE_OTHER",
+      "name": {
+        "en_US": "5b. Other taxable operations",
+        "fr_FR": "5b. Autres opérations imposables"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_18",
+      "code": "GA_TAXABLE_OTHER_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable_other",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_18_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_base_5b_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_5b_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_tax_5b_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_5b_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_10",
+      "code": "GA_TAXABLE_OTHER_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable_other",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_10_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_base_5b_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_5b_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_tax_5b_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_5b_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_5",
+      "code": "GA_TAXABLE_OTHER_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_sales_additional_taxable_other",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_5_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_base_5b_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_base_5b_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_sales_additional_taxable_other_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_tax_5b_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_tax_5b_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_total",
+      "code": "GA_TOTAL",
+      "name": {
+        "en_US": "4. Total of operations (line 1+2+3+5)",
+        "fr_FR": "4. Total des opérations (lignes 1+2+3+5)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_sales",
+      "sequence": 90,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_total_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_NON_IMPO.base + GA_EXPORT.base + GA_TAXABLE.base + GA_ADDITIONAL_TAXABLE.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_NON_IMPO", "GA_EXPORT", "GA_TAXABLE", "GA_ADDITIONAL_TAXABLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_sales_gross",
+      "code": "GA_GROSS",
+      "name": {
+        "en_US": "6. Gross VAT (line 3+5)",
+        "fr_FR": "6. Base TVA (lignes 3 + 5)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_sales",
+      "sequence": 220,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_sales_gross_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE.tax + GA_ADDITIONAL_TAXABLE.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE", "GA_ADDITIONAL_TAXABLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction",
+      "code": "GA_DEDUCTION",
+      "name": {
+        "en_US": "2- Deductions",
+        "fr_FR": "2- Déductions"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_vat",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service",
+      "code": "GA_DEDUCTION_GOODS_SERVICES",
+      "name": {
+        "en_US": "Deductions on goods and services",
+        "fr_FR": "Déductions sur biens et services"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_deduction",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation",
+      "code": "GA_DEDU_GOODS_IMPORTATION",
+      "name": {
+        "en_US": "7a. on importation",
+        "fr_FR": "7a. sur importation"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation_18",
+      "code": "GA_DEDU_GOODS_IMPORTATION_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service_importation",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_7a_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_7a_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation_10",
+      "code": "GA_DEDU_GOODS_IMPORTATION_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service_importation",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_7a_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_7a_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation_5",
+      "code": "GA_DEDU_GOODS_IMPORTATION_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service_importation",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_importation_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_7a_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_7a_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic",
+      "code": "GA_DEDU_GOODS_DOMESTIC",
+      "name": {
+        "en_US": "7b. on domestic markets",
+        "fr_FR": "7b. sur marchés intérieurs"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic_18",
+      "code": "GA_DEDU_GOODS_DOMESTIC_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service_domestic",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_7b_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_7b_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic_10",
+      "code": "GA_DEDU_GOODS_DOMESTIC_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service_domestic",
+      "sequence": 310,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_7b_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_7b_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic_5",
+      "code": "GA_DEDU_GOODS_DOMESTIC_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service_domestic",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_domestic_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_7b_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_7b_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_goods_service_total",
+      "code": "GA_DEDU_GOODS_TOTAL",
+      "name": {
+        "en_US": "7. Total (7a+7b)",
+        "fr_FR": "7. Total (7a + 7b)"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_deduction_goods_service",
+      "sequence": 330,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_goods_service_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_DEDU_GOODS_IMPORTATION_18.tax + GA_DEDU_GOODS_IMPORTATION_10.tax + GA_DEDU_GOODS_IMPORTATION_5.tax + GA_DEDU_GOODS_DOMESTIC_18.tax + GA_DEDU_GOODS_DOMESTIC_10.tax + GA_DEDU_GOODS_DOMESTIC_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "GA_DEDU_GOODS_IMPORTATION_18",
+              "GA_DEDU_GOODS_IMPORTATION_10",
+              "GA_DEDU_GOODS_IMPORTATION_5",
+              "GA_DEDU_GOODS_DOMESTIC_18",
+              "GA_DEDU_GOODS_DOMESTIC_10",
+              "GA_DEDU_GOODS_DOMESTIC_5"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets",
+      "code": "GA_DEDUCTION_ASSETS",
+      "name": {
+        "en_US": "Deductions on assets",
+        "fr_FR": "Déductions sur immobilisations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_deduction",
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_importation",
+      "code": "GA_DEDU_ASSETS_IMPORTATION",
+      "name": {
+        "en_US": "8a. on importation",
+        "fr_FR": "8a. sur importation"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_importation_18",
+      "code": "GA_DEDU_ASSETS_IMPORTATION_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets_importation",
+      "sequence": 360,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_importation_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_importation_10",
+      "code": "GA_DEDU_ASSETS_IMPORTATION_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets_importation",
+      "sequence": 370,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_importation_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_importation_5",
+      "code": "GA_DEDU_ASSETS_IMPORTATION_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets_importation",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_importation_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_domestic",
+      "code": "GA_DEDU_ASSETS_DOMESTIC",
+      "name": {
+        "en_US": "8b. on domestic markets",
+        "fr_FR": "8b. sur marchés intérieurs"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets",
+      "sequence": 390,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_domestic_18",
+      "code": "GA_DEDU_ASSETS_DOMESTIC_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets_domestic",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_domestic_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8b_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8b_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_domestic_10",
+      "code": "GA_DEDU_ASSETS_DOMESTIC_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets_domestic",
+      "sequence": 410,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_domestic_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8b_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8b_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_domestic_5",
+      "code": "GA_DEDU_ASSETS_DOMESTIC_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets_domestic",
+      "sequence": 420,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_domestic_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8b_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8b_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_assets_total",
+      "code": "GA_DEDU_ASSETS_TOTAL",
+      "name": {
+        "en_US": "8. Total (8a+8b)",
+        "fr_FR": "8. Total (8a + 8b)"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_deduction_assets",
+      "sequence": 430,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_assets_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_DEDU_ASSETS_IMPORTATION_18.tax + GA_DEDU_ASSETS_IMPORTATION_10.tax + GA_DEDU_ASSETS_IMPORTATION_5.tax + GA_DEDU_ASSETS_DOMESTIC_18.tax + GA_DEDU_ASSETS_DOMESTIC_10.tax + GA_DEDU_ASSETS_DOMESTIC_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "GA_DEDU_ASSETS_IMPORTATION_18",
+              "GA_DEDU_ASSETS_IMPORTATION_10",
+              "GA_DEDU_ASSETS_IMPORTATION_5",
+              "GA_DEDU_ASSETS_DOMESTIC_18",
+              "GA_DEDU_ASSETS_DOMESTIC_10",
+              "GA_DEDU_ASSETS_DOMESTIC_5"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation",
+      "code": "GA_REGULARISATION",
+      "name": {
+        "en_US": "Regularisations",
+        "fr_FR": "Régularisations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_deduction",
+      "sequence": 440,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_withholding",
+      "code": "GA_REGULARISATION_WITHHOLDING",
+      "name": {
+        "en_US": "9a. State withholding",
+        "fr_FR": "9a. précompte Etat"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 450,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_withholding_18",
+      "code": "GA_REGULARISATION_WITHHOLDING_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_withholding",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_withholding_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_withholding_10",
+      "code": "GA_REGULARISATION_WITHHOLDING_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_withholding",
+      "sequence": 470,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_withholding_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_withholding_5",
+      "code": "GA_REGULARISATION_WITHHOLDING_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_withholding",
+      "sequence": 480,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_withholding_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_exemptions",
+      "code": "GA_REGULARISATION_EXEMPTIONS",
+      "name": {
+        "en_US": "9b. VAT exemptions",
+        "fr_FR": "9b. dispenses de TVA"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 490,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_exemptions_18",
+      "code": "GA_REGULARISATION_EXEMPTIONS_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_exemptions",
+      "sequence": 500,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_exemptions_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8b_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8b_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_exemptions_10",
+      "code": "GA_REGULARISATION_EXEMPTIONS_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_exemptions",
+      "sequence": 510,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_exemptions_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8b_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8b_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_exemptions_5",
+      "code": "GA_REGULARISATION_EXEMPTIONS_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_exemptions",
+      "sequence": 520,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_domestic_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8b_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8b_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction",
+      "code": "GA_REGULARISATION_ADDITIONAL_DEDU",
+      "name": {
+        "en_US": "9c. Additional deduction",
+        "fr_FR": "9c. complément de déductions"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 530,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction_18",
+      "code": "GA_REGULARISATION_ADDITIONAL_DEDU_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_additional_deduction",
+      "sequence": 540,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction_10",
+      "code": "GA_REGULARISATION_ADDITIONAL_DEDU_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_additional_deduction",
+      "sequence": 550,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction_5",
+      "code": "GA_REGULARISATION_ADDITIONAL_DEDU_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "account_tax_report_line_ga_regularisation_additional_deduction",
+      "sequence": 560,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_additional_deduction_5_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_8a_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_8a_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_regularisation_total",
+      "code": "GA_REGULARISATION_TOTAL",
+      "name": {
+        "en_US": "9. Total (9a+9b+9c)",
+        "fr_FR": "9. Total (9a+9b+9c)"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 570,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_regularisation_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_REGULARISATION_WITHHOLDING_18.tax + GA_REGULARISATION_WITHHOLDING_10.tax + GA_REGULARISATION_WITHHOLDING_5.tax + GA_REGULARISATION_EXEMPTIONS_18.tax + GA_REGULARISATION_EXEMPTIONS_10.tax + GA_REGULARISATION_EXEMPTIONS_5.tax + GA_REGULARISATION_ADDITIONAL_DEDU_18.tax + GA_REGULARISATION_ADDITIONAL_DEDU_10.tax + GA_REGULARISATION_ADDITIONAL_DEDU_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "GA_REGULARISATION_WITHHOLDING_18",
+              "GA_REGULARISATION_WITHHOLDING_10",
+              "GA_REGULARISATION_WITHHOLDING_5",
+              "GA_REGULARISATION_EXEMPTIONS_18",
+              "GA_REGULARISATION_EXEMPTIONS_10",
+              "GA_REGULARISATION_EXEMPTIONS_5",
+              "GA_REGULARISATION_ADDITIONAL_DEDU_18",
+              "GA_REGULARISATION_ADDITIONAL_DEDU_10",
+              "GA_REGULARISATION_ADDITIONAL_DEDU_5"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_refund_requested",
+      "code": "GA_REFUND_REQUESTED",
+      "name": {
+        "en_US": "10a. refund requested the previous month",
+        "fr_FR": "10a. remboursement demandé le mois précédent"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 580,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_refund_requested_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_10a",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_10a"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_repayment",
+      "code": "GA_REPAYMENTS",
+      "name": {
+        "en_US": "10b. repayment to be made",
+        "fr_FR": "10b. reversement à effectuer"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 590,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_repayment_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "GA_10b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_10b"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_total_payments",
+      "code": "GA_TOTAL_PAYMENTS",
+      "name": {
+        "en_US": "10. Total (10a+10b)",
+        "fr_FR": "10. Total (10a+10b)"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_regularisation",
+      "sequence": 600,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_total_payments_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_REFUND_REQUESTED.tax + GA_REPAYMENTS.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_REFUND_REQUESTED", "GA_REPAYMENTS"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_report_credit",
+      "code": "GA_REPORT_CREDIT",
+      "name": {
+        "en_US": "11. Credit carried over from previous month",
+        "fr_FR": "11. Report de crédit du mois précédent"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_deduction",
+      "sequence": 610,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_report_credit_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_REPORT_CREDIT._applied_carryover_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_REPORT_CREDIT"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_report_credit_tax_carryover",
+          "label": "_applied_carryover_tax",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deduction_total",
+      "code": "GA_DEDU_TOTAL",
+      "name": {
+        "en_US": "12. Total (7+8+9-10+11)",
+        "fr_FR": "12. Total (7+8+9-10+11)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_deduction",
+      "sequence": 620,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deduction_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_DEDU_GOODS_TOTAL.tax + GA_DEDU_ASSETS_TOTAL.tax + GA_REGULARISATION_TOTAL.tax - GA_TOTAL_PAYMENTS.tax + GA_REPORT_CREDIT.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "GA_DEDU_GOODS_TOTAL",
+              "GA_DEDU_ASSETS_TOTAL",
+              "GA_REGULARISATION_TOTAL",
+              "GA_TOTAL_PAYMENTS",
+              "GA_REPORT_CREDIT"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_settlement",
+      "code": "GA_SETTLEMENT",
+      "name": {
+        "en_US": "3- Settlement of VAT payable",
+        "fr_FR": "3- Décompte de la TVA à payer"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_vat",
+      "sequence": 630,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_gross_payable",
+      "code": "GA_GROSS_PAYABLE",
+      "name": {
+        "en_US": "13. Gross VAT",
+        "fr_FR": "13. TVA brute"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_settlement",
+      "sequence": 640,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_gross_18",
+      "code": "GA_GROSS_18",
+      "name": {
+        "en_US": "at 18%",
+        "fr_FR": "à 18%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_gross_payable",
+      "sequence": 650,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_gross_18_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_18.tax + GA_ADDITIONAL_TAXABLE_18.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_18", "GA_ADDITIONAL_TAXABLE_18"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_gross_10",
+      "code": "GA_GROSS_10",
+      "name": {
+        "en_US": "at 10%",
+        "fr_FR": "à 10%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_gross_payable",
+      "sequence": 660,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_gross_10_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_10.tax + GA_ADDITIONAL_TAXABLE_10.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_10", "GA_ADDITIONAL_TAXABLE_10"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_gross_5",
+      "code": "GA_GROSS_5",
+      "name": {
+        "en_US": "at 5%",
+        "fr_FR": "à 5%"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "account_tax_report_line_ga_gross_payable",
+      "sequence": 670,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_gross_5_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TAXABLE_5.tax + GA_ADDITIONAL_TAXABLE_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TAXABLE_5", "GA_ADDITIONAL_TAXABLE_5"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_total_gross",
+      "code": "GA_TOTAL_GROSS",
+      "name": {
+        "en_US": "14. Total gross VAT",
+        "fr_FR": "14. Total TVA brute"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_settlement",
+      "sequence": 680,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_total_gross_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_GROSS_18.tax + GA_GROSS_10.tax + GA_GROSS_5.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_GROSS_18", "GA_GROSS_10", "GA_GROSS_5"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_deductible",
+      "code": "GA_DEDUCTIBLE",
+      "name": {
+        "en_US": "15. Deductible VAT",
+        "fr_FR": "15. TVA déductible"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_settlement",
+      "sequence": 690,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_deductible_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_DEDU_TOTAL.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_DEDU_TOTAL"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_net_to_pay",
+      "code": "GA_NET_TO_PAY",
+      "name": {
+        "en_US": "16. Net VAT to pay (14-15)",
+        "fr_FR": "16. TVA nette à payer (14-15)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_settlement",
+      "sequence": 700,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_net_to_pay_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_TOTAL_GROSS.tax - GA_DEDUCTIBLE.tax",
+          "subformula": "if_above(XAF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_TOTAL_GROSS", "GA_DEDUCTIBLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_credit_to_report",
+      "code": "GA_CREDIT_TO_REPORT",
+      "name": {
+        "en_US": "17. Credit to report (15-14)",
+        "fr_FR": "17. Crédit à reporter (15-14)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_line_ga_settlement",
+      "sequence": 710,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_credit_to_report_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GA_DEDUCTIBLE.tax - GA_TOTAL_GROSS.tax",
+          "subformula": "if_above(XAF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_DEDUCTIBLE", "GA_TOTAL_GROSS"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ga_credit_to_report_carryover",
+          "label": "_carryover_tax",
+          "engine": "aggregation",
+          "formula": "GA_CREDIT_TO_REPORT.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "GA_REPORT_CREDIT._applied_carryover_tax",
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_CREDIT_TO_REPORT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_css",
+      "code": "GA_CSS",
+      "name": {
+        "en_US": "II. Special solidarity contribution",
+        "fr_FR": "II. Contribution Spéciale de Solidarité"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 720,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_taxable",
+      "code": "GA_CSS_TAXABLE",
+      "name": {
+        "en_US": "1. Taxable operations",
+        "fr_FR": "1. Opérations imposables"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_css",
+      "sequence": 730,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_css_taxable_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_css",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_css"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_css_taxable_state",
+      "code": "GA_CSS_TAXABLE_STATE",
+      "name": {
+        "en_US": "2. Taxable operations with state",
+        "fr_FR": "2. Opérations imposables avec l’Etat"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_css",
+      "sequence": 740,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_css_taxable_state_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "GA_css_state",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_css_state"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_css_taxable_other",
+      "code": "GA_CSS_TAXABLE_OTHER",
+      "name": {
+        "en_US": "3. Other taxable operations",
+        "fr_FR": "3. Autres opérations imposables"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_css",
+      "sequence": 750,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_css_taxable_other_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-GA_css_other",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_css_other"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_css_base_taxable",
+      "code": "GA_CSS_TAXABLE_BASE",
+      "name": {
+        "en_US": "4. Taxable base",
+        "fr_FR": "4. Base imposable"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_css",
+      "sequence": 760,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_css_base_taxable_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GA_CSS_TAXABLE.base + GA_CSS_TAXABLE_STATE.base + GA_CSS_TAXABLE_OTHER.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GA_CSS_TAXABLE", "GA_CSS_TAXABLE_STATE", "GA_CSS_TAXABLE_OTHER"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_css_rate",
+      "code": "GA_CSS_RATE",
+      "name": {
+        "en_US": "5. Rate: 1%",
+        "fr_FR": "5. Taux: 1%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_css",
+      "sequence": 770,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ga_css_due",
+      "code": "GA_CSS_DUE",
+      "name": {
+        "en_US": "6. Amount due",
+        "fr_FR": "6. Montant dû"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_line_ga_css",
+      "sequence": 780,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ga_css_due_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-GA_css_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["GA_css_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

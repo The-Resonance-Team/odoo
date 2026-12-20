@@ -1,9 +1,13 @@
 import type { PrismaService } from '@odoo/pkg-db';
 
 import { actionModels } from './web.models.action';
+import { attachmentModel } from './web.models.attachment';
 import { companyModel } from './web.models.company';
+import { httpModel } from './web.models.http';
 import { currencyModel, languageModel } from './web.models.locale';
 import { menuModel } from './web.models.menu';
+import { modelModel } from './web.models.model';
+import { partnerModel } from './web.models.partner';
 import { groupModel, userModel } from './web.models.user';
 import { viewModel } from './web.models.view';
 
@@ -36,6 +40,10 @@ const DESCRIPTORS: readonly ModelDescriptor[] = [
   userModel,
   currencyModel,
   languageModel,
+  partnerModel,
+  modelModel,
+  attachmentModel,
+  httpModel,
 ];
 
 export const MODELS: Readonly<Record<string, ModelDescriptor>> = Object.fromEntries(

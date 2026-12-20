@@ -12,11 +12,17 @@ const prisma = prismaWith({
 describe('callModel guards', () => {
   test('an unknown model is a 404 naming the allow-list', async () => {
     await expect(
-      callModel(prisma, { model: 'res.partner', method: 'read', args: [[1]] }),
+      callModel(prisma, { model: 'mail.message', method: 'read', args: [[1]] }),
     ).rejects.toBeInstanceOf(NotFoundException);
     await expect(
-      callModel(prisma, { model: 'res.partner', method: 'read', args: [[1]] }),
-    ).rejects.toThrow('res.partner is not exposed');
+      callModel(prisma, { model: 'mail.message', method: 'read', args: [[1]] }),
+    ).rejects.toThrow('mail.message is not exposed');
+  });
+
+  test('a model method outside the dispatcher is a 400 on an allow-listed model', async () => {
+    await expect(
+      callModel(prisma, { model: 'ir.attachment', method: 'web_create_image_variants' }),
+    ).rejects.toBeInstanceOf(BadRequestException);
   });
 
   test.each(['create', 'write', 'unlink', 'web_save', 'web_save_multi'])(

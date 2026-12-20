@@ -17,6 +17,11 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - `call_kw` answers `res.users.has_group` (role closure), `res.currency.read/search_read`
   and `res.company.read/search_read` with Odoo field names, including each model's
   `_order` default (`res.currency`: `active desc, name`; `res.company`: `sequence, name`).
+- `call_kw` also serves the generic `search` method and reads on `res.partner`,
+  `ir.model` and `ir.attachment`, plus `ir.model.display_name_for`,
+  `ir.model.get_available_models` and `ir.http.lazy_session_info`. `lazy_session_info`
+  returns the subset the rewrite can derive (is_demo from the addon registry, the access
+  flags, uid, multi_lang); the copied client reads `is_demo` only.
 
 ## Intentional differences (rewrite)
 - Translation terms: the catalog is empty (English source terms are the only ones the
@@ -28,7 +33,14 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   the request has a session user.
 - The ORM dispatcher is public and deliberately limited: any other model method answers
   404 instead of Odoo's full ORM surface.
+- `res.partner.display_name` uses the ported pure display-name function; the formatted
+  address and the preferred identifier are not projected. `ir.attachment.raw` is filled
+  only from `database_data`: an attachment stored in the file store reads as false until
+  the API has a storage reader.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.
 - User-specific menu hiding beyond group restrictions.
+- The exact Odoo filtering of `ir.model.get_available_models` (transient/abstract and
+  access rights) and the full key set of `lazy_session_info`; the rewrite keeps the
+  models a properties field can point at and the keys it can derive.

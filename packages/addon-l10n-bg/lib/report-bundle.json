@@ -1,0 +1,1054 @@
+{
+  "xmlid": "l10n_bg_tax_report",
+  "name": {
+    "en_US": "Tax report",
+    "bg_BG": "Данъчен отчет"
+  },
+  "countryRef": "base.bg",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "l10n_bg_tax_report_balance",
+      "name": {
+        "en_US": "Balance",
+        "bg_BG": "Баланс"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary",
+      "sequence": 20
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_bg_tax_report_a",
+      "code": null,
+      "name": {
+        "en_US": "Section A: Data on value added tax charged",
+        "bg_BG": "Секция A: Данни за начисления данък върху добавената стойност"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_01",
+      "code": "BG_TR_01",
+      "name": {
+        "en_US": "[01] Total amount of the tax bases for VAT taxation (amount from class 11 to class 16)",
+        "bg_BG": "[01] Общ размер на данъчните основи за облагане с ДДС (сума от кл.11 до кл.16)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_a",
+      "sequence": 40,
+      "aggregationFormula": "BG_TR_11.balance + BG_TR_12.balance + BG_TR_13.balance + BG_TR_14.balance + BG_TR_15.balance + BG_TR_16.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_a_1",
+      "code": null,
+      "name": {
+        "en_US": "Tax base subject to taxation at a rate of 20%",
+        "bg_BG": "Данъчна основа, подлежаща на облагане със ставка 20%:"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_01",
+      "sequence": 50,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_11",
+      "code": "BG_TR_11",
+      "name": {
+        "en_US": "[11] - tax base of taxable supplies, incl. deliveries under the conditions of distance sales with a place of performance on the territory of the country",
+        "bg_BG": "[11] - данъчна основа на облагаемите доставки, вкл. доставките при условията на дистанционни продажби с място на изпълнение на територията на страната"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "l10n_bg_tax_report_a_1",
+      "sequence": 60,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-11",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["11"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_12",
+      "code": "BG_TR_12",
+      "name": {
+        "en_US": "[12] - tax base of VAT and tax base of received supplies under Article 82, paragraphs 2-6 of the VAT Act",
+        "bg_BG": "[12] - данъчна основа на ВОП и данъчна основа на получени доставки по чл.82, ал.2-6 от ЗДДС"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "l10n_bg_tax_report_a_1",
+      "sequence": 70,
+      "aggregationFormula": "BG_TR_12_1.balance + BG_TR_12_2.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_12_1",
+      "code": "BG_TR_12_1",
+      "name": {
+        "en_US": "Intra-community acquisitions",
+        "bg_BG": "Вътрешнообщностни придобивания"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "l10n_bg_tax_report_12",
+      "sequence": 80,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_12_1_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "12_1",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12_1"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_12_2",
+      "code": "BG_TR_12_2",
+      "name": {
+        "en_US": "Deliveries under Art. 82, para. 2-6",
+        "bg_BG": "Доставки по чл. 82, ал. 2-6"
+      },
+      "hierarchyLevel": 9,
+      "parentXmlid": "l10n_bg_tax_report_12",
+      "sequence": 90,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_12_2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "12_2",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["12_2"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_13",
+      "code": "BG_TR_13",
+      "name": {
+        "en_US": "[13] Tax base of taxable supplies at a rate of 9%",
+        "bg_BG": "[13] Данъчна основа на облагаемите доставки със ставка 9%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_01",
+      "sequence": 100,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_13_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-13",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["13"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_a_2",
+      "code": null,
+      "name": {
+        "en_US": "Tax base subject to 0% tax",
+        "bg_BG": "Данъчна основа, подлежаща на облагане със ставка 0%:"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_01",
+      "sequence": 110,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_14",
+      "code": "BG_TR_14",
+      "name": {
+        "en_US": "[14] Tax base for supplies under Chapter Three of the VAT Act",
+        "bg_BG": "[14] - данъчна основа за доставки по глава трета от ЗДДС"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "l10n_bg_tax_report_a_2",
+      "sequence": 120,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_14_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-14",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["14"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_15",
+      "code": "BG_TR_15",
+      "name": {
+        "en_US": "[15] Tax base of AEO of goods",
+        "bg_BG": "[15] - данъчна основа на ВОД на стоки"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "l10n_bg_tax_report_a_2",
+      "sequence": 130,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-15",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["15"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_16",
+      "code": "BG_TR_16",
+      "name": {
+        "en_US": "[16] Tax base of supplies under Articles 140, 146 and 173 of the VAT Act",
+        "bg_BG": "[16] - данъчна основа на доставки по чл.140, 146 и чл.173 ЗДДС"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "l10n_bg_tax_report_a_2",
+      "sequence": 140,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_16_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-16",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["16"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_17",
+      "code": "BG_TR_17",
+      "name": {
+        "en_US": "[17] Tax base for supplies of services under Article 21, paragraph 2 with a place of performance on the territory of another member state",
+        "bg_BG": "[17] Данъчна основа на доставки на услуги по чл.21, ал.2 с място на изпълнение на територията на друга страна членка"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_a",
+      "sequence": 150,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_17_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-17",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["17"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_18",
+      "code": "BG_TR_18",
+      "name": {
+        "en_US": "[18] Tax base of supplies under Article 69, paragraph 2 of the VAT Act, incl. deliveries on the basis of distance selling with a place of performance in the territory of another Member State, as well as deliveries as an intermediary in a tripartite",
+        "bg_BG": "[18] Данъчна основа на доставки по чл.69, ал.2 ЗДДС, вкл. доставките при условията на дистанционни продажби с място на изпълнение на територията на друга държава членка, както и на доставки като посредник в тристранна"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_a",
+      "sequence": 160,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_18_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_19",
+      "code": "BG_TR_19",
+      "name": {
+        "en_US": "[19] Tax base of exempt supplies and exempt VOP",
+        "bg_BG": "[19] Данъчна основа на освободените доставки и освободените ВОП"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_a",
+      "sequence": 170,
+      "aggregationFormula": "BG_TR_19.sale + BG_TR_19.purchase",
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_19_tag",
+          "label": "sale",
+          "engine": "tax_tags",
+          "formula": "-19",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["19"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_bg_tax_report_19_tag_purchase",
+          "label": "purchase",
+          "engine": "tax_tags",
+          "formula": "19rc",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["19rc"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_20",
+      "code": "BG_TR_20",
+      "name": {
+        "en_US": "[20] All VAT charged (amount from class 21 to class 24)",
+        "bg_BG": "[20] Всичко начислен ДДС (сума от кл.21 до кл.24)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_a",
+      "sequence": 180,
+      "aggregationFormula": "BG_TR_21.balance + BG_TR_22.balance + BG_TR_23.balance + BG_TR_24.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_21",
+      "code": "BG_TR_21",
+      "name": {
+        "en_US": "[21] VAT charged",
+        "bg_BG": "[21] Начислен ДДС"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_20",
+      "sequence": 190,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_21_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-21",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["21"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_22",
+      "code": "BG_TR_22",
+      "name": {
+        "en_US": "[22] VAT charged for VAT and for received deliveries under Art. 82, para 2-6",
+        "bg_BG": "[22] Начислен ДДС за ВОП и за получени доставки по чл. 82, ал.2-6"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_20",
+      "sequence": 200,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-22",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["22"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_23",
+      "code": "BG_TR_23",
+      "name": {
+        "en_US": "[23] Tax charged on supplies of goods and services for personal use",
+        "bg_BG": "[23] Начислен данък за доставки на стоки и услуги за лични нужди"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_20",
+      "sequence": 210,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-23",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["23"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_24",
+      "code": "BG_TR_24",
+      "name": {
+        "en_US": "[24] VAT charged (9%)",
+        "bg_BG": "[24] Начислен ДДС (9%)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_20",
+      "sequence": 220,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_24_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-24",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["24"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_b",
+      "code": null,
+      "name": {
+        "en_US": "Section B: Data on the exercised right to a tax credit",
+        "bg_BG": "Секция B: Данни за упражненото право на данъчен кредит"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 230,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_30",
+      "code": "BG_TR_30",
+      "name": {
+        "en_US": "[30] Tax base and tax on the received deliveries, VAT, the received deliveries under art. 82, para. 2-6 of the VAT Act and imports without the right to a tax credit or without tax",
+        "bg_BG": "[30] Данъчна основа и данък на получените доставки, ВОП, получените доставки по чл.82, ал. 2-6 от ЗДДС и вноса без право на данъчен кредит или без данък"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 240,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_30_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "30",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["30"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_b_2",
+      "code": null,
+      "name": {
+        "en_US": "Tax base of the received deliveries, VAT, the received deliveries under art. 82, para 2-6 of the VAT Act, the import, as well as the tax base of the received deliveries, used for making deliveries under art. 69, para 2 of the VAT Act",
+        "bg_BG": "Данъчна основа на получените доставки, ВОП, получените доставки по чл.82, ал.2-6 от ЗДДС, вноса, както и данъчната основа на получени доставки, използвани за извършване на доставки по чл.69, ал.2 ЗДДС"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 250,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_31",
+      "code": "BG_TR_31",
+      "name": {
+        "en_US": "[31] - entitled to a full tax credit",
+        "bg_BG": "[31] - с право на пълен данъчен кредит"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_b_2",
+      "sequence": 260,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_31_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "31",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["31"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_32",
+      "code": "BG_TR_32",
+      "name": {
+        "en_US": "[32] - with the right to a partial tax credit",
+        "bg_BG": "[32] - с право на частичен данъчен кредит"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_bg_tax_report_b_2",
+      "sequence": 270,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_32_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "32",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["32"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_33",
+      "code": "BG_TR_33",
+      "name": {
+        "en_US": "[33] Coefficient under Article 73, paragraph 5 of the VAT Act",
+        "bg_BG": "[33] Коефициент по чл.73, ал.5 ЗДДС"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 280,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_33_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_41",
+      "code": "BG_TR_41",
+      "name": {
+        "en_US": "[41] VAT eligible for a full tax credit",
+        "bg_BG": "[41] ДДС с право на пълен данъчен кредит"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 290,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_41_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "41",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["41"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_42",
+      "code": "BG_TR_42",
+      "name": {
+        "en_US": "[42] VAT with the right to a partial tax credit",
+        "bg_BG": "[42] ДДС с право на частичен даннъчен кредит"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 300,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_42_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "42",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["42"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_43",
+      "code": "BG_TR_43",
+      "name": {
+        "en_US": "[43] Annual adjustment under Article 73, paragraph 8 (+/-)",
+        "bg_BG": "[43] Годишна корекция по чл.73, ал.8 (+ / -)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 310,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_43_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "figureType": "integer",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_40",
+      "code": "BG_TR_40",
+      "name": {
+        "en_US": "[40] Total tax credit (41 + 42 x class 33 + 43)",
+        "bg_BG": "[40] Общо данъчен кредит (41 + 42 х кл.33 + 43)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_b",
+      "sequence": 320,
+      "aggregationFormula": "BG_TR_41.balance + (BG_TR_42.balance * BG_TR_33.balance) + BG_TR_43.balance",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_c",
+      "code": null,
+      "name": {
+        "en_US": "Section C: Result for the period",
+        "bg_BG": "Секция C: Резултат за периода"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 330,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_50",
+      "code": "BG_TR_50",
+      "name": {
+        "en_US": "[50] VAT to be paid (class 20 - class 40) >= 0",
+        "bg_BG": "[50] ДДС за внасяне (кл.20 - кл.40) >= 0"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_c",
+      "sequence": 340,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_50_tag",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BG_TR_20.balance - BG_TR_40.balance",
+          "subformula": "if_above(BGN(0))",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BG_TR_20", "BG_TR_40"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_60",
+      "code": "BG_TR_60",
+      "name": {
+        "en_US": "[60] VAT for refund (class 20 - class 40) < 0",
+        "bg_BG": "[60] ДДС за възстановяване (кл.20 - кл.40) < 0"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_c",
+      "sequence": 350,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_60_tag",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BG_TR_40.balance - BG_TR_20.balance",
+          "subformula": "if_above(BGN(0))",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BG_TR_40", "BG_TR_20"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_d",
+      "code": null,
+      "name": {
+        "en_US": "Section D. VAT for deposition",
+        "bg_BG": "Секция D. ДДС за депозиране"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 360,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_70",
+      "code": "BG_TR_70",
+      "name": {
+        "en_US": "[70] Tax for payment from Art. 50, deducted in accordance with Art. 92, para. 1 of the VAT Act",
+        "bg_BG": "[70] Данък за плащане по чл. 50, удържан съгласно чл. 92, параграф 1 от Закона за ДДС"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_d",
+      "sequence": 370,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_70_refund",
+          "label": "refund",
+          "engine": "account_codes",
+          "formula": "4531 + 4532 + 4534 + 4538 + 4539",
+          "subformula": null,
+          "dateScope": "from_beginning",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": ["4531", "4532", "4534", "4538", "4539"]
+          }
+        },
+        {
+          "xmlid": "l10n_bg_tax_report_70_refund_remaining",
+          "label": "refund_remaining",
+          "engine": "aggregation",
+          "formula": "BG_TR_70.refund",
+          "subformula": "if_below(BGN(0))",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BG_TR_70"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_bg_tax_report_70_tag",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BG_TR_70.refund_remaining + BG_TR_50.balance",
+          "subformula": "if_above(BGN(0))",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BG_TR_70", "BG_TR_50"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_71",
+      "code": "BG_TR_71",
+      "name": {
+        "en_US": "[71] Tax for payment from Art. 50, effectively paid",
+        "bg_BG": "[71] Данък за плащане по чл. 50, ефективно платен"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_d",
+      "sequence": 380,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_71_refund",
+          "label": "refund",
+          "engine": "account_codes",
+          "formula": "4531 + 4532 + 4534 + 4538 + 4539",
+          "subformula": null,
+          "dateScope": "from_beginning",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": ["4531", "4532", "4534", "4538", "4539"]
+          }
+        },
+        {
+          "xmlid": "l10n_bg_tax_report_71_tag",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BG_TR_50.balance - BG_TR_70.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BG_TR_50", "BG_TR_70"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_e",
+      "code": null,
+      "name": {
+        "en_US": "Section E: Refundable VAT",
+        "bg_BG": "Секция E: Възстановяем ДДС"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 390,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_80",
+      "code": "BG_TR_80",
+      "name": {
+        "en_US": "[80] According to Art. 92, para. 1 of the VAT Act within a 30-day period from the submission of this declaration",
+        "bg_BG": "[80] Съгласно чл. 92, параграф 1 от Закона за ДДС в рамките на 30-дневен период от подаването на тази декларация"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_e",
+      "sequence": 400,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_80_tag",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_81",
+      "code": "BG_TR_81",
+      "name": {
+        "en_US": "[81] According to Art. 92, para. 3 of the VAT Act within a 30-day period from the submission of this declaration",
+        "bg_BG": "[81] Съгласно чл. 92, параграф 3 от Закона за ДДС в рамките на 30-дневен период от подаването на тази декларация"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_e",
+      "sequence": 410,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_81_tag",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_bg_tax_report_82",
+      "code": "BG_TR_82",
+      "name": {
+        "en_US": "[82] According to Art. 92, para. 4 of the VAT Act within a 30-day period from the submission of this declaration",
+        "bg_BG": "[82] Съгласно чл. 92, параграф 4 от Закона за ДДС в рамките на 30-дневен период от подаването на тази декларация"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_bg_tax_report_e",
+      "sequence": 420,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "l10n_bg_tax_report_82_tag",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "figureType": null,
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

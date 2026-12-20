@@ -1,0 +1,4502 @@
+{
+  "provenance": {
+    "module": "l10n_ca",
+    "template": "ca_2023",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-ca_2023.csv",
+      "data/template/account.tax.group-ca_2023.csv",
+      "data/template/account.fiscal.position-ca_2023.csv",
+      "data/template/account.tax-ca_2023.csv",
+      "data/template/account.depreciation.model-ca_2023.csv"
+    ]
+  },
+  "counts": {
+    "accounts": 149,
+    "activeAccounts": 134,
+    "taxGroups": 8,
+    "fiscalPositions": 14,
+    "taxes": 32,
+    "percentTaxes": 23,
+    "groupTaxes": 9,
+    "repartitionLines": 92,
+    "taxTagReferences": 90,
+    "fiscalPositionLinks": 38,
+    "childrenLinks": 18,
+    "originalTaxLinks": 64,
+    "depreciationModels": 5
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_ca_credit_card",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Credit Card",
+        "fr": "Carte de crédit"
+      },
+      "accountType": "liability_credit_card",
+      "description": {
+        "en_US": "GIFI Code: 1001"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cash",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Cash",
+        "fr": "Petite caisse"
+      },
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "GIFI Code: 1001"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_bank",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Bank",
+        "fr": "Compte courant"
+      },
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "GIFI Code: 1001"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_bank_suspense_account",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Bank Suspense Account",
+        "fr": "Compte bancaire en suspens"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 1001"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "fr": "Encaissement en circulation"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 1001"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Outstanding Payments",
+        "fr": "Paiement en circulation"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 2620"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_funds_in_transfers",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Funds in Transfers",
+        "fr": "Transferts inter-banques"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 1001"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_tax_received",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Tax Received",
+        "fr": "Taxes perçues"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_gst_received",
+      "parentXmlid": "ca_group_tax_received",
+      "active": true,
+      "name": {
+        "en_US": "GST Received",
+        "fr": "TPS perçue"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_pst_received",
+      "parentXmlid": "ca_group_tax_received",
+      "active": true,
+      "name": {
+        "en_US": "PST Received",
+        "fr": "TVP perçue"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_qst_received",
+      "parentXmlid": "ca_group_tax_received",
+      "active": true,
+      "name": {
+        "en_US": "QST Received",
+        "fr": "TVQ perçue"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_hst_received",
+      "parentXmlid": "ca_group_tax_received",
+      "active": true,
+      "name": {
+        "en_US": "HST Received",
+        "fr": "TVH perçue"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_inventory_valuation",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Inventory Valuation",
+        "fr": "Stock"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 1120"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_inventory_variation",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Inventory Variation",
+        "fr": "Variation des stocks"
+      },
+      "accountType": "asset_current",
+      "description": null,
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_work_in_progress",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Work in Progress",
+        "fr": "Travaux en cours"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 1180"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_prepaid_expenses",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "fr": "Prépaiements"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 1480"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accounts_receivable",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Accounts Receivable",
+        "fr": "Comptes clients"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1060"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accounts_receivable_pos",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Accounts Receivable (PoS)",
+        "fr": "Comptes clients (PDV)"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1060"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_tax_receivable",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Tax Receivable",
+        "fr": "Taxes à recevoir"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_gst_receivable",
+      "parentXmlid": "ca_group_tax_receivable",
+      "active": true,
+      "name": {
+        "en_US": "GST Receivable",
+        "fr": "TPS à recevoir"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_pst_receivable",
+      "parentXmlid": "ca_group_tax_receivable",
+      "active": true,
+      "name": {
+        "en_US": "PST Receivable",
+        "fr": "TVP à recevoir"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_qst_receivable",
+      "parentXmlid": "ca_group_tax_receivable",
+      "active": true,
+      "name": {
+        "en_US": "QST Receivable",
+        "fr": "TVQ à recevoir"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_hst_receivable",
+      "parentXmlid": "ca_group_tax_receivable",
+      "active": true,
+      "name": {
+        "en_US": "HST Receivable",
+        "fr": "TVH à recevoir"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_noncurrent_assets",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Non-current Assets",
+        "fr": "Actifs à long terme"
+      },
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "GIFI Code: 1600"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_prepayments",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Prepayments",
+        "fr": "Prépaiements"
+      },
+      "accountType": "asset_prepayments",
+      "description": {
+        "en_US": "GIFI Code: 1480 - Advance Payments made to vendors",
+        "fr": "GIFI Code: 1480 - Avances versées aux fournisseurs"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_property_plant_and_equipment",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Property Plant & Equipment",
+        "fr": "Immobilisations corporelles"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1600"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_land",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Land",
+        "fr": "Terrain"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1710 - Purchases of land without buildings",
+        "fr": "GIFI Code: 1710 - Achat de terrains sans bâtiments"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_leasehold_improvements",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Leasehold Improvements",
+        "fr": "Améliorations locatives"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1730 - Purchases of installations related to buildings, like solar panels or HVAC",
+        "fr": "GIFI Code: 1730 - Achats d'installations liées aux bâtiments, comme des panneaux solaires ou du chauffage"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_120_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_leasehold_improvements",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_leasehold_improvements"
+    },
+    {
+      "xmlid": "l10n_ca_buildings",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Buildings",
+        "fr": "Bâtiments"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1680 - Construction of buildings and costs associated to buildings",
+        "fr": "GIFI Code: 1680 - Construction de bâtiments et coûts associés aux bâtiments"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_300_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_buildings",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_buildings"
+    },
+    {
+      "xmlid": "l10n_ca_furniture_and_fixtures",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Furniture & Fixtures",
+        "fr": "Mobilier de bureau & Matériel"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1787 - Capitalized furniture and equipment with long-term use, recorded as assets and depreciated over time",
+        "fr": "GIFI Code: 1787 - Mobilier et équipement immobilisés à usage durable, comptabilisés à l'actif et amortis dans le temps"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_84_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_furniture_and_fixtures",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_furniture_and_fixtures"
+    },
+    {
+      "xmlid": "l10n_ca_machines_and_tools",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Machines & Tools",
+        "fr": "Équipement & Outils"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1700 - Equipment, machines and tools directly related to your business",
+        "fr": "GIFI Code: 1700 - Équipement, machines et outils directement liés à votre activité"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_84_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_machines_and_tools",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_machines_and_tools"
+    },
+    {
+      "xmlid": "l10n_ca_computer_equipment",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Computer Equipment",
+        "fr": "Matériel informatique"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1770 - Capitalized computer hardware with long-term use, recorded as assets and depreciated over time",
+        "fr": "GIFI Code: 1770 - Matériel informatique immobilisé à usage durable, comptabilisé à l'actif et amorti dans le temps"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_36_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_computer_equipment",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_computer_equipment"
+    },
+    {
+      "xmlid": "l10n_ca_vehicles",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Vehicles",
+        "fr": "Véhicules"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1740 - Capitalized vehicles with long-term use, recorded as assets and depreciated over time",
+        "fr": "GIFI Code: 1740 - Véhicules immobilisés à usage durable, comptabilisés à l'actif et amortis dans le temps"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_60_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_vehicles",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_vehicles"
+    },
+    {
+      "xmlid": "l10n_ca_misc_fixed_assets",
+      "parentXmlid": "ca_group_property_plant_and_equipment",
+      "active": true,
+      "name": {
+        "en_US": "Misc Fixed Assets",
+        "fr": "Immobilisations diverses"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1799 - Miscellaneous fixed assets / grouping account",
+        "fr": "GIFI Code: 1799 - Autres immobilisations / compte de regroupement"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": "asset_84_months_linear",
+      "assetDepreciationAccountXmlid": "l10n_ca_accumulated_amortization_misc_fixed_assets",
+      "assetExpenseAccountXmlid": "l10n_ca_depreciation_expense_misc_fixed_assets"
+    },
+    {
+      "xmlid": "ca_group_accumulated_amortization",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Accumulated Amortization",
+        "fr": "Amortissement cumulé"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_leasehold_improvements",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Leasehold Improvements",
+        "fr": "Amortissement cumulé - Améliorations locatives"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763 - Cumulative amortization recorded for leasehold or property improvements",
+        "fr": "GIFI Code: 1763 - Amortissement cumulé des améliorations locatives ou immobilières"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_buildings",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Buildings",
+        "fr": "Amortissement cumulé - Bâtiments"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763 - Cumulative amortization recorded for building assets",
+        "fr": "GIFI Code: 1763 - Amortissement cumulé des bâtiments"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_furniture_and_fixtures",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Furniture & Fixtures",
+        "fr": "Amortissement cumulé - Mobilier de bureau & Matériel"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763 - Cumulative amortization recorded for furniture and fixture assets",
+        "fr": "GIFI Code: 1763 - Amortissement cumulé du mobilier et des agencements"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_machines_and_tools",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Machines & Tools",
+        "fr": "Amortissement cumulé - Équipement & Outils"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763 - Cumulative amortization recorded for machines and tool assets",
+        "fr": "GIFI Code: 1763 - Amortissement cumulé des machines et outils"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_computer_equipment",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Computer Equipment",
+        "fr": "Amortissement cumulé - Matériel informatique"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763 - Cumulative amortization recorded for computer equipment assets",
+        "fr": "GIFI Code: 1763 - Amortissement cumulé du matériel informatique"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_vehicles",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Vehicles",
+        "fr": "Amortissement cumulé - Véhicules"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763 - Cumulative amortization recorded for vehicle assets",
+        "fr": "GIFI Code: 1763 - Amortissement cumulé des véhicules"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accumulated_amortization_misc_fixed_assets",
+      "parentXmlid": "ca_group_accumulated_amortization",
+      "active": true,
+      "name": {
+        "en_US": "Accumulated Amortization - Misc Fixed Assets",
+        "fr": "Amortissement cumulé - Immobilisations diverses"
+      },
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "GIFI Code: 1763"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accounts_payable",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Accounts Payable",
+        "fr": "Comptes fournisseurs"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2620"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_credit_card_payable",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Credit Card Payable",
+        "fr": "Carte de crédit à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2700"
+      },
+      "reconcile": true,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_tax_payable",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Tax Payable",
+        "fr": "Taxes à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_gst_payable",
+      "parentXmlid": "ca_group_tax_payable",
+      "active": true,
+      "name": {
+        "en_US": "GST Payable",
+        "fr": "TPS à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_pst_payable",
+      "parentXmlid": "ca_group_tax_payable",
+      "active": true,
+      "name": {
+        "en_US": "PST Payable",
+        "fr": "TVP à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_qst_payable",
+      "parentXmlid": "ca_group_tax_payable",
+      "active": true,
+      "name": {
+        "en_US": "QST Payable",
+        "fr": "TVQ à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_hst_payable",
+      "parentXmlid": "ca_group_tax_payable",
+      "active": true,
+      "name": {
+        "en_US": "HST Payable",
+        "fr": "TVH à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_gsthst_payable",
+      "parentXmlid": "ca_group_tax_payable",
+      "active": true,
+      "name": {
+        "en_US": "GST/HST Payable",
+        "fr": "TPS/TVH à payer"
+      },
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_gsthst_receivable",
+      "parentXmlid": "ca_group_tax_receivable",
+      "active": true,
+      "name": {
+        "en_US": "GST/HST Receivable",
+        "fr": "TPS/TVH à recevoir"
+      },
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "GIFI Code: 1660"
+      },
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_accrued_liabilities",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Accrued Liabilities",
+        "fr": "Frais courus"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accrued_payroll",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "Accrued Payroll",
+        "fr": "Salaires courus"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_salary_payable",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "Salary Payable",
+        "fr": "Salaires à payer"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_vacation_pay_payable",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "Vacation Pay Payable",
+        "fr": "Vacances à payer"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_bonuses_payable",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "Bonuses Payable",
+        "fr": "Bonus à payer"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_das_federal_payable",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "DAS Federal Payable",
+        "fr": "DAS fédérales à payer"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_das_provincial_payable",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "DAS Provincial Payable",
+        "fr": "DAS provinciales à payer"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cnesst_payable",
+      "parentXmlid": "ca_group_accrued_liabilities",
+      "active": true,
+      "name": {
+        "en_US": "CNESST Payable",
+        "fr": "CNESST à payer"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_customer_deposits",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Customer Deposits",
+        "fr": "Acomptes"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2960 - Downpayments for customers",
+        "fr": "GIFI Code: 2960 - Acomptes reçus des clients"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_tax_paid",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Tax Paid",
+        "fr": "Taxes payées"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_gst_paid",
+      "parentXmlid": "ca_group_tax_paid",
+      "active": true,
+      "name": {
+        "en_US": "GST Paid",
+        "fr": "TPS payée"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_pst_paid",
+      "parentXmlid": "ca_group_tax_paid",
+      "active": true,
+      "name": {
+        "en_US": "PST Paid",
+        "fr": "TVP payée"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_qst_paid",
+      "parentXmlid": "ca_group_tax_paid",
+      "active": true,
+      "name": {
+        "en_US": "QST Paid",
+        "fr": "TVQ payée"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_hst_paid",
+      "parentXmlid": "ca_group_tax_paid",
+      "active": true,
+      "name": {
+        "en_US": "HST Paid",
+        "fr": "TVH payée"
+      },
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "GIFI Code: 2680"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_deferred_revenue",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Deferred Revenue",
+        "fr": "Revenus reportés"
+      },
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "GIFI Code: 2960 - Deferred or unearned revenue liability",
+        "fr": "GIFI Code: 2960 - Produits reportés ou non gagnés"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_noncurrent_liabilities",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Non-current Liabilities",
+        "fr": "Passif à long terme"
+      },
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "GIFI Code: 3340"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_common_shares",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Common Shares",
+        "fr": "Actions ordinaires"
+      },
+      "accountType": "equity",
+      "description": {
+        "en_US": "GIFI Code: 3500 - Issued share capital",
+        "fr": "GIFI Code: 3500 - Capital-actions émis"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_retained_earnings",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Retained Earnings",
+        "fr": "Bénéfices non répartis"
+      },
+      "accountType": "equity",
+      "description": {
+        "en_US": "GIFI Code: 3660 - Accumulated undistributed earnings/losses",
+        "fr": "GIFI Code: 3660 - Bénéfices/pertes non répartis cumulés"
+      },
+      "reconcile": false,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_dividends",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Dividends",
+        "fr": "Dividendes"
+      },
+      "accountType": "equity",
+      "description": {
+        "en_US": "GIFI Code: 3700 - Dividend or distribution equity account",
+        "fr": "GIFI Code: 3700 - Compte de dividendes ou de distributions"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_sales_revenue",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Sales Revenue",
+        "fr": "Ventes"
+      },
+      "accountType": "income",
+      "description": {
+        "en_US": "GIFI Code: 8000"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_discounts_given",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Discounts Given",
+        "fr": "Escompte sur ventes"
+      },
+      "accountType": "income",
+      "description": {
+        "en_US": "GIFI Code: 8085"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cash_difference_gain",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Cash Difference Gain",
+        "fr": "Gain sur écart de caisse"
+      },
+      "accountType": "income_other",
+      "description": {
+        "en_US": "GIFI Code: 8230"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cash_discount_gain",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "fr": "Gain sur escompte"
+      },
+      "accountType": "income_other",
+      "description": {
+        "en_US": "GIFI Code: 8230"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_foreign_exchange_gain",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Foreign Exchange Gain",
+        "fr": "Gain sur taux de change"
+      },
+      "accountType": "income_other",
+      "description": {
+        "en_US": "GIFI Code: 8231"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_other_income",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Other Income",
+        "fr": "Revenus divers"
+      },
+      "accountType": "income_other",
+      "description": {
+        "en_US": "GIFI Code: 8230"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cost_of_goods_sold",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Cost of Goods Sold",
+        "fr": "Coût des marchandises vendues"
+      },
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "GIFI Code: 8320"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_shipping_and_handling",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Shipping & Handling",
+        "fr": "Frais de transport"
+      },
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "GIFI Code: 8450 - Inbound freight and shipping cost",
+        "fr": "GIFI Code: 8450 - Frais de transport et d'expédition entrants"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_raw_materials",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Raw Materials",
+        "fr": "Matières premières"
+      },
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "GIFI Code: 8320 - All goods purchased as raw materials used by your activity",
+        "fr": "GIFI Code: 8320 - Tous les biens achetés comme matières premières pour votre activité"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_purchase_price_variance",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Purchase Price Variance",
+        "fr": "Écart sur prix d’achat"
+      },
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "GIFI Code: 8450 - Purchase price variance between standard and actual cost",
+        "fr": "GIFI Code: 8450 - Écart entre le coût standard et le coût réel d'achat"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_purchase_expenses",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Purchase Expenses",
+        "fr": "Achats"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8450 - Costs directly related to purchasing goods (freight-in, duties, handling) not included in inventory valuation",
+        "fr": "GIFI Code: 8450 - Coûts directement liés à l'achat de marchandises (transport, droits, manutention) non inclus dans l'évaluation des stocks"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_payroll_expense",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Payroll Expense",
+        "fr": "Frais service de paie"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9060"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_salaries_and_wages",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Salaries & Wages",
+        "fr": "Salaires"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9060 - Compensation paid to employees and workers employed by the company",
+        "fr": "GIFI Code: 9060 - Rémunération versée aux employés et travailleurs de l'entreprise"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_commissions",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Commissions",
+        "fr": "Commissions sur ventes"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9060 - Employees commissions and bonuses",
+        "fr": "GIFI Code: 9060 - Commissions et primes des employés"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_payroll_tax",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Payroll Tax",
+        "fr": "Taxe sur la masse salariale"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9065 - Employer's portion of payroll-related taxes (eg. Social Security, Medicare, FUTA/SUTA)",
+        "fr": "GIFI Code: 9065 - Part employeur des charges sociales (p. ex. RRQ, AE, RQAP)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_social_security",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Social Security",
+        "fr": "Cotisations sociales"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9065 - All fees related to social security contributions",
+        "fr": "GIFI Code: 9065 - Tous les frais liés aux cotisations de sécurité sociale"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_pension",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Pension",
+        "fr": "Régimes de retraite"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9070 - Retirement plans costs",
+        "fr": "GIFI Code: 9070 - Coûts des régimes de retraite"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_healthcare_benefits",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Healthcare Benefits",
+        "fr": "Avantages médicaux"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9070 - Employees medical, dental, and vision benefits",
+        "fr": "GIFI Code: 9070 - Avantages médicaux, dentaires et visuels des employés"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_other_employees_benefits",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Other Employees Benefits",
+        "fr": "Autres avantages sociaux"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9070 - Company's personnel costs excluding compensations, contributions and vouchers",
+        "fr": "GIFI Code: 9070 - Coûts du personnel excluant la rémunération, les cotisations et les bons"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_workers_compensation_insurance",
+      "parentXmlid": "ca_group_payroll_expense",
+      "active": true,
+      "name": {
+        "en_US": "Workers Compensation Insurance",
+        "fr": "CNESST"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9070 - Insurance premiums that cover medical costs and wage replacement for employees injured on the job",
+        "fr": "GIFI Code: 9070 - Primes d'assurance couvrant les frais médicaux et le remplacement du salaire pour les employés blessés au travail"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_professional_fees",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Professional Fees",
+        "fr": "Frais professionnels"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Fees paid to external professionals (accountants, lawyers, consultants)",
+        "fr": "GIFI Code: 8860 - Honoraires versés à des professionnels externes (comptables, avocats, consultants)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_accounting_fees",
+      "parentXmlid": "ca_group_professional_fees",
+      "active": true,
+      "name": {
+        "en_US": "Accounting Fees",
+        "fr": "Frais comptables"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Bills from your bookkeeper or accounting firm",
+        "fr": "GIFI Code: 8860 - Factures de votre comptable ou cabinet comptable"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_legal_fees",
+      "parentXmlid": "ca_group_professional_fees",
+      "active": true,
+      "name": {
+        "en_US": "Legal Fees",
+        "fr": "Frais judiciaires"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Bills from lawyers, fees paid to the justice system",
+        "fr": "GIFI Code: 8860 - Factures d'avocats, frais versés au système judiciaire"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_administration_fees",
+      "parentXmlid": "ca_group_professional_fees",
+      "active": true,
+      "name": {
+        "en_US": "Administration Fees",
+        "fr": "Frais administratifs"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Services incurred for the administration of your business (excluding supplies)",
+        "fr": "GIFI Code: 8860 - Services engagés pour l'administration de votre entreprise (hors fournitures)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_general_subcontracting",
+      "parentXmlid": "ca_group_professional_fees",
+      "active": true,
+      "name": {
+        "en_US": "General Subcontracting",
+        "fr": "Sous-traitance générale"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Compensation to external workers and consultants for services",
+        "fr": "GIFI Code: 8860 - Rémunération de travailleurs externes et de consultants pour leurs services"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_training_and_documentation",
+      "parentXmlid": "ca_group_professional_fees",
+      "active": true,
+      "name": {
+        "en_US": "Training and Documentation",
+        "fr": "Formation et documentation"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Education and training fees not including food and drinks",
+        "fr": "GIFI Code: 8860 - Frais de formation et de documentation, hors repas et boissons"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_audit_fees",
+      "parentXmlid": "ca_group_professional_fees",
+      "active": true,
+      "name": {
+        "en_US": "Audit Fees",
+        "fr": "Honoraires d'audit"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8860 - Fees paid for financial statement audits or assurance services",
+        "fr": "GIFI Code: 8860 - Honoraires versés pour l'audit des états financiers ou les services d'assurance"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_occupancy_costs",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Occupancy Costs",
+        "fr": "Frais d'occupation"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8910 - Expenses related to operating premises (rent, utilities, property-related costs)",
+        "fr": "GIFI Code: 8910 - Dépenses liées à l'exploitation des locaux (loyer, services publics, frais immobiliers)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_utilities",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Utilities",
+        "fr": "Eau, Électricité, Chauffage"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9220 - Utility bills for water, gas, electricity, heating, etc",
+        "fr": "GIFI Code: 9220 - Factures de services publics pour l'eau, le gaz, l'électricité, le chauffage, etc"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_disposal_fees",
+      "parentXmlid": "ca_group_utilities",
+      "active": true,
+      "name": {
+        "en_US": "Disposal Fees",
+        "fr": "Frais de mise au rebut"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9220 - Garbage and disposal fees expense",
+        "fr": "GIFI Code: 9220 - Frais d'enlèvement et d'élimination des déchets"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_telephone_and_internet",
+      "parentXmlid": "ca_group_utilities",
+      "active": true,
+      "name": {
+        "en_US": "Telephone & Internet",
+        "fr": "Téléphone & Internet"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9220 - Telecommunication services including phone, internet, and data connectivity",
+        "fr": "GIFI Code: 9220 - Services de télécommunications incluant le téléphone, Internet et la connectivité"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_office_expenses",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Office Expenses",
+        "fr": "Frais de bureau"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - General administrative and office operating costs (supplies, small equipment, admin costs)",
+        "fr": "GIFI Code: 8811 - Frais généraux d'administration et de bureau (fournitures, petit matériel, frais administratifs)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_office_rent",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Office Rent",
+        "fr": "Loyer"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8910 - Rent or lease of buildings",
+        "fr": "GIFI Code: 8910 - Loyer ou location de bâtiments"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_office_supplies",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Office Supplies",
+        "fr": "Fourniture de bureau"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Various supplies bought for your workplace or office, like pencils, paper, consumables, etc",
+        "fr": "GIFI Code: 8811 - Fournitures diverses achetées pour le bureau, comme des crayons, du papier, des consommables, etc"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_computers",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Computers",
+        "fr": "Fourniture informatique"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Small or low-value computer purchases expensed immediately when incurred",
+        "fr": "GIFI Code: 8811 - Achats informatiques de faible valeur passés en charges immédiatement"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_software",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Software",
+        "fr": "Logiciel"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Licenses or computer services (like repairs or upgrades)",
+        "fr": "GIFI Code: 8811 - Licences ou services informatiques (réparations ou mises à jour)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_office_maintenance",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Office Maintenance",
+        "fr": "Entretien de bureau"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Services related to the maintenance of your worplace, like repair or janitorial",
+        "fr": "GIFI Code: 8811 - Services liés à l'entretien de vos locaux, comme la réparation ou le nettoyage"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_office_services",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Office Services",
+        "fr": "Services de bureau"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Third-party administrative or support services (cleaning, IT support, admin outsourcing)",
+        "fr": "GIFI Code: 8811 - Services administratifs ou de soutien de tiers (nettoyage, soutien informatique, impartition administrative)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_postage_and_delivery",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Postage and Delivery",
+        "fr": "Courrier & frais postaux"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Costs for shipping products or materials to customers or receiving inventory",
+        "fr": "GIFI Code: 8811 - Frais d'expédition de produits ou de matériaux aux clients ou de réception de stocks"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_printing_and_reproduction",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Printing and Reproduction",
+        "fr": "Impression et reproduction"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Production of printed or digital materials, such as photocopies, brochures, flyers, manuals",
+        "fr": "GIFI Code: 8811 - Production de documents imprimés ou numériques, tels que photocopies, brochures, dépliants, manuels"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_equipment_and_furniture",
+      "parentXmlid": "ca_group_office_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Equipment and Furniture",
+        "fr": "Équipement et mobilier"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8811 - Small or low-value furniture and equipment expensed immediately when purchased",
+        "fr": "GIFI Code: 8811 - Mobilier et équipement de faible valeur passés en charges immédiatement"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_insurance_expenses",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Insurance Expenses",
+        "fr": "Assurance"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8690 - Premiums paid for business insurance coverage (liability, property, etc.)",
+        "fr": "GIFI Code: 8690 - Primes d'assurance commerciale (responsabilité, biens, etc.)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_disability_insurance",
+      "parentXmlid": "ca_group_insurance_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Disability Insurance",
+        "fr": "Assurance invalidité"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8690 - Premiums for short-term or long-term disability coverage provided to employees",
+        "fr": "GIFI Code: 8690 - Primes d'assurance invalidité à court ou long terme pour les employés"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_professional_insurance",
+      "parentXmlid": "ca_group_insurance_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Professional Insurance",
+        "fr": "Assurance professionnelle"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8690 - All fees related to insurance taken in the context of your business",
+        "fr": "GIFI Code: 8690 - Tous les frais d'assurance souscrits dans le cadre de votre entreprise"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_professional_liability_insurance",
+      "parentXmlid": "ca_group_insurance_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "fr": "Assurance responsabilité professionnelle"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8690 - Insurance for damage caused to third parties",
+        "fr": "GIFI Code: 8690 - Assurance pour les dommages causés à des tiers"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_unemployment_insurance",
+      "parentXmlid": "ca_group_insurance_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Unemployment Insurance",
+        "fr": "Assurance-emploi"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8690 - Employer contributions to state (SUI) or federal unemployment insurance programs",
+        "fr": "GIFI Code: 8690 - Cotisations de l'employeur aux programmes d'assurance-emploi provinciaux ou fédéraux"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_advertising_and_marketing",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Advertising & Marketing",
+        "fr": "Publicité & promotions"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8521 - Costs related to promoting the business, such as ads, campaigns, etc",
+        "fr": "GIFI Code: 8521 - Coûts liés à la promotion de l'entreprise, comme la publicité, les campagnes, etc"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_meals_and_entertainment",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Meals & Entertainment",
+        "fr": "Frais de repas et de représentation"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8523 - Expenses incurred when eating or drinking at bars or restaurants",
+        "fr": "GIFI Code: 8523 - Dépenses engagées pour manger ou boire dans des bars ou restaurants"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_food_catering_and_delivery",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Food: Catering & Delivery",
+        "fr": "Nourriture : Traiteur et livraison"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8523 - Food or drinks incurred outside of bars or restaurants, like receptions, canteen and food delivery, etc",
+        "fr": "GIFI Code: 8523 - Repas ou boissons hors bars ou restaurants, comme les réceptions, la cantine et la livraison, etc"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_travel_expenses",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Travel Expenses",
+        "fr": "Frais de déplacement"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9200"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_airfare",
+      "parentXmlid": "ca_group_travel_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Airfare",
+        "fr": "Transport aérien"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9200 - Flights or expenses related to air travel by plane",
+        "fr": "GIFI Code: 9200 - Vols ou dépenses liées aux voyages en avion"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_hotels",
+      "parentXmlid": "ca_group_travel_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Hotels",
+        "fr": "Hébergement"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9200 - Hotel or accommodation expenses incurred during business trips",
+        "fr": "GIFI Code: 9200 - Frais d'hôtel ou d'hébergement engagés lors de voyages d'affaires"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_ground_transportation",
+      "parentXmlid": "ca_group_travel_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Ground Transportation",
+        "fr": "Transport terrestre"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9200 - Mileage, taxi and parking",
+        "fr": "GIFI Code: 9200 - Kilométrage, taxi et stationnement"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_public_transportation",
+      "parentXmlid": "ca_group_travel_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Public Transportation",
+        "fr": "Transports en commun"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9200 - Travel expenses done using public transit (metro, bus, tramways, ...)",
+        "fr": "GIFI Code: 9200 - Frais de déplacement en transport en commun (métro, bus, tramway, ...)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_vehicle_expenses",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Vehicle Expenses",
+        "fr": "Matériel roulant"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9281 - Costs of operating business vehicles (fuel, maintenance, insurance, leases)",
+        "fr": "GIFI Code: 9281 - Coûts d'exploitation des véhicules d'entreprise (carburant, entretien, assurance, location)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_vehicles_expenses",
+      "parentXmlid": "ca_group_vehicle_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Vehicles",
+        "fr": "Véhicules"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9281 - Small vehicle-related purchases or costs expensed immediately when incurred",
+        "fr": "GIFI Code: 9281 - Achats ou frais mineurs liés aux véhicules passés en charges immédiatement"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_vehicle_rent",
+      "parentXmlid": "ca_group_vehicle_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Vehicle Rent",
+        "fr": "Location matériel roulant"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9281 - Rental of cars or trucks, including shared services, but excluding leasing",
+        "fr": "GIFI Code: 9281 - Location de voitures ou de camions, y compris les services partagés, mais excluant le crédit-bail"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_fuel",
+      "parentXmlid": "ca_group_vehicle_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Fuel",
+        "fr": "Essence"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9281 - All fuel and gas expenses for a car/auto",
+        "fr": "GIFI Code: 9281 - Toutes les dépenses de carburant et d'essence pour un véhicule"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_auto_insurance",
+      "parentXmlid": "ca_group_vehicle_expenses",
+      "active": true,
+      "name": {
+        "en_US": "Auto Insurance",
+        "fr": "Assurance automobile"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9281 - Premiums paid for insurance coverage on company-owned or leased vehicles",
+        "fr": "GIFI Code: 9281 - Primes d'assurance pour les véhicules détenus ou loués par l'entreprise"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_bank_services",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Bank Services",
+        "fr": "Services bancaires"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8871 - Fees charged by financial institutions (transaction fees, account fees, processing fees)",
+        "fr": "GIFI Code: 8871 - Frais facturés par les institutions financières (frais de transaction, frais de compte, frais de traitement)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_bank_fees",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Bank Fees",
+        "fr": "Frais bancaires"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8871 - Charges and interests from the bank",
+        "fr": "GIFI Code: 8871 - Frais et intérêts bancaires"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_interest_expense",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Interest Expense",
+        "fr": "Intérêts bancaires"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8710 - Cost of borrowing funds (loan interest, credit interest)",
+        "fr": "GIFI Code: 8710 - Coût d'emprunt de fonds (intérêts sur prêt, intérêts sur crédit)"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "ca_group_depreciation_expense",
+      "parentXmlid": null,
+      "active": false,
+      "name": {
+        "en_US": "Depreciation Expense",
+        "fr": "Charge d’amortissement"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_leasehold_improvements",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Leasehold Improvements",
+        "fr": "Amortissement - Améliorations locatives"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Periodic depreciation expense for leasehold improvements",
+        "fr": "GIFI Code: 8670 - Charge d'amortissement périodique des améliorations locatives"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_buildings",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Buildings",
+        "fr": "Amortissement - Bâtiments"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Periodic depreciation expense for building assets",
+        "fr": "GIFI Code: 8670 - Charge d'amortissement périodique des bâtiments"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_furniture_and_fixtures",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Furniture & Fixtures",
+        "fr": "Amortissement - Mobilier de bureau & Matériel"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Periodic depreciation expense for furniture and fixture assets",
+        "fr": "GIFI Code: 8670 - Charge d'amortissement périodique du mobilier et des agencements"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_machines_and_tools",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Machines & Tools",
+        "fr": "Amortissement - Équipement & Outils"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Periodic depreciation expense for machines and tool assets",
+        "fr": "GIFI Code: 8670 - Charge d'amortissement périodique des machines et outils"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_computer_equipment",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Computer Equipment",
+        "fr": "Amortissement - Matériel informatique"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Periodic depreciation expense for capitalized computer equipment assets",
+        "fr": "GIFI Code: 8670 - Charge d'amortissement périodique du matériel informatique immobilisé"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_vehicles",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Vehicles",
+        "fr": "Amortissement - Véhicules"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Periodic depreciation expense for vehicle assets",
+        "fr": "GIFI Code: 8670 - Charge d'amortissement périodique des véhicules"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_depreciation_expense_misc_fixed_assets",
+      "parentXmlid": "ca_group_depreciation_expense",
+      "active": true,
+      "name": {
+        "en_US": "Depreciation Expense - Misc Fixed Assets",
+        "fr": "Amortissement - Immobilisations diverses"
+      },
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "GIFI Code: 8670 - Depreciation of assets not classified under standard asset categories",
+        "fr": "GIFI Code: 8670 - Amortissement d'actifs non classés dans les catégories standard"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_licenses_and_permits",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Licenses and Permits",
+        "fr": "Frais de licences et permis"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 8760 - Business licenses and permits that your company must pay to operate",
+        "fr": "GIFI Code: 8760 - Permis et licences d'exploitation que votre entreprise doit payer pour exercer ses activités"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_bad_debts",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Bad Debts",
+        "fr": "Créances irrécouvrables"
+      },
+      "accountType": "expense",
+      "description": null,
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_miscellaneous_expenses",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Miscellaneous Expenses",
+        "fr": "Frais divers"
+      },
+      "accountType": "expense",
+      "description": {
+        "en_US": "GIFI Code: 9270 - All other uncategorized expenses",
+        "fr": "GIFI Code: 9270 - Toutes les autres dépenses non classées"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cash_discount_loss",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Cash Discount Loss",
+        "fr": "Perte sur escompte"
+      },
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "GIFI Code: 8231"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_cash_difference_loss",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "fr": "Perte sur écart de caisse"
+      },
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "GIFI Code: 8210"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_foreign_exchange_loss",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Foreign Exchange Loss",
+        "fr": "Perte sur taux de change"
+      },
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "GIFI Code: 8231"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_loan_interest_expense",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Loan Interest Expense",
+        "fr": "Intérêts sur prêts"
+      },
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "GIFI Code: 8710 - Interest paid on loans or lines of credit",
+        "fr": "GIFI Code: 8710 - Intérêts payés sur les prêts ou les marges de crédit"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_import_fees",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Import Fees",
+        "fr": "Frais d'import"
+      },
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "GIFI Code: 8760 - Customs fees incurred while importing goods",
+        "fr": "GIFI Code: 8760 - Frais de douane engagés lors de l'importation de marchandises"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    },
+    {
+      "xmlid": "l10n_ca_undistributed_profits_losses",
+      "parentXmlid": null,
+      "active": true,
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "fr": "Résultats non répartis"
+      },
+      "accountType": "equity_unaffected",
+      "description": {
+        "en_US": "GIFI Code: 3660 - Current year result",
+        "fr": "GIFI Code: 3660 - Résultat de l'exercice en cours"
+      },
+      "reconcile": false,
+      "nonTrade": false,
+      "depreciationModelXmlid": null,
+      "assetDepreciationAccountXmlid": null,
+      "assetExpenseAccountXmlid": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_fix",
+      "name": {
+        "en_US": "Taxes"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_gst",
+      "name": {
+        "en_US": "GST",
+        "fr": "TPS"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_pst_6",
+      "name": {
+        "en_US": "PST 6%",
+        "fr": "TVP 6%"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_pst_7",
+      "name": {
+        "en_US": "PST 7%",
+        "fr": "TVP 7%"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_qst",
+      "name": {
+        "en_US": "QST",
+        "fr": "TVQ"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_hst_13",
+      "name": {
+        "en_US": "HST 13%",
+        "fr": "TVH 13%"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_hst_14",
+      "name": {
+        "en_US": "HST 14%",
+        "fr": "TVH 14%"
+      },
+      "countryCode": "CA"
+    },
+    {
+      "xmlid": "tax_group_hst_15",
+      "name": {
+        "en_US": "HST 15%",
+        "fr": "TVH 15%"
+      },
+      "countryCode": "CA"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "fiscal_position_template_ab",
+      "name": {
+        "en_US": "Alberta (AB)",
+        "fr": "Alberta (AB)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_ab"],
+      "sequence": 10,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_bc",
+      "name": {
+        "en_US": "British Columbia (BC)",
+        "fr": "Colombie-Britannique (BC)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_bc"],
+      "sequence": 20,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_mb",
+      "name": {
+        "en_US": "Manitoba (MB)",
+        "fr": "Manitoba (MB)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_mb"],
+      "sequence": 30,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_nb",
+      "name": {
+        "en_US": "New Brunswick (NB)",
+        "fr": "Nouveau Brunswick (NB)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_nb"],
+      "sequence": 40,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_nl",
+      "name": {
+        "en_US": "Newfoundland and Labrador (NL)",
+        "fr": "Terre-Neuve et Labrador (NL)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_nl"],
+      "sequence": 50,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_ns",
+      "name": {
+        "en_US": "Nova Scotia (NS)",
+        "fr": "Nouvelle-Écosse (NS)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_ns"],
+      "sequence": 60,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_nt",
+      "name": {
+        "en_US": "Northwest Territories (NT)",
+        "fr": "Territoires du Nord-Ouest (NT)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_nt"],
+      "sequence": 70,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_nu",
+      "name": {
+        "en_US": "Nunavut (NU)",
+        "fr": "Nunavut (NU)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_nu"],
+      "sequence": 80,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_on",
+      "name": {
+        "en_US": "Ontario (ON)",
+        "fr": "Ontario (ON)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_on"],
+      "sequence": 90,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_pe",
+      "name": {
+        "en_US": "Prince Edward Islands (PE)",
+        "fr": "Îles du Prince-Édouard (PE)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_pe"],
+      "sequence": 100,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_qc",
+      "name": {
+        "en_US": "Quebec (QC)",
+        "fr": "Québec (QC)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_qc"],
+      "sequence": 110,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_sk",
+      "name": {
+        "en_US": "Saskatchewan (SK)",
+        "fr": "Saskatchewan (SK)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_sk"],
+      "sequence": 120,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_yt",
+      "name": {
+        "en_US": "Yukon (YT)",
+        "fr": "Yukon (YT)"
+      },
+      "autoApply": true,
+      "countryCode": "CA",
+      "stateXmlids": ["base.state_ca_yt"],
+      "sequence": 130,
+      "accountMappings": []
+    },
+    {
+      "xmlid": "fiscal_position_template_intl",
+      "name": {
+        "en_US": "International (INTL)",
+        "fr": "International (INTL)"
+      },
+      "autoApply": true,
+      "countryCode": null,
+      "stateXmlids": [],
+      "sequence": 140,
+      "accountMappings": []
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "gst_sale_tax_5",
+      "name": {
+        "en_US": "5% GST",
+        "fr": "5% TPS"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "description": {
+        "en_US": "5% GST",
+        "fr": "5% TPS"
+      },
+      "typeTaxUse": "sale",
+      "amount": "5.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_gst",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "fiscal_position_template_nt",
+        "fiscal_position_template_ab",
+        "fiscal_position_template_nu",
+        "fiscal_position_template_yt"
+      ],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gstqst_sale_tax_14975",
+        "hst_sale_tax_13",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_gst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_gst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "gst_sale_tax_0",
+      "name": {
+        "en_US": "0% GST",
+        "fr": "0% TPS"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0% GST",
+        "fr": "0% TPS"
+      },
+      "typeTaxUse": "sale",
+      "amount": "0.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_gst",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_gst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_gst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_sale_tax_6",
+      "name": {
+        "en_US": "6% PST SK",
+        "fr": "6% TVP SK"
+      },
+      "invoiceLabel": {
+        "en_US": "6%"
+      },
+      "description": {
+        "en_US": "6% PST SK",
+        "fr": "6% TVP SK"
+      },
+      "typeTaxUse": "sale",
+      "amount": "6.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_6",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_sk"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["CaSk8Base"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaSk8"],
+          "accountXmlid": "l10n_ca_pst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["CaSk8Base"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaSk3"],
+          "accountXmlid": "l10n_ca_pst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_sale_tax_7_bc",
+      "name": {
+        "en_US": "7% PST BC",
+        "fr": "7% TVP BC"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "description": {
+        "en_US": "7% PST BC",
+        "fr": "7% TVP BC"
+      },
+      "typeTaxUse": "sale",
+      "amount": "7.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_7",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_bc"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaBcB"],
+          "accountXmlid": "l10n_ca_pst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaBcI"],
+          "accountXmlid": "l10n_ca_pst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_sale_tax_7_mb",
+      "name": {
+        "en_US": "7% PST MB",
+        "fr": "7% TVP MB"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "description": {
+        "en_US": "7% PST MB",
+        "fr": "7% TVP MB"
+      },
+      "typeTaxUse": "sale",
+      "amount": "7.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_7",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_mb"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaMb1"],
+          "accountXmlid": "l10n_ca_pst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaMb1"],
+          "accountXmlid": "l10n_ca_pst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "qst_sale_tax_9975",
+      "name": {
+        "en_US": "9.975% QST",
+        "fr": "9.975% TVQ"
+      },
+      "invoiceLabel": {
+        "en_US": "9.975%"
+      },
+      "description": {
+        "en_US": "9.975% QST",
+        "fr": "9.975% TVQ"
+      },
+      "typeTaxUse": "sale",
+      "amount": "9.975",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_qst",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_qc"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaQc203"],
+          "accountXmlid": "l10n_ca_qst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaQc203"],
+          "accountXmlid": "l10n_ca_qst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "hst_sale_tax_13",
+      "name": {
+        "en_US": "13% HST",
+        "fr": "13% TVH"
+      },
+      "invoiceLabel": {
+        "en_US": "13%"
+      },
+      "description": {
+        "en_US": "13% HST",
+        "fr": "13% TVH"
+      },
+      "typeTaxUse": "sale",
+      "amount": "13.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_hst_13",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_on"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_hst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_hst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "hst_sale_tax_14",
+      "name": {
+        "en_US": "14% HST",
+        "fr": "14% TVH"
+      },
+      "invoiceLabel": {
+        "en_US": "14%"
+      },
+      "description": {
+        "en_US": "14% HST",
+        "fr": "14% TVH"
+      },
+      "typeTaxUse": "sale",
+      "amount": "14.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_hst_14",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_ns"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_13",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "hst_sale_tax_15"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_hst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_hst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "hst_sale_tax_15",
+      "name": {
+        "en_US": "15% HST",
+        "fr": "15% TVH"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "description": {
+        "en_US": "15% HST",
+        "fr": "15% TVH"
+      },
+      "typeTaxUse": "sale",
+      "amount": "15.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_hst_15",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "fiscal_position_template_nl",
+        "fiscal_position_template_nb",
+        "fiscal_position_template_pe"
+      ],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "hst_sale_tax_13",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_hst_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca90", "CaBcA", "CaQc101"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca103", "CaQc103"],
+          "accountXmlid": "l10n_ca_hst_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "gstpst_sale_tax_11",
+      "name": {
+        "en_US": "11% GST+PST SK",
+        "fr": "11% TPS+TVP SK"
+      },
+      "invoiceLabel": {
+        "en_US": "11%"
+      },
+      "description": {
+        "en_US": "5% GST + 6% PST SK",
+        "fr": "5% TPS + 6% TVP SK"
+      },
+      "typeTaxUse": "sale",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_sale_tax_5", "pst_sale_tax_6"],
+      "fiscalPositionXmlids": ["fiscal_position_template_sk"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_12_bc",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "hst_sale_tax_13",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstpst_sale_tax_12_bc",
+      "name": {
+        "en_US": "12% GST+PST BC",
+        "fr": "12% TPS+TVP BC"
+      },
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "description": {
+        "en_US": "5% GST + 7% PST BC",
+        "fr": "5% TPS + 7% TVP BC"
+      },
+      "typeTaxUse": "sale",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_sale_tax_5", "pst_sale_tax_7_bc"],
+      "fiscalPositionXmlids": ["fiscal_position_template_bc"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "hst_sale_tax_13",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstpst_sale_tax_12_mb",
+      "name": {
+        "en_US": "12% GST+PST MB",
+        "fr": "12% TPS+TVP MB"
+      },
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "description": {
+        "en_US": "5% GST + 7% PST MB",
+        "fr": "5% TPS + 7% TVP MB"
+      },
+      "typeTaxUse": "sale",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_sale_tax_5", "pst_sale_tax_7_mb"],
+      "fiscalPositionXmlids": ["fiscal_position_template_mb"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "hst_sale_tax_13",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstqst_sale_tax_14975",
+      "name": {
+        "en_US": "14.975% GST+QST",
+        "fr": "14.975% TPS+TVQ"
+      },
+      "invoiceLabel": {
+        "en_US": "14.975%"
+      },
+      "description": {
+        "en_US": "5% GST + 9.975% QST",
+        "fr": "5% TPS + 9.975% TVQ"
+      },
+      "typeTaxUse": "sale",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_sale_tax_5", "qst_sale_tax_9975"],
+      "fiscalPositionXmlids": ["fiscal_position_template_qc"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gst_sale_tax_5",
+        "hst_sale_tax_13",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "int_sale_tax_0",
+      "name": {
+        "en_US": "0% Int",
+        "fr": "0% Int"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0% International",
+        "fr": "0% International"
+      },
+      "typeTaxUse": "sale",
+      "amount": "0.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_intl"],
+      "originalTaxXmlids": [
+        "gstpst_sale_tax_11",
+        "gstpst_sale_tax_12_bc",
+        "gstqst_sale_tax_14975",
+        "gst_sale_tax_5",
+        "hst_sale_tax_13",
+        "gstpst_sale_tax_12_mb",
+        "hst_sale_tax_15",
+        "hst_sale_tax_14"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca91"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca91"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "exempt_sale_tax_0",
+      "name": {
+        "en_US": "0% Exempt",
+        "fr": "0% TPS"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0% Exempt",
+        "fr": "0% TPS"
+      },
+      "typeTaxUse": "sale",
+      "amount": "0.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["Ca91"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["Ca91"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "gst_purchase_tax_5",
+      "name": {
+        "en_US": "5% GST",
+        "fr": "5% TPS"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "description": {
+        "en_US": "5% GST",
+        "fr": "5% TPS"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "5.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_gst",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "fiscal_position_template_nu",
+        "fiscal_position_template_yt",
+        "fiscal_position_template_nt",
+        "fiscal_position_template_ab"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_gst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_gst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "gst_purchase_tax_0",
+      "name": {
+        "en_US": "0% GST",
+        "fr": "0% TPS"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0% GST",
+        "fr": "0% TPS"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "0.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_gst",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_gst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_gst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_purchase_tax_6",
+      "name": {
+        "en_US": "6% PST SK",
+        "fr": "6% TVP SK"
+      },
+      "invoiceLabel": {
+        "en_US": "6%"
+      },
+      "description": {
+        "en_US": "6% PST SK",
+        "fr": "6% TVP SK"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "6.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_6",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_sk"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "l10n_ca_pst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "l10n_ca_pst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_purchase_tax_6_G_resale",
+      "name": {
+        "en_US": "6% PST SK R",
+        "fr": "6% TVP SK B R"
+      },
+      "invoiceLabel": {
+        "en_US": "6%"
+      },
+      "description": {
+        "en_US": "6% PST SK Goods for resale",
+        "fr": "6% TVP SK Biens destinés à la revente"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "6.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_6",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_sk"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaSk2"],
+          "accountXmlid": "l10n_ca_pst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaSk2"],
+          "accountXmlid": "l10n_ca_pst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_purchase_tax_7_bc",
+      "name": {
+        "en_US": "7% PST BC",
+        "fr": "7% TVP BC"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "description": {
+        "en_US": "7% PST BC",
+        "fr": "7% TVP BC"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "7.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_7",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_bc"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaBcF"],
+          "accountXmlid": "l10n_ca_pst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaBcF"],
+          "accountXmlid": "l10n_ca_pst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "pst_purchase_tax_7_mb",
+      "name": {
+        "en_US": "7% PST MB",
+        "fr": "7% TVP MB"
+      },
+      "invoiceLabel": {
+        "en_US": "7%"
+      },
+      "description": {
+        "en_US": "7% PST MB",
+        "fr": "7% TVP MB"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "7.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_pst_7",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_mb"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "l10n_ca_pst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "l10n_ca_pst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "qst_purchase_tax_9975",
+      "name": {
+        "en_US": "9.975% QST",
+        "fr": "9.975% TVQ"
+      },
+      "invoiceLabel": {
+        "en_US": "9.975%"
+      },
+      "description": {
+        "en_US": "9.975% QST",
+        "fr": "9.975% TVQ"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "9.975",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_qst",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_qc"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["CaQc206"],
+          "accountXmlid": "l10n_ca_qst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["CaQc206"],
+          "accountXmlid": "l10n_ca_qst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "hst_purchase_tax_13",
+      "name": {
+        "en_US": "13% HST",
+        "fr": "13% TVH"
+      },
+      "invoiceLabel": {
+        "en_US": "13%"
+      },
+      "description": {
+        "en_US": "13% HST",
+        "fr": "13% TVH"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "13.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_hst_13",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_on"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_hst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_hst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "hst_purchase_tax_14",
+      "name": {
+        "en_US": "14% HST",
+        "fr": "14% TVH"
+      },
+      "invoiceLabel": {
+        "en_US": "14%"
+      },
+      "description": {
+        "en_US": "14% HST",
+        "fr": "14% TVH"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "14.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_hst_14",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_ns"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_hst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_hst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "hst_purchase_tax_15",
+      "name": {
+        "en_US": "15% HST",
+        "fr": "15% TVH"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "description": {
+        "en_US": "15% HST",
+        "fr": "15% TVH"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "15.0",
+      "amountType": "percent",
+      "sequence": 20,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_hst_15",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "fiscal_position_template_pe",
+        "fiscal_position_template_nl",
+        "fiscal_position_template_nb"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_hst_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["Ca106", "CaQc106"],
+          "accountXmlid": "l10n_ca_hst_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "gstpst_purchase_tax_11",
+      "name": {
+        "en_US": "11% GST+PST SK",
+        "fr": "11% TPS+TVP SK"
+      },
+      "invoiceLabel": {
+        "en_US": "11%"
+      },
+      "description": {
+        "en_US": "5% GST + 6% PST SK",
+        "fr": "5% TPS + 6% TVP SK"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_purchase_tax_5", "pst_purchase_tax_6"],
+      "fiscalPositionXmlids": ["fiscal_position_template_sk"],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstpst_purchase_tax_11_G_resale",
+      "name": {
+        "en_US": "11% GST+PST SK G R",
+        "fr": "11% TPS+TVP SK B R"
+      },
+      "invoiceLabel": {
+        "en_US": "11%"
+      },
+      "description": {
+        "en_US": "5% GST + 6% PST SK Goods for resale",
+        "fr": "5% TPS + 6% TVP SK Biens destinés à la revente"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_purchase_tax_5", "pst_purchase_tax_6_G_resale"],
+      "fiscalPositionXmlids": ["fiscal_position_template_sk"],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstpst_purchase_tax_12_bc",
+      "name": {
+        "en_US": "12% GST+PST BC",
+        "fr": "12% TPS+TVP BC"
+      },
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "description": {
+        "en_US": "5% GST + 7% PST BC",
+        "fr": "5% TPS + 7% TVP BC"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_purchase_tax_5", "pst_purchase_tax_7_bc"],
+      "fiscalPositionXmlids": ["fiscal_position_template_bc"],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstpst_purchase_tax_12_mb",
+      "name": {
+        "en_US": "12% GST+PST MB",
+        "fr": "12% TPS+TVP MB"
+      },
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "description": {
+        "en_US": "5% GST + 7% PST MB",
+        "fr": "5% TPS + 7% TVP MB"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_purchase_tax_5", "pst_purchase_tax_7_mb"],
+      "fiscalPositionXmlids": ["fiscal_position_template_mb"],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "gstqst_purchase_tax_14975",
+      "name": {
+        "en_US": "14.975% GST+QST",
+        "fr": "14.975% TPS+TVQ"
+      },
+      "invoiceLabel": {
+        "en_US": "14.975%"
+      },
+      "description": {
+        "en_US": "5% GST + 9.975% QST",
+        "fr": "5% TPS + 9.975% TVQ"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "100.0",
+      "amountType": "group",
+      "sequence": 0,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": ["gst_purchase_tax_5", "qst_purchase_tax_9975"],
+      "fiscalPositionXmlids": ["fiscal_position_template_qc"],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "int_purchase_tax_0",
+      "name": {
+        "en_US": "0% Int",
+        "fr": "0% Int"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0% International",
+        "fr": "0% International"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "0.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_template_intl"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "exempt_purchase_tax_0",
+      "name": {
+        "en_US": "0% Exempt",
+        "fr": "0% TPS"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0% Exempt",
+        "fr": "0% TPS"
+      },
+      "typeTaxUse": "purchase",
+      "amount": "0.0",
+      "amountType": "percent",
+      "sequence": 10,
+      "includeBaseAmount": false,
+      "taxGroupXmlid": "tax_group_fix",
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_36_months_linear",
+      "method": "linear",
+      "methodNumber": "36",
+      "methodPeriod": "1",
+      "methodProgressFactor": ""
+    },
+    {
+      "xmlid": "asset_60_months_linear",
+      "method": "linear",
+      "methodNumber": "60",
+      "methodPeriod": "1",
+      "methodProgressFactor": ""
+    },
+    {
+      "xmlid": "asset_84_months_linear",
+      "method": "linear",
+      "methodNumber": "84",
+      "methodPeriod": "1",
+      "methodProgressFactor": ""
+    },
+    {
+      "xmlid": "asset_120_months_linear",
+      "method": "linear",
+      "methodNumber": "120",
+      "methodPeriod": "1",
+      "methodProgressFactor": ""
+    },
+    {
+      "xmlid": "asset_300_months_linear",
+      "method": "linear",
+      "methodNumber": "300",
+      "methodPeriod": "1",
+      "methodProgressFactor": ""
+    }
+  ]
+}

@@ -1,0 +1,3789 @@
+{
+  "provenance": {
+    "module": "l10n_au",
+    "template": "au",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-au.csv",
+      "data/template/account.tax-au.csv",
+      "data/template/account.tax.group-au.csv",
+      "data/template/account.fiscal.position-au.csv",
+      "data/template/account.depreciation.model-au.csv",
+      "data/account.account.tag.csv",
+      "data/account_tax_template_data.xml (account.account.tag records only)"
+    ],
+    "reportXml": "data/bas_a.xml ... data/bas_y.xml (parsed by generate/report.ts)"
+  },
+  "counts": {
+    "accountRows": 124,
+    "accountTags": 3,
+    "accountTagLinks": 1,
+    "accountTaxLinks": 44,
+    "depreciationModels": 6,
+    "taxGroups": 4,
+    "fiscalPositions": 4,
+    "taxes": 38,
+    "saleTaxes": 11,
+    "purchaseTaxes": 26,
+    "noneTaxes": 1,
+    "percentTaxes": 22,
+    "divisionTaxes": 8,
+    "groupTaxes": 8,
+    "repartitionLines": 122,
+    "taxTagNames": 27,
+    "taxAlternativeLinks": 17,
+    "taxChildrenLinks": 16,
+    "fiscalPositionLinks": 38
+  },
+  "accountTags": [
+    {
+      "xmlid": "account_tag_dgst",
+      "name": {
+        "en_US": "DGST"
+      },
+      "applicability": "accounts",
+      "countryCode": "AU"
+    },
+    {
+      "xmlid": "service_tag",
+      "name": {
+        "en_US": "Service"
+      },
+      "applicability": "taxes",
+      "countryCode": "AU"
+    },
+    {
+      "xmlid": "tax_withheld_tag",
+      "name": {
+        "en_US": "Tax Withheld"
+      },
+      "applicability": "taxes",
+      "countryCode": "AU"
+    }
+  ],
+  "accounts": [
+    {
+      "xmlid": "au_11110",
+      "code": "11110",
+      "name": {
+        "en_US": "Bank"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11130",
+      "code": "11130",
+      "name": {
+        "en_US": "Petty Cash"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11140",
+      "code": "11140",
+      "name": {
+        "en_US": "Cash Drawer"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11180",
+      "code": "11180",
+      "name": {
+        "en_US": "Undeposited Funds"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11190",
+      "code": "11190",
+      "name": {
+        "en_US": "Electronic Clearing"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11200",
+      "code": "11200",
+      "name": {
+        "en_US": "Trade Debtors"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11201",
+      "code": "11201",
+      "name": {
+        "en_US": "Trade Debtors (PoS)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11210",
+      "code": "11210",
+      "name": {
+        "en_US": "Less Prov'n for Doubtful Debts"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11310",
+      "code": "11310",
+      "name": {
+        "en_US": "Raw Materials"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11320",
+      "code": "11320",
+      "name": {
+        "en_US": "Finished Goods"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11330",
+      "code": "11330",
+      "name": {
+        "en_US": "Trading Stock on Hand"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11340",
+      "code": "11340",
+      "name": {
+        "en_US": "Goods Shipped not Invoiced"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_11350",
+      "code": "11350",
+      "name": {
+        "en_US": "Work In Process (Inventory)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_12100",
+      "code": "12100",
+      "name": {
+        "en_US": "Deposits Paid"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_12200",
+      "code": "12200",
+      "name": {
+        "en_US": "Prepaid Expenses"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13110",
+      "code": "13110",
+      "name": {
+        "en_US": "Land"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13120",
+      "code": "13120",
+      "name": {
+        "en_US": "Buildings"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "au_13130",
+      "code": "13130",
+      "name": {
+        "en_US": "Buildings Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13140",
+      "code": "13140",
+      "name": {
+        "en_US": "Manufacturing Plant at Cost"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "au_13150",
+      "code": "13150",
+      "name": {
+        "en_US": "Manufac. Plant Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13160",
+      "code": "13160",
+      "name": {
+        "en_US": "Manufacturing Equipment Cost"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "au_13170",
+      "code": "13170",
+      "name": {
+        "en_US": "Manufac. Equip Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13210",
+      "code": "13210",
+      "name": {
+        "en_US": "Furniture & Fixtures at Cost"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "au_13220",
+      "code": "13220",
+      "name": {
+        "en_US": "Furniture & Fixtures Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13310",
+      "code": "13310",
+      "name": {
+        "en_US": "Office Equip at Cost"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_4_year_linear"
+    },
+    {
+      "xmlid": "au_13320",
+      "code": "13320",
+      "name": {
+        "en_US": "Office Equip Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13410",
+      "code": "13410",
+      "name": {
+        "en_US": "Motor Vehicles at Cost"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "au_13420",
+      "code": "13420",
+      "name": {
+        "en_US": "Motor Vehicles Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13430",
+      "code": "13430",
+      "name": {
+        "en_US": "Technology Equip"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "au_13440",
+      "code": "13440",
+      "name": {
+        "en_US": "Technology Equip Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13450",
+      "code": "13450",
+      "name": {
+        "en_US": "Other Property, Plant, and Equipment"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "au_13460",
+      "code": "13460",
+      "name": {
+        "en_US": "Other Property, Plant, and Equipment Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_13470",
+      "code": "13470",
+      "name": {
+        "en_US": "Motor Vehicle Accessories"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "au_13480",
+      "code": "13480",
+      "name": {
+        "en_US": "Motor Vehicle Accessories Accum Dep"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21110",
+      "code": "21110",
+      "name": {
+        "en_US": "Credit Card"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21200",
+      "code": "21200",
+      "name": {
+        "en_US": "Trade Creditors"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21210",
+      "code": "21210",
+      "name": {
+        "en_US": "Goods Received not Billed"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21300",
+      "code": "21300",
+      "name": {
+        "en_US": "Wages & Salaries"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21310",
+      "code": "21310",
+      "name": {
+        "en_US": "GST Collected"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21320",
+      "code": "21320",
+      "name": {
+        "en_US": "BAS Payments"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21321",
+      "code": "21321",
+      "name": {
+        "en_US": "BAS Receivable"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21330",
+      "code": "21330",
+      "name": {
+        "en_US": "GST Paid"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21340",
+      "code": "21340",
+      "name": {
+        "en_US": "Deferred GST Liability"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account_tag_dgst"],
+      "taxXmlids": ["au_tax_dgst"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21350",
+      "code": "21350",
+      "name": {
+        "en_US": "Fuel Tax Credits"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21355",
+      "code": "21355",
+      "name": {
+        "en_US": "WET Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21360",
+      "code": "21360",
+      "name": {
+        "en_US": "Import Duty Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21365",
+      "code": "21365",
+      "name": {
+        "en_US": "PAYG Income Tax Liability"
+      },
+      "accountType": "liability_current",
+      "reconcile": null,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21370",
+      "code": "21370",
+      "name": {
+        "en_US": "Voluntary Withholdings Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21380",
+      "code": "21380",
+      "name": {
+        "en_US": "ABN Withholdings Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21390",
+      "code": "21390",
+      "name": {
+        "en_US": "Fringe Benefits Tax Liability"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21395",
+      "code": "21395",
+      "name": {
+        "en_US": "Luxury Car Tax Liability"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21400",
+      "code": "21400",
+      "name": {
+        "en_US": "Superannuation"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21410",
+      "code": "21410",
+      "name": {
+        "en_US": "Payroll Accruals Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21420",
+      "code": "21420",
+      "name": {
+        "en_US": "PAYG Withholding Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21500",
+      "code": "21500",
+      "name": {
+        "en_US": "Child Support"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21600",
+      "code": "21600",
+      "name": {
+        "en_US": "Customer Deposits"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_10"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21700",
+      "code": "21700",
+      "name": {
+        "en_US": "Other Current Liabilities"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21760",
+      "code": "21760",
+      "name": {
+        "en_US": "Unearned Income from System"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_21800",
+      "code": "21800",
+      "name": {
+        "en_US": "Deductions"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_22100",
+      "code": "22100",
+      "name": {
+        "en_US": "Mortgages Payable"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_22200",
+      "code": "22200",
+      "name": {
+        "en_US": "Notes Payable"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_22300",
+      "code": "22300",
+      "name": {
+        "en_US": "Other Long Term Liabilities"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_31100",
+      "code": "31100",
+      "name": {
+        "en_US": "Capital Investment"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_31200",
+      "code": "31200",
+      "name": {
+        "en_US": "Capital Drawings"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_38000",
+      "code": "38000",
+      "name": {
+        "en_US": "Retained Earnings"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_39000",
+      "code": "39000",
+      "name": {
+        "en_US": "Current Year Earnings"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_39999",
+      "code": "39999",
+      "name": {
+        "en_US": "Historical Balancing"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_41110",
+      "code": "41110",
+      "name": {
+        "en_US": "Sales Product #1"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_41120",
+      "code": "41120",
+      "name": {
+        "en_US": "Sales Product #2"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_41130",
+      "code": "41130",
+      "name": {
+        "en_US": "Sales Product #3"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_42000",
+      "code": "42000",
+      "name": {
+        "en_US": "Wholesale Sales"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_10"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_43000",
+      "code": "43000",
+      "name": {
+        "en_US": "Consignment Sales"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_10"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_44000",
+      "code": "44000",
+      "name": {
+        "en_US": "Freight Income"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_10"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_45000",
+      "code": "45000",
+      "name": {
+        "en_US": "Late Fees Collected"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_10"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_46000",
+      "code": "46000",
+      "name": {
+        "en_US": "Miscellaneous Income"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_47000",
+      "code": "47000",
+      "name": {
+        "en_US": "Fuel Tax Credits"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_ftc"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_51110",
+      "code": "51110",
+      "name": {
+        "en_US": "Cost of Goods Sold #1"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_51120",
+      "code": "51120",
+      "name": {
+        "en_US": "Cost of Goods Sold # 2"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_51130",
+      "code": "51130",
+      "name": {
+        "en_US": "Cost of Goods Sold # 3"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_52000",
+      "code": "52000",
+      "name": {
+        "en_US": "Wholesale Cost of Sales"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_53000",
+      "code": "53000",
+      "name": {
+        "en_US": "Consignment Cost of Sales"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_54000",
+      "code": "54000",
+      "name": {
+        "en_US": "Wages for Production Labour"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_55000",
+      "code": "55000",
+      "name": {
+        "en_US": "Materials & Supplies"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_56000",
+      "code": "56000",
+      "name": {
+        "en_US": "Freight"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_57000",
+      "code": "57000",
+      "name": {
+        "en_US": "Other Costs"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61000",
+      "code": "61000",
+      "name": {
+        "en_US": "Advertising"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61200",
+      "code": "61200",
+      "name": {
+        "en_US": "Car & Truck Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61300",
+      "code": "61300",
+      "name": {
+        "en_US": "Commissions Paid"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61500",
+      "code": "61500",
+      "name": {
+        "en_US": "Depreciation Expense"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61610",
+      "code": "61610",
+      "name": {
+        "en_US": "Discounts Given"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61620",
+      "code": "61620",
+      "name": {
+        "en_US": "Discounts Taken"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61630",
+      "code": "61630",
+      "name": {
+        "en_US": "Exchange Rate Loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61640",
+      "code": "61640",
+      "name": {
+        "en_US": "Exchange Rate Gain"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61700",
+      "code": "61700",
+      "name": {
+        "en_US": "Freight Paid"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61800",
+      "code": "61800",
+      "name": {
+        "en_US": "Insurance"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_0_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61910",
+      "code": "61910",
+      "name": {
+        "en_US": "Overdraft Interest"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61920",
+      "code": "61920",
+      "name": {
+        "en_US": "Mortgage Interest"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_61930",
+      "code": "61930",
+      "name": {
+        "en_US": "Other Interest"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62000",
+      "code": "62000",
+      "name": {
+        "en_US": "Late Fees Paid"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62110",
+      "code": "62110",
+      "name": {
+        "en_US": "Machinery & Equipment"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62120",
+      "code": "62120",
+      "name": {
+        "en_US": "Other Business Property"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62200",
+      "code": "62200",
+      "name": {
+        "en_US": "Legal & Professional Services"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62300",
+      "code": "62300",
+      "name": {
+        "en_US": "Office Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62410",
+      "code": "62410",
+      "name": {
+        "en_US": "Staff Amenities"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62420",
+      "code": "62420",
+      "name": {
+        "en_US": "Superannuation"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62430",
+      "code": "62430",
+      "name": {
+        "en_US": "Wages & Salaries"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62440",
+      "code": "62440",
+      "name": {
+        "en_US": "Workers' Compensation"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_0_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62450",
+      "code": "62450",
+      "name": {
+        "en_US": "Other Employer Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62460",
+      "code": "62460",
+      "name": {
+        "en_US": "Child Support"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62500",
+      "code": "62500",
+      "name": {
+        "en_US": "Repairs"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62550",
+      "code": "62550",
+      "name": {
+        "en_US": "Shrinkage/Spoilage"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62600",
+      "code": "62600",
+      "name": {
+        "en_US": "Supplies"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62700",
+      "code": "62700",
+      "name": {
+        "en_US": "Taxes"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62800",
+      "code": "62800",
+      "name": {
+        "en_US": "Telephone"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62910",
+      "code": "62910",
+      "name": {
+        "en_US": "Gas"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62920",
+      "code": "62920",
+      "name": {
+        "en_US": "Electricity"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_62930",
+      "code": "62930",
+      "name": {
+        "en_US": "Water"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_0_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_63110",
+      "code": "63110",
+      "name": {
+        "en_US": "Travel"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_63120",
+      "code": "63120",
+      "name": {
+        "en_US": "Meals & Entertainment"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_purchase_10_service"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_81000",
+      "code": "81000",
+      "name": {
+        "en_US": "Interest Income"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_91000",
+      "code": "91000",
+      "name": {
+        "en_US": "Interest Expense"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": [],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_92000",
+      "code": "92000",
+      "name": {
+        "en_US": "Income Tax Paid"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_payg_i"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_95000",
+      "code": "95000",
+      "name": {
+        "en_US": "Fringe Benefits Tax Paid"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_fbt"],
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "au_97000",
+      "code": "97000",
+      "name": {
+        "en_US": "Luxury Car Tax Paid"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [],
+      "taxXmlids": ["au_tax_sale_lct"],
+      "depreciationModelXmlid": null
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_3_year_linear",
+      "method": "linear",
+      "methodNumber": 3,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_4_year_linear",
+      "method": "linear",
+      "methodNumber": 4,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_20_year_linear",
+      "method": "linear",
+      "methodNumber": 20,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_gst_0",
+      "name": {
+        "en_US": "GST 0%"
+      },
+      "countryCode": "AU"
+    },
+    {
+      "xmlid": "tax_group_gst_10",
+      "name": {
+        "en_US": "GST 10%"
+      },
+      "countryCode": "AU"
+    },
+    {
+      "xmlid": "tax_group_gst_100000000",
+      "name": {
+        "en_US": "GST 100%"
+      },
+      "countryCode": "AU"
+    },
+    {
+      "xmlid": "tax_group_withheld",
+      "name": {
+        "en_US": "Withheld"
+      },
+      "countryCode": "AU"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_au_domestic_fiscal_position",
+      "sequence": 0,
+      "name": {
+        "en_US": "AU Domestic"
+      },
+      "autoApply": false,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": "AU",
+      "countryGroupXmlid": null
+    },
+    {
+      "xmlid": "fiscal_position_os_partner",
+      "sequence": 0,
+      "name": {
+        "en_US": "OS Partner"
+      },
+      "autoApply": false,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": null
+    },
+    {
+      "xmlid": "fiscal_position_tpar_partner",
+      "sequence": 0,
+      "name": {
+        "en_US": "TPAR"
+      },
+      "autoApply": false,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": null
+    },
+    {
+      "xmlid": "fiscal_position_tpar_partner_no_abn",
+      "sequence": 0,
+      "name": {
+        "en_US": "TPAR without ABN"
+      },
+      "autoApply": false,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "au_tax_witheld",
+      "name": {
+        "en_US": "No ABN"
+      },
+      "description": {
+        "en_US": "Tax Withheld for Partners without ABN"
+      },
+      "invoiceLabel": {
+        "en_US": "Witholding Tax for No ABN"
+      },
+      "amount": "-47.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_withheld",
+      "sequence": 1000,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["l10n_au.tax_withheld_tag", "W4"],
+          "accountXmlid": "au_21380"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["l10n_au.tax_withheld_tag", "W4"],
+          "accountXmlid": "au_21380"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_payg_w3",
+      "name": {
+        "en_US": "PAYGW - W3"
+      },
+      "description": {
+        "en_US": "Other amounts withheld (excluding any amount shown at W2 or W4)"
+      },
+      "invoiceLabel": {
+        "en_US": "Other amounts withheld (W3)"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_withheld",
+      "sequence": 1010,
+      "active": true,
+      "includeBaseAmount": true,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["W3"],
+          "accountXmlid": "au_21420"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["W3"],
+          "accountXmlid": "au_21420"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_10",
+      "name": {
+        "en_US": "10% GST"
+      },
+      "description": {
+        "en_US": "GST Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "10% GST"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 1,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1"],
+          "accountXmlid": "au_21310"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1"],
+          "accountXmlid": "au_21310"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_0",
+      "name": {
+        "en_US": "0% EX"
+      },
+      "description": {
+        "en_US": "GST Free on Export Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "0% GST Free"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 3,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_os_partner"],
+      "originalTaxXmlids": ["au_tax_sale_10"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1", "G2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1", "G2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_exempt",
+      "name": {
+        "en_US": "0% F"
+      },
+      "description": {
+        "en_US": "GST Free Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "0% Exempt"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 4,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1", "G3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1", "G3"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_input",
+      "name": {
+        "en_US": "0% INP"
+      },
+      "description": {
+        "en_US": "Input Taxed Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "0% Input Taxed Sales"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 5,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1", "G4"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G1", "G4"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_adj",
+      "name": {
+        "en_US": "100% ADJ"
+      },
+      "description": {
+        "en_US": "This is for Adjustment, amounts can be modified to fit your needs"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Adjustments (Sales)"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 6,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G7"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G7"],
+          "accountXmlid": "au_21310"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G7"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G7"],
+          "accountXmlid": "au_21310"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_10_service",
+      "name": {
+        "en_US": "10% GST"
+      },
+      "description": {
+        "en_US": "GST Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "10% GST"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 1,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_10_service_tpar",
+      "name": {
+        "en_US": "10% GST TPAR"
+      },
+      "description": {
+        "en_US": "GST Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "GST Purchases"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 1,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_10_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "Service"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "Service"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_10_service_tpar_no_abn",
+      "name": {
+        "en_US": "10% GST TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "GST Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "GST Purchases"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 1,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_10_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_10_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_capital_service",
+      "name": {
+        "en_US": "10% C"
+      },
+      "description": {
+        "en_US": "Capital Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "10% Capital Purchases"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 3,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_capital_service_tpar",
+      "name": {
+        "en_US": "10% F TPAR"
+      },
+      "description": {
+        "en_US": "Capital Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "Capital Purchases"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 3,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_capital_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10", "Service"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G10", "Service"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_capital_service_tpar_no_abn",
+      "name": {
+        "en_US": "10% F TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "Capital Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "Capital Purchases"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 3,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_capital_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_capital_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_0_service",
+      "name": {
+        "en_US": "0% F"
+      },
+      "description": {
+        "en_US": "GST Free Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "0% GST Free"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 4,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position", "fiscal_position_os_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_10_service", "au_tax_purchase_capital_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_0_service_tpar",
+      "name": {
+        "en_US": "0% F TPAR"
+      },
+      "description": {
+        "en_US": "Zero Rated Purch TPAR"
+      },
+      "invoiceLabel": {
+        "en_US": "Zero Rated Purch TPAR"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 4,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_0_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["l10n_au.service_tag"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["l10n_au.service_tag"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_0_service_tpar_no_abn",
+      "name": {
+        "en_US": "0% F TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "Zero Rated Purch TPAR without ABN"
+      },
+      "invoiceLabel": {
+        "en_US": "Zero Rated Purch TPAR without ABN"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 4,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_0_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_0_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_taxable_import_service",
+      "name": {
+        "en_US": "0% TPS"
+      },
+      "description": {
+        "en_US": "Purchase (Taxable Imports) - GST Paid Separately"
+      },
+      "invoiceLabel": {
+        "en_US": "0% GST Paid Separately"
+      },
+      "amount": "0.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 5,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_os_partner"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_taxable_import_service_tpar",
+      "name": {
+        "en_US": "0% TPS TPAR"
+      },
+      "description": {
+        "en_US": "Purchase (Taxable Imports) - Tax Paid Separately"
+      },
+      "invoiceLabel": {
+        "en_US": "Purchase (Taxable Imports) - Tax Paid Separately"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 5,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["l10n_au.service_tag", "G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["l10n_au.service_tag", "G11", "G14"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_taxable_import_service_tpar_no_abn",
+      "name": {
+        "en_US": "0% TPS TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "Purchase (Taxable Imports) - Tax Paid Separately"
+      },
+      "invoiceLabel": {
+        "en_US": "Purchase (Taxable Imports) - Tax Paid Separately"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_0",
+      "sequence": 5,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_taxable_import_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": [],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_input_service",
+      "name": {
+        "en_US": "10% INP"
+      },
+      "description": {
+        "en_US": "Purchases for Input Taxed Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "10% Purchases for Input Taxed Sales"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 6,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_input_service_tpar",
+      "name": {
+        "en_US": "10% INP TPAR"
+      },
+      "description": {
+        "en_US": "Purchases for Input Taxed Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "Purchases for Input Taxed Sales"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 6,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_input_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13", "Service"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G13", "Service"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_input_service_tpar_no_abn",
+      "name": {
+        "en_US": "10% INP TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "Purchases for Input Taxed Sales"
+      },
+      "invoiceLabel": {
+        "en_US": "Purchases for Input Taxed Sales"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 6,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_input_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_input_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_private_service",
+      "name": {
+        "en_US": "10% PRIV"
+      },
+      "description": {
+        "en_US": "Purchases for Private use or not deductible"
+      },
+      "invoiceLabel": {
+        "en_US": "10% Purchases for Private Use"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 7,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_private_service_tpar",
+      "name": {
+        "en_US": "10% PRIV TPAR"
+      },
+      "description": {
+        "en_US": "Purchases for Private use or not deductible"
+      },
+      "invoiceLabel": {
+        "en_US": "Purchases for Private use or not deductible"
+      },
+      "amount": "10.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 7,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_private_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15", "Service"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "G15", "Service"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_private_service_tpar_no_abn",
+      "name": {
+        "en_US": "10% PRIV TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "Purchases for Private use or not deductible"
+      },
+      "invoiceLabel": {
+        "en_US": "Purchases for Private use or not deductible"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_10",
+      "sequence": 7,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_private_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_private_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_gst_only_service",
+      "name": {
+        "en_US": "100% ONLY"
+      },
+      "description": {
+        "en_US": "GST Only on Imports"
+      },
+      "invoiceLabel": {
+        "en_US": "GST Only on Imports"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": "tax_included",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 8,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ONLY"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ONLY"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_gst_only_service_tpar",
+      "name": {
+        "en_US": "100% ONLY TPAR"
+      },
+      "description": {
+        "en_US": "GST Only on Imports"
+      },
+      "invoiceLabel": {
+        "en_US": "GST Only on Imports"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": "tax_included",
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 8,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_gst_only_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ONLY", "Service"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ONLY", "Service"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_gst_only_service_tpar_no_abn",
+      "name": {
+        "en_US": "100% ONLY TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "GST Only on Imports"
+      },
+      "invoiceLabel": {
+        "en_US": "GST Only on Imports"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 8,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_gst_only_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_gst_only_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_purchase_adj_service",
+      "name": {
+        "en_US": "100% ADJ"
+      },
+      "description": {
+        "en_US": "Tax Adjustments (Purchases)"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Adjustments (Purchases)"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 9,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_adj_service_tpar",
+      "name": {
+        "en_US": "100% ADJ TPAR"
+      },
+      "description": {
+        "en_US": "Tax Adjustments (Purchases)"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Adjustments (Purchases)"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 9,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner"],
+      "originalTaxXmlids": ["au_tax_purchase_adj_service"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18", "Service"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18", "Service"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_purchase_adj_service_tpar_no_abn",
+      "name": {
+        "en_US": "100% ADJ TPAR NO ABN"
+      },
+      "description": {
+        "en_US": "Tax Adjustments (Purchases)"
+      },
+      "invoiceLabel": {
+        "en_US": "Tax Adjustments (Purchases)"
+      },
+      "amount": "100.0",
+      "amountType": "group",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 9,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": ["au_tax_purchase_adj_service_tpar", "au_tax_witheld"],
+      "fiscalPositionXmlids": ["fiscal_position_tpar_partner_no_abn"],
+      "originalTaxXmlids": ["au_tax_purchase_adj_service"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "au_tax_dgst",
+      "name": {
+        "en_US": "100% DGST"
+      },
+      "description": {
+        "en_US": "Deferred GST Liability"
+      },
+      "invoiceLabel": {
+        "en_US": "100% DGST"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": "tax_included",
+      "typeTaxUse": "none",
+      "taxScope": null,
+      "taxGroupXmlid": "tax_group_gst_100000000",
+      "sequence": 8,
+      "active": false,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18", "7A"],
+          "accountXmlid": "au_21340"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "ONLY"],
+          "accountXmlid": "au_21330"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["G18", "7A"],
+          "accountXmlid": "au_21340"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["G11", "ONLY"],
+          "accountXmlid": "au_21330"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_lct",
+      "name": {
+        "en_US": "LCT"
+      },
+      "description": {
+        "en_US": "Luxury Car Tax"
+      },
+      "invoiceLabel": {
+        "en_US": "Luxury Car Tax Amount"
+      },
+      "amount": "-100",
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_included",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": null,
+      "sequence": 33,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1F"],
+          "accountXmlid": "au_21395"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1E"],
+          "accountXmlid": "au_21395"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_fbt",
+      "name": {
+        "en_US": "FBT"
+      },
+      "description": {
+        "en_US": "Fringe Benefits Tax"
+      },
+      "invoiceLabel": {
+        "en_US": "Fringe Benefits Tax Amount"
+      },
+      "amount": "-100",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": null,
+      "sequence": 34,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["F1"],
+          "accountXmlid": "au_21390"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["F1"],
+          "accountXmlid": "au_21390"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_ftc",
+      "name": {
+        "en_US": "FTC"
+      },
+      "description": {
+        "en_US": "Fuel Tax Credits"
+      },
+      "invoiceLabel": {
+        "en_US": "Fuel Tax Credits Amount"
+      },
+      "amount": "-100",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": null,
+      "sequence": 35,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7D"],
+          "accountXmlid": "au_21350"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7C"],
+          "accountXmlid": "au_21350"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_payg_i",
+      "name": {
+        "en_US": "PAYG-I"
+      },
+      "description": {
+        "en_US": "Pay as You Go Income Tax"
+      },
+      "invoiceLabel": {
+        "en_US": "Pay as You Go Income Tax Amount"
+      },
+      "amount": "-100",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": null,
+      "sequence": 36,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T7"],
+          "accountXmlid": "au_21365"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T7"],
+          "accountXmlid": "au_21365"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_payg_w",
+      "name": {
+        "en_US": "PAYG-W"
+      },
+      "description": {
+        "en_US": "Pay as You Go Withholding"
+      },
+      "invoiceLabel": {
+        "en_US": "Pay as You Go Withholding Amount"
+      },
+      "amount": "-100",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": null,
+      "sequence": 37,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["W1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["W2"],
+          "accountXmlid": "au_21420"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["W1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["W2"],
+          "accountXmlid": "au_21420"
+        }
+      ]
+    },
+    {
+      "xmlid": "au_tax_sale_wet",
+      "name": {
+        "en_US": "WET"
+      },
+      "description": {
+        "en_US": "Wine Equalisation Tax"
+      },
+      "invoiceLabel": {
+        "en_US": "Wine Equalisation Tax Amount"
+      },
+      "amount": "29",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": null,
+      "sequence": 38,
+      "active": true,
+      "includeBaseAmount": false,
+      "childrenTaxXmlids": [],
+      "fiscalPositionXmlids": ["l10n_au_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1C"],
+          "accountXmlid": "au_21355"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1C"],
+          "accountXmlid": "au_21355"
+        }
+      ]
+    }
+  ],
+  "taxTagNames": [
+    "l10n_au.tax_withheld_tag",
+    "W4",
+    "W3",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7",
+    "G11",
+    "Service",
+    "G10",
+    "G14",
+    "l10n_au.service_tag",
+    "G13",
+    "G15",
+    "ONLY",
+    "G18",
+    "7A",
+    "1F",
+    "1E",
+    "F1",
+    "7D",
+    "7C",
+    "T7",
+    "W1",
+    "W2",
+    "1C"
+  ]
+}

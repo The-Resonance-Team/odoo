@@ -97,7 +97,7 @@ describe('WebService.callKw', () => {
 
   test('an unexposed model method fails loudly', async () => {
     const service = serviceWith({});
-    await expect(service.callKw({ model: 'res.partner', method: 'read' })).rejects.toBeInstanceOf(
+    await expect(service.callKw({ model: 'mail.message', method: 'read' })).rejects.toBeInstanceOf(
       NotFoundException,
     );
   });

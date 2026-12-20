@@ -80,6 +80,18 @@ describe('routes', () => {
     expect(client.routeFor(callKwCall('res.users', 'has_group'))).toBeDefined();
     expect(client.routeFor(callKwCall('res.lang', 'get_installed'))).toBeDefined();
     expect(client.routeFor(callKwCall('res.currency', 'get_all_currencies'))).toBeDefined();
+    expect(client.routeFor(callKwCall('ir.http', 'lazy_session_info'))).toBeDefined();
+    expect(client.routeFor(callKwCall('ir.model', 'display_name_for'))).toBeDefined();
+    expect(client.routeFor(callKwCall('ir.model', 'get_available_models'))).toBeDefined();
+  });
+
+  test('the migrated reference models read through the generic surface', () => {
+    const { client } = recordingClient();
+    for (const model of ['res.partner', 'ir.model', 'ir.attachment']) {
+      expect(client.routeFor(callKwCall(model, 'read'))).toBeDefined();
+      expect(client.routeFor(callKwCall(model, 'search_read'))).toBeDefined();
+    }
+    expect(client.routeFor(callKwCall('res.partner', 'search'))).toBeDefined();
   });
 
   test('every allow-listed model has a route for every generic read method', () => {
@@ -100,7 +112,7 @@ describe('routes', () => {
 
   test('a model outside the allow-list has no route', () => {
     const { client } = recordingClient();
-    expect(client.routeFor(callKwCall('res.partner', 'read'))).toBeUndefined();
+    expect(client.routeFor(callKwCall('mail.message', 'read'))).toBeUndefined();
   });
 
   test('an unlisted controller path has no route', () => {

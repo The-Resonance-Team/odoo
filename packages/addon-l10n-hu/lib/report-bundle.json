@@ -1,0 +1,1214 @@
+{
+  "provenance": {
+    "module": "l10n_hu",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml",
+    "autoSequence": true
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 31,
+    "expressions": 41,
+    "taxTagExpressions": 39,
+    "aggregationExpressions": 2
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "hu_HU": "Adóbevallás"
+    },
+    "rootReportXmlid": "account.generic_tax_report",
+    "countryXmlid": "base.hu",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10
+  },
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "hu_HU": "Mérleg"
+      },
+      "expressionLabel": "balance"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_alap",
+      "code": null,
+      "name": {
+        "en_US": "Tax base",
+        "hu_HU": "Adóalap"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 30,
+      "parentXmlid": null,
+      "aggregationFormula": "BASE_PAYABLE.balance + BASE_RECOVERABLE.balance",
+      "foldability": "always_unfolded",
+      "childXmlids": ["tax_report_base_pay", "tax_report_base_rec"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_base_pay",
+      "code": "BASE_PAYABLE",
+      "name": {
+        "en_US": "Payable",
+        "hu_HU": "Fizetendő"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 40,
+      "parentXmlid": "tax_report_alap",
+      "aggregationFormula": "BASE_PAY_EXPORTS.balance + BASE_PAY_INTRA.balance + BASE_PAY_EXEMPT_PROPERTY.balance + BASE_PAY_EXEMPT_TAX.balance + BASE_PAY_EXEMPT.balance + BASE_PAY_27.balance + BASE_PAY_18.balance + BASE_PAY_5.balance",
+      "foldability": "always_unfolded",
+      "childXmlids": [
+        "tax_report_alap_fiz_export",
+        "tax_report_alap_fiz_eu",
+        "tax_report_alap_fiz_targyi",
+        "tax_report_alap_fiz_alanyi",
+        "tax_report_alap_fiz_koron_kivuli",
+        "tax_report_alap_fiz_afa_27",
+        "tax_report_alap_fiz_afa_18",
+        "tax_report_alap_fiz_afa_5"
+      ],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_export",
+      "code": "BASE_PAY_EXPORTS",
+      "name": {
+        "en_US": "Exports",
+        "hu_HU": "Export"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 50,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_export_tag",
+          "lineXmlid": "tax_report_alap_fiz_export",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_exports",
+          "sequence": 60
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_eu",
+      "code": "BASE_PAY_INTRA",
+      "name": {
+        "en_US": "Intra-community",
+        "hu_HU": "Közösségen belüli"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 70,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "never_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_eu_tag",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BASE_PAY_INTRA.a60g + BASE_PAY_INTRA.a60b + BASE_PAY_INTRA.a60k + BASE_PAY_INTRA.a60r + BASE_PAY_INTRA.a60c + BASE_PAY_INTRA.a60v",
+          "sequence": 80
+        },
+        {
+          "xmlid": "a60s_services_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60_sale_services",
+          "engine": "tax_tags",
+          "formula": "-A60S_services",
+          "sequence": 90
+        },
+        {
+          "xmlid": "a60s_goods_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60_sale_goods",
+          "engine": "tax_tags",
+          "formula": "-A60S_goods",
+          "sequence": 100
+        },
+        {
+          "xmlid": "a60g_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60g",
+          "engine": "tax_tags",
+          "formula": "-base_pay_intra",
+          "sequence": 110
+        },
+        {
+          "xmlid": "a60b_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60b",
+          "engine": "tax_tags",
+          "formula": "-A60B",
+          "sequence": 120
+        },
+        {
+          "xmlid": "a60k_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60k",
+          "engine": "tax_tags",
+          "formula": "-A60K",
+          "sequence": 130
+        },
+        {
+          "xmlid": "a60r_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60r",
+          "engine": "tax_tags",
+          "formula": "-A60R",
+          "sequence": 140
+        },
+        {
+          "xmlid": "a60c_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60c",
+          "engine": "tax_tags",
+          "formula": "-A60C",
+          "sequence": 150
+        },
+        {
+          "xmlid": "a60v_balance",
+          "lineXmlid": "tax_report_alap_fiz_eu",
+          "label": "a60v",
+          "engine": "tax_tags",
+          "formula": "-A60V",
+          "sequence": 160
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_targyi",
+      "code": "BASE_PAY_EXEMPT_PROPERTY",
+      "name": {
+        "en_US": "Exempt from property tax",
+        "hu_HU": "Ingatlanadó mentesség"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 170,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_targyi_tag",
+          "lineXmlid": "tax_report_alap_fiz_targyi",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_exempt_property",
+          "sequence": 180
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_alanyi",
+      "code": "BASE_PAY_EXEMPT_TAX",
+      "name": {
+        "en_US": "Exempt from tax",
+        "hu_HU": "Adómentes"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 190,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_alanyi_tag",
+          "lineXmlid": "tax_report_alap_fiz_alanyi",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_exempt_tax",
+          "sequence": 200
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_koron_kivuli",
+      "code": "BASE_PAY_EXEMPT",
+      "name": {
+        "en_US": "Exempt",
+        "hu_HU": "Mentes"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 210,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_koron_kivuli_tag",
+          "lineXmlid": "tax_report_alap_fiz_koron_kivuli",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_exempt",
+          "sequence": 220
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_afa_27",
+      "code": "BASE_PAY_27",
+      "name": {
+        "en_US": "27% VAT",
+        "hu_HU": "27% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 230,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_afa_27_tag",
+          "lineXmlid": "tax_report_alap_fiz_afa_27",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_27",
+          "sequence": 240
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_afa_18",
+      "code": "BASE_PAY_18",
+      "name": {
+        "en_US": "18% VAT",
+        "hu_HU": "18% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 250,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_afa_18_tag",
+          "lineXmlid": "tax_report_alap_fiz_afa_18",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_18",
+          "sequence": 260
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_afa_5",
+      "code": "BASE_PAY_5",
+      "name": {
+        "en_US": "5% VAT",
+        "hu_HU": "5% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 270,
+      "parentXmlid": "tax_report_base_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_fiz_afa_5_tag",
+          "lineXmlid": "tax_report_alap_fiz_afa_5",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-base_pay_5",
+          "sequence": 280
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_base_rec",
+      "code": "BASE_RECOVERABLE",
+      "name": {
+        "en_US": "Recoverable",
+        "hu_HU": "Visszaigényelhető"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 290,
+      "parentXmlid": "tax_report_alap",
+      "aggregationFormula": "BASE_REC_IMPORT.balance + BASE_REC_INTRA.balance + BASE_REC_REVERSE.balance + BASE_REC_EXEMPT_MATERIAL.balance + BASE_REC_EXEMPT_TAX.balance + BASE_REC_EXEMPT.balance + BASE_REC_27.balance + BASE_REC_18.balance + BASE_REC_5.balance + BASE_REC_COMPENSATION.balance",
+      "foldability": "always_unfolded",
+      "childXmlids": [
+        "tax_report_alap_import",
+        "tax_report_alap_viss",
+        "tax_report_alap_forditott",
+        "tax_report_alap_viss_targyi",
+        "tax_report_alap_viss_alanyi",
+        "tax_report_alap_viss_koron_kivuli",
+        "tax_report_alap_viss_27",
+        "tax_report_alap_viss_18",
+        "tax_report_alap_viss_5",
+        "tax_report_alap_komp"
+      ],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_alap_import",
+      "code": "BASE_REC_IMPORT",
+      "name": {
+        "en_US": "Import",
+        "hu_HU": "Import"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 300,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_import_tag",
+          "lineXmlid": "tax_report_alap_import",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_import",
+          "sequence": 310
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss",
+      "code": "BASE_REC_INTRA",
+      "name": {
+        "en_US": "Intra-community",
+        "hu_HU": "Közösségen belüli"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 320,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "never_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_tag",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BASE_REC_INTRA.a60g + BASE_REC_INTRA.a60b + BASE_REC_INTRA.a60k + BASE_REC_INTRA.a60r + BASE_REC_INTRA.a60c + BASE_REC_INTRA.a60v",
+          "sequence": 330
+        },
+        {
+          "xmlid": "a60p_services_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60_purchase_services",
+          "engine": "tax_tags",
+          "formula": "A60P_services",
+          "sequence": 340
+        },
+        {
+          "xmlid": "a60p_goods_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60_purchase_goods",
+          "engine": "tax_tags",
+          "formula": "A60P_goods",
+          "sequence": 350
+        },
+        {
+          "xmlid": "a60g_rec_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60g",
+          "engine": "tax_tags",
+          "formula": "base_rec_intra",
+          "sequence": 360
+        },
+        {
+          "xmlid": "a60b_rec_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60b",
+          "engine": "tax_tags",
+          "formula": "A60B_P",
+          "sequence": 370
+        },
+        {
+          "xmlid": "a60k_rec_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60k",
+          "engine": "tax_tags",
+          "formula": "A60K_P",
+          "sequence": 380
+        },
+        {
+          "xmlid": "a60r_rec_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60r",
+          "engine": "tax_tags",
+          "formula": "A60R_P",
+          "sequence": 390
+        },
+        {
+          "xmlid": "a60c_rec_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60c",
+          "engine": "tax_tags",
+          "formula": "A60C_P",
+          "sequence": 400
+        },
+        {
+          "xmlid": "a60v_rec_balance",
+          "lineXmlid": "tax_report_alap_viss",
+          "label": "a60v",
+          "engine": "tax_tags",
+          "formula": "A60V_P",
+          "sequence": 410
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_forditott",
+      "code": "BASE_REC_REVERSE",
+      "name": {
+        "en_US": "Reverse",
+        "hu_HU": "Fordított ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 420,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_forditott_tag",
+          "lineXmlid": "tax_report_alap_forditott",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_reverse",
+          "sequence": 430
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss_targyi",
+      "code": "BASE_REC_EXEMPT_MATERIAL",
+      "name": {
+        "en_US": "Exempt from material tax",
+        "hu_HU": "Tárgyi adómentes"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 440,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_targyi_tag",
+          "lineXmlid": "tax_report_alap_viss_targyi",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_exempt_material",
+          "sequence": 450
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss_alanyi",
+      "code": "BASE_REC_EXEMPT_TAX",
+      "name": {
+        "en_US": "Exempt from tax",
+        "hu_HU": "Adómentes"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 460,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_alanyi_tag",
+          "lineXmlid": "tax_report_alap_viss_alanyi",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_exempt_tax",
+          "sequence": 470
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss_koron_kivuli",
+      "code": "BASE_REC_EXEMPT",
+      "name": {
+        "en_US": "Exempt",
+        "hu_HU": "Mentes"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 480,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_koron_kivuli_tag",
+          "lineXmlid": "tax_report_alap_viss_koron_kivuli",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_exempt",
+          "sequence": 490
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss_27",
+      "code": "BASE_REC_27",
+      "name": {
+        "en_US": "27% VAT",
+        "hu_HU": "27% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 500,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_27_tag",
+          "lineXmlid": "tax_report_alap_viss_27",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_27",
+          "sequence": 510
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss_18",
+      "code": "BASE_REC_18",
+      "name": {
+        "en_US": "18% VAT",
+        "hu_HU": "18% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 520,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_18_tag",
+          "lineXmlid": "tax_report_alap_viss_18",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_18",
+          "sequence": 530
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_viss_5",
+      "code": "BASE_REC_5",
+      "name": {
+        "en_US": "5% VAT",
+        "hu_HU": "5% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 540,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_viss_5_tag",
+          "lineXmlid": "tax_report_alap_viss_5",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_5",
+          "sequence": 550
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_alap_komp",
+      "code": "BASE_REC_COMPENSATION",
+      "name": {
+        "en_US": "Compensation Surcharge",
+        "hu_HU": "Kompenzációs Felár"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 560,
+      "parentXmlid": "tax_report_base_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_alap_komp_tag",
+          "lineXmlid": "tax_report_alap_komp",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "base_rec_compensation",
+          "sequence": 570
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_fizetndo",
+      "code": null,
+      "name": {
+        "en_US": "VAT payable/recoverable",
+        "hu_HU": "Fizetendő/visszaigényelhető ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 580,
+      "parentXmlid": null,
+      "aggregationFormula": "VAT_PAYABLE.balance + VAT_RECOVERABLE.balance",
+      "foldability": "always_unfolded",
+      "childXmlids": ["tax_report_vat_pay", "tax_report_vat_rec"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_vat_pay",
+      "code": "VAT_PAYABLE",
+      "name": {
+        "en_US": "Payable",
+        "hu_HU": "Fizetendő"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 590,
+      "parentXmlid": "tax_report_fizetndo",
+      "aggregationFormula": "VAT_PAY_27.balance + VAT_PAY_18.balance + VAT_PAY_5.balance",
+      "foldability": "always_unfolded",
+      "childXmlids": ["tax_report_fizetndo_27", "tax_report_fizetndo_18", "tax_report_fizetndo_5"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_fizetndo_27",
+      "code": "VAT_PAY_27",
+      "name": {
+        "en_US": "27% VAT",
+        "hu_HU": "27% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 600,
+      "parentXmlid": "tax_report_vat_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_27_tag",
+          "lineXmlid": "tax_report_fizetndo_27",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-vat_pay_27",
+          "sequence": 610
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_fizetndo_18",
+      "code": "VAT_PAY_18",
+      "name": {
+        "en_US": "18% VAT",
+        "hu_HU": "18% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 620,
+      "parentXmlid": "tax_report_vat_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_18_tag",
+          "lineXmlid": "tax_report_fizetndo_18",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-vat_pay_18",
+          "sequence": 630
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_fizetndo_5",
+      "code": "VAT_PAY_5",
+      "name": {
+        "en_US": "5% VAT",
+        "hu_HU": "5% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 640,
+      "parentXmlid": "tax_report_vat_pay",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_5_tag",
+          "lineXmlid": "tax_report_fizetndo_5",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-vat_pay_5",
+          "sequence": 650
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_rec",
+      "code": "VAT_RECOVERABLE",
+      "name": {
+        "en_US": "Recoverable",
+        "hu_HU": "Visszaigényelhető"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 660,
+      "parentXmlid": "tax_report_fizetndo",
+      "aggregationFormula": "VAT_REC_27.balance + VAT_REC_18.balance + VAT_REC_5.balance + VAT_REC_COMPENSATION.balance",
+      "foldability": "always_unfolded",
+      "childXmlids": [
+        "tax_report_fizetndo_viss_27",
+        "tax_report_fizetndo_viss_18",
+        "tax_report_fizetndo_viss_5",
+        "tax_report_fizetndo_viss_komp"
+      ],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_27",
+      "code": "VAT_REC_27",
+      "name": {
+        "en_US": "27% VAT",
+        "hu_HU": "27% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 670,
+      "parentXmlid": "tax_report_vat_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_viss_27_tag",
+          "lineXmlid": "tax_report_fizetndo_viss_27",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "vat_rec_27",
+          "sequence": 680
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_18",
+      "code": "VAT_REC_18",
+      "name": {
+        "en_US": "18% VAT",
+        "hu_HU": "18% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 690,
+      "parentXmlid": "tax_report_vat_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_viss_18_tag",
+          "lineXmlid": "tax_report_fizetndo_viss_18",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "vat_rec_18",
+          "sequence": 700
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_5",
+      "code": "VAT_REC_5",
+      "name": {
+        "en_US": "5% VAT",
+        "hu_HU": "5% ÁFA"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 710,
+      "parentXmlid": "tax_report_vat_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_viss_5_tag",
+          "lineXmlid": "tax_report_fizetndo_viss_5",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "vat_rec_5",
+          "sequence": 720
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_komp",
+      "code": "VAT_REC_COMPENSATION",
+      "name": {
+        "en_US": "Compensation Surcharge",
+        "hu_HU": "Kompenzációs Felár"
+      },
+      "hierarchyLevel": 0,
+      "sequence": 730,
+      "parentXmlid": "tax_report_vat_rec",
+      "aggregationFormula": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_fizetndo_viss_komp_tag",
+          "lineXmlid": "tax_report_fizetndo_viss_komp",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "vat_rec_compensation",
+          "sequence": 740
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "xmlid": "tax_report_alap_fiz_export_tag",
+      "lineXmlid": "tax_report_alap_fiz_export",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_exports",
+      "sequence": 60
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_eu_tag",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "balance",
+      "engine": "aggregation",
+      "formula": "BASE_PAY_INTRA.a60g + BASE_PAY_INTRA.a60b + BASE_PAY_INTRA.a60k + BASE_PAY_INTRA.a60r + BASE_PAY_INTRA.a60c + BASE_PAY_INTRA.a60v",
+      "sequence": 80
+    },
+    {
+      "xmlid": "a60s_services_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60_sale_services",
+      "engine": "tax_tags",
+      "formula": "-A60S_services",
+      "sequence": 90
+    },
+    {
+      "xmlid": "a60s_goods_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60_sale_goods",
+      "engine": "tax_tags",
+      "formula": "-A60S_goods",
+      "sequence": 100
+    },
+    {
+      "xmlid": "a60g_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60g",
+      "engine": "tax_tags",
+      "formula": "-base_pay_intra",
+      "sequence": 110
+    },
+    {
+      "xmlid": "a60b_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60b",
+      "engine": "tax_tags",
+      "formula": "-A60B",
+      "sequence": 120
+    },
+    {
+      "xmlid": "a60k_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60k",
+      "engine": "tax_tags",
+      "formula": "-A60K",
+      "sequence": 130
+    },
+    {
+      "xmlid": "a60r_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60r",
+      "engine": "tax_tags",
+      "formula": "-A60R",
+      "sequence": 140
+    },
+    {
+      "xmlid": "a60c_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60c",
+      "engine": "tax_tags",
+      "formula": "-A60C",
+      "sequence": 150
+    },
+    {
+      "xmlid": "a60v_balance",
+      "lineXmlid": "tax_report_alap_fiz_eu",
+      "label": "a60v",
+      "engine": "tax_tags",
+      "formula": "-A60V",
+      "sequence": 160
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_targyi_tag",
+      "lineXmlid": "tax_report_alap_fiz_targyi",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_exempt_property",
+      "sequence": 180
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_alanyi_tag",
+      "lineXmlid": "tax_report_alap_fiz_alanyi",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_exempt_tax",
+      "sequence": 200
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_koron_kivuli_tag",
+      "lineXmlid": "tax_report_alap_fiz_koron_kivuli",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_exempt",
+      "sequence": 220
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_afa_27_tag",
+      "lineXmlid": "tax_report_alap_fiz_afa_27",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_27",
+      "sequence": 240
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_afa_18_tag",
+      "lineXmlid": "tax_report_alap_fiz_afa_18",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_18",
+      "sequence": 260
+    },
+    {
+      "xmlid": "tax_report_alap_fiz_afa_5_tag",
+      "lineXmlid": "tax_report_alap_fiz_afa_5",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-base_pay_5",
+      "sequence": 280
+    },
+    {
+      "xmlid": "tax_report_alap_import_tag",
+      "lineXmlid": "tax_report_alap_import",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_import",
+      "sequence": 310
+    },
+    {
+      "xmlid": "tax_report_alap_viss_tag",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "balance",
+      "engine": "aggregation",
+      "formula": "BASE_REC_INTRA.a60g + BASE_REC_INTRA.a60b + BASE_REC_INTRA.a60k + BASE_REC_INTRA.a60r + BASE_REC_INTRA.a60c + BASE_REC_INTRA.a60v",
+      "sequence": 330
+    },
+    {
+      "xmlid": "a60p_services_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60_purchase_services",
+      "engine": "tax_tags",
+      "formula": "A60P_services",
+      "sequence": 340
+    },
+    {
+      "xmlid": "a60p_goods_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60_purchase_goods",
+      "engine": "tax_tags",
+      "formula": "A60P_goods",
+      "sequence": 350
+    },
+    {
+      "xmlid": "a60g_rec_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60g",
+      "engine": "tax_tags",
+      "formula": "base_rec_intra",
+      "sequence": 360
+    },
+    {
+      "xmlid": "a60b_rec_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60b",
+      "engine": "tax_tags",
+      "formula": "A60B_P",
+      "sequence": 370
+    },
+    {
+      "xmlid": "a60k_rec_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60k",
+      "engine": "tax_tags",
+      "formula": "A60K_P",
+      "sequence": 380
+    },
+    {
+      "xmlid": "a60r_rec_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60r",
+      "engine": "tax_tags",
+      "formula": "A60R_P",
+      "sequence": 390
+    },
+    {
+      "xmlid": "a60c_rec_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60c",
+      "engine": "tax_tags",
+      "formula": "A60C_P",
+      "sequence": 400
+    },
+    {
+      "xmlid": "a60v_rec_balance",
+      "lineXmlid": "tax_report_alap_viss",
+      "label": "a60v",
+      "engine": "tax_tags",
+      "formula": "A60V_P",
+      "sequence": 410
+    },
+    {
+      "xmlid": "tax_report_alap_forditott_tag",
+      "lineXmlid": "tax_report_alap_forditott",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_reverse",
+      "sequence": 430
+    },
+    {
+      "xmlid": "tax_report_alap_viss_targyi_tag",
+      "lineXmlid": "tax_report_alap_viss_targyi",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_exempt_material",
+      "sequence": 450
+    },
+    {
+      "xmlid": "tax_report_alap_viss_alanyi_tag",
+      "lineXmlid": "tax_report_alap_viss_alanyi",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_exempt_tax",
+      "sequence": 470
+    },
+    {
+      "xmlid": "tax_report_alap_viss_koron_kivuli_tag",
+      "lineXmlid": "tax_report_alap_viss_koron_kivuli",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_exempt",
+      "sequence": 490
+    },
+    {
+      "xmlid": "tax_report_alap_viss_27_tag",
+      "lineXmlid": "tax_report_alap_viss_27",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_27",
+      "sequence": 510
+    },
+    {
+      "xmlid": "tax_report_alap_viss_18_tag",
+      "lineXmlid": "tax_report_alap_viss_18",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_18",
+      "sequence": 530
+    },
+    {
+      "xmlid": "tax_report_alap_viss_5_tag",
+      "lineXmlid": "tax_report_alap_viss_5",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_5",
+      "sequence": 550
+    },
+    {
+      "xmlid": "tax_report_alap_komp_tag",
+      "lineXmlid": "tax_report_alap_komp",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "base_rec_compensation",
+      "sequence": 570
+    },
+    {
+      "xmlid": "tax_report_fizetndo_27_tag",
+      "lineXmlid": "tax_report_fizetndo_27",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-vat_pay_27",
+      "sequence": 610
+    },
+    {
+      "xmlid": "tax_report_fizetndo_18_tag",
+      "lineXmlid": "tax_report_fizetndo_18",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-vat_pay_18",
+      "sequence": 630
+    },
+    {
+      "xmlid": "tax_report_fizetndo_5_tag",
+      "lineXmlid": "tax_report_fizetndo_5",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-vat_pay_5",
+      "sequence": 650
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_27_tag",
+      "lineXmlid": "tax_report_fizetndo_viss_27",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "vat_rec_27",
+      "sequence": 680
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_18_tag",
+      "lineXmlid": "tax_report_fizetndo_viss_18",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "vat_rec_18",
+      "sequence": 700
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_5_tag",
+      "lineXmlid": "tax_report_fizetndo_viss_5",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "vat_rec_5",
+      "sequence": 720
+    },
+    {
+      "xmlid": "tax_report_fizetndo_viss_komp_tag",
+      "lineXmlid": "tax_report_fizetndo_viss_komp",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "vat_rec_compensation",
+      "sequence": 740
+    }
+  ]
+}

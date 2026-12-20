@@ -1,0 +1,1064 @@
+{
+  "provenance": {
+    "module": "l10n_lt",
+    "odooCommit": "67611077d3ee",
+    "sources": ["data/tax_report_data.xml"]
+  },
+  "reportOnlyTags": ["26_tax", "27_tax"],
+  "report": {
+    "xmlid": "lt_tax_report",
+    "name": {
+      "en_US": "Value Added Tax Declaration",
+      "lt_LT": "Pridėtinės Vertės Mokesčio Deklaracija"
+    },
+    "countryRef": "base.lt",
+    "rootReportRef": "account.generic_tax_report",
+    "availabilityCondition": "country",
+    "allowForeignVat": true,
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "lt_tax_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance",
+          "lt_LT": "Balansas"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "lt_tax_report_line_1",
+        "code": "lt_vat_1",
+        "name": {
+          "en_US": "I. Transactions for the supply of goods and services",
+          "lt_LT": "I. Prekių tiekimo ir paslaugų teikimo sandoriai"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "lt_tax_report_line_11",
+        "code": "lt_vat_11",
+        "name": {
+          "en_US": "11. VAT-taxable transactions",
+          "lt_LT": "11. PVM apmokestinami sandoriai"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_11_tag",
+            "lineXmlid": "lt_tax_report_line_11",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-11_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "11_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["11_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_12",
+        "code": "lt_vat_12",
+        "name": {
+          "en_US": "12. VAT-taxable transactions, where VAT is deducted by the buyer (in cases specified in Article 96)",
+          "lt_LT": "12. PVM apmokestinami sandoriai, kai PVM išskaito pirkėjas (96 str. nustatytais atvejais)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_12_tag",
+            "lineXmlid": "lt_tax_report_line_12",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-12_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "12_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["12_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_13",
+        "code": "lt_vat_13",
+        "name": {
+          "en_US": "13. VAT-exempt transactions",
+          "lt_LT": "13. PVM neapmokestinami sandoriai"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_13_tag",
+            "lineXmlid": "lt_tax_report_line_13",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-13_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "13_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["13_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_14",
+        "code": "lt_vat_14",
+        "name": {
+          "en_US": "14. Consumption for private needs",
+          "lt_LT": "14. Suvartojimas privatiems poreikiams"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_14_tag",
+            "lineXmlid": "lt_tax_report_line_14",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-14_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "14_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["14_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_15",
+        "code": "lt_vat_15",
+        "name": {
+          "en_US": "15. Production of fixed assets",
+          "lt_LT": "15. Ilgalaikio materialiojo turto pasigaminimas"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_15_tag",
+            "lineXmlid": "lt_tax_report_line_15",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-15_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "15_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["15_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_16",
+        "code": "lt_vat_16",
+        "name": {
+          "en_US": "16. Margin on transactions subject to special taxation scheme",
+          "lt_LT": "16. Sandorių, kuriems taikoma spec. apmokestinimo schema, marža"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_16_tag",
+            "lineXmlid": "lt_tax_report_line_16",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-16_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "16_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["16_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_17",
+        "code": "lt_vat_17",
+        "name": {
+          "en_US": "17. Exports of goods (0%)",
+          "lt_LT": "17. Prekių eksportas (0 proc.)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_17_tag",
+            "lineXmlid": "lt_tax_report_line_17",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-17_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "17_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["17_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_18",
+        "code": "lt_vat_18",
+        "name": {
+          "en_US": "18. Goods supplied to EU VAT payers (0%)",
+          "lt_LT": "18. ES PVM mokėtojams patiektos prekės (0 proc.)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 110,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_18_tag",
+            "lineXmlid": "lt_tax_report_line_18",
+            "label": "tax_tag",
+            "engine": "tax_tags",
+            "formula": "-18_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "18_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["18_base"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_18_balance",
+            "lineXmlid": "lt_tax_report_line_18",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "lt_vat_18.tax_tag + lt_vat_18.tax_tag_triangular",
+            "subformula": null,
+            "aggregationTerms": [
+              {
+                "lineCode": "lt_vat_18",
+                "expressionLabel": "tax_tag"
+              },
+              {
+                "lineCode": "lt_vat_18",
+                "expressionLabel": "tax_tag_triangular"
+              }
+            ],
+            "taxTag": null,
+            "external": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["lt_vat_18"]
+            }
+          },
+          {
+            "xmlid": "tax_report_line_18_triangular_tag",
+            "lineXmlid": "lt_tax_report_line_18",
+            "label": "tax_tag_triangular",
+            "engine": "tax_tags",
+            "formula": "-18_base_triangular",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "18_base_triangular",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["18_base_triangular"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_19",
+        "code": "lt_vat_19",
+        "name": {
+          "en_US": "19. Other VAT-taxable transactions (0%)",
+          "lt_LT": "19. Kiti PVM apmokestinami sandoriai (0 proc.)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_19_tag",
+            "lineXmlid": "lt_tax_report_line_19",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-19_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "19_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["19_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_20",
+        "code": "lt_vat_20",
+        "name": {
+          "en_US": "20. Transactions outside Lithuania (not subject to VAT in Lithuania)",
+          "lt_LT": "20. Už Lietuvos ribų įvykę sandoriai (ne PVM objektas Lietuvoje)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_1",
+        "sequence": 130,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_20_tag",
+            "lineXmlid": "lt_tax_report_line_20",
+            "label": "tax_tag",
+            "engine": "tax_tags",
+            "formula": "-20_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "20_base",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["20_base"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_20_eu_tag",
+            "lineXmlid": "lt_tax_report_line_20",
+            "label": "tax_tag_eu",
+            "engine": "tax_tags",
+            "formula": "-20_base_eu",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "20_base_eu",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["20_base_eu"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_20_balance",
+            "lineXmlid": "lt_tax_report_line_20",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "lt_vat_20.tax_tag + lt_vat_20.tax_tag_eu",
+            "subformula": null,
+            "aggregationTerms": [
+              {
+                "lineCode": "lt_vat_20",
+                "expressionLabel": "tax_tag"
+              },
+              {
+                "lineCode": "lt_vat_20",
+                "expressionLabel": "tax_tag_eu"
+              }
+            ],
+            "taxTag": null,
+            "external": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["lt_vat_20"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_2",
+        "code": "lt_vat_2",
+        "name": {
+          "en_US": "II. Transactions for the purchase of goods and services",
+          "lt_LT": "II. Prekių ir paslaugų įsigijimo sandoriai"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "lt_tax_report_line_21",
+        "code": "lt_vat_21",
+        "name": {
+          "en_US": "21. Goods purchased from the EU",
+          "lt_LT": "21. Iš ES įsigytos prekės"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_2",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_21_tag",
+            "lineXmlid": "lt_tax_report_line_21",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "21_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "21_base",
+              "negated": false
+            },
+            "external": null,
+            "references": {
+              "tags": ["21_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_22",
+        "code": "lt_vat_22",
+        "name": {
+          "en_US": "22. Goods purchased from the EU for triangular trade",
+          "lt_LT": "22. Iš ES įsigytos prekės trikampei prekybai"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_2",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_22_tag",
+            "lineXmlid": "lt_tax_report_line_22",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "22_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "22_base",
+              "negated": false
+            },
+            "external": null,
+            "references": {
+              "tags": ["22_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_23",
+        "code": "lt_vat_23",
+        "name": {
+          "en_US": "23. Services purchased from foreign countries",
+          "lt_LT": "23. Iš užsienio valstybių įsigytos paslaugos"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_2",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_23_tag",
+            "lineXmlid": "lt_tax_report_line_23",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "23_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "23_base",
+              "negated": false
+            },
+            "external": null,
+            "references": {
+              "tags": ["23_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_24",
+        "code": "lt_vat_24",
+        "name": {
+          "en_US": "24. Of which: purchases from the EU VAT payers",
+          "lt_LT": "24. Iš jų: įsigytos iš ES PVM mokėtojų"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_2",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_24_tag",
+            "lineXmlid": "lt_tax_report_line_24",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "24_base",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "24_base",
+              "negated": false
+            },
+            "external": null,
+            "references": {
+              "tags": ["24_base"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_3",
+        "code": "l10n_lt_vat_3",
+        "name": {
+          "en_US": "III. Purchase and import VAT",
+          "lt_LT": "II. Pirkimo ir importo PVM"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "lt_tax_report_line_25",
+        "code": "lt_vat_25",
+        "name": {
+          "en_US": "25. VAT on purchases of goods and services",
+          "lt_LT": "25. Įsigytų prekių ir paslaugų pirkimo PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_3",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_25_tag",
+            "lineXmlid": "lt_tax_report_line_25",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "25_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "25_tax",
+              "negated": false
+            },
+            "external": null,
+            "references": {
+              "tags": ["25_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_26",
+        "code": "lt_vat_26",
+        "name": {
+          "en_US": "26. Import VAT paid",
+          "lt_LT": "26. Sumokėtas importo PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_3",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_26_tag",
+            "lineXmlid": "lt_tax_report_line_26",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "26_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "26_tax",
+              "negated": false
+            },
+            "external": null,
+            "references": {
+              "tags": ["26_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_27",
+        "code": "lt_vat_27",
+        "name": {
+          "en_US": "27. Import VAT, the deduction of which is controlled by the VMI",
+          "lt_LT": "27. Importo PVM, kurio įskaitymą kontroliuoja VMI"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_3",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_27_tag",
+            "lineXmlid": "lt_tax_report_line_27",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-27_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "27_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["27_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_4",
+        "code": "l10n_lt_vat_4",
+        "name": {
+          "en_US": "IV. VAT deductible share (in percentage)",
+          "lt_LT": "IV. PVM atskaitytina dalis (procentais)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "lt_tax_report_line_28",
+        "code": "lt_vat_28",
+        "name": {
+          "en_US": "28. Calendar year pro rata VAT deduction percentage",
+          "lt_LT": "28. Importo PVM, kurio įskaitymą kontroliuoja VMI"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_4",
+        "sequence": 240,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_28_tag",
+            "lineXmlid": "lt_tax_report_line_28",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "aggregationTerms": [],
+            "taxTag": null,
+            "external": {
+              "editable": true,
+              "rounding": 0
+            },
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_5",
+        "code": "l10n_lt_vat_5",
+        "name": {
+          "en_US": "V. Sales VAT, VAT deduction, VAT payable (refundable)",
+          "lt_LT": "V. Pardavimo PVM, PVM atskaita, mokėtinas (grąžintinas) PVM"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "lt_tax_report_line_29",
+        "code": "lt_vat_29",
+        "name": {
+          "en_US": "29. Standard rate sales VAT",
+          "lt_LT": "29. Standartinis tarifo pardavimo PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_29_tag",
+            "lineXmlid": "lt_tax_report_line_29",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-29_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "29_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["29_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_30",
+        "code": "lt_vat_30",
+        "name": {
+          "en_US": "30. 9 percent sales VAT",
+          "lt_LT": "30. 9 proc. pardavimo PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_30_tag",
+            "lineXmlid": "lt_tax_report_line_30",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-30_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "30_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["30_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_31",
+        "code": "lt_vat_31",
+        "name": {
+          "en_US": "31. 5 percent sales VAT",
+          "lt_LT": "31. 5 proc. pardavimo PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_31_tag",
+            "lineXmlid": "lt_tax_report_line_31",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-31_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "31_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["31_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_32",
+        "code": "lt_vat_32",
+        "name": {
+          "en_US": "32. Sales VAT (in cases specified in Article 95)",
+          "lt_LT": "32. Pardavimo PVM (95 str. nustatytais atvejais)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_32_tag",
+            "lineXmlid": "lt_tax_report_line_32",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-32_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "32_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["32_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_33",
+        "code": "lt_vat_33",
+        "name": {
+          "en_US": "33. Sales VAT (in cases specified in Article 96)",
+          "lt_LT": "33. Pardavimo PVM (96 str. nustatytais atvejais)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_33_tag",
+            "lineXmlid": "lt_tax_report_line_33",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-33_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "33_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["33_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_34",
+        "code": "lt_vat_34",
+        "name": {
+          "en_US": "34. VAT on sales of goods purchased from the EU",
+          "lt_LT": "34. Iš ES įsigytų prekių pardavimo PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_34_tag",
+            "lineXmlid": "lt_tax_report_line_34",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-34_tax",
+            "subformula": null,
+            "aggregationTerms": [],
+            "taxTag": {
+              "name": "34_tax",
+              "negated": true
+            },
+            "external": null,
+            "references": {
+              "tags": ["34_tax"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_35",
+        "code": "lt_vat_35",
+        "name": {
+          "en_US": "35. Deductible VAT",
+          "lt_LT": "35. Atskaitomas PVM"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "lt_tax_report_line_5",
+        "sequence": 320,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_35_tag",
+            "lineXmlid": "lt_tax_report_line_35",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "lt_vat_25.balance + lt_vat_26.balance + lt_vat_27.balance",
+            "subformula": null,
+            "aggregationTerms": [
+              {
+                "lineCode": "lt_vat_25",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_26",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_27",
+                "expressionLabel": "balance"
+              }
+            ],
+            "taxTag": null,
+            "external": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["lt_vat_25", "lt_vat_26", "lt_vat_27"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "lt_tax_report_line_36",
+        "code": "lt_vat_36",
+        "name": {
+          "en_US": "36. Payable to the budget or refundable from the budget (-) VAT (27+29+30+31+32+33+34-35)",
+          "lt_LT": "36. Mokėtina į biudžetą arba grąžintina iš biudžeto (-) PVM (27+29+30+31+32+33+34-35)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 330,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_36_tag",
+            "lineXmlid": "lt_tax_report_line_36",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "lt_vat_27.balance + lt_vat_29.balance + lt_vat_30.balance + lt_vat_31.balance + lt_vat_32.balance + lt_vat_33.balance + lt_vat_34.balance - lt_vat_35.balance",
+            "subformula": null,
+            "aggregationTerms": [
+              {
+                "lineCode": "lt_vat_27",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_29",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_30",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_31",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_32",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_33",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_34",
+                "expressionLabel": "balance"
+              },
+              {
+                "lineCode": "lt_vat_35",
+                "expressionLabel": "balance"
+              }
+            ],
+            "taxTag": null,
+            "external": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "lt_vat_27",
+                "lt_vat_29",
+                "lt_vat_30",
+                "lt_vat_31",
+                "lt_vat_32",
+                "lt_vat_33",
+                "lt_vat_34",
+                "lt_vat_35"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

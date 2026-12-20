@@ -1,0 +1,1697 @@
+{
+  "provenance": {
+    "module": "l10n_lv",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml",
+    "autoSequence": false
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 2,
+    "lines": 39,
+    "expressions": 78
+  },
+  "xmlid": "l10n_lv_vat_main_tax_report",
+  "name": {
+    "en_US": "VAT Report",
+    "lv_LV": "PVN Pārskats"
+  },
+  "countryRef": "base.lv",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 0,
+  "columns": [
+    {
+      "xmlid": "vat_report_column_code",
+      "sequence": 0,
+      "name": {
+        "en_US": "Code",
+        "lv_LV": "Kods"
+      },
+      "expressionLabel": "code",
+      "figureType": "string"
+    },
+    {
+      "xmlid": "vat_report_column_balance",
+      "sequence": 0,
+      "name": {
+        "en_US": "Balance",
+        "lv_LV": "Bilance"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "vat_report_line_40",
+      "code": "LV_40",
+      "name": {
+        "en_US": "Value of activities",
+        "lv_LV": "Darbību vērtība"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_40_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "40",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_40_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_41.balance + LV_411.balance + LV_42.balance + LV_421.balance + LV_43.balance + LV_482.balance + LV_49.balance + LV_50.balance + LV_51.balance + LV_511.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "LV_41",
+              "LV_411",
+              "LV_42",
+              "LV_421",
+              "LV_43",
+              "LV_482",
+              "LV_49",
+              "LV_50",
+              "LV_51",
+              "LV_511"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_41",
+      "code": "LV_41",
+      "name": {
+        "en_US": "Transactions subject to VAT at standard rate",
+        "lv_LV": "Darījumi, kuriem tiek piemērots PVN pēc standarta likmes"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_41_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "41",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_41_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-41",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["41"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_411",
+      "code": "LV_411",
+      "name": {
+        "en_US": "Domestic transactions for which the recipient of the goods or services is liable for tax",
+        "lv_LV": "Iekšzemes darījumi, par kuriem preču vai pakalpojumu saņēmējs ir apliekams ar nodokli"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_411_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "411",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_411_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-411",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["411"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_42",
+      "code": "LV_42",
+      "name": {
+        "en_US": "Transactions subject to VAT at 12%",
+        "lv_LV": "Darījumi apliekami ar 12% PVN"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_42_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "42",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_42_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-42",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["42"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_421",
+      "code": "LV_421",
+      "name": {
+        "en_US": "Transactions subject to VAT at 5%",
+        "lv_LV": "Darījumi apliekami ar 5% PVN"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_421_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "421",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_421_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-421",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["421"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_43",
+      "code": "LV_43",
+      "name": {
+        "en_US": "Transactions subject to VAT at 0%",
+        "lv_LV": "Darījumi apliekami ar 0% PVN"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_43_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "43",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_43_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_44.balance + LV_45.balance + LV_451.balance + LV_46.balance + LV_47.balance + LV_48.balance + LV_481.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_44", "LV_45", "LV_451", "LV_46", "LV_47", "LV_48", "LV_481"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_44",
+      "code": "LV_44",
+      "name": {
+        "en_US": "Transactions carried out in free ports and SEZ",
+        "lv_LV": "Darījumi, kas veikti brīvostās un SEZ"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_44_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "44",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_44_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "44",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["44"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_45",
+      "code": "LV_45",
+      "name": {
+        "en_US": "Goods supplied to EU Member States, other than those referred to in Article 42(16) of the Law",
+        "lv_LV": "Preces, kas piegādātas ES dalībvalstīm, izņemot tās, kas minētas likuma 42. panta 16. punktā"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_45_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "45",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_45_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-45",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["45"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_ec_goods_tag",
+          "label": "ec_goods",
+          "engine": "tax_tags",
+          "formula": "-45_G",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["45_G"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_ec_triangular_tag",
+          "label": "ec_triangular",
+          "engine": "tax_tags",
+          "formula": "-45_T",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["45_T"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_451",
+      "code": "LV_451",
+      "name": {
+        "en_US": "Goods supplied to EU Member States as referred to in Article 42(16) of the Law",
+        "lv_LV": "Preces, kas piegādātas ES dalībvalstīm, kā minēts likuma 42. panta 16. punktā"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_451_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "451",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_451_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "451",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["451"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_46",
+      "code": "LV_46",
+      "name": {
+        "en_US": "Supplies of non-Community goods in customs warehouses and free zones",
+        "lv_LV": "Ārpuskopienas preču piegādes muitas noliktavās un brīvajās zonās"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_46_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "46",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_46_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "46",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["46"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_47",
+      "code": "LV_47",
+      "name": {
+        "en_US": "New vehicles delivered to EU Member States",
+        "lv_LV": "Jauni transportlīdzekļi piegādāti ES dalībvalstīm"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_47_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "47",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_47_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "47",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["47"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_48",
+      "code": "LV_48",
+      "name": {
+        "en_US": "For services provided",
+        "lv_LV": "Par sniegtajiem pakalpojumiem"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_48_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "48",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_48_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-48",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["48"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_481",
+      "code": "LV_481",
+      "name": {
+        "en_US": "Exported goods",
+        "lv_LV": "Eksportētās preces"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "vat_report_line_43",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_481_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "481",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_481_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-481",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["481"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_482",
+      "code": "LV_482",
+      "name": {
+        "en_US": "Transactions in other countries",
+        "lv_LV": "Darījumi citās valstīs"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_482_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "482",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_482_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-482",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["482"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_ec_services_tag",
+          "label": "ec_services",
+          "engine": "tax_tags",
+          "formula": "-482_S",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["482_S"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_49",
+      "code": "LV_49",
+      "name": {
+        "en_US": "VAT-exempt transactions",
+        "lv_LV": "Ar PVN atbrīvotie darījumi"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_49_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "49",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_49_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "49",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["49"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_50",
+      "code": "LV_50",
+      "name": {
+        "en_US": "Goods and services received from EU countries (standard rate)",
+        "lv_LV": "No ES valstīm saņemtās preces un pakalpojumi (standarta likme)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_50_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "50",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_50_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "50",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["50"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_51",
+      "code": "LV_51",
+      "name": {
+        "en_US": "Goods received from EU Member States (VAT at 12%)",
+        "lv_LV": "Preces saņemtas no ES dalībvalstīm (PVN ar 12%)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_51_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "51",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_51_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "51",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["51"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_511",
+      "code": "LV_511",
+      "name": {
+        "en_US": "Goods received from EU Member States (VAT at 5%)",
+        "lv_LV": "Preces saņemtas no ES dalībvalstīm (PVN ar 5%)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_40",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_511_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "511",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_511_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "511",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["511"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_5x",
+      "code": "LV_5x",
+      "name": {
+        "en_US": "Calculated VAT",
+        "lv_LV": "Aprēķinātais PVN"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_5x_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_52.balance + LV_53.balance + LV_531.balance + LV_54.balance + LV_55.balance + LV_56.balance + LV_561.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_52", "LV_53", "LV_531", "LV_54", "LV_55", "LV_56", "LV_561"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_52",
+      "code": "LV_52",
+      "name": {
+        "en_US": "VAT at standard rate received on taxable transactions",
+        "lv_LV": "Par ar nodokli apliekamiem darījumiem saņemts PVN pēc standarta likmes"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_52_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "52",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_52_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-52",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["52"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_53",
+      "code": "LV_53",
+      "name": {
+        "en_US": "VAT at 12% received on taxable transactions",
+        "lv_LV": "Par ar nodokli apliekamiem darījumiem saņemts PVN 12% apmērā"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_53_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "53",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_53_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-53",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["53"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_531",
+      "code": "LV_531",
+      "name": {
+        "en_US": "VAT at 5% received on taxable transactions",
+        "lv_LV": "Par ar nodokli apliekamiem darījumiem saņemts PVN 5% apmērā"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_531_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "531",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_531_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-531",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["531"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_54",
+      "code": "LV_54",
+      "name": {
+        "en_US": "VAT for services received",
+        "lv_LV": "PVN par saņemtajiem pakalpojumiem"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_54_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "54",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_54_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-54",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["54"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_55",
+      "code": "LV_55",
+      "name": {
+        "en_US": "VAT at standard rate on goods and services received from EU countries",
+        "lv_LV": "PVN pēc standarta likmes precēm un pakalpojumiem, kas saņemti no ES valstīm"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_55_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "55",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_55_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "55",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["55"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_56",
+      "code": "LV_56",
+      "name": {
+        "en_US": "VAT at 12% on goods received from EU countries",
+        "lv_LV": "PVN ar 12% precēm, kas saņemtas no ES valstīm"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_56_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "56",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_56_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "56",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["56"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_561",
+      "code": "LV_561",
+      "name": {
+        "en_US": "VAT at 5% on goods and services received from EU countries",
+        "lv_LV": "PVN 5% no ES valstīm saņemtajām precēm un pakalpojumiem"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_5x",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_561_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "561",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_561_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "561",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["561"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_60",
+      "code": "LV_60",
+      "name": {
+        "en_US": "VAT paid for goods and services purchased",
+        "lv_LV": "PVN samaksāts par iegādātajām precēm un pakalpojumiem"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_60_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "60",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_60_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_61.balance + LV_62.balance + LV_63.balance + LV_64.balance + LV_65.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_61", "LV_62", "LV_63", "LV_64", "LV_65"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_61",
+      "code": "LV_61",
+      "name": {
+        "en_US": "For imported goods",
+        "lv_LV": "Importētajām precēm"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_60",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_61_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "61",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_61_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "61",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["61"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_62",
+      "code": "LV_62",
+      "name": {
+        "en_US": "For domestic goods and services",
+        "lv_LV": "Iekšzemes precēm un pakalpojumiem"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_60",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_62_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "62",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_62_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "62",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["62"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_63",
+      "code": "LV_63",
+      "name": {
+        "en_US": "VAT charged in accordance with Article 92(1)(4) of the Law (excluding line 64)",
+        "lv_LV": "PVN, kas iekasēts saskaņā ar likuma 92. panta 1. punkta 4. apakšpunktu (izņemot 64. rindu)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_60",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_63_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "63",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_63_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "63",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["63"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_64",
+      "code": "LV_64",
+      "name": {
+        "en_US": "VAT charged on goods and services received from EU countries",
+        "lv_LV": "PVN iekasēts par precēm un pakalpojumiem, kas saņemti no ES valstīm"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_60",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_64_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "64",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_64_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-64",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["64"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_65",
+      "code": "LV_65",
+      "name": {
+        "en_US": "Compensation paid to farmers",
+        "lv_LV": "Samaksātās kompensācijas lauksaimniekiem"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "vat_report_line_60",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_65_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "65",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_65_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "65",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["65"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_66",
+      "code": "LV_66",
+      "name": {
+        "en_US": "VAT paid not deductible as input tax",
+        "lv_LV": "Samaksātais PVN nav atskaitāms kā priekšnodoklis"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_66_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "66",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_66_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "66",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["66"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_67",
+      "code": "LV_67",
+      "name": {
+        "en_US": "Adjustments - reduction of tax calculated in previous tax periods for payment to the state budget",
+        "lv_LV": "Korekcijas - iepriekšējos taksācijas periodos aprēķinātā nodokļa samazinājums samaksai valsts budžetāā"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_67_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "67",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_67_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_57",
+      "code": "LV_57",
+      "name": {
+        "en_US": "Adjustments - reduction of input tax deducted in previous tax periods",
+        "lv_LV": "Korekcijas - iepriekšējos taksācijas periodos ieturētā priekšnodokļa samazinājums"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_57_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "57",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_57_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_P",
+      "code": "LV_P",
+      "name": {
+        "en_US": "Total - input tax (P)",
+        "lv_LV": "Kopā — priekšnodoklis (P)"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_P_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_60.balance + LV_67.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_60", "LV_67"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_S",
+      "code": "LV_S",
+      "name": {
+        "en_US": "Total - tax calculated (S)",
+        "lv_LV": "Kopā — aprēķinātais nodoklis (S)"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_S_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_5x.balance + LV_57.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_5x", "LV_57"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_70",
+      "code": "LV_70",
+      "name": {
+        "en_US": "Amount of tax to be refunded from the state budget or amount of tax attributable to the next tax period, if P is greater than S",
+        "lv_LV": "No valsts budžeta atmaksājamā nodokļa summa vai uz nākamo taksācijas periodu attiecināmā nodokļa summa, ja P ir lielāks par S"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_70_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "70",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_70_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_P.balance - LV_S.balance",
+          "subformula": "if_above(EUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_P", "LV_S"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line_80",
+      "code": "LV_80",
+      "name": {
+        "en_US": "Amount of tax payable to the national budget if P is less than S",
+        "lv_LV": "Valsts budžetā maksājamā nodokļa summa, ja P ir mazāks par S"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "vat_report_line_80_code",
+          "label": "code",
+          "engine": "aggregation",
+          "formula": "80",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "vat_report_line_80_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "LV_S.balance - LV_P.balance",
+          "subformula": "if_above(EUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["LV_S", "LV_P"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

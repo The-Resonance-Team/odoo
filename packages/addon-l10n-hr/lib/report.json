@@ -1,0 +1,2071 @@
+{
+  "provenance": {
+    "module": "l10n_hr",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 2,
+    "lines": 54,
+    "expressions": 85,
+    "taxTagReferences": 69,
+    "aggregationLineReferences": 49,
+    "accountCodeReferences": 2
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "hr_HR": "Porezno Izvješće"
+    },
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.hr",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "tax_report_tax_base",
+        "sequence": 20,
+        "name": {
+          "en_US": "Tax base",
+          "hr_HR": "Porezna osnovica"
+        },
+        "expressionLabel": "tax_base",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "tax_report_tax_amount",
+        "sequence": 30,
+        "name": {
+          "en_US": "Tax amount",
+          "hr_HR": "Iznos poreza"
+        },
+        "expressionLabel": "tax_amount",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_title_vat_calculation",
+        "code": "c_0_total",
+        "name": {
+          "en_US": "Vat calculation of supplied goods and services - total value(i. + ii.)",
+          "hr_HR": "Obračun PDV-a isporučenih dobara i usluga - ukupna vrijednost (i. + ii.)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_0_0_tag_column1",
+            "label": "tax_base",
+            "engine": "aggregation",
+            "formula": "c_I_total.tax_base + c_II_total.tax_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c_I_total", "c_II_total"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_0_0_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "c_II_total.tax_amount",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c_II_total"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_transactions0",
+        "code": "c_I_total",
+        "name": {
+          "en_US": "I. Transactions not subject to vat and exempt - total value (1.+2.+3.+4.+5.+6.+7.+8.+9.+10.)",
+          "hr_HR": "I. Transakcije koje ne podliježu PDV-u i oslobođene su - ukupna vrijednost (1.+2.+3.+4.+5.+6.+7.+8.+9.+10.)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_0_tag_column1",
+            "label": "tax_base",
+            "engine": "aggregation",
+            "formula": "hr01.tax_base + hr02.tax_base + hr03.tax_base + hr04.tax_base + hr05.tax_base + hr06.tax_base + hr07.tax_base + hr08.tax_base + hr09.tax_base + hr10.tax_base ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "hr01",
+                "hr02",
+                "hr03",
+                "hr04",
+                "hr05",
+                "hr06",
+                "hr07",
+                "hr08",
+                "hr09",
+                "hr10"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_1",
+        "code": "hr01",
+        "name": {
+          "en_US": "1. Supplies in the republic of croatia in respect of which the receiver calculates vat (domestic reverse charge)",
+          "hr_HR": "1. Isporuke u Republici Hrvatskoj za koje primatelj obračunava PDV (domaći reverse charge)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_1_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.1_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.1_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_2",
+        "code": "hr02",
+        "name": {
+          "en_US": "2. Supplies carried out in another member state",
+          "hr_HR": "2. Isporuke obavljene u drugoj državi članici"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_2_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.2_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.2_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_3",
+        "code": "hr03",
+        "name": {
+          "en_US": "3. Supplies of goods within the eu",
+          "hr_HR": "3. Isporuke robe unutar eu"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_3_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.3_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.3_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_4",
+        "code": "hr04",
+        "name": {
+          "en_US": "4. Supplies of services within the eu",
+          "hr_HR": "4. Isporuka usluga unutar eu"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_4_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.4_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.4_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_5",
+        "code": "hr05",
+        "name": {
+          "en_US": "5. Supplies to persons not established in the republic of croatia",
+          "hr_HR": "5. Isporuke osobama koje nemaju sjedište u Republici Hrvatskoj"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_5_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.5_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.5_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_6",
+        "code": "hr06",
+        "name": {
+          "en_US": "6. Installed and assembled goods in another member state",
+          "hr_HR": "6. Instalirana i montirana roba u drugoj državi članici"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_6_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.6_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.6_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_7",
+        "code": "hr07",
+        "name": {
+          "en_US": "7. Supplies of new means of transport to another member state",
+          "hr_HR": "7. Isporuke novih prijevoznih sredstava u drugu državu članicu"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_7_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.7_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.7_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_8",
+        "code": "hr08",
+        "name": {
+          "en_US": "8. Domestic supplies",
+          "hr_HR": "8. Domaće zalihe"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_8_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "I.8_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.8_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_9",
+        "code": "hr09",
+        "name": {
+          "en_US": "9. Exportation",
+          "hr_HR": "9. Izvoz"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_9_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.9_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.9_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_I_10",
+        "code": "hr10",
+        "name": {
+          "en_US": "10. Other exemptions",
+          "hr_HR": "10. Ostala izuzeća"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions0",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_I_10_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-I.10_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.10_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_transactions1",
+        "code": "c_II_total",
+        "name": {
+          "en_US": "II. Taxable transactions – total amount (1.+2.+3.+4.+5.+6.+7.+8.+9.+10.+11.+12.+13.+14.+15.)",
+          "hr_HR": "II. Oporezive transakcije – ukupan iznos (1.+2.+3.+4.+5.+6.+7.+8.+9.+10.+11.+12.+13.+14.+15. )"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_0_tag_column1",
+            "label": "tax_base",
+            "engine": "aggregation",
+            "formula": "hr11.tax_base + hr12.tax_base + hr13.tax_base + hr14.tax_base + hr15.tax_base + hr16.tax_base + hr17.tax_base + hr18.tax_base + hr19.tax_base + hr20.tax_base + hr21.tax_base + hr22.tax_base + hr23.tax_base + hr24.tax_base + hr25.tax_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "hr11",
+                "hr12",
+                "hr13",
+                "hr14",
+                "hr15",
+                "hr16",
+                "hr17",
+                "hr18",
+                "hr19",
+                "hr20",
+                "hr21",
+                "hr22",
+                "hr23",
+                "hr24",
+                "hr25"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_0_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "hr11.tax_amount + hr12.tax_amount + hr13.tax_amount + hr14.tax_amount + hr15.tax_amount + hr16.tax_amount + hr17.tax_amount + hr18.tax_amount + hr19.tax_amount + hr20.tax_amount + hr21.tax_amount + hr22.tax_amount + hr23.tax_amount + hr24.tax_amount + hr25.tax_amount",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "hr11",
+                "hr12",
+                "hr13",
+                "hr14",
+                "hr15",
+                "hr16",
+                "hr17",
+                "hr18",
+                "hr19",
+                "hr20",
+                "hr21",
+                "hr22",
+                "hr23",
+                "hr24",
+                "hr25"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_1",
+        "code": "hr11",
+        "name": {
+          "en_US": "1. Supplies of goods and services in the republic of croatia at a rate 5%",
+          "hr_HR": "1. Promet dobara i usluga u Republici Hrvatskoj po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_1_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-II.1_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.1_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_1_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.1_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.1_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_2",
+        "code": "hr12",
+        "name": {
+          "en_US": "2. Supplies of goods and services in the republic of croatia at a rate 13%",
+          "hr_HR": "2. Promet dobara i usluga u Republici Hrvatskoj po stopi 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_2_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-II.2_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.2_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_2_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.2_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.2_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_3",
+        "code": "hr13",
+        "name": {
+          "en_US": "3. Supplies of goods and services in the republic of croatia at a rate 25%",
+          "hr_HR": "3. Promet dobara i usluga u Republici Hrvatskoj po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_3_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-II.3_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.3_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_3_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.3_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.3_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_4",
+        "code": "hr14",
+        "name": {
+          "en_US": "4. Supplies received in the republic of croatia in respect of which the receiver calculates vat (domestic reverse charge)",
+          "hr_HR": "4. Isporuke zaprimljene u Republici Hrvatskoj za koje primatelj obračunava PDV (domaći obrnuti teret)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_4_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.4_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.4_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_4_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.4_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.4_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_5",
+        "code": "hr15",
+        "name": {
+          "en_US": "5. Acquisition of goods within the eu at a rate 5%",
+          "hr_HR": "5. Stjecanje robe unutar eu po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_5_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.5_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.5_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_5_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.5_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.5_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_6",
+        "code": "hr16",
+        "name": {
+          "en_US": "6. Acquisition of goods within the eu at a rate 13%",
+          "hr_HR": "6. Stjecanje robe unutar eu po stopi 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_6_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.6_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.6_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_6_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.6_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.6_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_7",
+        "code": "hr17",
+        "name": {
+          "en_US": "7. Acquisition of goods within the eu at a rate 25%",
+          "hr_HR": "7. Stjecanje robe unutar eu po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_7_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.7_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.7_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_7_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.7_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.7_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_8",
+        "code": "hr18",
+        "name": {
+          "en_US": "8. Services received from eu at a rate 5%",
+          "hr_HR": "8. Usluge primljene iz eu po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_8_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.8_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.8_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_8_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.8_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.8_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_9",
+        "code": "hr19",
+        "name": {
+          "en_US": "9. Services received from eu at a rate 13%",
+          "hr_HR": "9. Usluge primljene iz eu po stopi od 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_9_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.9_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.9_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_9_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.9_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.9_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_10",
+        "code": "hr20",
+        "name": {
+          "en_US": "10. Services received from eu at a rate 25%",
+          "hr_HR": "10. Usluge primljene iz eu po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_10_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.10_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.10_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_10_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.10_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.10_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_11",
+        "code": "hr21",
+        "name": {
+          "en_US": "11. Supplies of goods and services received from taxable persons not established in the republic of croatia at a rate 5%",
+          "hr_HR": "11. Isporuke dobara i usluga primljene od poreznih obveznika koji nemaju sjedište u Republici Hrvatskoj po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_11_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-II.11_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.11_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_11_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.11_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.11_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_12",
+        "code": "hr22",
+        "name": {
+          "en_US": "12. Supplies of goods and services received from taxable persons not established in the republic of croatia at a rate 13%",
+          "hr_HR": "12. Isporuke dobara i usluga primljene od poreznih obveznika koji nemaju sjedište u Republici Hrvatskoj po stopi 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_12_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-II.12_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.12_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_12_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.12_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.12_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_13",
+        "code": "hr23",
+        "name": {
+          "en_US": "13. Supplies of goods and services received from taxable persons not established in the republic of croatia at a rate 25%",
+          "hr_HR": "13. Isporuke dobara i usluga primljene od poreznih obveznika koji nemaju sjedište u Republici Hrvatskoj po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_13_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-II.13_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.13_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_13_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.13_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.13_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_14",
+        "code": "hr24",
+        "name": {
+          "en_US": "14. Subsequent exemption on exportation related to personal  passenger transportation",
+          "hr_HR": "14. Naknadno izuzeće pri izvozu u vezi s osobnim prijevozom putnika"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_14_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.14_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.14_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_14_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "II.14_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.14_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_II_15",
+        "code": "hr25",
+        "name": {
+          "en_US": "15. Vat calculated on importation",
+          "hr_HR": "15. PDV obračunat pri uvozu"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_transactions1",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_II_15_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "II.15_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.15_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_II_15_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "-II.15_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.15_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_calculed_vat",
+        "code": "c_III_total",
+        "name": {
+          "en_US": "III. Calculated input vat – total amount (1.+2.+3.+4.+5.+6.+7.+8.+9.+10.+11.+12.+13. +14.+15.)",
+          "hr_HR": "III. Obračunati ulazni PDV – ukupni iznos (1.+2.+3.+4.+5.+6.+7.+8.+9.+10.+11.+12.+13. +14.+15 .)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_0_tag_column1",
+            "label": "tax_base",
+            "engine": "aggregation",
+            "formula": "hr26.tax_base + hr27.tax_base + hr28.tax_base + hr29.tax_base + hr30.tax_base + hr31.tax_base + hr32.tax_base + hr33.tax_base + hr34.tax_base + hr35.tax_base + hr36.tax_base + hr37.tax_base + hr38.tax_base + hr39.tax_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "hr26",
+                "hr27",
+                "hr28",
+                "hr29",
+                "hr30",
+                "hr31",
+                "hr32",
+                "hr33",
+                "hr34",
+                "hr35",
+                "hr36",
+                "hr37",
+                "hr38",
+                "hr39"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_0_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "hr26.tax_amount + hr27.tax_amount + hr28.tax_amount + hr29.tax_amount + hr30.tax_amount + hr31.tax_amount + hr32.tax_amount + hr33.tax_amount + hr34.tax_amount + hr35.tax_amount + hr36.tax_amount + hr37.tax_amount + hr38.tax_amount + hr39.tax_amount + hr40.tax_amount",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "hr26",
+                "hr27",
+                "hr28",
+                "hr29",
+                "hr30",
+                "hr31",
+                "hr32",
+                "hr33",
+                "hr34",
+                "hr35",
+                "hr36",
+                "hr37",
+                "hr38",
+                "hr39",
+                "hr40"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_1",
+        "code": "hr26",
+        "name": {
+          "en_US": "1. Input vat related to supplies received in the country at a rate 5%",
+          "hr_HR": "1. Ulazni PDV koji se odnosi na isporuke primljene u zemlji po stopi od 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_1_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.1_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.1_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_1_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.1_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.1_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_2",
+        "code": "hr27",
+        "name": {
+          "en_US": "2. Input vat related to supplies received in the country at a rate 13%",
+          "hr_HR": "2. Ulazni PDV koji se odnosi na isporuke primljene u zemlji po stopi od 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 340,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_2_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.2_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.2_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_2_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.2_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.2_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_3",
+        "code": "hr28",
+        "name": {
+          "en_US": "3. Input vat related to supplies received in the country at a rate 25%",
+          "hr_HR": "3. Ulazni PDV koji se odnosi na isporuke primljene u zemlji po stopi od 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 350,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_3_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.3_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.3_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_3_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.3_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.3_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_4",
+        "code": "hr29",
+        "name": {
+          "en_US": "4. Input vat related to supplies received in the country in respect of which the receiver calculates vat (domestic reverse charge)",
+          "hr_HR": "4. Ulazni PDV koji se odnosi na isporuke primljene u zemlji za koje primatelj obračunava PDV (domaći povratni teret)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 360,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_4_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.4_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.4_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_4_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.4_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.4_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_5",
+        "code": "hr30",
+        "name": {
+          "en_US": "5. Input vat related to acquisition of goods within the eu at a rate 5%",
+          "hr_HR": "5. Ulazni PDV koji se odnosi na stjecanje dobara unutar eu po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 370,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_5_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.5_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.5_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_5_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.5_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.5_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_6",
+        "code": "hr31",
+        "name": {
+          "en_US": "6. Input vat related to acquisition of goods within the eu at a rate 13%",
+          "hr_HR": "6. Ulazni PDV koji se odnosi na stjecanje dobara unutar eu po stopi 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 380,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_6_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.6_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.6_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_6_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.6_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.6_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_7",
+        "code": "hr32",
+        "name": {
+          "en_US": "7. Input vat related to acquisition of goods within the eu at a rate 25%",
+          "hr_HR": "7. Ulazni PDV koji se odnosi na stjecanje dobara unutar eu po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 390,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_7_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.7_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.7_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_7_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.7_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.7_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_8",
+        "code": "hr33",
+        "name": {
+          "en_US": "8. Input vat related to services received from eu at a rate 5%",
+          "hr_HR": "8. Ulazni PDV koji se odnosi na usluge primljene iz eu po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_8_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.8_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.8_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_8_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.8_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.8_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_9",
+        "code": "hr34",
+        "name": {
+          "en_US": "9. Input vat related to services received from eu at a rate 13%",
+          "hr_HR": "9. Ulazni PDV koji se odnosi na usluge primljene iz eu po stopi 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 410,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_9_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.9_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.9_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_9_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.9_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.9_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_10",
+        "code": "hr35",
+        "name": {
+          "en_US": "10. Input vat related to services received from eu at a rate 25%",
+          "hr_HR": "10. Ulazni PDV koji se odnosi na usluge primljene iz eu po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 420,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_10_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.10_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.10_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_10_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.10_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.10_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_11",
+        "code": "hr36",
+        "name": {
+          "en_US": "11. Input vat related to supplies of goods and services received from non-established taxable persons at a rate 5%",
+          "hr_HR": "11. Ulazni PDV koji se odnosi na isporuke dobara i usluga primljene od poreznih obveznika sa sjedištem po stopi 5%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 430,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_11_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-III.11_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.11_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_11_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.11_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.11_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_12",
+        "code": "hr37",
+        "name": {
+          "en_US": "12. Input vat related to supplies of goods and services received from non-established taxable persons at a rate 13%",
+          "hr_HR": "12. Ulazni PDV koji se odnosi na isporuke dobara i usluga primljene od poreznih obveznika koji nemaju sjedište po stopi 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 440,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_12_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-III.12_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.12_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_12_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.12_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.12_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_13",
+        "code": "hr38",
+        "name": {
+          "en_US": "13. Input vat related to supplies of goods and services received from non-established taxable persons at a rate 25%",
+          "hr_HR": "13. Ulazni PDV koji se odnosi na isporuke dobara i usluga primljene od poreznih obveznika koji nemaju sjedište po stopi 25%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 450,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_13_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "-III.13_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.13_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_13_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.13_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.13_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_14",
+        "code": "hr39",
+        "name": {
+          "en_US": "14. Input vat related to importation",
+          "hr_HR": "14. Ulazna PDV vezana uz uvoz"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 460,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_14_tag_column1",
+            "label": "tax_base",
+            "engine": "tax_tags",
+            "formula": "III.14_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.14_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_III_14_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.14_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.14_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_III_15",
+        "code": "hr40",
+        "name": {
+          "en_US": "15. Adjustments of deductions",
+          "hr_HR": "15. Usklađivanja odbitaka"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_calculed_vat",
+        "sequence": 470,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_III_15_tag_column2",
+            "label": "tax_amount",
+            "engine": "tax_tags",
+            "formula": "III.15_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.15_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_vat_liab",
+        "code": "c_IV_total",
+        "name": {
+          "en_US": "IV. Vat liability in the calculation period: to pay (ii. - iii.) or to refund (iii. - ii.)",
+          "hr_HR": "IV. Obveza PDV-a u obračunskom razdoblju: za plaćanje (ii. - iii.) ili za povrat (iii. - ii.)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 480,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_IV_0_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "hr41.tax_amount + hr42.tax_amount",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["hr41", "hr42"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_IV_1",
+        "code": "hr41",
+        "name": {
+          "en_US": "1. To pay",
+          "hr_HR": "1. Platiti"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_vat_liab",
+        "sequence": 490,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_IV_1_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "c_II_total.tax_amount - c_III_total.tax_amount",
+            "subformula": "if_above(HRK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c_II_total", "c_III_total"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_IV_2",
+        "code": "hr42",
+        "name": {
+          "en_US": "2. To refund",
+          "hr_HR": "2. Za povrat novca"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_vat_liab",
+        "sequence": 500,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_IV_2_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "c_III_total.tax_amount - c_II_total.tax_amount",
+            "subformula": "if_above(HRK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["c_III_total", "c_II_total"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_prev_calculation",
+        "code": "c_V_total",
+        "name": {
+          "en_US": "V. According to the previous calculation: unpaid vat to the day of submitting of this return-overpaid-tax credit",
+          "hr_HR": "V. Prema prethodnom obračunu: neplaćeni pdv do dana podnošenja ove prijave-preplaćeni-porezni kredit"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 510,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_V_0_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "hr43.tax_amount + hr44.tax_amount ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["hr43", "hr44"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_V_1",
+        "code": "hr43",
+        "name": {
+          "en_US": "1. Claims for the difference of higher input tax than liabilities in the taxation period",
+          "hr_HR": "1. Potraživanja razlike većeg pretporeza od obveza u razdoblju oporezivanja"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_prev_calculation",
+        "sequence": 520,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_V_1_tag_column2",
+            "label": "tax_amount",
+            "engine": "account_codes",
+            "formula": "1407",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": ["1407"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_V_2",
+        "code": "hr44",
+        "name": {
+          "en_US": "2. Liability for the difference between tax and input tax in the taxation period",
+          "hr_HR": "2. Obveza za razliku poreza i pretporeza u razdoblju oporezivanja"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_prev_calculation",
+        "sequence": 530,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_V_2_tag_column2",
+            "label": "tax_amount",
+            "engine": "account_codes",
+            "formula": "-2407",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": ["2407"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_total_dif",
+        "code": "c_VI_total",
+        "name": {
+          "en_US": "VI. Total difference: to pay/to refund",
+          "hr_HR": "VI. Ukupna razlika: platiti/povratiti"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 540,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_VI_0_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "hr45.tax_amount + hr46.tax_amount",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["hr45", "hr46"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_VI_1",
+        "code": "hr45",
+        "name": {
+          "en_US": "1. Total to pay",
+          "hr_HR": "1. Ukupno za plaćanje"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_total_dif",
+        "sequence": 550,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_VI_1_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "hr41.tax_amount - hr42.tax_amount + hr43.tax_amount - hr44.tax_amount",
+            "subformula": "if_above(HRK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["hr41", "hr42", "hr43", "hr44"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_VI_2",
+        "code": "hr46",
+        "name": {
+          "en_US": "2. Total to refund",
+          "hr_HR": "2. Ukupno za povrat"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_title_total_dif",
+        "sequence": 560,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_VI_2_tag_column2",
+            "label": "tax_amount",
+            "engine": "aggregation",
+            "formula": "-hr41.tax_amount + hr42.tax_amount - hr43.tax_amount + hr44.tax_amount",
+            "subformula": "if_above(HRK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["hr41", "hr42", "hr43", "hr44"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_title_annual_deductible",
+        "code": "",
+        "name": {
+          "en_US": "VII. Annual deductible proportion(%)",
+          "hr_HR": "VII. Godišnji odbitni udio (%)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 570,
+        "foldability": "always_unfolded",
+        "expressions": []
+      }
+    ]
+  }
+}

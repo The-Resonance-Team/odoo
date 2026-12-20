@@ -1,0 +1,4549 @@
+{
+  "provenance": {
+    "module": "l10n_id",
+    "template": "id",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-id.csv",
+      "data/template/account.tax.group-id.csv",
+      "data/template/account.tax-id.csv",
+      "data/template/account.fiscal.position-id.csv",
+      "data/template/account.depreciation.model-id.csv"
+    ]
+  },
+  "counts": {
+    "accounts": 200,
+    "taxGroups": 7,
+    "fiscalPositions": 3,
+    "depreciationModels": 6,
+    "taxes": 21,
+    "percentTaxes": 18,
+    "groupTaxes": 3,
+    "repartitionLines": 72,
+    "repartitionTaxAccountLinks": 36,
+    "accountTaxLinks": 17,
+    "accountDepreciationLinks": 16,
+    "fiscalPositionLinks": 19,
+    "childrenTaxLinks": 6,
+    "originalTaxLinks": 5
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_id_11110001",
+      "code": "11110001",
+      "name": {
+        "en_US": "Cash",
+        "id": "Kas"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Companys main cash on hand",
+        "id": "Kas yang dimiliki perusahaan untuk operasi harian."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11110010",
+      "code": "11110010",
+      "name": {
+        "en_US": "Petty Cash",
+        "id": "Kas Kecil"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Small cash fund for minor expenses",
+        "id": "Dana kas kecil untuk pengeluaran minor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11120001",
+      "code": "11120001",
+      "name": {
+        "en_US": "Bank Suspense",
+        "id": "Rekening Perantara Bank"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Temporary account for unclear bank transactions",
+        "id": "Rekening sementara untuk transaksi bank yang tidak jelas."
+      }
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "code": "11120002",
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "id": "Penerimaan Dalam Proses"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Receivables expected but not yet collected",
+        "id": "Piutang yang diharapkan namun belum diterima."
+      }
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "code": "11120003",
+      "name": {
+        "en_US": "Outstanding Payments",
+        "id": "Pembayaran Dalam Proses"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Payables due but not yet paid",
+        "id": "Utang yang jatuh tempo tetapi belum dibayar."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11120004",
+      "code": "11120004",
+      "name": {
+        "en_US": "Bank",
+        "id": "Bank"
+      },
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Company bank account for transactions",
+        "id": "Rekening bank perusahaan untuk transaksi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210010",
+      "code": "11210010",
+      "name": {
+        "en_US": "Account Receivable",
+        "id": "Piutang Dagang"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Amounts owed by customers for sales",
+        "id": "Jumlah yang terutang oleh pelanggan dari penjualan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210011",
+      "code": "11210011",
+      "name": {
+        "en_US": "Account Receivable (PoS)",
+        "id": "Piutang Dagang (PoS)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Receivables generated from Point-of-Sale transactions",
+        "id": "Piutang yang berasal dari transaksi Point-of-Sale."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210020",
+      "code": "21100013",
+      "name": {
+        "en_US": "Employee Liabilities",
+        "id": "Kewajiban Karyawan"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Amounts owed by employees (advances, loans)",
+        "id": "Jumlah yang terutang oleh karyawan (uang muka, pinjaman)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210012",
+      "code": "11210012",
+      "name": {
+        "en_US": "VAT Receivable",
+        "id": "Piutang PPN"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "VAT Receivable from the net of Input and Output VAT.",
+        "id": "Piutang PPN dari selisih PPN masukan dan keluaran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210013",
+      "code": "11210013",
+      "name": {
+        "en_US": "STLG Receivable",
+        "id": "Piutang PPN Barang Mewah"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "VAT Receivable - luxury goods from the net of Input and Output VAT.",
+        "id": "Piutang PPN barang mewah dari selisih PPN masukan dan keluaran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210014",
+      "code": "11210014",
+      "name": {
+        "en_US": "PPh 28A",
+        "id": "PPh 28A"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Corporate tax receivable for the year (PPh 28A)",
+        "id": "Piutang badan terutang untuk tahun berjalan (PPh 28A)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210030",
+      "code": "11210030",
+      "name": {
+        "en_US": "VAT Purchase",
+        "id": "PPN Masukan"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "VAT paid on purchases",
+        "id": "PPN yang dibayar untuk pembelian."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210040",
+      "code": "11210040",
+      "name": {
+        "en_US": "Prepaid Expense",
+        "id": "Biaya Dibayar Dimuka"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses paid in advance for goods or services",
+        "id": "Beban yang telah dibayar dimuka untuk suatu jasa atau barang"
+      }
+    },
+    {
+      "xmlid": "l10n_id_11210050",
+      "code": "11210050",
+      "name": {
+        "en_US": "Accrued Income",
+        "id": "Pendapatan yang Masih Harus Diterima"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Revenue earned by providing goods or services before invoice is sent",
+        "id": "Pendapatan yang diperoleh dari penyediaan barang atau jasa sebelum faktur dikirimkan"
+      }
+    },
+    {
+      "xmlid": "l10n_id_11300180",
+      "code": "11300180",
+      "name": {
+        "en_US": "Inventory",
+        "id": "Persediaan"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Inventory items not classified under main stock",
+        "id": "Persediaan yang tidak termasuk dalam kategori utama."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11410010",
+      "code": "11410010",
+      "name": {
+        "en_US": "Building Rent",
+        "id": "Sewa Gedung"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Prepaid rent for office or building facilities",
+        "id": "Sewa gedung dibayar di muka untuk kantor atau fasilitas gedung."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11410020",
+      "code": "11410020",
+      "name": {
+        "en_US": "Prepaid Insurance",
+        "id": "Asuransi Dibayar Dimuka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Insurance premiums paid in advance",
+        "id": "Premi asuransi yang dibayar di muka."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11410030",
+      "code": "11410030",
+      "name": {
+        "en_US": "Prepaid Advertisement-Fee",
+        "id": "Iklan Dibayar Dimuka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Prepaid advertising fees",
+        "id": "Biaya iklan dibayar di muka."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11510010",
+      "code": "11510010",
+      "name": {
+        "en_US": "Prepaid Tax PPh 21",
+        "id": "Pajak PPh 21 Dibayar Dimuka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Prepaid employee income tax (PPh 21)",
+        "id": "Pajak penghasilan karyawan dibayar di muka (PPh 21)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11510020",
+      "code": "11510020",
+      "name": {
+        "en_US": "Prepaid Tax PPh 22",
+        "id": "Pajak PPh 22 Dibayar Dimuka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Prepaid tax on imports/exports (PPh 22)",
+        "id": "Pajak dibayar dimuka atas impor/ekspor (PPh 22)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11510030",
+      "code": "11510030",
+      "name": {
+        "en_US": "Prepaid Tax PPh 23",
+        "id": "Pajak PPh 23 Dibayar Dimuka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Prepaid withholding tax on services (PPh 23)",
+        "id": "Pajak dibayar dimuka atas jasa (PPh 23)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11510040",
+      "code": "11510040",
+      "name": {
+        "en_US": "Prepaid Tax PPh 25",
+        "id": "Pajak PPh 25 Dibayar Dimuka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Prepaid corporate income tax installment (PPh 25)",
+        "id": "Angsuran pajak penghasilan badan dibayar dimuka (PPh 25)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_11800000",
+      "code": "11800000",
+      "name": {
+        "en_US": "Down Payment",
+        "id": "Uang Muka"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Payments made in advance for goods or services",
+        "id": "Pembayaran dimuka untuk barang atau jasa."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210100",
+      "code": "12210100",
+      "name": {
+        "en_US": "Land",
+        "id": "Tanah"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Land ownership rights (non-depreciable).",
+        "id": "Hak kepemilikan tanah (tidak disusutkan)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210200",
+      "code": "12210200",
+      "name": {
+        "en_US": "Buildings - Permanent",
+        "id": "Bangunan Permanen"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_20_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Permanent structures (Concrete/Brick) - 20 Years.",
+        "id": "Bangunan permanen (Beton/Batu) - 20 Tahun."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210210",
+      "code": "12210210",
+      "name": {
+        "en_US": "Buildings - Non-Permanent",
+        "id": "Bangunan Non-Permanen"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_10_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Temporary structures or site offices - 10 Years.",
+        "id": "Bangunan sementara atau direksi keet - 10 Tahun."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210300",
+      "code": "12210300",
+      "name": {
+        "en_US": "Motorcycles",
+        "id": "Sepeda Motor"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_4_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Two-wheeled vehicles (Group 1).",
+        "id": "Kendaraan roda dua (Golongan 1)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210310",
+      "code": "12210310",
+      "name": {
+        "en_US": "Operational Vehicles",
+        "id": "Kendaraan Operasional"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_8_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Passenger cars, sedans, vans (Group 2).",
+        "id": "Mobil penumpang, sedan, van (Golongan 2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210320",
+      "code": "12210320",
+      "name": {
+        "en_US": "Heavy Vehicles",
+        "id": "Kendaraan Berat"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_8_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Trucks, buses, forklifts (Group 2).",
+        "id": "Truk, bus, forklift (Golongan 2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210400",
+      "code": "12210400",
+      "name": {
+        "en_US": "IT Equipment",
+        "id": "Perlengkapan IT"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_4_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Computers, laptops, servers (Group 1).",
+        "id": "Komputer, laptop, server (Golongan 1)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210410",
+      "code": "12210410",
+      "name": {
+        "en_US": "Communication Devices",
+        "id": "Alat Komunikasi"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_4_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Mobile phones, tablets, fax (Group 1).",
+        "id": "Ponsel, tablet, faksimili (Golongan 1)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210420",
+      "code": "12210420",
+      "name": {
+        "en_US": "Office Electronics",
+        "id": "Elektronik Kantor"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_8_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Photocopiers, projectors (Group 2).",
+        "id": "Mesin fotokopi, proyektor (Golongan 2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210430",
+      "code": "12210430",
+      "name": {
+        "en_US": "Appliances",
+        "id": "Peralatan Pantry"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_4_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Kitchen and pantry electronics (Group 1).",
+        "id": "Elektronik dapur dan pantry (Golongan 1)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210500",
+      "code": "12210500",
+      "name": {
+        "en_US": "Furniture (Wood/Rattan)",
+        "id": "Perabot (Kayu/Rotan)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_4_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Furniture made of wood or rattan (Group 1).",
+        "id": "Perabot berbahan kayu atau rotan (Golongan 1)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210510",
+      "code": "12210510",
+      "name": {
+        "en_US": "Furniture (Metal/Mixed)",
+        "id": "Perabot (Logam/Campuran)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_8_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Furniture made of metal or mixed materials (Group 2).",
+        "id": "Perabot berbahan logam atau campuran (Golongan 2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210600",
+      "code": "12210600",
+      "name": {
+        "en_US": "Building Installations (Movable)",
+        "id": "Instalasi Gedung"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_8_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "AC units, movable power systems (Group 2).",
+        "id": "AC, sistem listrik bergerak (Golongan 2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210610",
+      "code": "12210610",
+      "name": {
+        "en_US": "Light Machinery",
+        "id": "Mesin Ringan"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_8_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Small generators, pumps, tools (Group 2).",
+        "id": "Genset kecil, pompa, perkakas (Golongan 2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210620",
+      "code": "12210620",
+      "name": {
+        "en_US": "Heavy Machinery",
+        "id": "Mesin Berat"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_16_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Factory production lines (Group 3).",
+        "id": "Lini produksi pabrik (Golongan 3)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210630",
+      "code": "12210630",
+      "name": {
+        "en_US": "Heavy Construction Equipment",
+        "id": "Alat Berat Konstruksi"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_20_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Excavators, cranes, bulldozers (Group 4).",
+        "id": "Ekskavator, crane, buldoser (Golongan 4)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12210700",
+      "code": "12210700",
+      "name": {
+        "en_US": "Software Licenses",
+        "id": "Lisensi Software"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": "asset_4_year_linear",
+      "taxXmlids": ["tax_PT4"],
+      "description": {
+        "en_US": "Intangible software assets (Group 1).",
+        "id": "Aset tak berwujud perangkat lunak (Golongan 1)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281200",
+      "code": "12281200",
+      "name": {
+        "en_US": "Accum. Depr. - Buildings Permanent",
+        "id": "Akum. Peny. Bangunan Permanen"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Permanent Building depreciation.",
+        "id": "Akun kontra untuk penyusutan Bangunan Permanen."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281210",
+      "code": "12281210",
+      "name": {
+        "en_US": "Accum. Depr. - Buildings Non-Permanent",
+        "id": "Akum. Peny. Bangunan Non-Permanen"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Non-Permanent Building depreciation.",
+        "id": "Akun kontra untuk penyusutan Bangunan Non-Permanen."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281300",
+      "code": "12281300",
+      "name": {
+        "en_US": "Accum. Depr. - Motorcycles",
+        "id": "Akum. Peny. Sepeda Motor"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Motorcycles depreciation.",
+        "id": "Akun kontra untuk penyusutan Sepeda Motor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281310",
+      "code": "12281310",
+      "name": {
+        "en_US": "Accum. Depr. - Operational Vehicles",
+        "id": "Akum. Peny. Kendaraan Operasional"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Operational Vehicles depreciation.",
+        "id": "Akun kontra untuk penyusutan Kendaraan Operasional."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281320",
+      "code": "12281320",
+      "name": {
+        "en_US": "Accum. Depr. - Heavy Vehicles",
+        "id": "Akum. Peny. Kendaraan Berat"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Heavy Vehicles depreciation.",
+        "id": "Akun kontra untuk penyusutan Kendaraan Berat."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281400",
+      "code": "12281400",
+      "name": {
+        "en_US": "Accum. Depr. - IT Equipment",
+        "id": "Akum. Peny. Perlengkapan IT"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for IT Equipment depreciation.",
+        "id": "Akun kontra untuk penyusutan Perlengkapan IT."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281410",
+      "code": "12281410",
+      "name": {
+        "en_US": "Accum. Depr. - Communication Devices",
+        "id": "Akum. Peny. Alat Komunikasi"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Communication Devices depreciation.",
+        "id": "Akun kontra untuk penyusutan Alat Komunikasi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281420",
+      "code": "12281420",
+      "name": {
+        "en_US": "Accum. Depr. - Office Electronics",
+        "id": "Akum. Peny. Elektronik Kantor"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Office Electronics depreciation.",
+        "id": "Akun kontra untuk penyusutan Elektronik Kantor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281430",
+      "code": "12281430",
+      "name": {
+        "en_US": "Accum. Depr. - Appliances",
+        "id": "Akum. Peny. Peralatan Pantry"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Appliances depreciation.",
+        "id": "Akun kontra untuk penyusutan Peralatan Pantry."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281500",
+      "code": "12281500",
+      "name": {
+        "en_US": "Accum. Depr. - Furniture (Wood/Rattan)",
+        "id": "Akum. Peny. Perabot (Kayu/Rotan)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Wood/Rattan Furniture depreciation.",
+        "id": "Akun kontra untuk penyusutan Perabot Kayu/Rotan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281510",
+      "code": "12281510",
+      "name": {
+        "en_US": "Accum. Depr. - Furniture (Metal/Mixed)",
+        "id": "Akum. Peny. Perabot (Logam/Campuran)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Metal/Mixed Furniture depreciation.",
+        "id": "Akun kontra untuk penyusutan Perabot Logam/Campuran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281600",
+      "code": "12281600",
+      "name": {
+        "en_US": "Accum. Depr. - Building Installations",
+        "id": "Akum. Peny. Instalasi Gedung"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Building Installations depreciation.",
+        "id": "Akun kontra untuk penyusutan Instalasi Gedung."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281610",
+      "code": "12281610",
+      "name": {
+        "en_US": "Accum. Depr. - Light Machinery",
+        "id": "Akum. Peny. Mesin Ringan"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Light Machinery depreciation.",
+        "id": "Akun kontra untuk penyusutan Mesin Ringan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281620",
+      "code": "12281620",
+      "name": {
+        "en_US": "Accum. Depr. - Heavy Machinery",
+        "id": "Akum. Peny. Mesin Berat"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Heavy Machinery depreciation.",
+        "id": "Akun kontra untuk penyusutan Mesin Berat."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281630",
+      "code": "12281630",
+      "name": {
+        "en_US": "Accum. Depr. - Heavy Construction Equip",
+        "id": "Akum. Peny. Alat Berat Konstruksi"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Heavy Construction Equipment depreciation.",
+        "id": "Akun kontra untuk penyusutan Alat Berat Konstruksi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_12281700",
+      "code": "12281700",
+      "name": {
+        "en_US": "Accum. Amortization - Software Licenses",
+        "id": "Akum. Amortisasi Lisensi Software"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Contra account for Software Licenses amortization.",
+        "id": "Akun kontra untuk amortisasi Lisensi Software."
+      }
+    },
+    {
+      "xmlid": "l10n_id_19999991",
+      "code": "19999991",
+      "name": {
+        "en_US": "Funds in Transit",
+        "id": "Dana Dalam Perjalanan"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Funds being transferred between accounts",
+        "id": "Dana yang sedang dipindahkan antar rekening."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100011",
+      "code": "21100011",
+      "name": {
+        "en_US": "VAT Payable",
+        "id": "Hutang PPN"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "VAT Payable from the net of Input and Output VAT.",
+        "id": "Hutang PPN dari selisih PPN masukan dan keluaran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100012",
+      "code": "21100012",
+      "name": {
+        "en_US": "STLG Payable",
+        "id": "Hutang PPN Barang Mewah"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "VAT Payable - luxury goods from the net of Input and Output VAT.",
+        "id": "Hutang PPN barang mewah dari selisih PPN masukan dan keluaran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100014",
+      "code": "21100014",
+      "name": {
+        "en_US": "PPh 29",
+        "id": "PPh 29"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Corporate tax payable for the year (PPh 29)",
+        "id": "Pajak badan terutang untuk tahun berjalan (PPh 29)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100010",
+      "code": "21100010",
+      "name": {
+        "en_US": "Account Payable",
+        "id": "Hutang Usaha"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Amounts owed to the company by customers",
+        "id": "Jumlah yang terutang oleh pelanggan kepada perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100020",
+      "code": "21100020",
+      "name": {
+        "en_US": "Shareholder Deposit",
+        "id": "Setoran Pemegang Saham"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Deposits received from shareholders",
+        "id": "Setoran yang diterima dari pemegang saham."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100030",
+      "code": "21100030",
+      "name": {
+        "en_US": "Third-Party Deposit",
+        "id": "Setoran Pihak Ketiga"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Deposits received from third parties",
+        "id": "Setoran yang diterima dari pihak ketiga."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21100040",
+      "code": "21100040",
+      "name": {
+        "en_US": "Salary Deposit",
+        "id": "Setoran Gaji"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Salary payable to employees",
+        "id": "Gaji yang harus dibayarkan kepada karyawan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21210010",
+      "code": "21210010",
+      "name": {
+        "en_US": "Tax Payable PPh 21",
+        "id": "Pajak Terutang PPh 21"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Tax payable for employee income (PPh 21)",
+        "id": "Pajak terutang untuk penghasilan karyawan (PPh 21)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21210020",
+      "code": "21210020",
+      "name": {
+        "en_US": "Tax Payable PPh 22",
+        "id": "Pajak Terutang PPh 22"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Tax payable for export/import (PPh 22)",
+        "id": "Pajak terutang untuk ekspor/impor (PPh 22)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21210030",
+      "code": "21210030",
+      "name": {
+        "en_US": "Tax Payable PPh 23",
+        "id": "Pajak Terutang PPh 23"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Tax payable on services (PPh 23)",
+        "id": "Pajak terutang atas jasa (PPh 23)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21210040",
+      "code": "21210040",
+      "name": {
+        "en_US": "Tax Payable PPh 25",
+        "id": "Pajak Terutang PPh 25"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Corporate tax payable (PPh 25)",
+        "id": "Pajak badan terutang (PPh 25)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21210050",
+      "code": "21210050",
+      "name": {
+        "en_US": "Tax Payable 4 (2)",
+        "id": "Pajak Terutang 4(2)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Tax payable under Article 4(2)",
+        "id": "Pajak terutang sesuai Pasal 4(2)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21210060",
+      "code": "21210060",
+      "name": {
+        "en_US": "Tax Payable PPh 26",
+        "id": "Pajak Terutang PPh 26"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Tax payable on services and income for foreign taxpayers (PPh 26)",
+        "id": "Utang pajak atas jasa dan penghasilan untuk wajib pajak luar negeri (PPh 26)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_21221010",
+      "code": "21221010",
+      "name": {
+        "en_US": "VAT Sales",
+        "id": "PPN Keluaran"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "VAT collected on sales",
+        "id": "PPN yang dipungut dari penjualan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_22110010",
+      "code": "22110010",
+      "name": {
+        "en_US": "Bank Loan",
+        "id": "Pinjaman Bank"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Loans obtained from banks",
+        "id": "Pinjaman yang diterima dari bank."
+      }
+    },
+    {
+      "xmlid": "l10n_id_22110020",
+      "code": "22110020",
+      "name": {
+        "en_US": "Leasing Deposit",
+        "id": "Uang Muka Leasing"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Deposit for leasing agreements",
+        "id": "Uang muka untuk perjanjian leasing."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110010",
+      "code": "25110010",
+      "name": {
+        "en_US": "Accrued Payable Electricity",
+        "id": "Hutang Listrik Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Electricity expenses accrued but not yet paid",
+        "id": "Beban listrik yang terakru tetapi belum dibayar."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110020",
+      "code": "25110020",
+      "name": {
+        "en_US": "Accrued Payable BPJS Ketenagakerjaan",
+        "id": "Hutang BPJS Ketenagakerjaan Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Social security contributions accrued",
+        "id": "Iuran jaminan sosial yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110030",
+      "code": "25110030",
+      "name": {
+        "en_US": "Accrued Payable Water",
+        "id": "Hutang Air Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Water expenses accrued but not yet paid",
+        "id": "Beban air yang terakru tetapi belum dibayar."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110040",
+      "code": "25110040",
+      "name": {
+        "en_US": "Accrued Payable Telp & Internet",
+        "id": "Hutang Telp & Internet Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Telephone and internet expenses accrued",
+        "id": "Beban telepon dan internet yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110050",
+      "code": "25110050",
+      "name": {
+        "en_US": "Accrued Payable Security Management",
+        "id": "Hutang Keamanan Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Security management fees accrued",
+        "id": "Biaya keamanan yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110060",
+      "code": "25110060",
+      "name": {
+        "en_US": "Accrued Payable Bank",
+        "id": "Hutang Bank Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Bank-related fees accrued",
+        "id": "Biaya terkait bank yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110070",
+      "code": "25110070",
+      "name": {
+        "en_US": "Accrued Payable PBB",
+        "id": "Hutang PBB Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Property tax accrued (PBB)",
+        "id": "Pajak properti yang terakru (PBB)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110080",
+      "code": "25110080",
+      "name": {
+        "en_US": "Accrued Payable Business License",
+        "id": "Hutang Lisensi Usaha Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Business license fees accrued",
+        "id": "Biaya lisensi usaha yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110090",
+      "code": "25110090",
+      "name": {
+        "en_US": "Accrued Payable Insurance",
+        "id": "Hutang Asuransi Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Insurance premiums accrued but unpaid",
+        "id": "Premi asuransi yang terakru tetapi belum dibayar."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110100",
+      "code": "25110100",
+      "name": {
+        "en_US": "Accrued Payable Education",
+        "id": "Hutang Pendidikan Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Education-related expenses accrued",
+        "id": "Beban pendidikan yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110110",
+      "code": "25110110",
+      "name": {
+        "en_US": "Accrued Payable BPJS Kesehatan",
+        "id": "Hutang BPJS Kesehatan Terakru"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Health insurance accrued expenses",
+        "id": "Beban asuransi kesehatan yang terakru."
+      }
+    },
+    {
+      "xmlid": "l10n_id_25110120",
+      "code": "25110120",
+      "name": {
+        "en_US": "Accrued Expense",
+        "id": "Beban yang Masih Harus Dibayar"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expense incurred for goods or services that has not yet been paid or invoiced",
+        "id": "Beban yang telah terjadi tetapi belum dibayar atau belum diterima fakturnya"
+      }
+    },
+    {
+      "xmlid": "l10n_id_28110010",
+      "code": "28110010",
+      "name": {
+        "en_US": "Advance Sales",
+        "id": "Penjualan Dimuka"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Revenue received in advance from customers",
+        "id": "Pendapatan yang diterima di muka dari pelanggan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_28110020",
+      "code": "28110020",
+      "name": {
+        "en_US": "Customer Deposit",
+        "id": "Deposit Pelanggan"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Deposits received from customers",
+        "id": "Deposit yang diterima dari pelanggan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_28110030",
+      "code": "28110030",
+      "name": {
+        "en_US": "Deferred Revenue",
+        "id": "Pendapatan Diterima Dimuka"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Income received in advance for goods or services",
+        "id": "Pendapatan diterima dimuka untuk suatu jasa atau barang."
+      }
+    },
+    {
+      "xmlid": "l10n_id_29000000",
+      "code": "29000000",
+      "name": {
+        "en_US": "Interim Stock",
+        "id": "Stok Sementara"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Stock temporarily recorded during inventory processing",
+        "id": "Stok yang dicatat sementara saat proses inventaris."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31100010",
+      "code": "31100010",
+      "name": {
+        "en_US": "Authorized Capital",
+        "id": "Modal Disahkan"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Companys authorized capital",
+        "id": "Modal yang telah disahkan perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31100020",
+      "code": "31100020",
+      "name": {
+        "en_US": "Paid Capital",
+        "id": "Modal Disetor"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Capital actually paid by shareholders",
+        "id": "Modal yang benar-benar disetor oleh pemegang saham."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31100030",
+      "code": "31100030",
+      "name": {
+        "en_US": "Unpaid Capital",
+        "id": "Modal Belum Disetor"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Capital committed but not yet paid by shareholders",
+        "id": "Modal yang dijanjikan tetapi belum disetor oleh pemegang saham."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31100040",
+      "code": "31100040",
+      "name": {
+        "en_US": "Prive (Personal Retrieval)",
+        "id": "Prive (Pengambilan Pribadi)"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Owner withdrawals from the company",
+        "id": "Penarikan dana oleh pemilik dari perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31210010",
+      "code": "31210010",
+      "name": {
+        "en_US": "Capital Reserves",
+        "id": "Cadangan Modal"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Reserves set aside from profits",
+        "id": "Cadangan yang disisihkan dari laba."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31510010",
+      "code": "31510010",
+      "name": {
+        "en_US": "Past Profit & Loss",
+        "id": "Laba & Rugi Tahun Lalu"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Profit and loss carried over from previous periods",
+        "id": "Laba dan rugi yang dibawa dari periode sebelumnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_31510020",
+      "code": "31510020",
+      "name": {
+        "en_US": "Ongoing Profit & Loss",
+        "id": "Laba & Rugi Berjalan"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Profit and loss for the current period",
+        "id": "Laba dan rugi untuk periode berjalan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_39000000",
+      "code": "39000000",
+      "name": {
+        "en_US": "Historical Balance",
+        "id": "Saldo Historis"
+      },
+      "accountType": "equity",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Historical balance from previous periods",
+        "id": "Saldo historis dari periode sebelumnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_41000010",
+      "code": "41000010",
+      "name": {
+        "en_US": "Sales",
+        "id": "Penjualan"
+      },
+      "accountType": "income",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Revenue from goods or services sold",
+        "id": "Pendapatan dari barang atau jasa yang dijual."
+      }
+    },
+    {
+      "xmlid": "l10n_id_42000060",
+      "code": "42000060",
+      "name": {
+        "en_US": "Sales Refund",
+        "id": "Pengembalian Penjualan"
+      },
+      "accountType": "income",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Refunds given to customers",
+        "id": "Pengembalian yang diberikan kepada pelanggan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_42000070",
+      "code": "42000070",
+      "name": {
+        "en_US": "Sales Discount",
+        "id": "Diskon Penjualan"
+      },
+      "accountType": "income",
+      "reconcile": true,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Discounts given to customers on sales",
+        "id": "Diskon yang diberikan kepada pelanggan atas penjualan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_51000010",
+      "code": "51000010",
+      "name": {
+        "en_US": "Cost of Goods Sold",
+        "id": "Harga Pokok Penjualan"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Direct cost of goods sold",
+        "id": "Biaya langsung dari barang yang dijual."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100000",
+      "code": "61100000",
+      "name": {
+        "en_US": "Expenses",
+        "id": "Beban"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "General company expenses",
+        "id": "Beban perusahaan secara umum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100010",
+      "code": "61100010",
+      "name": {
+        "en_US": "Employee Salary",
+        "id": "Gaji Karyawan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Salaries paid to employees",
+        "id": "Gaji yang dibayarkan kepada karyawan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100020",
+      "code": "61100020",
+      "name": {
+        "en_US": "Employee Bonus / Benefits",
+        "id": "Bonus / Tunjangan Karyawan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Bonuses and benefits for employees",
+        "id": "Bonus dan tunjangan untuk karyawan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100030",
+      "code": "61100030",
+      "name": {
+        "en_US": "Employee Overtime Pay",
+        "id": "Lembur Karyawan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Overtime pay for employees",
+        "id": "Bayaran lembur untuk karyawan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100040",
+      "code": "61100040",
+      "name": {
+        "en_US": "Employees Compensation",
+        "id": "Kompensasi Karyawan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Compensation expenses for employees",
+        "id": "Beban kompensasi untuk karyawan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100050",
+      "code": "61100050",
+      "name": {
+        "en_US": "Tax Allowance Expense",
+        "id": "Beban Tunjangan Pajak"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Additional payroll expense under the Gross Up method",
+        "id": "Beban penggajian tambahan pada metode Gross Up."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100060",
+      "code": "61100060",
+      "name": {
+        "en_US": "BPJS Expense",
+        "id": "Beban BPJS"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Company BPJS contribution expense",
+        "id": "Beban kontribusi BPJS perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100100",
+      "code": "61100100",
+      "name": {
+        "en_US": "Pph 21 Benefit",
+        "id": "Manfaat PPh 21"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Employee tax-related benefits (PPh 21)",
+        "id": "Manfaat terkait pajak karyawan (PPh 21)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100110",
+      "code": "61100110",
+      "name": {
+        "en_US": "PPh 22 Final",
+        "id": "PPh 22 Final"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Income tax for PPh22 withheld on trade or commercial activities",
+        "id": "Pajak Penghasilan (PPh) Pasal 22 yang dipungut atas kegiatan perdagangan atau komersial"
+      }
+    },
+    {
+      "xmlid": "l10n_id_61100120",
+      "code": "61100120",
+      "name": {
+        "en_US": "PPh 4(2) Final",
+        "id": "PPh 4(2) Final"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Income tax for PPh 4(2) withheld directly at the time of the transaction",
+        "id": "Pajak Penghasilan (PPh) Pasal 4(2) yang dipotong langsung pada saat transaksi"
+      }
+    },
+    {
+      "xmlid": "l10n_id_63110010",
+      "code": "63110010",
+      "name": {
+        "en_US": "Phone & Internet",
+        "id": "Telepon & Internet"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Telecommunication expenses",
+        "id": "Beban telekomunikasi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_63110020",
+      "code": "63110020",
+      "name": {
+        "en_US": "Water, Electricity, Gas",
+        "id": "Air, Listrik, Gas"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Utility expenses for office",
+        "id": "Beban utilitas untuk kantor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_63110030",
+      "code": "63110030",
+      "name": {
+        "en_US": "Research & Development",
+        "id": "Riset & Pengembangan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses related to R&D activities",
+        "id": "Beban terkait aktivitas riset & pengembangan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_63110040",
+      "code": "63110040",
+      "name": {
+        "en_US": "Office Equipment",
+        "id": "Peralatan Kantor"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses for office equipment",
+        "id": "Beban untuk peralatan kantor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_63110041",
+      "code": "63110041",
+      "name": {
+        "en_US": "Other Necessities",
+        "id": "Keperluan Lain"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Miscellaneous office necessities",
+        "id": "Keperluan kantor lainnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_64110050",
+      "code": "64110050",
+      "name": {
+        "en_US": "Post Necessities",
+        "id": "Keperluan Pos"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses for postal services",
+        "id": "Beban untuk jasa pos."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110000",
+      "code": "65110000",
+      "name": {
+        "en_US": "Fees",
+        "id": "Biaya"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "General fees incurred by the company",
+        "id": "Biaya umum yang ditanggung perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110010",
+      "code": "65110010",
+      "name": {
+        "en_US": "Licensing Fees",
+        "id": "Biaya Lisensi"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Fees for licenses",
+        "id": "Biaya untuk lisensi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110020",
+      "code": "65110020",
+      "name": {
+        "en_US": "Bank Administration Fees",
+        "id": "Biaya Administrasi Bank"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Bank service and administration fees",
+        "id": "Biaya layanan dan administrasi bank."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110030",
+      "code": "65110030",
+      "name": {
+        "en_US": "Consultant Fees",
+        "id": "Biaya Konsultan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Fees paid to consultants",
+        "id": "Biaya yang dibayarkan kepada konsultan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110040",
+      "code": "65110040",
+      "name": {
+        "en_US": "Rental Costs",
+        "id": "Biaya Sewa"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Costs related to rentals",
+        "id": "Beban terkait sewa."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110041",
+      "code": "65110041",
+      "name": {
+        "en_US": "Vehicle Rent",
+        "id": "Sewa Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Rental costs for vehicles",
+        "id": "Biaya sewa kendaraan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110042",
+      "code": "65110042",
+      "name": {
+        "en_US": "Office Rent",
+        "id": "Sewa Kantor"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Rental costs for office space",
+        "id": "Beban sewa ruang kantor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110050",
+      "code": "65110050",
+      "name": {
+        "en_US": "Insurance Costs",
+        "id": "Biaya Asuransi"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "General insurance expenses",
+        "id": "Beban asuransi umum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110051",
+      "code": "65110051",
+      "name": {
+        "en_US": "Vehicle Insurance",
+        "id": "Asuransi Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Insurance for company vehicles",
+        "id": "Asuransi untuk kendaraan perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110052",
+      "code": "65110052",
+      "name": {
+        "en_US": "Fire Insurance",
+        "id": "Asuransi Kebakaran"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Fire insurance premiums",
+        "id": "Premi asuransi kebakaran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110053",
+      "code": "65110053",
+      "name": {
+        "en_US": "Professional Insurance",
+        "id": "Asuransi Profesional"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Insurance for professional risks",
+        "id": "Asuransi untuk risiko profesional."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110054",
+      "code": "65110054",
+      "name": {
+        "en_US": "Legal Protection Insurance",
+        "id": "Asuransi Perlindungan Hukum"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Insurance covering legal matters",
+        "id": "Asuransi yang mencakup masalah hukum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110055",
+      "code": "65110055",
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "id": "Asuransi Tanggung Jawab Profesional"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Insurance covering professional liabilities",
+        "id": "Asuransi untuk tanggung jawab profesional."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110070",
+      "code": "65110070",
+      "name": {
+        "en_US": "Income Tax Expenses (CIT)",
+        "id": "Income Tax Expenses (CIT)"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "General taxes paid by the company",
+        "id": "Pajak umum yang dibayarkan perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110071",
+      "code": "65110071",
+      "name": {
+        "en_US": "Property Tax",
+        "id": "Pajak Properti"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Property tax expenses",
+        "id": "Beban pajak properti."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110072",
+      "code": "65110072",
+      "name": {
+        "en_US": "Vehicle Taxes",
+        "id": "Pajak Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Taxes for company vehicles",
+        "id": "Pajak untuk kendaraan perusahaan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110090",
+      "code": "65110090",
+      "name": {
+        "en_US": "Shipping Costs",
+        "id": "Biaya Pengiriman"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Costs for shipping goods",
+        "id": "Beban untuk pengiriman barang."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110150",
+      "code": "65110150",
+      "name": {
+        "en_US": "Maintenance Costs",
+        "id": "Biaya Pemeliharaan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "General maintenance expenses",
+        "id": "Beban pemeliharaan umum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110151",
+      "code": "65110151",
+      "name": {
+        "en_US": "Office Maintenance Services",
+        "id": "Jasa Pemeliharaan Kantor"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Maintenance services for office",
+        "id": "Jasa pemeliharaan untuk kantor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110152",
+      "code": "65110152",
+      "name": {
+        "en_US": "Asset Maintenance Costs",
+        "id": "Biaya Pemeliharaan Aset"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Costs to maintain fixed assets",
+        "id": "Beban untuk pemeliharaan aset tetap."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110153",
+      "code": "65110153",
+      "name": {
+        "en_US": "Building Maintenance Costs",
+        "id": "Biaya Pemeliharaan Gedung"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Costs for maintaining buildings",
+        "id": "Beban untuk pemeliharaan gedung."
+      }
+    },
+    {
+      "xmlid": "l10n_id_65110154",
+      "code": "65110154",
+      "name": {
+        "en_US": "Vehicle Maintenance",
+        "id": "Pemeliharaan Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Vehicle maintenance expenses",
+        "id": "Beban pemeliharaan kendaraan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110000",
+      "code": "66110000",
+      "name": {
+        "en_US": "Office Supplies",
+        "id": "Alat Tulis Kantor"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "General office supply expenses",
+        "id": "Beban perlengkapan kantor umum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110010",
+      "code": "66110010",
+      "name": {
+        "en_US": "Vehicle Fuel",
+        "id": "Bahan Bakar Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Fuel expenses for vehicles",
+        "id": "Beban bahan bakar kendaraan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110020",
+      "code": "66110020",
+      "name": {
+        "en_US": "Office Services",
+        "id": "Layanan Kantor"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Services used in office operations",
+        "id": "Layanan yang digunakan dalam operasional kantor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110030",
+      "code": "66110030",
+      "name": {
+        "en_US": "Vehicle Service",
+        "id": "Servis Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Maintenance and service costs for vehicles",
+        "id": "Beban perawatan dan servis kendaraan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110040",
+      "code": "66110040",
+      "name": {
+        "en_US": "Vehicle Parking & Toll Fee",
+        "id": "Biaya Parkir & Tol Kendaraan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Parking and toll fees for vehicles",
+        "id": "Biaya parkir dan tol kendaraan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110100",
+      "code": "66110100",
+      "name": {
+        "en_US": "Raw Materials",
+        "id": "Bahan Baku"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses for raw materials used in production",
+        "id": "Beban untuk bahan baku yang digunakan dalam produksi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110110",
+      "code": "66110110",
+      "name": {
+        "en_US": "Accounting",
+        "id": "Akuntansi"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Accounting service expenses",
+        "id": "Beban jasa akuntansi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110120",
+      "code": "66110120",
+      "name": {
+        "en_US": "Consumables",
+        "id": "Barang Habis Pakai"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses for consumable items",
+        "id": "Beban untuk barang habis pakai."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110130",
+      "code": "66110130",
+      "name": {
+        "en_US": "Stock Variation",
+        "id": "Perubahan Persediaan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Represents the difference in value between Opening Stock and Closing Stock for the period.",
+        "id": "Mencerminkan selisih nilai antara Persediaan Awal dan Persediaan Akhir pada periode berjalan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110140",
+      "code": "66110140",
+      "name": {
+        "en_US": "Legal Expenses",
+        "id": "Beban Hukum"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Legal service expenses",
+        "id": "Beban jasa hukum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110150",
+      "code": "66110150",
+      "name": {
+        "en_US": "Studies & Works",
+        "id": "Studi & Pekerjaan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses related to studies or projects",
+        "id": "Beban terkait studi atau proyek."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110160",
+      "code": "66110160",
+      "name": {
+        "en_US": "Software",
+        "id": "Perangkat Lunak"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Software-related expenses",
+        "id": "Beban terkait perangkat lunak."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110170",
+      "code": "66110170",
+      "name": {
+        "en_US": "General Subcontracting",
+        "id": "Subkontrak Umum"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses paid to subcontractors",
+        "id": "Beban yang dibayarkan ke subkontraktor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110180",
+      "code": "66110180",
+      "name": {
+        "en_US": "Administration Fees",
+        "id": "Biaya Administrasi"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Administrative fees",
+        "id": "Biaya administrasi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110190",
+      "code": "66110190",
+      "name": {
+        "en_US": "Goods for Resale",
+        "id": "Barang untuk Dijual Kembali"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Purchases for resale",
+        "id": "Pembelian untuk dijual kembali."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110200",
+      "code": "66110200",
+      "name": {
+        "en_US": "Membership Fees",
+        "id": "Iuran Keanggotaan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Membership and subscription fees",
+        "id": "Iuran keanggotaan dan langganan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110210",
+      "code": "66110210",
+      "name": {
+        "en_US": "Flights",
+        "id": "Tiket Pesawat"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Airfare expenses",
+        "id": "Beban tiket pesawat."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110220",
+      "code": "66110220",
+      "name": {
+        "en_US": "Hotels",
+        "id": "Hotel"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Hotel accommodation expenses",
+        "id": "Beban akomodasi hotel."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110230",
+      "code": "66110230",
+      "name": {
+        "en_US": "Public Transportation",
+        "id": "Transportasi Umum"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Public transport expenses",
+        "id": "Beban transportasi umum."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110240",
+      "code": "66110240",
+      "name": {
+        "en_US": "Other Travel Costs",
+        "id": "Beban Perjalanan Lainnya"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Miscellaneous travel expenses",
+        "id": "Beban perjalanan lainnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110250",
+      "code": "66110250",
+      "name": {
+        "en_US": "Advertising",
+        "id": "Iklan"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Advertising and promotion expenses",
+        "id": "Beban iklan dan promosi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110260",
+      "code": "66110260",
+      "name": {
+        "en_US": "Business Gift",
+        "id": "Hadiah Bisnis"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Gifts for business purposes",
+        "id": "Hadiah untuk keperluan bisnis."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110270",
+      "code": "66110270",
+      "name": {
+        "en_US": "Other Personnel Costs",
+        "id": "Beban Personil Lainnya"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Miscellaneous personnel-related costs",
+        "id": "Beban personil lainnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110280",
+      "code": "66110280",
+      "name": {
+        "en_US": "Bar & Restaurant",
+        "id": "Bar & Restoran"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses for meals at bars and restaurants",
+        "id": "Beban untuk makanan di bar dan restoran."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110290",
+      "code": "66110290",
+      "name": {
+        "en_US": "Food: Reception & Delivery",
+        "id": "Makanan: Resepsi & Pengiriman"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Food expenses for receptions and deliveries",
+        "id": "Beban makanan untuk resepsi dan pengiriman."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110300",
+      "code": "66110300",
+      "name": {
+        "en_US": "Training and Documentation",
+        "id": "Pelatihan & Dokumentasi"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Expenses for employee training and documentation",
+        "id": "Beban untuk pelatihan karyawan dan dokumentasi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110310",
+      "code": "66110310",
+      "name": {
+        "en_US": "Social Security",
+        "id": "Jaminan Sosial"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Social security contributions",
+        "id": "Iuran jaminan sosial."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110320",
+      "code": "66110320",
+      "name": {
+        "en_US": "Property Tax",
+        "id": "Pajak Properti"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Property tax expenses",
+        "id": "Beban pajak properti."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110330",
+      "code": "66110330",
+      "name": {
+        "en_US": "Import Fees",
+        "id": "Biaya Impor"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Fees related to importing goods",
+        "id": "Biaya terkait impor barang."
+      }
+    },
+    {
+      "xmlid": "l10n_id_66110340",
+      "code": "66110340",
+      "name": {
+        "en_US": "Bank Fees",
+        "id": "Biaya Bank"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Bank service charges",
+        "id": "Beban biaya layanan bank."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100010",
+      "code": "67100010",
+      "name": {
+        "en_US": "Depreciation Exp - Buildings Permanent",
+        "id": "Beban Penyusutan - Bangunan Permanen"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Systematic allocation of the cost of long-term, durable structures (e.g., concrete/brick) over their useful life.",
+        "id": "Alokasi sistematis atas biaya perolehan bangunan permanen (beton/bata) yang memiliki masa manfaat jangka panjang."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100020",
+      "code": "67100020",
+      "name": {
+        "en_US": "Depreciation Exp - Buildings Non-Permanent",
+        "id": "Beban Penyusutan - Bangunan Tidak Permanen"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Periodic expense for temporary or semi-permanent structures (e.g., sheds, containers) with a shorter lifespan.",
+        "id": "Beban periodik untuk bangunan semi-permanen atau sementara (seperti bedeng atau kontainer) dengan masa manfaat pendek."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100030",
+      "code": "67100030",
+      "name": {
+        "en_US": "Depreciation Exp - Motorcycles",
+        "id": "Beban Penyusutan - Sepeda Motor"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Depreciation of two-wheeled motorized vehicles used for business operations or delivery.",
+        "id": "Penyusutan untuk kendaraan roda dua yang digunakan untuk operasional bisnis atau pengiriman."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100040",
+      "code": "67100040",
+      "name": {
+        "en_US": "Depreciation Exp - Operational Vehicles",
+        "id": "Beban Penyusutan - Kendaraan Operasional"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Cost allocation for standard company cars, SUVs, and vans used for administrative and daily business tasks.",
+        "id": "Alokasi biaya untuk kendaraan standar perusahaan seperti mobil dinas, SUV, atau van operasional."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100050",
+      "code": "67100050",
+      "name": {
+        "en_US": "Depreciation Exp - Heavy Vehicles",
+        "id": "Beban Penyusutan - Kendaraan Berat"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Depreciation for large-scale transport assets such as dump trucks, prime movers, or large buses.",
+        "id": "Penyusutan untuk kendaraan angkutan berat seperti truk dump, truk trailer, atau bus besar."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100060",
+      "code": "67100060",
+      "name": {
+        "en_US": "Depreciation Exp - IT Equipment",
+        "id": "Beban Penyusutan - Peralatan TI"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Allocation of cost for computing hardware, including servers, laptops, desktops, and networking gear.",
+        "id": "Alokasi biaya perangkat keras komputer, termasuk server, laptop, desktop, dan perangkat jaringan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100070",
+      "code": "67100070",
+      "name": {
+        "en_US": "Depreciation Exp - Communication Devices",
+        "id": "Beban Penyusutan - Perangkat Komunikasi"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Periodic expense for mobile phones, PBX systems, and other telecommunications hardware.",
+        "id": "Beban periodik untuk alat komunikasi seperti telepon seluler, sistem PBX, dan perangkat telekomunikasi lainnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100080",
+      "code": "67100080",
+      "name": {
+        "en_US": "Depreciation Exp - Office Electronics",
+        "id": "Beban Penyusutan - Elektronik Kantor"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Depreciation for office peripherals such as printers, scanners, photocopiers, and projectors.",
+        "id": "Penyusutan untuk perangkat elektronik kantor seperti printer, scanner, mesin fotokopi, dan proyektor."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100090",
+      "code": "67100090",
+      "name": {
+        "en_US": "Depreciation Exp - Appliances",
+        "id": "Beban Penyusutan - Peralatan Rumah Tangga"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Cost allocation for utility equipment like refrigerators, microwaves, and air conditioning units.",
+        "id": "Alokasi biaya untuk peralatan penunjang seperti kulkas, microwave, dispenser, dan unit AC."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100100",
+      "code": "67100100",
+      "name": {
+        "en_US": "Depreciation Exp - Furniture (Wood/Rattan)",
+        "id": "Beban Penyusutan - Furnitur (Kayu/Rotan)"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Depreciation for furniture made primarily of organic materials, such as wooden desks and cabinets.",
+        "id": "Penyusutan untuk furnitur yang berbahan dasar kayu atau rotan, seperti meja dan lemari kayu."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100110",
+      "code": "67100110",
+      "name": {
+        "en_US": "Depreciation Exp - Furniture (Metal/Mixed)",
+        "id": "Beban Penyusutan - Furnitur (Logam/Campuran)"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Depreciation for durable furniture like steel filing cabinets and metal-framed workstations.",
+        "id": "Penyusutan untuk furnitur tahan lama berbahan logam atau campuran, seperti lemari arsip besi."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100120",
+      "code": "67100120",
+      "name": {
+        "en_US": "Depreciation Exp - Building Installations",
+        "id": "Beban Penyusutan - Instalasi Bangunan"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Allocation of cost for integrated systems like electrical wiring, plumbing, and HVAC systems.",
+        "id": "Alokasi biaya untuk instalasi bangunan seperti sistem kelistrikan, pemipaan (plumbing), dan sistem tata udara (HVAC)."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100130",
+      "code": "67100130",
+      "name": {
+        "en_US": "Depreciation Exp - Light Machinery",
+        "id": "Beban Penyusutan - Mesin Ringan"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Periodic expense for small-scale industrial tools, small generators, and portable equipment.",
+        "id": "Beban periodik untuk mesin industri skala kecil, perkakas mesin, atau generator portabel."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100140",
+      "code": "67100140",
+      "name": {
+        "en_US": "Depreciation Exp - Heavy Machinery",
+        "id": "Beban Penyusutan - Mesin Berat"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Cost allocation for large-scale production lines, industrial plant machinery, and stationary power plants.",
+        "id": "Alokasi biaya untuk mesin produksi skala besar, mesin pabrik, atau pembangkit listrik stasioner."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100150",
+      "code": "67100150",
+      "name": {
+        "en_US": "Depreciation Exp - Heavy Construction Equip",
+        "id": "Beban Penyusutan - Peralatan Konstruksi Berat"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Depreciation for site-specific machinery like excavators, cranes, and bulldozers.",
+        "id": "Penyusutan untuk alat berat konstruksi seperti ekskavator, crane, buldoser, dan mesin penggilas."
+      }
+    },
+    {
+      "xmlid": "l10n_id_67100160",
+      "code": "67100160",
+      "name": {
+        "en_US": "Amortization Exp - Software Licenses",
+        "id": "Beban Amortisasi - Lisensi Perangkat Lunak"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Systematic write-off of the cost of intangible software assets and licenses over their legal or useful life.",
+        "id": "Penghapusan biaya aset tak berwujud secara sistematis untuk lisensi perangkat lunak selama masa manfaatnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_69000000",
+      "code": "69000000",
+      "name": {
+        "en_US": "Other Expenses",
+        "id": "Beban Lainnya"
+      },
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Miscellaneous company expenses",
+        "id": "Beban perusahaan lainnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_81100010",
+      "code": "81100010",
+      "name": {
+        "en_US": "Interest Income",
+        "id": "Pendapatan Bunga"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Income from interest earned",
+        "id": "Pendapatan dari bunga yang diperoleh."
+      }
+    },
+    {
+      "xmlid": "l10n_id_81100020",
+      "code": "81100020",
+      "name": {
+        "en_US": "Deposit Income",
+        "id": "Pendapatan Deposit"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Income from deposits",
+        "id": "Pendapatan dari deposit."
+      }
+    },
+    {
+      "xmlid": "l10n_id_81100030",
+      "code": "81100030",
+      "name": {
+        "en_US": "Foreign Exchange Gain",
+        "id": "Keuntungan Valuta Asing"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Gain from foreign currency fluctuations",
+        "id": "Keuntungan dari fluktuasi mata uang asing."
+      }
+    },
+    {
+      "xmlid": "l10n_id_81100040",
+      "code": "81100040",
+      "name": {
+        "en_US": "Other Income",
+        "id": "Pendapatan Lainnya"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Miscellaneous income",
+        "id": "Pendapatan lainnya."
+      }
+    },
+    {
+      "xmlid": "l10n_id_81100050",
+      "code": "81100050",
+      "name": {
+        "en_US": "Gain on Sale of Fixed Assets",
+        "id": "Keuntungan Penjualan Aset Tetap"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Profit from selling fixed assets",
+        "id": "Keuntungan dari penjualan aset tetap."
+      }
+    },
+    {
+      "xmlid": "l10n_id_91100010",
+      "code": "91100010",
+      "name": {
+        "en_US": "Interest Expense",
+        "id": "Beban Bunga"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Interest paid on loans and debts",
+        "id": "Beban bunga atas pinjaman dan hutang."
+      }
+    },
+    {
+      "xmlid": "l10n_id_91100020",
+      "code": "91100020",
+      "name": {
+        "en_US": "Foreign Exchange Loss",
+        "id": "Kerugian Valuta Asing"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Loss from foreign currency fluctuations",
+        "id": "Kerugian dari fluktuasi mata uang asing."
+      }
+    },
+    {
+      "xmlid": "l10n_id_91100030",
+      "code": "91100030",
+      "name": {
+        "en_US": "Loss on Sale of Fixed Assets",
+        "id": "Kerugian Penjualan Aset Tetap"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Loss from selling fixed assets",
+        "id": "Kerugian dari penjualan aset tetap."
+      }
+    },
+    {
+      "xmlid": "l10n_id_99900001",
+      "code": "99900001",
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "id": "Kerugian Selisih Kas"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Loss due to cash differences",
+        "id": "Kerugian akibat selisih kas."
+      }
+    },
+    {
+      "xmlid": "l10n_id_99900002",
+      "code": "99900002",
+      "name": {
+        "en_US": "Cash Difference Gain",
+        "id": "Keuntungan Selisih Kas"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Gain due to cash differences",
+        "id": "Keuntungan akibat selisih kas."
+      }
+    },
+    {
+      "xmlid": "l10n_id_99900003",
+      "code": "99900003",
+      "name": {
+        "en_US": "Cash Discount Loss",
+        "id": "Kerugian Diskon Kas"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Loss due to cash discounts given",
+        "id": "Kerugian akibat diskon kas yang diberikan."
+      }
+    },
+    {
+      "xmlid": "l10n_id_99900004",
+      "code": "99900004",
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "id": "Keuntungan Diskon Kas"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Gain due to cash discounts received",
+        "id": "Keuntungan akibat diskon kas yang diterima."
+      }
+    },
+    {
+      "xmlid": "l10n_id_99999900",
+      "code": "99999900",
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "id": "Laba/Rugi Tidak Didistribusikan"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": null,
+      "depreciationModelXmlid": null,
+      "taxXmlids": [],
+      "description": {
+        "en_US": "Profits or losses not yet distributed",
+        "id": "Laba atau rugi yang belum didistribusikan."
+      }
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "default_tax_group",
+      "name": {
+        "en_US": "Taxes",
+        "id": "Pajak"
+      },
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_tax_group_luxury_goods",
+      "name": {
+        "en_US": "Luxury Good Taxes",
+        "id": "Pajak Barang Mewah"
+      },
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "Non-luxury Good Taxes",
+        "id": "Pajak Barang"
+      },
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_tax_group_0",
+      "name": {
+        "en_US": "Zero-rated Taxes",
+        "id": "Pajak Nol"
+      },
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_tax_group_exempt",
+      "name": {
+        "en_US": "Tax Exempted",
+        "id": "Bebas Pajak"
+      },
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_tax_group_stlg",
+      "name": {
+        "en_US": "SLTG",
+        "id": "Pajak Barang Mewah"
+      },
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "Collected by VAT Collector",
+        "id": "Dipungut oleh Pemungut PPN"
+      },
+      "countryXmlid": "base.id"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_id_domestic_fiscal_position",
+      "name": {
+        "en_US": "Domestic"
+      },
+      "autoApply": true,
+      "countryXmlid": "base.id"
+    },
+    {
+      "xmlid": "l10n_id_foreign_trade_fiscal_position",
+      "name": {
+        "en_US": "Foreign Trade"
+      },
+      "autoApply": true,
+      "countryXmlid": null
+    },
+    {
+      "xmlid": "l10n_id_pemungut_ppn",
+      "name": {
+        "en_US": "Pemungut PPN"
+      },
+      "autoApply": false,
+      "countryXmlid": null
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_4_year_linear",
+      "method": "linear",
+      "methodNumber": 4,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_8_year_linear",
+      "method": "linear",
+      "methodNumber": 8,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_16_year_linear",
+      "method": "linear",
+      "methodNumber": 16,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_20_year_linear",
+      "method": "linear",
+      "methodNumber": 20,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "tax_ST4",
+      "active": true,
+      "description": {
+        "en_US": "Taxable Goods Other Than Luxury Goods"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "12% (Non-Luxury Good)"
+      },
+      "amountType": "percent",
+      "amount": "11.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT4",
+      "active": true,
+      "description": {
+        "en_US": "Standard Rate for Non-Luxury Goods & Services"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "12% (Non-Luxury Good)"
+      },
+      "amountType": "percent",
+      "amount": "11.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_ST3",
+      "active": true,
+      "description": {
+        "en_US": "Taxable Luxury Goods"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_luxury_goods",
+      "name": {
+        "en_US": "12%"
+      },
+      "amountType": "percent",
+      "amount": "12.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT3",
+      "active": true,
+      "description": {
+        "en_US": "Standard Rate for Luxury Goods & Services"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_luxury_goods",
+      "name": {
+        "en_US": "12%"
+      },
+      "amountType": "percent",
+      "amount": "12.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_luxury_sales",
+      "active": true,
+      "description": {
+        "en_US": "Sales Tax on Luxury Goods (STLG)"
+      },
+      "isBaseAffected": false,
+      "invoiceLabel": {
+        "en_US": "20%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_stlg",
+      "name": {
+        "en_US": "20% (STLG)"
+      },
+      "amountType": "percent",
+      "amount": "20.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_ST0",
+      "active": true,
+      "description": {
+        "en_US": "VAT Not Collected"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "amountType": "percent",
+      "amount": "0.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_ST7",
+      "active": true,
+      "description": {
+        "en_US": "Export"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_0",
+      "name": {
+        "en_US": "0% EXPORT"
+      },
+      "amountType": "percent",
+      "amount": "0.0",
+      "fiscalPositionXmlids": ["l10n_id_foreign_trade_fiscal_position"],
+      "originalTaxXmlids": ["tax_ST0"],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_ST2",
+      "active": true,
+      "description": {
+        "en_US": "Exempt"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_exempt",
+      "name": {
+        "en_US": "0% EXEMPT"
+      },
+      "amountType": "percent",
+      "amount": "0.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT0",
+      "active": true,
+      "description": {
+        "en_US": "Zero-Rated"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "amountType": "percent",
+      "amount": "0.0",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT2",
+      "active": true,
+      "description": {
+        "en_US": "Exempt"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_exempt",
+      "name": {
+        "en_US": "0% EXEMPT"
+      },
+      "amountType": "percent",
+      "amount": "0.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT5",
+      "active": true,
+      "description": {
+        "en_US": "Sales Tax on Luxury Goods (STLG)"
+      },
+      "isBaseAffected": false,
+      "invoiceLabel": {
+        "en_US": "20%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_stlg",
+      "name": {
+        "en_US": "20% (STLG)"
+      },
+      "amountType": "percent",
+      "amount": "20.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT6",
+      "active": true,
+      "description": {
+        "en_US": "Non-Creditable Standard Rate Input VAT"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "12% NCR"
+      },
+      "amountType": "percent",
+      "amount": "0.0",
+      "fiscalPositionXmlids": [
+        "l10n_id_domestic_fiscal_position",
+        "l10n_id_foreign_trade_fiscal_position"
+      ],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT7",
+      "active": true,
+      "description": {
+        "en_US": "Creditable Input VAT from Imports and Foreign Sources"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "12% IM"
+      },
+      "amountType": "percent",
+      "amount": "11.0",
+      "fiscalPositionXmlids": ["l10n_id_foreign_trade_fiscal_position"],
+      "originalTaxXmlids": ["tax_PT3"],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_ST1",
+      "active": false,
+      "description": {
+        "en_US": "ST1"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "11%"
+      },
+      "amountType": "percent",
+      "amount": "11.0",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_PT1",
+      "active": false,
+      "description": {
+        "en_US": "PT1"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_id_tax_group_non_luxury_goods",
+      "name": {
+        "en_US": "11%"
+      },
+      "amountType": "percent",
+      "amount": "11.0",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_11210030"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_luxury_pemungut_ppn",
+      "active": true,
+      "description": {
+        "en_US": "Luxury Goods to WAPU"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "12% Luxury Pemungut PPN"
+      },
+      "amountType": "group",
+      "amount": "100.0",
+      "fiscalPositionXmlids": ["l10n_id_pemungut_ppn"],
+      "originalTaxXmlids": ["tax_ST3"],
+      "childrenTaxXmlids": ["tax_ST3", "tax_luxury_wapu"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_pemungut_ppn",
+      "active": true,
+      "description": {
+        "en_US": "Taxable Goods Other Than Luxury Goods to WAPU"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "12% Pemungut PPN"
+      },
+      "amountType": "group",
+      "amount": "100.0",
+      "fiscalPositionXmlids": ["l10n_id_pemungut_ppn"],
+      "originalTaxXmlids": ["tax_ST4"],
+      "childrenTaxXmlids": ["tax_ST4", "tax_wapu"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_stlg_pemungut_ppn",
+      "active": true,
+      "description": {
+        "en_US": "Sales Tax on Luxury Goods (STLG) to WAPU"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "20%"
+      },
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "20% STLG Pemungut PPN"
+      },
+      "amountType": "group",
+      "amount": "100.0",
+      "fiscalPositionXmlids": ["l10n_id_pemungut_ppn"],
+      "originalTaxXmlids": ["tax_luxury_sales"],
+      "childrenTaxXmlids": ["tax_luxury_sales", "tax_sltg_wapu"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "tax_wapu",
+      "active": true,
+      "description": {
+        "en_US": "12% WAPU"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "12% WAPU"
+      },
+      "amountType": "percent",
+      "amount": "-11.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_luxury_wapu",
+      "active": true,
+      "description": {
+        "en_US": "12% Luxury WAPU"
+      },
+      "isBaseAffected": true,
+      "invoiceLabel": {
+        "en_US": "12%"
+      },
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "12% Luxury WAPU"
+      },
+      "amountType": "percent",
+      "amount": "-12.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_sltg_wapu",
+      "active": true,
+      "description": {
+        "en_US": "20% SLTG WAPU"
+      },
+      "isBaseAffected": false,
+      "invoiceLabel": {
+        "en_US": "20%"
+      },
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "l10n_id_tax_group_vat_collector",
+      "name": {
+        "en_US": "20% STLG WAPU"
+      },
+      "amountType": "percent",
+      "amount": "-20.0",
+      "fiscalPositionXmlids": ["l10n_id_domestic_fiscal_position"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_id_21221010"
+        }
+      ]
+    }
+  ]
+}

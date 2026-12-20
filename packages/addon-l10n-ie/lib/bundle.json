@@ -1,0 +1,5035 @@
+{
+  "provenance": {
+    "module": "l10n_ie",
+    "template": "ie",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-ie.csv",
+      "data/template/account.tax-ie.csv",
+      "data/template/account.tax.group-ie.csv",
+      "data/template/account.fiscal.position-ie.csv",
+      "data/account.account.tag.csv"
+    ],
+    "reportXml": "data/tax_report-ie.xml (parsed by generate/report.ts)"
+  },
+  "counts": {
+    "accountRows": 145,
+    "accountTags": 81,
+    "accountTagLinks": 211,
+    "taxGroups": 5,
+    "fiscalPositions": 4,
+    "taxes": 44,
+    "saleTaxes": 16,
+    "purchaseTaxes": 28,
+    "percentTaxes": 44,
+    "groupTaxes": 0,
+    "repartitionLines": 190,
+    "taxTagNames": 8,
+    "taxAlternativeLinks": 42,
+    "fiscalPositionLinks": 66
+  },
+  "accountTags": [
+    {
+      "xmlid": "l10n_ie_account_tag_dev_costs",
+      "name": {
+        "en_US": "Development costs"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_intangible_rights",
+      "name": {
+        "en_US": "Concessions, patents, licences, trade marks and similar rights and assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_goodwill",
+      "name": {
+        "en_US": "Goodwill"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_fixed_assets_prepay",
+      "name": {
+        "en_US": "Payments on account fixed assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_inv_property",
+      "name": {
+        "en_US": "Investment property"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_land_buildings",
+      "name": {
+        "en_US": "Land and buildings"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_plant_machinery",
+      "name": {
+        "en_US": "Plant and machinery"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_fixtures_equipment",
+      "name": {
+        "en_US": "Fixtures, fittings, tools and equipment"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_assets_under_constr",
+      "name": {
+        "en_US": "Payments on account and assets in course of construction"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_group_shares_fixed",
+      "name": {
+        "en_US": "Shares in group undertakings fixed assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_group_loans",
+      "name": {
+        "en_US": "Loans to group undertakings"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_part_interests",
+      "name": {
+        "en_US": "Participating interests"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_part_interest_loans",
+      "name": {
+        "en_US": "Loans to undertakings in which the company has a participating interest"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_investments_except_loan",
+      "name": {
+        "en_US": "Other investments other than loans"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_loans",
+      "name": {
+        "en_US": "Other loans"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_raw_materials",
+      "name": {
+        "en_US": "Raw materials and consumables"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_work_in_progress",
+      "name": {
+        "en_US": "Work in progress"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_finished_goods",
+      "name": {
+        "en_US": "Finished goods and goods for resale"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_curr_assets_prepay",
+      "name": {
+        "en_US": "Payments on account current assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_trade_debtors",
+      "name": {
+        "en_US": "Trade debtors"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_group_debtors",
+      "name": {
+        "en_US": "Amounts owed by group undertakings"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_part_interest_debtors",
+      "name": {
+        "en_US": "Amounts owed by undertakings in which the company has a participating interest"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_debtors",
+      "name": {
+        "en_US": "Other debtors"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_share_cap_not_paid",
+      "name": {
+        "en_US": "Called up share capital not paid"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_prepayments",
+      "name": {
+        "en_US": "Prepayments"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_accrued_inc",
+      "name": {
+        "en_US": "Accrued income"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_group_shares_curr",
+      "name": {
+        "en_US": "Shares in group undertakings current assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_investments",
+      "name": {
+        "en_US": "Other investments"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_cash_bank_hand",
+      "name": {
+        "en_US": "Cash at bank and in hand"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_debentures_short",
+      "name": {
+        "en_US": "Debenture loans due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_bank_loans_short",
+      "name": {
+        "en_US": "Amounts owed to credit institutions due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_share_cap_liab_short",
+      "name": {
+        "en_US": "Called-up share capital presented as a liability due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_prepaid_revenue_short",
+      "name": {
+        "en_US": "Payments received on account due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_trade_creditors_short",
+      "name": {
+        "en_US": "Trade creditors due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_bills_payable_short",
+      "name": {
+        "en_US": "Bills of exchange payable due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_group_creditors_short",
+      "name": {
+        "en_US": "Amounts owed to group undertakings due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_part_interest_creditors_short",
+      "name": {
+        "en_US": "Amounts owed to undertakings with which the company is linked by virtue of participating interests due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_creditors_short",
+      "name": {
+        "en_US": "Other creditors including tax and social insurance due within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_deferred_inc_short",
+      "name": {
+        "en_US": "Deferred income to be recognized within one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_debentures_long",
+      "name": {
+        "en_US": "Debenture loans due and payable after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_bank_loans_long",
+      "name": {
+        "en_US": "Amounts owed to credit institutionsdue and payable after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_share_cap_liab_long",
+      "name": {
+        "en_US": "Called-up share capital presented as a liability due after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_prepaid_revenue_long",
+      "name": {
+        "en_US": "Payments received after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_trade_creditors_long",
+      "name": {
+        "en_US": "Trade creditors after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_bills_payable_long",
+      "name": {
+        "en_US": "Bills of exchange payable after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_group_creditors_long",
+      "name": {
+        "en_US": "Amounts owed to group undertakings due after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_part_interest_creditors_long",
+      "name": {
+        "en_US": "Amounts owed to undertakings with which the company is linked by virtue of participating interests due after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_creditors_long",
+      "name": {
+        "en_US": "Other creditors including tax and social insurance due after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_deferred_inc_long",
+      "name": {
+        "en_US": "Deferred income to be recognized after more than one year"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_ret_benefit_liab",
+      "name": {
+        "en_US": "Retirement benefit and similar obligations"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_tax_liab",
+      "name": {
+        "en_US": "Taxation, including deferred taxation"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_provisions",
+      "name": {
+        "en_US": "Other provisions for liabilities"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_share_capital",
+      "name": {
+        "en_US": "Called-up share capital presented as equity"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_share_premium",
+      "name": {
+        "en_US": "Share premium account"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_reval_reserve",
+      "name": {
+        "en_US": "Revaluation reserve"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_capital",
+      "name": {
+        "en_US": "Other undenominated capital"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_own_shares_reserve",
+      "name": {
+        "en_US": "Reserve for own shares held"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_constitutional_reserves",
+      "name": {
+        "en_US": "Reserves provided for by the constitution"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_reserves",
+      "name": {
+        "en_US": "Other reserves including the fair value reserve (specified as necessary)"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_retained_earnings",
+      "name": {
+        "en_US": "Profit or loss brought forward"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_net_turnover",
+      "name": {
+        "en_US": "Net turnover"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_change_in_stock",
+      "name": {
+        "en_US": "Variation in stocks of finished goods and in work in progress"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_own_work_capitalised",
+      "name": {
+        "en_US": "Own work capitalised"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_oper_inc",
+      "name": {
+        "en_US": "Other operating income"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_purchase_raw_materials",
+      "name": {
+        "en_US": "Purchase of Raw materials and consumables"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_external_expenses",
+      "name": {
+        "en_US": "Other external expenses"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_wages_salaries",
+      "name": {
+        "en_US": "Wages and salaries"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_social_insurance",
+      "name": {
+        "en_US": "Social insurance costs"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_ret_benefit_costs",
+      "name": {
+        "en_US": "Other retirement benefit costs"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_comp_costs",
+      "name": {
+        "en_US": "Other compensation costs"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_depreciation_amort",
+      "name": {
+        "en_US": "Depreciation and other value adjustments in respect of tangible and intangible fixed assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_curr_assets_adj",
+      "name": {
+        "en_US": "Value adjustments in respect of current assets to the extent they exceed value adjustments that are normal in the undertaking concerned"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_oper_expenses",
+      "name": {
+        "en_US": "Other operating expenses"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_inc_group_shares",
+      "name": {
+        "en_US": "Income from shares in group undertakings"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_inc_part_interest",
+      "name": {
+        "en_US": "Income from participating interests"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_inc_other_fin_assets",
+      "name": {
+        "en_US": "Income from other financial assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_interest_receivable",
+      "name": {
+        "en_US": "Other interest receivable and similar income"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_fin_assets_adj",
+      "name": {
+        "en_US": "Value adjustments in respect of financial assets and investments held as current assets"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_interest_payable",
+      "name": {
+        "en_US": "Interest payable and similar expenses"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_tax_expense",
+      "name": {
+        "en_US": "Tax on profit or loss"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "l10n_ie_account_tag_other_taxes",
+      "name": {
+        "en_US": "Other taxes not shown under the above items"
+      },
+      "applicability": "accounts",
+      "countryCode": "IE"
+    }
+  ],
+  "accounts": [
+    {
+      "xmlid": "l10n_ie_account_100",
+      "code": "100",
+      "name": {
+        "en_US": "Development costs"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_dev_costs"]
+    },
+    {
+      "xmlid": "l10n_ie_account_101",
+      "code": "101",
+      "name": {
+        "en_US": "Concessions, patents, licences, trade marks and similar rights and assets"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_intangible_rights"]
+    },
+    {
+      "xmlid": "l10n_ie_account_102",
+      "code": "102",
+      "name": {
+        "en_US": "Goodwill"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_goodwill"]
+    },
+    {
+      "xmlid": "l10n_ie_account_103",
+      "code": "103",
+      "name": {
+        "en_US": "Payments on account"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_fixed_assets_prepay"]
+    },
+    {
+      "xmlid": "l10n_ie_account_110",
+      "code": "110",
+      "name": {
+        "en_US": "Investment property"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_inv_property"]
+    },
+    {
+      "xmlid": "l10n_ie_account_111",
+      "code": "111",
+      "name": {
+        "en_US": "Land and buildings"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_land_buildings"]
+    },
+    {
+      "xmlid": "l10n_ie_account_112",
+      "code": "112",
+      "name": {
+        "en_US": "Plant and machinery"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_plant_machinery"]
+    },
+    {
+      "xmlid": "l10n_ie_account_113",
+      "code": "113",
+      "name": {
+        "en_US": "Fixtures, fittings, tools and equipment"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_fixtures_equipment"]
+    },
+    {
+      "xmlid": "l10n_ie_account_114",
+      "code": "114",
+      "name": {
+        "en_US": "Payments on account and assets in course of construction"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_assets_under_constr"]
+    },
+    {
+      "xmlid": "l10n_ie_account_120",
+      "code": "120",
+      "name": {
+        "en_US": "Shares in group undertakings"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_group_shares_fixed"]
+    },
+    {
+      "xmlid": "l10n_ie_account_121",
+      "code": "121",
+      "name": {
+        "en_US": "Loans to group undertakings"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_group_loans"]
+    },
+    {
+      "xmlid": "l10n_ie_account_122",
+      "code": "122",
+      "name": {
+        "en_US": "Participating interests"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_part_interests"]
+    },
+    {
+      "xmlid": "l10n_ie_account_123",
+      "code": "123",
+      "name": {
+        "en_US": "Loans to undertakings in which the company has a participating interest"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_part_interest_loans"]
+    },
+    {
+      "xmlid": "l10n_ie_account_1240",
+      "code": "1240",
+      "name": {
+        "en_US": "Listed shares"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1241",
+      "code": "1241",
+      "name": {
+        "en_US": "Unlisted shares"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1242",
+      "code": "1242",
+      "name": {
+        "en_US": "Other securities held as fixed assets (equity right)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1243",
+      "code": "1243",
+      "name": {
+        "en_US": "Debentures"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1244",
+      "code": "1244",
+      "name": {
+        "en_US": "Other securities held as fixed assets (creditor's right)"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1245",
+      "code": "1245",
+      "name": {
+        "en_US": "Shares of collective investment funds"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1246",
+      "code": "1246",
+      "name": {
+        "en_US": "Other securities held as fixed assets"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": [
+        "account.account_tag_investing",
+        "l10n_ie_account_tag_other_investments_except_loan"
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_account_1250",
+      "code": "1250",
+      "name": {
+        "en_US": "Loans"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_other_loans"]
+    },
+    {
+      "xmlid": "l10n_ie_account_1251",
+      "code": "1251",
+      "name": {
+        "en_US": "Deposits and guarantees paid"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_other_loans"]
+    },
+    {
+      "xmlid": "l10n_ie_account_1252",
+      "code": "1252",
+      "name": {
+        "en_US": "Long-term receivables"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_loans"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2000",
+      "code": "2000",
+      "name": {
+        "en_US": "Inventories of raw materials"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_raw_materials"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2001",
+      "code": "2001",
+      "name": {
+        "en_US": "Inventories of consumable materials and supplies"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_raw_materials"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2002",
+      "code": "2002",
+      "name": {
+        "en_US": "Inventories of packaging"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_raw_materials"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2010",
+      "code": "2010",
+      "name": {
+        "en_US": "Inventories of work in progress"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_work_in_progress"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2011",
+      "code": "2011",
+      "name": {
+        "en_US": "Contracts in progress - goods"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_work_in_progress"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2012",
+      "code": "2012",
+      "name": {
+        "en_US": "Contracts in progress - services"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_work_in_progress"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2013",
+      "code": "2013",
+      "name": {
+        "en_US": "Buildings under construction"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_work_in_progress"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2020",
+      "code": "2020",
+      "name": {
+        "en_US": "Inventories of finished goods"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_finished_goods"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2021",
+      "code": "2021",
+      "name": {
+        "en_US": "Inventories of semi-finished goods"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_finished_goods"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2022",
+      "code": "2022",
+      "name": {
+        "en_US": "Inventories of residual goods (waste, rejected and recuperable material)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_finished_goods"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2023",
+      "code": "2023",
+      "name": {
+        "en_US": "Inventories of merchandise"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_finished_goods"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2024",
+      "code": "2024",
+      "name": {
+        "en_US": "Inventories of land for resale"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_finished_goods"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2025",
+      "code": "2025",
+      "name": {
+        "en_US": "Inventories of buildings for resale"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_finished_goods"]
+    },
+    {
+      "xmlid": "l10n_ie_account_203",
+      "code": "203",
+      "name": {
+        "en_US": "Payments on account"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_curr_assets_prepay"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2100",
+      "code": "2100",
+      "name": {
+        "en_US": "Customers due within one year"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2101",
+      "code": "2101",
+      "name": {
+        "en_US": "Customers (PoS) due within one year"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2102",
+      "code": "2102",
+      "name": {
+        "en_US": "Customers - Receivable bills of exchange due within one year"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2103",
+      "code": "2103",
+      "name": {
+        "en_US": "Doubtful or disputed customers due within one year"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2104",
+      "code": "2104",
+      "name": {
+        "en_US": "Customers - Unbilled sales due within one year"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2105",
+      "code": "2105",
+      "name": {
+        "en_US": "Customers with a credit balance due within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2106",
+      "code": "2106",
+      "name": {
+        "en_US": "Value adjustments of receivables due within one year"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_211",
+      "code": "211",
+      "name": {
+        "en_US": "Amounts owed by group undertakings"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_group_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_212",
+      "code": "212",
+      "name": {
+        "en_US": "Amounts owed by undertakings in which the company has a participating interest"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_part_interest_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2130",
+      "code": "2130",
+      "name": {
+        "en_US": "Other debtors"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2131",
+      "code": "2131",
+      "name": {
+        "en_US": "VAT receivable"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": ["l10n_ie_account_tag_other_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2132",
+      "code": "2132",
+      "name": {
+        "en_US": "VAT paid"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_debtors"]
+    },
+    {
+      "xmlid": "l10n_ie_account_214",
+      "code": "214",
+      "name": {
+        "en_US": "Subscribed capital called but unpaid"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_share_cap_not_paid"]
+    },
+    {
+      "xmlid": "l10n_ie_account_215",
+      "code": "215",
+      "name": {
+        "en_US": "Prepayments"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_prepayments"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2160",
+      "code": "2160",
+      "name": {
+        "en_US": "Accrued income"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_accrued_inc"]
+    },
+    {
+      "xmlid": "l10n_ie_account_2161",
+      "code": "2161",
+      "name": {
+        "en_US": "Deferred expenses"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_prepayments"]
+    },
+    {
+      "xmlid": "l10n_ie_account_220",
+      "code": "220",
+      "name": {
+        "en_US": "Shares in group undertakings"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_group_shares_curr"]
+    },
+    {
+      "xmlid": "l10n_ie_account_221",
+      "code": "221",
+      "name": {
+        "en_US": "Other investments"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_investments"]
+    },
+    {
+      "xmlid": "l10n_ie_account_30",
+      "code": "30",
+      "name": {
+        "en_US": "Debenture loans: due and payable within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_debentures_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_31",
+      "code": "31",
+      "name": {
+        "en_US": "Amounts owed to credit institutions: due and payable within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_bank_loans_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_32",
+      "code": "32",
+      "name": {
+        "en_US": "Called-up share capital presented as a liability due within one year"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_share_cap_liab_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_33",
+      "code": "33",
+      "name": {
+        "en_US": "Payments received on account"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_prepaid_revenue_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_34",
+      "code": "34",
+      "name": {
+        "en_US": "Suppliers due within one year"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_35",
+      "code": "35",
+      "name": {
+        "en_US": "Bills of exchange payable within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_bills_payable_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_36",
+      "code": "36",
+      "name": {
+        "en_US": "Amounts owed to group undertakings due within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_group_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_37",
+      "code": "37",
+      "name": {
+        "en_US": "Amounts owed to undertakings with which the company is linked by virtue of participating interests due within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_part_interest_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3800",
+      "code": "3800",
+      "name": {
+        "en_US": "Income tax"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3801",
+      "code": "3801",
+      "name": {
+        "en_US": "Withholding tax on wages and salaries"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3802",
+      "code": "3802",
+      "name": {
+        "en_US": "Withholding tax on financial investment income"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3803",
+      "code": "3803",
+      "name": {
+        "en_US": "VAT received"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3804",
+      "code": "3804",
+      "name": {
+        "en_US": "VAT payable"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3805",
+      "code": "3805",
+      "name": {
+        "en_US": "Other indirect taxes"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3806",
+      "code": "3806",
+      "name": {
+        "en_US": "Foreign VAT"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3807",
+      "code": "3807",
+      "name": {
+        "en_US": "Other foreign taxes"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_381",
+      "code": "381",
+      "name": {
+        "en_US": "Pay Related Social insurance (PRSI)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3820",
+      "code": "3820",
+      "name": {
+        "en_US": "Received deposits and guarantees within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3821",
+      "code": "3821",
+      "name": {
+        "en_US": "Amounts payable to partners and shareholders (others than from affiliated undertakings) within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3822",
+      "code": "3822",
+      "name": {
+        "en_US": "Amounts payable to directors, managers, statutory auditors and similar within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3823",
+      "code": "3823",
+      "name": {
+        "en_US": "Amounts payable to staff within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_3824",
+      "code": "3824",
+      "name": {
+        "en_US": "Other miscellaneous debts within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_39",
+      "code": "39",
+      "name": {
+        "en_US": "Deferred income to be recognized within one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_deferred_inc_short"]
+    },
+    {
+      "xmlid": "l10n_ie_account_40",
+      "code": "40",
+      "name": {
+        "en_US": "Debenture loans: due and payable after more than one year"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_debentures_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_41",
+      "code": "41",
+      "name": {
+        "en_US": "Amounts owed to credit institutions: due and payable after more than one year"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_bank_loans_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_42",
+      "code": "42",
+      "name": {
+        "en_US": "Called-up share capital presented as a liability due after more than one year"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_cap_liab_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_43",
+      "code": "43",
+      "name": {
+        "en_US": "Down payments received after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_prepaid_revenue_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_44",
+      "code": "44",
+      "name": {
+        "en_US": "Suppliers due after more than one year"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_trade_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_45",
+      "code": "45",
+      "name": {
+        "en_US": "Bills of exchange payable after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_bills_payable_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_46",
+      "code": "46",
+      "name": {
+        "en_US": "Amounts owed to group undertakings due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_group_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_47",
+      "code": "47",
+      "name": {
+        "en_US": "Amounts owed to undertakings with which the company is linked by virtue of participating interests due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_part_interest_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_480",
+      "code": "480",
+      "name": {
+        "en_US": "Received deposits and guarantees due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_481",
+      "code": "481",
+      "name": {
+        "en_US": "Amounts payable to partners and shareholders (others than from affiliated undertakings) due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_other_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_482",
+      "code": "482",
+      "name": {
+        "en_US": "Amounts payable to directors, managers, statutory auditors and similar due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_483",
+      "code": "483",
+      "name": {
+        "en_US": "Amounts payable to staff due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_484",
+      "code": "484",
+      "name": {
+        "en_US": "Other miscellaneous debts due after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_creditors_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_49",
+      "code": "49",
+      "name": {
+        "en_US": "Deferred income to be recognized after more than one year"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_deferred_inc_long"]
+    },
+    {
+      "xmlid": "l10n_ie_account_500",
+      "code": "500",
+      "name": {
+        "en_US": "Provisions for pensions and similar obligations"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_ret_benefit_liab"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5010",
+      "code": "5010",
+      "name": {
+        "en_US": "Provisions for taxation"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_tax_liab"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5011",
+      "code": "5011",
+      "name": {
+        "en_US": "Deferred tax provisions"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_tax_liab"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5020",
+      "code": "5020",
+      "name": {
+        "en_US": "Operating provisions"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_provisions"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5021",
+      "code": "5021",
+      "name": {
+        "en_US": "Financial provisions"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_provisions"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5100",
+      "code": "5100",
+      "name": {
+        "en_US": "Called-up capital"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_capital"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5101",
+      "code": "5101",
+      "name": {
+        "en_US": "Capital of individual companies, corporate partnerships and similar"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_capital"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5110",
+      "code": "5110",
+      "name": {
+        "en_US": "Share premium"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_premium"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5111",
+      "code": "5111",
+      "name": {
+        "en_US": "Merger premium"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_premium"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5112",
+      "code": "5112",
+      "name": {
+        "en_US": "Contribution premium"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_premium"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5113",
+      "code": "5113",
+      "name": {
+        "en_US": "Premiums on conversion of bonds into shares"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_premium"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5114",
+      "code": "5114",
+      "name": {
+        "en_US": "Capital contribution without issue of shares"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_share_premium"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5120",
+      "code": "5120",
+      "name": {
+        "en_US": "Reserves in application of the equity method"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_reval_reserve"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5121",
+      "code": "5121",
+      "name": {
+        "en_US": "Temporarily not taxable currency translation adjustments"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_reval_reserve"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5122",
+      "code": "5122",
+      "name": {
+        "en_US": "Other revaluation reserves"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_reval_reserve"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5130",
+      "code": "5130",
+      "name": {
+        "en_US": "Legal reserve"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_capital"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5131",
+      "code": "5131",
+      "name": {
+        "en_US": "Reserves for own shares or own corporate units"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_own_shares_reserve"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5132",
+      "code": "5132",
+      "name": {
+        "en_US": "Reserves provided for by the articles of association"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_constitutional_reserves"]
+    },
+    {
+      "xmlid": "l10n_ie_account_51330",
+      "code": "51330",
+      "name": {
+        "en_US": "Other reserves available for distribution"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_reserves"]
+    },
+    {
+      "xmlid": "l10n_ie_account_51331",
+      "code": "51331",
+      "name": {
+        "en_US": "Reserves in application of fair value"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_reserves"]
+    },
+    {
+      "xmlid": "l10n_ie_account_51332",
+      "code": "51332",
+      "name": {
+        "en_US": "Reserves not available for distribution not mentioned above"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_reserves"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5140",
+      "code": "5140",
+      "name": {
+        "en_US": "Results brought forward in the process of assignment"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_retained_earnings"]
+    },
+    {
+      "xmlid": "l10n_ie_account_5141",
+      "code": "5141",
+      "name": {
+        "en_US": "Results brought forward (assigned)"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_retained_earnings"]
+    },
+    {
+      "xmlid": "l10n_ie_account_515",
+      "code": "515",
+      "name": {
+        "en_US": "Result for the financial year"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_retained_earnings"]
+    },
+    {
+      "xmlid": "l10n_ie_account_60",
+      "code": "60",
+      "name": {
+        "en_US": "Purchase of Raw materials and consumables"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_purchase_raw_materials"]
+    },
+    {
+      "xmlid": "l10n_ie_account_61",
+      "code": "61",
+      "name": {
+        "en_US": "Other external expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_external_expenses"]
+    },
+    {
+      "xmlid": "l10n_ie_account_620",
+      "code": "620",
+      "name": {
+        "en_US": "Wages and salaries"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_wages_salaries"]
+    },
+    {
+      "xmlid": "l10n_ie_account_621",
+      "code": "621",
+      "name": {
+        "en_US": "Social insurance costs"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_social_insurance"]
+    },
+    {
+      "xmlid": "l10n_ie_account_622",
+      "code": "622",
+      "name": {
+        "en_US": "Other retirement benefit costs"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_ret_benefit_costs"]
+    },
+    {
+      "xmlid": "l10n_ie_account_623",
+      "code": "623",
+      "name": {
+        "en_US": "Other compensation costs"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_comp_costs"]
+    },
+    {
+      "xmlid": "l10n_ie_account_630",
+      "code": "630",
+      "name": {
+        "en_US": "Value adjustments in respect of fixed assets"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_depreciation_amort"]
+    },
+    {
+      "xmlid": "l10n_ie_account_631",
+      "code": "631",
+      "name": {
+        "en_US": "Extraordinary value adjustments in respect of current assets"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_curr_assets_adj"]
+    },
+    {
+      "xmlid": "l10n_ie_account_640",
+      "code": "640",
+      "name": {
+        "en_US": "Cash Discount Loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_other_oper_expenses"]
+    },
+    {
+      "xmlid": "l10n_ie_account_641",
+      "code": "641",
+      "name": {
+        "en_US": "Cash Difference Loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_other_oper_expenses"]
+    },
+    {
+      "xmlid": "l10n_ie_account_642",
+      "code": "642",
+      "name": {
+        "en_US": "Other operating expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_other_oper_expenses"]
+    },
+    {
+      "xmlid": "l10n_ie_account_65",
+      "code": "65",
+      "name": {
+        "en_US": "Value adjustments in respect of financial assets and investments held as current assets - Expense"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_fin_assets_adj"]
+    },
+    {
+      "xmlid": "l10n_ie_account_660",
+      "code": "660",
+      "name": {
+        "en_US": "Interest payable and similar expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing", "l10n_ie_account_tag_interest_payable"]
+    },
+    {
+      "xmlid": "l10n_ie_account_661",
+      "code": "661",
+      "name": {
+        "en_US": "Foreign currency exchange losses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_interest_payable"]
+    },
+    {
+      "xmlid": "l10n_ie_account_67",
+      "code": "67",
+      "name": {
+        "en_US": "Tax on profit or loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_tax_expense"]
+    },
+    {
+      "xmlid": "l10n_ie_account_68",
+      "code": "68",
+      "name": {
+        "en_US": "Other taxes not shown under the above items"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_other_taxes"]
+    },
+    {
+      "xmlid": "l10n_ie_account_70",
+      "code": "70",
+      "name": {
+        "en_US": "Sales"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_net_turnover"]
+    },
+    {
+      "xmlid": "l10n_ie_account_71",
+      "code": "71",
+      "name": {
+        "en_US": "Variation in stocks of finished goods and in work in progress"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_change_in_stock"]
+    },
+    {
+      "xmlid": "l10n_ie_account_72",
+      "code": "72",
+      "name": {
+        "en_US": "Own work capitalized"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_own_work_capitalised"]
+    },
+    {
+      "xmlid": "l10n_ie_account_730",
+      "code": "730",
+      "name": {
+        "en_US": "Cash Discount Gain"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_other_oper_inc"]
+    },
+    {
+      "xmlid": "l10n_ie_account_731",
+      "code": "731",
+      "name": {
+        "en_US": "Cash Difference Gain"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_other_oper_inc"]
+    },
+    {
+      "xmlid": "l10n_ie_account_732",
+      "code": "732",
+      "name": {
+        "en_US": "Other operating income"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_other_oper_inc"]
+    },
+    {
+      "xmlid": "l10n_ie_account_74",
+      "code": "74",
+      "name": {
+        "en_US": "Income from shares in group undertakings"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_inc_group_shares"]
+    },
+    {
+      "xmlid": "l10n_ie_account_75",
+      "code": "75",
+      "name": {
+        "en_US": "Income from participating interests"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_inc_part_interest"]
+    },
+    {
+      "xmlid": "l10n_ie_account_760",
+      "code": "760",
+      "name": {
+        "en_US": "Income from other financial assets"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_inc_other_fin_assets"]
+    },
+    {
+      "xmlid": "l10n_ie_account_761",
+      "code": "761",
+      "name": {
+        "en_US": "Foreign currency exchange gains"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating", "l10n_ie_account_tag_inc_other_fin_assets"]
+    },
+    {
+      "xmlid": "l10n_ie_account_762",
+      "code": "762",
+      "name": {
+        "en_US": "Income from other financial assets"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_inc_other_fin_assets"]
+    },
+    {
+      "xmlid": "l10n_ie_account_77",
+      "code": "77",
+      "name": {
+        "en_US": "Other interest receivable and similar income"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing", "l10n_ie_account_tag_interest_receivable"]
+    },
+    {
+      "xmlid": "l10n_ie_account_78",
+      "code": "78",
+      "name": {
+        "en_US": "Value adjustments in respect of financial assets and investments held as current assets - Income"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["l10n_ie_account_tag_fin_assets_adj"]
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "ie_tax_group_vat_23",
+      "name": {
+        "en_US": "VAT 23%"
+      },
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "ie_tax_group_vat_13_5",
+      "name": {
+        "en_US": "VAT 13.5%"
+      },
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "ie_tax_group_vat_9",
+      "name": {
+        "en_US": "VAT 9%"
+      },
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "ie_tax_group_vat_4_8",
+      "name": {
+        "en_US": "VAT 4.8%"
+      },
+      "countryCode": "IE"
+    },
+    {
+      "xmlid": "ie_tax_group_vat_0",
+      "name": {
+        "en_US": "VAT 0%"
+      },
+      "countryCode": "IE"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "ie_fp_domestic",
+      "sequence": 10,
+      "name": {
+        "en_US": "Domestic"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": "IE",
+      "countryGroupXmlid": null
+    },
+    {
+      "xmlid": "ie_fp_eu_private",
+      "sequence": 30,
+      "name": {
+        "en_US": "EU private"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": "account.europe_vat"
+    },
+    {
+      "xmlid": "ie_fp_eu",
+      "sequence": 20,
+      "name": {
+        "en_US": "Intra-community (EU)"
+      },
+      "autoApply": true,
+      "vatRequired": true,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": "account.europe_vat"
+    },
+    {
+      "xmlid": "ie_fp_ex",
+      "sequence": 40,
+      "name": {
+        "en_US": "Import/Export (EX)"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "ie_tax_sale_goods_23",
+      "name": {
+        "en_US": "23% G"
+      },
+      "description": {
+        "en_US": "23% Standard rate - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_services_23",
+      "name": {
+        "en_US": "23% S"
+      },
+      "description": {
+        "en_US": "23% Standard rate - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_goods_13_5",
+      "name": {
+        "en_US": "13.5% G"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_services_13_5",
+      "name": {
+        "en_US": "13.5% S"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_goods_9",
+      "name": {
+        "en_US": "9% G"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_services_9",
+      "name": {
+        "en_US": "9% S"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_ls_4_8",
+      "name": {
+        "en_US": "4.8% LS"
+      },
+      "description": {
+        "en_US": "4.8% Livestock rate"
+      },
+      "invoiceLabel": {
+        "en_US": "4.8%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "4.8",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_4_8",
+      "sequence": null,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_goods_0",
+      "name": {
+        "en_US": "0% G"
+      },
+      "description": {
+        "en_US": "0% Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_services_0",
+      "name": {
+        "en_US": "0% S"
+      },
+      "description": {
+        "en_US": "0% Services"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_goods_exempt",
+      "name": {
+        "en_US": "0% G EXEMPT"
+      },
+      "description": {
+        "en_US": "0% Goods Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_services_exempt",
+      "name": {
+        "en_US": "0% S EXEMPT"
+      },
+      "description": {
+        "en_US": "0% Services Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_goods_eu_0",
+      "name": {
+        "en_US": "0% EU G"
+      },
+      "description": {
+        "en_US": "0% EU Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": "Exempt intra-community supplies - Article 138 of the Directive 2006/112/EC",
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": [
+        "ie_tax_sale_goods_exempt",
+        "ie_tax_sale_goods_9",
+        "ie_tax_sale_goods_13_5",
+        "ie_tax_sale_ls_4_8",
+        "ie_tax_sale_goods_0",
+        "ie_tax_sale_goods_23"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_services_eu_0",
+      "name": {
+        "en_US": "0% EU S"
+      },
+      "description": {
+        "en_US": "0% EU Services"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": "VAT Reverse charge - Article 196 of the Directive 2006/112/EC",
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": [
+        "ie_tax_sale_services_9",
+        "ie_tax_sale_services_13_5",
+        "ie_tax_sale_services_23",
+        "ie_tax_sale_services_0",
+        "ie_tax_sale_services_exempt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_triangular_eu_0",
+      "name": {
+        "en_US": "0% EU T"
+      },
+      "description": {
+        "en_US": "0% EU Triangular"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ET1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ET1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_ex_goods_0",
+      "name": {
+        "en_US": "0% EX G"
+      },
+      "description": {
+        "en_US": "0% Export Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": [
+        "ie_tax_sale_goods_exempt",
+        "ie_tax_sale_goods_9",
+        "ie_tax_sale_goods_13_5",
+        "ie_tax_sale_ls_4_8",
+        "ie_tax_sale_goods_0",
+        "ie_tax_sale_goods_23"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_sale_ex_services_0",
+      "name": {
+        "en_US": "0% EX S"
+      },
+      "description": {
+        "en_US": "0% Export Services"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": [
+        "ie_tax_sale_services_9",
+        "ie_tax_sale_services_13_5",
+        "ie_tax_sale_services_23",
+        "ie_tax_sale_services_0",
+        "ie_tax_sale_services_exempt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_23",
+      "name": {
+        "en_US": "23% G"
+      },
+      "description": {
+        "en_US": "23% Standard rate - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_23",
+      "name": {
+        "en_US": "23% S"
+      },
+      "description": {
+        "en_US": "23% Standard rate - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_eu_23",
+      "name": {
+        "en_US": "23% EU G"
+      },
+      "description": {
+        "en_US": "23% Standard rate - EU - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_23"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_eu_23",
+      "name": {
+        "en_US": "23% EU S"
+      },
+      "description": {
+        "en_US": "23% Standard rate - EU - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_23"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_ex_23",
+      "name": {
+        "en_US": "23% EX G"
+      },
+      "description": {
+        "en_US": "23% Standard rate - Import - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_23"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_ex_23",
+      "name": {
+        "en_US": "23% EX S"
+      },
+      "description": {
+        "en_US": "23% Standard rate - Import - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "23%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "23",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_23",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_23"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_13_5",
+      "name": {
+        "en_US": "13.5% G"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_13_5",
+      "name": {
+        "en_US": "13.5% S"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_eu_13_5",
+      "name": {
+        "en_US": "13.5% EU G"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - EU - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_13_5"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_eu_13_5",
+      "name": {
+        "en_US": "13.5% EU S"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - EU - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_13_5"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_ex_13_5",
+      "name": {
+        "en_US": "13.5% EX G"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - Import - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_13_5"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_ex_13_5",
+      "name": {
+        "en_US": "13.5% EX S"
+      },
+      "description": {
+        "en_US": "13.5% Reduced rate - Import - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "13.5%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "13.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_13_5",
+      "sequence": null,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_13_5"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_9",
+      "name": {
+        "en_US": "9% G"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_9",
+      "name": {
+        "en_US": "9% S"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_eu_9",
+      "name": {
+        "en_US": "9% EU G"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - EU - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_9"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_eu_9",
+      "name": {
+        "en_US": "9% EU S"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - EU - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_9"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": "l10n_ie_account_3803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_ex_9",
+      "name": {
+        "en_US": "9% EX G"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - Import - Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_9"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_ex_9",
+      "name": {
+        "en_US": "9% EX S"
+      },
+      "description": {
+        "en_US": "9% Second reduced rate - Import - Services"
+      },
+      "invoiceLabel": {
+        "en_US": "9%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "9",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_9",
+      "sequence": null,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_9"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_ls_4_8",
+      "name": {
+        "en_US": "4.8% LS"
+      },
+      "description": {
+        "en_US": "4.8% Livestock rate"
+      },
+      "invoiceLabel": {
+        "en_US": "4.8%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "4.8",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_4_8",
+      "sequence": null,
+      "taxScope": null,
+      "active": false,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_domestic", "ie_fp_eu_private"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": "l10n_ie_account_2132"
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_0",
+      "name": {
+        "en_US": "0% G"
+      },
+      "description": {
+        "en_US": "0% Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_0",
+      "name": {
+        "en_US": "0% S"
+      },
+      "description": {
+        "en_US": "0% Services"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_goods_exempt",
+      "name": {
+        "en_US": "0% G EXEMPT"
+      },
+      "description": {
+        "en_US": "0% Goods Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_services_exempt",
+      "name": {
+        "en_US": "0% S EXEMPT"
+      },
+      "description": {
+        "en_US": "0% Services Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu_private", "ie_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_eu_goods_0",
+      "name": {
+        "en_US": "0% EU G"
+      },
+      "description": {
+        "en_US": "0% EU Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_0", "ie_tax_purchase_goods_exempt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["E2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_eu_services_0",
+      "name": {
+        "en_US": "0% EU S"
+      },
+      "description": {
+        "en_US": "0% EU Services"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_eu"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_exempt", "ie_tax_purchase_services_0"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["ES2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_ex_goods_0",
+      "name": {
+        "en_US": "0% EX G"
+      },
+      "description": {
+        "en_US": "0% Import Goods"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_goods_0", "ie_tax_purchase_goods_exempt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_ex_services_0",
+      "name": {
+        "en_US": "0% EX S"
+      },
+      "description": {
+        "en_US": "0% Import Services"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": ["ie_tax_purchase_services_exempt", "ie_tax_purchase_services_0"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ie_tax_purchase_ex_goods_pa_0",
+      "name": {
+        "en_US": "0% EX G PA"
+      },
+      "description": {
+        "en_US": "0% Import Goods - Postponed Accounting"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "invoiceLegalNotes": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ie_tax_group_vat_0",
+      "sequence": null,
+      "taxScope": null,
+      "active": true,
+      "includeBaseAmount": false,
+      "fiscalPositionXmlids": ["ie_fp_ex"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["PA1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["PA1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["T1"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["T2"],
+          "accountXmlid": null
+        }
+      ]
+    }
+  ],
+  "taxTagNames": ["T1", "E1", "ES1", "ET1", "T2", "E2", "ES2", "PA1"]
+}

@@ -229,3 +229,8 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Portugal localization](l10n-pt.md) | Chart, tax, group and fiscal-position bundle data, chart-template defaults, the PT price-included rounding policy and the VAT report structure |
 | [Romania localization](l10n-ro.md) | Chart-template defaults, account/tax/group/fiscal-position bundle, D300 report structure, NRC partner field, fiscal-position mapping and 1.1 migration targets |
 | [Sweden localization](l10n-se.md) | OCR payment references (Luhn, OCR2/3/4, vendor OCR checks), organization number from VAT, chart/tax data bundle, Skatterapport structure and chart-template defaults |
+| [Greece localization](l10n-gr.md) | Greek chart/tax bundle, chart-template defaults, VAT (ΑΦΜ) validation and the FPA tax report structure |
+| [Hungary localization](l10n-hu.md) | Chart template defaults, HU VAT/TIN helpers, delivery-date decisions and the HU tax report structure |
+| [India localization](l10n-in.md) | GSTIN/PAN/TAN identity and warnings, GST treatment/registration/tax activation, place of supply and fiscal state, GSTR-1/2 section mapping, invoice label and GST sequence rule, HSN helpers and summary, GST tax types and line codes, self-invoice totals/sequence/posting checks, chart-template defaults and fiscal tax lists, settings and wizard decisions |
+| [Indonesia localization](l10n-id.md) | Indonesian chart/tax bundle, chart-template defaults, 11/12 DPP tax-totals display and QRIS QR decisions |
+| [Ireland localization](l10n-ie.md) | Chart template defaults, the account/tax/tag/group/fiscal-position bundle, cash-tag decisions, IE VAT validation and the VAT3/VIES tax report structure |

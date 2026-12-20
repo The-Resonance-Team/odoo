@@ -89,10 +89,9 @@ const ADDON_TIERS = [
     'addon-stock-account',
     'addon-stock-fleet',
     'addon-stock-maintenance',
-    'addon-website-event-sale',
-    'addon-website-form',
-    'addon-website-hr-recruitment',
-    'addon-website-slides-survey',
+    'addon-website-event-booth',
+    'addon-website-event-crm',
+    'addon-website-event-track',
   ],
   [
     'addon-hr-presence',
@@ -108,13 +107,12 @@ const ADDON_TIERS = [
     'addon-sale-sms',
     'addon-sale-stock',
     'addon-stock-sms',
-    'addon-website-links',
-    'addon-website-mail',
-    'addon-website-profile',
-    'addon-website-sms',
+    'addon-website-project',
+    'addon-website-sale-collect',
+    'addon-website-sale-loyalty',
+    'addon-website-timesheet',
   ],
-  ['addon-mrp-account', 'addon-website-payment', 'addon-website-sale-stock'],
-  ['addon-website-sale-delivery'],
+  ['addon-mrp-account', 'addon-website-google-map', 'addon-website-sale-mrp'],
 ];
 
 // --- derived patterns (no need to edit) -------------------------------------

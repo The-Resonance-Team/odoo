@@ -1,0 +1,962 @@
+{
+  "provenance": {
+    "addon": "l10n_eg",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 2,
+    "columns": 4,
+    "lines": 26,
+    "expressions": 39
+  },
+  "reports": [
+    {
+      "xmlid": "tax_report_vat_return",
+      "name": {
+        "en_US": "VAT Return Report"
+      },
+      "countryRef": "base.eg",
+      "rootReportRef": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 10,
+      "columns": [
+        {
+          "xmlid": "tax_report_vat_return_base",
+          "sequence": 20,
+          "name": {
+            "en_US": "Base"
+          },
+          "expressionLabel": "base",
+          "figureType": "monetary"
+        },
+        {
+          "xmlid": "tax_report_vat_return_tax",
+          "sequence": 30,
+          "name": {
+            "en_US": "Tax"
+          },
+          "expressionLabel": "tax",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_vat_return_sale",
+          "code": null,
+          "name": {
+            "en_US": "VAT on Sales and all other Outputs"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "tax_report_vat_return_sale_fourteen",
+          "code": "EG_1",
+          "name": {
+            "en_US": "1. Standard Rated Sales 14%"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_sale",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_sale_fourteen_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-1b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_vat_return_sale_fourteen_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1t",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1t"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_sale_zero",
+          "code": "EG_2",
+          "name": {
+            "en_US": "2. Zero Rated Sales"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_sale",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_sale_zero_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-2b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_sale_exempt",
+          "code": "EG_3",
+          "name": {
+            "en_US": "3. Exempt Sales"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_sale",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_sale_exempt_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-3b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_sale_export",
+          "code": "EG_4",
+          "name": {
+            "en_US": "4. Exports"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_sale",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_sale_export_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-4b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["4b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_vat_return_sale_export_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-4t",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["4t"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_sale_totals",
+          "code": "EG_5",
+          "name": {
+            "en_US": "5. Totals"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_sale",
+          "sequence": 90,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_sale_totals_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "EG_1.base + EG_2.base + EG_3.base + EG_4.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_1", "EG_2", "EG_3", "EG_4"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_vat_return_sale_totals_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_1.tax + EG_4.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_1", "EG_4"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_purchase",
+          "code": null,
+          "name": {
+            "en_US": "VAT on Purchase and all other Inputs"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "tax_report_vat_return_purchas_fourteen",
+          "code": "EG_6",
+          "name": {
+            "en_US": "6. Standard Rated Purchases 14%"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_purchase",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_purchase_fourteen_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "6b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["6b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_vat_return_purchase_fourteen_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "6t",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["6t"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_purchase_zero",
+          "code": "EG_7",
+          "name": {
+            "en_US": "7. Zero Rated Purchases"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_purchase",
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_purchase_zero_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "7b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["7b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_purchase_exempt",
+          "code": "EG_8",
+          "name": {
+            "en_US": "8. Exempt Purchases"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_purchase",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_purchase_exempt_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "8b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["8b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_purchase_import",
+          "code": "EG_9",
+          "name": {
+            "en_US": "9. Imports"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_purchase",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_purchase_import_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "9b",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["9b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_vat_return_purchase_import_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "9t",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["9t"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_purchase_totals",
+          "code": "EG_10",
+          "name": {
+            "en_US": "10. Totals"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_purchase",
+          "sequence": 150,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_vat_return_purchase_totals_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "EG_6.base + EG_7.base + EG_8.base + EG_9.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_6", "EG_7", "EG_8", "EG_9"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_vat_return_purchase_totals_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_6.tax + EG_9.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_6", "EG_9"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_net",
+          "code": null,
+          "name": {
+            "en_US": "Net VAT Due"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "tax_report_vat_return_net_1",
+          "code": null,
+          "name": {
+            "en_US": "11. Total VAT Output"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_net",
+          "sequence": 170,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_total_vat_output",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_5.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_5"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_net_2",
+          "code": null,
+          "name": {
+            "en_US": "12. Total VAT Input"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_net",
+          "sequence": 180,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_total_vat_input",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_10.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_10"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_vat_return_net_3",
+          "code": null,
+          "name": {
+            "en_US": "13. Net VAT Due"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_vat_return_net",
+          "sequence": 190,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_net_vat_due",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_5.tax - EG_10.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_5", "EG_10"],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_withholding_tax",
+      "name": {
+        "en_US": "Withholding Report"
+      },
+      "countryRef": "base.eg",
+      "rootReportRef": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 200,
+      "columns": [
+        {
+          "xmlid": "tax_report_withholding_tax_base",
+          "sequence": 210,
+          "name": {
+            "en_US": "Base"
+          },
+          "expressionLabel": "base",
+          "figureType": "monetary"
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_tax",
+          "sequence": 220,
+          "name": {
+            "en_US": "Tax"
+          },
+          "expressionLabel": "tax",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_withholding_tax_contract_supply",
+          "code": "EG_1W",
+          "name": {
+            "en_US": "1. 1% Contracting and Supplying"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 230,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_contract_supply_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "EG_1W_G.base + EG_1W_D.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_1W_G", "EG_1W_D"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_contract_supply_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_1W_G.tax + EG_1W_D.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_1W_G", "EG_1W_D"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_contract_supply_gross",
+          "code": "EG_1W_G",
+          "name": {
+            "en_US": "Gross"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_withholding_tax_contract_supply",
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_contract_supply_gross_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "1B_W_G",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1B_W_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_contract_supply_gross_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1T_W_G",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1T_W_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_contract_supply_deducted",
+          "code": "EG_1W_D",
+          "name": {
+            "en_US": "Deducted"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_withholding_tax_contract_supply",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_contract_supply_deducted_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "1B_W_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1B_W_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_contract_supply_deducted_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1T_W_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1T_W_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_all_services",
+          "code": "EG_2W",
+          "name": {
+            "en_US": "2. 3% All Types of Services"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 260,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_all_services_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "EG_2W_G.base + EG_2W_D.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_2W_G", "EG_2W_D"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_all_services_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_2W_G.tax + EG_2W_D.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_2W_G", "EG_2W_D"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_all_services_gross",
+          "code": "EG_2W_G",
+          "name": {
+            "en_US": "Gross"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_withholding_tax_all_services",
+          "sequence": 270,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_all_services_gross_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "2B_W_G",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2B_W_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_all_services_gross_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2T_W_G",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2T_W_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_all_services_deducted",
+          "code": "EG_2W_D",
+          "name": {
+            "en_US": "Deducted"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_withholding_tax_all_services",
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_all_services_deducted_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "2B_W_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2B_W_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_all_services_deducted_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2T_W_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2T_W_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_commissions",
+          "code": "EG_3W",
+          "name": {
+            "en_US": "3. 5% Commissions"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 290,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_commissions_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "EG_3W_G.base + EG_3W_D.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_3W_G", "EG_3W_D"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_commissions_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_3W_G.tax + EG_3W_D.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_3W_G", "EG_3W_D"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_commissions_gross",
+          "code": "EG_3W_G",
+          "name": {
+            "en_US": "Gross"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_withholding_tax_commissions",
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_commissions_gross_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "3B_W_G",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3B_W_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_commissions_gross_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-3T_W_G",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3T_W_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_commissions_deducted",
+          "code": "EG_3W_D",
+          "name": {
+            "en_US": "Deducted"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_withholding_tax_commissions",
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_commissions_deducted_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "3B_W_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3B_W_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_commissions_deducted_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-3T_W_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3T_W_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_total",
+          "code": null,
+          "name": {
+            "en_US": "Total"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 320,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_total_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "EG_1W.base + EG_2W.base + EG_3W.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_1W", "EG_2W", "EG_3W"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_withholding_total_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "EG_1W.tax + EG_2W.tax + EG_3W.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["EG_1W", "EG_2W", "EG_3W"],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

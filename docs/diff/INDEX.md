@@ -284,3 +284,8 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Czech localization](l10n-cz.md) | Czech chart and tax bundle, chart-template defaults, VAT Return structure, tax office registry, CZK QR payload and CZ move date decisions |
 | [New Zealand localization](l10n-nz.md) | NZ chart template defaults, chart/tax/group/fiscal-position bundle, GST report structure, invoice report selection, activated currencies and v1.2 label migration helpers |
 | [United Arab Emirates localization](l10n-ae.md) | Chart template defaults, emirate selection, the chart/tax bundle and the VAT201 report structure |
+| [Cambodia localization](l10n-kh.md) | KHQR/Bakong payload and bank helpers, chart-template defaults, and the chart/tax bundle (accounts, tax groups, taxes, fiscal positions) |
+| [Egypt localization](l10n-eg.md) | ETA tax code selection, chart template defaults, outstanding accounts, chart/tax data, tax and withholding report structure, EDI and journal onboarding decisions |
+| [Guyana localization](l10n-gf.md) | The l10n_gf manifest descriptor and the gf chart template override from l10n_fr_account (six code digits, fr_comp parent, tax-tag template rewrite); the French chart data, identifier helpers and i18n stay out of scope |
+| [Hong Kong localization](l10n-hk.md) | FPS QR payload and proxy validation, chart template defaults, the HK chart of accounts, tags and depreciation models |
+| [Iraq localization](l10n-iq.md) | Chart-template defaults (code_digits 6 and the res.company account mapping), the IQ account/tax/tax-group template bundle, account-code normalization and parents-first account closure |

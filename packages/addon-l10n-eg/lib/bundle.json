@@ -1,0 +1,4975 @@
+{
+  "provenance": {
+    "addon": "l10n_eg",
+    "odoo": "Odoo 20",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-eg.csv",
+      "data/template/account.tax.group-eg.csv",
+      "data/template/account.fiscal.position-eg.csv",
+      "data/template/account.depreciation.model-eg.csv",
+      "data/template/account.tax-eg.csv"
+    ]
+  },
+  "counts": {
+    "accountRows": 235,
+    "taxGroups": 7,
+    "fiscalPositions": 2,
+    "depreciationModels": 5,
+    "taxes": 15,
+    "percentTaxes": 10,
+    "divisionTaxes": 5,
+    "repartitionLines": 66,
+    "tagNames": 24,
+    "fiscalPositionLinks": 20,
+    "inactiveTaxes": 4,
+    "withholdingTaxes": 3
+  },
+  "tagNames": [
+    "1b",
+    "1t",
+    "6b",
+    "6t",
+    "2b",
+    "7b",
+    "4b",
+    "4t",
+    "9t",
+    "9b",
+    "3b",
+    "8b",
+    "1B_W_D",
+    "1T_W_D",
+    "1B_W_G",
+    "1T_W_G",
+    "2B_W_D",
+    "2T_W_D",
+    "2B_W_G",
+    "2T_W_G",
+    "3B_W_D",
+    "3T_W_D",
+    "3B_W_G",
+    "3T_W_G"
+  ],
+  "accounts": [
+    {
+      "xmlid": "egy_account_100000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Intangible Assets",
+        "ar_001": "الأصول غير الملموسة"
+      },
+      "code": "100000",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_100100",
+      "parentXmlid": "egy_account_100000",
+      "name": {
+        "en_US": "Registration of Trademarks",
+        "ar_001": "تسجيل العلامات التجارية"
+      },
+      "code": "100100",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_100200",
+      "parentXmlid": "egy_account_100000",
+      "name": {
+        "en_US": "Computer Software",
+        "ar_001": "البرمجيات الحاسوبية"
+      },
+      "code": "100200",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Property, Plant & Equipment (PP&E)",
+        "ar_001": "الممتلكات والآلات والمعدات"
+      },
+      "code": "110000",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_110100",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Land",
+        "ar_001": "الأراضي"
+      },
+      "code": "110100",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Purchases of lands without buildings",
+        "ar_001": "شراء الأراضي بدون مباني"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110200",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Construction",
+        "ar_001": "أعمال البناء"
+      },
+      "code": "110200",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Construction of buildings and costs associated to buildings",
+        "ar_001": "تشييد المباني والتكاليف المرتبطة بها"
+      },
+      "depreciationModelXmlid": "asset_30_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110300",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Installations",
+        "ar_001": "التجهيزات"
+      },
+      "code": "110300",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Purchases of installations related to buildings, like solar panels or heater",
+        "ar_001": "مشتريات التركيبات المتعلقة بالمباني، مثل الألواح الشمسية أو السخانات"
+      },
+      "depreciationModelXmlid": "asset_10_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110400",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Machines & Tools",
+        "ar_001": "الماكينات والأدوات"
+      },
+      "code": "110400",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Machinery and tools directly related to your business",
+        "ar_001": "الآلات والأدوات المرتبطة مباشرة بعملك"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110500",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Vehicle Accessories",
+        "ar_001": "ملحقات المركبة"
+      },
+      "code": "110500",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All accessories purchases related to your professional vehicle",
+        "ar_001": "جميع مشتريات الملحقات المتعلقة بمركبتك المهنية"
+      },
+      "depreciationModelXmlid": "asset_3_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110600",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Leasehold Improvement",
+        "ar_001": "تحسين المستأجرات"
+      },
+      "code": "110600",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110700",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Amortisation on Leasehold Improvement",
+        "ar_001": "اطفاء على تحسين المستأجرات"
+      },
+      "code": "110700",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110800",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Furniture and Equipment",
+        "ar_001": "أثاث و معدات"
+      },
+      "code": "110800",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Large expenses related to workplaces",
+        "ar_001": "النفقات الكبيرة المتعلقة بأماكن العمل"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_110900",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Accumulated Depreciation of Furniture & Office Equipment",
+        "ar_001": "مجمع اهتلاك اثاث و معدات المكتب"
+      },
+      "code": "110900",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111000",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Computer Hardware",
+        "ar_001": "أجهزة الكمبيوتر"
+      },
+      "code": "111000",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Technological products or services bought for your business",
+        "ar_001": "المنتجات أو الخدمات التكنولوجية التي تم شراؤها لشركتك"
+      },
+      "depreciationModelXmlid": "asset_3_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111100",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Accumulated Depreciation of Computer Hardware & Software",
+        "ar_001": "مجمع اهتلاك الكمبيوترات و قطع الغيار و البرمجيات"
+      },
+      "code": "111100",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111200",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Motor Vehicles",
+        "ar_001": "السيارات"
+      },
+      "code": "111200",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Purchase of a car, including second hand or after-lease contract",
+        "ar_001": "شراء سيارة، بما في ذلك عقد الإيجار المستعمل أو ما بعد الإيجار"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111300",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Accumulated Depreciation of Motor Vehicles",
+        "ar_001": "مجمع اهتلاك السيارات"
+      },
+      "code": "111300",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111400",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Right of use Asset (IFRS 16)",
+        "ar_001": "حق استخدام الأصول (IFRS 16)"
+      },
+      "code": "111400",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111500",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Accumulated Depreciation on Right of Use Asset (IFRS 16)",
+        "ar_001": "الاستهلاك المتراكم استخدام حق الأصول (IFRS 16)"
+      },
+      "code": "111500",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_111600",
+      "parentXmlid": "egy_account_110000",
+      "name": {
+        "en_US": "Other Property",
+        "ar_001": "العقارات الأخرى"
+      },
+      "code": "111600",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Other type of property, like plants, machinery or various equipment",
+        "ar_001": "نوع آخر من الممتلكات، مثل المصانع أو الآلات أو المعدات المختلفة"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear",
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Inventories",
+        "ar_001": "المخزون"
+      },
+      "code": "120000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_120100",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Inventory - Raw Materials",
+        "ar_001": "المخزون - المواد الخام"
+      },
+      "code": "120100",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120200",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Inventory - Work in Progress",
+        "ar_001": "مخزون تحت التشغيل"
+      },
+      "code": "120200",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120300",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Goods in Transit",
+        "ar_001": "بضائع قيد النقل"
+      },
+      "code": "120300",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120301",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Shipment Insurance",
+        "ar_001": "تأمين الشحن"
+      },
+      "code": "120301",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120302",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Shipment Documentation Charges",
+        "ar_001": "رسوم"
+      },
+      "code": "120302",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120303",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Shipment Other Charges",
+        "ar_001": "رسوم شحنات اخرى"
+      },
+      "code": "120303",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_120400",
+      "parentXmlid": "egy_account_120000",
+      "name": {
+        "en_US": "Handling Difference in Inventory",
+        "ar_001": "فرق المخزون"
+      },
+      "code": "120400",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Prepayments",
+        "ar_001": "المصروفات المدفوعة مقدمًا"
+      },
+      "code": "130000",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_130100",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Insurance",
+        "ar_001": "التأمين المدفوع مقدمًا"
+      },
+      "code": "130100",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130101",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Medical Insurance",
+        "ar_001": "تأمين طبي مدفوع مسبقا"
+      },
+      "code": "130101",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130102",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Life Insurance",
+        "ar_001": "تأمين على الحياة مدفوع مسبقا"
+      },
+      "code": "130102",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130103",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Other Insurance",
+        "ar_001": "تأمينات اخرى مدفوعة مسبقا"
+      },
+      "code": "130103",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130104",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Shipping Insurance",
+        "ar_001": "تأمين الشحن المدفوع مقدمًا"
+      },
+      "code": "130104",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130200",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Office Rent",
+        "ar_001": "ايجار مكتب مدفوع مسبقا"
+      },
+      "code": "130200",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130300",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid License Fees",
+        "ar_001": "رسوم ترخيص مدفوعة مسبقا"
+      },
+      "code": "130300",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130400",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Maintenance",
+        "ar_001": "رسوم صيانة مدفوعة مسبقا"
+      },
+      "code": "130400",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130500",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Site Hosting Fees",
+        "ar_001": "رسوم استضافة موقع مدفوعة مسبقا"
+      },
+      "code": "130500",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130600",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Employees Housing",
+        "ar_001": "بدل سكن للموظفين مدفوع مسبقا"
+      },
+      "code": "130600",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130700",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Schooling Fees",
+        "ar_001": "بدل رسوم تعليم مدرسي مدفوع مسبقا"
+      },
+      "code": "130700",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130800",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Consultancy Fees",
+        "ar_001": "رسوم استشارات مدفوعة مسبقا"
+      },
+      "code": "130800",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_130900",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Legal Fees",
+        "ar_001": "الرسوم القانونية مدفوعة مسبقا"
+      },
+      "code": "130900",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_131100",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "PrePaid Advertisement Expenses",
+        "ar_001": "دعاية و الإعلان مدفوعة مسبقا"
+      },
+      "code": "131100",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_131200",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Bank Guarantee",
+        "ar_001": "ضمان بنكي مدفوع مسبقا"
+      },
+      "code": "131200",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_131300",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Other Prepayments",
+        "ar_001": "دفعات مقدمة أخرى"
+      },
+      "code": "131300",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_131400",
+      "parentXmlid": "egy_account_130000",
+      "name": {
+        "en_US": "Prepaid Finance charge for Loans",
+        "ar_001": "تكاليف تمويل قروض مدفوعة مسبقا"
+      },
+      "code": "131400",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_140000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Short-Term Deposits",
+        "ar_001": "الودائع قصيرة الأجل"
+      },
+      "code": "140000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_140100",
+      "parentXmlid": "egy_account_140000",
+      "name": {
+        "en_US": "Deposit - Office Rent",
+        "ar_001": "رسوم تأمين - ايجار مكتبي"
+      },
+      "code": "140100",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_140200",
+      "parentXmlid": "egy_account_140000",
+      "name": {
+        "en_US": "Deposits - Customs",
+        "ar_001": "رسوم تأمين - جمارك"
+      },
+      "code": "140200",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_140400",
+      "parentXmlid": "egy_account_140000",
+      "name": {
+        "en_US": "Deposit Others",
+        "ar_001": "رسوم تأمين - اخرى"
+      },
+      "code": "140400",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_150000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Receivables",
+        "ar_001": "الذمم المدينة"
+      },
+      "code": "150000",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_150100",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "Accounts Receivable",
+        "ar_001": "الذمم المدينة"
+      },
+      "code": "150100",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_150200",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "Accounts Receivable (PoS)",
+        "ar_001": "ذمم مدينة (PoS)"
+      },
+      "code": "150200",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_150300",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "Post Dated Cheques Received",
+        "ar_001": "شيكات مؤجلة"
+      },
+      "code": "150300",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_150400",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "Other Receivable",
+        "ar_001": "ذمم مدينة اخرى"
+      },
+      "code": "150400",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "ar_001": "الوصولات المدفوعة"
+      },
+      "code": "150800",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Outstanding Payments",
+        "ar_001": "المدفوعات المستحقة"
+      },
+      "code": "150900",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_151000",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "VAT Receivable",
+        "ar_001": "ضريبة القيمة المضافة المدينة"
+      },
+      "code": "151000",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_151100",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "VAT Input",
+        "ar_001": "مدخلات ضريبة القيمة المضافة"
+      },
+      "code": "151100",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_151200",
+      "parentXmlid": "egy_account_150000",
+      "name": {
+        "en_US": "Other Debtors",
+        "ar_001": "مدينون اخرون"
+      },
+      "code": "151200",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Cash & Cash Equivalents",
+        "ar_001": "النقد"
+      },
+      "code": "160000",
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_160100",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Bank",
+        "ar_001": "بنك"
+      },
+      "code": "160100",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160101",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Cash Account - EGP",
+        "ar_001": "حساب النقد - جنيه مصري"
+      },
+      "code": "160101",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160102",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Cash Account - Foreign Currency",
+        "ar_001": "حساب نقدي - عملة أجنبية"
+      },
+      "code": "160102",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160103",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Bank Suspense",
+        "ar_001": "تشويق البنك"
+      },
+      "code": "160103",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160200",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Visa & Master Credit Cards",
+        "ar_001": "بطاقات الائتمان فيزا وماستر"
+      },
+      "code": "160200",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160300",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Payment Gateway Credit Card",
+        "ar_001": "بوابة الدفع الإلكتروني - بطاقة الائتمان"
+      },
+      "code": "160300",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160400",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Payment Provider Account / Digital Wallet",
+        "ar_001": "حساب مزود خدمة الدفع / المحفظة الرقمية"
+      },
+      "code": "160400",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160500",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Manual Visa & Master Cards",
+        "ar_001": "فيزا وماستر بطاقات"
+      },
+      "code": "160500",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160600",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Stripe Issuing",
+        "ar_001": "إصدار الشريط"
+      },
+      "code": "160600",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_160700",
+      "parentXmlid": "egy_account_160000",
+      "name": {
+        "en_US": "Funds in Transit",
+        "ar_001": "الأموال قيد النقل"
+      },
+      "code": "160700",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_200000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Non-current Liabilities",
+        "ar_001": "الالتزامات غير المتداولة"
+      },
+      "code": "200000",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_200100",
+      "parentXmlid": "egy_account_200000",
+      "name": {
+        "en_US": "Long-term Loans and Debts",
+        "ar_001": "القروض والديون طويلة الأجل"
+      },
+      "code": "200100",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_200101",
+      "parentXmlid": "egy_account_200000",
+      "name": {
+        "en_US": "Vehicle Loans",
+        "ar_001": "قروض المركبات"
+      },
+      "code": "200101",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Tax & Statutory Liabilities and Provisions",
+        "ar_001": "الالتزامات الضريبية والنظامية"
+      },
+      "code": "210000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_210100",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Salaries",
+        "ar_001": "الرواتب المستحقة"
+      },
+      "code": "210100",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210101",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Commissions",
+        "ar_001": "عمولة مستحقة"
+      },
+      "code": "210101",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210102",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Staff Bonus",
+        "ar_001": "مكافأة مستحقة"
+      },
+      "code": "210102",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210103",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued Salaries Increment",
+        "ar_001": "راتب اضافي مستحق"
+      },
+      "code": "210103",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210104",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued Other Personnel Cost",
+        "ar_001": "تكاليف موظفين مستحقة"
+      },
+      "code": "210104",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210200",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Office Rent",
+        "ar_001": "ايجار مكتب مستحق"
+      },
+      "code": "210200",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210300",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Utilities",
+        "ar_001": "فواتير مستحقة"
+      },
+      "code": "210300",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210400",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Audit Fees",
+        "ar_001": "اتعاب تدقيق مستحقة"
+      },
+      "code": "210400",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210500",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Telephone",
+        "ar_001": "نتكاليف هاتف مستحقة"
+      },
+      "code": "210500",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210600",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued - Sponsorship",
+        "ar_001": "تكفل مستحق"
+      },
+      "code": "210600",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210700",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Accrued Others",
+        "ar_001": "اخرى مستحقة"
+      },
+      "code": "210700",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210800",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Withholding Tax Payable",
+        "ar_001": "ضريبة الاستقطاع المستحقة"
+      },
+      "code": "210800",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210801",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Outstanding Withholding",
+        "ar_001": "الضرائب المستحقة"
+      },
+      "code": "210801",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210802",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Base Tax Received",
+        "ar_001": "تم استلام الضريبة الأساسية"
+      },
+      "code": "210802",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_210803",
+      "parentXmlid": "egy_account_210000",
+      "name": {
+        "en_US": "Withholding Tax Expense",
+        "ar_001": "مصروفات ضريبة الاستقطاع"
+      },
+      "code": "210803",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Withholding tax paid by the company on payments to vendors or employees.",
+        "ar_001": "الضريبة المقتطعة التي تدفعها الشركة مقابل مدفوعات الموردين أو الموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Payables",
+        "ar_001": "الذمم الدائنة"
+      },
+      "code": "220000",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_220100",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Payables",
+        "ar_001": "الذمم الدائنة"
+      },
+      "code": "220100",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220200",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Leave Days Provision",
+        "ar_001": "مخصص ايام اجازة"
+      },
+      "code": "220200",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220201",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Leave Tickets Provision",
+        "ar_001": "مخصص تذاكر"
+      },
+      "code": "220201",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220202",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "End of Service Provision",
+        "ar_001": "مخصص نهاية الخدمة"
+      },
+      "code": "220202",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220300",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "VAT Output",
+        "ar_001": "مخرجات ضريبة القيمة المضافة"
+      },
+      "code": "220300",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220400",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Non-Trade Payables",
+        "ar_001": "دائنون غير تجاريين"
+      },
+      "code": "220400",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220500",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Credit Notes to Customers",
+        "ar_001": "اشعار دائن للعملاء"
+      },
+      "code": "220500",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220600",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "VAT Payable",
+        "ar_001": "ضريبة القيمة المضافة المستحقة"
+      },
+      "code": "220600",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220700",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Social Contribution Payable",
+        "ar_001": "المساهمة الاجتماعية المستحقة"
+      },
+      "code": "220700",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Social contribution Payable to authorities."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_220800",
+      "parentXmlid": "egy_account_220000",
+      "name": {
+        "en_US": "Income Tax payable",
+        "ar_001": "ضريبة الدخل المستحقة"
+      },
+      "code": "220800",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Payable amount to authority that was deducted from employee's salaries."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_230000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Deferred Income",
+        "ar_001": "الإيرادات المؤجلة"
+      },
+      "code": "230000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_230100",
+      "parentXmlid": "egy_account_230000",
+      "name": {
+        "en_US": "Deferred Income",
+        "ar_001": "الإيرادات مؤجلة"
+      },
+      "code": "230100",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_230200",
+      "parentXmlid": "egy_account_230000",
+      "name": {
+        "en_US": "Deferred Revenues - Other",
+        "ar_001": "إيرادات مؤجلة - أخرى"
+      },
+      "code": "230200",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Cost of Goods Sold",
+        "ar_001": "تكلفة البضاعة المباعة"
+      },
+      "code": "400000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_400100",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Cost of Goods Sold in Trading",
+        "ar_001": "تكلفة البضائع المباعة في التداول"
+      },
+      "code": "400100",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for purchasing goods held for resale in trading activities.",
+        "ar_001": "نفقات شراء البضائع المحتفظ بها لإعادة بيعها في الأنشطة التجارية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400200",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Cost Of Goods Sold I/C Sales",
+        "ar_001": "تكلفة البضائع المباعة I/C المبيعات"
+      },
+      "code": "400200",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for goods sold through intercompany transactions.",
+        "ar_001": "نفقات البضائع المباعة من خلال المعاملات بين الشركات."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400300",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Raw Materials",
+        "ar_001": "المواد الخام"
+      },
+      "code": "400300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All goods purchased as raw materials used by your activity",
+        "ar_001": "جميع السلع التي تم شراؤها كمواد خام تستخدمها أنشطتك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400400",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Write Off Inventory",
+        "ar_001": "مصروف فرق المخزون"
+      },
+      "code": "400400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Losses recognized on obsolete, damaged, or missing inventory.",
+        "ar_001": "الخسائر المعترف بها على المخزون المتقادم أو التالف أو المفقود."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400500",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Consumables",
+        "ar_001": "المواد الاستهلاكية"
+      },
+      "code": "400500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Consumables bought and used in the context of your activity",
+        "ar_001": "المواد الاستهلاكية التي تم شراؤها واستخدامها في سياق نشاطك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400600",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Studies & Works",
+        "ar_001": "الدراسات والأعمال"
+      },
+      "code": "400600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Compensation and fees paid to other parties",
+        "ar_001": "التعويضات والرسوم المدفوعة لأطراف أخرى"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400700",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "General Subcontracting",
+        "ar_001": "التعاقد من الباطن"
+      },
+      "code": "400700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Compensation and fees with other partners that act as subcontractors or consultants for your activity",
+        "ar_001": "التعويضات والرسوم مع الشركاء الآخرين الذين يعملون كمقاولين من الباطن أو مستشارين لنشاطك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_400800",
+      "parentXmlid": "egy_account_400000",
+      "name": {
+        "en_US": "Goods for Resale",
+        "ar_001": "البضائع المخصصة لإعادة البيع"
+      },
+      "code": "400800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Goods you buy to resale later, as part of your activity",
+        "ar_001": "البضائع التي تشتريها لإعادة بيعها لاحقًا، كجزء من نشاطك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Personnel Costs",
+        "ar_001": "تكاليف الموظفين"
+      },
+      "code": "410000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_410100",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Basic Salary",
+        "ar_001": "مصروف الراتب الاساسي"
+      },
+      "code": "410100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of employees' base wages for regular working hours.",
+        "ar_001": "تكاليف الأجور الأساسية للموظفين عن ساعات العمل العادية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410200",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Housing Allowance",
+        "ar_001": "مصروف بدل سكن"
+      },
+      "code": "410200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of employee housing allowances and related benefits.",
+        "ar_001": "تكاليف بدلات سكن الموظفين والفوائد ذات الصلة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410300",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Transportation Allowance",
+        "ar_001": "مصروف بدل نقل"
+      },
+      "code": "410300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of employee transportation allowances for commuting or duty travel.",
+        "ar_001": "تكاليف بدلات مواصلات الموظفين للانتقال إلى مكان العمل أو السفر في مهام رسمية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410400",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Staff Other Allowances",
+        "ar_001": "مصروف بدلات اخرى للموظفين"
+      },
+      "code": "410400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Compensation costs for employees and manual workers employed by the company",
+        "ar_001": "تكاليف التعويض للموظفين والعمال اليدويين العاملين لدى الشركة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410500",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Sales Commission",
+        "ar_001": "مصروف عمولة مبيعات"
+      },
+      "code": "410500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Commissions paid for achieved sales and revenue targets.",
+        "ar_001": "العمولات المدفوعة مقابل تحقيق أهداف المبيعات والإيرادات."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410600",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Employee Other Benefits",
+        "ar_001": "مزايا الموظفين الأخرى"
+      },
+      "code": "410600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for additional employee benefits not classified under salaries, allowances, or insurance.",
+        "ar_001": "مصاريف لمزايا إضافية للموظفين غير المصنفة ضمن الرواتب أو البدلات أو التأمين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410700",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Leave Salary",
+        "ar_001": "مصروف اجازة موظفين"
+      },
+      "code": "410700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of paid leave entitlements granted to employees.",
+        "ar_001": "تكاليف الإجازات مدفوعة الأجر التي تُمنح للموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410800",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Leave Ticket",
+        "ar_001": "مصروف تذاكر موظفين"
+      },
+      "code": "410800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of employee travel tickets provided for annual leave.",
+        "ar_001": "تكاليف تذاكر سفر الموظفين التي يتم توفيرها للإجازة السنوية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_410900",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Salary Deductions",
+        "ar_001": "استقطاعات الرواتب"
+      },
+      "code": "410900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs/Expenses reflecting reductions in employee salaries for deductions such as advances, penalties, or other authorized withholdings.",
+        "ar_001": "مصاريف تعكس تخفيضات في رواتب الموظفين نتيجة استقطاعات مثل السلف أو الغرامات أو أي خصومات مصرح بها."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411000",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Life Insurance",
+        "ar_001": "مصروف تأمين على الحياة"
+      },
+      "code": "411000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Insurance costs for employee life coverage.",
+        "ar_001": "تكاليف التأمين على حياة الموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411100",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Medical Insurance",
+        "ar_001": "مصروف تأمين طبي"
+      },
+      "code": "411100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Insurance costs for employee medical coverage.",
+        "ar_001": "تكاليف التأمين للتغطية الطبية للموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411200",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Hiring & Mobilization",
+        "ar_001": "تكاليف التوظيف والتعبئة"
+      },
+      "code": "411200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for recruitment, onboarding, and employee relocation or mobilization costs.",
+        "ar_001": "مصاريف لعمليات التوظيف وتهيئة الموظفين ونقلهم أو تعبئتهم."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411300",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Visa Expenses",
+        "ar_001": "مصروف تأشيرة"
+      },
+      "code": "411300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees paid for employee visas, permits, and related processing.",
+        "ar_001": "الرسوم المدفوعة للحصول على تأشيرات الموظفين والتصاريح والمعاملات ذات الصلة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411500",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Uniform",
+        "ar_001": "مصروف زي موحد"
+      },
+      "code": "411500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of employee uniforms, workwear, and related apparel.",
+        "ar_001": "تكاليف الزي الرسمي للموظفين وملابس العمل والملابس ذات الصلة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411600",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Training",
+        "ar_001": "مصروف تدريب"
+      },
+      "code": "411600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Training fees not including food and drinks",
+        "ar_001": "رسوم التدريب لا تشمل الطعام والمشروبات"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411700",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Personnel Cost Others",
+        "ar_001": "مصروف موظفين - اخرى"
+      },
+      "code": "411700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Company's personel costs excluding compensations, contributions and vouchers",
+        "ar_001": "تكاليف الموظفين للشركة باستثناء التعويضات والمساهمات والقسائم"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411900",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "End of Service Indemnity",
+        "ar_001": "مصروف نهاية الخدمة"
+      },
+      "code": "411900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for end-of-service benefits accrued or paid to employees.",
+        "ar_001": "نفقات مكافآت نهاية الخدمة المستحقة أو التي يتم دفعها للموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411901",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Social Contibution expense",
+        "ar_001": "مصروفات المساهمة الاجتماعية"
+      },
+      "code": "411901",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Employer social contribution expenses paid by the company.",
+        "ar_001": "نفقات المساهمات الاجتماعية التي تدفعها الشركة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_411902",
+      "parentXmlid": "egy_account_410000",
+      "name": {
+        "en_US": "Social Security",
+        "ar_001": "الضمان الاجتماعي"
+      },
+      "code": "411902",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All fees related to pension plans and social security contributions",
+        "ar_001": "جميع الرسوم المتعلقة بخطة مَعاش ومساهمات الضمان الاجتماعي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Administrative costs",
+        "ar_001": "المصاريف الإدارية"
+      },
+      "code": "420000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_420100",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Office Rent",
+        "ar_001": "مصروف اجار مكتب"
+      },
+      "code": "420100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Rental fees related to your workplace",
+        "ar_001": "رسوم الإيجار المتعلقة بمكان عملك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420200",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Office Supplies",
+        "ar_001": "مستلزمات المكتب"
+      },
+      "code": "420200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Various supplies bought for your workplace or office, like pencils, paper etc",
+        "ar_001": "لوازم متنوعة تم شراؤها لمكان عملك أو مكتبك، مثل أقلام الرصاص والورق وما إلى ذلك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420300",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Office Services",
+        "ar_001": "الخدمات المكتبية"
+      },
+      "code": "420300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All expenses made for your office or workplace that are not material goods",
+        "ar_001": "جميع النفقات التي تم إنفاقها على مكتبك أو مكان عملك والتي ليست سلعًا مادية"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420400",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Customs",
+        "ar_001": "جمارك"
+      },
+      "code": "420400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Customs fees incurred while importing goods from outside of Egypt",
+        "ar_001": "الرسوم الجمركية المستحقة عند استيراد البضائع من خارج مصر"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420500",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Warehouse Rent",
+        "ar_001": "مصروف ايجار مستودع"
+      },
+      "code": "420500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Rent paid for warehouse premises and storage facilities.",
+        "ar_001": "الإيجار المدفوع لمباني المستودعات ومرافق التخزين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420600",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Water & Electricity",
+        "ar_001": "مصروف مياه و كهرباء"
+      },
+      "code": "420600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Bills from your water and energy suppliers",
+        "ar_001": "الفواتير من موردي المياه والطاقة لديك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420700",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Other Utility Charges",
+        "ar_001": "مصروف خدمات اخرى"
+      },
+      "code": "420700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of utilities (e.g., electricity, water, gas).",
+        "ar_001": "تكاليف المرافق (مثل الكهرباء والماء والغاز)."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420800",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Telephone",
+        "ar_001": "مصروف هاتف"
+      },
+      "code": "420800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Internet or phone bills incurred",
+        "ar_001": "فواتير الإنترنت أو الهاتف المستحقة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_420900",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Others - Communication",
+        "ar_001": "مصاريف اتصالات اخرى"
+      },
+      "code": "420900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of communication services.",
+        "ar_001": "تكاليف خدمات الاتصالات."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421000",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Web Site Hosting Fees",
+        "ar_001": "رسوم استضافة موقع"
+      },
+      "code": "421000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees paid for website hosting, domains, and related services.",
+        "ar_001": "الرسوم المدفوعة لاستضافة الموقع الإلكتروني والنطاقات والخدمات ذات الصلة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421100",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Maintenance",
+        "ar_001": "مصروف صيانة"
+      },
+      "code": "421100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs for maintenance and minor repairs of assets and facilities.",
+        "ar_001": "تكاليف الصيانة والإصلاحات البسيطة للأصول والمرافق."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421200",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Security & Guard",
+        "ar_001": "مصروف حراسة و امن"
+      },
+      "code": "421200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs for security services, guarding, and related contracts.",
+        "ar_001": "تكاليف خدمات الأمن والحراسة والعقود ذات الصلة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421300",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Software",
+        "ar_001": "النظام البرمجي"
+      },
+      "code": "421300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Licenses or computer services (like repairs or upgrades)",
+        "ar_001": "التراخيص أو خدمات الكمبيوتر (مثل الإصلاحات أو الترقيات)"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421400",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Cleaning",
+        "ar_001": "مصروف تنظيف"
+      },
+      "code": "421400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs for cleaning services, supplies, and waste removal.",
+        "ar_001": "تكاليف خدمات التنظيف والمستلزمات وإزالة النفايات."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421500",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Kitchen and Buffet Expenses",
+        "ar_001": "مصروف المطبخ وبوفيه"
+      },
+      "code": "421500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs for pantry items, kitchen supplies, and staff refreshments.",
+        "ar_001": "تكاليف المواد الغذائية والمستلزمات المطبخية والمرطبات للموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421600",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Bar & Restaurant",
+        "ar_001": "البار والمطعم"
+      },
+      "code": "421600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses incurred when eating or drinking at bars or restaurants",
+        "ar_001": "النفقات المتكبدة عند تناول الطعام أو الشراب في الحانات أو المطاعم"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421700",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Subscriptions",
+        "ar_001": "مصروف الاشتراكات"
+      },
+      "code": "421700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs for professional, software, or media subscriptions.",
+        "ar_001": "تكاليف الاشتراكات الخاصة بالعمل أو البرامج أو الوسائط."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421800",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Others - Office Various Expenses",
+        "ar_001": "مصاريف مكتب اخرى"
+      },
+      "code": "421800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Services related to the maintenance of your worplace, like repair or cleaning fees",
+        "ar_001": "الخدمات المتعلقة بصيانة مكان عملك، مثل رسوم الإصلاح أو التنظيف"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_421900",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Audit Fees",
+        "ar_001": "مصروف اتعاب تدقيق"
+      },
+      "code": "421900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Bills from your accountant or accounting firm",
+        "ar_001": "الفواتير من المحاسب الخاص بك أو شركة المحاسبة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422000",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Legal fees",
+        "ar_001": "مصروف رسوم قانونية"
+      },
+      "code": "422000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Bills from lawyers, fees paid to the justice system",
+        "ar_001": "فواتير المحامين والرسوم المدفوعة لنظام العدالة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422100",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Administration Fees",
+        "ar_001": "الرسوم الإدارية"
+      },
+      "code": "422100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Services incurred for the administration of your business (excluding supplies)",
+        "ar_001": "الخدمات المتكبدة لإدارة عملك (باستثناء الإمدادات)"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422200",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Membership Fees",
+        "ar_001": "رسوم العضوية"
+      },
+      "code": "422200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Subscriptions to clubs and associations related to your business",
+        "ar_001": "الاشتراكات في الأندية والجمعيات ذات الصلة بعملك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422300",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Trade License Fees",
+        "ar_001": "مصروف رسوم الرخصة التجارية"
+      },
+      "code": "422300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees paid for trade and commercial license registrations and renewals.",
+        "ar_001": "الرسوم المدفوعة لتسجيل وتجديد التراخيص التجارية والصناعية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422400",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Others - Professional Fees",
+        "ar_001": "مصروف أخرى الرسوم الفنية"
+      },
+      "code": "422400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Other Professional service fees.",
+        "ar_001": "رسوم الخدمات المهنية الأخرى."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422500",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Consultancy Fees",
+        "ar_001": "رسوم الاستشارات"
+      },
+      "code": "422500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Professional consultancy fees paid to external advisors.",
+        "ar_001": "الرسوم الاستشارية المهنية المدفوعة للمستشارين الخارجيين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422600",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Air tickets",
+        "ar_001": "مصاريف تذاكر طيران"
+      },
+      "code": "422600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All expenses related to travel by plane",
+        "ar_001": "جميع النفقات المتعلقة بالسفر بالطائرة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422700",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Hotel",
+        "ar_001": "مصاريف فندق"
+      },
+      "code": "422700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Hotel or B&B bills incurred during business trips",
+        "ar_001": "فواتير الفنادق أو المبيت والإفطار المتكبدة أثناء رحلات العمل"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422800",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Public Transportation",
+        "ar_001": "المواصلات العامة"
+      },
+      "code": "422800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Travel expenses done using public transportation (metro, bus, tramways, ...)",
+        "ar_001": "مصاريف السفر التي تتم باستخدام وسائل النقل العام (المترو، الحافلة، الترام، ...)"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_422900",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Meals",
+        "ar_001": "مصروفات الوجبات"
+      },
+      "code": "422900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Food or drinks incurred outside of bars or restaurants, like receptions, canteen and food delivery, etc",
+        "ar_001": "الأطعمة والمشروبات التي يتم تناولها خارج الحانات أو المطاعم، مثل حفلات الاستقبال والكافتيريا وتوصيل الطعام، وما إلى ذلك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423000",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Other Travel Costs",
+        "ar_001": "تكاليف السفر الأخرى"
+      },
+      "code": "423000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses incurred during business trips (Excluding Flights, Hotels, Daily expenses, public transportation)",
+        "ar_001": "النفقات المتكبدة أثناء رحلات العمل (باستثناء الرحلات الجوية والفنادق والنفقات اليومية والمواصلات العامة)"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423100",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Per Diem",
+        "ar_001": "مصاريف يومية"
+      },
+      "code": "423100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Per diem allowances paid to employees during business travel.",
+        "ar_001": "البدلات اليومية المدفوعة للموظفين أثناء السفر في مهام عمل."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423200",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Vehicle Expenses",
+        "ar_001": "مصروف سيارة"
+      },
+      "code": "423200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses made for the repair and maintenance of a vehicle",
+        "ar_001": "النفقات التي تم تكبدها لإصلاح وصيانة المركبة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423300",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Vehicle Rent",
+        "ar_001": "إيجار المركبة"
+      },
+      "code": "423300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Rental of cars, including shared services, but excluding leasing",
+        "ar_001": "تأجير السيارات، بما في ذلك الخدمات المشتركة، باستثناء التأجير"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423310",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Fuel",
+        "ar_001": "الوقود"
+      },
+      "code": "423310",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All fuel expenses for a car",
+        "ar_001": "جميع تكاليف الوقود للسيارة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423320",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Convoyance Expenses",
+        "ar_001": "مصروف نقل اصول"
+      },
+      "code": "423320",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of local conveyance and small travel reimbursements for employees.",
+        "ar_001": "تكاليف النقل المحلي وسداد نفقات السفر الصغيرة للموظفين."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423400",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Insurance",
+        "ar_001": "مصروف تأمين"
+      },
+      "code": "423400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Insurance costs for general corporate policies and coverage.",
+        "ar_001": "تكاليف التأمين على السياسات والتغطية العامة للشركات."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423500",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Fire Insurance",
+        "ar_001": "التأمين ضد الحرائق"
+      },
+      "code": "423500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees related to insurance to protect your property (building and content) against fire or other natural catastrophies",
+        "ar_001": "الرسوم المتعلقة بالتأمين لحماية ممتلكاتك (المبنى والمحتويات) ضد الحرائق أو الكوارث الطبيعية الأخرى"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423510",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Professional Insurance",
+        "ar_001": "التأمين المهني"
+      },
+      "code": "423510",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "All fees related to insurance taken in the context of your business",
+        "ar_001": "جميع الرسوم المتعلقة بالتأمين المتخذة في سياق عملك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423520",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Legal Protection Insurance",
+        "ar_001": "تأمين الحماية القانونية"
+      },
+      "code": "423520",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Insurance against legal costs incurred in the context of your activity",
+        "ar_001": "التأمين ضد التكاليف القانونية المتكبدة في سياق نشاطك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423530",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "ar_001": "تأمين المسؤولية المهنية"
+      },
+      "code": "423530",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Insurance for damage caused to third parties",
+        "ar_001": "التأمين على الأضرار التي تلحق بأطراف ثالثة"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423540",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Gifts & Donations",
+        "ar_001": "مصروف هدايا و هبات"
+      },
+      "code": "423540",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Business gifts to clients over 2800+ EGP",
+        "ar_001": "هدايا الأعمال للعملاء فوق 2800 جنيه مصري"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423600",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Courier",
+        "ar_001": "مصروف شحن"
+      },
+      "code": "423600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Costs of courier and express delivery services.",
+        "ar_001": "تكاليف خدمات البريد السريع والتوصيل السريع."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423700",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Other - Advertising Expenses",
+        "ar_001": "مصروف أخرى مصاريف الإعلان"
+      },
+      "code": "423700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Publicity fees for your activity, including promotional material",
+        "ar_001": "رسوم الدعاية لنشاطك، بما في ذلك المواد الترويجية"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423800",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Amortization on Leasehold Improvement",
+        "ar_001": "مصروف إطفاء تحسينات المستأجرة"
+      },
+      "code": "423800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Amortization expense for leasehold improvements over their useful life.",
+        "ar_001": "نفقات الإهلاك للتحسينات التي تم إجراؤها على العقارات المؤجرة على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_423900",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation on right of use asset (IFRS 16)",
+        "ar_001": "الاستهلاك في حق الأصول استخدام (IFRS 16)"
+      },
+      "code": "423900",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Depreciation expenses resulting from the systematic allocation of the cost of right-of-use assets in accordance with International Financial Reporting Standard IFRS 16.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة أصول حق الاستخدام وفقًا للمعيار الدولي لإعداد التقارير المالية IFRS 16."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424000",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Furniture & Office Equipment",
+        "ar_001": "مصروف الاستهلاك الأثاث"
+      },
+      "code": "424000",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating office furniture and equipment over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأثاث والمعدات المكتبية على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424100",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Computer Hard & Soft",
+        "ar_001": "مصروف الاستهلاك اجهزة الكمبيوتر"
+      },
+      "code": "424100",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating computer hardware and software over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة أجهزة وبرامج الكمبيوتر على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424200",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Motor Vehicles",
+        "ar_001": "مصروف استهلاك المركبات"
+      },
+      "code": "424200",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating motor vehicles over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة المركبات على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424300",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Construction",
+        "ar_001": "إهلاك عمليات البناء"
+      },
+      "code": "424300",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating construction-related assets over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأصول المتعلقة بالإنشاء على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424400",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Installations",
+        "ar_001": "إهلاك التجهيزات"
+      },
+      "code": "424400",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating installation-related assets over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأصول المتعلقة بالتركيب على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424500",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Machine & Tools",
+        "ar_001": "إهلاك الماكينات والأدوات"
+      },
+      "code": "424500",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating machinery and tools over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الآلات والأدوات على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424600",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Other Property",
+        "ar_001": "إهلاك الممتلكات الأخرى"
+      },
+      "code": "424600",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating other real property assets over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأصول العقارية الأخرى على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424700",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Depreciation of Vehicle Accessories",
+        "ar_001": "إهلاك ملحقات المركبات"
+      },
+      "code": "424700",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses for depreciating vehicle accessories over their useful life.",
+        "ar_001": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة ملحقات المركبات على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_424800",
+      "parentXmlid": "egy_account_420000",
+      "name": {
+        "en_US": "Other Expenses",
+        "ar_001": "مصاريف أخرى"
+      },
+      "code": "424800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Other operating expenses.",
+        "ar_001": "النفقات التشغيلية الأخرى."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Finance Costs",
+        "ar_001": "تكاليف التمويل"
+      },
+      "code": "430000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_430100",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Other Bank Charges",
+        "ar_001": "مصروف الرسوم المصرفية الأخرى"
+      },
+      "code": "430100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Nasty charges and interests from your bank",
+        "ar_001": "رسوم وفوائد باهظة من البنك الخاص بك"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430200",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Credit Card Charges",
+        "ar_001": "مصروف رسوم بطاقات الائتمان"
+      },
+      "code": "430200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees charged by credit card issuers and processors.",
+        "ar_001": "الرسوم التي تفرضها جهات إصدار البطاقات الائتمانية ومؤسسات معالجة المدفوعات."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430300",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Bank Finance & Loan Charges",
+        "ar_001": "مصروف بنك التمويل والقروض"
+      },
+      "code": "430300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Bank and loan processing fees and charges excluding interest.",
+        "ar_001": "رسوم معالجة البنوك والقروض باستثناء الفوائد."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430400",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Air Miles Card Charges",
+        "ar_001": "مصروف رسوم بطاقة Air Miles"
+      },
+      "code": "430400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees associated with loyalty and air-miles card programs.",
+        "ar_001": "الرسوم المتعلقة ببرامج بطاقات الولاء والأميال الجوية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430500",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Credit Card Swipe Charges",
+        "ar_001": "مصروف رسوم بطاقات الائتمان"
+      },
+      "code": "430500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Merchant service fees on credit and debit card transactions.",
+        "ar_001": "رسوم خدمات التجار على معاملات البطاقات الائتمانية وبطاقات الخصم."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430600",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "PayPal Charges",
+        "ar_001": "Paypal مصروف رسوم"
+      },
+      "code": "430600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Fees charged by PayPal for payment processing services.",
+        "ar_001": "الرسوم التي يفرضها PayPal مقابل خدمات معالجة الدفع."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430700",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Loss on Difference on Exchange",
+        "ar_001": "مصروف خسارة على الفرق العملات"
+      },
+      "code": "430700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Losses from foreign currency exchange differences.",
+        "ar_001": "الخسائر الناجمة عن فروق أسعار صرف العملات الأجنبية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_430800",
+      "parentXmlid": "egy_account_430000",
+      "name": {
+        "en_US": "Cash Discount Loss",
+        "ar_001": "خسائر الخصم النقدي"
+      },
+      "code": "430800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Reductions in revenue from cash discounts granted to customers.",
+        "ar_001": "انخفاض الإيرادات من الخصومات النقدية الممنوحة للعملاء."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Other and Non-Operating Costs",
+        "ar_001": "مصاريف أخرى وغير تشغيلية"
+      },
+      "code": "440000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_440100",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Write Off Receivables & Payables",
+        "ar_001": "مصروف شطب المدين و الذمم الدائنة"
+      },
+      "code": "440100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Expenses recognized from writing off uncollectible receivables and unreconciled payables balances.",
+        "ar_001": "النفقات المعترف بها نتيجة شطب المستحقات غير القابلة للتحصيل والأرصدة مستحقة الدفع التي لم يتم تسويتها."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440200",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Provision for Doubtful Debts",
+        "ar_001": "مخصص الديون المعدومة"
+      },
+      "code": "440200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Amounts set aside for expected credit losses on receivables.",
+        "ar_001": "المبالغ التي تم تخصيصها لتغطية الخسائر الائتمانية المتوقعة على الذمم المدينة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440300",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Cash Shortage",
+        "ar_001": "مصروف نقص نقدي"
+      },
+      "code": "440300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Losses due to cash shortages identified in cash counts or tills.",
+        "ar_001": "الخسائر الناجمة عن النقص النقدي الذي تم تحديده في عمليات الجرد النقدي أو الصناديق النقدية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440400",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Others - Provision & Write off",
+        "ar_001": "مخصصات و فروقات اخرى"
+      },
+      "code": "440400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Other Provisions and write-off expenses.",
+        "ar_001": "المخصصات الأخرى والنفقات المشطوبة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440500",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Amortisation of Preoperating Expenses",
+        "ar_001": "مصروف إطفاء مصاريف"
+      },
+      "code": "440500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Amortization expense for pre-operating costs.",
+        "ar_001": "نفقات إهلاك تكاليف ما قبل التشغيل."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440600",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Loss On Fixed Assets Disposal",
+        "ar_001": "مصروف خسارة بيع و تخلص من اصول"
+      },
+      "code": "440600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Losses recognized on the disposal or retirement of fixed assets.",
+        "ar_001": "الخسائر المعترف بها عند بيع أو سحب الأصول الثابتة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440700",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Disposal of Business Branch",
+        "ar_001": "مصروف وقف فرع من الاعمال"
+      },
+      "code": "440700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Non-recurring costs and losses from disposing of a business branch.",
+        "ar_001": "التكاليف غير المتكررة والخسائر الناجمة عن التصرف في فرع من فروع الأعمال."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440800",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Income Tax",
+        "ar_001": "مصروف ضريبة الدخل"
+      },
+      "code": "440800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Taxes levied on the company's taxable income.",
+        "ar_001": "الضرائب المفروضة على الدخل الخاضع للضريبة للشركة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_440900",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Previous Year Adjustments Account",
+        "ar_001": "مصروف حساب تسويات السنة السابقة"
+      },
+      "code": "440900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Adjustments to expenses relating to prior financial periods.",
+        "ar_001": "التعديلات على النفقات المتعلقة بالفترات المالية السابقة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_441000",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Property Tax",
+        "ar_001": "ضريبة العقارات"
+      },
+      "code": "441000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Local taxes that must be paid due to property ownership",
+        "ar_001": "الضرائب المحلية التي يجب دفعها بسبب ملكية العقار"
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_441100",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Other Non Operating Expenses",
+        "ar_001": "المصاريف غير التشغيلية"
+      },
+      "code": "441100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Non-operating expenses not related to core business activities.",
+        "ar_001": "النفقات غير التشغيلية غير المتعلقة بالأنشطة التجارية الأساسية."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_441200",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Closing Account",
+        "ar_001": "حساب ختامي"
+      },
+      "code": "441200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Temporary expense used to clear residual balances during period closing.",
+        "ar_001": "النفقات المؤقتة المستخدمة لتصفية الأرصدة المتبقية خلال إقفال الفترة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_441300",
+      "parentXmlid": "egy_account_440000",
+      "name": {
+        "en_US": "Interest Expense",
+        "ar_001": "مصروف فائدة"
+      },
+      "code": "441300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Interest incurred on borrowings and financing arrangements.",
+        "ar_001": "الفوائد المترتبة على القروض وترتيبات التمويل."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Operating Income",
+        "ar_001": "الإيرادات التشغيلية"
+      },
+      "code": "500000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_500100",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Sales Account",
+        "ar_001": "مبيعات"
+      },
+      "code": "500100",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500200",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Sales of I/C",
+        "ar_001": "مبيعات شركات تابعة"
+      },
+      "code": "500200",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500300",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Management Consultancy Fees",
+        "ar_001": "مكاسب استشارات ادارية"
+      },
+      "code": "500300",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500400",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Sales from Other Region",
+        "ar_001": "مبيعات مناطق اخرى"
+      },
+      "code": "500400",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500500",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Advertising Income",
+        "ar_001": "دخل الإعلانات"
+      },
+      "code": "500500",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500600",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Branding Income",
+        "ar_001": "دخل علامات تجارية"
+      },
+      "code": "500600",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_500700",
+      "parentXmlid": "egy_account_500000",
+      "name": {
+        "en_US": "Service Income",
+        "ar_001": "دخل خدمات"
+      },
+      "code": "500700",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_510000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Non-operating Income",
+        "ar_001": "إيرادات غير تشغيلية"
+      },
+      "code": "510000",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_510100",
+      "parentXmlid": "egy_account_510000",
+      "name": {
+        "en_US": "Space Rental Income",
+        "ar_001": "دخل تأجير"
+      },
+      "code": "510100",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_510200",
+      "parentXmlid": "egy_account_510000",
+      "name": {
+        "en_US": "Gain On Difference of Exchange",
+        "ar_001": "ربح فرق عملات"
+      },
+      "code": "510200",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_510300",
+      "parentXmlid": "egy_account_510000",
+      "name": {
+        "en_US": "Capital Gain",
+        "ar_001": "مكاسب رأس المال"
+      },
+      "code": "510300",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_510400",
+      "parentXmlid": "egy_account_510000",
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "ar_001": "أرباح الخصم النقدي"
+      },
+      "code": "510400",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_510500",
+      "parentXmlid": "egy_account_510000",
+      "name": {
+        "en_US": "Other Income",
+        "ar_001": "دخول اخرى"
+      },
+      "code": "510500",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_520000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Investment Income",
+        "ar_001": "إيرادات الاستثمارات"
+      },
+      "code": "520000",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_520100",
+      "parentXmlid": "egy_account_520000",
+      "name": {
+        "en_US": "Interest Revenue",
+        "ar_001": "ايراد فائدة"
+      },
+      "code": "520100",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_600000",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Equity",
+        "ar_001": "حقوق الملكية"
+      },
+      "code": "600000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": false
+    },
+    {
+      "xmlid": "egy_account_601000",
+      "parentXmlid": "egy_account_600000",
+      "name": {
+        "en_US": "Share Capital",
+        "ar_001": "رأس المال"
+      },
+      "code": "601000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_602000",
+      "parentXmlid": "egy_account_600000",
+      "name": {
+        "en_US": "Capital Contributions",
+        "ar_001": "مساهمات رأس المال"
+      },
+      "code": "602000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_603000",
+      "parentXmlid": "egy_account_600000",
+      "name": {
+        "en_US": "Retained Earnings",
+        "ar_001": "الأرباح المحتجزة"
+      },
+      "code": "603000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_604000",
+      "parentXmlid": "egy_account_600000",
+      "name": {
+        "en_US": "Dividends paid",
+        "ar_001": "توزيعات الأرباح المدفوعة"
+      },
+      "code": "604000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_990100",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Cash Difference Gain",
+        "ar_001": "مكاسب الفرق النقدي"
+      },
+      "code": "990100",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_990200",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "ar_001": "خسارة الفرق النقدي"
+      },
+      "code": "990200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": {
+        "en_US": "Reductions in revenue from cash discounts granted to customers.",
+        "ar_001": "الخسائر الناجمة عن الفروق في حساب النقدية والتباينات غير المبررة."
+      },
+      "depreciationModelXmlid": null,
+      "active": true
+    },
+    {
+      "xmlid": "egy_account_999999",
+      "parentXmlid": null,
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "ar_001": "ارباح / خسائر غير موزعة"
+      },
+      "code": "999999",
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": false,
+      "description": null,
+      "depreciationModelXmlid": null,
+      "active": true
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "eg_tax_vat",
+      "name": {
+        "en_US": "VAT 14%",
+        "ar_001": "قيمة مضافة %14"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "eg_tax_vat_0",
+      "name": {
+        "en_US": "VAT 0%",
+        "ar_001": "قيمة مضافة %0"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "eg_tax_group_exempt",
+      "name": {
+        "en_US": "VAT Exempt",
+        "ar_001": "معفى من الضريبة"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "eg_tax_group_withholding_1",
+      "name": {
+        "en_US": "Withholding 1%",
+        "ar_001": "ضرائب الصناعة و التجارة %1"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": "Subtotal W/O WHTax"
+    },
+    {
+      "xmlid": "eg_tax_group_withholding_3",
+      "name": {
+        "en_US": "Withholding 3%",
+        "ar_001": "ضرائب الصناعة و التجارة %3"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": "Subtotal W/O WHTax"
+    },
+    {
+      "xmlid": "eg_tax_group_withholding_5",
+      "name": {
+        "en_US": "Withholding 5%",
+        "ar_001": "ضرائب الصناعة و التجارة %5"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": "Subtotal W/O WHTax"
+    },
+    {
+      "xmlid": "eg_tax_group_import_vat",
+      "name": {
+        "en_US": "Import VAT 14%",
+        "ar_001": "قيمة مضافة استيراد %14"
+      },
+      "countryCode": "EG",
+      "precedingSubtotal": null
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "account_fiscal_position_egypt",
+      "name": {
+        "en_US": "Egypt"
+      },
+      "sequence": 19,
+      "autoApply": true,
+      "countryCode": "EG"
+    },
+    {
+      "xmlid": "account_fiscal_position_non_egypt",
+      "name": {
+        "en_US": "Non-Egypt"
+      },
+      "sequence": 20,
+      "autoApply": true,
+      "countryCode": null
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_3_year_linear",
+      "method": "linear",
+      "methodNumber": 3,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_30_year_linear",
+      "method": "linear",
+      "methodNumber": 30,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "eg_standard_sale_14",
+      "name": {
+        "en_US": "14%"
+      },
+      "description": {
+        "ar_001": "قيمة مضافة %14"
+      },
+      "invoiceLabel": {
+        "en_US": "14%"
+      },
+      "active": true,
+      "typeTaxUse": "sale",
+      "amount": "14.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": "t1_v009",
+      "taxGroupXmlid": "eg_tax_vat",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1t"],
+          "accountXmlid": "egy_account_220300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1t"],
+          "accountXmlid": "egy_account_220300"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_standard_purchase_14",
+      "name": {
+        "en_US": "14%"
+      },
+      "description": {
+        "ar_001": "قيمة مضافة %14"
+      },
+      "invoiceLabel": {
+        "en_US": "14%"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "14.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_vat",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6t"],
+          "accountXmlid": "egy_account_151100"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6t"],
+          "accountXmlid": "egy_account_151100"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_zero_sale_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "ar_001": "صفرية %0"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "active": true,
+      "typeTaxUse": "sale",
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": "t1_v004",
+      "taxGroupXmlid": "eg_tax_vat_0",
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_egypt",
+        "account_fiscal_position_non_egypt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_zero_purchase_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "ar_001": "صفرية %0"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_vat_0",
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_egypt",
+        "account_fiscal_position_non_egypt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_standard_sale_export",
+      "name": {
+        "en_US": "0% EX"
+      },
+      "description": {
+        "en_US": "Zero-rated exports",
+        "ar_001": "قيمة مضافة %14"
+      },
+      "invoiceLabel": {
+        "en_US": "0% Export"
+      },
+      "active": false,
+      "typeTaxUse": "sale",
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_vat_0",
+      "fiscalPositionXmlids": ["account_fiscal_position_non_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4t"],
+          "accountXmlid": "egy_account_220300"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4t"],
+          "accountXmlid": "egy_account_220300"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_standard_import",
+      "name": {
+        "en_US": "14% EX ONLY"
+      },
+      "description": {
+        "en_US": "Import - Only VAT",
+        "ar_001": "قيمة مضافة %14"
+      },
+      "invoiceLabel": {
+        "en_US": "14% Import"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "100.0",
+      "amountType": "division",
+      "priceIncludeOverride": "tax_included",
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_import_vat",
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_egypt",
+        "account_fiscal_position_non_egypt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9t"],
+          "accountXmlid": "egy_account_151100"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9t"],
+          "accountXmlid": "egy_account_151100"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_standard_import_base",
+      "name": {
+        "en_US": "14% EX ONLY B"
+      },
+      "description": {
+        "en_US": "Import - Only Base",
+        "ar_001": "قيمة مضافة %14"
+      },
+      "invoiceLabel": {
+        "en_US": "14% Import - Base"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "0.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_import_vat",
+      "fiscalPositionXmlids": ["account_fiscal_position_non_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_exempt_sale",
+      "name": {
+        "en_US": "0% EXT"
+      },
+      "description": {
+        "ar_001": "معفاة"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "active": true,
+      "typeTaxUse": "sale",
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": "t1_v003",
+      "taxGroupXmlid": "eg_tax_group_exempt",
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_egypt",
+        "account_fiscal_position_non_egypt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_exempt_purchase",
+      "name": {
+        "en_US": "0% EXT"
+      },
+      "description": {
+        "ar_001": "معفاة"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "0.0",
+      "amountType": "percent",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_invoice",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_exempt",
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_egypt",
+        "account_fiscal_position_non_egypt"
+      ],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["8b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["8b"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_withholding_contracting_deducted",
+      "name": {
+        "en_US": "1% WH C D"
+      },
+      "description": {
+        "en_US": "Deducted Withholding on Payment - Contracting and supplying",
+        "ar_001": "الاستقطاع الضريبي من الدفعات - المقاولات والتوريد"
+      },
+      "invoiceLabel": {
+        "en_US": "1% Withholding"
+      },
+      "active": false,
+      "typeTaxUse": "purchase",
+      "amount": "-1.0",
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "taxExigibility": null,
+      "isWithholdingTax": true,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_withholding_1",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1B_W_D"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["1T_W_D"],
+          "accountXmlid": "egy_account_210800"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1B_W_D"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["1T_W_D"],
+          "accountXmlid": "egy_account_210800"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_withholding_contracting_gross",
+      "name": {
+        "en_US": "1% WH C G"
+      },
+      "description": {
+        "en_US": "Gross Withholding on Payment - Contracting and supplying",
+        "ar_001": "إجمالي الاستقطاع الضريبي من الدفعات - المقاولات والتوريد"
+      },
+      "invoiceLabel": {
+        "en_US": "1% Withholding"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "1.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_payment",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": "egy_account_210801",
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_withholding_1",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1B_W_G"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "egy_account_210803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": ["1T_W_G"],
+          "accountXmlid": "egy_account_210800"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1B_W_G"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "egy_account_210803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": ["1T_W_G"],
+          "accountXmlid": "egy_account_210800"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_withholding_services_deducted",
+      "name": {
+        "en_US": "3% WH S D"
+      },
+      "description": {
+        "en_US": "Deducted Withholding on Payment - All types of services",
+        "ar_001": "الاستقطاع الضريبي من الدفعات - جميع أنواع الخدمات"
+      },
+      "invoiceLabel": {
+        "en_US": "3% Withholding"
+      },
+      "active": false,
+      "typeTaxUse": "purchase",
+      "amount": "-3.0",
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "taxExigibility": null,
+      "isWithholdingTax": true,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_withholding_3",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2B_W_D"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["2T_W_D"],
+          "accountXmlid": "egy_account_210800"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2B_W_D"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["2T_W_D"],
+          "accountXmlid": "egy_account_210800"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_withholding_services_gross",
+      "name": {
+        "en_US": "3% WH S G"
+      },
+      "description": {
+        "en_US": "Gross Withholding on Payment - All types of services",
+        "ar_001": "إجمالي الاستقطاع الضريبي من الدفعات - جميع أنواع الخدمات"
+      },
+      "invoiceLabel": {
+        "en_US": "3% Withholding"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "3.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_payment",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": "egy_account_210801",
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_withholding_3",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2B_W_G"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "egy_account_210803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": ["2T_W_G"],
+          "accountXmlid": "egy_account_210800"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2B_W_G"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "egy_account_210803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": ["2T_W_G"],
+          "accountXmlid": "egy_account_210800"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_withholding_all_types_deducted",
+      "name": {
+        "en_US": "5% WH CB D"
+      },
+      "description": {
+        "en_US": "Deducted Withholding on Payment - Commissions",
+        "ar_001": "الاستقطاع الضريبي من الدفعات - العمولات"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Withholding"
+      },
+      "active": false,
+      "typeTaxUse": "purchase",
+      "amount": "-5.0",
+      "amountType": "percent",
+      "priceIncludeOverride": "tax_excluded",
+      "taxExigibility": null,
+      "isWithholdingTax": true,
+      "cashBasisTransitionAccountXmlid": null,
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_withholding_5",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3B_W_D"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["3T_W_D"],
+          "accountXmlid": "egy_account_210800"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3B_W_D"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": ["3T_W_D"],
+          "accountXmlid": "egy_account_210800"
+        }
+      ]
+    },
+    {
+      "xmlid": "eg_withholding_all_types_gross",
+      "name": {
+        "en_US": "5% WH CB G"
+      },
+      "description": {
+        "en_US": "Gross Withholding on Payment - Commissions",
+        "ar_001": "إجمالي الاستقطاع الضريبي من الدفعات - العمولات"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Withholding"
+      },
+      "active": true,
+      "typeTaxUse": "purchase",
+      "amount": "5.0",
+      "amountType": "division",
+      "priceIncludeOverride": null,
+      "taxExigibility": "on_payment",
+      "isWithholdingTax": false,
+      "cashBasisTransitionAccountXmlid": "egy_account_210801",
+      "etaCode": null,
+      "taxGroupXmlid": "eg_tax_group_withholding_5",
+      "fiscalPositionXmlids": ["account_fiscal_position_egypt"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3B_W_G"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "egy_account_210803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": ["3T_W_G"],
+          "accountXmlid": "egy_account_210800"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3B_W_G"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": false,
+          "tagNames": [],
+          "accountXmlid": "egy_account_210803"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": false,
+          "tagNames": ["3T_W_G"],
+          "accountXmlid": "egy_account_210800"
+        }
+      ]
+    }
+  ]
+}

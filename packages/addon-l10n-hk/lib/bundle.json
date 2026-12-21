@@ -1,0 +1,4221 @@
+{
+  "provenance": {
+    "source": "odoo-old/addons/l10n_hk",
+    "commit": "67611077d3ee",
+    "files": [
+      "data/template/account.account-hk.csv",
+      "data/account.account.tag.csv",
+      "data/template/account.depreciation.model-hk.csv"
+    ]
+  },
+  "counts": {
+    "accounts": 217,
+    "parentAccounts": 58,
+    "activeAccounts": 177,
+    "accountsWithDepreciationModel": 14,
+    "tags": 3,
+    "depreciationModels": 7
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_hk_110000",
+      "code": "110000",
+      "name": {
+        "en_US": "Cash and cash equivalents",
+        "zh_HK": "現金及現金等價物"
+      },
+      "description": {
+        "en_US": "Parent account for all cash equivalents",
+        "zh_HK": "所有現金等價物的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_110100",
+      "code": "110100",
+      "name": {
+        "en_US": "Bank",
+        "zh_HK": "銀行"
+      },
+      "description": {
+        "en_US": "Main operating bank accounts",
+        "zh_HK": "營業主要往來銀行賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_110200",
+      "code": "110200",
+      "name": {
+        "en_US": "Cash",
+        "zh_HK": "現金"
+      },
+      "description": {
+        "en_US": "Petty cash and cash on hand",
+        "zh_HK": "零用現金及手頭現金"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_cash",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_110300",
+      "code": "110300",
+      "name": {
+        "en_US": "Stripe Issuing",
+        "zh_HK": "Stripe Issuing"
+      },
+      "description": {
+        "en_US": "Card issuing clearing account",
+        "zh_HK": "發卡功能結算賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_110400",
+      "code": "110400",
+      "name": {
+        "en_US": "Bank Suspense Account",
+        "zh_HK": "銀行暫記賬"
+      },
+      "description": {
+        "en_US": "Temporary holding for unidentified bank lines",
+        "zh_HK": "未識別銀行款項的臨時記賬賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "code": "110500",
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "zh_HK": "未結清收款"
+      },
+      "description": {
+        "en_US": "Incoming payments pending reconciliation",
+        "zh_HK": "有待對賬的收款"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "code": "110600",
+      "name": {
+        "en_US": "Outstanding Payments",
+        "zh_HK": "未結清付款"
+      },
+      "description": {
+        "en_US": "Outgoing payments pending reconciliation",
+        "zh_HK": "有待對賬的對外付款"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_110700",
+      "code": "110700",
+      "name": {
+        "en_US": "Funds in Transit",
+        "zh_HK": "在途資金"
+      },
+      "description": {
+        "en_US": "Funds transferring between accounts or gateways",
+        "zh_HK": "正於賬戶間或網關之間轉賬途中的資金"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_120000",
+      "code": "120000",
+      "name": {
+        "en_US": "Trade and other receivables",
+        "zh_HK": "貿易及其他應收款項"
+      },
+      "description": {
+        "en_US": "Parent account for receivables",
+        "zh_HK": "應收款項的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_120100",
+      "code": "120100",
+      "name": {
+        "en_US": "Account Receivable",
+        "zh_HK": "應收款項"
+      },
+      "description": {
+        "en_US": "Trade receivables from customers",
+        "zh_HK": "客戶未付的貿易應收款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_120200",
+      "code": "120200",
+      "name": {
+        "en_US": "Account Receivable (PoS)",
+        "zh_HK": "應收款項 (POS)"
+      },
+      "description": {
+        "en_US": "Receivables from Point of Sale systems",
+        "zh_HK": "來自銷售點 (POS) 系統的應收款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_120300",
+      "code": "120300",
+      "name": {
+        "en_US": "Other Receivable",
+        "zh_HK": "其他應收款項"
+      },
+      "description": {
+        "en_US": "Non-trade related receivables",
+        "zh_HK": "非貿易相關的應收款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_120400",
+      "code": "120400",
+      "name": {
+        "en_US": "Amount Due from Directors",
+        "zh_HK": "應收董事款項"
+      },
+      "description": {
+        "en_US": "Advances or loans to directors",
+        "zh_HK": "預支或借貸給董事的款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_125100",
+      "code": "125100",
+      "name": {
+        "en_US": "Utility & Rental Deposit",
+        "zh_HK": "水電煤或租金按金"
+      },
+      "description": {
+        "en_US": "Deposits paid for office rent and utilities",
+        "zh_HK": "已付的辦公室租賃或公用事業按金"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_125200",
+      "code": "125200",
+      "name": {
+        "en_US": "Sundry Deposits",
+        "zh_HK": "雜項按金"
+      },
+      "description": {
+        "en_US": "Miscellaneous deposits paid",
+        "zh_HK": "已付的雜項按金"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_125300",
+      "code": "125300",
+      "name": {
+        "en_US": "Supplier Prepayments",
+        "zh_HK": "預繳供應商款項"
+      },
+      "description": {
+        "en_US": "Advances paid to suppliers",
+        "zh_HK": "預繳給供應商的款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_125400",
+      "code": "125400",
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "zh_HK": "預繳開支"
+      },
+      "description": {
+        "en_US": "Expenses paid in advance (e.g. annual insurance)",
+        "zh_HK": "預繳開支費用 (例如保險全年保費)"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_126000",
+      "code": "126000",
+      "name": {
+        "en_US": "Assets for current tax",
+        "zh_HK": "當期稅項資產"
+      },
+      "description": {
+        "en_US": "Parent account for current tax assets",
+        "zh_HK": "當期稅項資產的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_126100",
+      "code": "126100",
+      "name": {
+        "en_US": "Prepaid Tax",
+        "zh_HK": "預繳稅款"
+      },
+      "description": {
+        "en_US": "Tax paid in advance",
+        "zh_HK": "預先繳付的稅款"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_126000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_130000",
+      "code": "130000",
+      "name": {
+        "en_US": "Inventories",
+        "zh_HK": "存貨"
+      },
+      "description": {
+        "en_US": "Parent account for inventories",
+        "zh_HK": "存貨的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_130100",
+      "code": "130100",
+      "name": {
+        "en_US": "Stock Valuation Account",
+        "zh_HK": "存貨估值賬戶"
+      },
+      "description": {
+        "en_US": "Inventory on hand",
+        "zh_HK": "手上現有存貨"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_130000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_140000",
+      "code": "140000",
+      "name": {
+        "en_US": "Financial assets",
+        "zh_HK": "金融資產"
+      },
+      "description": {
+        "en_US": "Parent account for financial assets",
+        "zh_HK": "金融資產的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_140100",
+      "code": "140100",
+      "name": {
+        "en_US": "Unlisted Equity Investments",
+        "zh_HK": "非上市股本投資"
+      },
+      "description": {
+        "en_US": "Investments in unlisted shares (not subsidiaries or JVs)",
+        "zh_HK": "非上市股份的投資 (不包括附屬公司或合資聯營企業)"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_140200",
+      "code": "140200",
+      "name": {
+        "en_US": "Long-Term Debt Securities",
+        "zh_HK": "長期債務證券"
+      },
+      "description": {
+        "en_US": "Investments in bonds or debentures",
+        "zh_HK": "債券或債權證投資"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150000",
+      "code": "150000",
+      "name": {
+        "en_US": "Property Plant and Equipment",
+        "zh_HK": "物業、廠房及設備"
+      },
+      "description": {
+        "en_US": "Parent account for PPE",
+        "zh_HK": "物業、廠房及設備的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150100",
+      "code": "150100",
+      "name": {
+        "en_US": "Buildings",
+        "zh_HK": "樓宇"
+      },
+      "description": {
+        "en_US": "Owned commercial or residential buildings",
+        "zh_HK": "名下擁有的商業或住宅樓宇"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": "asset_50_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_150110",
+      "code": "150110",
+      "name": {
+        "en_US": "Accumulated Depreciation - Buildings",
+        "zh_HK": "累計折舊 - 樓宇"
+      },
+      "description": {
+        "en_US": "Contra-account for Buildings",
+        "zh_HK": "樓宇資產的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150200",
+      "code": "150200",
+      "name": {
+        "en_US": "Leasehold Improvements",
+        "zh_HK": "租賃物業修繕"
+      },
+      "description": {
+        "en_US": "Office fit-outs and leasehold improvements",
+        "zh_HK": "辦公室或租賃物業裝修及改善"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_150210",
+      "code": "150210",
+      "name": {
+        "en_US": "Accumulated Depreciation - Leasehold Improvements",
+        "zh_HK": "累計折舊 - 租賃物業修繕"
+      },
+      "description": {
+        "en_US": "Contra-account for Installations",
+        "zh_HK": "租賃物業裝修及改善的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150300",
+      "code": "150300",
+      "name": {
+        "en_US": "Plant and Machinery",
+        "zh_HK": "廠房及機器"
+      },
+      "description": {
+        "en_US": "Heavy machinery and specialized tools",
+        "zh_HK": "重型機器及專用工具"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_150310",
+      "code": "150310",
+      "name": {
+        "en_US": "Accumulated Depreciation - Plant and Machinery",
+        "zh_HK": "累計折舊 - 廠房及機器"
+      },
+      "description": {
+        "en_US": "Contra-account for Machines",
+        "zh_HK": "重型機器的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150400",
+      "code": "150400",
+      "name": {
+        "en_US": "Furniture and Fixtures",
+        "zh_HK": "傢俬及裝置"
+      },
+      "description": {
+        "en_US": "Office furniture and material",
+        "zh_HK": "辦公室傢俬及裝置物料"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_150410",
+      "code": "150410",
+      "name": {
+        "en_US": "Accumulated Depreciation - Furniture and Fixtures",
+        "zh_HK": "累計折舊 - 傢俬及裝置"
+      },
+      "description": {
+        "en_US": "Contra-account for Furniture",
+        "zh_HK": "辦公室傢俬的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150500",
+      "code": "150500",
+      "name": {
+        "en_US": "Office & Computer Equipment",
+        "zh_HK": "辦公室及電腦設備"
+      },
+      "description": {
+        "en_US": "IT equipment and servers",
+        "zh_HK": "資訊科技設備及伺服器"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_150510",
+      "code": "150510",
+      "name": {
+        "en_US": "Accumulated Depreciation - Office & Computer Equipment",
+        "zh_HK": "累計折舊 - 辦公室及電腦設備"
+      },
+      "description": {
+        "en_US": "Contra-account for Technology",
+        "zh_HK": "資訊科技設備的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_150600",
+      "code": "150600",
+      "name": {
+        "en_US": "Motor Vehicles",
+        "zh_HK": "車輛"
+      },
+      "description": {
+        "en_US": "Company fleet and accessories",
+        "zh_HK": "公司車隊及車輛配件"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": "asset_4_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_150610",
+      "code": "150610",
+      "name": {
+        "en_US": "Accumulated Depreciation - Motor Vehicles",
+        "zh_HK": "累計折舊 - 車輛"
+      },
+      "description": {
+        "en_US": "Contra-account for Vehicles",
+        "zh_HK": "車輛資產的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_155000",
+      "code": "155000",
+      "name": {
+        "en_US": "Right-of-Use Assets (Leases)",
+        "zh_HK": "使用權資產 (出租租賃)"
+      },
+      "description": {
+        "en_US": "Parent account for Capitalized Leases",
+        "zh_HK": "資本化出租物業的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_155100",
+      "code": "155100",
+      "name": {
+        "en_US": "ROU Assets - Premises",
+        "zh_HK": "使用權資產 - 物業"
+      },
+      "description": {
+        "en_US": "Capitalized office/warehouse leases",
+        "zh_HK": "資本化的辦公室/倉庫出租租賃"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_155000",
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_155110",
+      "code": "155110",
+      "name": {
+        "en_US": "Accumulated Depreciation - ROU Premises",
+        "zh_HK": "累計折舊 - 使用權物業"
+      },
+      "description": {
+        "en_US": "Contra-account for ROU Premises",
+        "zh_HK": "使用權物業的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_155000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_155200",
+      "code": "155200",
+      "name": {
+        "en_US": "ROU Assets - Equipment",
+        "zh_HK": "使用權資產 - 設備"
+      },
+      "description": {
+        "en_US": "Capitalized equipment leases",
+        "zh_HK": "資本化設備出租租賃"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_155000",
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_155210",
+      "code": "155210",
+      "name": {
+        "en_US": "Accumulated Depreciation - ROU Equipment",
+        "zh_HK": "累計折舊 - 使用權設備"
+      },
+      "description": {
+        "en_US": "Contra-account for ROU Equipment",
+        "zh_HK": "使用權設備的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_155000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_155300",
+      "code": "155300",
+      "name": {
+        "en_US": "ROU Assets - Vehicles",
+        "zh_HK": "使用權資產 - 車輛"
+      },
+      "description": {
+        "en_US": "Capitalized vehicle leases",
+        "zh_HK": "資本化車輛出租租賃"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_155000",
+      "depreciationModelXmlid": "asset_4_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_155310",
+      "code": "155310",
+      "name": {
+        "en_US": "Accumulated Depreciation - ROU Vehicles",
+        "zh_HK": "累計折舊 - 使用權車輛"
+      },
+      "description": {
+        "en_US": "Contra-account for ROU Vehicles",
+        "zh_HK": "使用權車輛的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_155000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_158000",
+      "code": "158000",
+      "name": {
+        "en_US": "Investment property carried at cost",
+        "zh_HK": "投資物業 - 按成本列賬"
+      },
+      "description": {
+        "en_US": "Investment property at cost",
+        "zh_HK": "以成本列賬的投資物業"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_158100",
+      "code": "158100",
+      "name": {
+        "en_US": "Investment Property - Commercial",
+        "zh_HK": "投資物業 - 商業"
+      },
+      "description": {
+        "en_US": "Properties held for rental/capital yield",
+        "zh_HK": "為收租/資本增值而持有的物業"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_158000",
+      "depreciationModelXmlid": "asset_no_depreciation"
+    },
+    {
+      "xmlid": "l10n_hk_159000",
+      "code": "159000",
+      "name": {
+        "en_US": "Investment property carried at fair value",
+        "zh_HK": "投資物業 - 按公允價值列賬"
+      },
+      "description": {
+        "en_US": "Parent account for fair value investment properties",
+        "zh_HK": "以公允價值列賬的投資物業的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_159100",
+      "code": "159100",
+      "name": {
+        "en_US": "Investment Property (Fair Value)",
+        "zh_HK": "投資物業 (公允價值)"
+      },
+      "description": {
+        "en_US": "Investment properties measured at fair value",
+        "zh_HK": "以公允價值計量的投資物業"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_159000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_160000",
+      "code": "160000",
+      "name": {
+        "en_US": "Intangible Assets",
+        "zh_HK": "無形資產"
+      },
+      "description": {
+        "en_US": "Parent account for intangible assets",
+        "zh_HK": "無形資產的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_160100",
+      "code": "160100",
+      "name": {
+        "en_US": "Computer Software",
+        "zh_HK": "電腦軟件"
+      },
+      "description": {
+        "en_US": "Standalone software or IP",
+        "zh_HK": "獨立軟件或知識產權資產"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_160110",
+      "code": "160110",
+      "name": {
+        "en_US": "Accumulated Amortization - Computer Software",
+        "zh_HK": "累計攤銷 - 電腦軟件"
+      },
+      "description": {
+        "en_US": "Contra-account for Software",
+        "zh_HK": "電腦軟件的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_160200",
+      "code": "160200",
+      "name": {
+        "en_US": "Patents & Copyrights",
+        "zh_HK": "專利及版權"
+      },
+      "description": {
+        "en_US": "Registered IP rights",
+        "zh_HK": "已註冊的知識產權"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_160210",
+      "code": "160210",
+      "name": {
+        "en_US": "Accumulated Amortization - Patents & Copyrights",
+        "zh_HK": "累計攤銷 - 專利及版權"
+      },
+      "description": {
+        "en_US": "Contra-account for Patents",
+        "zh_HK": "專利及版權的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_160300",
+      "code": "160300",
+      "name": {
+        "en_US": "Trademarks & Brand Names",
+        "zh_HK": "商標及品牌名稱"
+      },
+      "description": {
+        "en_US": "Registered trademarks",
+        "zh_HK": "註冊商標"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_160310",
+      "code": "160310",
+      "name": {
+        "en_US": "Accumulated Amortization - Trademarks & Brand Names",
+        "zh_HK": "累計攤銷 - 商標及品牌名稱"
+      },
+      "description": {
+        "en_US": "Contra-account for Trademarks",
+        "zh_HK": "商標的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_160400",
+      "code": "160400",
+      "name": {
+        "en_US": "Franchise Rights & Licenses",
+        "zh_HK": "特許經營權及牌照"
+      },
+      "description": {
+        "en_US": "Operating licenses",
+        "zh_HK": "營運業務的牌照及許可"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "l10n_hk_160410",
+      "code": "160410",
+      "name": {
+        "en_US": "Accumulated Amortization - Franchise Rights & Licenses",
+        "zh_HK": "累計攤銷 - 特許經營權及牌照"
+      },
+      "description": {
+        "en_US": "Contra-account for Franchises",
+        "zh_HK": "特許經營權的對銷賬戶"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_160000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_165000",
+      "code": "165000",
+      "name": {
+        "en_US": "Other Non-Current Assets",
+        "zh_HK": "其他非流動資產"
+      },
+      "description": {
+        "en_US": "Parent account for other non-current assets",
+        "zh_HK": "其他非流動資產的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_165100",
+      "code": "165100",
+      "name": {
+        "en_US": "Other Non-Current Assets",
+        "zh_HK": "其他非流動資產"
+      },
+      "description": {
+        "en_US": "Miscellaneous long-term assets",
+        "zh_HK": "雜項長期資產"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_165000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_166000",
+      "code": "166000",
+      "name": {
+        "en_US": "Investments in associates",
+        "zh_HK": "關聯公司投資"
+      },
+      "description": {
+        "en_US": "Parent account for associate investments",
+        "zh_HK": "關聯公司投資的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_166100",
+      "code": "166100",
+      "name": {
+        "en_US": "Investment in Associates",
+        "zh_HK": "關聯公司投資"
+      },
+      "description": {
+        "en_US": "Investments in associates",
+        "zh_HK": "關聯公司投資"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_166000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_167000",
+      "code": "167000",
+      "name": {
+        "en_US": "Investments in jointly controlled entities",
+        "zh_HK": "共同控制實體投資"
+      },
+      "description": {
+        "en_US": "Parent account for JV investments",
+        "zh_HK": "合資聯營企業/共同控制實體投資的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_167100",
+      "code": "167100",
+      "name": {
+        "en_US": "Investment in Joint Ventures",
+        "zh_HK": "合資企業投資"
+      },
+      "description": {
+        "en_US": "Investments in Joint Ventures",
+        "zh_HK": "合資企業投資"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_167000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_168000",
+      "code": "168000",
+      "name": {
+        "en_US": "Biological assets",
+        "zh_HK": "生物資產"
+      },
+      "description": {
+        "en_US": "Parent account for biological assets",
+        "zh_HK": "生物資產的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_168100",
+      "code": "168100",
+      "name": {
+        "en_US": "Biological Assets",
+        "zh_HK": "生物資產"
+      },
+      "description": {
+        "en_US": "Living animals or plants",
+        "zh_HK": "活體動物或植物"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_168000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_169000",
+      "code": "169000",
+      "name": {
+        "en_US": "Deferred tax assets",
+        "zh_HK": "遞延稅項資產"
+      },
+      "description": {
+        "en_US": "Parent account for deferred tax assets",
+        "zh_HK": "遞延稅項資產的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_169100",
+      "code": "169100",
+      "name": {
+        "en_US": "Deferred Tax Assets",
+        "zh_HK": "遞延稅項資產"
+      },
+      "description": {
+        "en_US": "Deferred tax assets",
+        "zh_HK": "遞延稅項資產"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_169000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_210000",
+      "code": "210000",
+      "name": {
+        "en_US": "Financial liabilities (Non-current)",
+        "zh_HK": "非流動金融負債"
+      },
+      "description": {
+        "en_US": "Parent account for non-current financial liabilities",
+        "zh_HK": "非流動金融負債的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_210100",
+      "code": "210100",
+      "name": {
+        "en_US": "Long-Term Bank Loans",
+        "zh_HK": "長期銀行貸款"
+      },
+      "description": {
+        "en_US": "Bank loans due after 12 months",
+        "zh_HK": "不在 12 個月內到期的銀行貸款"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_210200",
+      "code": "210200",
+      "name": {
+        "en_US": "Unearned Income from System",
+        "zh_HK": "未賺取的系統性預期收入"
+      },
+      "description": {
+        "en_US": "Long-term deferred revenue",
+        "zh_HK": "長期遞延收入"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_213000",
+      "code": "213000",
+      "name": {
+        "en_US": "Deferred tax liabilities",
+        "zh_HK": "遞延稅項負債"
+      },
+      "description": {
+        "en_US": "Parent account for deferred tax liabilities",
+        "zh_HK": "遞延稅項負債的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_213100",
+      "code": "213100",
+      "name": {
+        "en_US": "Deferred Tax Liabilities",
+        "zh_HK": "遞延稅項負債"
+      },
+      "description": {
+        "en_US": "Deferred tax liabilities",
+        "zh_HK": "遞延稅項負債"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_213000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_214000",
+      "code": "214000",
+      "name": {
+        "en_US": "Provisions (Non-current)",
+        "zh_HK": "撥備 (非流動)"
+      },
+      "description": {
+        "en_US": "Parent account for non-current provisions",
+        "zh_HK": "非流動撥備的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_214100",
+      "code": "214100",
+      "name": {
+        "en_US": "Long-Term Provisions",
+        "zh_HK": "長期撥備"
+      },
+      "description": {
+        "en_US": "Long-term provisions",
+        "zh_HK": "長期撥備"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_214000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_220000",
+      "code": "220000",
+      "name": {
+        "en_US": "Trade and other payables",
+        "zh_HK": "貿易及其他應付款項"
+      },
+      "description": {
+        "en_US": "Parent account for payables",
+        "zh_HK": "應付款項的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_220100",
+      "code": "220100",
+      "name": {
+        "en_US": "Account Payable",
+        "zh_HK": "應付款項"
+      },
+      "description": {
+        "en_US": "Trade payables to suppliers",
+        "zh_HK": "應付供應商的貿易賬款"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_220200",
+      "code": "220200",
+      "name": {
+        "en_US": "Other Payable",
+        "zh_HK": "其他應付款項"
+      },
+      "description": {
+        "en_US": "Non-trade payables",
+        "zh_HK": "非貿易應付款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_220300",
+      "code": "220300",
+      "name": {
+        "en_US": "Receipt in Advance (Customer Prepayments)",
+        "zh_HK": "預收款項 (客戶預繳款項)"
+      },
+      "description": {
+        "en_US": "Deposits received from customers",
+        "zh_HK": "客戶預繳的訂金"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_220400",
+      "code": "220400",
+      "name": {
+        "en_US": "Amount Due to Directors",
+        "zh_HK": "應付董事款項"
+      },
+      "description": {
+        "en_US": "Advances or loans from directors",
+        "zh_HK": "董事墊支款項或貸款"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221100",
+      "code": "221100",
+      "name": {
+        "en_US": "Accruals",
+        "zh_HK": "應計費用"
+      },
+      "description": {
+        "en_US": "Accrued expenses",
+        "zh_HK": "應計的未付開支或費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221200",
+      "code": "221200",
+      "name": {
+        "en_US": "Salaries and Wages Payable",
+        "zh_HK": "應付薪金及工資"
+      },
+      "description": {
+        "en_US": "Salaries and wages owed to employees",
+        "zh_HK": "未付給員工的薪金及工資"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221300",
+      "code": "221300",
+      "name": {
+        "en_US": "MPF Accrued (Employer)",
+        "zh_HK": "應付強積金供款 (僱主)"
+      },
+      "description": {
+        "en_US": "Employer MPF contributions payable",
+        "zh_HK": "應付的僱主強積金供款"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221400",
+      "code": "221400",
+      "name": {
+        "en_US": "MPF Withheld (Employee)",
+        "zh_HK": "代扣強積金供款 (僱員)"
+      },
+      "description": {
+        "en_US": "Employee MPF withheld to be paid to provider",
+        "zh_HK": "代扣以支付給受託人的僱員強積金供款"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221500",
+      "code": "221500",
+      "name": {
+        "en_US": "Tax Withheld",
+        "zh_HK": "代扣稅款"
+      },
+      "description": {
+        "en_US": "Taxes withheld payable to IRD",
+        "zh_HK": "應付稅務局的代扣稅項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221600",
+      "code": "221600",
+      "name": {
+        "en_US": "Staff Housing Accrued",
+        "zh_HK": "應計員工房屋津貼"
+      },
+      "description": {
+        "en_US": "Accrued expenses for staff housing allowance",
+        "zh_HK": "員工房屋津貼的應計費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_221800",
+      "code": "221800",
+      "name": {
+        "en_US": "Proposed Dividend",
+        "zh_HK": "擬派股息"
+      },
+      "description": {
+        "en_US": "Dividends declared but not yet paid",
+        "zh_HK": "已宣派但尚未支付的股息"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_224000",
+      "code": "224000",
+      "name": {
+        "en_US": "Financial liabilities (Current)",
+        "zh_HK": "流動金融負債"
+      },
+      "description": {
+        "en_US": "Parent account for current financial liabilities",
+        "zh_HK": "流動金融負債的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_224100",
+      "code": "224100",
+      "name": {
+        "en_US": "Short-term Borrowing",
+        "zh_HK": "短期借貸"
+      },
+      "description": {
+        "en_US": "Short-term borrowing",
+        "zh_HK": "短期借貸款項"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_224000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_225000",
+      "code": "225000",
+      "name": {
+        "en_US": "Liabilities for current tax",
+        "zh_HK": "當期稅項負債"
+      },
+      "description": {
+        "en_US": "Parent account for current tax liabilities",
+        "zh_HK": "當期稅項負債的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_225100",
+      "code": "225100",
+      "name": {
+        "en_US": "Provision for Taxation",
+        "zh_HK": "稅務撥備"
+      },
+      "description": {
+        "en_US": "Provision for current tax",
+        "zh_HK": "為當期稅項作出的撥備"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_225000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_230000",
+      "code": "230000",
+      "name": {
+        "en_US": "Provisions",
+        "zh_HK": "撥備"
+      },
+      "description": {
+        "en_US": "Parent account for Provisions",
+        "zh_HK": "撥備的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_230100",
+      "code": "230100",
+      "name": {
+        "en_US": "General Provisions",
+        "zh_HK": "一般撥備"
+      },
+      "description": {
+        "en_US": "Provisions for warranties, legal claims, etc.",
+        "zh_HK": "為保用保證、法律索償等作出的撥備"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_310000",
+      "code": "310000",
+      "name": {
+        "en_US": "Share Capital & Premium",
+        "zh_HK": "股本及股份溢價"
+      },
+      "description": {
+        "en_US": "Parent account for share capital and premium",
+        "zh_HK": "股本及股份溢價的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_310100",
+      "code": "310100",
+      "name": {
+        "en_US": "Issued Capital",
+        "zh_HK": "已發行股本"
+      },
+      "description": {
+        "en_US": "Ordinary shares issued to shareholders",
+        "zh_HK": "已向股東發行的普通股股份"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_310200",
+      "code": "310200",
+      "name": {
+        "en_US": "Share Premium",
+        "zh_HK": "股份溢價"
+      },
+      "description": {
+        "en_US": "Amount received for shares in excess of their par value",
+        "zh_HK": "發行股份時所收取高於股份面值的金額"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_320000",
+      "code": "320000",
+      "name": {
+        "en_US": "Retained Earnings",
+        "zh_HK": "保留收益"
+      },
+      "description": {
+        "en_US": "Accumulated net income retained in the corporation",
+        "zh_HK": "公司保留的累計淨收入"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_320100",
+      "code": "320100",
+      "name": {
+        "en_US": "Retained Earnings",
+        "zh_HK": "保留收益"
+      },
+      "description": {
+        "en_US": "Accumulated net income retained in the corporation",
+        "zh_HK": "公司保留的累計淨收入"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_320000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_320200",
+      "code": "320200",
+      "name": {
+        "en_US": "Dividends",
+        "zh_HK": "股息"
+      },
+      "description": {
+        "en_US": "Dividends paid to shareholders",
+        "zh_HK": "支付給股東的股息"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_320000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_330000",
+      "code": "330000",
+      "name": {
+        "en_US": "Revaluation Surplus on Property, Plant and Equipment",
+        "zh_HK": "物業、廠房及設備重估盈餘"
+      },
+      "description": {
+        "en_US": "Surplus arising from the revaluation of PPE",
+        "zh_HK": "因物業、廠房或設備重新估值而產生的盈餘"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_330100",
+      "code": "330100",
+      "name": {
+        "en_US": "Revaluation Surplus on Property, Plant and Equipment",
+        "zh_HK": "物業、廠房及設備重估盈餘"
+      },
+      "description": {
+        "en_US": "Surplus arising from the revaluation of PPE",
+        "zh_HK": "因物業、廠房或設備重新估值而產生的盈餘"
+      },
+      "tagXmlids": ["l10n_hk.account_tag_other_comprehensive_income"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_330000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_340000",
+      "code": "340000",
+      "name": {
+        "en_US": "Hedging Reserve",
+        "zh_HK": "對沖儲備"
+      },
+      "description": {
+        "en_US": "Effective portion of changes in fair value of cash flow hedges",
+        "zh_HK": "現金流對沖的公允價值變動之有效部分"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_340100",
+      "code": "340100",
+      "name": {
+        "en_US": "Hedging Reserve",
+        "zh_HK": "對沖儲備"
+      },
+      "description": {
+        "en_US": "Effective portion of changes in fair value of cash flow hedges",
+        "zh_HK": "現金流對沖的公允價值變動之有效部分"
+      },
+      "tagXmlids": ["l10n_hk.account_tag_other_comprehensive_income"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_340000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_350000",
+      "code": "350000",
+      "name": {
+        "en_US": "Actuarial Gains/Losses Reserve",
+        "zh_HK": "精算收益/損失儲備"
+      },
+      "description": {
+        "en_US": "Cumulative actuarial gains and losses on defined benefit plans",
+        "zh_HK": "指定福利計劃的累計精算收益及損失"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_350100",
+      "code": "350100",
+      "name": {
+        "en_US": "Actuarial Gains/Losses Reserve",
+        "zh_HK": "精算收益/損失儲備"
+      },
+      "description": {
+        "en_US": "Cumulative actuarial gains and losses on defined benefit plans",
+        "zh_HK": "指定福利計劃的累計精算收益及損失"
+      },
+      "tagXmlids": ["l10n_hk.account_tag_other_comprehensive_income"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_350000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_390000",
+      "code": "390000",
+      "name": {
+        "en_US": "Non-Controlling Interests",
+        "zh_HK": "非控股權益"
+      },
+      "description": {
+        "en_US": "Portion of equity not attributable to the parent company",
+        "zh_HK": "不屬於母公司的股權/權益部份"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_390100",
+      "code": "390100",
+      "name": {
+        "en_US": "Non-Controlling Interests (NCI)",
+        "zh_HK": "非控股權益 (NCI)"
+      },
+      "description": {
+        "en_US": "Portion of equity not attributable to the parent company",
+        "zh_HK": "不屬於母公司的股權/權益部份"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_390000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_410100",
+      "code": "410100",
+      "name": {
+        "en_US": "Trade Income",
+        "zh_HK": "營業收入"
+      },
+      "description": {
+        "en_US": "Primary revenue from operations",
+        "zh_HK": "營運的主要收入"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_420100",
+      "code": "420100",
+      "name": {
+        "en_US": "Sundry Income",
+        "zh_HK": "雜項收入"
+      },
+      "description": {
+        "en_US": "Miscellaneous income",
+        "zh_HK": "雜項收入"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_420200",
+      "code": "420200",
+      "name": {
+        "en_US": "Bank Interest Income",
+        "zh_HK": "銀行利息收入"
+      },
+      "description": {
+        "en_US": "Interest earned on bank deposits",
+        "zh_HK": "銀行存款賺取的利息"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_420300",
+      "code": "420300",
+      "name": {
+        "en_US": "Foreign Exchange Gain",
+        "zh_HK": "匯兌收益"
+      },
+      "description": {
+        "en_US": "Realized/Unrealized FX Gains",
+        "zh_HK": "已實現/未實現的外幣匯兌收益"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_420400",
+      "code": "420400",
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "zh_HK": "現金折扣收益"
+      },
+      "description": {
+        "en_US": "Discounts received from suppliers",
+        "zh_HK": "獲供應商提供的折扣"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510100",
+      "code": "510100",
+      "name": {
+        "en_US": "Trade Costs",
+        "zh_HK": "營業成本"
+      },
+      "description": {
+        "en_US": "Direct cost of goods or services sold",
+        "zh_HK": "已售出商品或服務的直接成本 (銷貨成本)"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510200",
+      "code": "510200",
+      "name": {
+        "en_US": "Raw materials",
+        "zh_HK": "原材料"
+      },
+      "description": {
+        "en_US": "Raw materials consumed",
+        "zh_HK": "消耗的原材料"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510300",
+      "code": "510300",
+      "name": {
+        "en_US": "Goods for resale",
+        "zh_HK": "轉售商品"
+      },
+      "description": {
+        "en_US": "Purchases of finished goods for resale",
+        "zh_HK": "購入作轉售的製成品"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510400",
+      "code": "510400",
+      "name": {
+        "en_US": "General subcontracting",
+        "zh_HK": "一般分判承包"
+      },
+      "description": {
+        "en_US": "Direct costs paid to subcontractors",
+        "zh_HK": "支付給分判商/承包商的直接成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510500",
+      "code": "510500",
+      "name": {
+        "en_US": "Costs of Transportation",
+        "zh_HK": "運輸成本"
+      },
+      "description": {
+        "en_US": "Freight-in and direct shipping costs",
+        "zh_HK": "採購運費及直接運輸成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510600",
+      "code": "510600",
+      "name": {
+        "en_US": "Declaration Fees",
+        "zh_HK": "報關費用"
+      },
+      "description": {
+        "en_US": "Customs and trade declaration fees",
+        "zh_HK": "海關及貿易報關費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510700",
+      "code": "510700",
+      "name": {
+        "en_US": "Import fees",
+        "zh_HK": "進口費用"
+      },
+      "description": {
+        "en_US": "Duties and import charges",
+        "zh_HK": "關稅及進口收費"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510800",
+      "code": "510800",
+      "name": {
+        "en_US": "Packing Fees",
+        "zh_HK": "包裝費用"
+      },
+      "description": {
+        "en_US": "Direct packaging materials",
+        "zh_HK": "直接包裝材料成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_510900",
+      "code": "510900",
+      "name": {
+        "en_US": "Misc. Costs",
+        "zh_HK": "雜項成本"
+      },
+      "description": {
+        "en_US": "Other direct operational costs",
+        "zh_HK": "其他直接營運成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_511000",
+      "code": "511000",
+      "name": {
+        "en_US": "Stock Variation",
+        "zh_HK": "庫存變動"
+      },
+      "description": {
+        "en_US": "Changes in inventory valuation",
+        "zh_HK": "存貨估值變動"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521000",
+      "code": "521000",
+      "name": {
+        "en_US": "Employee Benefits",
+        "zh_HK": "員工福利"
+      },
+      "description": {
+        "en_US": "Parent account for staff costs",
+        "zh_HK": "員工福利的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521100",
+      "code": "521100",
+      "name": {
+        "en_US": "Wages & Salaries",
+        "zh_HK": "工資及薪金"
+      },
+      "description": {
+        "en_US": "Basic payroll for employees",
+        "zh_HK": "員工基本薪酬"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521150",
+      "code": "521150",
+      "name": {
+        "en_US": "Directors' Remuneration",
+        "zh_HK": "董事酬金"
+      },
+      "description": {
+        "en_US": "Directors' pay for statutory disclosure",
+        "zh_HK": "法定須予披露的董事酬金"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521200",
+      "code": "521200",
+      "name": {
+        "en_US": "Bonus Payment",
+        "zh_HK": "花紅/獎金"
+      },
+      "description": {
+        "en_US": "Performance bonuses paid",
+        "zh_HK": "按表現支付的花紅/獎金"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521300",
+      "code": "521300",
+      "name": {
+        "en_US": "MPF Contribution (Employer)",
+        "zh_HK": "強積金供款 (僱主)"
+      },
+      "description": {
+        "en_US": "Mandatory Provident Fund expense",
+        "zh_HK": "強制性公積金供款開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521400",
+      "code": "521400",
+      "name": {
+        "en_US": "Employee Benefits / Staff Costs",
+        "zh_HK": "員工福利/員工成本"
+      },
+      "description": {
+        "en_US": "General staff welfare and benefits",
+        "zh_HK": "一般員工福利開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521500",
+      "code": "521500",
+      "name": {
+        "en_US": "Employees compensation",
+        "zh_HK": "僱員補償"
+      },
+      "description": {
+        "en_US": "Workers compensation insurance/claims",
+        "zh_HK": "勞工補償保險/索償"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521600",
+      "code": "521600",
+      "name": {
+        "en_US": "Other personnel costs",
+        "zh_HK": "其他人事成本"
+      },
+      "description": {
+        "en_US": "Miscellaneous HR costs",
+        "zh_HK": "雜項人力資源成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521700",
+      "code": "521700",
+      "name": {
+        "en_US": "Training and documentation",
+        "zh_HK": "培訓及指引文件"
+      },
+      "description": {
+        "en_US": "Staff training and development",
+        "zh_HK": "員工培訓及發展開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_521800",
+      "code": "521800",
+      "name": {
+        "en_US": "Social Security",
+        "zh_HK": "社會保障"
+      },
+      "description": {
+        "en_US": "Overseas social security equivalents",
+        "zh_HK": "社會保障海外等同項目"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_521000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522000",
+      "code": "522000",
+      "name": {
+        "en_US": "Administrative Expenses",
+        "zh_HK": "行政開支"
+      },
+      "description": {
+        "en_US": "Parent account for office and administrative expenses",
+        "zh_HK": "辦公室及行政開支的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522100",
+      "code": "522100",
+      "name": {
+        "en_US": "Rent & Rates",
+        "zh_HK": "租金及差餉"
+      },
+      "description": {
+        "en_US": "General rent and government rates",
+        "zh_HK": "一般租金及政府差餉"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522110",
+      "code": "522110",
+      "name": {
+        "en_US": "Office Rent",
+        "zh_HK": "辦公室租金"
+      },
+      "description": {
+        "en_US": "Specific office rental expense",
+        "zh_HK": "特定辦公室租賃開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522200",
+      "code": "522200",
+      "name": {
+        "en_US": "Utilities",
+        "zh_HK": "公用事業開支"
+      },
+      "description": {
+        "en_US": "General utilities",
+        "zh_HK": "一般公用事業開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522210",
+      "code": "522210",
+      "name": {
+        "en_US": "Electricity Gas and Water Fees",
+        "zh_HK": "水電及煤氣費"
+      },
+      "description": {
+        "en_US": "Specific utility bills",
+        "zh_HK": "指定公用事業費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522300",
+      "code": "522300",
+      "name": {
+        "en_US": "Telecommunication Expenses",
+        "zh_HK": "電訊服務費用"
+      },
+      "description": {
+        "en_US": "General telecom costs",
+        "zh_HK": "一般電訊服務成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522310",
+      "code": "522310",
+      "name": {
+        "en_US": "Phone & internet",
+        "zh_HK": "電話及互聯網費用"
+      },
+      "description": {
+        "en_US": "Specific phone and broadband bills",
+        "zh_HK": "指定電話及寬頻服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522400",
+      "code": "522400",
+      "name": {
+        "en_US": "Printing & Stationery",
+        "zh_HK": "印刷及文具"
+      },
+      "description": {
+        "en_US": "Paper and printing supplies",
+        "zh_HK": "紙張及印刷用品"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522500",
+      "code": "522500",
+      "name": {
+        "en_US": "Postage & Stamps",
+        "zh_HK": "郵費及郵票"
+      },
+      "description": {
+        "en_US": "Courier and postal services",
+        "zh_HK": "快遞及郵政服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522600",
+      "code": "522600",
+      "name": {
+        "en_US": "Office supplies",
+        "zh_HK": "辦公室用品"
+      },
+      "description": {
+        "en_US": "General office consumables",
+        "zh_HK": "一般辦公室消耗品"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522700",
+      "code": "522700",
+      "name": {
+        "en_US": "Consumables",
+        "zh_HK": "消耗品"
+      },
+      "description": {
+        "en_US": "Non-inventory consumable items",
+        "zh_HK": "非存貨消耗品"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522800",
+      "code": "522800",
+      "name": {
+        "en_US": "Office services",
+        "zh_HK": "辦公室服務開支"
+      },
+      "description": {
+        "en_US": "Outsourced office services",
+        "zh_HK": "外判辦公室服務開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_522900",
+      "code": "522900",
+      "name": {
+        "en_US": "IT Expenses",
+        "zh_HK": "資訊科技開支"
+      },
+      "description": {
+        "en_US": "Software subscriptions and IT support",
+        "zh_HK": "軟件訂閱及資訊科技支援服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_522000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523000",
+      "code": "523000",
+      "name": {
+        "en_US": "Professional & Legal Fees",
+        "zh_HK": "專業及法律服務費用"
+      },
+      "description": {
+        "en_US": "Parent account for professional fees",
+        "zh_HK": "專業及法律費用的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523100",
+      "code": "523100",
+      "name": {
+        "en_US": "Accounting",
+        "zh_HK": "會計費用"
+      },
+      "description": {
+        "en_US": "Bookkeeping and accounting services",
+        "zh_HK": "簿記及會計服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523200",
+      "code": "523200",
+      "name": {
+        "en_US": "Audit Fees",
+        "zh_HK": "審計費用"
+      },
+      "description": {
+        "en_US": "Statutory audit fees",
+        "zh_HK": "法定審計工作的費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523300",
+      "code": "523300",
+      "name": {
+        "en_US": "Legal & Professional Fees",
+        "zh_HK": "法律及專業服務費用"
+      },
+      "description": {
+        "en_US": "Lawyers and professional consultants",
+        "zh_HK": "律師及專業顧問費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523400",
+      "code": "523400",
+      "name": {
+        "en_US": "Management & Administration Fees",
+        "zh_HK": "管理及行政費用"
+      },
+      "description": {
+        "en_US": "External management fees",
+        "zh_HK": "外間管理服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523500",
+      "code": "523500",
+      "name": {
+        "en_US": "Bank Charges",
+        "zh_HK": "銀行費用"
+      },
+      "description": {
+        "en_US": "Bank transaction and service fees",
+        "zh_HK": "銀行交易及服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523600",
+      "code": "523600",
+      "name": {
+        "en_US": "Taxation",
+        "zh_HK": "稅項"
+      },
+      "description": {
+        "en_US": "General non-profits taxes",
+        "zh_HK": "一般非利得稅稅項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523610",
+      "code": "523610",
+      "name": {
+        "en_US": "Property tax",
+        "zh_HK": "物業稅"
+      },
+      "description": {
+        "en_US": "Hong Kong Property Tax",
+        "zh_HK": "香港物業稅"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_523700",
+      "code": "523700",
+      "name": {
+        "en_US": "Bad Debts",
+        "zh_HK": "壞賬"
+      },
+      "description": {
+        "en_US": "Written off uncollectible receivables",
+        "zh_HK": "已撇賬的無法收回應收款項"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_523000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_524000",
+      "code": "524000",
+      "name": {
+        "en_US": "Insurance",
+        "zh_HK": "保險費用"
+      },
+      "description": {
+        "en_US": "Parent account for insurance",
+        "zh_HK": "保險費用的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_524100",
+      "code": "524100",
+      "name": {
+        "en_US": "Insurance",
+        "zh_HK": "保險費用"
+      },
+      "description": {
+        "en_US": "General insurance policies",
+        "zh_HK": "一般保險保單的保費"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_524000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_524110",
+      "code": "524110",
+      "name": {
+        "en_US": "Fire insurance",
+        "zh_HK": "火險/火災保險"
+      },
+      "description": {
+        "en_US": "Specific fire policy",
+        "zh_HK": "指定火險保單的保費"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_524000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_524120",
+      "code": "524120",
+      "name": {
+        "en_US": "Professional insurance",
+        "zh_HK": "專業保險"
+      },
+      "description": {
+        "en_US": "General professional policies",
+        "zh_HK": "一般專業保險保單的保費"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_524000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_524130",
+      "code": "524130",
+      "name": {
+        "en_US": "Legal protection insurance",
+        "zh_HK": "法律保障保險"
+      },
+      "description": {
+        "en_US": "Specific legal coverage",
+        "zh_HK": "特定法律保障保險的費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_524000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_524140",
+      "code": "524140",
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "zh_HK": "專業責任保險"
+      },
+      "description": {
+        "en_US": "Specific liability coverage",
+        "zh_HK": "特定責任保障保險的費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_524000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525000",
+      "code": "525000",
+      "name": {
+        "en_US": "Selling & Distribution Costs",
+        "zh_HK": "銷售及分銷成本"
+      },
+      "description": {
+        "en_US": "Parent account for selling costs",
+        "zh_HK": "銷售及分銷成本的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525100",
+      "code": "525100",
+      "name": {
+        "en_US": "Advertising",
+        "zh_HK": "廣告開支"
+      },
+      "description": {
+        "en_US": "Marketing and ad campaigns",
+        "zh_HK": "市場營銷、推廣及廣告活動開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525200",
+      "code": "525200",
+      "name": {
+        "en_US": "Sales Commission",
+        "zh_HK": "銷售佣金"
+      },
+      "description": {
+        "en_US": "Commissions paid to sales staff",
+        "zh_HK": "支付給銷售人員的佣金"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525300",
+      "code": "525300",
+      "name": {
+        "en_US": "Entertainment",
+        "zh_HK": "交際款待及酬酢"
+      },
+      "description": {
+        "en_US": "Client entertainment and meals",
+        "zh_HK": "客戶相關的交際、款待、餐飲及酬酢開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525400",
+      "code": "525400",
+      "name": {
+        "en_US": "Business gift",
+        "zh_HK": "商務禮品"
+      },
+      "description": {
+        "en_US": "Gifts provided to clients",
+        "zh_HK": "送給客戶的禮品"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525500",
+      "code": "525500",
+      "name": {
+        "en_US": "Bar & Restaurant",
+        "zh_HK": "酒吧及餐廳開支"
+      },
+      "description": {
+        "en_US": "Specific dining expenses",
+        "zh_HK": "特定餐飲開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525600",
+      "code": "525600",
+      "name": {
+        "en_US": "Food: Reception & delivery",
+        "zh_HK": "食品：招待及外賣"
+      },
+      "description": {
+        "en_US": "Catering for events or office",
+        "zh_HK": "活動或辦公室餐飲到會開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525700",
+      "code": "525700",
+      "name": {
+        "en_US": "Travel & Transportation costs",
+        "zh_HK": "差旅及交通費用"
+      },
+      "description": {
+        "en_US": "General travel expenses",
+        "zh_HK": "一般差旅及交通費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525710",
+      "code": "525710",
+      "name": {
+        "en_US": "Flights",
+        "zh_HK": "機票"
+      },
+      "description": {
+        "en_US": "Airfare",
+        "zh_HK": "航空機票費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525720",
+      "code": "525720",
+      "name": {
+        "en_US": "Hotels",
+        "zh_HK": "酒店"
+      },
+      "description": {
+        "en_US": "Accommodation",
+        "zh_HK": "酒店住宿費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525730",
+      "code": "525730",
+      "name": {
+        "en_US": "Public Transportation",
+        "zh_HK": "公共交通"
+      },
+      "description": {
+        "en_US": "Taxis and mass transit",
+        "zh_HK": "的士、大眾運輸等公共交通工具費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525740",
+      "code": "525740",
+      "name": {
+        "en_US": "Other travel costs",
+        "zh_HK": "其他差旅成本"
+      },
+      "description": {
+        "en_US": "Incidental travel costs",
+        "zh_HK": "非預期/偶發性的差旅成本"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525800",
+      "code": "525800",
+      "name": {
+        "en_US": "Overseas Traveling",
+        "zh_HK": "海外公幹"
+      },
+      "description": {
+        "en_US": "Specific international business trips",
+        "zh_HK": "特定國際商務行程的費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_525900",
+      "code": "525900",
+      "name": {
+        "en_US": "Local Delivery",
+        "zh_HK": "本地送遞服務"
+      },
+      "description": {
+        "en_US": "Local courier and delivery for sales",
+        "zh_HK": "銷售相關的本地快遞及派送服務費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_525000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526000",
+      "code": "526000",
+      "name": {
+        "en_US": "Facilities & Vehicle Expenses",
+        "zh_HK": "設施及車輛開支"
+      },
+      "description": {
+        "en_US": "Parent account for facilities and vehicles",
+        "zh_HK": "設施及車輛開支的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526100",
+      "code": "526100",
+      "name": {
+        "en_US": "Repair and Maintenance",
+        "zh_HK": "維修及保養"
+      },
+      "description": {
+        "en_US": "General repairs",
+        "zh_HK": "一般維修及保養開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526110",
+      "code": "526110",
+      "name": {
+        "en_US": "Office Maintenance services",
+        "zh_HK": "辦公室保養服務"
+      },
+      "description": {
+        "en_US": "Specific office repairs",
+        "zh_HK": "特定辦公室維修保養開支"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526200",
+      "code": "526200",
+      "name": {
+        "en_US": "Vehicle rent",
+        "zh_HK": "車輛租金"
+      },
+      "description": {
+        "en_US": "Vehicle leasing",
+        "zh_HK": "車輛租賃費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526300",
+      "code": "526300",
+      "name": {
+        "en_US": "Vehicle maintenance",
+        "zh_HK": "車輛保養"
+      },
+      "description": {
+        "en_US": "Repairs for company cars",
+        "zh_HK": "公司車輛維修及保養"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526400",
+      "code": "526400",
+      "name": {
+        "en_US": "Fuel",
+        "zh_HK": "燃油費用"
+      },
+      "description": {
+        "en_US": "Gasoline for company cars",
+        "zh_HK": "公司車輛汽油及柴油費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526500",
+      "code": "526500",
+      "name": {
+        "en_US": "Traffic Fees",
+        "zh_HK": "車輛交通費用"
+      },
+      "description": {
+        "en_US": "Tolls and parking",
+        "zh_HK": "道路及隧道收費、泊車費用等"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526600",
+      "code": "526600",
+      "name": {
+        "en_US": "Studies & works",
+        "zh_HK": "研究及相關工作"
+      },
+      "description": {
+        "en_US": "Research and feasibility studies",
+        "zh_HK": "資料搜集、可行性研究等費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_526700",
+      "code": "526700",
+      "name": {
+        "en_US": "Membership fees",
+        "zh_HK": "會員/會籍費用"
+      },
+      "description": {
+        "en_US": "Professional or trade memberships",
+        "zh_HK": "專業或行業團體會員/會籍費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_526000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529000",
+      "code": "529000",
+      "name": {
+        "en_US": "Other Operating Expenses",
+        "zh_HK": "其他營運開支"
+      },
+      "description": {
+        "en_US": "Parent account for sundry expenses",
+        "zh_HK": "雜項營運開支的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529100",
+      "code": "529100",
+      "name": {
+        "en_US": "Sundry Expenses",
+        "zh_HK": "雜項開支"
+      },
+      "description": {
+        "en_US": "Miscellaneous small expenses",
+        "zh_HK": "雜項小額開支及費用"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_529000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529200",
+      "code": "529200",
+      "name": {
+        "en_US": "Disposal",
+        "zh_HK": "資產處置損失"
+      },
+      "description": {
+        "en_US": "Loss on disposal of fixed assets",
+        "zh_HK": "處置固定資產所引致的損失"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_529000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529300",
+      "code": "529300",
+      "name": {
+        "en_US": "Dividend",
+        "zh_HK": "股息"
+      },
+      "description": {
+        "en_US": "Dividends paid (if treated as expense by user setup)",
+        "zh_HK": "已支付的股息 (如使用者設定為當作費用處理)"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_529000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529400",
+      "code": "529400",
+      "name": {
+        "en_US": "Foreign Exchange Loss",
+        "zh_HK": "匯兌損失"
+      },
+      "description": {
+        "en_US": "Realized/Unrealized FX Losses",
+        "zh_HK": "已實現/未實現的匯兌損失"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_529000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529500",
+      "code": "529500",
+      "name": {
+        "en_US": "Cash Discount Loss",
+        "zh_HK": "現金折扣損失"
+      },
+      "description": {
+        "en_US": "Discounts given to customers",
+        "zh_HK": "給予客戶的折扣"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_529000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_529600",
+      "code": "529600",
+      "name": {
+        "en_US": "Deferred Tax Expense/Credit",
+        "zh_HK": "遞延稅項開支/貸記款項"
+      },
+      "description": {
+        "en_US": "Deferred tax provision adjustment",
+        "zh_HK": "遞延稅務撥備調整"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_529000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_530000",
+      "code": "530000",
+      "name": {
+        "en_US": "Finance Costs",
+        "zh_HK": "財務成本"
+      },
+      "description": {
+        "en_US": "Parent account for Finance Costs",
+        "zh_HK": "財務成本的母賬戶"
+      },
+      "tagXmlids": ["l10n_hk.account_tag_finance_costs"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_530100",
+      "code": "530100",
+      "name": {
+        "en_US": "Interest Expense on Bank Loans",
+        "zh_HK": "銀行借貸利息開支"
+      },
+      "description": {
+        "en_US": "Interest on bank borrowing",
+        "zh_HK": "向銀行借貸的利息開支"
+      },
+      "tagXmlids": ["account.account_tag_operating", "l10n_hk.account_tag_finance_costs"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_530000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_530200",
+      "code": "530200",
+      "name": {
+        "en_US": "Interest Expense on Leases",
+        "zh_HK": "租賃利息開支"
+      },
+      "description": {
+        "en_US": "Interest on lease liabilities",
+        "zh_HK": "租賃負債的利息開支"
+      },
+      "tagXmlids": ["account.account_tag_operating", "l10n_hk.account_tag_finance_costs"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_530000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_540000",
+      "code": "540000",
+      "name": {
+        "en_US": "Income Tax Expense",
+        "zh_HK": "利得稅/所得稅開支"
+      },
+      "description": {
+        "en_US": "Parent account for Income Taxes",
+        "zh_HK": "利得稅/所得稅開支的母賬戶"
+      },
+      "tagXmlids": ["l10n_hk.account_tag_income_tax_expense"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_540100",
+      "code": "540100",
+      "name": {
+        "en_US": "Hong Kong Profits Tax",
+        "zh_HK": "香港利得稅"
+      },
+      "description": {
+        "en_US": "Current year HK profits tax",
+        "zh_HK": "本年度香港利得稅"
+      },
+      "tagXmlids": ["account.account_tag_operating", "l10n_hk.account_tag_income_tax_expense"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_540000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_550000",
+      "code": "550000",
+      "name": {
+        "en_US": "Impairment Losses",
+        "zh_HK": "減值損失"
+      },
+      "description": {
+        "en_US": "Parent account for Impairments",
+        "zh_HK": "減值損失的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_550100",
+      "code": "550100",
+      "name": {
+        "en_US": "Impairment of Receivables",
+        "zh_HK": "應收款項減值"
+      },
+      "description": {
+        "en_US": "ECL or impairment of trade receivables",
+        "zh_HK": "預期信貸損失 (ECL) 或營業應收款項減值"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_550000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_550200",
+      "code": "550200",
+      "name": {
+        "en_US": "Impairment of Fixed Assets",
+        "zh_HK": "固定資產減值"
+      },
+      "description": {
+        "en_US": "Impairment of PPE",
+        "zh_HK": "物業、廠房及設備減值"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_550000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650000",
+      "code": "650000",
+      "name": {
+        "en_US": "Depreciation & Amortization",
+        "zh_HK": "折舊及攤銷"
+      },
+      "description": {
+        "en_US": "Parent account for depreciation",
+        "zh_HK": "折舊及攤銷的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650100",
+      "code": "650100",
+      "name": {
+        "en_US": "Depr Exp - Buildings",
+        "zh_HK": "折舊開支 - 樓宇"
+      },
+      "description": {
+        "en_US": "Depreciation of Buildings",
+        "zh_HK": "樓宇折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650200",
+      "code": "650200",
+      "name": {
+        "en_US": "Depr Exp - Leasehold Improvements",
+        "zh_HK": "折舊開支 - 租賃物業修繕"
+      },
+      "description": {
+        "en_US": "Depreciation of Leasehold Improvements",
+        "zh_HK": "租賃物業裝修及改善工程的折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650300",
+      "code": "650300",
+      "name": {
+        "en_US": "Depr Exp - Plant and Machinery",
+        "zh_HK": "折舊開支 - 廠房及機器"
+      },
+      "description": {
+        "en_US": "Depreciation of Plant and Machinery",
+        "zh_HK": "廠房及機器折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650400",
+      "code": "650400",
+      "name": {
+        "en_US": "Depr Exp - Furniture and Fixtures",
+        "zh_HK": "折舊開支 - 傢俬及裝置"
+      },
+      "description": {
+        "en_US": "Depreciation of Furniture",
+        "zh_HK": "傢俬及裝置物料折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650500",
+      "code": "650500",
+      "name": {
+        "en_US": "Depr Exp - Office & Computer Equipment",
+        "zh_HK": "折舊開支 - 辦公室及電腦設備"
+      },
+      "description": {
+        "en_US": "Depreciation of Computers",
+        "zh_HK": "電腦設備折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650600",
+      "code": "650600",
+      "name": {
+        "en_US": "Depr Exp - Motor Vehicles",
+        "zh_HK": "折舊開支 - 車輛"
+      },
+      "description": {
+        "en_US": "Depreciation of Vehicles",
+        "zh_HK": "車輛折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650700",
+      "code": "650700",
+      "name": {
+        "en_US": "Depr Exp - ROU Premises",
+        "zh_HK": "折舊開支 - 使用權物業"
+      },
+      "description": {
+        "en_US": "Depreciation of ROU Premises",
+        "zh_HK": "使用權物業折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650800",
+      "code": "650800",
+      "name": {
+        "en_US": "Depr Exp - ROU Equipment",
+        "zh_HK": "折舊開支 - 使用權設備"
+      },
+      "description": {
+        "en_US": "Depreciation of ROU Equipment",
+        "zh_HK": "使用權設備折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_650900",
+      "code": "650900",
+      "name": {
+        "en_US": "Depr Exp - ROU Vehicles",
+        "zh_HK": "折舊開支 - 使用權車輛"
+      },
+      "description": {
+        "en_US": "Depreciation of ROU Vehicles",
+        "zh_HK": "使用權車輛折舊"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_651000",
+      "code": "651000",
+      "name": {
+        "en_US": "Amortization Exp - Computer Software",
+        "zh_HK": "攤銷開支 - 電腦軟件"
+      },
+      "description": {
+        "en_US": "Amortization of Software",
+        "zh_HK": "軟件攤銷"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_651100",
+      "code": "651100",
+      "name": {
+        "en_US": "Amortization Exp - Patents & Copyrights",
+        "zh_HK": "攤銷開支 - 專利及版權"
+      },
+      "description": {
+        "en_US": "Amortization of Patents",
+        "zh_HK": "專利及版權攤銷"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_651200",
+      "code": "651200",
+      "name": {
+        "en_US": "Amortization Exp - Trademarks & Brand Names",
+        "zh_HK": "攤銷開支 - 商標及品牌名稱"
+      },
+      "description": {
+        "en_US": "Amortization of Trademarks",
+        "zh_HK": "商標攤銷"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_651300",
+      "code": "651300",
+      "name": {
+        "en_US": "Amortization Exp - Franchise Rights & Licenses",
+        "zh_HK": "攤銷開支 - 特許經營權及牌照"
+      },
+      "description": {
+        "en_US": "Amortization of Franchises",
+        "zh_HK": "特許經營權攤銷"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_650000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_810000",
+      "code": "810000",
+      "name": {
+        "en_US": "Share of Profit/Loss of Associates & JVs",
+        "zh_HK": "分佔關聯及合資企業利潤/虧損"
+      },
+      "description": {
+        "en_US": "Parent account for share of associates/JVs",
+        "zh_HK": "分佔關聯/合資企業利潤/虧損的母賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_810100",
+      "code": "810100",
+      "name": {
+        "en_US": "Share of Profit of Associates",
+        "zh_HK": "分佔關聯企業利潤"
+      },
+      "description": {
+        "en_US": "Share of profit from associates",
+        "zh_HK": "分佔關聯企業利潤"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_810000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_810200",
+      "code": "810200",
+      "name": {
+        "en_US": "Share of Loss of Associates",
+        "zh_HK": "分佔關聯企業虧損"
+      },
+      "description": {
+        "en_US": "Share of loss from associates",
+        "zh_HK": "分佔關聯企業虧損"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_hk_810000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_999001",
+      "code": "999001",
+      "name": {
+        "en_US": "Cash Difference Gain",
+        "zh_HK": "現金差異收益"
+      },
+      "description": {
+        "en_US": "Positive discrepancies in petty cash",
+        "zh_HK": "零用現金的正數差異"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_999002",
+      "code": "999002",
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "zh_HK": "現金差異損失"
+      },
+      "description": {
+        "en_US": "Negative discrepancies in petty cash",
+        "zh_HK": "零用現金的負數差異"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_hk_999999",
+      "code": "999999",
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "zh_HK": "未分配利潤/虧損"
+      },
+      "description": {
+        "en_US": "Final equity account where the current year's profit or loss is closed.",
+        "zh_HK": "結算本年度利潤或虧損的最終權益賬戶"
+      },
+      "tagXmlids": [],
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    }
+  ],
+  "tags": [
+    {
+      "xmlid": "l10n_hk.account_tag_income_tax_expense",
+      "name": {
+        "en_US": "Income Tax Expense"
+      },
+      "applicability": "accounts",
+      "countryCode": "HK"
+    },
+    {
+      "xmlid": "l10n_hk.account_tag_finance_costs",
+      "name": {
+        "en_US": "Finance Costs"
+      },
+      "applicability": "accounts",
+      "countryCode": "HK"
+    },
+    {
+      "xmlid": "l10n_hk.account_tag_other_comprehensive_income",
+      "name": {
+        "en_US": "Other Comprehensive Income"
+      },
+      "applicability": "accounts",
+      "countryCode": "HK"
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_3_year_linear",
+      "method": "linear",
+      "methodNumber": 3,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_4_year_linear",
+      "method": "linear",
+      "methodNumber": 4,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_25_year_linear",
+      "method": "linear",
+      "methodNumber": 25,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_50_year_linear",
+      "method": "linear",
+      "methodNumber": 50,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ]
+}

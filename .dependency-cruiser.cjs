@@ -19,7 +19,7 @@ const PACKAGES_ROOT = 'packages';
  * Tier 2: addon-analytic, addon-hr, addon-hr-address-extended, addon-hr-skills, addon-hr-work-entry, addon-mail, addon-phone-validation, addon-product, addon-slides, addon-utm.
  * Tier 3: addon-account, addon-calendar, addon-crm, addon-digest, addon-event, addon-fleet, addon-hr-attendance, addon-hr-holidays, addon-hr-recruitment, addon-iap-mail, addon-maintenance, addon-stock, addon-survey.
  * Tier 4: addon-account-check-printing, addon-account-debit-note, addon-account-edi, addon-account-edi-ubl-cii, addon-account-fleet, addon-account-qr-code-emv, addon-account-qr-code-sepa, addon-account-update-tax-tags, addon-hr-expense, addon-hr-fleet, addon-hr-holidays-attendance, addon-hr-maintenance, addon-hr-recruitment-skills, addon-hr-skills-slides, addon-hr-timesheet, addon-hr-timesheet-attendance, addon-product-email-template, addon-product-expiry, addon-project, addon-purchase, addon-sale, addon-sale-management, addon-sms, addon-stock-account, addon-stock-fleet, addon-stock-maintenance.
- * Tier 5: addon-hr-presence, addon-hr-recruitment-sms, addon-mrp, addon-project-account, addon-project-sms, addon-project-stock, addon-project-timesheet-holidays, addon-purchase-stock, addon-sale-crm, addon-sale-purchase, addon-sale-sms, addon-sale-stock, addon-stock-sms.
+ * Tier 5: addon-hr-presence, addon-hr-recruitment-sms, addon-l10n-hk, addon-l10n-kh, addon-mrp, addon-project-account, addon-project-sms, addon-project-stock, addon-project-timesheet-holidays, addon-purchase-stock, addon-sale-crm, addon-sale-purchase, addon-sale-sms, addon-sale-stock, addon-stock-sms.
  * Tier 6: addon-mrp-account.
  * @type {readonly (readonly string[])[]}
  */
@@ -30,7 +30,6 @@ const ADDON_TIERS = [
     'addon-base',
     'addon-base-address-extended',
     'addon-iap',
-    'addon-l10n-tr',
     'addon-product-margin',
     'addon-product-matrix',
     'addon-resource',
@@ -59,7 +58,6 @@ const ADDON_TIERS = [
     'addon-hr-holidays',
     'addon-hr-recruitment',
     'addon-iap-mail',
-    'addon-l10n-pk',
     'addon-maintenance',
     'addon-stock',
     'addon-survey',
@@ -95,6 +93,8 @@ const ADDON_TIERS = [
   [
     'addon-hr-presence',
     'addon-hr-recruitment-sms',
+    'addon-l10n-hk',
+    'addon-l10n-kh',
     'addon-mrp',
     'addon-project-account',
     'addon-project-sms',

@@ -49,6 +49,19 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   `__extra_domain`, the aggregates), filters with the `having` domain on aggregate
   values, then pages; `formatted_read_grouping_sets` returns one such list per grouping
   set (`addons/web/models/models.py:1069, 969`).
+- `/web/image/<model>/<id>/<field>[/<filename>]` serves a record's binary field from its
+  `ir.attachment`, like `content_image` (`addons/web/controllers/binary.py:186`) and
+  `ir.binary._find_record`: the attachment is looked up by `res_model`/`res_id`/`res_field`
+  (limit 1, `id desc`), and `ir.attachment/<id>/raw` (or `datas`) reads the attachment
+  itself. The bytes come from `database_data` when present, else from the file store by
+  `stored_filename` (`ir_attachment.py:_file_read`, `_storage`). The headers are Odoo's:
+  `Content-Type` from the stored mimetype (sniffed when absent), an inline
+  `Content-Disposition`, `ETag` from the checksum, `Last-Modified`, and Werkzeug's
+  `Cache-Control` (`no-cache`, plus `private` for a non-public attachment; one year and
+  `immutable` for a `unique` url). `ir.attachment._can_return_content` is followed: a
+  public attachment is readable without a session, a valid `access_token` stands in for
+  one, and every other attachment needs a session; a missing attachment or byte source
+  is a 404.
 - `read_progress_bar(domain, group_by, progress_bar)` counts each progress state per
   group column with the same keys the kanban client matches against
   `formatted_read_group` (Python `str()` of the group value: m2o ids, capitalized
@@ -69,9 +82,20 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - The ORM dispatcher is public and deliberately limited: any other model method answers
   404 instead of Odoo's full ORM surface.
 - `res.partner.display_name` uses the ported pure display-name function; the formatted
-  address and the preferred identifier are not projected. `ir.attachment.raw` is filled
-  only from `database_data`: an attachment stored in the file store reads as false until
-  the API has a storage reader.
+  address and the preferred identifier are not projected. `ir.attachment.raw` is still
+  filled only from `database_data`: a file-store attachment reads as false through the
+  ORM surface, while `/web/image` reads it from the bucket.
+- `/web/image` has no placeholder image: Odoo falls back to `web.image_placeholder` (and
+  redirects a url attachment) when the record or bytes are missing, the rewrite answers
+  404. Width x height variants are not parsed or resized: `300x300` is treated as the
+  optional filename segment. Only the `/<model>/<id>/<field>[/<filename>]` form is
+  served; Odoo's xmlid, bare-id and `?model=&id=&field=` forms are not.
+- `/web/image` access is coarser than Odoo's: any session user may read a non-public
+  attachment, where Odoo also applies record rules (and portal users get a read check on
+  the linked record). The public flag and the access token are honoured.
+- The file store is the S3/R2 bucket through Bun's S3 client; Odoo's default is a local
+  filestore selected by `ir_attachment.location`. `stored_filename` is used unchanged as
+  the object key.
 - `web_read`/`web_search_read` nested many2one specifications are served only for `id`
   and `display_name`; asking for other co-model fields is a 400 instead of a co-model
   read. Nested one2many/many2many/properties specifications are not served (no
@@ -97,3 +121,5 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - The exact Odoo filtering of `ir.model.get_available_models` (transient/abstract and
   access rights) and the full key set of `lazy_session_info`; the rewrite keeps the
   models a properties field can point at and the keys it can derive.
+- How an existing filestore maps into the bucket: no migration of `store_fname` files is
+  provided, and the object key is assumed to be `stored_filename` as stored.

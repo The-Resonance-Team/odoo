@@ -30,9 +30,20 @@ export interface ApiRequest {
   readonly method?: HttpMethod;
   readonly query?: Readonly<Record<string, string>>;
   readonly body?: unknown;
+  /**
+   * Hand the API response itself back (binary pass-through, for image and
+   * file routes) instead of its parsed JSON body.
+   */
+  readonly raw?: boolean;
 }
 
-/** A route for one Odoo RPC call. */
+/**
+ * A route for one Odoo RPC call.
+ *
+ * A url match is an exact controller path, or a pattern with `:name`
+ * parameters and one optional trailing `:name?` segment (see
+ * {@link matchUrlPattern}).
+ */
 export interface ApiRoute {
   /** The call this route serves: a model method, or a controller path. */
   readonly match?: { readonly model: string; readonly method: string } | { readonly url: string };
@@ -65,6 +76,42 @@ export class UnmappedRpcError extends Error {
     );
     this.name = 'UnmappedRpcError';
   }
+}
+
+/**
+ * Matches a controller path against a route pattern: literal segments,
+ * `:name` parameters and one optional trailing `:name?` segment. Returns the
+ * captured parameters, or null when the path does not match. The path is the
+ * url's pathname: query parameters are not part of it.
+ */
+export function matchUrlPattern(pattern: string, path: string): Record<string, string> | null {
+  if (pattern === '/') return path === '/' ? {} : null;
+  const names: string[] = [];
+  let source = '';
+  for (const segment of pattern.split('/').filter((part) => part !== '')) {
+    if (!segment.startsWith(':')) {
+      source += `/${segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`;
+      continue;
+    }
+    const optional = segment.endsWith('?');
+    names.push(segment.slice(1, optional ? -1 : undefined));
+    source += `${optional ? '(?:' : ''}/([^/]+)${optional ? ')?' : ''}`;
+  }
+  const match = new RegExp(`^${source}$`).exec(path);
+  if (match === null) return null;
+  const decode = (value: string): string => {
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return value;
+    }
+  };
+  const params: Record<string, string> = {};
+  names.forEach((name, index) => {
+    const value = match[index + 1];
+    if (value !== undefined) params[name] = decode(value);
+  });
+  return params;
 }
 
 /** _parseCallKw: both /web/dataset/call_kw and /web/dataset/call_kw/<model>/<method>. */
@@ -123,6 +170,15 @@ export class ApiClient {
       (route) => route.match !== undefined && 'url' in route.match && route.match.url === call.url,
     );
     if (byUrl) return byUrl;
+    // Parameterized paths (/web/image/<model>/<id>/<field>): an exact match
+    // above always wins, so a literal route is never shadowed by a pattern.
+    const byPattern = this.routes.find(
+      (route) =>
+        route.match !== undefined &&
+        'url' in route.match &&
+        matchUrlPattern(route.match.url, call.url) !== null,
+    );
+    if (byPattern) return byPattern;
     return this.routes.find((route) => route.test?.(call) ?? false);
   }
 
@@ -152,6 +208,16 @@ export class ApiClient {
       credentials: 'include',
       signal,
     });
+    if (request.raw === true) {
+      if (!response.ok) {
+        throw new ApiError(
+          response.status,
+          await response.text(),
+          `${response.status} ${response.statusText}`,
+        );
+      }
+      return response as T;
+    }
     const text = await response.text();
     let payload: unknown = null;
     if (text) {

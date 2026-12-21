@@ -48,7 +48,10 @@ export function installHttpBridge(options: HttpBridgeOptions = {}): () => void {
     const call = callOf(input, base);
     const route = client.routeFor(call);
     if (route === undefined) return original(input, init);
-    const payload = await client.send<{ redirect?: string } | null>(route.request(call));
+    const payload = await client.send<{ redirect?: string } | Response | null>(route.request(call));
+    // A raw route (images) answers with the API response itself: bytes and
+    // their headers must reach the caller unchanged.
+    if (payload instanceof Response) return payload;
     const response = new Response(JSON.stringify(payload ?? null), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },

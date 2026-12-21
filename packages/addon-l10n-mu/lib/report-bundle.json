@@ -1,0 +1,1145 @@
+{
+  "xmlid": "mu_tax_report",
+  "name": {
+    "en_US": "VAT3 Report"
+  },
+  "countryRef": "base.mu",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "searchBar": false,
+  "loadMoreLimit": 500,
+  "defaultOpeningDateFilter": "previous_return_period",
+  "filterDateRange": true,
+  "filterUnfoldAll": false,
+  "filterGrowthComparison": true,
+  "filterPeriodComparison": true,
+  "filterJournals": false,
+  "filterPartner": false,
+  "filterShowDraft": true,
+  "filterUnreconciled": false,
+  "filterMultiCompany": "tax_units",
+  "columns": [
+    {
+      "xmlid": "mu_tr_col_percent",
+      "sequence": 20,
+      "name": {
+        "en_US": "Percent"
+      },
+      "expressionLabel": "percent",
+      "figureType": "percentage"
+    },
+    {
+      "xmlid": "mu_tr_col_value",
+      "sequence": 30,
+      "name": {
+        "en_US": "Value"
+      },
+      "expressionLabel": "value",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "mu_tr_col_vat",
+      "sequence": 40,
+      "name": {
+        "en_US": "VAT"
+      },
+      "expressionLabel": "vat",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "mu_tr_output",
+      "code": null,
+      "name": {
+        "en_US": "OUTPUT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "mu_tr_T1",
+      "code": null,
+      "name": {
+        "en_US": "1. Taxable supplies"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_output",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "mu_tr_T1_1",
+      "code": "T1_1",
+      "name": {
+        "en_US": "1.1. Zero-rated supplies (Exports)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T1",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T1_1_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-T1_1_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T1_1_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T1_2",
+      "code": "T1_2",
+      "name": {
+        "en_US": "1.2. Zero-rated supplies other than exports"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T1",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T1_2_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-T1_2_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T1_2_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T1_3",
+      "code": "T1_3",
+      "name": {
+        "en_US": "1.3. Taxable supplies made to exempt bodies or persons"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T1",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T1_3_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T1_3_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T1_3_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T1_4",
+      "code": "T1_4",
+      "name": {
+        "en_US": "1.4. Other taxable supplies"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T1",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T1_4_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-T1_4_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T1_4_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T1_4_vat",
+          "label": "vat",
+          "engine": "tax_tags",
+          "formula": "-T1_4_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T1_4_vat"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T2",
+      "code": "T2",
+      "name": {
+        "en_US": "2. Deferred VAT on importations"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_output",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T2_vat",
+          "label": "vat",
+          "engine": "tax_tags",
+          "formula": "T2_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T2_vat"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T3",
+      "code": "T3",
+      "name": {
+        "en_US": "3. Exempt supplies"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_output",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T3_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-T3_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T3_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T4",
+      "code": "T4",
+      "name": {
+        "en_US": "4. Penalty on excess amount overclaimed"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_output",
+      "sequence": 200,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T4_vat",
+          "label": "vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T5",
+      "code": "T5",
+      "name": {
+        "en_US": "5. Total"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_output",
+      "sequence": 220,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T5_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "T1_1.value + T1_2.value + T1_3.value + T1_4.value + T3.value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T1_1", "T1_2", "T1_3", "T1_4", "T3"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T5_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T1_4.vat + T2.vat + T4.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T1_4", "T2", "T4"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_input",
+      "code": null,
+      "name": {
+        "en_US": "INPUT - Imports and Purchases"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "mu_tr_T6",
+      "code": null,
+      "name": {
+        "en_US": "6. Taxable input on which input tax is allowed as credit"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_input",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "mu_tr_T6_1",
+      "code": "T6_1",
+      "name": {
+        "en_US": "6.1. Capital goods imported"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T6",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T6_1_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T6_1_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_1_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T6_1_vat",
+          "label": "vat",
+          "engine": "tax_tags",
+          "formula": "T6_1_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_1_vat"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T6_2",
+      "code": "T6_2",
+      "name": {
+        "en_US": "6.2. Zero-rated imports"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T6",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T6_2_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T6_2_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_2_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T6_3",
+      "code": "T6_3",
+      "name": {
+        "en_US": "6.3. Other imports"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T6",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T6_3_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T6_3_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_3_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T6_3_vat",
+          "label": "vat",
+          "engine": "tax_tags",
+          "formula": "T6_3_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_3_vat"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T6_4",
+      "code": "T6_4",
+      "name": {
+        "en_US": "6.4. Capital goods purchased locally"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T6",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T6_4_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T6_4_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_4_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T6_4_vat",
+          "label": "vat",
+          "engine": "tax_tags",
+          "formula": "T6_4_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_4_vat"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T6_5",
+      "code": "T6_5",
+      "name": {
+        "en_US": "6.5. Zero-rated goods and services purchased locally"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T6",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T6_5_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T6_5_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_5_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T6_6",
+      "code": "T6_6",
+      "name": {
+        "en_US": "6.6. Other goods and services purchased locally"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T6",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T6_6_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T6_6_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_6_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T6_6_vat",
+          "label": "vat",
+          "engine": "tax_tags",
+          "formula": "T6_6_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T6_6_vat"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T7",
+      "code": "T7",
+      "name": {
+        "en_US": "7. Taxable input on which no input tax is allowed as credit"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_input",
+      "sequence": 430,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T7_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T8",
+      "code": null,
+      "name": {
+        "en_US": "8. Exempt input"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_input",
+      "sequence": 450,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "mu_tr_T8_1",
+      "code": "T8_1",
+      "name": {
+        "en_US": "8.1. Imported goods"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T8",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T8_1_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T8_1_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T8_1_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T8_2",
+      "code": "T8_2",
+      "name": {
+        "en_US": "8.2. Goods and services purchased locally"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T8",
+      "sequence": 480,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T8_2_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "T8_2_value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T8_2_value"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T9",
+      "code": "T9",
+      "name": {
+        "en_US": "9. Total"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_input",
+      "sequence": 500,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T9_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "T6_1.value + T6_2.value + T6_3.value + T6_4.value + T6_5.value + T6_6.value + T7.value + T8_1.value + T8_2.value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T6_1", "T6_2", "T6_3", "T6_4", "T6_5", "T6_6", "T7", "T8_1", "T8_2"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T9_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T6_1.vat + T6_3.vat + T6_4.vat + T6_6.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T6_1", "T6_3", "T6_4", "T6_6"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T10",
+      "code": "T10",
+      "name": {
+        "en_US": "10. Input tax deductible"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_input",
+      "sequence": 530,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T10_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T6_1.vat + T6_6.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T6_1", "T6_6"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_vat_account",
+      "code": null,
+      "name": {
+        "en_US": "VAT ACCOUNT"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 550,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "mu_tr_T11",
+      "code": "T11",
+      "name": {
+        "en_US": "11. VAT due and payable / (Excess VAT) (5B minus 10B)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 560,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T11_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T5.vat - T10.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T5", "T10"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T12",
+      "code": "T12",
+      "name": {
+        "en_US": "12. Excess amount of VAT brought forward"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 580,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T12_applied_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T12_tag",
+          "label": "tag",
+          "engine": "tax_tags",
+          "formula": "T12_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["T12_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T12_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T12.tag + T12._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T12"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T13",
+      "code": "T13",
+      "name": {
+        "en_US": "13. VAT adjustment: Increase /(Decrease)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 620,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T13_vat",
+          "label": "vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T14",
+      "code": "T14",
+      "name": {
+        "en_US": "14. VAT due and payable / (Excess VAT)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 640,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T14_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T11.vat - T12.vat + T13.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T11", "T12", "T13"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T15",
+      "code": "T15",
+      "name": {
+        "en_US": "15. Claim for repayment of VAT - Proportion claimable"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 660,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T15_safe_div",
+          "label": "_safe_div",
+          "engine": "aggregation",
+          "formula": "(T1_1.value + T1_2.value) / (T5.value - T3.value) * 100",
+          "subformula": "ignore_zero_division",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T1_1", "T1_2", "T5", "T3"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T15_rounded",
+          "label": "_rounded",
+          "engine": "aggregation",
+          "formula": "T15._safe_div",
+          "subformula": "round(0)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T15"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T15_percent",
+          "label": "percent",
+          "engine": "aggregation",
+          "formula": "T15._rounded",
+          "subformula": "if_other_expr_below(T14.vat, MUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T15"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T15_1",
+      "code": "T15_1",
+      "name": {
+        "en_US": "15.1. On capital goods"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T15",
+      "sequence": 700,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T15_1_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T15_2",
+      "code": "T15_2",
+      "name": {
+        "en_US": "15.2. In respect of other goods and services"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T15",
+      "sequence": 720,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T15_2_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T15_3",
+      "code": "T15_3",
+      "name": {
+        "en_US": "15.3. Total repayment claimed"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "mu_tr_T15",
+      "sequence": 740,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T15_3_vat_safe_div",
+          "label": "_safe_div",
+          "engine": "aggregation",
+          "formula": "(T15.percent / 100) * (T15_1.value + T15_2.value)",
+          "subformula": "ignore_zero_division",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T15", "T15_1", "T15_2"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T15_3_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T15_3._safe_div",
+          "subformula": "if_other_expr_below(T14.vat, MUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T15_3"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T16",
+      "code": "T16",
+      "name": {
+        "en_US": "16. Excess VAT carried forward"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 770,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T16_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T14.vat + T15_3.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T14", "T15_3"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "mu_tr_T16_vat_carryover",
+          "label": "_carryover_balance",
+          "engine": "aggregation",
+          "formula": "T16.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "T12._applied_carryover_balance",
+          "references": {
+            "tags": [],
+            "lineCodes": ["T16"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T17",
+      "code": "T17",
+      "name": {
+        "en_US": "17. Penalty for submission after due date"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 800,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T17_vat",
+          "label": "vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T18",
+      "code": "T18",
+      "name": {
+        "en_US": "18. Penalty and interest for payment of VAT after due date"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 820,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T18_vat",
+          "label": "vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tr_T19",
+      "code": "T19",
+      "name": {
+        "en_US": "19. Total VAT / Penalties / Interests due and payable"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "mu_tr_vat_account",
+      "sequence": 840,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "mu_tr_T19_vat",
+          "label": "vat",
+          "engine": "aggregation",
+          "formula": "T16.vat + T17.vat + T18.vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["T16", "T17", "T18"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

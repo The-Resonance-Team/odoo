@@ -1,0 +1,906 @@
+{
+  "reports": [
+    {
+      "xmlid": "l10n_ng_tax_report",
+      "name": {
+        "en_US": "VAT Report"
+      },
+      "countryRef": "base.ng",
+      "rootReportRef": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "l10n_ng_tr_balance",
+          "sequence": 0,
+          "name": {
+            "en_US": "Amount"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ng_tr_a",
+          "code": "L10N_NG_A",
+          "name": {
+            "en_US": "A - TRANSACTION SUMMARY"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ng_tr_a_5",
+          "code": "L10N_NG_A5",
+          "name": {
+            "en_US": "5. Total No of Branches"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_a",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": "integer",
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_a_10",
+          "code": "L10N_NG_A10",
+          "name": {
+            "en_US": "10. Total Sales/Income Exclusive of VAT"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_a",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_B20.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_B20"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_a_15",
+          "code": "L10N_NG_A15",
+          "name": {
+            "en_US": "15. Total Purchases"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_a",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_15_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "15",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["15"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_b",
+          "code": "L10N_NG_B",
+          "name": {
+            "en_US": "B - SALES/ INCOME"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ng_tr_b_20",
+          "code": "L10N_NG_B20",
+          "name": {
+            "en_US": "20. Total Income Received from Sale for the Month Excluding VAT"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_b",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_20_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-20",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_b_25",
+          "code": "L10N_NG_B25",
+          "name": {
+            "en_US": "25. Less: Value of Goods and Services Exempted Included in Line 20"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_b",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_25_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-25",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["25"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_b_30",
+          "code": "L10N_NG_B30",
+          "name": {
+            "en_US": "30. Less: Value of Zero Rated Goods & Services Included in line 20"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_b",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_30_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-30",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["30"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_b_35",
+          "code": "L10N_NG_B35",
+          "name": {
+            "en_US": "35. Sales Adjustments (Gross amount)"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_b",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_35_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "35",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["35"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_b_40",
+          "code": "L10N_NG_B40",
+          "name": {
+            "en_US": "40. Income Received from Sales Subject to VAT "
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_b",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_B20.balance - L10N_NG_B25.balance - L10N_NG_B30.balance + L10N_NG_B35.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_B20", "L10N_NG_B25", "L10N_NG_B30", "L10N_NG_B35"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_b_45",
+          "code": "L10N_NG_B45",
+          "name": {
+            "en_US": "45. TOTAL Output Tax Collected @ 7.5%"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_b",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_45_tax_tag",
+              "label": "_tax_tags",
+              "engine": "tax_tags",
+              "formula": "-45",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["45"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ng_tr_b_45_tag",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_B45._tax_tags - L10N_NG_B35.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_B45", "L10N_NG_B35"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c",
+          "code": "L10N_NG_C",
+          "name": {
+            "en_US": "C - VAT ON PURCHASES/EXPENSES"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_50",
+          "code": "L10N_NG_C50",
+          "name": {
+            "en_US": "50. Payments for Domestic Purchases other than zero rated and exempted goods and services For the Month"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_50_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "50",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["50"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_55",
+          "code": "L10N_NG_C55",
+          "name": {
+            "en_US": "55. Payments for Domestic Purchases for Zero Rated Goods"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_55_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "55",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["55"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_60",
+          "code": "L10N_NG_C60",
+          "name": {
+            "en_US": "60. Total Domestic Purchases Subject to Input Tax"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C50.balance + L10N_NG_C55.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C50", "L10N_NG_C55"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_65",
+          "code": "L10N_NG_C65",
+          "name": {
+            "en_US": "65. Payment for Imported Goods For the Month"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_65_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "65",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["65"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_70",
+          "code": "L10N_NG_C70",
+          "name": {
+            "en_US": "70. TOTAL Purchases Subject to Input Tax"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C60.balance + L10N_NG_C65.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C60", "L10N_NG_C65"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_75",
+          "code": "L10N_NG_C75",
+          "name": {
+            "en_US": "75. Total Input Tax Paid Line 70 @ 7.5%"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_75_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "75",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["75"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_80",
+          "code": "L10N_NG_C80",
+          "name": {
+            "en_US": "80. VAT Payable /(Credit) for Current Month"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_B45.balance - L10N_NG_C75.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_B45", "L10N_NG_C75"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_85",
+          "code": "L10N_NG_C85",
+          "name": {
+            "en_US": "85. Less VAT deducted at source (by MDAs & Oil and Gas) Current Month"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_85_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "85",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["85"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_90",
+          "code": "L10N_NG_C90",
+          "name": {
+            "en_US": "90. Less Automatic/Electronic VAT Payment in Current Month"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_b_90_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "90",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["90"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_95",
+          "code": "L10N_NG_C95",
+          "name": {
+            "en_US": "95. Net VAT Payable/(Refundable) Current Month"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C80.balance - L10N_NG_C85.balance - L10N_NG_C90.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C80", "L10N_NG_C85", "L10N_NG_C90"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_100",
+          "code": "L10N_NG_C100",
+          "name": {
+            "en_US": "100. Previous Unrelieved VAT Credit Brought Forward"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_c_100_balance_carryover",
+              "label": "_applied_carryover_balance",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": null,
+              "dateScope": "previous_return_period",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ng_tr_100_tag",
+              "label": "tag",
+              "engine": "tax_tags",
+              "formula": "-100",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["100"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ng_tr_c_100_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C100.tag + L10N_NG_C100._applied_carryover_balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C100"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_105",
+          "code": "L10N_NG_C105",
+          "name": {
+            "en_US": "105. Total VAT Credit claimable"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_c_105_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C95.balance + L10N_NG_C100.balance",
+              "subformula": "if_below(NGN(0))",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C95", "L10N_NG_C100"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_110",
+          "code": "L10N_NG_C110",
+          "name": {
+            "en_US": "110. VAT Credit Relieved (expected value: negative or zero)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": null,
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": "monetary",
+              "origin": "shortcut",
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_115",
+          "code": "L10N_NG_C115",
+          "name": {
+            "en_US": "115. Unrelieved VAT Credit Carried Forward"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_c_115_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C105.balance - L10N_NG_C110.balance",
+              "subformula": "if_below(NGN(0))",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C105", "L10N_NG_C110"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_c_115_carryover",
+              "label": "_carryover_balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C115.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": "L10N_NG_C100._applied_carryover_balance",
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C115"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_tr_c_120",
+          "code": "L10N_NG_C120",
+          "name": {
+            "en_US": "120. VAT Payable"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ng_tr_c",
+          "sequence": 0,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_tr_c_120_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "L10N_NG_C95.balance + L10N_NG_C100.balance",
+              "subformula": "if_above(NGN(0))",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": [],
+                "lineCodes": ["L10N_NG_C95", "L10N_NG_C100"],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_wh_vat_report",
+      "name": {
+        "en_US": "WH VAT Returns (form 006)"
+      },
+      "countryRef": "base.ng",
+      "rootReportRef": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "l10n_ng_wh_vat_column",
+          "sequence": 0,
+          "name": {
+            "en_US": "Amount"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ng_wh_vat_10",
+          "code": "L10N_NG_WHVAT_10",
+          "name": {
+            "en_US": "Total VAT withheld"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_wh_vat_10_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ng_wh_vat_20",
+          "code": "L10N_NG_WHVAT_20",
+          "name": {
+            "en_US": "Total withheld VAT payable"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ng_wh_vat_20_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "figureType": null,
+              "origin": "xml",
+              "references": {
+                "tags": ["10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1164 @@
+{
+  "provenance": {
+    "module": "l10n_mu_account",
+    "template": "mu",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-mu.csv",
+      "data/template/account.tax.group-mu.csv",
+      "data/template/account.fiscal.position-mu.csv",
+      "data/template/account.tax-mu.csv"
+    ],
+    "reportXml": "data/tax_report-mu.xml"
+  },
+  "counts": {
+    "accountRows": 42,
+    "taxGroups": 2,
+    "fiscalPositions": 2,
+    "taxes": 12,
+    "percentTaxes": 12,
+    "groupTaxes": 0,
+    "repartitionLines": 48,
+    "tagNames": 34,
+    "distinctTagNames": 17,
+    "fiscalPositionLinks": 12,
+    "originalTaxLinks": 4
+  },
+  "reportCounts": {
+    "columns": 3,
+    "lines": 37,
+    "expressions": 44,
+    "taxTagsExpressions": 20,
+    "aggregationExpressions": 16,
+    "externalExpressions": 8,
+    "tagReferences": 20,
+    "lineCodeReferences": 45
+  },
+  "tagNames": [
+    "T1_1_value",
+    "T1_2_value",
+    "T1_4_value",
+    "T1_4_vat",
+    "T3_value",
+    "T6_1_value",
+    "T6_1_vat",
+    "T6_2_value",
+    "T6_3_value",
+    "T6_3_vat",
+    "T6_4_value",
+    "T6_4_vat",
+    "T6_5_value",
+    "T6_6_value",
+    "T6_6_vat",
+    "T8_1_value",
+    "T8_2_value"
+  ],
+  "accounts": [
+    {
+      "xmlid": "mu_current_assets",
+      "code": "1010",
+      "name": {
+        "en_US": "Current Assets"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_stock_in",
+      "code": "1102",
+      "name": {
+        "en_US": "Stock Interim (Received)"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_stock_valuation",
+      "code": "1101",
+      "name": {
+        "en_US": "Stock Valuation"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_stock_out",
+      "code": "1103",
+      "name": {
+        "en_US": "Stock Interim (Delivered)"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_cost_of_production",
+      "code": "1104",
+      "name": {
+        "en_US": "Cost of Production"
+      },
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_receivable",
+      "code": "1210",
+      "name": {
+        "en_US": "Account Receivable"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_pos_receivable",
+      "code": "122O",
+      "name": {
+        "en_US": "Account Receivable (PoS)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_to_receive_rec",
+      "code": "1230",
+      "name": {
+        "en_US": "Products to receive"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_tax_paid",
+      "code": "1310",
+      "name": {
+        "en_US": "Tax Paid"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_tax_receivable",
+      "code": "1320",
+      "name": {
+        "en_US": "Tax Receivable"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_prepayments",
+      "code": "1410",
+      "name": {
+        "en_US": "Prepayments"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_fixed_assets",
+      "code": "1510",
+      "name": {
+        "en_US": "Fixed Asset"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_non_current_assets",
+      "code": "1910",
+      "name": {
+        "en_US": "Non-current assets"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_current_liabilities",
+      "code": "2010",
+      "name": {
+        "en_US": "Current Liabilities"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_payable",
+      "code": "2110",
+      "name": {
+        "en_US": "Account Payable"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_to_receive_pay",
+      "code": "2111",
+      "name": {
+        "en_US": "Bills to receive"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_salary_payable",
+      "code": "2300",
+      "name": {
+        "en_US": "Salary Payable"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_employee_payroll_taxes",
+      "code": "2301",
+      "name": {
+        "en_US": "Employee Payroll Taxes"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_employer_payroll_taxes",
+      "code": "2302",
+      "name": {
+        "en_US": "Employer Payroll Taxes"
+      },
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_tax_received",
+      "code": "2510",
+      "name": {
+        "en_US": "Tax Received"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_tax_payable",
+      "code": "2520",
+      "name": {
+        "en_US": "Tax Payable"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_non_current_liabilities",
+      "code": "2910",
+      "name": {
+        "en_US": "Non-current Liabilities"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_capital",
+      "code": "3010",
+      "name": {
+        "en_US": "Capital"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_dividends",
+      "code": "3020",
+      "name": {
+        "en_US": "Dividends"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_income",
+      "code": "4000",
+      "name": {
+        "en_US": "Product Sales"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "mu_income_currency_exchange",
+      "code": "4410",
+      "name": {
+        "en_US": "Foreign Exchange Gain"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing"]
+    },
+    {
+      "xmlid": "mu_cash_diff_income",
+      "code": "4420",
+      "name": {
+        "en_US": "Cash Difference Gain"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing"]
+    },
+    {
+      "xmlid": "mu_cash_discount_loss",
+      "code": "4430",
+      "name": {
+        "en_US": "Cash Discount Loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_other_income",
+      "code": "4500",
+      "name": {
+        "en_US": "Other Income"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_cost_of_goods_sold",
+      "code": "5000",
+      "name": {
+        "en_US": "Cost of Goods Sold"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "mu_expense",
+      "code": "6000",
+      "name": {
+        "en_US": "Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "mu_raw_materials",
+      "code": "6010",
+      "name": {
+        "en_US": "Raw Materials"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_change_stock",
+      "code": "6030",
+      "name": {
+        "en_US": "Change in Stock"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_expense_invest",
+      "code": "6110",
+      "name": {
+        "en_US": "Purchase of Equipments"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing"]
+    },
+    {
+      "xmlid": "mu_expense_rent",
+      "code": "6120",
+      "name": {
+        "en_US": "Rent"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing"]
+    },
+    {
+      "xmlid": "mu_expense_finance",
+      "code": "6200",
+      "name": {
+        "en_US": "Bank Fees"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing"]
+    },
+    {
+      "xmlid": "mu_expense_salary",
+      "code": "6300",
+      "name": {
+        "en_US": "Salary Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "mu_expense_currency_exchange",
+      "code": "6410",
+      "name": {
+        "en_US": "Foreign Exchange Loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_financing"]
+    },
+    {
+      "xmlid": "mu_cash_diff_expense",
+      "code": "6420",
+      "name": {
+        "en_US": "Cash Difference Loss"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing"]
+    },
+    {
+      "xmlid": "mu_cash_discount_gain",
+      "code": "6430",
+      "name": {
+        "en_US": "Cash Discount Gain"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "mu_expense_rd",
+      "code": "9610",
+      "name": {
+        "en_US": "RD Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing"]
+    },
+    {
+      "xmlid": "mu_expense_sales",
+      "code": "9620",
+      "name": {
+        "en_US": "Sales Expenses"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": null,
+      "tagXmlids": ["account.account_tag_investing"]
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "mu_tax_group_vat_15",
+      "name": {
+        "en_US": "VAT 15%"
+      },
+      "countryCode": "MU"
+    },
+    {
+      "xmlid": "mu_tax_group_vat_0",
+      "name": {
+        "en_US": "VAT 0%"
+      },
+      "countryCode": "MU"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "mu_fp_domestic",
+      "sequence": 10,
+      "name": {
+        "en_US": "Domestic"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": "MU",
+      "countryGroupXmlid": null
+    },
+    {
+      "xmlid": "mu_fp_ex",
+      "sequence": 20,
+      "name": {
+        "en_US": "Import/Export (EX)"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "active": true,
+      "countryCode": null,
+      "countryGroupXmlid": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "mu_tax_sale_15",
+      "sequence": 1,
+      "description": {
+        "en_US": "15% Standard rate"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "name": {
+        "en_US": "15%"
+      },
+      "amount": "15",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "mu_tax_group_vat_15",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T1_4_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T1_4_vat"],
+          "accountXmlid": "mu_tax_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T1_4_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T1_4_vat"],
+          "accountXmlid": "mu_tax_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_sale_0",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Zero rated"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T1_2_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T1_2_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_sale_0_export",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Export"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0% EX"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_ex"],
+      "originalTaxXmlids": ["mu_tax_sale_15"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T1_1_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T1_1_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_sale_exempt",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0% Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T3_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T3_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_15",
+      "sequence": 1,
+      "description": {
+        "en_US": "15%"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "name": {
+        "en_US": "15%"
+      },
+      "amount": "15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_15",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_6_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_6_vat"],
+          "accountXmlid": "mu_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_6_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_6_vat"],
+          "accountXmlid": "mu_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_15_import",
+      "sequence": 1,
+      "description": {
+        "en_US": "15% Import"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "name": {
+        "en_US": "15% EX"
+      },
+      "amount": "15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_15",
+      "fiscalPositionXmlids": ["mu_fp_ex"],
+      "originalTaxXmlids": ["mu_tax_purchase_15"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_3_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_3_vat"],
+          "accountXmlid": "mu_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_3_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_3_vat"],
+          "accountXmlid": "mu_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_15_capital",
+      "sequence": 1,
+      "description": {
+        "en_US": "15% Capital"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "name": {
+        "en_US": "15% Capital"
+      },
+      "amount": "15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_15",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_4_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_4_vat"],
+          "accountXmlid": "mu_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_4_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_4_vat"],
+          "accountXmlid": "mu_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_15_import_capital",
+      "sequence": 1,
+      "description": {
+        "en_US": "15% Import Capital"
+      },
+      "invoiceLabel": {
+        "en_US": "15%"
+      },
+      "name": {
+        "en_US": "15% EX Capital"
+      },
+      "amount": "15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_15",
+      "fiscalPositionXmlids": ["mu_fp_ex"],
+      "originalTaxXmlids": ["mu_tax_purchase_15_capital"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_1_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_1_vat"],
+          "accountXmlid": "mu_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_1_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_1_vat"],
+          "accountXmlid": "mu_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_0",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Zero rated"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_5_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_5_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_0_import",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Import"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0% EX"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_ex"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T6_2_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T6_2_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_exempt",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0% Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_domestic"],
+      "originalTaxXmlids": [],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T8_2_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T8_2_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "mu_tax_purchase_import_exempt",
+      "sequence": 1,
+      "description": {
+        "en_US": "0% Import Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "name": {
+        "en_US": "0% EX Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "mu_tax_group_vat_0",
+      "fiscalPositionXmlids": ["mu_fp_ex"],
+      "originalTaxXmlids": ["mu_tax_purchase_exempt"],
+      "includeBaseAmount": false,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["T8_1_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["T8_1_value"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    }
+  ]
+}

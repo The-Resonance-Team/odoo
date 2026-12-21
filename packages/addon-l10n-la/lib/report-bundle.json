@@ -1,0 +1,1110 @@
+{
+  "provenance": {
+    "xml": "data/account_tax_report_data.xml",
+    "odooCommit": "67611077d3ee"
+  },
+  "report": {
+    "xmlid": "l10n_la_tax_report",
+    "name": {
+      "en_US": "VAT Return (01/ອມພ)",
+      "lo_LA": "ໃບແຈ້ງ-ມອບອາກອນມູນຄ່າເພີ່ມ (ແບບພິມ 01/ອມພ)"
+    },
+    "countryRef": "base.la",
+    "rootReportRef": "account.generic_tax_report",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "onlyTaxExigible": true,
+    "defaultOpeningDateFilter": "previous_return_period",
+    "filterMultiCompany": "tax_units",
+    "columns": [
+      {
+        "xmlid": "l10n_la_tax_report_column_cell_base",
+        "sequence": 20,
+        "name": {
+          "en_US": "Line",
+          "lo_LA": "ແຖວ"
+        },
+        "expressionLabel": "cell_base",
+        "figureType": "string"
+      },
+      {
+        "xmlid": "l10n_la_tax_report_column_base",
+        "sequence": 30,
+        "name": {
+          "en_US": "Base",
+          "lo_LA": "ພື້ນຖານຄິດໄລ່"
+        },
+        "expressionLabel": "base",
+        "figureType": null
+      },
+      {
+        "xmlid": "l10n_la_tax_report_column_cell_tax",
+        "sequence": 40,
+        "name": {
+          "en_US": "Line",
+          "lo_LA": "ແຖວ"
+        },
+        "expressionLabel": "cell_tax",
+        "figureType": "string"
+      },
+      {
+        "xmlid": "l10n_la_tax_report_column_tax",
+        "sequence": 50,
+        "name": {
+          "en_US": "VAT",
+          "lo_LA": "ອມພ"
+        },
+        "expressionLabel": "tax",
+        "figureType": null
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "l10n_la_tax_report_section_a",
+        "code": null,
+        "name": {
+          "en_US": "A. Sales and output VAT",
+          "lo_LA": "ກ. ລາຍງານ ລາຍຮັບ ແລະ ອມພ ສິ້ນອອກ"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_01",
+        "code": "LA_01",
+        "name": {
+          "en_US": "Sales exempt from VAT (domestic and abroad)",
+          "lo_LA": "ຍອດຂາຍ ທີ່ຖືກຍົກເວັ້ນ ອມພ (ທັງພາຍໃນ ແລະ ຕ່າງປະເທດ)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_a",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_01_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "01",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_01_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-ຂາຍ ຍົກເວັ້ນ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຂາຍ ຍົກເວັ້ນ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_02",
+        "code": "LA_02",
+        "name": {
+          "en_US": "Sales not subject to VAT",
+          "lo_LA": "ຍອດຂາຍ ທີ່ບໍ່ຖືກເກັບ ອມພ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_a",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_02_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "02",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_02_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-ຂາຍ ບໍ່ຖືກເກັບ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຂາຍ ບໍ່ຖືກເກັບ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_03",
+        "code": "LA_03",
+        "name": {
+          "en_US": "Exports and sales at 0%, and sales abroad",
+          "lo_LA": "ຍອດການສົ່ງອອກ ແລະ ການຂາຍພາຍໃນ ທີ່ຖືກ ອມພ 0% ແລະ ຍອດຂາຍຢູ່ຕ່າງປະເທດ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_a",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_03_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "03",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_03_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-ຂາຍ 0%",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຂາຍ 0%"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_04_06",
+        "code": "LA_04_06",
+        "name": {
+          "en_US": "Domestic sales at 10%",
+          "lo_LA": "ຍອດຂາຍຢູ່ພາຍໃນປະເທດ ທີ່ເກັບ ອມພ ໃນອັດຕາ 10%"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_a",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_04_06_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "04",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_04_06_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-ຂາຍ 10% ພື້ນຖານ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຂາຍ 10% ພື້ນຖານ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_04_06_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "06",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_04_06_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-ຂາຍ 10% ອມພ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຂາຍ 10% ອມພ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_05",
+        "code": "LA_05",
+        "name": {
+          "en_US": "Total sales (01 + 02 + 03 + 04)",
+          "lo_LA": "ລວມຍອດລາຍຮັບ (01+02+03+04)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_a",
+        "sequence": 110,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_05_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "05",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_05_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "LA_01.base + LA_02.base + LA_03.base + LA_04_06.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_01", "LA_02", "LA_03", "LA_04_06"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_section_b",
+        "code": null,
+        "name": {
+          "en_US": "B. Purchases, input VAT and VAT refundable in the month",
+          "lo_LA": "ຂ. ລາຍງານ ລາຍຈ່າຍ, ອມພ ສິ້ນເຂົ້າ ແລະ ຄິດໄລ່ ອມພ ມີສິດຂໍຄືນໃນເດືອນ"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_07",
+        "code": "LA_07",
+        "name": {
+          "en_US": "Imports and purchases exempt, not subject or at 0%",
+          "lo_LA": "ຍອດນຳເຂົ້າ ແລະ ຊື້ ທີ່ຖືກຍົກເວັ້ນ ອມພ, ບໍ່ຖືກເສຍ ອມພ, ຖືກເສຍ ອມພ ໃນອັດຕາ 0%"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_b",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_07_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "07",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_07_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "ຊື້ ບໍ່ມີ ອມພ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຊື້ ບໍ່ມີ ອມພ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_08_10",
+        "code": "LA_08_10",
+        "name": {
+          "en_US": "Imports and purchases at 10%, and related input VAT",
+          "lo_LA": "ຍອດນຳເຂົ້າ ແລະ ຊື້ ທີ່ຖືກເສຍ ອມພ ໃນອັດຕາ 10% ແລະ ອມພ ສິ້ນເຂົ້າທີ່ຕິດພັນ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_b",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_08_10_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "08",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_08_10_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "ຊື້ 10% ພື້ນຖານ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຊື້ 10% ພື້ນຖານ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_08_10_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "10",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_08_10_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "ຊື້ 10% ອມພ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຊື້ 10% ອມພ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_09",
+        "code": "LA_09",
+        "name": {
+          "en_US": "Total purchases (07 + 08)",
+          "lo_LA": "ລວມຍອດລາຍຈ່າຍ (07+08)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_b",
+        "sequence": 150,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_09_cell_base",
+            "label": "cell_base",
+            "engine": "text",
+            "formula": "09",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_09_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "LA_07.base + LA_08_10.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_07", "LA_08_10"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_11",
+        "code": "LA_11",
+        "name": {
+          "en_US": "Input VAT not deductible",
+          "lo_LA": "ອມພ ສິ້ນເຂົ້າ ທີ່ບໍ່ອະນຸຍາດໃຫ້ຫັກ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_b",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_11_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "11",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_11_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "ຊື້ ອມພ ບໍ່ໃຫ້ຫັກ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ຊື້ ອມພ ບໍ່ໃຫ້ຫັກ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_12",
+        "code": "LA_12",
+        "name": {
+          "en_US": "Deductible input VAT (10 - 11)",
+          "lo_LA": "ອມພ ສິ້ນເຂົ້າ ທີ່ອະນຸຍາດໃຫ້ຫັກ (10-11)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_b",
+        "sequence": 170,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_12_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "12",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_12_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_08_10.tax - LA_11.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_08_10", "LA_11"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_13",
+        "code": "LA_13",
+        "name": {
+          "en_US": "Refundable input VAT: (12 - 06) x 03 / (05 - 01)",
+          "lo_LA": "ອມພ ສິ້ນເຂົ້າທີ່ສາມາດຂໍຄືນ (12-06) x ຊັດສ່ວນທີ່ມີສິດຂໍຄືນ (03x100)/(05-01)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_b",
+        "sequence": 180,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_13_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "13",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_13_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_13.excess * LA_03.base / (LA_05.base - LA_01.base)",
+            "subformula": "ignore_zero_division",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_13", "LA_03", "LA_05", "LA_01"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_13_excess",
+            "label": "excess",
+            "engine": "aggregation",
+            "formula": "LA_12.tax - LA_04_06.tax",
+            "subformula": "if_above(LAK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_12", "LA_04_06"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_section_c",
+        "code": null,
+        "name": {
+          "en_US": "C. Adjustments",
+          "lo_LA": "ຄ. ການດັດແກ້ ອມພ"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_14",
+        "code": "LA_14",
+        "name": {
+          "en_US": "Additional deductible VAT (carried forward, paid in advance, other)",
+          "lo_LA": "ອມພ ທີ່ຜູ້ມອບ ອມພ ມີສິດນຳມາຫັກໄດ້ຕື່ມ (ຍອດຍົກມາຫັກຕໍ່, ມອບລ່ວງໜ້າ, ອື່ນໆ)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_c",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_14_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "14",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_14_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_14A.tax + LA_14B.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_14A", "LA_14B"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_14a",
+        "code": "LA_14A",
+        "name": {
+          "en_US": "Carried forward from the previous return (line 18)",
+          "lo_LA": "ຍອດຍົກມາຫັກຕໍ່ ຈາກໃບແຈ້ງກ່ອນ (ແຖວ 18)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_la_tax_report_la_14",
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_14a_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_14A._applied_carryover_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_14A"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_14a_applied_carryover",
+            "label": "_applied_carryover_tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_14b",
+        "code": "LA_14B",
+        "name": {
+          "en_US": "Paid in advance and other",
+          "lo_LA": "ມອບລ່ວງໜ້າ ແລະ ອື່ນໆ"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_la_tax_report_la_14",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_14b_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "ດັດແກ້ ຫັກໄດ້ຕື່ມ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ດັດແກ້ ຫັກໄດ້ຕື່ມ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_15",
+        "code": "LA_15",
+        "name": {
+          "en_US": "Additional refundable VAT (overpaid, other)",
+          "lo_LA": "ອມພ ທີ່ຜູ້ມອບ ອມພ ມີສິດນຳມາຂໍຄືນໄດ້ຕື່ມ (ມອບເກີນກົດໝາຍກຳນົດ, ອື່ນໆ)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_c",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_15_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "15",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_15_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "ດັດແກ້ ຂໍຄືນໄດ້ຕື່ມ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ດັດແກ້ ຂໍຄືນໄດ້ຕື່ມ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_16",
+        "code": "LA_16",
+        "name": {
+          "en_US": "Additional VAT payable (over-collected, other)",
+          "lo_LA": "ອມພ ທີ່ຜູ້ມອບ ອມພ ຕ້ອງໄດ້ນຳມາມອບໃຫ້ລັດຕື່ມ (ເກັບເກີນກົດໝາຍ, ກໍລະນີອື່ນໆ)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_c",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_16_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "16",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_16_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-ດັດແກ້ ມອບຕື່ມ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ດັດແກ້ ມອບຕື່ມ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_section_d",
+        "code": null,
+        "name": {
+          "en_US": "D. VAT refundable, carried forward and payable after adjustments",
+          "lo_LA": "ງ. ການຄິດໄລ່ ອມພ ທີ່ຂໍຄືນ, ຍົກໄປຫັກຕໍ່ ແລະ ອມພ ຕ້ອງມອບ ພາຍຫຼັງການດັດແກ້"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_17_max",
+        "code": "LA_17_MAX",
+        "name": {
+          "en_US": "Refundable input VAT (not deducted within 3 months + 13 + 15 - 16)",
+          "lo_LA": "ອມພ ສິ້ນເຂົ້າທີ່ສາມາດຂໍຄືນ (3 ເດືອນຫັກບໍ່ໝົດ + 13 + 15 - 16)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_d",
+        "sequence": 260,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_17_max_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_17_MAX.credit_3m + LA_13.tax + LA_15.tax - LA_16.tax",
+            "subformula": "if_above(LAK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_17_MAX", "LA_13", "LA_15", "LA_16"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_17_max_credit_3m",
+            "label": "credit_3m",
+            "engine": "tax_tags",
+            "formula": "ອມພ ຫັກບໍ່ໝົດ 3 ເດືອນ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ອມພ ຫັກບໍ່ໝົດ 3 ເດືອນ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_17",
+        "code": "LA_17",
+        "name": {
+          "en_US": "Refund actually requested",
+          "lo_LA": "ອມພ ທີ່ຂໍຄືນຕົວຈິງ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_d",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_17_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "17",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_17_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "ອມພ ຂໍຄືນ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ອມພ ຂໍຄືນ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_18",
+        "code": "LA_18",
+        "name": {
+          "en_US": "Total carried forward (12 + 14 + 15 - 06 - 16 - 17), not below 0",
+          "lo_LA": "ອມພ ທີ່ຍົກໄປຫັກຕໍ່ທັງໝົດ (12+14+15-06-16-17)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_d",
+        "sequence": 280,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_18_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "18",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_18_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_12.tax + LA_14.tax + LA_15.tax - LA_04_06.tax - LA_16.tax - LA_17.tax",
+            "subformula": "if_above(LAK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_12", "LA_14", "LA_15", "LA_04_06", "LA_16", "LA_17"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_18_carryover_tax",
+            "label": "_carryover_tax",
+            "engine": "aggregation",
+            "formula": "LA_18.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": "LA_14A._applied_carryover_tax",
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_18"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_19",
+        "code": "LA_19",
+        "name": {
+          "en_US": "VAT actually payable (06 + 16 - 12 - 14 - 15), not below 0",
+          "lo_LA": "ອມພ ທີ່ຕ້ອງມອບຕົວຈິງ (06+16-12-14-15)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_d",
+        "sequence": 290,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_19_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "19",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_19_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_04_06.tax + LA_16.tax - LA_12.tax - LA_14.tax - LA_15.tax",
+            "subformula": "if_above(LAK(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_04_06", "LA_16", "LA_12", "LA_14", "LA_15"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_20",
+        "code": "LA_20",
+        "name": {
+          "en_US": "Penalty for late filing (LAK 500,000 per return)",
+          "lo_LA": "ປັບໃໝ 500,000 ກີບ ຕໍ່ຄັ້ງ ສຳລັບການແຈ້ງເສຍອາກອນຊັກຊ້າ ບໍ່ຖືກຕາມກຳນົດເວລາທີ່ໄດ້ກຳນົດໄວ້ໃນກົດໝາຍ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_d",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_20_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "20",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_20_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "ປັບໃໝ ແຈ້ງຊັກຊ້າ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["ປັບໃໝ ແຈ້ງຊັກຊ້າ"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_la_tax_report_la_21",
+        "code": "LA_21",
+        "name": {
+          "en_US": "Total amount to pay (19 + 20)",
+          "lo_LA": "ຈຳນວນເງິນທັງໝົດທີ່ຕ້ອງມອບ (19+20)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_la_tax_report_section_d",
+        "sequence": 310,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_la_tax_report_la_21_cell_tax",
+            "label": "cell_tax",
+            "engine": "text",
+            "formula": "21",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_la_tax_report_la_21_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "LA_19.tax + LA_20.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["LA_19", "LA_20"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

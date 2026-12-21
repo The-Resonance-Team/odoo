@@ -289,3 +289,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Guyana localization](l10n-gf.md) | The l10n_gf manifest descriptor and the gf chart template override from l10n_fr_account (six code digits, fr_comp parent, tax-tag template rewrite); the French chart data, identifier helpers and i18n stay out of scope |
 | [Hong Kong localization](l10n-hk.md) | FPS QR payload and proxy validation, chart template defaults, the HK chart of accounts, tags and depreciation models |
 | [Iraq localization](l10n-iq.md) | Chart-template defaults (code_digits 6 and the res.company account mapping), the IQ account/tax/tax-group template bundle, account-code normalization and parents-first account closure |
+| [Jordan localization](l10n-jo.md) | Chart/tax/fiscal-position bundle, chart-template defaults and the GST Return report structure |
+| [Kazakhstan localization](l10n-kz.md) | Chart/tax bundle (280 accounts, 4 groups, 3 fiscal positions, 24 taxes, 15 tags), chart template defaults and code padding, Form 300.00 report structure and formula reference readers |
+| [Laos localization](l10n-la.md) | Chart-template defaults and account parent prefixes, the chart/tax/group/fiscal-position/depreciation bundle and the Form 01/ອມພ VAT return structure |
+| [Monaco localization](l10n-mc.md) | Monaco manifest metadata, six-digit account codes on the French company chart parent, French tax-tag reuse, and the out-of-scope parent chart |

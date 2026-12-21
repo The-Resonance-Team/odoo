@@ -4,13 +4,20 @@ import type { PrismaService } from '@odoo/pkg-db';
 import { loadAction } from './web.bootstrap';
 import { hasGroup } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
-import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
+import { toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
 import { formattedReadGroup, formattedReadGroupingSets } from './web.formatted.group';
 import { readProgressBar } from './web.progress';
 import { isRecord } from './web.read.group';
 import { webReadGroup } from './web.read.group.open';
-import { domainOf, matchingRecords, webRead, webSearchRead } from './web.orm.reads';
+import {
+  domainOf,
+  matchingRecords,
+  nameSearch,
+  webNameSearch,
+  webRead,
+  webSearchRead,
+} from './web.orm.reads';
 import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
@@ -82,7 +89,7 @@ async function searchRead(
 ): Promise<OrmRecord[]> {
   const fieldsValue = args[1] ?? kwargs.fields;
   validateFields(fieldsValue, descriptor.fields, descriptor.model);
-  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs));
+  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs), kwargs.context);
   const ordered = orderRecords(records, args[4] ?? kwargs.order ?? descriptor.order);
   const page = paginate(ordered, args[3] ?? kwargs.limit, args[2] ?? kwargs.offset);
   return page.map((record) =>
@@ -96,7 +103,7 @@ async function searchRecords(
   args: readonly unknown[],
   kwargs: Readonly<Record<string, unknown>>,
 ): Promise<number[]> {
-  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs));
+  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs), kwargs.context);
   const ordered = orderRecords(records, args[3] ?? kwargs.order ?? descriptor.order);
   const page = paginate(ordered, args[2] ?? kwargs.limit, args[1] ?? kwargs.offset);
   return page.map((record) => Number(record.id));
@@ -108,71 +115,9 @@ async function searchCount(
   args: readonly unknown[],
   kwargs: Readonly<Record<string, unknown>>,
 ): Promise<number> {
-  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs));
+  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs), kwargs.context);
   const limit = args[1] ?? kwargs.limit;
   return typeof limit === 'number' && limit > 0 ? Math.min(records.length, limit) : records.length;
-}
-
-async function nameSearch(
-  prisma: PrismaService,
-  descriptor: ModelDescriptor,
-  args: readonly unknown[],
-  kwargs: Readonly<Record<string, unknown>>,
-): Promise<(number | string)[][]> {
-  const nameValue = args[0] ?? kwargs.name;
-  const name = typeof nameValue === 'string' ? nameValue : '';
-  const operatorValue = args[2] ?? kwargs.operator;
-  const operator = typeof operatorValue === 'string' ? operatorValue : 'ilike';
-  const limitValue = args[3] ?? kwargs.limit;
-  const limit = typeof limitValue === 'number' ? limitValue : 100;
-  const records = await matchingRecords(prisma, descriptor, args[1] ?? kwargs.domain);
-  const matched =
-    name === ''
-      ? records
-      : records.filter((record) =>
-          matchesDomain({ name: record.name }, [['name', operator, name]]),
-        );
-  const page =
-    limit > 0
-      ? orderRecords(matched, 'name, id').slice(0, limit)
-      : orderRecords(matched, 'name, id');
-  return page.map((record) => [
-    Number(record.id),
-    typeof record.name === 'string' ? record.name : String(record.name ?? ''),
-  ]);
-}
-
-/**
- * web_name_search(name, domain, operator, limit, specification): name_search
- * plus a structured read of the matched records.
- * Odoo 20: addons/web/models/models.py, web_name_search (lines 60-124).
- */
-async function webNameSearch(
-  prisma: PrismaService,
-  descriptor: ModelDescriptor,
-  args: readonly unknown[],
-  kwargs: Readonly<Record<string, unknown>>,
-): Promise<OrmRecord[]> {
-  const specificationValue = args[4] ?? kwargs.specification;
-  const pairs = await nameSearch(prisma, descriptor, args, kwargs);
-  const values = await webRead(
-    prisma,
-    descriptor,
-    pairs.map(([id]) => id),
-    specificationValue,
-  );
-  if (
-    typeof specificationValue === 'object' &&
-    specificationValue !== null &&
-    !Array.isArray(specificationValue) &&
-    'display_name' in specificationValue
-  ) {
-    // Odoo adds the formatted display name next to the requested fields.
-    values.forEach((value, index) => {
-      value.__formatted_display_name = value.display_name ?? pairs[index]?.[1] ?? '';
-    });
-  }
-  return values;
 }
 
 /**

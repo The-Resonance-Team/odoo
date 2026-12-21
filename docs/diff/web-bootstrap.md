@@ -70,6 +70,10 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - `res.users.action_get` loads `base.action_res_users_my` by xmlid through the action
   loader; `get_formview_id` is the default `False` and `get_record_default_action`
   returns the current-record form action (`res_users.py:833`, `ir_ui_view.py:3296`).
+- `web_name_search(name, domain, operator, limit, specification)` runs `name_search`
+  and reads the matched records per specification, adding `__formatted_display_name`
+  when `display_name` is requested (`addons/web/models/models.py:60-124`). The domain
+  from the client's kwargs is honoured by `name_search` too (`kwargs.domain`).
 
 ## Intentional differences (rewrite)
 - Translation terms: the catalog is empty (English source terms are the only ones the

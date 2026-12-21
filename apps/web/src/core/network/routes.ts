@@ -47,6 +47,7 @@ export const ROUTED_METHODS: readonly string[] = [
   'formatted_read_group',
   'formatted_read_grouping_sets',
   'read_progress_bar',
+  'web_name_search',
 ];
 
 /** A call the API dispatcher answers: one call_kw body with the parsed call. */

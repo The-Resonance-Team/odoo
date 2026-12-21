@@ -1,11 +1,14 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
 
+import { loadAction } from './web.bootstrap';
 import { hasGroup } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
 import { formattedReadGroup, formattedReadGroupingSets } from './web.formatted.group';
+import { readProgressBar } from './web.progress';
+import { isRecord } from './web.read.group';
 import { webReadGroup } from './web.read.group.open';
 import { domainOf, matchingRecords, webRead, webSearchRead } from './web.orm.reads';
 import { exposedModelNames, modelDescriptor } from './web.models';
@@ -30,6 +33,10 @@ const READ_METHODS: readonly string[] = [
   'web_read_group',
   'formatted_read_group',
   'formatted_read_grouping_sets',
+  'read_progress_bar',
+  'action_get',
+  'get_formview_id',
+  'get_record_default_action',
 ];
 
 /** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
@@ -199,6 +206,29 @@ export async function callModel(
     if (method === 'formatted_read_grouping_sets') {
       // orm_plugin.formattedReadGroupingSets: the pivot view.
       return await formattedReadGroupingSets(prisma, descriptor, args, kwargs);
+    }
+    if (method === 'read_progress_bar') {
+      // The kanban progress bar counts per column and state.
+      return await readProgressBar(prisma, descriptor, args, kwargs);
+    }
+    if (model === 'res.users' && method === 'action_get') {
+      // res_users.py action_get: the user menu's preferences action.
+      return await loadAction(prisma, 'base.action_res_users_my');
+    }
+    if (method === 'get_formview_id') {
+      // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
+      return false;
+    }
+    if (method === 'get_record_default_action') {
+      const ids = toIdList(args[0]);
+      return {
+        type: 'ir.actions.act_window',
+        res_model: model,
+        views: [[false, 'form']],
+        target: 'current',
+        res_id: ids.length > 0 ? Number(ids[0]) : false,
+        context: isRecord(kwargs.context) ? kwargs.context : {},
+      };
     }
     switch (method) {
       case 'fields_get':

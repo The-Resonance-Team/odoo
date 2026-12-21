@@ -108,12 +108,16 @@ export default defineConfig({
       '/session': 'http://127.0.0.1:3000',
       // The boot RPC endpoints. A blanket '/web' proxy would shadow the client
       // sources the dev server serves under /web, so only these are forwarded.
-      '/web/webclient': 'http://127.0.0.1:3000',
+      '/web/webclient/load_menus': 'http://127.0.0.1:3000',
+      '/web/webclient/version_info': 'http://127.0.0.1:3000',
+      '/web/webclient/translations': 'http://127.0.0.1:3000',
       '/web/action/load': 'http://127.0.0.1:3000',
       '/web/dataset/call_kw': 'http://127.0.0.1:3000',
       // <img> sources are loaded by the browser, not by the route registry.
       '/web/image': 'http://127.0.0.1:3000',
-      '/web/session': 'http://127.0.0.1:3000',
+      '/web/session/authenticate': 'http://127.0.0.1:3000',
+      '/web/session/logout': 'http://127.0.0.1:3000',
+      '/web/session/get_session_info': 'http://127.0.0.1:3000',
     },
   },
 });

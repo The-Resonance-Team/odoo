@@ -30,6 +30,20 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   an empty page is length 0; a full page counts the domain (capped by `count_limit`);
   a partial page reports `offset + len` (`addons/web/models/models.py:130` and
   `_format_web_search_read_results`).
+- `web_read_group(domain, groupby, aggregates, limit, offset, order, ...)` groups the
+  matching records in memory and formats each group like `_web_read_group_format`:
+  the groupby value (many2one as `[id, display_name]`, date granularities as
+  `[bucket_start, label]`), the aggregate values (`__count` always added), and
+  `__extra_domain` (the group condition; date ranges as `>=`/`<`). Group order follows
+  `_get_read_group_order` (order terms for groupby or aggregate specs, then the remaining
+  groupby fields ascending, NULLS LAST ascending as Postgres), and `length` follows
+  `_formatted_read_group_with_length`. Opened groups are unfolded like `_open_groups`:
+  `__records` is a `web_read` of the group records ordered by the remaining order terms,
+  `__groups` recurses into the next groupby level, `opening_info` `folded`/`offset`/`limit`/
+  `progressbar_domain`/`groups` are honoured, an offset past `__count` resets to 0 with
+  `__offset`, and `auto_unfold` opens the first groups (max 10, or
+  `max_number_opened_groups`). `groupby_read_specification` adds `__values` from the
+  related allow-listed model (`addons/web/models/models.py:614, 851, 1397`).
 
 ## Intentional differences (rewrite)
 - Translation terms: the catalog is empty (English source terms are the only ones the
@@ -52,6 +66,12 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   options are ignored.
 - `web_search_read` evaluates domains in memory over the model's loaded records, like
   the other search methods; it is not a database query.
+- `web_read_group` has no `__fold` (no allow-listed model exposes a comodel fold name),
+  no group_expand (empty kanban columns) and no fill_temporal; a date groupby buckets in
+  UTC (Odoo buckets in the user timezone) and its label is assembled in English only;
+  dotted groupby paths and aggregates on relational columns beyond `array_agg` ids are
+  not served. `__values` is served only when the grouped relation is an allow-listed
+  model.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.

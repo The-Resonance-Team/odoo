@@ -1,0 +1,346 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "GST Report"
+  },
+  "rootReportRef": "account.generic_tax_report",
+  "countryRef": "base.nz",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "name": {
+        "en_US": "Balance"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary",
+      "sequence": 20
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_sale_and_income",
+      "code": null,
+      "name": {
+        "en_US": "Sales and Income"
+      },
+      "parentXmlid": null,
+      "hierarchyLevel": 0,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "NZBOX5.balance + NZBOX9.balance",
+      "aggregationLineCodes": ["NZBOX5", "NZBOX9"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_box5",
+      "code": "NZBOX5",
+      "name": {
+        "en_US": "[BOX 5] Total sales and income for the period(including GST and zero-rated Supplies)"
+      },
+      "parentXmlid": "tax_report_sale_and_income",
+      "hierarchyLevel": 3,
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BOX 5",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BOX 5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box6",
+      "code": "NZBOX6",
+      "name": {
+        "en_US": "[BOX 6] Zero-rated supplies in Box 5"
+      },
+      "parentXmlid": "tax_report_sale_and_income",
+      "hierarchyLevel": 3,
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box6_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BOX 6",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BOX 6"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box7",
+      "code": "NZBOX7",
+      "name": {
+        "en_US": "[BOX 7] The amount in Box 6 is subracted from Box 5"
+      },
+      "parentXmlid": "tax_report_sale_and_income",
+      "hierarchyLevel": 3,
+      "sequence": 60,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "NZBOX5.balance - NZBOX6.balance",
+      "aggregationLineCodes": ["NZBOX5", "NZBOX6"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_box8",
+      "code": "NZBOX8",
+      "name": {
+        "en_US": "[BOX 8] Multiply the amount in Box 7 by 3 and then divide by 23"
+      },
+      "parentXmlid": "tax_report_sale_and_income",
+      "hierarchyLevel": 3,
+      "sequence": 70,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "(NZBOX7.balance * 3)/23",
+      "aggregationLineCodes": ["NZBOX7"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_box9",
+      "code": "NZBOX9",
+      "name": {
+        "en_US": "[BOX 9] Enter any adjustments from your calculation sheet"
+      },
+      "parentXmlid": "tax_report_sale_and_income",
+      "hierarchyLevel": 3,
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box9_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BOX 9",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BOX 9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box10",
+      "code": "NZBOX10",
+      "name": {
+        "en_US": "[BOX 10] Total GST collected on sales and income"
+      },
+      "parentXmlid": "tax_report_sale_and_income",
+      "hierarchyLevel": 3,
+      "sequence": 90,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "NZBOX8.balance + NZBOX9.balance",
+      "aggregationLineCodes": ["NZBOX8", "NZBOX9"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_purchases_and_expenses",
+      "code": null,
+      "name": {
+        "en_US": "Purchases and Expenses"
+      },
+      "parentXmlid": null,
+      "hierarchyLevel": 0,
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "NZBOX11.balance + NZBOX13.balance",
+      "aggregationLineCodes": ["NZBOX11", "NZBOX13"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_box11",
+      "code": "NZBOX11",
+      "name": {
+        "en_US": "[BOX 11] Total purchases and expenses(including GST) for which tax invoicing requirements have been met"
+      },
+      "parentXmlid": "tax_report_purchases_and_expenses",
+      "hierarchyLevel": 3,
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BOX 11",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BOX 11"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box12",
+      "code": "NZBOX12",
+      "name": {
+        "en_US": "[BOX 12] Multiply BOX11 by 3 and then divide by 23"
+      },
+      "parentXmlid": "tax_report_purchases_and_expenses",
+      "hierarchyLevel": 3,
+      "sequence": 120,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "(NZBOX11.balance * 3)/23",
+      "aggregationLineCodes": ["NZBOX11"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_box13",
+      "code": "NZBOX13",
+      "name": {
+        "en_US": "[BOX 13] Credit adjustments from your calculation sheet"
+      },
+      "parentXmlid": "tax_report_purchases_and_expenses",
+      "hierarchyLevel": 3,
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box13_aggregation",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "NZBOX13_tags.balance + NZBOX13_manual.balance",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["NZBOX13_tags", "NZBOX13_manual"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box13_tags",
+      "code": "NZBOX13_tags",
+      "name": {
+        "en_US": "[BOX 13] Amount computed from tax tags"
+      },
+      "parentXmlid": "tax_report_box13",
+      "hierarchyLevel": 5,
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box13_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BOX 13",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BOX 13"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box13_manual",
+      "code": "NZBOX13_manual",
+      "name": {
+        "en_US": "[BOX 13] Manual adjustments"
+      },
+      "parentXmlid": "tax_report_box13",
+      "hierarchyLevel": 5,
+      "sequence": 150,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "aggregationLineCodes": [],
+      "expressions": [
+        {
+          "xmlid": "tax_report_box13_formula",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_box14",
+      "code": "NZBOX14",
+      "name": {
+        "en_US": "[BOX 14] Total GST credit for purchases and expenses"
+      },
+      "parentXmlid": "tax_report_purchases_and_expenses",
+      "hierarchyLevel": 3,
+      "sequence": 160,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "NZBOX12.balance + NZBOX13.balance",
+      "aggregationLineCodes": ["NZBOX12", "NZBOX13"],
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_box15",
+      "code": null,
+      "name": {
+        "en_US": "[BOX 15] Difference between BOX10 and BOX14"
+      },
+      "parentXmlid": null,
+      "hierarchyLevel": 0,
+      "sequence": 170,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "NZBOX10.balance - NZBOX14.balance",
+      "aggregationLineCodes": ["NZBOX10", "NZBOX14"],
+      "expressions": []
+    }
+  ]
+}

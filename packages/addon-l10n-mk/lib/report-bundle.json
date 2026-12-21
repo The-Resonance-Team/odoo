@@ -1,0 +1,733 @@
+{
+  "xmlid": "l10n_mk_vat_04",
+  "name": {
+    "en_US": "Tax Return - VAT-04",
+    "ru": "ДАНОЧНА ПРИЈАВА - ДДВ-04"
+  },
+  "countryRef": "base.mk",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "l10n_mk_column_base",
+      "sequence": 20,
+      "name": {
+        "en_US": "Tax base excluding VAT",
+        "mk": "Даночна основа без ДДВ"
+      },
+      "expressionLabel": "base"
+    },
+    {
+      "xmlid": "l10n_mk_column_tax",
+      "sequence": 30,
+      "name": {
+        "en_US": "VAT",
+        "mk": "ДДВ"
+      },
+      "expressionLabel": "tax"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_mk_vat_1",
+      "code": "",
+      "name": {
+        "en_US": "Trade of goods and services",
+        "mk": "ПРОМЕТ НА ДОБРА И УСЛУГИ"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_vat_1_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "l10n_mk_01_02.tax + l10n_mk_03_04.tax + l10n_mk_05_06.tax + l10n_mk_12_13.tax + l10n_mk_14_15.tax + l10n_mk_16_17.tax + l10n_mk_18_19.tax",
+          "subformula": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "l10n_mk_01_02",
+              "l10n_mk_03_04",
+              "l10n_mk_05_06",
+              "l10n_mk_12_13",
+              "l10n_mk_14_15",
+              "l10n_mk_16_17",
+              "l10n_mk_18_19"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_1",
+      "code": "l10n_mk_01_02",
+      "name": {
+        "en_US": "Taxable turnover at general tax rate",
+        "mk": "Оданочив промет по општа даночна стапка"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_1_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "01",
+          "subformula": null,
+          "references": {
+            "tags": ["01"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_1_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "02",
+          "subformula": null,
+          "references": {
+            "tags": ["02"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_2",
+      "code": "l10n_mk_03_04",
+      "name": {
+        "en_US": "Taxable turnover at a preferential tax rate of 10%",
+        "mk": "Оданочив промет по повластена даночна стапка од 10%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_2_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "03",
+          "subformula": null,
+          "references": {
+            "tags": ["03"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_2_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "04",
+          "subformula": null,
+          "references": {
+            "tags": ["04"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_3",
+      "code": "l10n_mk_05_06",
+      "name": {
+        "en_US": "Taxable turnover at a preferential rate of 5%",
+        "mk": "Оданочив промет по повластена стапка од 5%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_3_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "05",
+          "subformula": null,
+          "references": {
+            "tags": ["05"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_3_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "06",
+          "subformula": null,
+          "references": {
+            "tags": ["06"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_4",
+      "code": "l10n_mk_07",
+      "name": {
+        "en_US": "Export",
+        "mk": "Извоз"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_4_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "07",
+          "subformula": null,
+          "references": {
+            "tags": ["07"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_5",
+      "code": "l10n_mk_08",
+      "name": {
+        "en_US": "Tax-exempt turnover with the right to deduct previous tax",
+        "mk": "Промет ослободен од данок со право на одбивка на претходен данок"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_5_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "08",
+          "subformula": null,
+          "references": {
+            "tags": ["08"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_6",
+      "code": "l10n_mk_09",
+      "name": {
+        "en_US": "Tax-exempt turnover without the right to deduct previous tax",
+        "mk": "Промет ослободен од данок без право на одбивка на претходен данок"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_6_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "09",
+          "subformula": null,
+          "references": {
+            "tags": ["09"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_7",
+      "code": "l10n_mk_10",
+      "name": {
+        "en_US": "Turnover not subject to taxation in the country",
+        "mk": "Промет кој не е предмет на оданочување во земјата"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_7_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "10",
+          "subformula": null,
+          "references": {
+            "tags": ["10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_8",
+      "code": "l10n_mk_11",
+      "name": {
+        "en_US": "Turnover in the country for which the recipient calculates tax (Art. 32-a)",
+        "mk": "Промет во земјата за кој данокот го пресметува примателот (член 32-а)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_8_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "11",
+          "subformula": null,
+          "references": {
+            "tags": ["11"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_9",
+      "code": "l10n_mk_12_13",
+      "name": {
+        "en_US": "Received turnover from foreign taxpayers - General rate (Art. 32 items 4 and 5)",
+        "mk": "Примен промет од странски даночни обврзници - Општа стапка (член 32 точка 4 и 5)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_9_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "12",
+          "subformula": null,
+          "references": {
+            "tags": ["12"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_9_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "13",
+          "subformula": null,
+          "references": {
+            "tags": ["13"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_10",
+      "code": "l10n_mk_14_15",
+      "name": {
+        "en_US": "Received turnover from foreign taxpayers - Preferential rate (Art. 32 items 4 and 5)",
+        "mk": "Примен промет од странски даночни обврзници - Повластена стапка (член 32 точка 4 и 5)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_10_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "14",
+          "subformula": null,
+          "references": {
+            "tags": ["14"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_10_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "15",
+          "subformula": null,
+          "references": {
+            "tags": ["15"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_11",
+      "code": "l10n_mk_16_17",
+      "name": {
+        "en_US": "Received domestic turnover - General rate (Art. 32-a)",
+        "mk": "Примен промет во земјата - Општа стапка (член 32-а)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_11_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "16",
+          "subformula": null,
+          "references": {
+            "tags": ["16"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_11_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "17",
+          "subformula": null,
+          "references": {
+            "tags": ["17"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_1_12",
+      "code": "l10n_mk_18_19",
+      "name": {
+        "en_US": "Received domestic turnover - Preferential rate (Art. 32-a)",
+        "mk": "Примен промет во земјата - Повластена стапка (член 32-а)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_1",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_1_12_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "18",
+          "subformula": null,
+          "references": {
+            "tags": ["18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_1_12_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "19",
+          "subformula": null,
+          "references": {
+            "tags": ["19"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_vat_2",
+      "code": "",
+      "name": {
+        "en_US": "Input deliveries with the right of deductibility",
+        "mk": "ВЛЕЗНИ ИСПОЛНУВАЊА СО ПРАВО НА ОДБИВКА"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_1",
+      "code": "l10n_mk_21_22",
+      "name": {
+        "en_US": "Inbound traffic",
+        "mk": "Влезен промет"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_1_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "21",
+          "subformula": null,
+          "references": {
+            "tags": ["21"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_2_1_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "22",
+          "subformula": null,
+          "references": {
+            "tags": ["22"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_2",
+      "code": "l10n_mk_23_24",
+      "name": {
+        "en_US": "Inbound turnover - recipient calculates tax (Art. 32)",
+        "mk": "Влезен промет за кој данокот го пресметува примателот (член 32)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_2_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "23",
+          "subformula": null,
+          "references": {
+            "tags": ["23"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_2_2_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "24",
+          "subformula": null,
+          "references": {
+            "tags": ["24"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_3",
+      "code": "l10n_mk_25_26",
+      "name": {
+        "en_US": "Inbound turnover in the country - recipient calculates tax (Art. 32-a)",
+        "mk": "Влезен промет во земјата за кој данокот го пресметува примателот (член 32-а)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_3_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "25",
+          "subformula": null,
+          "references": {
+            "tags": ["25"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_2_3_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "26",
+          "subformula": null,
+          "references": {
+            "tags": ["26"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_4",
+      "code": "l10n_mk_27_28",
+      "name": {
+        "en_US": "Import",
+        "mk": "Увоз"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_4_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "27",
+          "subformula": null,
+          "references": {
+            "tags": ["27"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_mk_tr_2_4_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "28",
+          "subformula": null,
+          "references": {
+            "tags": ["28"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_5",
+      "code": "l10n_mk_29",
+      "name": {
+        "en_US": "Previous taxes to deduct (22+24+26+28)",
+        "mk": "Претходни даноци за одбивање (22+24+26+28)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 220,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_5_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "l10n_mk_21_22.tax + l10n_mk_23_24.tax + l10n_mk_25_26.tax + l10n_mk_27_28.tax",
+          "subformula": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_6",
+      "code": "l10n_mk_30",
+      "name": {
+        "en_US": "Other taxes, previous taxes and deduction amounts",
+        "mk": "Останати даноци, претходни даноци и износи за одбивање"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 230,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_6_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=2",
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_7",
+      "code": "l10n_mk_31",
+      "name": {
+        "en_US": "Total amount of VAT due or receivable (Result of 20-29 and 30)",
+        "mk": "Даночен долг / побарување (резултат од 20-29 и 30)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 240,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_7_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "l10n_mk_20.tax - l10n_mk_29.tax + l10n_mk_30.tax",
+          "subformula": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mk_tr_2_8",
+      "code": "l10n_mk_32",
+      "name": {
+        "en_US": "Waiver of claim (for other taxpayers)",
+        "mk": "Отстапување на побарување"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_mk_vat_2",
+      "sequence": 250,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_mk_tr_2_8_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": "editable;rounding=2",
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

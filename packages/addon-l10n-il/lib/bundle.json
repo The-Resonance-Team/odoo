@@ -1,0 +1,2178 @@
+{
+  "provenance": {
+    "module": "l10n_il",
+    "template": "il",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-il.csv",
+      "data/template/account.tax.group-il.csv",
+      "data/template/account.fiscal.position-il.csv",
+      "data/template/account.tax-il.csv",
+      "data/account_account_tag.xml"
+    ]
+  },
+  "counts": {
+    "accounts": 96,
+    "accountGroups": 10,
+    "accountTags": 5,
+    "taxGroups": 4,
+    "fiscalPositions": 6,
+    "taxes": 13,
+    "percentTaxes": 12,
+    "divisionTaxes": 1,
+    "repartitionLines": 58,
+    "taxTagNames": 10,
+    "fiscalPositionLinks": 15,
+    "originalTaxLinks": 7
+  },
+  "accountTags": [
+    {
+      "xmlid": "account_tag_retention_tax_vendor_account",
+      "name": {
+        "en_US": "Withholding Vendor Tax Account",
+        "he_IL": "ניכוי מס במקור- ספקים"
+      }
+    },
+    {
+      "xmlid": "account_tag_dividend_account",
+      "name": {
+        "en_US": "Dividend Account",
+        "he_IL": "דיבידנדים"
+      }
+    },
+    {
+      "xmlid": "account_tag_retention_tax_dividend_account",
+      "name": {
+        "en_US": "Withholding Dividend Tax Account",
+        "he_IL": "ניכוי מס במקור- דיבידנד"
+      }
+    },
+    {
+      "xmlid": "account_tag_retention_tax_employees_account",
+      "name": {
+        "en_US": "Withholding Employees Tax Account",
+        "he_IL": "ניכוי במקור - עובדים"
+      }
+    },
+    {
+      "xmlid": "account_tag_retention_tax_customers_account",
+      "name": {
+        "en_US": "Withholding Customers Tax Account",
+        "he_IL": "ניכוי במקור - לקוחות"
+      }
+    }
+  ],
+  "accounts": [
+    {
+      "xmlid": "il_group_100100",
+      "name": {
+        "en_US": "Fixed Assets",
+        "he_IL": "רכוש קבוע"
+      },
+      "code": "100100-100499",
+      "accountType": "asset_non_current",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_101110",
+      "name": {
+        "en_US": "Current Assets",
+        "he_IL": "רכוש שוטף"
+      },
+      "code": "101110-101400",
+      "accountType": "asset_current",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_101401",
+      "name": {
+        "en_US": "Bank And Cash",
+        "he_IL": "בנק ומזומנים"
+      },
+      "code": "101401-101799",
+      "accountType": "asset_cash",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_111000",
+      "name": {
+        "en_US": "Current Liabilities",
+        "he_IL": "התחייבויות שוטפות"
+      },
+      "code": "111000-111999",
+      "accountType": "liability_current",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_112000",
+      "name": {
+        "en_US": "Non-current Liabilities",
+        "he_IL": "התחייבויות לא שוטפות"
+      },
+      "code": "112000-112210",
+      "accountType": "liability_non_current",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_200000",
+      "name": {
+        "en_US": "Sales Income",
+        "he_IL": "הכנסות ממכירות"
+      },
+      "code": "200000-200199",
+      "accountType": "income",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_200200",
+      "name": {
+        "en_US": "Other Income",
+        "he_IL": "הכנסות אחרות"
+      },
+      "code": "200200-200300",
+      "accountType": "income_other",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_201000",
+      "name": {
+        "en_US": "Cost of Goods",
+        "he_IL": "עלות המכר"
+      },
+      "code": "201000-201299",
+      "accountType": "expense_direct_cost",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_202000",
+      "name": {
+        "en_US": "Expenses",
+        "he_IL": "הוצאות"
+      },
+      "code": "202000-220900",
+      "accountType": "expense",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_group_300000",
+      "name": {
+        "en_US": "Capital And Shares",
+        "he_IL": "הון ומניות"
+      },
+      "code": "300000-399999",
+      "accountType": "equity",
+      "reconcile": null,
+      "active": false,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100100",
+      "name": {
+        "en_US": "Land and buildings",
+        "he_IL": "קרקע ומבנים"
+      },
+      "code": "100100",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100110",
+      "name": {
+        "en_US": "Land and buildings depreciation",
+        "he_IL": "הוצאות פחת קרקע ומבנים"
+      },
+      "code": "100110",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100200",
+      "name": {
+        "en_US": "Machinery and equipment",
+        "he_IL": "מכונות"
+      },
+      "code": "100200",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100210",
+      "name": {
+        "en_US": "Machinery and equipment depreciation",
+        "he_IL": "הוצאות פחת מכונות"
+      },
+      "code": "100210",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100300",
+      "name": {
+        "en_US": "Vehicles",
+        "he_IL": "כלי רכב"
+      },
+      "code": "100300",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100310",
+      "name": {
+        "en_US": "Vehicles depreciation",
+        "he_IL": "הוצאות פחת מכוניות"
+      },
+      "code": "100310",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100400",
+      "name": {
+        "en_US": "Other property",
+        "he_IL": "נכסים אחרים"
+      },
+      "code": "100400",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100410",
+      "name": {
+        "en_US": "Other property depreciation",
+        "he_IL": "הוצאות פחת נכסים אחרים"
+      },
+      "code": "100410",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_100420",
+      "name": {
+        "en_US": "Intangible Assets",
+        "he_IL": "נכסים בלתי מוחשיים"
+      },
+      "code": "100420",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_100100",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101110",
+      "name": {
+        "en_US": "Stock Valuation"
+      },
+      "code": "101110",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101120",
+      "name": {
+        "en_US": "Stock Interim Account (Received)",
+        "he_IL": "חשבון זמני - מלאי שהתקבל"
+      },
+      "code": "101120",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101130",
+      "name": {
+        "en_US": "Stock Interim Account (Delivered)",
+        "he_IL": "חשבון זמני - מלאי שנשלח"
+      },
+      "code": "101130",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101140",
+      "name": {
+        "en_US": "Inventory - Raw materials",
+        "he_IL": "מלאי- חומרי גלם"
+      },
+      "code": "101140",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101150",
+      "name": {
+        "en_US": "Inventory - Work in progress",
+        "he_IL": "מלאי- עבודה בתהליך"
+      },
+      "code": "101150",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101160",
+      "name": {
+        "en_US": "Inventory - Finished goods",
+        "he_IL": "מלאי- מוצרים מוגמרים"
+      },
+      "code": "101160",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101200",
+      "name": {
+        "en_US": "Account Receivable",
+        "he_IL": "חשבון לקוחות"
+      },
+      "code": "101200",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101201",
+      "name": {
+        "en_US": "Account Receivable(POS)",
+        "he_IL": "חשבון לקוחות (קופה)"
+      },
+      "code": "101201",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101250",
+      "name": {
+        "en_US": "Allowance for credit losses",
+        "he_IL": "הפרשה לחובות מסופקים"
+      },
+      "code": "101250",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101310",
+      "name": {
+        "en_US": "VAT - Inputs",
+        "he_IL": "מע\"מ תשומות"
+      },
+      "code": "101310",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101320",
+      "name": {
+        "en_US": "VAT - Fixed Assets",
+        "he_IL": "מע\"מ תשומות (רכוש קבוע)"
+      },
+      "code": "101320",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101330",
+      "name": {
+        "en_US": "VAT - Import Transactions",
+        "he_IL": "מע\"מ - ייבוא"
+      },
+      "code": "101330",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101340",
+      "name": {
+        "en_US": "VAT - PA Import Transactions",
+        "he_IL": "מע\"מ - ייבוא מפלסטין"
+      },
+      "code": "101340",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101350",
+      "name": {
+        "en_US": "Prepayments",
+        "he_IL": "הוצאות מראש"
+      },
+      "code": "101350",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101110",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101410",
+      "name": {
+        "en_US": "Bank Deposit",
+        "he_IL": "פקדונות"
+      },
+      "code": "101410",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101401",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101420",
+      "name": {
+        "en_US": "Cheques",
+        "he_IL": "קופת שיקים"
+      },
+      "code": "101420",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101401",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101430",
+      "name": {
+        "en_US": "Financial Assets",
+        "he_IL": "נכסים פיננסיים"
+      },
+      "code": "101430",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101401",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101440",
+      "name": {
+        "en_US": "Petty Cash",
+        "he_IL": "קופה קטנה"
+      },
+      "code": "101440",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_101401",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_101840",
+      "name": {
+        "en_US": "VAT - Inputs import line",
+        "he_IL": "מע\"מ - תשומות ייבוא"
+      },
+      "code": "101840",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": null,
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111000",
+      "name": {
+        "en_US": "Current Liabilities",
+        "he_IL": "התחייבויות שוטפות"
+      },
+      "code": "111000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111100",
+      "name": {
+        "en_US": "Account Payable",
+        "he_IL": "חשבון ספקים"
+      },
+      "code": "111100",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111110",
+      "name": {
+        "en_US": "VAT Sales",
+        "he_IL": "מע\"מ עסקאות"
+      },
+      "code": "111110",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111120",
+      "name": {
+        "en_US": "VAT PA Sales",
+        "he_IL": "מע\"מ עסקאות- פלסטין"
+      },
+      "code": "111120",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111200",
+      "name": {
+        "en_US": "Income tax withheld - vendors",
+        "he_IL": "ניכוי מס במקור- ספקים"
+      },
+      "code": "111200",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": ["l10n_il.account_tag_retention_tax_vendor_account"]
+    },
+    {
+      "xmlid": "il_account_111210",
+      "name": {
+        "en_US": "Income tax withheld - employees",
+        "he_IL": "ניכוי מס במקור- עובדים"
+      },
+      "code": "111210",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": ["l10n_il.account_tag_retention_tax_employees_account"]
+    },
+    {
+      "xmlid": "il_account_111220",
+      "name": {
+        "en_US": "Income tax withheld - dividends",
+        "he_IL": "ניכוי מס במקור- דיבידנד"
+      },
+      "code": "111220",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": ["l10n_il.account_tag_retention_tax_dividend_account"]
+    },
+    {
+      "xmlid": "il_account_111230",
+      "name": {
+        "en_US": "Income tax withheld - customers",
+        "he_IL": "ניכוי מס במקור- לקוחות"
+      },
+      "code": "111230",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": ["l10n_il.account_tag_retention_tax_customers_account"]
+    },
+    {
+      "xmlid": "il_account_111400",
+      "name": {
+        "en_US": "Credit cards",
+        "he_IL": "כרטיסי אשראי"
+      },
+      "code": "111400",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111450",
+      "name": {
+        "en_US": "Short term loans",
+        "he_IL": "הלוואות לזמן קצר"
+      },
+      "code": "111450",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111460",
+      "name": {
+        "en_US": "Interest Payable",
+        "he_IL": "ריבית לשלם"
+      },
+      "code": "111460",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111500",
+      "name": {
+        "en_US": "Employees wages",
+        "he_IL": "משכורות עובדים"
+      },
+      "code": "111500",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111550",
+      "name": {
+        "en_US": "Employees Benefits",
+        "he_IL": "הטבות לעובדים"
+      },
+      "code": "111550",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111650",
+      "name": {
+        "en_US": "Advances",
+        "he_IL": "מקדמות מלקוחות"
+      },
+      "code": "111650",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111660",
+      "name": {
+        "en_US": "Other Payable",
+        "he_IL": "הוצאות לשלם"
+      },
+      "code": "111660",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111700",
+      "name": {
+        "en_US": "Income Tax",
+        "he_IL": "מס הכנסה"
+      },
+      "code": "111700",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111710",
+      "name": {
+        "en_US": "National Insurance",
+        "he_IL": "ביטוח לאומי"
+      },
+      "code": "111710",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111720",
+      "name": {
+        "en_US": "VAT due",
+        "he_IL": "מע\"מ לתשלום"
+      },
+      "code": "111720",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_111730",
+      "name": {
+        "en_US": "Deferred Taxes",
+        "he_IL": "מיסים נדחים"
+      },
+      "code": "111730",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_111000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_112000",
+      "name": {
+        "en_US": "Non-current Liabilities",
+        "he_IL": "התחייבויות לא שוטפות"
+      },
+      "code": "112000",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_112000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_112100",
+      "name": {
+        "en_US": "Long Term loans",
+        "he_IL": "הלוואות לטווח ארוך"
+      },
+      "code": "112100",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_112000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_112150",
+      "name": {
+        "en_US": "Provisions",
+        "he_IL": "הפרשות"
+      },
+      "code": "112150",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_112000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_112210",
+      "name": {
+        "en_US": "Deferred Revenue",
+        "he_IL": "הכנסות נדחות"
+      },
+      "code": "112210",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_112000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_200000",
+      "name": {
+        "en_US": "Product Sales",
+        "he_IL": "מכירות"
+      },
+      "code": "200000",
+      "accountType": "income",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_200000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_200100",
+      "name": {
+        "en_US": "Services Sales",
+        "he_IL": "מכירות שירות"
+      },
+      "code": "200100",
+      "accountType": "income",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_200000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_200200",
+      "name": {
+        "en_US": "Other Income",
+        "he_IL": "הכנסות אחרות"
+      },
+      "code": "200200",
+      "accountType": "income_other",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_200200",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_200300",
+      "name": {
+        "en_US": "Interest Income",
+        "he_IL": "הכנסות מריבית"
+      },
+      "code": "200300",
+      "accountType": "income_other",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_200200",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_201000",
+      "name": {
+        "en_US": "Cost of Goods Sold",
+        "he_IL": "רווח ממטבע חוץ"
+      },
+      "code": "201000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_201000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_202000",
+      "name": {
+        "en_US": "Other Expenses",
+        "he_IL": "הכנסות אחרות"
+      },
+      "code": "202000",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_202100",
+      "name": {
+        "en_US": "Foreign Exchange Gain&Loss",
+        "he_IL": "הפסד ממטבע חוץ"
+      },
+      "code": "202100",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_financing"]
+    },
+    {
+      "xmlid": "il_account_202200",
+      "name": {
+        "en_US": "Interest Expenses",
+        "he_IL": "הוצאות ריבית"
+      },
+      "code": "202200",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_financing"]
+    },
+    {
+      "xmlid": "il_account_202300",
+      "name": {
+        "en_US": "Donations",
+        "he_IL": "תרומות"
+      },
+      "code": "202300",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_202400",
+      "name": {
+        "en_US": "Fines",
+        "he_IL": "קנסות"
+      },
+      "code": "202400",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_211000",
+      "name": {
+        "en_US": "Cost of Services Sold",
+        "he_IL": "עלות המכר - שרותים שנמכרו"
+      },
+      "code": "211000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_212000",
+      "name": {
+        "en_US": "Customer discounts",
+        "he_IL": "הנחות לקוח"
+      },
+      "code": "212000",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_212100",
+      "name": {
+        "en_US": "Salary Expenses",
+        "he_IL": "הוצאות משכורת"
+      },
+      "code": "212100",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_212200",
+      "name": {
+        "en_US": "Purchase of Equipment"
+      },
+      "code": "212200",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_investing"]
+    },
+    {
+      "xmlid": "il_account_212300",
+      "name": {
+        "en_US": "Bank Fees",
+        "he_IL": "עמלות בנקים"
+      },
+      "code": "212300",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_financing"]
+    },
+    {
+      "xmlid": "il_account_213000",
+      "name": {
+        "en_US": "Customer returns",
+        "he_IL": "החזרות מלקוחות"
+      },
+      "code": "213000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_214000",
+      "name": {
+        "en_US": "Vendor returns",
+        "he_IL": "החזרות לספקים"
+      },
+      "code": "214000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_215000",
+      "name": {
+        "en_US": "Vendor discounts",
+        "he_IL": "הנחות מספקים"
+      },
+      "code": "215000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_216000",
+      "name": {
+        "en_US": "Good's Shrinkage",
+        "he_IL": "התכווצות סחורה"
+      },
+      "code": "216000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_217000",
+      "name": {
+        "en_US": "Lost goods",
+        "he_IL": "איבוד סחורה"
+      },
+      "code": "217000",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220000",
+      "name": {
+        "en_US": "G&A Expenses",
+        "he_IL": "הוצאות הנהלה וכלליות"
+      },
+      "code": "220000",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220100",
+      "name": {
+        "en_US": "Rent Expenses",
+        "he_IL": "הוצאות שכירות"
+      },
+      "code": "220100",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220200",
+      "name": {
+        "en_US": "Communication expenses",
+        "he_IL": "הוצאות תקשורת"
+      },
+      "code": "220200",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220300",
+      "name": {
+        "en_US": "Transportation expenses",
+        "he_IL": "הוצאות תחבורה"
+      },
+      "code": "220300",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220400",
+      "name": {
+        "en_US": "Depretiation expenses",
+        "he_IL": "הוצאות פחת"
+      },
+      "code": "220400",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220500",
+      "name": {
+        "en_US": "Credit provision expenses",
+        "he_IL": "הוצאות הפרשות אשראי"
+      },
+      "code": "220500",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220600",
+      "name": {
+        "en_US": "Sales and marketing expenses",
+        "he_IL": "הוצאות מכירות ושיווק"
+      },
+      "code": "220600",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220700",
+      "name": {
+        "en_US": "Other non-operating expenses",
+        "he_IL": "הוצאות אחרות שאינן תפעוליות"
+      },
+      "code": "220700",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_220800",
+      "name": {
+        "en_US": "Bad debts expense",
+        "he_IL": "חובות מסופקים"
+      },
+      "code": "220800",
+      "accountType": "expense",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_202000",
+      "tagXmlids": ["account.account_tag_operating"]
+    },
+    {
+      "xmlid": "il_account_300100",
+      "name": {
+        "en_US": "Capital",
+        "he_IL": "הון"
+      },
+      "code": "300100",
+      "accountType": "equity",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_300000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_300110",
+      "name": {
+        "en_US": "Ordinary Shares",
+        "he_IL": "מניות רגילות"
+      },
+      "code": "300110",
+      "accountType": "equity",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_300000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_300120",
+      "name": {
+        "en_US": "Preferred Shares",
+        "he_IL": "מניות מועדפות"
+      },
+      "code": "300120",
+      "accountType": "equity",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_300000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_300130",
+      "name": {
+        "en_US": "Shares Premium",
+        "he_IL": "מניות פרימיום"
+      },
+      "code": "300130",
+      "accountType": "equity",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_300000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_300270",
+      "name": {
+        "en_US": "current year earnings",
+        "he_IL": "עודפים מהשנה הנוכחית"
+      },
+      "code": "300270",
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_300000",
+      "tagXmlids": []
+    },
+    {
+      "xmlid": "il_account_300300",
+      "name": {
+        "en_US": "Reserve and Profit/Loss"
+      },
+      "code": "300300",
+      "accountType": "equity",
+      "reconcile": false,
+      "active": true,
+      "parentXmlid": "il_group_300000",
+      "tagXmlids": []
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_vat_16",
+      "name": {
+        "en_US": "VAT 16%",
+        "he_IL": "מע\"מ 16%"
+      },
+      "countryCode": "IL"
+    },
+    {
+      "xmlid": "tax_group_vat_18",
+      "name": {
+        "en_US": "VAT 18%",
+        "he_IL": "מע\"מ 18%"
+      },
+      "countryCode": "IL"
+    },
+    {
+      "xmlid": "tax_group_vat_exempt",
+      "name": {
+        "en_US": "VAT exempt sale"
+      },
+      "countryCode": "IL"
+    },
+    {
+      "xmlid": "tax_group_vat_exempt_purchase",
+      "name": {
+        "en_US": "VAT exempt purchase",
+        "he_IL": "מע\"מ תשומות פטורות"
+      },
+      "countryCode": "IL"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "account_fiscal_position_israel",
+      "sequence": 10,
+      "name": {
+        "en_US": "Israel",
+        "he_IL": "ישראל"
+      },
+      "autoApply": true,
+      "countryCode": "IL"
+    },
+    {
+      "xmlid": "account_fiscal_position_palestinian_authority",
+      "sequence": 20,
+      "name": {
+        "en_US": "Palestinian Authority (PA)",
+        "he_IL": "הרשות הפלסטינית"
+      },
+      "autoApply": true,
+      "countryCode": "PS"
+    },
+    {
+      "xmlid": "account_fiscal_position_import_export",
+      "sequence": 30,
+      "name": {
+        "en_US": "Import / Export",
+        "he_IL": "ייבוא \\ ייצוא"
+      },
+      "autoApply": true,
+      "countryCode": null
+    },
+    {
+      "xmlid": "account_fiscal_position_eilat",
+      "sequence": 0,
+      "name": {
+        "en_US": "Eilat",
+        "he_IL": "אילת"
+      },
+      "autoApply": false,
+      "countryCode": null
+    },
+    {
+      "xmlid": "account_fiscal_position_vat_zero",
+      "sequence": 0,
+      "name": {
+        "en_US": "Vat Zero",
+        "he_IL": "מע\"מ אפס"
+      },
+      "autoApply": false,
+      "countryCode": null
+    },
+    {
+      "xmlid": "account_fiscal_position_self_invoice",
+      "sequence": 0,
+      "name": {
+        "en_US": "Self Invoice",
+        "he_IL": "חשבונית עצמית"
+      },
+      "autoApply": false,
+      "countryCode": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "il_vat_sales_18",
+      "sequence": 1,
+      "name": {
+        "en_US": "18%"
+      },
+      "description": {
+        "en_US": "VAT Sales",
+        "he_IL": "מע\"מ עסקאות"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_israel"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT SALES (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Sales"],
+          "accountXmlid": "il_account_111110"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT SALES (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Sales"],
+          "accountXmlid": "il_account_111110"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_pa_sales_18",
+      "sequence": 8,
+      "name": {
+        "en_US": "18% PA"
+      },
+      "description": {
+        "en_US": "VAT PA Sales",
+        "he_IL": "מע\"מ עסקאות- פלסטין"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_palestinian_authority"],
+      "originalTaxXmlids": ["il_vat_sales_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT SALES (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT PA Sales"],
+          "accountXmlid": "il_account_111120"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT SALES (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT PA Sales"],
+          "accountXmlid": "il_account_111120"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_sales_exempt",
+      "sequence": 9,
+      "name": {
+        "en_US": "0% EXEMPT"
+      },
+      "description": {
+        "en_US": "VAT exempt sales",
+        "he_IL": "מע\"מ עסקאות פטורות"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_exempt",
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_import_export",
+        "account_fiscal_position_eilat"
+      ],
+      "originalTaxXmlids": ["il_vat_sales_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Exempt Sales (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_111110"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Exempt Sales (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_111110"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_self_inv_purchase_18",
+      "sequence": 10,
+      "name": {
+        "en_US": "18% Self"
+      },
+      "description": {
+        "en_US": "Self Invoice",
+        "he_IL": "חשבונית עצמית"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_self_invoice"],
+      "originalTaxXmlids": ["il_vat_inputs_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT SALES (BASE) RC"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 18%"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Sales"],
+          "accountXmlid": "il_account_111110"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT SALES (BASE) RC"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 18%"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Sales"],
+          "accountXmlid": "il_account_111110"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_inputs_18",
+      "sequence": 2,
+      "name": {
+        "en_US": "18%"
+      },
+      "description": {
+        "en_US": "VAT inputs",
+        "he_IL": "מע\"מ תשומות"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_israel"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 18%"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 18%"],
+          "accountXmlid": "il_account_101310"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_pa_purchase_16",
+      "sequence": 3,
+      "name": {
+        "en_US": "16% PA"
+      },
+      "description": {
+        "en_US": "VAT 16% (PA)",
+        "he_IL": "מע\"מ תשומות 16%"
+      },
+      "invoiceLabel": {
+        "en_US": "16%"
+      },
+      "amount": "16.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_16",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_palestinian_authority"],
+      "originalTaxXmlids": ["il_vat_inputs_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs PA 16%"],
+          "accountXmlid": "il_account_101340"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs PA 16%"],
+          "accountXmlid": "il_account_101340"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_inputs_2_3_18",
+      "sequence": 4,
+      "name": {
+        "en_US": "18% 2/3"
+      },
+      "description": {
+        "en_US": "VAT Inputs 2/3",
+        "he_IL": "מע\"מ תשומות 2/3"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_israel"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "66.67",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 2/3"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "33.33",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "66.67",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 2/3"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "33.33",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_inputs_1_4_18",
+      "sequence": 5,
+      "name": {
+        "en_US": "18% 1/4"
+      },
+      "description": {
+        "en_US": "VAT Inputs 1/4",
+        "he_IL": "מע\"מ תשומות 1/4"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_israel"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "75",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 1/4"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "25",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "75",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 1/4"],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "25",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_inputs_fa_18",
+      "sequence": 6,
+      "name": {
+        "en_US": "18% F A"
+      },
+      "description": {
+        "en_US": "VAT inputs for fixed assets",
+        "he_IL": "מע\"מ תשומות לרכוש קבוע"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_israel"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT INPUTS (fixed assets)"],
+          "accountXmlid": "il_account_101320"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT INPUTS (fixed assets)"],
+          "accountXmlid": "il_account_101320"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_purchase_exempt",
+      "sequence": 7,
+      "name": {
+        "en_US": "0% EXEMPT"
+      },
+      "description": {
+        "en_US": "VAT exempt purchase",
+        "he_IL": "מע\"מ תשומות פטורות"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_exempt_purchase",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_import_export",
+        "account_fiscal_position_eilat"
+      ],
+      "originalTaxXmlids": ["il_vat_inputs_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_101310"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_only_purchase_18",
+      "sequence": 18,
+      "name": {
+        "en_US": "100% EX (18%)"
+      },
+      "description": {
+        "en_US": "VAT Import Line",
+        "he_IL": "שורת מע\"מ ייבוא"
+      },
+      "invoiceLabel": {
+        "en_US": "VAT Import Line"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_18",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_import_export"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 18%"],
+          "accountXmlid": "il_account_101840"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Inputs 18%"],
+          "accountXmlid": "il_account_101840"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_purchase_zero",
+      "sequence": 7,
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "VAT Zero",
+        "he_IL": "מע\"מ אפס"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "tax_group_vat_exempt_purchase",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["account_fiscal_position_vat_zero"],
+      "originalTaxXmlids": ["il_vat_inputs_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_101310"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_101310"
+        }
+      ]
+    },
+    {
+      "xmlid": "il_vat_sales_zero",
+      "sequence": 9,
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "VAT Zero",
+        "he_IL": "מע\"מ אפס"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "tax_group_vat_exempt",
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": ["account_fiscal_position_vat_zero"],
+      "originalTaxXmlids": ["il_vat_sales_18"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Exempt Sales (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_111110"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["VAT Exempt Sales (BASE)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": "il_account_111110"
+        }
+      ]
+    }
+  ]
+}

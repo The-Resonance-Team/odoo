@@ -280,3 +280,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Pakistan localization](l10n-pk.md) | Chart-template defaults, the PK chart/tax bundle data, NTN/CNIC identifier validation and e-invoicing onboarding decisions |
 | [Türkiye localization](l10n-tr.md) | Turkish tax number validation, partner/company/tax-office helpers, sales return account decisions, fiscal position tax map, chart-template defaults and the KDV and stamp tax report structures |
 | [Taiwan localization](l10n-tw.md) | Chart-template defaults, account/tax/group/fiscal-position/city data, country and TWD settings, and the 401/403/404 tax report structures |
+| [Cyprus localization](l10n-cy.md) | Cyprus chart template defaults, the account/tax/group/fiscal-position bundle and the VAT tax report structure |
+| [Czech localization](l10n-cz.md) | Czech chart and tax bundle, chart-template defaults, VAT Return structure, tax office registry, CZK QR payload and CZ move date decisions |
+| [New Zealand localization](l10n-nz.md) | NZ chart template defaults, chart/tax/group/fiscal-position bundle, GST report structure, invoice report selection, activated currencies and v1.2 label migration helpers |
+| [United Arab Emirates localization](l10n-ae.md) | Chart template defaults, emirate selection, the chart/tax bundle and the VAT201 report structure |

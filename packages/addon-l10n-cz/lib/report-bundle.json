@@ -1,0 +1,2282 @@
+{
+  "xmlid": "l10n_cz_vat_declaration",
+  "name": {
+    "en_US": "VAT Return",
+    "cs_CZ": "Přiznání k DPH"
+  },
+  "countryRef": "base.cz",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": null,
+  "searchBar": false,
+  "loadMoreLimit": 500,
+  "defaultOpeningDateFilter": "previous_month",
+  "availabilityCondition": "country",
+  "filterHierarchy": "optional",
+  "filterDateRange": true,
+  "filterUnfoldAll": false,
+  "filterGrowthComparison": true,
+  "filterPeriodComparison": true,
+  "filterJournals": false,
+  "filterPartner": false,
+  "filterShowDraft": true,
+  "filterUnreconciled": false,
+  "filterMultiCompany": "selector",
+  "columns": [
+    {
+      "xmlid": "l10n_cz_vat_declaration_tax_base",
+      "sequence": null,
+      "name": {
+        "en_US": "Tax base",
+        "cs_CZ": "Základ daně"
+      },
+      "expressionLabel": "tax_base",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_output_tax",
+      "sequence": null,
+      "name": {
+        "en_US": "Output Tax",
+        "cs_CZ": "Daň z výstupu"
+      },
+      "expressionLabel": "output_tax",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_value",
+      "sequence": null,
+      "name": {
+        "en_US": "Value",
+        "cs_CZ": "Hodnota"
+      },
+      "expressionLabel": "value",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_in_full_amount",
+      "sequence": null,
+      "name": {
+        "en_US": "In full",
+        "cs_CZ": "V plném rozsahu"
+      },
+      "expressionLabel": "in_full_amount",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_reduced_claim",
+      "sequence": null,
+      "name": {
+        "en_US": "Short deduction",
+        "cs_CZ": "Krátká dedukce"
+      },
+      "expressionLabel": "reduced_claim",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_coefficient",
+      "sequence": null,
+      "name": {
+        "en_US": "Coefficient",
+        "cs_CZ": "Koeficient"
+      },
+      "expressionLabel": "coefficient",
+      "figureType": "percentage"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_1",
+      "code": "",
+      "name": {
+        "en_US": "I. Taxable transactions",
+        "cs_CZ": "I. Zdanitelná plnění"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_2",
+      "code": "",
+      "name": {
+        "en_US": "Supply of goods or services with a place of performance in the domestic territory",
+        "cs_CZ": "Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_3",
+      "code": "R1",
+      "name": {
+        "en_US": "Basic - line 1",
+        "cs_CZ": "Základní - ř.1"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_2",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_3_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-VAT 1 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 1 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_3_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "-VAT 1 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 1 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_3_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R1.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R1"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_4",
+      "code": "R2",
+      "name": {
+        "en_US": "Reduced - line 2",
+        "cs_CZ": "Snížená - ř.2"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_2",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_4_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-VAT 2 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 2 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_4_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "-VAT 2 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 2 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_4_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R2.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R2"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_5",
+      "code": "",
+      "name": {
+        "en_US": "Acquisition of goods from another Member State (16;17(6)(e);19(3)/19(6))",
+        "cs_CZ": "Pořízení zboží z jiného členského státu (§ 16; § 17 odst. 6 písm. e); § 19 odst. 3/ § 19 odst. 6)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_6",
+      "code": "R3",
+      "name": {
+        "en_US": "Basic - line 3",
+        "cs_CZ": "Základní - ř.3"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_5",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_6_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 3 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 3 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_6_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 3 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 3 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_6_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R3.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R3"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_7",
+      "code": "R4",
+      "name": {
+        "en_US": "Reduced - line 4",
+        "cs_CZ": "Snížená - ř.4"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_5",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_7_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 4 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 4 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_7_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 4 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 4 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_7_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R4.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R4"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_8",
+      "code": "",
+      "name": {
+        "en_US": "Receipt of services with a place of supply referred to in Article 9(1) from a person registered for tax in another Member State",
+        "cs_CZ": "Přijetí služby s místem plnění podle § 9 odst. 1 od osoby registrované k dani v jiném členském státě"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_9",
+      "code": "R5",
+      "name": {
+        "en_US": "Basic - line 5",
+        "cs_CZ": "Základní - ř.5"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_8",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_9_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 5 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 5 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_9_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 5 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 5 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_9_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R5.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R5"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_10",
+      "code": "R6",
+      "name": {
+        "en_US": "Reduced - line 6",
+        "cs_CZ": "Snížená - ř.6"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_8",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_10_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 6 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 6 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_10_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 6 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 6 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_10_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R6.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R6"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_11",
+      "code": "",
+      "name": {
+        "en_US": "Import of goods (23)",
+        "cs_CZ": "Dovoz zboží (§ 23)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_12",
+      "code": "R7",
+      "name": {
+        "en_US": "Basic - line 7",
+        "cs_CZ": "Základní - ř.7"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_11",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_12_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 7 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 7 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_12_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 7 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 7 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_12_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R7.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R7"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_13",
+      "code": "R8",
+      "name": {
+        "en_US": "Reduced - line 8",
+        "cs_CZ": "Snížená - ř.8"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_11",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_13_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 8 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 8 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_13_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 8 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 8 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_13_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R8.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R8"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_14",
+      "code": "R9",
+      "name": {
+        "en_US": "Acquisition of a new means of transport (19(4)/19(6)) - line 9",
+        "cs_CZ": "Pořízení nového dopravního prostředku (§ 19 odst. 4/ § 19 odst. 6) - ř.9"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_14_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 9 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 9 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_14_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 9 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 9 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_14_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R9.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R9"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_15",
+      "code": "",
+      "name": {
+        "en_US": "Tax reverse charge scheme (92a) - buyer of goods or recipient of services",
+        "cs_CZ": "Režim přenesení daňové povinnosti (§ 92a) – odběratel zboží nebo příjemce služeb"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_16",
+      "code": "R10",
+      "name": {
+        "en_US": "Basic - line 10",
+        "cs_CZ": "Základní - ř.10"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_15",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_16_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 10 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 10 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_16_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 10 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 10 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_16_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R10.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R10"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_17",
+      "code": "R11",
+      "name": {
+        "en_US": "Reduced - line 11",
+        "cs_CZ": "Snížená - ř.11"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_15",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_17_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 11 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 11 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_17_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 11 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 11 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_17_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R11.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R11"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_18",
+      "code": "",
+      "name": {
+        "en_US": "Other taxable supplies which are subject to the obligation to declare tax on receipt (108)",
+        "cs_CZ": "Ostatní zdanitelná plnění, u kterých je povinnost přiznat daň při jejich přijetí (§ 108)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_1",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_19",
+      "code": "R12",
+      "name": {
+        "en_US": "Basic - line 12",
+        "cs_CZ": "Základní - ř.12"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_18",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_19_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 12 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 12 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_19_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 12 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 12 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_19_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R12.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R12"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_20",
+      "code": "R13",
+      "name": {
+        "en_US": "Reduced - line 13",
+        "cs_CZ": "Snížená - ř.13"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_18",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_20_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 13 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 13 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_20_raw_output_tax",
+          "label": "raw_output_tax",
+          "engine": "tax_tags",
+          "formula": "VAT 13 Tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 13 Tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_20_output_tax",
+          "label": "output_tax",
+          "engine": "aggregation",
+          "formula": "R13.raw_output_tax",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R13"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_21",
+      "code": "",
+      "name": {
+        "en_US": "II. Other supplies and supplies with a place of supply outside the domestic territory with a right to tax deduction",
+        "cs_CZ": "II. Ostatní plnění a plnění s místem plnění mimo tuzemsko s nárokem na odpočet daně"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_22",
+      "code": "R20",
+      "name": {
+        "en_US": "Delivery of goods to another Member State (64) - line 20",
+        "cs_CZ": "Dodání zboží do jiného členského státu (§ 64) - ř.20"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_22_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 20",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 20"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_23",
+      "code": "R21",
+      "name": {
+        "en_US": "Supply of services with a place of supply in another Member State as defined in Article 102(1)(d) and (2) - line 21",
+        "cs_CZ": "Poskytnutí služeb s místem plnění v jiném členském státě vymezených v § 102 odst. 1 písm. d) a odst. 2 - ř.21"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_23_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 21",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 21"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_24",
+      "code": "R22",
+      "name": {
+        "en_US": "Export of goods (66) - line 22",
+        "cs_CZ": "Vývoz zboží (§ 66) - ř.22"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_24_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 22",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 22"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_25",
+      "code": "R23",
+      "name": {
+        "en_US": "Supply of a new means of transport to a person not registered for tax in another Member State (Article 19(4)) - line 23",
+        "cs_CZ": "Dodání nového dopravního prostředku osobě neregistrované k dani v jiném členském státě (§ 19 odst. 4) - ř.23"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_25_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 23",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 23"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_26",
+      "code": "R24",
+      "name": {
+        "en_US": "Selected transactions (110b(2)) - line 24",
+        "cs_CZ": "Vybraná plnění (§ 110b odst. 2) - ř.24"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_26_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 24",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 24"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_27",
+      "code": "R25",
+      "name": {
+        "en_US": "Tax reverse charge scheme (92a) - supplier of goods or services - line 25",
+        "cs_CZ": "Režim přenesení daňové povinnosti (§ 92a) – dodavatel zboží nebo poskytovatel služeb - ř.25"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_27_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 25",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 25"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_28",
+      "code": "R26",
+      "name": {
+        "en_US": "Other transactions with the right to tax deduction (e.g., 24a, 67, 68, 69, 70, 71h, 89, 90, 92) - line 26",
+        "cs_CZ": "Ostatní uskutečněná plnění s nárokem na odpočet daně (např. § 24a, § 67, § 68, § 69, § 70, § 71h, § 89, § 90, § 92) - ř.26"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_21",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_28_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-VAT 26",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 26"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_29",
+      "code": "",
+      "name": {
+        "en_US": "III. Additional data",
+        "cs_CZ": "III. Doplňující údaje"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_30",
+      "code": "",
+      "name": {
+        "en_US": "Simplified procedure for the supply of goods in the form of a triangular transaction (17) by a middle person",
+        "cs_CZ": "Zjednodušený postup při dodání zboží formou třístranného obchodu (§ 17) prostřední osobou"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_29",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_31",
+      "code": "R30",
+      "name": {
+        "en_US": "Acquisition of goods - line 30",
+        "cs_CZ": "Pořízení zboží - ř.30"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_30",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_31_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 30",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 30"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_32",
+      "code": "R31",
+      "name": {
+        "en_US": "Delivery of goods - line 31",
+        "cs_CZ": "Dodání zboží - ř.31"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_30",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_32_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 31",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 31"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_33",
+      "code": "R32",
+      "name": {
+        "en_US": "Import of goods exempted according to 71g - line 32",
+        "cs_CZ": "Dovoz zboží osvobozený podle § 71g - ř.32"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_29",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_33_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 32",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 32"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_34",
+      "code": "",
+      "name": {
+        "en_US": "Adjustment of tax in case of bad debt (46 et seq. or 74a)",
+        "cs_CZ": "Oprava daně v případě nedobytné pohledávky (§ 46 a násl., resp. § 74a)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_29",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_35",
+      "code": "R33",
+      "name": {
+        "en_US": "Creditor - line 33",
+        "cs_CZ": "Věřitel - ř.33"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_34",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_35_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 33",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 33"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_36",
+      "code": "R34",
+      "name": {
+        "en_US": "Debtor - line 34",
+        "cs_CZ": "Dlužník - ř.34"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_34",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_36_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 34",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 34"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_37",
+      "code": "",
+      "name": {
+        "en_US": "IV. Entitlement to tax deduction",
+        "cs_CZ": "IV. Nárok na odpočet daně"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_38",
+      "code": "",
+      "name": {
+        "en_US": "Taxable supplies received from payers",
+        "cs_CZ": "Z přijatých zdanitelných plnění od plátců"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_37",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_39",
+      "code": "R40",
+      "name": {
+        "en_US": "Basic - line 40",
+        "cs_CZ": "Základní - ř.40"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_38",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_39_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 40 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 40 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_39_raw_in_full_amount",
+          "label": "raw_in_full_amount",
+          "engine": "tax_tags",
+          "formula": "VAT 40 Total",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 40 Total"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_39_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R40.raw_in_full_amount",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R40"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_39_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_40",
+      "code": "R41",
+      "name": {
+        "en_US": "Reduced - line 41",
+        "cs_CZ": "Snížená - ř.41"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_38",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_40_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 41 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 41 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_40_raw_in_full_amount",
+          "label": "raw_in_full_amount",
+          "engine": "tax_tags",
+          "formula": "VAT 41 Total",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 41 Total"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_40_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R41.raw_in_full_amount",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R41"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_40_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_41",
+      "code": "R42",
+      "name": {
+        "en_US": "When importing goods where the customs office is the tax administrator - line 42",
+        "cs_CZ": "Při dovozu zboží, kdy je správcem daně celní úřad - ř.42"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_37",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_41_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 42 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 42 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_41_raw_in_full_amount",
+          "label": "raw_in_full_amount",
+          "engine": "tax_tags",
+          "formula": "VAT 42 Total",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 42 Total"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_41_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R42.raw_in_full_amount",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R42"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_41_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_42",
+      "code": "",
+      "name": {
+        "en_US": "Of the taxable supplies shown on lines 3 to 13",
+        "cs_CZ": "Ze zdanitelných plnění vykázaných na řádcích 3 až 13"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_37",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_43",
+      "code": "R43",
+      "name": {
+        "en_US": "Basic - line 43",
+        "cs_CZ": "Základní - ř.43"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_42",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_43_tax_base",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "R3.tax_base + R5.tax_base + R7.tax_base + R9.tax_base + R10.tax_base + R12.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R3", "R5", "R7", "R9", "R10", "R12"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_43_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R3.output_tax + R5.output_tax + R7.output_tax + R9.output_tax + R10.output_tax + R12.output_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R3", "R5", "R7", "R9", "R10", "R12"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_43_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_44",
+      "code": "R44",
+      "name": {
+        "en_US": "Reduced - line 44",
+        "cs_CZ": "Snížená - ř.44"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_42",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_44_tax_base",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "R4.tax_base + R6.tax_base + R8.tax_base + R11.tax_base + R13.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R4", "R6", "R8", "R11", "R13"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_44_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R4.output_tax + R6.output_tax + R8.output_tax + R11.output_tax + R13.output_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R4", "R6", "R8", "R11", "R13"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_44_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_45",
+      "code": "R45",
+      "name": {
+        "en_US": "Adjustment of tax deductions according to 75, 77, 79 to 79e - line 45",
+        "cs_CZ": "Korekce odpočtů daně podle § 75, § 77, § 79 až § 79e - ř.45"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_37",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_45_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_45_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_46",
+      "code": "R46",
+      "name": {
+        "en_US": "Total tax deduction (40 + 41 + 42 + 43 + 44 + 45) - line 46",
+        "cs_CZ": "Odpočet daně celkem (40 + 41 + 42 + 43 + 44 + 45) - ř.46"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_37",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_46_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R40.in_full_amount + R41.in_full_amount + R42.in_full_amount + R43.in_full_amount + R44.in_full_amount + R45.in_full_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R40", "R41", "R42", "R43", "R44", "R45"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_46_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "aggregation",
+          "formula": "R40.reduced_claim + R41.reduced_claim + R42.reduced_claim + R43.reduced_claim + R44.reduced_claim + R45.reduced_claim",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R40", "R41", "R42", "R43", "R44", "R45"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_47",
+      "code": "R47",
+      "name": {
+        "en_US": "Value of acquired assets as defined in Section 4(4)(d) and (e) - line 47",
+        "cs_CZ": "Hodnota pořízeného majetku vymezeného v § 4 odst. 4 písm. d) a e) - ř.47"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_37",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_47_tax_base",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "VAT 47 Base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 47 Base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_47_raw_in_full_amount",
+          "label": "raw_in_full_amount",
+          "engine": "tax_tags",
+          "formula": "VAT 47 Total",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 47 Total"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_47_in_full_amount",
+          "label": "in_full_amount",
+          "engine": "aggregation",
+          "formula": "R47.raw_in_full_amount",
+          "subformula": "round(0, UP)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R47"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_47_reduced_claim",
+          "label": "reduced_claim",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_48",
+      "code": "",
+      "name": {
+        "en_US": "V. Reduction of tax deduction entitlement",
+        "cs_CZ": "V. Krácení nároku na odpočet daně"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_49",
+      "code": "R50",
+      "name": {
+        "en_US": "Transactions exempt from tax without the right to tax deduction - line 50",
+        "cs_CZ": "Plnění osvobozená od daně bez nároku na odpočet daně - ř.50"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_48",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_49_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 50",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 50"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_50",
+      "code": "",
+      "name": {
+        "en_US": "Value of transactions not included in the calculation of the coefficient (76(4))",
+        "cs_CZ": "Hodnota plnění nezapočítávaných do výpočtu koeficientu (§ 76 odst. 4)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_48",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_51",
+      "code": "R51A",
+      "name": {
+        "en_US": "Eligible for deduction - line 51a",
+        "cs_CZ": "S nárokem na odpočet - ř.51a"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_50",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_51_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 51 with deduction",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 51 with deduction"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_52",
+      "code": "R51B",
+      "name": {
+        "en_US": "No deduction - line 51b",
+        "cs_CZ": "Bez nároku na odpočet - ř.51b"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_50",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_52_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 51 without deduction",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 51 without deduction"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_53",
+      "code": "",
+      "name": {
+        "en_US": "Part of the tax deduction in a reduced amount",
+        "cs_CZ": "Část odpočtu daně v krácené výši"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_48",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_54",
+      "code": "R52A",
+      "name": {
+        "en_US": "Coefficient (%) - line 52a",
+        "cs_CZ": "Koeficient (%) - ř.52a"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_53",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_54_coefficient",
+          "label": "coefficient",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_55",
+      "code": "R52B",
+      "name": {
+        "en_US": "Deduction - line 52b",
+        "cs_CZ": "Odpočet - ř.52b"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_53",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_55_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_56",
+      "code": "",
+      "name": {
+        "en_US": "Settlement of tax deduction (76(7) to (10))",
+        "cs_CZ": "Vypořádání odpočtu daně (§ 76 odst. 7 až 10)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_48",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_57",
+      "code": "R53A",
+      "name": {
+        "en_US": "Settlement coefficient (%) - line 53a",
+        "cs_CZ": "Vypořádací koeficient (%) - ř.53a"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_56",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_57_coefficient",
+          "label": "coefficient",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_58",
+      "code": "R53B",
+      "name": {
+        "en_US": "Change of deduction - line 53b",
+        "cs_CZ": "Změna odpočtu - ř.53b"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_cz_vat_declaration_line_56",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_58_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_59",
+      "code": "",
+      "name": {
+        "en_US": "VI. Calculation of the tax",
+        "cs_CZ": "VI. Výpočet daně"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_60",
+      "code": "R60",
+      "name": {
+        "en_US": "Adjustment of tax deduction (78 et seq.) - line 60",
+        "cs_CZ": "Úprava odpočtu daně (§ 78 a násl.) - ř.60"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_60_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_61",
+      "code": "R61",
+      "name": {
+        "en_US": "Refund of tax (84) - line 61",
+        "cs_CZ": "Vrácení daně (§ 84) - ř.61"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_61_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "VAT 61",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT 61"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_62",
+      "code": "R62",
+      "name": {
+        "en_US": "Output tax (sum of 1 to 13 - 61 + tax according to 108 not mentioned elsewhere) - line 62",
+        "cs_CZ": "Daň na výstupu (součet 1 až 13 – 61 + daň podle § 108 jinde neuvedená) - ř.62"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_62_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "R1.output_tax + R2.output_tax + R3.output_tax + R4.output_tax + R5.output_tax + R6.output_tax + R7.output_tax + R8.output_tax + R9.output_tax +\n                                    R10.output_tax + R11.output_tax + R12.output_tax + R13.output_tax - R61.value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R8",
+              "R9",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R61"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_63",
+      "code": "R63",
+      "name": {
+        "en_US": "Tax deduction (46 In full + 52 Deduction + 53 Change in deduction + 60) - line 63",
+        "cs_CZ": "Odpočet daně (46 V plné výši + 52 Odpočet + 53 Změna odpočtu + 60) - ř.63"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_63_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "R46.in_full_amount + R52B.value + R53B.value + R60.value",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R46", "R52B", "R53B", "R60"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_64",
+      "code": "R64",
+      "name": {
+        "en_US": "Own tax (62 - 63) - line 64",
+        "cs_CZ": "Vlastní daň (62 – 63) - ř.64"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_64_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "R62.value - R63.value",
+          "subformula": "if_above(CUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R62", "R63"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_65",
+      "code": "R65",
+      "name": {
+        "en_US": "Excess deduction (63 - 62) - line 65",
+        "cs_CZ": "Nadměrný odpočet (63 – 62) - ř.65"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_65_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "R63.value - R62.value",
+          "subformula": "if_above(CUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["R63", "R62"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_cz_vat_declaration_line_66",
+      "code": "R66",
+      "name": {
+        "en_US": "Difference from the last known tax when filing the additional tax return (62 - 63) - line 66",
+        "cs_CZ": "Rozdíl oproti poslední známé dani při podání dodatečného daňového přiznání (62 – 63) - ř.66"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_cz_vat_declaration_line_59",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_cz_vat_declaration_line_66_value",
+          "label": "value",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

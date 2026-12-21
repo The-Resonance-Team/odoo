@@ -1,0 +1,5141 @@
+{
+  "provenance": {
+    "module": "l10n_ae",
+    "template": "ae",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-ae.csv",
+      "data/template/account.depreciation.model-ae.csv",
+      "data/template/account.tax.group-ae.csv",
+      "data/template/account.fiscal.position-ae.csv",
+      "data/template/account.tax-ae.csv",
+      "data/l10n_ae_data.xml"
+    ],
+    "reportXml": "data/account_tax_report_data.xml (parsed separately into report-bundle.json)"
+  },
+  "counts": {
+    "accountRows": 239,
+    "depreciationModels": 5,
+    "taxGroups": 5,
+    "fiscalPositions": 9,
+    "countryGroups": 1,
+    "taxes": 18,
+    "percentTaxes": 17,
+    "divisionTaxes": 1,
+    "groupTaxes": 0,
+    "repartitionLines": 76,
+    "tagNames": 26,
+    "filiationLinks": 0,
+    "alternativeLinks": 8,
+    "fiscalPositionLinks": 22
+  },
+  "accounts": [
+    {
+      "xmlid": "uae_account_100000",
+      "name": {
+        "en_US": "Intangible Assets"
+      },
+      "code": "100000",
+      "accountType": "asset_fixed",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_100100",
+      "name": {
+        "en_US": "Registration of Trademarks",
+        "ar_001": "تسجيل العلامات التجارية "
+      },
+      "code": "100100",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_100000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_100200",
+      "name": {
+        "en_US": "Computer Software"
+      },
+      "code": "100200",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_100000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_110000",
+      "name": {
+        "en_US": "Property, Plant & Equipment (PP&E)"
+      },
+      "code": "110000",
+      "accountType": "asset_fixed",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_110100",
+      "name": {
+        "en_US": "Land",
+        "ar_001": "قطعة الأرض "
+      },
+      "code": "110100",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Purchases of lands without buildings"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_110200",
+      "name": {
+        "en_US": "Construction",
+        "ar_001": "أعمال البناء"
+      },
+      "code": "110200",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Construction of buildings and costs associated to buildings"
+      },
+      "depreciationModelXmlid": "asset_30_year_linear"
+    },
+    {
+      "xmlid": "uae_account_110300",
+      "name": {
+        "en_US": "Installations",
+        "ar_001": "التجهيزات"
+      },
+      "code": "110300",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Purchases of installations related to buildings, like solar panels or heater"
+      },
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "uae_account_110400",
+      "name": {
+        "en_US": "Machines & tools",
+        "ar_001": "الماكينات والأدوات"
+      },
+      "code": "110400",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Machinery and tools directly related to your business"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "uae_account_110500",
+      "name": {
+        "en_US": "Vehicle accessories",
+        "ar_001": "ملحقات المركبة"
+      },
+      "code": "110500",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "All accessories purchases related to your professional vehicle"
+      },
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "uae_account_110600",
+      "name": {
+        "en_US": "Leasehold Improvement",
+        "ar_001": "تحسينات العقارات المؤجرة"
+      },
+      "code": "110600",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_110700",
+      "name": {
+        "en_US": "Amortisation on Leasehold Improvement",
+        "ar_001": "إهلاك تحسينات العقارات المؤجرة"
+      },
+      "code": "110700",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_110800",
+      "name": {
+        "en_US": "Furniture and Equipment",
+        "ar_001": "الأثاث والمعدات "
+      },
+      "code": "110800",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Large expenses related to workplaces"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "uae_account_110900",
+      "name": {
+        "en_US": "Accumulated Depreciation of Furniture & Office Equipment",
+        "ar_001": "الإهلاك التراكمي للأثاث والمعدات المكتبية"
+      },
+      "code": "110900",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_111000",
+      "name": {
+        "en_US": "Computer Hardware",
+        "ar_001": "أجهزة الكمبيوتر والبرامج"
+      },
+      "code": "111000",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Technological products or services bought for your business"
+      },
+      "depreciationModelXmlid": "asset_3_year_linear"
+    },
+    {
+      "xmlid": "uae_account_111100",
+      "name": {
+        "en_US": "Accumulated Depreciation - Computer Hardware",
+        "ar_001": "الإهلاك التراكمي لأجهزة الكمبيوتر والبرامج"
+      },
+      "code": "111100",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_111200",
+      "name": {
+        "en_US": "Motor Vehicles",
+        "ar_001": "المركبات ذات المحركات"
+      },
+      "code": "111200",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Purchase of a car, including second hand or after-lease contract"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "uae_account_111300",
+      "name": {
+        "en_US": "Accumulated Depreciation of Motor Vehicles",
+        "ar_001": "الإهلاك التراكمي لإهلاك المركبات ذات المحركات"
+      },
+      "code": "111300",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_111400",
+      "name": {
+        "en_US": "Right of Use Asset (IFRS 16)",
+        "ar_001": "أصل حق الاستخدام (IFRS 16)"
+      },
+      "code": "111400",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_111500",
+      "name": {
+        "en_US": "Accumulated Depreciation on Right of Use Asset (IFRS 16)",
+        "ar_001": "الإهلاك التراكمي لأصل حق الاستخدام (IFRS 16)"
+      },
+      "code": "111500",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_111600",
+      "name": {
+        "en_US": "Other property",
+        "ar_001": "الممتلكات الأخرى"
+      },
+      "code": "111600",
+      "accountType": "asset_fixed",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_110000",
+      "description": {
+        "en_US": "Other type of property, like plants, machinery or various equipment"
+      },
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "uae_account_120000",
+      "name": {
+        "en_US": "Inventories"
+      },
+      "code": "120000",
+      "accountType": "asset_current",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120100",
+      "name": {
+        "en_US": "Inventory - Raw Materials"
+      },
+      "code": "120100",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120200",
+      "name": {
+        "en_US": "Inventory - Work in Progress",
+        "ar_001": "قيد التنفيذ "
+      },
+      "code": "120200",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120300",
+      "name": {
+        "en_US": "Goods in Transit"
+      },
+      "code": "120300",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120301",
+      "name": {
+        "en_US": "Shipment Insurance",
+        "ar_001": "تأمين الشحن "
+      },
+      "code": "120301",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120302",
+      "name": {
+        "en_US": "Shipment Documentation Charges",
+        "ar_001": "رسوم وثائق الشحن"
+      },
+      "code": "120302",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120303",
+      "name": {
+        "en_US": "Shipment Other Charges",
+        "ar_001": "رسوم الشحن الأخرى"
+      },
+      "code": "120303",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120304",
+      "name": {
+        "en_US": "Items Delivered to Customs",
+        "ar_001": "البضائع المسلّمة إلى الجمارك"
+      },
+      "code": "120304",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_120400",
+      "name": {
+        "en_US": "Handling Difference in Inventory",
+        "ar_001": "إدارة فروقات المخزون"
+      },
+      "code": "120400",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_120000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130000",
+      "name": {
+        "en_US": "Prepayments"
+      },
+      "code": "130000",
+      "accountType": "asset_prepayments",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130100",
+      "name": {
+        "en_US": "Prepaid Insurance"
+      },
+      "code": "130100",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130101",
+      "name": {
+        "en_US": "Prepaid Medical Insurance",
+        "ar_001": "التأمين الطبي المدفوع مسبقاً"
+      },
+      "code": "130101",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130102",
+      "name": {
+        "en_US": "Prepaid Life Insurance",
+        "ar_001": "التأمين على الحياة المدفوع مسبقاً"
+      },
+      "code": "130102",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130103",
+      "name": {
+        "en_US": "Prepaid Other Insurance",
+        "ar_001": "التأمينات الأخرى المدفوعة مسبقًا"
+      },
+      "code": "130103",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130104",
+      "name": {
+        "en_US": "Prepaid Shipping Insurance"
+      },
+      "code": "130104",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130200",
+      "name": {
+        "en_US": "Prepaid Office Rent",
+        "ar_001": "إيجار المكتب المدفوع مسبقًا"
+      },
+      "code": "130200",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130300",
+      "name": {
+        "en_US": "Prepaid License Fees",
+        "ar_001": "رسوم الترخيص المدفوعة مسبقًا"
+      },
+      "code": "130300",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130400",
+      "name": {
+        "en_US": "Prepaid Maintenance",
+        "ar_001": "الصيانة المدفوعة مسبقًا"
+      },
+      "code": "130400",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130500",
+      "name": {
+        "en_US": "Prepaid Site Hosting Fees",
+        "ar_001": "رسوم استضافة الموقع المدفوعة مسبقًا"
+      },
+      "code": "130500",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130600",
+      "name": {
+        "en_US": "Prepaid Employees Housing",
+        "ar_001": "سكن الموظفين المدفوع مسبقًا"
+      },
+      "code": "130600",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130700",
+      "name": {
+        "en_US": "Prepaid Schooling Fees",
+        "ar_001": "الرسوم الدراسية المدفوعة مسبقاً"
+      },
+      "code": "130700",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130800",
+      "name": {
+        "en_US": "Prepaid Consultancy Fees",
+        "ar_001": "رسوم الاستشارات المدفوعة مسبقًا"
+      },
+      "code": "130800",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_130900",
+      "name": {
+        "en_US": "Prepaid Legal Fees",
+        "ar_001": "الرسوم القانونية المدفوعة مسبقاً"
+      },
+      "code": "130900",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_131000",
+      "name": {
+        "en_US": "Prepaid Sponsorship Fees",
+        "ar_001": "رسوم الرعاية المدفوعة مسبقًا"
+      },
+      "code": "131000",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_131100",
+      "name": {
+        "en_US": "Prepaid Advertisement Expenses",
+        "ar_001": "تكاليف الإعلانات المدفوعة مسبقًا"
+      },
+      "code": "131100",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_131200",
+      "name": {
+        "en_US": "Prepaid Bank Guarantee",
+        "ar_001": "الضمان البنكي المدفوع مسبقاً"
+      },
+      "code": "131200",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_131300",
+      "name": {
+        "en_US": "Other Prepayments",
+        "ar_001": "المدفوعات المسبقة الأخرى"
+      },
+      "code": "131300",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_131400",
+      "name": {
+        "en_US": "Prepaid Finance charge for Loans",
+        "ar_001": "رسوم التمويل المدفوعة مسبقًا للقروض"
+      },
+      "code": "131400",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_131500",
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "ar_001": "النفقات المدفوعة مسبقاً"
+      },
+      "code": "131500",
+      "accountType": "asset_prepayments",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_130000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_140000",
+      "name": {
+        "en_US": "Short-Term Deposits"
+      },
+      "code": "140000",
+      "accountType": "asset_current",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_140100",
+      "name": {
+        "en_US": "Deposit - Office Rent",
+        "ar_001": "الإيداع - إيجار المكتب"
+      },
+      "code": "140100",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_140000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_140200",
+      "name": {
+        "en_US": "Deposits - Customs",
+        "ar_001": "الودائع - الجمارك"
+      },
+      "code": "140200",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_140000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_140300",
+      "name": {
+        "en_US": "Deposit to Immigration (Visa)",
+        "ar_001": "إيداع في مصلحة الهجرة (تأشيرة)"
+      },
+      "code": "140300",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_140000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_140400",
+      "name": {
+        "en_US": "Deposit Others",
+        "ar_001": "الإيداعات الأخرى"
+      },
+      "code": "140400",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_140000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_150000",
+      "name": {
+        "en_US": "Receivables"
+      },
+      "code": "150000",
+      "accountType": "asset_receivable",
+      "active": false,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_150100",
+      "name": {
+        "en_US": "Accounts Receivable",
+        "ar_001": "الحسابات مستحقة القبض"
+      },
+      "code": "150100",
+      "accountType": "asset_receivable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_150200",
+      "name": {
+        "en_US": "Accounts Receivable (PoS)",
+        "ar_001": "الحسابات مستحقة القبض (نقطة البيع)"
+      },
+      "code": "150200",
+      "accountType": "asset_receivable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_150300",
+      "name": {
+        "en_US": "Post Dated Cheques Received",
+        "ar_001": "الشيكات المؤجلة التي تم استلامها"
+      },
+      "code": "150300",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_150400",
+      "name": {
+        "en_US": "Other Receivable",
+        "ar_001": "المستحقات الأخرى"
+      },
+      "code": "150400",
+      "accountType": "asset_receivable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "name": {
+        "en_US": "Outstanding Receipts"
+      },
+      "code": "150800",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "name": {
+        "en_US": "Outstanding Payments"
+      },
+      "code": "150900",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_151000",
+      "name": {
+        "en_US": "VAT Receivable",
+        "ar_001": "ضريبة القيمة المضافة مستحقة القبض"
+      },
+      "code": "151000",
+      "accountType": "asset_receivable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": true,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_151100",
+      "name": {
+        "en_US": "VAT Input",
+        "ar_001": "مُدخلات ضريبة القيمة المضافة"
+      },
+      "code": "151100",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_151101",
+      "name": {
+        "en_US": "Recoverable VAT Input - Postponed Payment",
+        "ar_001": "ضريبة القيمة المضافة القابلة للاسترداد - الدفع المؤجل"
+      },
+      "code": "151101",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_151102",
+      "name": {
+        "en_US": "Recoverable VAT Input - Reverse Charge",
+        "ar_001": "ضريبة القيمة المضافة القابلة للاسترداد - عكس الرسوم"
+      },
+      "code": "151102",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_151200",
+      "name": {
+        "en_US": "Other Debtors",
+        "ar_001": "المدينون الآخرون"
+      },
+      "code": "151200",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_150000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160000",
+      "name": {
+        "en_US": "Cash & Cash Equivalents"
+      },
+      "code": "160000",
+      "accountType": "asset_cash",
+      "active": false,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160100",
+      "name": {
+        "en_US": "Main Bank Account"
+      },
+      "code": "160100",
+      "accountType": "asset_cash",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160101",
+      "name": {
+        "en_US": "Cash at Bank - Main AED Operating Account",
+        "ar_001": "الخزنة الرئيسية"
+      },
+      "code": "160101",
+      "accountType": "asset_cash",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160102",
+      "name": {
+        "en_US": "Cash at Bank - Main Foreign Currency Account",
+        "ar_001": "الخزنة الرئيسية - بالعملة الأجنبية"
+      },
+      "code": "160102",
+      "accountType": "asset_cash",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_suspense_account_id",
+      "name": {
+        "en_US": "Bank Suspense"
+      },
+      "code": "160103",
+      "accountType": "asset_current",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160200",
+      "name": {
+        "en_US": "Main Credit Card",
+        "ar_001": "بطاقات ائتمان Visa و Master"
+      },
+      "code": "160200",
+      "accountType": "liability_credit_card",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160300",
+      "name": {
+        "en_US": "Payment Gateway Credit Card",
+        "ar_001": "بوابة بطاقات الائتمان"
+      },
+      "code": "160300",
+      "accountType": "liability_credit_card",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160400",
+      "name": {
+        "en_US": "Payment Provider Account / Digital Wallet",
+        "ar_001": "حساب PayPal"
+      },
+      "code": "160400",
+      "accountType": "liability_credit_card",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160500",
+      "name": {
+        "en_US": "Manual Visa & Master Cards",
+        "ar_001": "بطاقات ائتمان Visa و Master اليدوية"
+      },
+      "code": "160500",
+      "accountType": "liability_credit_card",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_160600",
+      "name": {
+        "en_US": "Stripe Issuing"
+      },
+      "code": "160600",
+      "accountType": "asset_cash",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_160000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_200000",
+      "name": {
+        "en_US": "Non-current Liabilities"
+      },
+      "code": "200000",
+      "accountType": "liability_non_current",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_200100",
+      "name": {
+        "en_US": "Long-term Loans and Debts"
+      },
+      "code": "200100",
+      "accountType": "liability_non_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_200000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_200101",
+      "name": {
+        "en_US": "Vehicle Loans"
+      },
+      "code": "200101",
+      "accountType": "liability_non_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_200000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210000",
+      "name": {
+        "en_US": "Tax & Statutory Liabilities and Provisions"
+      },
+      "code": "210000",
+      "accountType": "liability_current",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210100",
+      "name": {
+        "en_US": "Accrued - Salaries",
+        "ar_001": "المستحقات - الرواتب"
+      },
+      "code": "210100",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210101",
+      "name": {
+        "en_US": "Accrued - Commissions",
+        "ar_001": "المستحقات - العمولات"
+      },
+      "code": "210101",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210102",
+      "name": {
+        "en_US": "Accrued - Staff Bonus",
+        "ar_001": "المستحقات - مكافآت الموظفين"
+      },
+      "code": "210102",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210103",
+      "name": {
+        "en_US": "Accrued Salaries Increment",
+        "ar_001": "الزيادة في الرواتب المستحقة"
+      },
+      "code": "210103",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210104",
+      "name": {
+        "en_US": "Accrued Other Personnel Cost",
+        "ar_001": "تكاليف الموظفين الأخرى المستحقة"
+      },
+      "code": "210104",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210200",
+      "name": {
+        "en_US": "Accrued - Office Rent",
+        "ar_001": "المستحقات - إيجار المكتب"
+      },
+      "code": "210200",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210300",
+      "name": {
+        "en_US": "Accrued - Utilities",
+        "ar_001": "المستحقات - المرافق"
+      },
+      "code": "210300",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210400",
+      "name": {
+        "en_US": "Accrued - Audit and Professional Fees",
+        "ar_001": "المستحقات - رسوم التدقيق"
+      },
+      "code": "210400",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210500",
+      "name": {
+        "en_US": "Accrued - Telephone",
+        "ar_001": "المستحقات - الهاتف"
+      },
+      "code": "210500",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210600",
+      "name": {
+        "en_US": "Accrued - Sponsorship",
+        "ar_001": "المستحقات - الرعاية"
+      },
+      "code": "210600",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210700",
+      "name": {
+        "en_US": "Accrued Others",
+        "ar_001": "المستحقات الأخرى "
+      },
+      "code": "210700",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_210800",
+      "name": {
+        "en_US": "Accrued Customs Duties",
+        "ar_001": "جمارك دبي المستحقة"
+      },
+      "code": "210800",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_210000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220000",
+      "name": {
+        "en_US": "Payables"
+      },
+      "code": "220000",
+      "accountType": "liability_payable",
+      "active": false,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220100",
+      "name": {
+        "en_US": "Leave Days Provision",
+        "ar_001": "توفير أيام الإجازة"
+      },
+      "code": "220100",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220101",
+      "name": {
+        "en_US": "Leave Tickets Provision",
+        "ar_001": "توفير تذاكر الإجازات"
+      },
+      "code": "220101",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220102",
+      "name": {
+        "en_US": "End of Service Provision",
+        "ar_001": "مكافأة نهاية الخدمة"
+      },
+      "code": "220102",
+      "accountType": "liability_non_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220103",
+      "name": {
+        "en_US": "Social Insurance Payable",
+        "ar_001": "الضمان الاجتماعي مستحق الدفع"
+      },
+      "code": "220103",
+      "accountType": "liability_payable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220104",
+      "name": {
+        "en_US": "DEWS Payable",
+        "ar_001": "المدفوعات المستحقة لخطة DEWS"
+      },
+      "code": "220104",
+      "accountType": "liability_payable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220200",
+      "name": {
+        "en_US": "VAT Output",
+        "ar_001": "مُخرجات ضريبة القيمة المضافة"
+      },
+      "code": "220200",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_220201",
+      "name": {
+        "en_US": "VAT Output - Postponed Payment",
+        "ar_001": "مُخرجات ضريبة القيمة المضافة - الدفع المؤجل"
+      },
+      "code": "220201",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_220000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_230000",
+      "name": {
+        "en_US": "Deferred Income"
+      },
+      "code": "230000",
+      "accountType": "liability_current",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_230100",
+      "name": {
+        "en_US": "Payables",
+        "ar_001": "المبالغ مستحقة الدفع"
+      },
+      "code": "230100",
+      "accountType": "liability_payable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_230000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_230101",
+      "name": {
+        "en_US": "Non-trade Payables"
+      },
+      "code": "230101",
+      "accountType": "liability_payable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_230000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_230102",
+      "name": {
+        "en_US": "Credit Notes to Customers",
+        "ar_001": "إشعارات العملاء الدائنة"
+      },
+      "code": "230102",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_230000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_230200",
+      "name": {
+        "en_US": "VAT Payable",
+        "ar_001": "ضريبة القيمة المضافة مستحقة الدفع"
+      },
+      "code": "230200",
+      "accountType": "liability_payable",
+      "active": true,
+      "reconcile": true,
+      "nonTrade": true,
+      "parentXmlid": "uae_account_230000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_240000",
+      "name": {
+        "en_US": "Accrued Expenses"
+      },
+      "code": "240000",
+      "accountType": "liability_current",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_240100",
+      "name": {
+        "en_US": "Deferred Income",
+        "ar_001": "الدخل المؤجل"
+      },
+      "code": "240100",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_240000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_240200",
+      "name": {
+        "en_US": "Deferred Revenues - Other",
+        "ar_001": "الإيرادات المؤجلة - أخرى"
+      },
+      "code": "240200",
+      "accountType": "liability_current",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_240000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400000",
+      "name": {
+        "en_US": "Cost of Goods Sold"
+      },
+      "code": "400000",
+      "accountType": "expense_direct_cost",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400100",
+      "name": {
+        "en_US": "Cost of Goods Sold in Trading",
+        "ar_001": "تكلفة البضائع المباعة في التجارة"
+      },
+      "code": "400100",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "Expenses for purchasing goods held for resale in trading activities.",
+        "ar": "نفقات شراء البضائع المحتفظ بها لإعادة بيعها في الأنشطة التجارية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400200",
+      "name": {
+        "en_US": "Cost Of Goods Sold I/C Sales",
+        "ar_001": "تكلفة البضائع المباعة I/C"
+      },
+      "code": "400200",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "Expenses for goods sold through intercompany transactions.",
+        "ar": "نفقات البضائع المباعة من خلال المعاملات بين الشركات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400400",
+      "name": {
+        "en_US": "Raw materials",
+        "ar_001": "المواد الخام"
+      },
+      "code": "400400",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "All goods purchased as raw materials used by your activity",
+        "ar": "كافة السلع التي تم شراؤها كمواد خام المستخدمة في أنشطتك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400500",
+      "name": {
+        "en_US": "Consumables",
+        "ar_001": "المواد الاستهلاكية"
+      },
+      "code": "400500",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "Consumables bought and used in the context of your activity",
+        "ar": "المواد الاستهلاكية التي تم شراؤها واستخدامها في سياق نشاطك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400600",
+      "name": {
+        "en_US": "Studies & works",
+        "ar_001": "الدراسات والأعمال"
+      },
+      "code": "400600",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "Compensation and fees paid to other parties",
+        "ar": "التعويضات والرسوم المدفوعة لأطراف أخرى"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400700",
+      "name": {
+        "en_US": "General subcontracting",
+        "ar_001": "التعاقد من الباطن"
+      },
+      "code": "400700",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "Compensation and fees with other partners that act as subcontractors or consultants for your activity",
+        "ar": "التعويضات والرسوم مع الشركاء الآخرين الذين يعملون كمتعاقدين من الباطن أو مستشارين لنشاطك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_400800",
+      "name": {
+        "en_US": "Goods for resale",
+        "ar_001": "البضائع المخصصة لإعادة البيع"
+      },
+      "code": "400800",
+      "accountType": "expense_direct_cost",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_400000",
+      "description": {
+        "en_US": "Goods you buy to resale later, as part of your activity",
+        "ar": "البضائع التي تشتريها لإعادة بيعها لاحقًا، كجزء من نشاطك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410000",
+      "name": {
+        "en_US": "Personnel Costs"
+      },
+      "code": "410000",
+      "accountType": "expense",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410100",
+      "name": {
+        "en_US": "Basic Salary",
+        "ar_001": "الراتب الأساسي"
+      },
+      "code": "410100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for employees' base salaries.",
+        "ar": "نفقات الرواتب الأساسية للموظفين."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410200",
+      "name": {
+        "en_US": "Housing Allowance",
+        "ar_001": "بدل السكن"
+      },
+      "code": "410200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for housing benefits provided to employees.",
+        "ar": "نفقات بدل السكن المقدمة للموظفين."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410300",
+      "name": {
+        "en_US": "Transportation Allowance",
+        "ar_001": "بدل المواصلات"
+      },
+      "code": "410300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for transportation benefits provided to employees.",
+        "ar": "نفقات بدل المواصلات المقدمة للموظفين."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410400",
+      "name": {
+        "en_US": "Staff Other Allowances",
+        "ar_001": "بدلات الموظفين الأخرى "
+      },
+      "code": "410400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Compensation costs for employees and manual workers employed by the company"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410500",
+      "name": {
+        "en_US": "Sales Commission",
+        "ar_001": "عمولة المبيعات"
+      },
+      "code": "410500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for commissions paid on sales performance.",
+        "ar": "نفقات العمولات المدفوعة على أداء المبيعات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410600",
+      "name": {
+        "en_US": "Employee Other Benefits"
+      },
+      "code": "410600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for additional employee benefits not classified under salaries, allowances, or insurance."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410700",
+      "name": {
+        "en_US": "Leave Salary",
+        "ar_001": "راتب الإجازة"
+      },
+      "code": "410700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for salaries paid to employees during leave periods.",
+        "ar": "نفقات الرواتب المدفوعة للموظفين خلال فترات الإجازة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_410800",
+      "name": {
+        "en_US": "Leave Ticket",
+        "ar_001": "تذاكر الإجازات"
+      },
+      "code": "410800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for travel tickets provided to employees during leave.",
+        "ar": "نفقات تذاكر السفر المقدمة للموظفين أثناء الإجازة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411000",
+      "name": {
+        "en_US": "Life Insurance",
+        "ar_001": "التأمين على الحياة"
+      },
+      "code": "411000",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for life insurance premiums for employees.",
+        "ar": "نفقات أقساط التأمين على الحياة للموظفين."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411100",
+      "name": {
+        "en_US": "Medical Insurance",
+        "ar_001": "التأمين الصحي"
+      },
+      "code": "411100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for medical insurance coverage for employees.",
+        "ar": "تكاليف التأمين الطبي للموظفين."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411200",
+      "name": {
+        "en_US": "Hiring & Mobilization"
+      },
+      "code": "411200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for recruitment, onboarding, and employee relocation or mobilization costs."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411300",
+      "name": {
+        "en_US": "Visa Expenses",
+        "ar_001": "تكاليف إصدار الإضافة"
+      },
+      "code": "411300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for employee visa processing and renewals.",
+        "ar": "نفقات معالجة وتجديد تأشيرات الموظفين."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411400",
+      "name": {
+        "en_US": "Sponsorship Fees",
+        "ar_001": "رسوم الرعاية"
+      },
+      "code": "411400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Fees paid for sponsorships or promotional partnerships.",
+        "ar": "الرسوم المدفوعة مقابل الرعاية أو الشراكات الترويجية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411500",
+      "name": {
+        "en_US": "Uniform",
+        "ar_001": "الزي الرسمي "
+      },
+      "code": "411500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for employee uniforms and related apparel.",
+        "ar": "نفقات زي الموظفين والملابس ذات الصلة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411600",
+      "name": {
+        "en_US": "Staff Development & Training"
+      },
+      "code": "411600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for employee training, development programs, and professional courses."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411700",
+      "name": {
+        "en_US": "Personnel Cost Others",
+        "ar_001": "تكاليف الموظفين أخرى"
+      },
+      "code": "411700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Company's personel costs excluding compensations, contributions and vouchers"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_411900",
+      "name": {
+        "en_US": "End Of Service Indemnity",
+        "ar_001": "تعويض نهاية الخدمة"
+      },
+      "code": "411900",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_410000",
+      "description": {
+        "en_US": "Expenses for end-of-service benefits and gratuity obligations.",
+        "ar": "نفقات استحقاقات نهاية الخدمة والالتزامات المتعلقة بالمكافآت."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420000",
+      "name": {
+        "en_US": "Administrative costs"
+      },
+      "code": "420000",
+      "accountType": "expense",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420100",
+      "name": {
+        "en_US": "Office Rent",
+        "ar_001": "إيجار المكتب"
+      },
+      "code": "420100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Rental fees related to your workplace",
+        "ar": "رسوم الإيجار المتعلقة بمكان عملك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420200",
+      "name": {
+        "en_US": "Office supplies",
+        "ar_001": "مستلزمات المكتب"
+      },
+      "code": "420200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Various supplies bought for your workplace or office, like pencils, paper etc",
+        "ar": "اللوازم المتنوعة التي تم شراؤها لمكان عملك أو مكتبك، مثل أقلام الرصاص والورق وما إلى ذلك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420300",
+      "name": {
+        "en_US": "Office services",
+        "ar_001": "الخدمات المكتبية"
+      },
+      "code": "420300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "All expenses made for your office or workplace that are not material goods",
+        "ar": "جميع النفقات التي تم إنفاقها على مكتبك أو مكان عملك والتي ليست سلعًا مادية"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420400",
+      "name": {
+        "en_US": "Customs",
+        "ar_001": "الجمارك"
+      },
+      "code": "420400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Customs fees incurred while importing goods from outside of the European Union",
+        "ar": "الرسوم الجمركية المستحقة عند استيراد البضائع من خارج الاتحاد الأوروبي"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420500",
+      "name": {
+        "en_US": "Warehouse Rent",
+        "ar_001": "إيجار المستودع"
+      },
+      "code": "420500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for rental of warehouse facilities.",
+        "ar": "نفقات استئجار مرافق المستودعات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420600",
+      "name": {
+        "en_US": "Water & Electricity",
+        "ar_001": "الماء والكهرباء"
+      },
+      "code": "420600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Bills from your water and energy suppliers",
+        "ar": "الفواتير من موردي المياه والطاقة لديك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420700",
+      "name": {
+        "en_US": "Other Utility Charges",
+        "ar_001": "رسوم المرافق الأخرى"
+      },
+      "code": "420700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for utilities not classified elsewhere.",
+        "ar": "نفقات المرافق العامة غير المصنفة في مكان آخر."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420800",
+      "name": {
+        "en_US": "Telephone",
+        "ar_001": "الهاتف"
+      },
+      "code": "420800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Internet or phone bills incurred ",
+        "ar": "فواتير الإنترنت أو الهاتف المستحقة"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_420900",
+      "name": {
+        "en_US": "Others - Communication",
+        "ar_001": "غير ذلك - خدمات التواصل"
+      },
+      "code": "420900",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for communication services not classified elsewhere.",
+        "ar": "نفقات خدمات الاتصالات غير المصنفة في مكان آخر."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421000",
+      "name": {
+        "en_US": "Web Site Hosting Fees",
+        "ar_001": "رسوم استضافة الموقع الإلكتروني"
+      },
+      "code": "421000",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for hosting and maintaining company websites.",
+        "ar": "نفقات استضافة وصيانة المواقع الإلكترونية للشركة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421100",
+      "name": {
+        "en_US": "Maintenance",
+        "ar_001": "الصيانة"
+      },
+      "code": "421100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for maintenance and repair of property and equipment.",
+        "ar": "نفقات صيانة وإصلاح الممتلكات والمعدات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421200",
+      "name": {
+        "en_US": "Security & Guard",
+        "ar_001": "الأمن والحراسة"
+      },
+      "code": "421200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for security and guard services.",
+        "ar": "نفقات خدمات الأمن والحراسة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421300",
+      "name": {
+        "en_US": "Software",
+        "ar_001": "النظام البرمجي"
+      },
+      "code": "421300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Licenses or computer services (like repairs or upgrades)",
+        "ar": "التراخيص أو خدمات الكمبيوتر (مثل الإصلاحات أو الترقيات)"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421400",
+      "name": {
+        "en_US": "Cleaning",
+        "ar_001": "النظافة"
+      },
+      "code": "421400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for cleaning services and supplies.",
+        "ar": "نفقات خدمات التنظيف والمستلزمات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421500",
+      "name": {
+        "en_US": "Kitchen and Buffet Expenses",
+        "ar_001": "نفقات المطبخ والبوفيه"
+      },
+      "code": "421500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for kitchen supplies, staff meals, and refreshments.",
+        "ar": "نفقات مستلزمات المطبخ ووجبات الموظفين والمرطبات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421600",
+      "name": {
+        "en_US": "Bar & Restaurant",
+        "ar_001": "البار والمطعم"
+      },
+      "code": "421600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses incurred when eating or drinking at bars or restaurants",
+        "ar": "النفقات المتكبدة عند تناول الطعام أو الشراب في الحانات أو المطاعم"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421700",
+      "name": {
+        "en_US": "Subscriptions",
+        "ar_001": "الاشتراكات"
+      },
+      "code": "421700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for subscriptions to software, services, or publications.",
+        "ar": "نفقات الاشتراكات في البرامج أو الخدمات أو المنشورات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421800",
+      "name": {
+        "en_US": "Others - Office Various Expenses",
+        "ar_001": "غير ذلك - النفقات المكتبية المتنوعة"
+      },
+      "code": "421800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Services related to the maintenance of your worplace, like repair or cleaning fees",
+        "ar": "الخدمات المتعلقة بصيانة مكان عملك، مثل رسوم الإصلاح أو التنظيف"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_421900",
+      "name": {
+        "en_US": "Audit Fees",
+        "ar_001": "رسوم التدقيق"
+      },
+      "code": "421900",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Bills from your accountant or accounting firm",
+        "ar": "الفواتير من المحاسب الخاص بك أو شركة المحاسبة"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422000",
+      "name": {
+        "en_US": "Legal fees",
+        "ar_001": "الرسوم القانونية"
+      },
+      "code": "422000",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Bills from lawyers, fees paid to the justice system",
+        "ar": "فواتير المحامين والرسوم المدفوعة لنظام العدالة"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422100",
+      "name": {
+        "en_US": "Administration fees",
+        "ar_001": "الرسوم الإدارية"
+      },
+      "code": "422100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Services incurred for the administration of your business (excluding supplies)",
+        "ar": "الخدمات المتكبدة لإدارة عملك (باستثناء الإمدادات)"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422200",
+      "name": {
+        "en_US": "Membership fees",
+        "ar_001": "رسوم العضوية"
+      },
+      "code": "422200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Subscriptions to clubs and associations related to your business",
+        "ar": "الاشتراكات في الأندية والجمعيات ذات الصلة بعملك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422300",
+      "name": {
+        "en_US": "Trade License Fees",
+        "ar_001": "رسوم الرخصة التجارية"
+      },
+      "code": "422300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for obtaining or renewing trade licenses.",
+        "ar": "نفقات الحصول على التراخيص التجارية أو تجديدها."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422400",
+      "name": {
+        "en_US": "Others - Professional Fees",
+        "ar_001": "غير ذلك - الخدمات المهنية"
+      },
+      "code": "422400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Fees paid for professional services not classified elsewhere.",
+        "ar": "الرسوم المدفوعة مقابل الخدمات المهنية غير المصنفة في مكان آخر."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422500",
+      "name": {
+        "en_US": "Consultancy Fees",
+        "ar_001": "الرسوم الاستشارية"
+      },
+      "code": "422500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Fees paid for consulting and advisory services.",
+        "ar": "رسوم الاستشارات والخدمات الاستشارية المدفوعة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422600",
+      "name": {
+        "en_US": "Air tickets",
+        "ar_001": "تذاكر الطيران"
+      },
+      "code": "422600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "All expenses related to travel by plane",
+        "ar": "جميع النفقات المتعلقة بالسفر بالطائرة"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422700",
+      "name": {
+        "en_US": "Hotel",
+        "ar_001": "الفندق"
+      },
+      "code": "422700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Hotel or B&B bills incurred during business trips",
+        "ar": "فواتير الفنادق أو المبيت والإفطار المتكبدة أثناء رحلات العمل"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422800",
+      "name": {
+        "en_US": "Public Transportation",
+        "ar_001": "المواصلات العامة"
+      },
+      "code": "422800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Travel expenses done using public transportation (metro, bus, tramways, ...)",
+        "ar": "مصاريف السفر التي تتم باستخدام وسائل النقل العام (المترو، الحافلة، الترام، ...)"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_422900",
+      "name": {
+        "en_US": "Meals",
+        "ar_001": "الوجبات"
+      },
+      "code": "422900",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Food or drinks incurred outside of bars or restaurants, like receptions, canteen and food delivery, etc",
+        "ar": "الأطعمة والمشروبات التي يتم تناولها خارج الحانات أو المطاعم، مثل حفلات الاستقبال والكافتيريا وتوصيل الطعام، وما إلى ذلك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423000",
+      "name": {
+        "en_US": "Other travel costs",
+        "ar_001": "تكاليف السفر الأخرى"
+      },
+      "code": "423000",
+      "accountType": "expense",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses incurred during business trips (Excluding Flights, Hotels, Daily expenses, public transportation)",
+        "ar": "النفقات المتكبدة أثناء رحلات العمل (باستثناء الرحلات الجوية والفنادق والنفقات اليومية والمواصلات العامة)"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423100",
+      "name": {
+        "en_US": "Per Diem",
+        "ar_001": "النثريات / البدل اليومي"
+      },
+      "code": "423100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for daily allowances provided during business travel.",
+        "ar": "نفقات البدلات اليومية المقدمة أثناء السفر في مهام عمل."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423200",
+      "name": {
+        "en_US": "Management & Administrative Training",
+        "ar_001": "التدريب"
+      },
+      "code": "423200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Training fees not including food and drinks",
+        "ar": "رسوم التدريب لا تشمل الطعام والمشروبات"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423300",
+      "name": {
+        "en_US": "Vehicle Expenses",
+        "ar_001": "نفقات المركبات"
+      },
+      "code": "423300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses made for the repair and maintenance of a vehicle",
+        "ar": "النفقات التي تم تكبدها لإصلاح وصيانة المركبة"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423310",
+      "name": {
+        "en_US": "Vehicle rent",
+        "ar_001": "إيجار المكركبة"
+      },
+      "code": "423310",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Rental of cars, including shared services, but excluding leasing",
+        "ar": "تأجير السيارات، بما في ذلك الخدمات المشتركة، باستثناء التأجير طويل الأجل "
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423320",
+      "name": {
+        "en_US": "Fuel",
+        "ar_001": "الوقود"
+      },
+      "code": "423320",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "All fuel expenses for a car",
+        "ar": "جميع تكاليف الوقود للسيارة"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423400",
+      "name": {
+        "en_US": "Convoyance Expenses",
+        "ar_001": "نفقات النقل"
+      },
+      "code": "423400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for employee travel and local transportation.",
+        "ar": "نفقات سفر الموظفين ووسائل النقل المحلية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423500",
+      "name": {
+        "en_US": "Insurance",
+        "ar_001": "التأمين"
+      },
+      "code": "423500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for insurance premiums covering business operations or assets.",
+        "ar": "نفقات أقساط التأمين التي تغطي العمليات التجارية أو الأصول."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423510",
+      "name": {
+        "en_US": "Fire insurance",
+        "ar_001": "التأمين ضد الحرائق"
+      },
+      "code": "423510",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Fees related to insurance to protect your property (building and content) against fire or other natural catastrophies",
+        "ar": "الرسوم المتعلقة بالتأمين لحماية ممتلكاتك (المبنى والمحتويات) ضد الحرائق أو الكوارث الطبيعية الأخرى"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423520",
+      "name": {
+        "en_US": "Professional insurance",
+        "ar_001": "التأمين المهني"
+      },
+      "code": "423520",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "All fees related to insurance taken in the context of your business",
+        "ar": "جميع الرسوم المتعلقة بالتأمين المتخذة في سياق عملك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423530",
+      "name": {
+        "en_US": "Legal protection insurance",
+        "ar_001": "تأمين الحماية القانونية"
+      },
+      "code": "423530",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Insurance against legal costs incurred in the context of your activity",
+        "ar": "التأمين ضد التكاليف القانونية المتكبدة في سياق نشاطك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423540",
+      "name": {
+        "en_US": "Professional Liability Insurance",
+        "ar_001": "تأمين المسؤولية المهنية"
+      },
+      "code": "423540",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Insurance for damage caused to third parties",
+        "ar": "التأمين ضد الأضرار التي تلحق بالغير"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423600",
+      "name": {
+        "en_US": "Gifts & Donations",
+        "ar_001": "الهدايا والتبرعات"
+      },
+      "code": "423600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Business gifts to clients over 210 AED",
+        "ar": "هدايا الشركات للعملاء التي تتجاوز قيمتها 22يال سعودي"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423700",
+      "name": {
+        "en_US": "Courier",
+        "ar_001": "الشحن"
+      },
+      "code": "423700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for courier and parcel delivery services.",
+        "ar": "نفقات خدمات البريد السريع وتسليم الطرود."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423800",
+      "name": {
+        "en_US": "Other - Advertising Expenses",
+        "ar_001": "غير ذلك - تكاليف الإعلان"
+      },
+      "code": "423800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Publicity fees for your activity, including promotional material",
+        "ar": "رسوم الدعاية لنشاطك، بما في ذلك المواد الترويجية"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_423900",
+      "name": {
+        "en_US": "Amortization on Leasehold Improvement",
+        "ar_001": "إهلاك تحسينات العقارات المؤجرة"
+      },
+      "code": "423900",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for amortizing leasehold improvement costs.",
+        "ar": "نفقات إهلاك تكاليف تحسينات حق الانتفاع بالعقار"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424000",
+      "name": {
+        "en_US": "Depreciation on Right of Use Asset (IFRS 16)",
+        "ar_001": "الإهلاك لأصل حق الاستخدام (IFRS 16)"
+      },
+      "code": "424000",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of right-of-use assets under IFRS 16.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة أصول حق الاستخدام وفقًا للمعيار الدولي لإعداد التقارير المالية IFRS 16."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424100",
+      "name": {
+        "en_US": "Depreciation Of Furniture & Office Equipment",
+        "ar_001": "إهلاك الأثاث والمعدات المكتبية"
+      },
+      "code": "424100",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of furniture and office equipment over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأثاث والمعدات المكتبية على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424200",
+      "name": {
+        "en_US": "Depreciation Of Computer Hard & Soft",
+        "ar_001": "إهلاك أجهزة الكمبيوتر الثابتة والبرمجيات"
+      },
+      "code": "424200",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of computer hardware and software over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة أجهزة وبرامج الحاسوب على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424300",
+      "name": {
+        "en_US": "Depreciation Of Motor Vehicles",
+        "ar_001": "إهلاك المركبات ذات المحركات"
+      },
+      "code": "424300",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses depreciation of the cost of motor vehicles over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة المركبات على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424400",
+      "name": {
+        "en_US": "Depreciation of Construction",
+        "ar_001": "إهلاك البناء"
+      },
+      "code": "424400",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of construction-related assets over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأصول المتعلقة بالإنشاء على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424500",
+      "name": {
+        "en_US": "Depreciation of Installations",
+        "ar_001": "إهلاك المنشآت"
+      },
+      "code": "424500",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of installation-related assets over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأصول المتعلقة بالتركيب على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424600",
+      "name": {
+        "en_US": "Depreciation of Machine & Tools",
+        "ar_001": "إهلاك الآلات والأدوات"
+      },
+      "code": "424600",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of machinery and tools over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الآلات والأدوات على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424700",
+      "name": {
+        "en_US": "Depreciation of Other Property",
+        "ar_001": "إهلاك الممتلكات الأخرى"
+      },
+      "code": "424700",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of other property assets over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة الأصول العقارية الأخرى على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424800",
+      "name": {
+        "en_US": "Depreciation of Vehicle Aceessories",
+        "ar_001": "إهلاك ملحقات السيارة"
+      },
+      "code": "424800",
+      "accountType": "expense_depreciation",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for depreciation of vehicle accessories over their useful life.",
+        "ar": "نفقات الإهلاك الناتجة عن التوزيع المنهجي لتكلفة ملحقات المركبات على مدى عمرها الإنتاجي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_424900",
+      "name": {
+        "en_US": "Others",
+        "ar_001": "غير ذلك"
+      },
+      "code": "424900",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_420000",
+      "description": {
+        "en_US": "Expenses for miscellaneous items not classified elsewhere.",
+        "ar": "نفقات العناصر المتنوعة غير المصنفة في مكان آخر."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430000",
+      "name": {
+        "en_US": "Finance Costs"
+      },
+      "code": "430000",
+      "accountType": "expense",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430100",
+      "name": {
+        "en_US": "Other Bank Charges",
+        "ar_001": "الرسوم البنكية الأخرى"
+      },
+      "code": "430100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Nasty charges and interests from your bank",
+        "ar": "رسوم وفوائد باهظة من البنك الخاص بك"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430200",
+      "name": {
+        "en_US": "Credit Card Charges",
+        "ar_001": "رسوم بطاقة الائتمان"
+      },
+      "code": "430200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Fees charged by banks for credit card transactions.",
+        "ar": "الرسوم التي تفرضها البنوك على معاملات البطاقات الائتمانية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430300",
+      "name": {
+        "en_US": "Bank Finance & Loan Charges",
+        "ar_001": "الرسوم البنكية للتمويل والقروض"
+      },
+      "code": "430300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Expenses for interest and charges on bank loans or facilities.",
+        "ar": "نفقات الفوائد والرسوم على القروض أو التسهيلات المصرفية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430400",
+      "name": {
+        "en_US": "Air Miles Card Charges",
+        "ar_001": "رسوم بطاقة Air Miles"
+      },
+      "code": "430400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Fees associated with corporate air miles or rewards cards.",
+        "ar": "الرسوم المرتبطة ببطاقات المكافآت أو الأميال الجوية للشركات."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430500",
+      "name": {
+        "en_US": "Credit Card Swipe Charges",
+        "ar_001": "رسوم استخدام البطاقة الائتمانية"
+      },
+      "code": "430500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Fees for processing payments through credit card terminals.",
+        "ar": "رسوم معالجة المدفوعات عبر أجهزة بطاقات الائتمان."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430600",
+      "name": {
+        "en_US": "PayPal Charges",
+        "ar_001": "رسوم PayPal"
+      },
+      "code": "430600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Fees paid for processing payments through PayPal.",
+        "ar": "الرسوم المدفوعة لمعالجة المدفوعات عبر PayPal."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430700",
+      "name": {
+        "en_US": "Loss on Difference on Exchange",
+        "ar_001": "الخسارة الناجمة عن فرق سعر صرف العملة"
+      },
+      "code": "430700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Losses from unfavorable foreign exchange rate differences.",
+        "ar": "الخسائر الناجمة عن فروق أسعار الصرف غير المواتية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_430800",
+      "name": {
+        "en_US": "Cash Discount Loss",
+        "ar_001": "خسائر الخصومات النقدية"
+      },
+      "code": "430800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_430000",
+      "description": {
+        "en_US": "Reductions in revenue from discounts granted for early payments.",
+        "ar": "انخفاض الإيرادات جراء الخصومات الممنوحة في حالة الدفع المبكر."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440000",
+      "name": {
+        "en_US": "Other and Non-Operating Costs"
+      },
+      "code": "440000",
+      "accountType": "expense",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440100",
+      "name": {
+        "en_US": "Write Off Receivables & Payables",
+        "ar_001": "شطب المستحقات والمدفوعات"
+      },
+      "code": "440100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Expenses from uncollectible receivables or unrecoverable payables.",
+        "ar": "النفقات من المستحقات غير القابلة للتحصيل أو المدفوعات غير القابلة للاسترداد."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440200",
+      "name": {
+        "en_US": "Write Off Inventory",
+        "ar_001": "شطب المخزون"
+      },
+      "code": "440200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Expenses for inventory items written off as obsolete or lost.",
+        "ar": "نفقات بنود المخزون التي تم شطبها باعتبارها متقادمة أو مفقودة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440300",
+      "name": {
+        "en_US": "Provision for Doubtful Debts",
+        "ar_001": "مخصصات الديون المشكوك في تحصيلها"
+      },
+      "code": "440300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Expenses for estimated uncollectible customer receivables.",
+        "ar": "نفقات مستحقات العملاء التي يُقدر أنها غير قابلة للتحصيل."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440400",
+      "name": {
+        "en_US": "Cash Shortage",
+        "ar_001": "نقص السيولة النقدية"
+      },
+      "code": "440400",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Losses from shortages identified during cash counts.",
+        "ar": "الخسائر الناجمة عن النقص الذي تم تحديده أثناء عمليات الجرد النقدي."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440500",
+      "name": {
+        "en_US": "Others - Provision & Write off",
+        "ar_001": "غير ذلك - المخصصات والشطب"
+      },
+      "code": "440500",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Expenses for provisions and write-offs not classified elsewhere.",
+        "ar": "نفقات المخصصات والشطب غير المصنفة في مكان آخر."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440600",
+      "name": {
+        "en_US": "Amortisation of Preoperating Expenses",
+        "ar_001": "إهلاك نفقات ما قبل التشغيل"
+      },
+      "code": "440600",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Expenses for amortizing preoperating and startup costs.",
+        "ar": "نفقات إهلاك تكاليف ما قبل التشغيل وتكاليف بدء التشغيل."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440700",
+      "name": {
+        "en_US": "Loss On Fixed Assets Disposal",
+        "ar_001": "الخسارة الناجمة عن التصرف في الأصول الثابتة"
+      },
+      "code": "440700",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Losses recognized on the disposal of fixed assets.",
+        "ar": "الخسائر المعترف بها عند بيع الأصول الثابتة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440800",
+      "name": {
+        "en_US": "Disposal of Business Branch",
+        "ar_001": "التصرف في الفرع التجاري"
+      },
+      "code": "440800",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Losses related to the disposal of a business branch.",
+        "ar": "الخسائر المتعلقة بالتصرف في فرع من فروع الأعمال."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_440900",
+      "name": {
+        "en_US": "Income Tax",
+        "ar_001": "ضريبة الدخل"
+      },
+      "code": "440900",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Taxes levied on the company's taxable income.",
+        "ar": "الضرائب المفروضة على الدخل الخاضع للضريبة للشركة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_441000",
+      "name": {
+        "en_US": "Previous Year Adjustments Account",
+        "ar_001": "حساب تعديلات السنة السابقة"
+      },
+      "code": "441000",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Adjustments for prior year accounting corrections or accruals.",
+        "ar": "التعديلات المتعلقة بالتصحيحات أو المستحقات المحاسبية للسنة السابقة."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_441100",
+      "name": {
+        "en_US": "Property Tax",
+        "ar_001": "ضريبة الممتلكات"
+      },
+      "code": "441100",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Local taxes that have to paid due to the ownership of property",
+        "ar": "الضرائب المحلية التي يجب دفعها بسبب ملكية العقار"
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_441200",
+      "name": {
+        "en_US": "Other Non Operating Expenses",
+        "ar_001": "النفقات غير التشغيلية الأخرى"
+      },
+      "code": "441200",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Expenses not directly related to core business operations.",
+        "ar": "النفقات غير المرتبطة مباشرة بالعمليات التجارية الأساسية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_441300",
+      "name": {
+        "en_US": "Closing Account",
+        "ar_001": "الحساب الختامي"
+      },
+      "code": "441300",
+      "accountType": "expense",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_440000",
+      "description": {
+        "en_US": "Temporary account used for year-end closing adjustments.",
+        "ar": "حساب مؤقت يستخدم لتسويات إقفال السنة المالية."
+      },
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500000",
+      "name": {
+        "en_US": "Operating Income"
+      },
+      "code": "500000",
+      "accountType": "income",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500100",
+      "name": {
+        "en_US": "Sales Account",
+        "ar_001": "حساب المبيعات"
+      },
+      "code": "500100",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500200",
+      "name": {
+        "en_US": "Sales of I/C",
+        "ar_001": "مبيعات I/C"
+      },
+      "code": "500200",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500300",
+      "name": {
+        "en_US": "Management Consultancy Fees",
+        "ar_001": "رسوم الاستشارات الإدارية"
+      },
+      "code": "500300",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500400",
+      "name": {
+        "en_US": "Sales from Other Region",
+        "ar_001": "المبيعات من مناطق أخرى"
+      },
+      "code": "500400",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500500",
+      "name": {
+        "en_US": "Advertising Income",
+        "ar_001": "إيرادات الإعلانات"
+      },
+      "code": "500500",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500600",
+      "name": {
+        "en_US": "Branding Income",
+        "ar_001": "دخل العلامة التجارية"
+      },
+      "code": "500600",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_500700",
+      "name": {
+        "en_US": "Service Income",
+        "ar_001": "الدخل الناتج عن الخدمات"
+      },
+      "code": "500700",
+      "accountType": "income",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_500000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510000",
+      "name": {
+        "en_US": "Non-operating Income"
+      },
+      "code": "510000",
+      "accountType": "income_other",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510100",
+      "name": {
+        "en_US": "Space Rental Income",
+        "ar_001": "إيرادات تأجير المساحات"
+      },
+      "code": "510100",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_510000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510200",
+      "name": {
+        "en_US": "Gain On Difference Of Exchange",
+        "ar_001": "الأرباح الناجمة عن فرق سعر صرف العملة"
+      },
+      "code": "510200",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_510000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510300",
+      "name": {
+        "en_US": "Excess in Till",
+        "ar_001": "الفائض في الصندوق"
+      },
+      "code": "510300",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_510000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510400",
+      "name": {
+        "en_US": "Capital Gain",
+        "ar_001": "أرباح رأس المال"
+      },
+      "code": "510400",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_510000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510500",
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "ar_001": "أرباح الخصم النقدي"
+      },
+      "code": "510500",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_510000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_510600",
+      "name": {
+        "en_US": "income_other",
+        "ar_001": "الإيرادات الأخرى"
+      },
+      "code": "510600",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_510000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_520000",
+      "name": {
+        "en_US": "Investment Income"
+      },
+      "code": "520000",
+      "accountType": "income_other",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_520100",
+      "name": {
+        "en_US": "Finance Income"
+      },
+      "code": "520100",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_520000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_520200",
+      "name": {
+        "en_US": "Interest Revenue",
+        "ar_001": "إيرادات الفوائد"
+      },
+      "code": "520200",
+      "accountType": "income_other",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_520000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_600000",
+      "name": {
+        "en_US": "Equity"
+      },
+      "code": "600000",
+      "accountType": "equity",
+      "active": false,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_601000",
+      "name": {
+        "en_US": "Share Capital"
+      },
+      "code": "601000",
+      "accountType": "equity",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_600000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_602000",
+      "name": {
+        "en_US": "Capital Contributions"
+      },
+      "code": "602000",
+      "accountType": "equity",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_600000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_603000",
+      "name": {
+        "en_US": "Statutory & Legal Reserves"
+      },
+      "code": "603000",
+      "accountType": "equity",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_600000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_604000",
+      "name": {
+        "en_US": "Retained Earnings"
+      },
+      "code": "604000",
+      "accountType": "equity",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_600000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_605000",
+      "name": {
+        "en_US": "Dividends paid"
+      },
+      "code": "605000",
+      "accountType": "equity",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": "uae_account_600000",
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_990300",
+      "name": {
+        "en_US": "Off-Balance Sheet Counterpart Account",
+        "ar_001": "الحساب المقابل خارج الميزانية العمومية"
+      },
+      "code": "990300",
+      "accountType": "off_balance",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "uae_account_999999",
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "ar_001": "الأرباح/الخسائر غير الموزعة"
+      },
+      "code": "999999",
+      "accountType": "equity_unaffected",
+      "active": true,
+      "reconcile": false,
+      "nonTrade": null,
+      "parentXmlid": null,
+      "description": null,
+      "depreciationModelXmlid": null
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_3_year_linear",
+      "method": "linear",
+      "methodNumber": 3,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_30_year_linear",
+      "method": "linear",
+      "methodNumber": 30,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "ae_tax_group_5",
+      "name": {
+        "en_US": "VAT 5%"
+      },
+      "countryCode": "AE"
+    },
+    {
+      "xmlid": "ae_tax_group_0",
+      "name": {
+        "en_US": "VAT 0%"
+      },
+      "countryCode": "AE"
+    },
+    {
+      "xmlid": "ae_tax_group_exempted",
+      "name": {
+        "en_US": "VAT Exempted"
+      },
+      "countryCode": "AE"
+    },
+    {
+      "xmlid": "ae_tax_group_reverse_5",
+      "name": {
+        "en_US": "Reverse Charge VAT 5%"
+      },
+      "countryCode": "AE"
+    },
+    {
+      "xmlid": "ae_tax_group_out_of_scope",
+      "name": {
+        "en_US": "Out of Scope"
+      },
+      "countryCode": "AE"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "account_fiscal_position_dubai",
+      "sequence": 10,
+      "name": {
+        "en_US": "Dubai"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_du"]
+    },
+    {
+      "xmlid": "account_fiscal_position_abu_dhabi",
+      "sequence": 20,
+      "name": {
+        "en_US": "Abu Dhabi"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_az"]
+    },
+    {
+      "xmlid": "account_fiscal_position_sharjah",
+      "sequence": 30,
+      "name": {
+        "en_US": "Sharjah"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_sh"]
+    },
+    {
+      "xmlid": "account_fiscal_position_ajman",
+      "sequence": 40,
+      "name": {
+        "en_US": "Ajman"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_aj"]
+    },
+    {
+      "xmlid": "account_fiscal_position_umm_al_quwain",
+      "sequence": 50,
+      "name": {
+        "en_US": "Umm Al Quwain"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_uq"]
+    },
+    {
+      "xmlid": "account_fiscal_position_ras_al_khaima",
+      "sequence": 60,
+      "name": {
+        "en_US": "Ras Al-Khaima"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_rk"]
+    },
+    {
+      "xmlid": "account_fiscal_position_fujairah",
+      "sequence": 70,
+      "name": {
+        "en_US": "Fujairah"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": ["base.state_ae_fu"]
+    },
+    {
+      "xmlid": "account_fiscal_position_uae",
+      "sequence": 75,
+      "name": {
+        "en_US": "United Arab Emirates"
+      },
+      "autoApply": true,
+      "countryCode": "AE",
+      "stateXmlids": []
+    },
+    {
+      "xmlid": "account_fiscal_position_non_uae_countries",
+      "sequence": 80,
+      "name": {
+        "en_US": "Non-United Arab Emirates"
+      },
+      "autoApply": true,
+      "countryCode": null,
+      "stateXmlids": []
+    }
+  ],
+  "countryGroups": [
+    {
+      "xmlid": "gcc_countries_group",
+      "code": "GCC-VAT",
+      "name": {
+        "en_US": "GCC VAT implementing States"
+      },
+      "countryCodes": ["AE", "SA", "BH"]
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "uae_sale_tax_5_dubai",
+      "name": {
+        "en_US": "5% DU"
+      },
+      "description": {
+        "en_US": "Dubai"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["account_fiscal_position_dubai"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(b)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(b)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(b)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(b)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_5_abu_dhabi",
+      "name": {
+        "en_US": "5% AZ"
+      },
+      "description": {
+        "en_US": "Abu Dhabi"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_abu_dhabi"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(a)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(a)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(a)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(a)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_5_sharjah",
+      "name": {
+        "en_US": "5% SH"
+      },
+      "description": {
+        "en_US": "Sharjah"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_sharjah"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(c)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(c)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(c)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(c)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_5_ajman",
+      "name": {
+        "en_US": "5% AJ"
+      },
+      "description": {
+        "en_US": "Ajman"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_ajman"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(d)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(d)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(d)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(d)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_5_umm_al_quwain",
+      "name": {
+        "en_US": "5% UQ"
+      },
+      "description": {
+        "en_US": "Umm Al Quwain"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_umm_al_quwain"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(e)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(e)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(e)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(e)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_5_ras_al_khaima",
+      "name": {
+        "en_US": "5% RK"
+      },
+      "description": {
+        "en_US": "Ras Al-Khaima"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_ras_al_khaima"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(f)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(f)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(f)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(f)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_5_fujairah",
+      "name": {
+        "en_US": "5% FU"
+      },
+      "description": {
+        "en_US": "Fujairah"
+      },
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_fujairah"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["1(g)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["1(g)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["1(g)B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["1(g)T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": null,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["account_fiscal_position_uae"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["4B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["4B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_export_tax",
+      "name": {
+        "en_US": "0% EX"
+      },
+      "description": {
+        "en_US": "Zero-rated exports"
+      },
+      "invoiceLabel": {
+        "en_US": "0% Export"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_sale_tax_5_dubai"],
+      "fiscalPositionXmlids": ["account_fiscal_position_non_uae_countries"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["4B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["4B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_exempted",
+      "name": {
+        "en_US": "0% EXT"
+      },
+      "description": {
+        "en_US": "Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_exempted",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_uae",
+        "account_fiscal_position_non_uae_countries"
+      ],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["5B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["5B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_sale_tax_tourist_refund",
+      "name": {
+        "en_US": "5% TR TS"
+      },
+      "description": {
+        "en_US": "Tax Refunds provided to Tourists under the Tax Refunds for Tourists Scheme"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Tax Refund"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["account_fiscal_position_uae"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["2B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["2T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["2B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["2T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_purchase_tax_5",
+      "name": {
+        "en_US": "5%"
+      },
+      "description": null,
+      "invoiceLabel": {
+        "en_US": "5%"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["account_fiscal_position_uae"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["9B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["9T"],
+          "accountXmlid": "uae_account_151100",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["9B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["9T"],
+          "accountXmlid": "uae_account_151100",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_import_tax",
+      "name": {
+        "en_US": "5% EX ONLY"
+      },
+      "description": {
+        "en_US": "For Non-VAT Registered Importers - Only VAT"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Import"
+      },
+      "amount": "100.0",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_uae",
+        "account_fiscal_position_non_uae_countries"
+      ],
+      "includeBaseAmount": true,
+      "priceIncludeOverride": "tax_included",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "uae_account_420400",
+          "factorPercent": "100",
+          "useInTaxClosing": false
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "uae_account_420400",
+          "factorPercent": "100",
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_purchase_tax_0",
+      "name": {
+        "en_US": "0%"
+      },
+      "description": null,
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_0",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["account_fiscal_position_uae"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "uae_account_151100",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "uae_account_151100",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_purchase_tax_exempted",
+      "name": {
+        "en_US": "0% EXT"
+      },
+      "description": {
+        "en_US": "Exempt"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_exempted",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_uae",
+        "account_fiscal_position_non_uae_countries"
+      ],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": "uae_account_151100",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": "uae_account_151100",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_purchase_postponed_tax",
+      "name": {
+        "en_US": "5% EX P"
+      },
+      "description": {
+        "en_US": "Import Postponed Payment"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Import Postponed"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_5",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["account_fiscal_position_non_uae_countries"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["6B", "10B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["10T"],
+          "accountXmlid": "uae_account_151101",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["6T"],
+          "accountXmlid": "uae_account_220201",
+          "factorPercent": "-100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["6B", "10B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["10T"],
+          "accountXmlid": "uae_account_151101",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["6T"],
+          "accountXmlid": "uae_account_220201",
+          "factorPercent": "-100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_purchase_tax_reverse_charge",
+      "name": {
+        "en_US": "5% R C"
+      },
+      "description": {
+        "en_US": "Foreign and Local supplies subject to reverse charge provisions, both for goods and services"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Reverse Charge"
+      },
+      "amount": "5.0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "active": true,
+      "taxGroupXmlid": null,
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": ["uae_purchase_tax_5"],
+      "fiscalPositionXmlids": ["account_fiscal_position_non_uae_countries"],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["3B", "10B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["10T"],
+          "accountXmlid": "uae_account_151102",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["3T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "-100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["3B", "10B"],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["10T"],
+          "accountXmlid": "uae_account_151102",
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["3T"],
+          "accountXmlid": "uae_account_220200",
+          "factorPercent": "-100",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "uae_out_of_scope",
+      "name": {
+        "en_US": "Out of Scope"
+      },
+      "description": {
+        "en_US": "Supplies outside the purview of the VAT Law"
+      },
+      "invoiceLabel": {
+        "en_US": "Out of Scope"
+      },
+      "amount": "0.0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "active": true,
+      "taxGroupXmlid": "ae_tax_group_out_of_scope",
+      "childrenTaxXmlids": [],
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [
+        "account_fiscal_position_uae",
+        "account_fiscal_position_non_uae_countries"
+      ],
+      "includeBaseAmount": false,
+      "priceIncludeOverride": null,
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "accountXmlid": null,
+          "factorPercent": "100",
+          "useInTaxClosing": null
+        }
+      ]
+    }
+  ],
+  "tagNames": [
+    "1(b)B",
+    "1(b)T",
+    "1(a)B",
+    "1(a)T",
+    "1(c)B",
+    "1(c)T",
+    "1(d)B",
+    "1(d)T",
+    "1(e)B",
+    "1(e)T",
+    "1(f)B",
+    "1(f)T",
+    "1(g)B",
+    "1(g)T",
+    "4B",
+    "5B",
+    "2B",
+    "2T",
+    "9B",
+    "9T",
+    "6B",
+    "10B",
+    "10T",
+    "6T",
+    "3B",
+    "3T"
+  ]
+}

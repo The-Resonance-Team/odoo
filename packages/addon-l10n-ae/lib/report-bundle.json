@@ -1,0 +1,828 @@
+{
+  "provenance": {
+    "module": "l10n_ae",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "columns": 3,
+    "lines": 24,
+    "rootLines": 3,
+    "expressions": 45,
+    "taxTagsExpressions": 26,
+    "aggregationExpressions": 10,
+    "externalExpressions": 9
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": "VAT201 Form",
+    "countryRef": "base.ae",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "tax_report_base",
+        "sequence": 20,
+        "name": "Amount",
+        "expressionLabel": "base"
+      },
+      {
+        "xmlid": "tax_report_tax",
+        "sequence": 30,
+        "name": "VAT Amount",
+        "expressionLabel": "tax"
+      },
+      {
+        "xmlid": "tax_report_adj",
+        "sequence": 40,
+        "name": "Adjustment",
+        "expressionLabel": "adj"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_line_all_sales",
+        "code": null,
+        "name": "VAT on Sales and all other Outputs",
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies",
+        "code": "uae_1",
+        "name": "1. Standard rated supplies in:",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_abu_dhabi",
+        "code": "uae_1a",
+        "name": "a. Abu Dhabi",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 70,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_abu_dhabi_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(a)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(a)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_abu_dhabi_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(a)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(a)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_abu_dhabi_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_dubai",
+        "code": "uae_1b",
+        "name": "b. Dubai",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 80,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_dubai_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(b)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(b)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_dubai_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(b)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(b)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_dubai_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_sharjah",
+        "code": "uae_1c",
+        "name": "c. Sharjah",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 90,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_sharjah_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(c)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(c)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_sharjah_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(c)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(c)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_sharjah_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_ajman",
+        "code": "uae_1d",
+        "name": "d. Ajman",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 100,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_ajman_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(d)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(d)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_ajman_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(d)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(d)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_ajman_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_umm_al_quwain",
+        "code": "uae_1e",
+        "name": "e. Umm Al Quwain",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 110,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_umm_al_quwain_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(e)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(e)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_umm_al_quwain_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(e)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(e)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_umm_al_quwain_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_ras_al_khaima",
+        "code": "uae_1f",
+        "name": "f. Ras Al-Khaima",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 120,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_ras_al_khaima_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(f)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(f)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_ras_al_khaima_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(f)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(f)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_ras_al_khaima_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_supplies_fujairah",
+        "code": "uae_1g",
+        "name": "g. Fujairah",
+        "hierarchyLevel": 5,
+        "parentXmlid": "tax_report_line_standard_rated_supplies",
+        "sequence": 130,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_fujairah_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-1(g)T",
+            "subformula": null,
+            "references": {
+              "tags": ["1(g)T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_fujairah_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-1(g)B",
+            "subformula": null,
+            "references": {
+              "tags": ["1(g)B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_supplies_fujairah_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_tax_refund_tourist",
+        "code": "uae_2",
+        "name": "2. Tax Refunds provided to Tourists under the Tax Refunds for Tourists Scheme",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_tax_refund_tourist_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-2T",
+            "subformula": null,
+            "references": {
+              "tags": ["2T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_tax_refund_tourist_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-2B",
+            "subformula": null,
+            "references": {
+              "tags": ["2B"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_supplies_reverse_charge",
+        "code": "uae_3",
+        "name": "3. Supplies subject to reverse charge provisions",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_supplies_reverse_charge_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-3T",
+            "subformula": null,
+            "references": {
+              "tags": ["3T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_supplies_reverse_charge_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3B",
+            "subformula": null,
+            "references": {
+              "tags": ["3B"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_zero_rated_supplies",
+        "code": "uae_4",
+        "name": "4. Zero-rated supplies",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_zero_rated_supplies_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-4B",
+            "subformula": null,
+            "references": {
+              "tags": ["4B"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_exempt_supplies",
+        "code": "uae_5",
+        "name": "5. Exempt supplies",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_exempt_supplies_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-5B",
+            "subformula": null,
+            "references": {
+              "tags": ["5B"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_import_uae",
+        "code": "uae_6",
+        "name": "6. Goods imported into the UAE",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_import_uae_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-6T",
+            "subformula": null,
+            "references": {
+              "tags": ["6T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_import_uae_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "6B",
+            "subformula": null,
+            "references": {
+              "tags": ["6B"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_adjustment_import_uae",
+        "code": "uae_7",
+        "name": "7. Adjustments to goods imported into the UAE",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_adjustment_import_uae_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "uae_7.base*0.05",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_7"]
+            }
+          },
+          {
+            "xmlid": "tax_report_line_adjustment_import_uae_base",
+            "label": "base",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_all_sales_total",
+        "code": "uae_8",
+        "name": "8. Totals",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_sales",
+        "sequence": 200,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_all_sales_total_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "uae_1a.tax + uae_1b.tax + uae_1c.tax + uae_1d.tax + uae_1e.tax + uae_1f.tax + uae_1g.tax + uae_2.tax + uae_3.tax + uae_6.tax + uae_7.tax",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "uae_1a",
+                "uae_1b",
+                "uae_1c",
+                "uae_1d",
+                "uae_1e",
+                "uae_1f",
+                "uae_1g",
+                "uae_2",
+                "uae_3",
+                "uae_6",
+                "uae_7"
+              ]
+            }
+          },
+          {
+            "xmlid": "tax_report_line_all_sales_total_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "uae_1a.base + uae_1b.base + uae_1c.base + uae_1d.base + uae_1e.base + uae_1f.base + uae_1g.base + uae_2.base + uae_3.base + uae_4.base + uae_5.base + uae_6.base + uae_7.base",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "uae_1a",
+                "uae_1b",
+                "uae_1c",
+                "uae_1d",
+                "uae_1e",
+                "uae_1f",
+                "uae_1g",
+                "uae_2",
+                "uae_3",
+                "uae_4",
+                "uae_5",
+                "uae_6",
+                "uae_7"
+              ]
+            }
+          },
+          {
+            "xmlid": "tax_report_line_all_sales_total_adj",
+            "label": "adj",
+            "engine": "aggregation",
+            "formula": "uae_1a.adj + uae_1b.adj + uae_1c.adj + uae_1d.adj + uae_1e.adj + uae_1f.adj + uae_1g.adj",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_1a", "uae_1b", "uae_1c", "uae_1d", "uae_1e", "uae_1f", "uae_1g"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_all_expense",
+        "code": null,
+        "name": "VAT on Expenses and All Other Inputs",
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_standard_rated_expense",
+        "code": "uae_9",
+        "name": "9. Standard rated expenses",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_expense",
+        "sequence": 220,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_standard_rated_expense_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "9T",
+            "subformula": null,
+            "references": {
+              "tags": ["9T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_expense_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "9B",
+            "subformula": null,
+            "references": {
+              "tags": ["9B"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_standard_rated_expense_adj",
+            "label": "adj",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_expense_supplies_reverse",
+        "code": "uae_10",
+        "name": "10. Supplies subject to the reverse charge provisions",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_expense",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_expense_supplies_reverse_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "10T",
+            "subformula": null,
+            "references": {
+              "tags": ["10T"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_expense_supplies_reverse_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "10B",
+            "subformula": null,
+            "references": {
+              "tags": ["10B"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_all_expense_total",
+        "code": "uae_11",
+        "name": "11. Totals",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_all_expense",
+        "sequence": 240,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_all_expense_total_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "uae_9.tax + uae_10.tax",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_9", "uae_10"]
+            }
+          },
+          {
+            "xmlid": "tax_report_line_all_expense_total_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "uae_9.base + uae_10.base",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_9", "uae_10"]
+            }
+          },
+          {
+            "xmlid": "tax_report_line_all_expense_total_adj",
+            "label": "adj",
+            "engine": "aggregation",
+            "formula": "uae_9.adj",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_9"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_net_vat_due",
+        "code": null,
+        "name": "Net VAT Due",
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_line_total_value_due_tax_period",
+        "code": "uae_12",
+        "name": "12. Total value of due tax for the period",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_net_vat_due",
+        "sequence": 260,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_total_value_due_tax_period_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "uae_8.tax + uae_8.adj",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_8"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_total_value_recoverable_tax_period",
+        "code": "uae_13",
+        "name": "13. Total value of recoverable tax for the period",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_net_vat_due",
+        "sequence": 270,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_total_value_recoverable_tax_period_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "uae_11.tax + uae_11.adj",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_11"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_net_vat_due_period",
+        "code": null,
+        "name": "14. Payable tax for the period",
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_line_net_vat_due",
+        "sequence": 280,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_net_vat_due_period_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "uae_12.tax-uae_13.tax",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["uae_12", "uae_13"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

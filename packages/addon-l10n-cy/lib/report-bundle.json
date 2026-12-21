@@ -1,0 +1,465 @@
+{
+  "provenance": {
+    "module": "l10n_cy",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "columns": 1,
+    "lines": 13,
+    "expressions": 15,
+    "taxTagsExpressions": 11,
+    "aggregationExpressions": 3,
+    "externalExpressions": 1,
+    "textExpressions": 0,
+    "distinctTaxTagReferences": 11
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "el_GR": "Φορολογική Έκθεση",
+      "tr_TR": "Vergi Raporu"
+    },
+    "countryRef": "base.cy",
+    "rootReportRef": "account.generic_tax_report",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "tax_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance",
+          "el_GR": "Ισορροπία",
+          "tr_TR": "Denge"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_line_1",
+        "code": "cy_1",
+        "name": {
+          "en_US": "1. VAT due on sales and other outputs",
+          "el_GR": "1. Οφειλόμενος ΦΠΑ επί των πωλήσεων και άλλων εκροών",
+          "tr_TR": "1. Satışlardan ve diğer çıktılardan doğan KDV"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_1_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-1",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["1"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_2",
+        "code": "cy_2",
+        "name": {
+          "en_US": "2. VAT due on acquisitions from other EU Member States",
+          "el_GR": "2. ΦΠΑ που οφείλεται σε εξαγορές από άλλα κράτη μέλη της Ε.Ε",
+          "tr_TR": "2. Diğer AB Üye Devletlerinden satın almalardan kaynaklanan KDV"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_2_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "2",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["2"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_3",
+        "code": "cy_3",
+        "name": {
+          "en_US": "3. Total output VAT (sum of boxes 1 and 2)",
+          "el_GR": "3. Συνολικός ΦΠΑ εκροών (άθροισμα θέσεων 1 και 2)",
+          "tr_TR": "3. Toplam çıkış KDV'si (1 ve 2 numaralı kutuların toplamı)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 50,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_3_amount",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "cy_1.balance + cy_2.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["cy_1", "cy_2"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_4",
+        "code": "cy_4",
+        "name": {
+          "en_US": "4. Input VAT (including acquisitions from other EU Member States)",
+          "el_GR": "4. ΦΠΑ εισροών (συμπεριλαμβανομένων αγορών από άλλα κράτη μέλη της ΕΕ)",
+          "tr_TR": "4. Girdi KDV'si (diğer AB Üye Devletlerinden satın almalar dahil)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_4_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "4",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["4"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_5",
+        "code": "cy_5",
+        "name": {
+          "en_US": "5. VAT payable or refundable (difference between box 3 and 4)",
+          "el_GR": "5. πληρωτέος ή επιστρεφόμενος ΦΠΑ (διαφορά μεταξύ των τετραγώνων 3 και 4)",
+          "tr_TR": "5. Ödenecek veya iade edilecek KDV (3. ve 4. kutu arasındaki fark)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 70,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_5_amount",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "cy_3.balance - cy_4.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": false,
+            "references": {
+              "tags": [],
+              "lineCodes": ["cy_3", "cy_4"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_6",
+        "code": "cy_6",
+        "name": {
+          "en_US": "6. Value of total sales and other outputs (excluding VAT)(including box 10)",
+          "el_GR": "6. Αξία συνολικών πωλήσεων και άλλων εκροών (χωρίς ΦΠΑ) (συμπεριλαμβανομένου του τετραγώνου 10)",
+          "tr_TR": "6. Toplam satışların ve diğer çıktıların değeri (KDV hariç)(kutu 10 dahil)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 80,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_6_amount",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "cy_6.sale + cy_6.purchase + cy_10.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": [],
+              "lineCodes": ["cy_6", "cy_10"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_6_sub_amount",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-6",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["6"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_line_6rc_sub_amount",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "6rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["6rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_7",
+        "code": "cy_7",
+        "name": {
+          "en_US": "7. Value of total purchases and other inputs (excluding VAT)",
+          "el_GR": "7. Αξία συνολικών αγορών και άλλων εισροών (χωρίς ΦΠΑ)",
+          "tr_TR": "7. Toplam alımların ve diğer girdilerin değeri (KDV hariç)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_7_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "7",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["7"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_8A",
+        "code": "cy_8A",
+        "name": {
+          "en_US": "8A. Total value of all supplies of goods (and directly related services) to other EU Member States",
+          "el_GR": "8Α. Συνολική αξία όλων των παραδόσεων αγαθών (και άμεσα συναφών υπηρεσιών) σε άλλα κράτη μέλη της ΕΕ",
+          "tr_TR": "8A. Diğer AB Üye Devletlerine yapılan tüm mal tedariklerinin (ve doğrudan ilgili hizmetlerin) toplam değeri"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_8A_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-8A",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["8A"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_8B",
+        "code": "cy_8B",
+        "name": {
+          "en_US": "8B. Total value of services provided to taxable persons in other EU Member States",
+          "el_GR": "8Β. Συνολική αξία υπηρεσιών που παρέχονται σε υποκείμενους στο φόρο σε άλλα κράτη μέλη της ΕΕ",
+          "tr_TR": "8B. Diğer AB Üye Devletlerindeki vergi mükelleflerine sağlanan hizmetlerin toplam değeri"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_8B_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-8B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["8B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_9",
+        "code": "cy_9",
+        "name": {
+          "en_US": "9. Total value of sales taxed at the rate of 0% (other than those included in box 8A)",
+          "el_GR": "9. Συνολική αξία πωλήσεων που φορολογείται με συντελεστή 0% (εκτός από αυτές που περιλαμβάνονται στο πλαίσιο 8Α)",
+          "tr_TR": "9. %0 oranında vergilendirilen satışların toplam değeri (8A kutusunda yer alanlar hariç)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_9_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-9",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["9"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_10",
+        "code": "cy_10",
+        "name": {
+          "en_US": "10. Total value of sales which are outside the scope of Cyprus VAT",
+          "el_GR": "10. Συνολική αξία πωλήσεων που είναι εκτός του πεδίου εφαρμογής του Κυπριακού ΦΠΑ",
+          "tr_TR": "10. Kıbrıs KDV kapsamı dışında kalan satışların toplam değeri"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 130,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_10_amount",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_11A",
+        "code": "cy_11A",
+        "name": {
+          "en_US": "11A. Total value of acquisitions of goods (and directly related services) from other EU Member States",
+          "el_GR": "11Α. Συνολική αξία αποκτήσεων αγαθών (και άμεσα συναφών υπηρεσιών) από άλλα κράτη μέλη της Ε.Ε",
+          "tr_TR": "11A. Diğer AB Üye Devletlerinden mal (ve doğrudan ilgili hizmetler) satın alımlarının toplam değeri"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_11A_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "11A",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["11A"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_line_11B",
+        "code": "cy_11B",
+        "name": {
+          "en_US": "11B. Total value of services received from taxable persons residence in other EU Member States",
+          "el_GR": "11Β. Συνολική αξία υπηρεσιών που ελήφθησαν από υποκείμενους στο φόρο που κατοικούν σε άλλα κράτη μέλη της ΕΕ",
+          "tr_TR": "11B. Diğer AB Üye Devletlerinde ikamet eden vergiye tabi kişilerden alınan hizmetlerin toplam değeri"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_line_11B_amount",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "11B",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "greenOnPositive": true,
+            "references": {
+              "tags": ["11B"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

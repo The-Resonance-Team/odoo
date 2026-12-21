@@ -5,6 +5,7 @@ import { hasGroup } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
+import { webReadGroup } from './web.read.group.open';
 import { domainOf, matchingRecords, webRead, webSearchRead } from './web.orm.reads';
 import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
@@ -25,6 +26,7 @@ const READ_METHODS: readonly string[] = [
   'get_views',
   'web_read',
   'web_search_read',
+  'web_read_group',
 ];
 
 /** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
@@ -182,6 +184,10 @@ export async function callModel(
     if (method === 'web_search_read') {
       // orm_plugin.webSearchRead: every argument in kwargs.
       return await webSearchRead(prisma, descriptor, args, kwargs);
+    }
+    if (method === 'web_read_group') {
+      // orm_plugin.webReadGroup: grouped data for list and kanban views.
+      return await webReadGroup(prisma, descriptor, args, kwargs);
     }
     switch (method) {
       case 'fields_get':

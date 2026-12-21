@@ -61,7 +61,8 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   `immutable` for a `unique` url). `ir.attachment._can_return_content` is followed: a
   public attachment is readable without a session, a valid `access_token` stands in for
   one, and every other attachment needs a session; a missing attachment or byte source
-  is a 404.
+  is a 404. Both Odoo route spellings are served: the path form and the query form
+  (`/web/image?model=&id=&field=`, with `ir.attachment`, `raw` and no id as defaults).
 - `read_progress_bar(domain, group_by, progress_bar)` counts each progress state per
   group column with the same keys the kanban client matches against
   `formatted_read_group` (Python `str()` of the group value: m2o ids, capitalized

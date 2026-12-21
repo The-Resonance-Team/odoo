@@ -37,6 +37,61 @@ export class WebImageController {
     @CurrentUser() user: Record<string, unknown> | null,
     @Res() response: NodeResponse,
   ): Promise<void> {
+    return this.respond(
+      model,
+      id,
+      field,
+      filename,
+      accessToken,
+      unique,
+      ifNoneMatch,
+      user,
+      response,
+    );
+  }
+
+  // Odoo's second route spelling: /web/image?model=...&id=...&field=... with
+  // model 'ir.attachment', field 'raw' and id None as defaults
+  // (addons/web/controllers/binary.py content_image).
+  @Authenticate({ optional: true })
+  @Can.Anyone()
+  @Get()
+  @ApiOperation({ summary: 'Serve an ir.attachment binary field as an image (query form)' })
+  async imageByQuery(
+    @Query('model') model: string | undefined,
+    @Query('id') id: string | undefined,
+    @Query('field') field: string | undefined,
+    @Query('filename') filename: string | undefined,
+    @Query('access_token') accessToken: string | undefined,
+    @Query('unique') unique: string | undefined,
+    @Headers('if-none-match') ifNoneMatch: string | undefined,
+    @CurrentUser() user: Record<string, unknown> | null,
+    @Res() response: NodeResponse,
+  ): Promise<void> {
+    return this.respond(
+      model ?? 'ir.attachment',
+      id ?? '',
+      field ?? 'raw',
+      filename,
+      accessToken,
+      unique,
+      ifNoneMatch,
+      user,
+      response,
+    );
+  }
+
+  private async respond(
+    model: string,
+    id: string,
+    field: string,
+    filename: string | undefined,
+    accessToken: string | undefined,
+    unique: string | undefined,
+    ifNoneMatch: string | undefined,
+    user: Record<string, unknown> | null,
+    response: NodeResponse,
+  ): Promise<void> {
     const content = await this.images.resolve({
       model,
       id,

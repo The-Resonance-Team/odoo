@@ -1,0 +1,1705 @@
+{
+  "xmlid": "l10n_kz_tr_form_300_00",
+  "name": {
+    "en_US": "VAT Report - Form 300.00",
+    "ru": "Отчет по НДС - Форма 300.00"
+  },
+  "rootReportRef": "account.generic_tax_report",
+  "countryRef": "base.kz",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": null,
+  "columns": [
+    {
+      "xmlid": "l10n_kz_tr_column_net",
+      "name": {
+        "en_US": "Sum of sales turnover without VAT",
+        "ru": "Cумма оборотов по реализации без НДС"
+      },
+      "expressionLabel": "net",
+      "figureType": "monetary",
+      "sequence": null
+    },
+    {
+      "xmlid": "l10n_kz_tr_column_tax",
+      "name": {
+        "en_US": "Sum of VAT",
+        "ru": "Сумма НДС"
+      },
+      "expressionLabel": "tax",
+      "figureType": "monetary",
+      "sequence": null
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_kz_tr_title_vat_calculation",
+      "code": null,
+      "name": {
+        "en_US": "VAT accrual",
+        "ru": "Начисление НДС"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_001",
+      "code": "L10N_KZ_300_00_001",
+      "name": {
+        "en_US": "300.00.001. Sales turnover subject to VAT, including",
+        "ru": "300.00.001. Оборот по реализации, облагаемый НДС, в т.ч."
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_001_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_001_1.net + L10N_KZ_300_00_001_2.net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_001_1", "L10N_KZ_300_00_001_2"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_001_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_001_1.tax + L10N_KZ_300_00_001_2.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_001_1", "L10N_KZ_300_00_001_2"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_001_1",
+      "code": "L10N_KZ_300_00_001_1",
+      "name": {
+        "en_US": "I. With the issuance of invoices",
+        "ru": "I. С выпиской счетов-фактур"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_001",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_001_1_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "-I. With the issuance of invoices net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I. With the issuance of invoices net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_001_1_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-I. With the issuance of invoices tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I. With the issuance of invoices tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_001_2",
+      "code": "L10N_KZ_300_00_001_2",
+      "name": {
+        "en_US": "II. Without the issuance of invoices",
+        "ru": "II. Без выписки счетов-фактур"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_001",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_001_2_net",
+          "label": "net",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_001_2_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_002",
+      "code": "L10N_KZ_300_00_002",
+      "name": {
+        "en_US": "300.00.002. Sales turnover subject to zero VAT",
+        "ru": "300.00.002. Оборот по реализации, облагаемый по нулевой ставке НДС"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_002_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "-Sales turnover subject to zero VAT net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Sales turnover subject to zero VAT net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_003",
+      "code": "L10N_KZ_300_00_003",
+      "name": {
+        "en_US": "300.00.003. Adjustment of taxable turnover",
+        "ru": "300.00.003. Корректировка размера облагаемого оборота"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_003_net",
+          "label": "net",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_003_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_004",
+      "code": "L10N_KZ_300_00_004",
+      "name": {
+        "en_US": "300.00.004. Turnover on sale of goods, works, services, the place of sale of which is not the Republic of Kazakhstan",
+        "ru": "300.00.004. Оборот по реализации товаров, работ, услуг, местом реализации которых не является РК"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_004_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "-Turnover - not in the Republic of Kazakhstan net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Turnover - not in the Republic of Kazakhstan net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_005",
+      "code": "L10N_KZ_300_00_005",
+      "name": {
+        "en_US": "300.00.005. Turnover exempt from VAT",
+        "ru": "300.00.005. Оборот, освобожденный от НДС"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_005_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "-Turnover exempt from VAT net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Turnover exempt from VAT net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_006",
+      "code": "L10N_KZ_300_00_006",
+      "name": {
+        "en_US": "300.00.006. Total turnover",
+        "ru": "300.00.006. Общий оборот"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_006_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_006_1.net + L10N_KZ_300_00_004.net + L10N_KZ_300_00_005.net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_006_1", "L10N_KZ_300_00_004", "L10N_KZ_300_00_005"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_006_1",
+      "code": "L10N_KZ_300_00_006_1",
+      "name": {
+        "en_US": "I. Amount of taxable turnover",
+        "ru": "I. Сумма облагаемого оборота"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_006",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_006_1_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_001.net + L10N_KZ_300_00_002.net + L10N_KZ_300_00_003.net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_001", "L10N_KZ_300_00_002", "L10N_KZ_300_00_003"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_007",
+      "code": "L10N_KZ_300_00_007",
+      "name": {
+        "en_US": "300.00.007. Share of taxable turnover in total turnover",
+        "ru": "300.00.007. Доля облагаемого оборота в общем обороте"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_007_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_006_1.net / L10N_KZ_300_00_006.net * 100",
+          "subformula": "ignore_zero_division",
+          "figureType": "percentage",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_006_1", "L10N_KZ_300_00_006"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_008",
+      "code": "L10N_KZ_300_00_008",
+      "name": {
+        "en_US": "300.00.008. Share of taxable turnover at zero rate in the total taxable turnover",
+        "ru": "300.00.008. Доля облагаемого оборота по нулевой ставке в общем облагаемом обороте"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_008_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "(L10N_KZ_300_00_002.net / (L10N_KZ_300_00_001.net + L10N_KZ_300_00_002.net + L10N_KZ_300_00_003.net)) * 100",
+          "subformula": "ignore_zero_division",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_002", "L10N_KZ_300_00_001", "L10N_KZ_300_00_003"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_009",
+      "code": "L10N_KZ_300_00_009",
+      "name": {
+        "en_US": "300.00.009. Share of taxable turnover in total turnover, calculated without taking into account turnovers, for which the proportional with the right to separate accounting for individual turnovers is applied",
+        "ru": "300.00.009. Доля облагаемого оборота в общем обороте, расчитанная без учета оборотов, по которым применяется пропорциональный с правом ведения раздельного учета по отдельным оборотам"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_009_net",
+          "label": "net",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_010",
+      "code": "L10N_KZ_300_00_010",
+      "name": {
+        "en_US": "300.00.010. VAT accrued on import of goods by offset method in accordance with the terms of the subsoil use contract",
+        "ru": "300.00.010. НДС начисленный при импорте товаров методом зачета в соответствии с условиями контракта на недропользование"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_010_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_011",
+      "code": "L10N_KZ_300_00_011",
+      "name": {
+        "en_US": "300.00.011. VAT accrued on import of goods by offset method, except for line 300.00.010 (300.04.001 B)",
+        "ru": "300.00.011. НДС начисленный при импорте товаров методом зачета, за исключением строки 300.00.010 (300.04.001 B)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_011_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_012",
+      "code": "L10N_KZ_300_00_012",
+      "name": {
+        "en_US": "300.00.012. Total VAT accrued",
+        "ru": "300.00.012. Всего начислено НДС"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_calculation",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_012_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_001.tax + L10N_KZ_300_00_003.tax + L10N_KZ_300_00_010.tax + L10N_KZ_300_00_011.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "L10N_KZ_300_00_001",
+              "L10N_KZ_300_00_003",
+              "L10N_KZ_300_00_010",
+              "L10N_KZ_300_00_011"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_title_vat_sum",
+      "code": null,
+      "name": {
+        "en_US": "The amount of VAT to be credited",
+        "ru": "Сумма НДС, относимого в зачет"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_013",
+      "code": "L10N_KZ_300_00_013",
+      "name": {
+        "en_US": "300.00.013. Goods, works, services purchased with VAT in the Republic of Kazakhstan, including:",
+        "ru": "300.00.013. Товары, работы, услуги, приобретенные с НДС в РК, в т.ч."
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_013_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_013_1.net + L10N_KZ_300_00_013_2.net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_013_1", "L10N_KZ_300_00_013_2"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_013_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_013_1.tax + L10N_KZ_300_00_013_2.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_013_1", "L10N_KZ_300_00_013_2"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_013_1",
+      "code": "L10N_KZ_300_00_013_1",
+      "name": {
+        "en_US": "I. On invoices",
+        "ru": "I. По счетам-фактурам"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_013",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_013_1_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "On invoices net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["On invoices net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_013_1_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "On invoices tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["On invoices tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_013_2",
+      "code": "L10N_KZ_300_00_013_2",
+      "name": {
+        "en_US": "II. On other documents",
+        "ru": "II. По иным документам"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_013",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_013_2_net",
+          "label": "net",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_013_2_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_014",
+      "code": "L10N_KZ_300_00_014",
+      "name": {
+        "en_US": "300.00.014. Works, services purchased from a non-resident",
+        "ru": "300.00.014. Работы, услуги, приобретенные от нерезидента"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_014_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "Works, services purchased from a non-resident net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Works, services purchased from a non-resident net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_014_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "Works, services purchased from a non-resident tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Works, services purchased from a non-resident tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_015",
+      "code": "L10N_KZ_300_00_015",
+      "name": {
+        "en_US": "300.00.015. Goods, works, services purchased without VAT and for which set-off is not allowed",
+        "ru": "300.00.015. Товары, работы, услуги, приобретенные без НДС и по которым зачет не разрешен"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_015_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "Purchases without VAT net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Purchases without VAT net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_016",
+      "code": "L10N_KZ_300_00_016",
+      "name": {
+        "en_US": "300.00.016. Imports with payment of VAT (on the basis of the declaration of goods, on the basis of the declaration form 320.00), including:",
+        "ru": "300.00.016. Импорт с уплатой НДС (на основании декларации на товары, на основании декларации ф. 320.00), в том числе:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_016_1",
+      "code": "L10N_KZ_300_00_016_1",
+      "name": {
+        "en_US": "I. Imports from states that are not members of the Eurasian Economic Union",
+        "ru": "I. Импорт из государств, не являющихся членами Евразийского экономического союза"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_016",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_016_1_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "Imports from non-EEU states net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Imports from non-EEU states net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_016_1_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "Imports from non-EEU states tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Imports from non-EEU states tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_016_2",
+      "code": "L10N_KZ_300_00_016_2",
+      "name": {
+        "en_US": "II. Imports from member states of the Eurasian Economic Union",
+        "ru": "II. Импорт из государств-членов Евразийского экономического союза"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_016",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_016_2_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "Imports from member states of the EEU net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Imports from member states of the EEU net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_016_2_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "Imports from member states of the EEU tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Imports from member states of the EEU tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_017",
+      "code": "L10N_KZ_300_00_017",
+      "name": {
+        "en_US": "300.00.017. Exempted imports of goods",
+        "ru": "300.00.017. Освобожденный импорт товаров"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_017_net",
+          "label": "net",
+          "engine": "tax_tags",
+          "formula": "Exempted imports of goods net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["Exempted imports of goods net"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_018",
+      "code": "L10N_KZ_300_00_018",
+      "name": {
+        "en_US": "300.00.018. Import of goods for which the deadline for payment of VAT has been changed (on the basis of the declaration of goods)",
+        "ru": "300.00.018. Импорт товаров, по которым изменен срок уплаты НДС (на основании декларации на товары)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_018_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_019",
+      "code": "L10N_KZ_300_00_019",
+      "name": {
+        "en_US": "300.00.019. VAT paid on imported goods, for which the deadline for VAT payment was changed",
+        "ru": "300.00.019. Уплачено НДС на импорту товаров, по которым изменен срок уплаты НДС (суммы итоговых строк 0000001 и 0000002 графы Е формы 300.03)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_019_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_020",
+      "code": "L10N_KZ_300_00_020",
+      "name": {
+        "en_US": "300.00.020. Imports of goods for which VAT was paid by the offset method in accordance with the terms of the subsoil use contract",
+        "ru": "300.00.020. Импорт товаров, по которым НДС уплачен методом зачета в соответствии с условиями контракта на недропользование"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_020_net",
+          "label": "net",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_020_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_021",
+      "code": "L10N_KZ_300_00_021",
+      "name": {
+        "en_US": "300.00.021. Total purchases",
+        "ru": "300.00.021. Всего приобретено"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_021_net",
+          "label": "net",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_013.net + L10N_KZ_300_00_014.net + L10N_KZ_300_00_015.net + L10N_KZ_300_00_016_1.net + L10N_KZ_300_00_016_2.net + L10N_KZ_300_00_017.net + L10N_KZ_300_00_020.net + L10N_KZ_300_00_029.net",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "L10N_KZ_300_00_013",
+              "L10N_KZ_300_00_014",
+              "L10N_KZ_300_00_015",
+              "L10N_KZ_300_00_016_1",
+              "L10N_KZ_300_00_016_2",
+              "L10N_KZ_300_00_017",
+              "L10N_KZ_300_00_020",
+              "L10N_KZ_300_00_029"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_022",
+      "code": "L10N_KZ_300_00_022",
+      "name": {
+        "en_US": "300.00.022. Adjustment of the amount of VAT to be credited",
+        "ru": "300.00.022. Корректировка суммы НДС, относимого в зачет"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_022_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_023",
+      "code": "L10N_KZ_300_00_023",
+      "name": {
+        "en_US": "300.00.023. Total amount of VAT to be credited",
+        "ru": "300.00.023. Общая сумма НДС, относимого в зачет"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_023_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_013.tax + L10N_KZ_300_00_014.tax + L10N_KZ_300_00_016_1.tax + L10N_KZ_300_00_016_2.tax + L10N_KZ_300_00_019.tax + L10N_KZ_300_00_020.tax + L10N_KZ_300_00_022.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "L10N_KZ_300_00_013",
+              "L10N_KZ_300_00_014",
+              "L10N_KZ_300_00_016_1",
+              "L10N_KZ_300_00_016_2",
+              "L10N_KZ_300_00_019",
+              "L10N_KZ_300_00_020",
+              "L10N_KZ_300_00_022"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_024",
+      "code": "L10N_KZ_300_00_024",
+      "name": {
+        "en_US": "300.00.024. The total amount of VAT to be credited when applying the proportional method with the right to separate accounting for certain turnovers, including:",
+        "ru": "300.00.024. Общая сумма НДС, относимого в зачет при применении пропорционального  метода с правом ведения раздельного учета по отдельным оборотам, в том числе:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_024_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "L10N_KZ_300_00_024_1.tax + L10N_KZ_300_00_024_2.tax + L10N_KZ_300_00_024_3.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["L10N_KZ_300_00_024_1", "L10N_KZ_300_00_024_2", "L10N_KZ_300_00_024_3"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_024_1",
+      "code": "L10N_KZ_300_00_024_1",
+      "name": {
+        "en_US": "I. For goods, works, services for which the proportional method of offsetting is applied",
+        "ru": "I. По товарам, работам, услугам, по которым применяется пропорциональный метод отнесения в зачет"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_024",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_024_1_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_024_2",
+      "code": "L10N_KZ_300_00_024_2",
+      "name": {
+        "en_US": "II. For goods, works, services, for which the method of separate accounting is applied",
+        "ru": "II. По товарам, работам, услугам, по которым применяется метод через ведение раздельного учета"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_024",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_024_2_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_024_3",
+      "code": "L10N_KZ_300_00_024_3",
+      "name": {
+        "en_US": "III. For goods, works, services used simultaneously for the purposes of taxable and non-taxable turnover",
+        "ru": "III. По товарам, работам, услугам, используемым одновременно для целей облагаемого и необлагаемого оборотов"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_024",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_024_3_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_025",
+      "code": "L10N_KZ_300_00_025",
+      "name": {
+        "en_US": "300.00.025. The amount of VAT allowed to be deducted:",
+        "ru": "300.00.025. Сумма разрешенного к отнесению в зачет НДС:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_025_1",
+      "code": "L10N_KZ_300_00_025_1",
+      "name": {
+        "en_US": "I. With the proportional method",
+        "ru": "I. При пропорциональном методе"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_025",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_025_1_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_025_2",
+      "code": "L10N_KZ_300_00_025_2",
+      "name": {
+        "en_US": "II. With the split method",
+        "ru": "II. При раздельном методе"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_025",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_025_1_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_025_3",
+      "code": "L10N_KZ_300_00_025_3",
+      "name": {
+        "en_US": "III. At the proportional method with separate accounting on separate turnovers",
+        "ru": "III. При пропорциональном  методе с ведением раздельного учета по отдельным оборотам"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_025",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_025_3_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_025_4",
+      "code": "L10N_KZ_300_00_025_4",
+      "name": {
+        "en_US": "IV. When applying the provisions of Article 411 of the Tax Code (additional VAT credit)",
+        "ru": "IV. При применении положений статьи 411 Налогового кодекса (дополнительная сумма НДС относимого в зачет)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_025",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_025_4_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_026",
+      "code": "L10N_KZ_300_00_026",
+      "name": {
+        "en_US": "300.00.026. The amount of VAT not allowed to be set off:",
+        "ru": "300.00.026. Сумма не разрешенного к отнесению в зачет НДС:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_026_1",
+      "code": "L10N_KZ_300_00_026_1",
+      "name": {
+        "en_US": "I. With the proportional method",
+        "ru": "I. При пропорциональном методе"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_026",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_026_1_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_026_2",
+      "code": "L10N_KZ_300_00_026_2",
+      "name": {
+        "en_US": "II. Through separate accounting",
+        "ru": "II. Через ведение раздельного учета"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_026",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_026_2_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_026_3",
+      "code": "L10N_KZ_300_00_026_3",
+      "name": {
+        "en_US": "III. At proportional and separate method with separate accounting on separate turnovers",
+        "ru": "III. При пропорциональном и раздельном методе с ведением раздельного учета по отдельным оборотам"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_026",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_026_3_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_027",
+      "code": "L10N_KZ_300_00_027",
+      "name": {
+        "en_US": "300.00.027. The amount of excess VAT, attributable to offset, over the amount of accrued tax",
+        "ru": "300.00.027. Сумма превышения НДС, относимого в зачет, над суммой начисленного налога"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_027_1",
+      "code": "L10N_KZ_300_00_027_1",
+      "name": {
+        "en_US": "I. Accrued at the beginning of the reporting tax period on an accrual basis for the activities provided for by Article 411 of the Tax Code",
+        "ru": "I. Сложившееся на начало отчетного налогового периода нарастающим итогом по деятельности, предусмотренной статьей 411  Налогового кодекса"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_027",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_027_1_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_027_2",
+      "code": "L10N_KZ_300_00_027_2",
+      "name": {
+        "en_US": "II. Cumulative total on the declaration at the end of the reporting tax period",
+        "ru": "II. Сложившееся по декларации нарастающим итогом на конец отчетного налогового периода"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_027",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_027_2_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_028",
+      "code": "L10N_KZ_300_00_028",
+      "name": {
+        "en_US": "300.00.028. Amount of VAT on goods, works, services used for the purposes of turnovers taxed at zero rate",
+        "ru": "300.00.028. Сумма НДС по товарам, работам, услугам, использованным для целей оборотов, облагаемых по нулевой ставке"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_028_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_029",
+      "code": "L10N_KZ_300_00_029",
+      "name": {
+        "en_US": "300.00.029. Import of goods for which VAT is paid by offset method",
+        "ru": "300.00.029. Импорт товаров, по которым НДС уплачен методом зачета"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_sum",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_029_net",
+          "label": "net",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_029_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_title_vat_tax_period",
+      "code": null,
+      "name": {
+        "en_US": "VAT calculations for the tax period",
+        "ru": "Расчеты по НДС за налоговый период"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_030",
+      "code": "L10N_KZ_300_00_030",
+      "name": {
+        "en_US": "300.00.030. Calculated amount of VAT for the tax period:",
+        "ru": "300.00.030. Исчисленная сумма НДС за налоговый период:"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_tax_period",
+      "sequence": null,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_030_1",
+      "code": "L10N_KZ_300_00_030_1",
+      "name": {
+        "en_US": "I. Amount of VAT payable to the budget",
+        "ru": "I. Сумма НДС, подлежащая уплате в бюджет"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_030",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_030_1_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_030_2",
+      "code": "L10N_KZ_300_00_030_2",
+      "name": {
+        "en_US": "II. Excess of the amount of VAT credited over the amount of accrued tax",
+        "ru": "II. Превышение суммы НДС, относимого в зачет, над суммой начисленного налога"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_kz_tr_line_300_00_030",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_030_2_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kz_tr_line_300_00_031",
+      "code": "L10N_KZ_300_00_031",
+      "name": {
+        "en_US": "300.00.031. Reducing the amount of excess VAT generated after meeting the requirements specified in subparagraph 3) of paragraph 1 of Article 369 of the Tax Code",
+        "ru": "300.00.031. Уменьшение суммы превышения НДС, сложившегося после выполнения требований, указанных в подпункте 3) пункта 1 статьи 369 Налогового кодекса "
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_kz_tr_title_vat_tax_period",
+      "sequence": null,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_kz_tr_expression_300_00_031_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+/**
+ * Minimal RFC4180 CSV parser (quote-aware; the KZ template data has no
+ * embedded newlines).
+ *
+ * Mirrors how Odoo reads the chart template CSV: account.chart.template
+ * ._parse_csv consumes a csv.DictReader row by row
+ * (addons/account/models/chart_template.py:1347-1400).
+ */
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let inQuotes = false;
+  let i = 0;
+  const n = text.length;
+  while (i < n) {
+    const c = text[i] as string;
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 2;
+          continue;
+        }
+        inQuotes = false;
+        i += 1;
+        continue;
+      }
+      field += c;
+      i += 1;
+      continue;
+    }
+    if (c === '"') {
+      inQuotes = true;
+      i += 1;
+      continue;
+    }
+    if (c === ',') {
+      row.push(field);
+      field = '';
+      i += 1;
+      continue;
+    }
+    if (c === '\r') {
+      i += 1;
+      continue;
+    }
+    if (c === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+      i += 1;
+      continue;
+    }
+    field += c;
+    i += 1;
+  }
+  if (field !== '' || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+/** Maps CSV rows onto objects keyed by the header row (csv.DictReader). */
+export function toObjects(rows: string[][]): Record<string, string>[] {
+  const header = rows[0] ?? [];
+  return rows.slice(1).map((r) => {
+    const o: Record<string, string> = {};
+    header.forEach((h, idx) => {
+      o[h] = r[idx] ?? '';
+    });
+    return o;
+  });
+}

@@ -1,0 +1,1416 @@
+{
+  "provenance": {
+    "module": "l10n_jo",
+    "odooCommit": "67611077d3ee",
+    "reportXml": "data/account_tax_report_data.xml"
+  },
+  "report": {
+    "xmlid": "tax_report_vat_return",
+    "name": {
+      "en_US": "GST Return",
+      "ar_001": "إقرار ضريبة السلع والخدمات"
+    },
+    "countryRef": "base.jo",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 0,
+    "columns": [
+      {
+        "xmlid": "tax_report_vat_return_base",
+        "sequence": 0,
+        "name": {
+          "en_US": "Value",
+          "ar_001": "القيمة"
+        },
+        "expressionLabel": "base",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "tax_report_vat_return_tax",
+        "sequence": 0,
+        "name": {
+          "en_US": "GST Amount",
+          "ar_001": "مبلغ ضريبة السلع والخدمات"
+        },
+        "expressionLabel": "tax",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_vat_credit_previous_period",
+        "code": "jo_1",
+        "name": {
+          "en_US": "1. Credit carried from the previous period",
+          "ar_001": "1. الرصيد المرحل من الفترة السابقة"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 1,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_credit_previous_period_tax_aggregation",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_1._applied_carryover_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_1"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_credit_previous_period_tax_carryover",
+            "label": "_applied_carryover_tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_section",
+        "code": null,
+        "name": {
+          "en_US": "A. Tax on Purchases",
+          "ar_001": "A. ضرائب المشتريات"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 2,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_domestic",
+        "code": "jo_2",
+        "name": {
+          "en_US": "2. Domestic purchases subject to standard rate at",
+          "ar_001": "2. المشتريات المحلية الخاضعة للمعدل القياسي عند"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 3,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_domestic_purchase_base_aggregation",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "jo_2a.base + jo_2b.base + jo_2c.base + jo_2d.base + jo_2e.base + jo_2f.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_2a", "jo_2b", "jo_2c", "jo_2d", "jo_2e", "jo_2f"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_domestic_purchase_tax_aggregation",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_2a.tax + jo_2b.tax + jo_2c.tax + jo_2d.tax + jo_2f.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_2a", "jo_2b", "jo_2c", "jo_2d", "jo_2f"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_sixteen",
+        "code": "jo_2a",
+        "name": {
+          "en_US": "2a. 16%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_purchase_domestic",
+        "sequence": 4,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_base_sixteen_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "2a_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2a_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_tax_sixteen_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "2a_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2a_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_ten",
+        "code": "jo_2b",
+        "name": {
+          "en_US": "2b. 10%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_purchase_domestic",
+        "sequence": 5,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_base_ten_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "2b_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2b_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_tax_ten_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "2b_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2b_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_four",
+        "code": "jo_2c",
+        "name": {
+          "en_US": "2c. 4%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_purchase_domestic",
+        "sequence": 6,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_base_four_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "2c_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2c_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_tax_four_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "2c_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2c_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_other",
+        "code": "jo_2d",
+        "name": {
+          "en_US": "2d. Other",
+          "ar_001": "2d. أخرى"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_purchase_domestic",
+        "sequence": 7,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_base_other_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "2d_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2d_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_tax_other_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "2d_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2d_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_zero_tax",
+        "code": "jo_2e",
+        "name": {
+          "en_US": "2e. Zero",
+          "ar_001": "2e. صفر"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_purchase_domestic",
+        "sequence": 8,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_base_zero_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "2e_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2e_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchases_2f",
+        "code": "jo_2f",
+        "name": {
+          "en_US": "2f. Purchase of taxable assets and expenses",
+          "ar_001": "2f. شراء الأصول الخاضعة للضريبة والنفقات"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_purchase_domestic",
+        "sequence": 9,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_base_2f_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "2f_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2f_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_tax_2f_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "2f_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2f_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_import_base",
+        "code": "jo_3",
+        "name": {
+          "en_US": "3. Imports subject to standard rate at",
+          "ar_001": "3. الواردات الخاضعة للمعدل القياسي عند"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 10,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_import_purchase_base_aggregation",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "jo_3a.base + jo_3b.base + jo_3c.base + jo_3d.base + jo_3e.base + jo_3f.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_3a", "jo_3b", "jo_3c", "jo_3d", "jo_3e", "jo_3f"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_import_purchase_tax_aggregation",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_3a.tax + jo_3b.tax + jo_3c.tax + jo_3d.tax + jo_3f.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_3a", "jo_3b", "jo_3c", "jo_3d", "jo_3f"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_import_sixteen",
+        "code": "jo_3a",
+        "name": {
+          "en_US": "3a. 16%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_import_base",
+        "sequence": 11,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_import_base_sixteen_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3a_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3a_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_import_tax_sixteen_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "3a_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3a_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_import_ten",
+        "code": "jo_3b",
+        "name": {
+          "en_US": "3b. 10%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_import_base",
+        "sequence": 12,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_import_base_ten_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3b_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3b_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_import_tax_ten_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "3b_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3b_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_import_four",
+        "code": "jo_3c",
+        "name": {
+          "en_US": "3c. 4%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_import_base",
+        "sequence": 13,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_import_base_four_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3c_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3c_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_import_tax_four_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "3c_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3c_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_import_other",
+        "code": "jo_3d",
+        "name": {
+          "en_US": "3d. Other",
+          "ar_001": "3d. أخرى"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_import_base",
+        "sequence": 14,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_import_base_other_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3d_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3d_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_purchase_import_tax_other_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "3d_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3d_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_import_zero",
+        "code": "jo_3e",
+        "name": {
+          "en_US": "3e. Zero",
+          "ar_001": "3e. صفر"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_import_base",
+        "sequence": 15,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_import_base_zero_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3e_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3e_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_taxable_import_base",
+        "code": "jo_3f",
+        "name": {
+          "en_US": "3f. Taxable imported services",
+          "ar_001": "3f. الخدمات المستوردة الخاضعة للضريبة"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_import_base",
+        "sequence": 16,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_taxable_import_3f_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "3f_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3f_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_taxable_import_tax_3f_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "3f_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3f_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_deferred_supply",
+        "code": "jo_4",
+        "name": {
+          "en_US": "4. Imports under deferred payment status",
+          "ar_001": "4. الواردات الخاضعة لوضع الدفع المؤجل"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 17,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_deferred_supply_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "4_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["4_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_purchase_exempt",
+        "code": "jo_5",
+        "name": {
+          "en_US": "5. Tax-exempt purchases and imports",
+          "ar_001": "5. المشتريات والواردات المعفاة من الضرائب"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 18,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_purchase_exempt_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "5_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["5_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_total_purchases",
+        "code": null,
+        "name": {
+          "en_US": "Total Purchases",
+          "ar_001": "إجمالي المشتريات"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 19,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_total_purchases_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "jo_2.base + jo_3.base + jo_4.base + jo_5.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_2", "jo_3", "jo_4", "jo_5"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_total_purchases_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_2.tax + jo_3.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_2", "jo_3"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_section",
+        "code": null,
+        "name": {
+          "en_US": "B. Tax on Sales",
+          "ar_001": "B. ضرائب المبيعات"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 20,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_vat_sales",
+        "code": "jo_6",
+        "name": {
+          "en_US": "6. Domestic sales subject to standard rates at",
+          "ar_001": "6. المبيعات المحلية الخاضعة للمعدلات القياسية في"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 21,
+        "foldability": "foldable",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sales_base_aggregation",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "jo_6a.base + jo_6b.base + jo_6c.base + jo_6d.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_6a", "jo_6b", "jo_6c", "jo_6d"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_sales_tax_aggregation",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_6a.tax + jo_6b.tax + jo_6c.tax + jo_6d.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_6a", "jo_6b", "jo_6c", "jo_6d"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_sixteen",
+        "code": "jo_6a",
+        "name": {
+          "en_US": "6a. 16%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_sales",
+        "sequence": 22,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sales_base_sixteen_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-6a_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6a_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_sales_tax_sixteen_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-6a_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6a_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_ten",
+        "code": "jo_6b",
+        "name": {
+          "en_US": "6b. 10%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_sales",
+        "sequence": 23,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sales_base_ten_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-6b_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6b_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_sales_tax_ten_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-6b_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6b_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_four",
+        "code": "jo_6c",
+        "name": {
+          "en_US": "6c. 4%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_sales",
+        "sequence": 24,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sales_base_four_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-6c_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6c_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_sales_tax_four_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-6c_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6c_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_other",
+        "code": "jo_6d",
+        "name": {
+          "en_US": "6d. Other",
+          "ar_001": "6d. أخرى"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_sales",
+        "sequence": 25,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sale_base_other_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-6d_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6d_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_sale_tax_other_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-6d_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6d_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_domestic_sales_zero_7a",
+        "code": "jo_7a",
+        "name": {
+          "en_US": "7a. Domestic sales to zero-rated entities",
+          "ar_001": "7a. المبيعات المحلية إلى الكيانات المعفاة من الضريبة"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 26,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sale_zero_7a_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-7a_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["7a_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_domestic_sales_zero_7b",
+        "code": "jo_7b",
+        "name": {
+          "en_US": "7b. Domestic sales of zero-rated goods and services",
+          "ar_001": "7b. المبيعات المحلية للسلع والخدمات المعفاة من الضريبة"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 27,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sale_zero_7b_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-7b_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["7b_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_exported",
+        "code": "jo_8",
+        "name": {
+          "en_US": "8. Exported sales",
+          "ar_001": "8. المبيعات التي تم تصديرها"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 28,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sales_exported_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-8_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["8_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_no_tax_zero",
+        "code": "jo_9",
+        "name": {
+          "en_US": "9. Non-taxable sales",
+          "ar_001": "9. المبيعات غير الخاضعة للضريبة"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 29,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sale_export_no_tax_zero_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-9_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["9_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_exempt_local_zero",
+        "code": "jo_10",
+        "name": {
+          "en_US": "10. Domestic tax exempt sales",
+          "ar_001": "10. المبيعات المعفاة من الضرائب المحلية"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sale_export_exempt_local_zero_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-10_b",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["10_b"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_sales_no_deductible_zero",
+        "code": "jo_11",
+        "name": {
+          "en_US": "11. Non-deductible tax (related to exempted sales)",
+          "ar_001": "11. الضريبة غير القابلة للخصم (المتعلقة بالمبيعات المعفاة)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 31,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_sale_export_no_deductible_zero_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-11_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["11_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_total_sales",
+        "code": null,
+        "name": {
+          "en_US": "Total Sales",
+          "ar_001": "إجمالي المبيعات"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 32,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_total_sales_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "jo_6.base + jo_7a.base + jo_7b.base + jo_8.base + jo_9.base + jo_10.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_6", "jo_7a", "jo_7b", "jo_8", "jo_9", "jo_10"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_vat_total_sales_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_6.tax + jo_11.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_6", "jo_11"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_adjustments_title",
+        "code": null,
+        "name": {
+          "en_US": "C. Adjustments",
+          "ar_001": "C. التعديلات"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 33,
+        "foldability": "foldable",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_vat_tax_adjustment_partner",
+        "code": "jo_12",
+        "name": {
+          "en_US": "12. Adjustment for the registered person",
+          "ar_001": "12. تعديل البيانات المتعلقة بالشخص المسجل"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_adjustments_title",
+        "sequence": 34,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_tax_adjustment_partner_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-12_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["12_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_tax_adjustment_department",
+        "code": "jo_13",
+        "name": {
+          "en_US": "13. Adjustment for the tax department",
+          "ar_001": "13. تعديل خاص بإدارة الضرائب"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "tax_report_vat_adjustments_title",
+        "sequence": 35,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_tax_adjustment_department_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-13_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["13_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_credit_period_amount_section",
+        "code": null,
+        "name": {
+          "en_US": "D. Calculation of the due tax, refund, and credit brought forward for the next period",
+          "ar_001": "D. حساب الضريبة المستحقة، والمبلغ المسترد، ورصيد الائتمان المرحل إلى الفترة التالية"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 36,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "tax_report_vat_payable_amount",
+        "code": null,
+        "name": {
+          "en_US": "14. Payable Amount",
+          "ar_001": "14. المبلغ المستحق الدفع"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 37,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_payable_tax_amount_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "(jo_1.tax + jo_6.tax + jo_11.tax + jo_13.tax) - (jo_2.tax + jo_3.tax + jo_12.tax)",
+            "subformula": "if_above(JOD(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_1", "jo_6", "jo_11", "jo_13", "jo_2", "jo_3", "jo_12"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_claimable_amount",
+        "code": "jo_15",
+        "name": {
+          "en_US": "15. Claimable Amount",
+          "ar_001": "15. المبلغ الذي يمكن تحصيله"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 38,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_claimable_tax_amount_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "(jo_1.tax + jo_6.tax + jo_11.tax + jo_13.tax) - (jo_2.tax + jo_3.tax + jo_12.tax)",
+            "subformula": "if_below(JOD(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_1", "jo_6", "jo_11", "jo_13", "jo_2", "jo_3", "jo_12"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_claimable_gst_16",
+        "code": "jo_16",
+        "name": {
+          "en_US": "16. Claim back GST paid on exports",
+          "ar_001": "16. المطالبة باسترداد ضريبة السلع والخدمات المدفوعة على الصادرات"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 39,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_claimable_gst_16_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-16_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["16_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_claimable_gst_17",
+        "code": "jo_17",
+        "name": {
+          "en_US": "17. Claim the general tax held over more than 2 months",
+          "ar_001": "17. المطالبة بالضريبة العامة المحتجزة لأكثر من شهرين"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_claimable_gst_17_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-17_t",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["17_t"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_credit_next_period",
+        "code": "jo_18",
+        "name": {
+          "en_US": "18. Credit brought forward to the next period",
+          "ar_001": "18. الرصيد المرحل إلى الفترة التالية"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 41,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_credit_next_period_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "jo_15.tax + jo_16.tax + jo_17.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_15", "jo_16", "jo_17"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_credit_next_period_carryover_tax_tag",
+            "label": "_carryover_tax",
+            "engine": "aggregation",
+            "formula": "jo_18.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": "jo_1._applied_carryover_tax",
+            "references": {
+              "tags": [],
+              "lineCodes": ["jo_18"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

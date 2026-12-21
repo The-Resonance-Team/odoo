@@ -5,6 +5,7 @@ import { hasGroup } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
+import { domainOf, matchingRecords, webRead, webSearchRead } from './web.orm.reads';
 import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
@@ -22,6 +23,8 @@ const READ_METHODS: readonly string[] = [
   'fields_get',
   'name_search',
   'get_views',
+  'web_read',
+  'web_search_read',
 ];
 
 /** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
@@ -40,27 +43,6 @@ const WRITE_METHODS = new Set([
   'toggle_active',
   'web_resequence',
 ]);
-
-/** The domain argument: args[0] for search-like calls, kwargs.domain for orm_plugin. */
-function domainOf(args: readonly unknown[], kwargs: Readonly<Record<string, unknown>>): unknown {
-  const value = args[0] ?? kwargs.domain;
-  if (value !== undefined && value !== null && value !== false && !Array.isArray(value)) {
-    throw new BadRequestException('domain must be a list');
-  }
-  return value;
-}
-
-async function matchingRecords(
-  prisma: PrismaService,
-  descriptor: ModelDescriptor,
-  domain: unknown,
-): Promise<OrmRecord[]> {
-  // Evaluate the domain once even without records, so an unsupported
-  // operator is a 400 instead of a silently empty result.
-  matchesDomain({}, domain);
-  const records = [...(await descriptor.load(prisma)).values()];
-  return records.filter((record) => matchesDomain(record, domain));
-}
 
 async function readRecords(
   prisma: PrismaService,
@@ -192,6 +174,14 @@ export async function callModel(
     }
     if (model === 'ir.model' && method === 'get_available_models') {
       return await availableModels(prisma);
+    }
+    if (method === 'web_read') {
+      // orm_plugin.webRead: ids positional, the specification in kwargs.
+      return await webRead(prisma, descriptor, args[0], kwargs.specification ?? args[1]);
+    }
+    if (method === 'web_search_read') {
+      // orm_plugin.webSearchRead: every argument in kwargs.
+      return await webSearchRead(prisma, descriptor, args, kwargs);
     }
     switch (method) {
       case 'fields_get':
